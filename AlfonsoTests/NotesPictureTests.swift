@@ -34,7 +34,7 @@ struct NotesPictureTests {
     }
 
     private func wait(for text: String, in window: UIWindow) async throws {
-        let shown = await WatchTestSupport.eventually(seconds: 10) {
+        let shown = await WatchTestSupport.eventually {
             window.layoutIfNeeded()
             return words(in: window).contains { $0.contains(text) }
         }
@@ -69,7 +69,7 @@ struct NotesPictureTests {
             page(try await ReviewNumbersTests.model(try notes(), drafts: [try upperPath()]))
         } prepare: { window, _ in
             try await wait(for: "Send to Juniper", in: window)
-            #expect(await WatchTestSupport.eventually(seconds: 10) {
+            #expect(await WatchTestSupport.eventually {
                 window.layoutIfNeeded()
                 return ReviewNumbersTests.views(window).filter { $0 is ReviewNoteDot }.count == 4
             })
@@ -150,7 +150,7 @@ struct NotesPictureTests {
                 let option = try #require(ReviewNumbersTests.views(detail.view).compactMap { $0 as? AskPageButton }
                     .first { $0.accessibilityLabel?.hasPrefix("Request changes") == true })
                 #expect(option.accessibilityActivate())
-                #expect(await WatchTestSupport.eventually(seconds: 10) {
+                #expect(await WatchTestSupport.eventually {
                     !screen.engine.isSubmitting && (screen.engine.armedAnswer != nil || outcome == .answerMissing)
                 })
             }
@@ -159,7 +159,7 @@ struct NotesPictureTests {
                     .first { $0.accessibilityLabel == AskDocumentNotes.leaveOutTitle }
             }
             if outcome == .unreachable || outcome == .without {
-                #expect(await WatchTestSupport.eventually(seconds: 10) { window.layoutIfNeeded(); return link() != nil })
+                #expect(await WatchTestSupport.eventually { window.layoutIfNeeded(); return link() != nil })
             }
             if outcome == .without { #expect(try #require(link()).accessibilityActivate()) }
             try await wait(for: text, in: window)

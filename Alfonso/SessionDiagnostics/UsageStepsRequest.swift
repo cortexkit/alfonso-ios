@@ -65,26 +65,30 @@ struct UsageCacheStepsRequest: Equatable, Sendable {
     let harness: String
     let session: String
     let afterCursor: Int64?
+    let limit: Int?
 
-    private init(harness: String, session: String, afterCursor: Int64?) {
+    private init(harness: String, session: String, afterCursor: Int64?, limit: Int?) {
         self.harness = harness
         self.session = session
         self.afterCursor = afterCursor
+        self.limit = limit
     }
 
-    static func newest(_ harness: String, _ session: String) -> UsageCacheStepsRequest {
-        UsageCacheStepsRequest(harness: harness, session: session, afterCursor: nil)
+    /// The newest steps by time: a default page of them, or `limit`.
+    static func newest(_ harness: String, _ session: String, limit: Int? = nil) -> UsageCacheStepsRequest {
+        UsageCacheStepsRequest(harness: harness, session: session, afterCursor: nil, limit: limit)
     }
 
     /// The default page size the store reads history with, which the module
     /// serves when it reads history on its own.
     static let defaultLimit = UsageStepsRequest.defaultLimit
 
-    /// The members as the wire object. `limit` stays absent so the module
-    /// serves its default page.
+    /// The members as the wire object. Without a `limit` the module serves its
+    /// default page.
     var params: [String: any Sendable] {
         var params: [String: any Sendable] = ["harness": harness, "session": session]
         if let afterCursor { params["after_cursor"] = afterCursor }
+        if let limit { params["limit"] = limit }
         return params
     }
 }

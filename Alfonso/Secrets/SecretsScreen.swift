@@ -383,8 +383,11 @@ final class SecretsScreen: MenuScrollPage {
             let computer = model.computerLabel
             let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             let elsewhere = (fleet?.onlyElsewhere ?? []).filter { trimmed.isEmpty || $0.localizedCaseInsensitiveContains(trimmed) }
+            let allPrograms = oneComputer.programsWithoutCard
+            let programs = allPrograms.filter { trimmed.isEmpty || $0.name.localizedCaseInsensitiveContains(trimmed) }
             if let fleet, !fleet.catchUpComplete { rows.append(note(SecretFleetPresentation.catchUpLine(computer))) }
             let hasSearch = !entries.isEmpty || !kept.isEmpty || !model.sshKeys.isEmpty || !(fleet?.onlyElsewhere.isEmpty ?? true)
+                || !allPrograms.isEmpty
             if hasSearch {
                 search.configure(query: query, category: category)
                 rows.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
@@ -400,7 +403,7 @@ final class SecretsScreen: MenuScrollPage {
                     || ([key.credentialID, key.fingerprint] + key.grants.compactMap(\.localUse?.line))
                         .contains { $0.localizedCaseInsensitiveContains(query) }
             }
-            if hasSearch, matches.isEmpty, keptMatches.isEmpty, keys.isEmpty, elsewhere.isEmpty {
+            if hasSearch, matches.isEmpty, keptMatches.isEmpty, keys.isEmpty, elsewhere.isEmpty, programs.isEmpty {
                 rows.append(PaperSearchRow.emptyResult("No secrets match “\(query)”", width: width, category: category))
             }
             let cards = SecretListCards(layout: layout, width: width, now: now, revoking: model.revoking,
@@ -433,10 +436,11 @@ final class SecretsScreen: MenuScrollPage {
                 }
             }.map(\.element.1)
             rows += keys.map(cards.sshKey)
-            if !elsewhere.isEmpty {
+            if !elsewhere.isEmpty || !programs.isEmpty {
                 rows.append(layout.text(SecretFleetPresentation.onlyElsewhereHeading, .row, Palette.ink, width: width - 4, header: true)
                     .inset(x: 2, top: 6, width: width))
                 rows += elsewhere.map(cards.elsewhere)
+                rows += programs.map { cards.program($0, computer: oneComputer.computerName(of: $0)) }
             }
         }
         return rows
@@ -454,7 +458,7 @@ final class SecretsScreen: MenuScrollPage {
             revokedElsewhere: model.revokedElsewhere, deleting: model.deleting, checkingDelete: model.checkingDelete,
             loadingFlowID: loadingFlowID, flowNotices: notice.map { [name: $0] } ?? [:], directory: directory, retainedCards: retainedCards,
             fleet: model.fleetPage, computer: card.place.name,
-            keeper: { $0.sharing.isKeptOnOneComputer ? card.place.name : nil },
+            keeper: { $0.isForAProgram || $0.sharing.isKeptOnOneComputer ? card.place.name : nil },
             offer: { _ in oneComputer.offer(for: card) },
             press: { [weak self] in self?.press($0, for: $1) },
             isChanging: { _ in oneComputer.sending == .init(key: card.place.key, name: name) },

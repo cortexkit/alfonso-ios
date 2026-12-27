@@ -43,6 +43,8 @@ struct AppKeychain: Sendable {
 /// have the names SubcFed gives them, so `DeviceKeys` finds the companion key.
 struct ContainedPhoneKeyStore: PhoneKeyStore {
     private static let names = FedKeychainPrivateKeyStore()
+    /// The name of the item with the key that the phone's computers know it by.
+    static var noiseAccount: String { names.noiseAccount }
     let calls: any KeychainCalls
 
     private func query(_ account: String) -> [String: Any] {

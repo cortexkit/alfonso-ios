@@ -53,13 +53,13 @@ struct ComputersPageTests {
         #expect(!source.contains("permissionsTitle"))
     }
 
-    /// A computer can be removed only while another stays paired, since with
-    /// none the app falls back to sample data, and only if it is saved.
-    @Test func onlyAComputerWithAnotherBesideItCanBeRemoved() {
+    /// Every saved computer can be removed, the last one too: the app then
+    /// goes on with the pairing page.
+    @Test func everySavedComputerCanBeRemoved() {
         let studio = PairedComputer(peerPublicKeyHex: Self.keyA, name: "Studio")
         let vm = PairedComputer(peerPublicKeyHex: Self.keyB, name: "Test VM")
         #expect(ComputerScreen.canRemove(computerKey: Self.keyA, saved: [studio, vm]))
-        #expect(!ComputerScreen.canRemove(computerKey: Self.keyA, saved: [studio]), "the last computer could be removed")
+        #expect(ComputerScreen.canRemove(computerKey: Self.keyA, saved: [studio]), "the last computer can't be removed")
         #expect(!ComputerScreen.canRemove(computerKey: "computer-0", saved: [studio, vm]),
                 "a computer that isn't saved could be removed")
     }

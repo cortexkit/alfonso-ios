@@ -497,7 +497,7 @@ struct VoiceMessageLeavingTests {
 
         session.close()
         session.retry()
-        #expect(await WatchTestSupport.eventually(seconds: 10) { texts == ["Second time"] })
+        #expect(await WatchTestSupport.eventually { texts == ["Second time"] })
         await first.release()
         try #require(await WatchTestSupport.eventually { asked.answers == 2 })
         await WatchTestSupport.settle()

@@ -24,6 +24,11 @@ struct MentionDisplaySnapshot: Hashable, @unchecked Sendable {
         items.first { $0.target.name.caseInsensitiveCompare(name) == .orderedSame }
     }
 
+    /// The library finds `@Ada` in any text, but `@Tax Help` only when it's told that somebody has that name.
+    var namesOfSeveralWords: [String] {
+        items.map(\.target.name).filter { $0.contains(where: \.isWhitespace) }
+    }
+
     @MainActor static func drawn(in string: NSAttributedString) -> Self {
         var items: [Item] = []
         string.enumerateAttribute(.attachment, in: NSRange(location: 0, length: string.length)) { value, range, _ in
@@ -74,7 +79,7 @@ enum MentionDisplay {
     /// Temporary links let the Markdown parser carry byte-indexed mention spans
     /// through emphasis and escapes. Only library spans get these markers.
     static func marked(_ source: String, snapshot: MentionDisplaySnapshot) -> String {
-        let spans = TextReferenceLinks.mentions(in: source).compactMap { span -> TextReferenceLinks.Reference? in
+        let spans = TextReferenceLinks.mentions(in: source, names: snapshot.namesOfSeveralWords).compactMap { span -> TextReferenceLinks.Reference? in
             guard snapshot.item(named: span.target) != nil,
                   let encoded = span.target.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed)
             else { return nil }

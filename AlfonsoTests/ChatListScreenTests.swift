@@ -281,7 +281,7 @@ struct ChatListScreenTests {
     @Test(arguments: [false, true])
     func anotherDevicesRefusedMessageCanBeEditedWithoutFiles(isMine: Bool) async throws {
         let facts = ["reason": "runner_unavailable"]
-        let refused = ["reason": "host_refused", "cause": "attachment_unreadable"]
+        let refused: [String: Any] = ["reason": "host_refused", "cause": "attachment_unreadable"]
         // The outbox outlives a screen and remembers what was deleted, so each case has ids of its own.
         let first = "\(isMine)-1", second = "\(isMine)-2"
         let computer = ChatListComputer([
@@ -312,6 +312,10 @@ struct ChatListScreenTests {
         photographed.attachments = [SentAttachment(filename: "map.png", mime: "image/png", encodedByteCount: 10, thumbnail: nil)]
         #expect(!chat.isWordsAlone(photographed))
         if !isMine { #expect(chat.sendProblemActions(for: photographed, problem: problem).map(\.title) == ["Delete"]) }
+        // Of a very long one the list holds only the beginning. Editing that would lose the rest.
+        computer.put(.waiting("Read the report", id: second, sentAtMs: 11, state: "refused", refused.merging(["length": 90_000]) { $1 }))
+        try #require(await Support.eventually { chat.waitingEntries[second]?.isCut == true })
+        #expect(chat.isWordsAlone(records[1]) == isMine)
 
         let actions = try #require(chat.waitingActions(for: records[0]))
         let edit = try #require(actions.edit)
@@ -333,7 +337,8 @@ struct ChatListScreenTests {
         await Task.yield()
         screen.controller.returnToEnd()
         #expect(await !jump.value)
-        #expect(screen.controller.standsAt == nil && Self.texts(screen).contains("line 300"))
+        #expect(screen.controller.standsAt == nil)
+        #expect(await Support.eventually { Self.texts(screen).contains("line 300") })
         computer.put(.person("line 301", message: 301))
         #expect(await Support.eventually { Self.texts(screen).contains("line 301") })
     }

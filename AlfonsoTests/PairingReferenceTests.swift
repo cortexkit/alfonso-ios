@@ -38,6 +38,12 @@ struct PairingReferenceTests {
                     window.makeKeyAndVisible()
                     try await Task.sleep(for: .milliseconds(190))
                     try await Self.waitForCameraReport(in: window)
+                    if surface == .addComputer {
+                        // The list of the account's computers comes from a read of its own.
+                        try #require(await WatchTestSupport.eventually {
+                            UIKitComparison.accessibility(in: window).contains { $0.label?.hasPrefix("Workshop") == true }
+                        })
+                    }
                     let key = "pairing-\(surface.rawValue)-\(geometry)-\(appearance == .dark ? "dark" : "light")\(size == .large ? "" : "-axl")"
                     let capture = writesReview ? try UIKitComparison.capture(window) : nil
                     if let capture {
@@ -197,11 +203,7 @@ struct PairingReferenceTests {
     }
 
     static func wait(_ condition: () -> Bool) async throws {
-        for _ in 0..<100 {
-            if condition() { return }
-            try await Task.sleep(for: .milliseconds(20))
-        }
-        try #require(condition(), "The action did not change the presentation")
+        try #require(await WatchTestSupport.eventually { condition() }, "The action did not change the presentation")
     }
 
     private static func redesigns(_ surface: PairingLaunchFixture.Surface) -> Bool {
@@ -392,7 +394,7 @@ struct PairingNativeControllerTests {
             let page = try #require(sheet.topViewController as? UITableViewController)
             let table = try #require(page.tableView)
             let path = IndexPath(row: 0, section: 1)
-            try #require(table.cellForRow(at: path)?.accessibilityLabel == "Studio, Online")
+            try await PairingReferenceTests.wait { table.cellForRow(at: path)?.accessibilityLabel == "Studio, Online" }
             table.delegate?.tableView?(table, didSelectRowAt: path)
             try await PairingReferenceTests.wait { sheet.topViewController is RemotePairingInstructions && sheet.transitionCoordinator == nil }
             table.delegate?.tableView?(table, didSelectRowAt: path)

@@ -4,7 +4,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from swift_results import PASSED, SKIPPED
+from swift_results import PASSED, SKIPPED, readable
 
 
 def main(log, filters):
@@ -12,7 +12,7 @@ def main(log, filters):
     # its suite path. Two selectors with the same signature would make it
     # impossible to tell which one ran, so refuse that list.
     expected = Counter(arg.rsplit("/", 1)[-1] for arg in filters)
-    text = Path(log).read_text(errors="replace")
+    text = readable(Path(log).read_text(errors="replace"))
     passed = Counter(PASSED.findall(text))
     skipped = set(SKIPPED.findall(text))
     errors = []

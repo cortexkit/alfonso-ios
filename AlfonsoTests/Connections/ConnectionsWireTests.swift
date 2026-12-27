@@ -178,6 +178,14 @@ struct ConnectionsWireTests {
         #expect(!String(reflecting: entry).contains("The call passed the safety checks"))
     }
 
+    /// The next Service Connections lists a card that nobody answered. It says why, instead of only "Refused".
+    @Test func aCardThatNobodyAnsweredSaysWhy() throws {
+        let sample = try #require(try Self.fixture("person-action-rules-next-pretag/app-ops.json")["audit_list"] as? [String: Any])
+        let page = try Self.decode(Wire.AuditPage.self, frame: #require(sample["reply"] as? [String: Any]), operation: .auditList)
+        #expect(!page.hasUnreadableRows && page.entries.map(\.verdict) == [.refused, .refused, .allowed])
+        #expect(page.entries.map(\.refusalReason) == ["The approval was withdrawn", "The approval expired", nil])
+    }
+
     @Test(arguments: ["policies_set", "policies_set_allow", "policies_set_check_declined"])
     func recordedPolicySetOutcomes(_ name: String) throws {
         let result = try Self.decode(Wire.PolicySetOutcome.self, frame: Self.appOp(name), operation: .policiesSet)

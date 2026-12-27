@@ -297,6 +297,85 @@ struct ElicitationAnsweringTests {
         #expect(await client.lastChoice() == "transfer:chrome")
     }
 
+    /// A card an older computer filed under `manifest_binding` is now a kind
+    /// this build doesn't implement: it reads and declines, never allows.
+    @Test func anOldRepositoryBindingCardIsReadAndDeclinedButNeverAllowed() async throws {
+        // The result of consent.get from an older computer: a repository-binding card with its vault statement.
+        let wire: [String: Any] = [
+            "createdAtMs": 1_794_355_300_123,
+            "default": "decline",
+            "elicitationId": "el_1",
+            "expiresAtMs": 1_794_441_700_123,
+            "facts": [Any](),
+            "kind": "manifest_binding",
+            "lateExecution": "notify_only",
+            "manifestBinding": [
+                "agent_id": "agent_4444444444444444",
+                "app_slug": "plex-alfonso",
+                "installation_permissions": [
+                    "contents": "read", "issues": "write", "metadata": "read", "pull_requests": "write",
+                ],
+                "repo": "Octo-Owner/New-Repo",
+                "statement_b64url": "eyJhZ2VudF9pZCI6ImFnZW50XzQ0NDQ0NDQ0NDQ0NDQ0NDQiLCJhcHBfc2x1ZyI6InBsZXgtYWxmb25zbyIsImV4cGlyZXNfYXRfbXMiOjE3OTQ0NDE3MDAxMjMsImluc3RhbGxhdGlvbl9wZXJtaXNzaW9ucyI6eyJjb250ZW50cyI6InJlYWQiLCJpc3N1ZXMiOiJ3cml0ZSIsIm1ldGFkYXRhIjoicmVhZCIsInB1bGxfcmVxdWVzdHMiOiJ3cml0ZSJ9LCJtYW5pZmVzdF9zaGEyNTYiOiI5NGNmODk0ZTE3NDYyY2VjMDljNzM3YjA0MmUzZjJjNDJkYmRkOTVmZmRjYWUxMDdiN2IwMGJjN2Q5ZTZjOGYzIiwibWFuaWZlc3RfdmVyc2lvbiI6MjksInByaW9yX3NoYTI1NiI6IjkxMjQ0ODkxYzQ5OGIzZTUxOTk3NjA0ZTllZGYzMGY3NWI2YmYxMGVkZmQyMDIxYzVmZWZlZWY1MTgzODRiYjUiLCJwcmlvcl92ZXJzaW9uIjoyOCwicHJvcG9zYWxfaWQiOiIwMUhGN1lBVDAwMDAwMDAwMDAwMDAwMDAwMDEiLCJyZXBvIjoiT2N0by1Pd25lci9OZXdSZXBvIiwidiI6ImNrLW1hbmlmZXN0LWJpbmRpbmctc3RhdGVtZW50L3YxIn0",
+                "statement_sha256": "eaf608fe6ac940d93f289b86ae0517a36838a5d9d84ee119be1495cf0f5b14e6",
+            ] as [String: Any],
+            "materialDamage": false,
+            "onExpiry": "deny",
+            "options": [
+                ["effect": "grant", "id": "allow", "label": "Allow"],
+                ["effect": "decline", "id": "decline", "label": "Decline"],
+            ],
+            "prompt": "Review the vault's repository binding.",
+            "requesterLabel": "reserved:plexus",
+            "requesterName": "Service Connections",
+            "scope": [String: Any](),
+            "state": "pending",
+            "subject": ["label": "Service Connections"],
+            "target": ["kind": "manifest_binding", "label": "Repository binding"],
+            "title": "Repository binding approval",
+            "urgency": "normal",
+        ]
+        let page = try ElicitationReplyParser.page(from: [ElicitationWireKeys.listRows: [wire]])
+        #expect(page.unreadable.isEmpty && page.records.count == 1)
+        #expect(!CingulateClientFeatures.declared.contains("manifest-binding-approval"))
+        #expect(!CingulateClientFeatures.device.contains("manifest-binding-approval"))
+
+        var answered = wire
+        answered["state"] = "answered"
+        answered["answeredChoiceId"] = "decline"
+        let client = ScriptedConsentClient()
+        await client.setAnswer(ConsentFixture.data(["ok": true, "alreadyAnswered": false, "elicitation": answered] as [String: Any]))
+        await client.setList(ConsentFixture.list([wire]))
+        let store = ElicitationStore(clients: [client], now: { Date(timeIntervalSince1970: 1_794_355_300) })
+        await store.refresh()
+        let card = try #require(store.pending.first)
+        #expect(card.kind == "manifest_binding" && card.isPending)
+
+        let view = ElicitationCardView(store: store, record: card, clock: { Date(timeIntervalSince1970: 1_794_355_300) })
+        view.refreshContent()
+        func button(_ label: String, in view: UIView) -> AskPageButton? {
+            if let button = view as? AskPageButton, button.accessibilityLabel == label { return button }
+            return view.subviews.lazy.compactMap { button(label, in: $0) }.first
+        }
+        let declineButton = try #require(button("Decline", in: view))
+        #expect(declineButton.isEnabled)
+        #expect(button("Allow", in: view) == nil)
+
+        let allow = try #require(card.option(id: "allow"))
+        #expect(!store.offersUnreadableDecline(allow, on: card))
+        await store.tap(allow, on: card)
+        await store.tap(allow, on: card)
+        #expect(await client.answers.isEmpty)
+
+        let decline = try #require(card.option(id: "decline"))
+        #expect(store.offersUnreadableDecline(decline, on: card))
+        await store.tap(decline, on: card)
+        try #require(await WatchTestSupport.eventually { await client.answerCount() == 1 })
+        #expect(await client.answers.map(\.choice) == ["decline"])
+        #expect(await client.answers.map(\.id) == ["el_1"])
+        #expect(store.localState(id: card.id) == .answeredHere)
+    }
+
     private func loadedStore(_ client: ScriptedConsentClient, _ record: [String: Any]) async throws
         -> (ElicitationStore, ElicitationRecord) {
         await client.setList(ConsentFixture.list([record]))
@@ -571,12 +650,16 @@ struct ElicitationPresentationTests {
         #expect(ElicitationCardPresentation.expiryLine(expiresAtMs: 999_000, nowMs: 1_000_000) == "Expired")
     }
 
-    @Test func aLongPreviewIsTruncatedOnTheCard() {
-        let long = String(repeating: "a", count: ElicitationCardPresentation.previewExcerptLimit + 1)
-        let excerpt = ElicitationCardPresentation.previewExcerpt(long)
-        #expect(excerpt.truncated)
-        #expect(excerpt.text.count == ElicitationCardPresentation.previewExcerptLimit + 1)
-        #expect(ElicitationCardPresentation.previewExcerpt("short").truncated == false)
+    /// It's what a yes sends, so the whole text stands above the buttons, never a cut one with "Show all".
+    @MainActor @Test func aLongPreviewStandsWholeAboveTheButtons() throws {
+        let long = (1...200).map { "Line \($0) of the message." }.joined(separator: "\n")
+        var wire = ConsentFixture.record()
+        wire["preview"] = ["label": "Message", "text": long]
+        let view = ElicitationCardView(store: ElicitationStore(clients: [ScriptedConsentClient()]), record: try ElicitationRecord(wire: wire))
+        view.refreshContent()
+        func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(all) }
+        #expect(all(view).contains { ($0 as? UITextView)?.text == long || ($0 as? UILabel)?.text == long })
+        #expect(!all(view).contains { $0.accessibilityLabel == "Show all" })
     }
 }
 

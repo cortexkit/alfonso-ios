@@ -25,7 +25,7 @@ set -euo pipefail
 DEFAULT_COMMIT=9afe121d524c044965ab0442daac933d99edf010
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-SOURCE=${1:-"$ROOT/../../CortexKit-scratch/models.dev"}
+SOURCE=${1:-"$ROOT/../models.dev"}
 COMMIT=${2:-$DEFAULT_COMMIT}
 CATALOG="$ROOT/Alfonso/Resources/Assets.xcassets/ProviderLogos"
 
@@ -63,7 +63,7 @@ while IFS= read -r path; do
     fi
     set_dir="$CATALOG/provider-$id.imageset"
     mkdir -p "$set_dir"
-    git -C "$SOURCE" show "$COMMIT:$path" > "$set_dir/logo.svg"
+    git -C "$SOURCE" show "$COMMIT:$path" | python3 -B "$ROOT/scripts/fit-logo.py" > "$set_dir/logo.svg"
     cat > "$set_dir/Contents.json" <<'JSON'
 {
   "images" : [

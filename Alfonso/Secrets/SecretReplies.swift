@@ -59,6 +59,9 @@ struct SecretListEntry: Equatable, Sendable, Identifiable {
     var id: String { name }
     var hasGrants: Bool { !grants.isEmpty || !flowGrants.isEmpty }
 
+    /// Whether it's a password for a program on its computer, such as `sudo`. No other computer can use one.
+    var isForAProgram: Bool { kind == SecretModule.Kind.localProgram.rawValue }
+
     /// Whether the vault holds this row as readable. A corrupt row's grants
     /// cannot be used, and an approval of one will be refused.
     var isActive: Bool { state == "active" }

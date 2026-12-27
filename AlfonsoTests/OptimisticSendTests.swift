@@ -430,7 +430,8 @@ struct SendFailureScreenTests {
     }
 
     /// A connection that drops while waiting for the reply leaves the message on
-    /// screen, marked, and does not offer the words for a second send.
+    /// screen and does not offer the words for a second send. It goes out again
+    /// by itself under the same id, so it isn't marked as one that may be lost.
     @Test func adroppedReplyKeepsTheMessageAndDoesNotRestoreTheDraft() async throws {
         let outcome = try await sendFailing(with: FedFailure.disconnected)
         #expect(outcome.records == ["hello"], """
@@ -438,8 +439,8 @@ struct SendFailureScreenTests {
             resend that delivers the message twice
             """)
         #expect(outcome.draft.isEmpty, "the words were handed back for a second send")
-        #expect(outcome.problem == .uncertain)
-        #expect(outcome.rowShowsMark, "the message that may not have arrived was not marked")
+        #expect(outcome.held, "the message is not sent again")
+        #expect(outcome.problem != .uncertain && outcome.problem != .refused)
     }
 
     /// A message that never left stays on screen and waits for its next try,

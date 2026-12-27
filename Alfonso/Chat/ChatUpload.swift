@@ -10,8 +10,12 @@ struct ChatUploadRefusal: Error, Equatable, LocalizedError, Sendable {
     let code: String
     var routeHint: ManagementRouteHint? = nil
     var cause: String? = nil
+    /// The folder that a refusal names.
+    var path: String? = nil
     var placementRetry: ChatUpload.PlacementRetry? = nil
     var waitingForPlacementProvider = false
+    /// The project's folder isn't there any more. Nothing was uploaded.
+    var isFolderMissing: Bool { code == "destination_unsafe" && cause == "project_folder_missing" }
     var isFolderPermissionRefusal: Bool { code == "destination_unsafe" && cause == "not_permitted" }
 
     static var folderPermissionRefusal: Self { .init(code: "destination_unsafe", cause: "not_permitted") }
@@ -32,6 +36,8 @@ struct ChatUploadRefusal: Error, Equatable, LocalizedError, Sendable {
             return "\(computer) can't write to this project's folder. Check the folder permissions and privacy settings on that computer, then send again."
         case "destination_unsafe" where cause == "project_folder_changed":
             return "This chat's project folder changed during the upload. Edit the message and send it again to use the new folder."
+        case "destination_unsafe" where isFolderMissing:
+            return "This project's folder isn't there any more on \(computerName ?? "the computer"). Put it back, then send again."
         case "destination_unsafe": return "\(computer) cannot safely save this file."
         case "session_on_other_machine": return "This conversation is on another computer."
         case "upload_not_yours": return "\(computer) refused this upload because it belongs to another device."
@@ -457,11 +463,12 @@ struct ChatUpload {
         } catch {
             if let refusal = error.unwrappingUndispatched as? ChatUploadRefusal { throw refusal }
             if let code = error.managementCode {
-                var cause: String?
-                if case let .object(fields)? = error.managementDetail, case let .string(value)? = fields["cause"] {
-                    cause = value
+                var refusal = ChatUploadRefusal(code: code, routeHint: error.managementRouteHint)
+                if case let .object(fields)? = error.managementDetail {
+                    if case let .string(cause)? = fields["cause"] { refusal.cause = cause }
+                    if case let .string(path)? = fields["path"] { refusal.path = path }
                 }
-                throw ChatUploadRefusal(code: code, routeHint: error.managementRouteHint, cause: cause)
+                throw refusal
             }
             throw error
         }
@@ -472,7 +479,8 @@ struct ChatUpload {
         guard let object = try JSONSerialization.jsonObject(with: data) as? [String: Any] else { throw malformed() }
         if let code = object["code"] as? String {
             let detail = object["detail"] as? [String: Any]
-            throw ChatUploadRefusal(code: code, routeHint: ManagementRouteHint.decode(detail), cause: detail?["cause"] as? String)
+            throw ChatUploadRefusal(code: code, routeHint: ManagementRouteHint.decode(detail), cause: detail?["cause"] as? String,
+                                    path: detail?["path"] as? String)
         }
         return object["result"] as? [String: Any] ?? object
     }

@@ -4,10 +4,10 @@
 # folder first on PATH, so every command that sources it goes through here,
 # including `timeout 1500 xcodebuild`.
 #
-# Why: every agent and worker builds on this one machine, under one user. On
-# 27 Oct 2026, several builds at once with their simulators, plus 26 builds
-# still running from workers that had finished, pushed the load average past
-# 500 and slowed every other agent on it.
+# Why: several people and programs can build on one machine under one user.
+# One build with its simulator already fills most of the cores, so more than
+# two at once make each other slower than one after the other, and leave
+# nothing for whoever works at the machine.
 #
 # A slot is a folder holding its owner's process id. This script then replaces
 # itself with xcodebuild, keeping that id, so the id is the build's. The folder
@@ -187,10 +187,9 @@ destination_udid() {
 
 # A test run's simulator is usually claimed and booted before the run gets
 # here, so a run queued for a slot holds a booted simulator that does
-# nothing. On 28 Nov 2026 five queued runs did that on the shared machine and,
-# with the two running ones, pushed the load average past 600. The run's own
-# simulator is shut down while it waits; we boot it again once the run takes
-# a slot. Claims are exclusive, so nothing else uses that simulator.
+# nothing but still takes a good part of a core and several GB of memory. The
+# run's own simulator is shut down while it waits; we boot it again once the
+# run takes a slot. Claims are exclusive, so nothing else uses that simulator.
 # A caller whose simulator needs settings that a reboot undoes applies them
 # through ALFONSO_XCODEBUILD_AFTER_SLOT (see run_after_slot).
 rested_simulator=""
@@ -258,9 +257,9 @@ test_filters_name_suites() {
 #
 # Why: rest_queued_simulator shuts a waiting run's simulator down, and
 # we boot it again. A setting that lasts only while the simulator is
-# running is lost in that reboot. On 1 Dec 2026 run-suite.sh's software
-# keyboard phase disconnected the hardware keyboard, then waited here behind
-# two other builds, and every test in it found the keyboard connected again.
+# running is lost in that reboot: run-suite.sh's software keyboard phase
+# disconnects the hardware keyboard, and after a wait here every test in it
+# would find the keyboard connected again.
 # A command run at this point comes after the last shutdown this script makes,
 # so it can set up the simulator for the run. It runs without the
 # variable, so an xcodebuild it starts doesn't run it again.
@@ -287,8 +286,8 @@ run_after_slot() {
 #
 # Why: waiters look for a free slot every five seconds. Before tickets,
 # whichever looked first took it, so a run could wait behind runs that
-# arrived after it; with about ten workers sharing the two slots, a full
-# gate's last phase once waited over 30 minutes that way. A run started from a
+# arrived after it, and with many waiting runs one of them could wait for as
+# long as new ones kept coming. A run started from a
 # checkout whose copy of this script predates tickets doesn't queue, so it can
 # still go first.
 queue="$root/queue"
@@ -346,9 +345,7 @@ fi
 # Checked before waiting for a slot, so a misnamed suite costs no build.
 if is_test_run && ! test_filters_name_suites; then exit 1; fi
 # A build compiles on at most a third of the cores, so the two slots together
-# leave a third of the machine to the agents and modules that share it. On
-# 25 Nov 2026 two builds with their test runs pushed the load average past 100
-# on an 18-core machine. A caller that passes -jobs keeps its own value, and
+# leave a third of the machine to everything else that runs on it. A caller that passes -jobs keeps its own value, and
 # commands that build nothing (-version, -list) are left as they are.
 builds=0
 has_jobs=0

@@ -1,6 +1,6 @@
 import Foundation
 
-// What a card says. Every type here is the Rust type of the same or nearly the same name in vendor/phone-signed, with the
+// What a card says. Every type here is the type of the same or nearly the same name in the Rust crate phone-signed, with the
 // same members, and its comments there say more. Nothing here is worked out: it's read from the library's reply.
 //
 // A variant that can carry something comes as an object with one member, which is the form that Swift itself gives an
@@ -105,7 +105,9 @@ extension SignedCard {
         /// An hour from the request on.
         case hour(endsAtMs: Int64)
         case until(endsAtMs: Int64)
-        case untilRevoked, hourFromNow, whileInstalled
+        /// An hour from the signature on, only at the vault.
+        case hourFromNow
+        case untilRevoked, whileInstalled
     }
 
     public enum Reach: Decodable, Sendable, Equatable {
@@ -158,6 +160,8 @@ extension SignedCard {
         public let resource: Resource?
         /// Sets of actions first.
         public let abilities: [Ability]
+        /// A yes also lets the computer press the website's sign-in button after it has typed the saved login.
+        public let signsIn: Bool
         public let methods: [String]
     }
 
@@ -281,6 +285,8 @@ extension SignedCard {
 
     public struct Use: Decodable, Sendable, Equatable {
         public let wants: Wants
+        /// As for a permission's row.
+        public let signsIn: Bool
         public let asks: Asker
         /// A yes also covers every worker of the Fonso.
         public let workers: Bool

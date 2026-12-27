@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import Synchronization
 
 /// A computer this phone is paired with.
 ///
@@ -120,6 +121,128 @@ enum ComputerMachineIDs {
     }
 }
 
+/// The computers that have ended their pairing with this phone, by the
+/// computer's key.
+///
+/// A computer says it once, when it ends the session. From then on it closes
+/// each connection without a word, just as a stranger at its old address does.
+/// So that one goodbye is kept, also across a restart of the app, until a
+/// session with the computer is up again, or it is removed or paired anew.
+///
+/// The same goodbye also comes when the account removed this phone, so it
+/// counts only once the account has said that the phone is still in it.
+enum EndedPairings {
+    static let defaultsKey = "fed.computer.ended-pairings"
+    /// Every computer's client writes here from its own actor, and a write
+    /// replaces the whole record.
+    private static let writes = Mutex<Void>(())
+
+    /// The computers that are known to have ended the pairing.
+    static func computers(_ defaults: UserDefaults = StoresInUse.settings) -> Set<String> {
+        Set(load(defaults).filter(\.value).keys)
+    }
+
+    /// Whether the computer said goodbye and the account hasn't answered yet.
+    static func awaitsAccount(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) -> Bool {
+        load(defaults)[computerID] == false
+    }
+
+    static func saidGoodbye(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { if $0[computerID] == nil { $0[computerID] = false } }
+    }
+
+    /// The account has said that this phone is still in it. Returns whether
+    /// that made the pairing count as ended.
+    @discardableResult
+    static func confirm(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) -> Bool {
+        change(defaults) { if $0[computerID] != nil { $0[computerID] = true } }
+    }
+
+    /// Returns whether anything was known about the computer.
+    @discardableResult
+    static func forget(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) -> Bool {
+        change(defaults) { $0[computerID] = nil }
+    }
+
+    static func retain(only computerIDs: Set<String>, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { ended in ended = ended.filter { computerIDs.contains($0.key) } }
+    }
+
+    /// True for a pairing that is known to have ended, false for a goodbye
+    /// that the account hasn't been asked about yet.
+    private static func load(_ defaults: UserDefaults) -> [String: Bool] {
+        defaults.dictionary(forKey: defaultsKey) as? [String: Bool] ?? [:]
+    }
+
+    @discardableResult
+    private static func change(_ defaults: UserDefaults, _ edit: (inout [String: Bool]) -> Void) -> Bool {
+        writes.withLock { _ in
+            let before = load(defaults)
+            var ended = before
+            edit(&ended)
+            guard ended != before else { return false }
+            defaults.set(ended.isEmpty ? nil : ended, forKey: defaultsKey)
+            return true
+        }
+    }
+}
+
+/// The paired computers that the account has listed, by the computer's key. A computer that was paired by its code can
+/// belong to another account, so only one that was listed before can be missed.
+enum AccountListedComputers {
+    static let defaultsKey = "fed.computer.listed-in-account"
+    /// Every computer's client writes here from its own actor.
+    private static let writes = Mutex<Void>(())
+
+    static func contains(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) -> Bool {
+        load(defaults).contains(computerID)
+    }
+
+    static func add(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { $0.insert(computerID) }
+    }
+
+    static func retain(only computerIDs: Set<String>, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { $0.formIntersection(computerIDs) }
+    }
+
+    private static func load(_ defaults: UserDefaults) -> Set<String> {
+        Set(defaults.stringArray(forKey: defaultsKey) ?? [])
+    }
+
+    private static func change(_ defaults: UserDefaults, _ edit: (inout Set<String>) -> Void) {
+        writes.withLock { _ in
+            let before = load(defaults)
+            var listed = before
+            edit(&listed)
+            guard listed != before else { return }
+            defaults.set(listed.isEmpty ? nil : listed.sorted(), forKey: defaultsKey)
+        }
+    }
+}
+
+/// The words for a computer that has ended the pairing with this phone. A
+/// computer without a name is "The computer".
+enum EndedPairingWords {
+    /// In place of the connection state, where the line is about a Fonso or a connection.
+    static let state = "Unpaired"
+    /// The same in the computer's own row.
+    static let computerState = "Doesn't know this phone any more"
+
+    static func title(_ computer: String?) -> String {
+        "\(computer ?? "The computer") has ended the pairing with this phone"
+    }
+
+    /// The same about one or several computers.
+    static func title(_ computers: [String?]) -> String {
+        computers.count == 1 ? title(computers[0]) : "\(computers.count) computers have ended the pairing with this phone"
+    }
+
+    static func wayBack(_ computer: String?) -> String {
+        "\(title(computer)). To use it here again, pair it again."
+    }
+}
+
 /// The computers this phone is paired with, kept in the App Group's preferences.
 ///
 /// They are added through QR pairing or the account's typed-code flow. A save
@@ -187,9 +310,12 @@ enum PairedComputerList {
         guard let data = try? JSONEncoder().encode(computers) else { return }
         defaults.set(data, forKey: defaultsKey)
         ComputerMachineIDs.retain(only: Set(computers.map(\.id)))
+        EndedPairings.retain(only: Set(computers.map(\.id)))
+        AccountListedComputers.retain(only: Set(computers.map(\.id)))
         let senderKeys = PushSenderKeyStore.current
         for added in Set(computers.map(\.id)).subtracting(before.map(\.id)) {
             try? senderKeys.forgetEarlierPairing(ofComputer: added)
+            EndedPairings.forget(added)
         }
         // The computer that just left may be the last one that sealed to an
         // earlier key of this phone.
@@ -201,7 +327,8 @@ enum PairedComputerList {
 
     /// The first complete computer. Its client is the one screens fall back
     /// on where nothing names a computer (`AppEnvironment.managementClient`);
-    /// with none, the app runs on fixtures.
+    /// with none, the app has only fixtures to read, and shows the pairing
+    /// page instead of the home screen.
     static func primary(of computers: [PairedComputer]) -> PairedComputer? {
         computers.first(where: \.isComplete)
     }

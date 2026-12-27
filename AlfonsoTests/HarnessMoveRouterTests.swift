@@ -560,7 +560,7 @@ struct HarnessMoveRouterTests {
     }
 
     private func availableControl(id: String?, label: String?) async -> UIControl? {
-        _ = await WatchTestSupport.eventually {
+        _ = await WatchTestSupport.eventually(seconds: 5) {
             self.window.layoutIfNeeded()
             self.sheet?.layoutIfNeeded()
             if let sheet = self.sheet, let picker = AgentDetailsTestPage.first(HeadModelPickerView.self, in: sheet) {

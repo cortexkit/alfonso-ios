@@ -199,15 +199,12 @@ struct ConsentCardExplanationTests {
         let previewStart = try #require(card.range(of: "private func previewSection")?.lowerBound)
         let previewEnd = try #require(card.range(of: "private func dryRunSection")?.lowerBound)
         let preview = String(card[previewStart..<previewEnd])
-        #expect(preview.contains("ApprovalUI.selectable(previewExpanded ? preview.text : excerpt.text)"))
-        #expect(preview.contains("ElicitationCardPresentation.previewExcerpt(preview.text)"))
-        #expect(preview.contains("if excerpt.truncated"))
+        #expect(preview.contains("ApprovalUI.selectable(preview.text)"))
         let structured = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationStructuredSections.swift"), encoding: .utf8)
         #expect(card.contains("ApprovalHorizontalSource(code.text)") && structured.contains(".monospacedSystemFont(ofSize: 13, weight: .regular)"), "source stays monospaced")
         let block = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ElicitationAuthorTextBlock.swift"), encoding: .utf8)
         #expect(block.contains("ApprovalUI.block(block.label, [ApprovalUI.selectable(block.text)])"))
         #expect(!block.contains("lineLimit"))
         #expect(!block.contains("DisclosureGroup"))
-        #expect(!block.contains("previewExcerpt"))
     }
 }

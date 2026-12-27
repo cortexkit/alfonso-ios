@@ -13,7 +13,7 @@ struct SessionRouteTests {
         let client = RouteComputer(session: session, lookup: Self.row(runner: "broca", session: session))
         let clock = ReadTestClock()
         let registry = SessionRouteRegistry()
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: registry,
             fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
@@ -188,7 +188,7 @@ struct SessionRouteTests {
         let registry = SessionRouteRegistry()
         let client = RouteComputer(session: "s", lookup: nil)
         registry.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: "s", route: .occipital), computerID: client.computerID)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         await outbox.start(persistence: persistence) { session, computer in
             SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session,
@@ -550,7 +550,7 @@ extension SessionRouteTests {
         let directory = Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SentMessageStore(directory: directory)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let record = SentMessage(text: "a confirming lookup must not cancel this send")
         let (deliveries, receipt) = AsyncStream<String>.makeStream(bufferingPolicy: .bufferingNewest(1))
@@ -599,7 +599,7 @@ extension SessionRouteTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let coordinator = HomeShellLiveCoordinator(
             client: client, boardSnapshots: BoardSnapshotStore(directory: directory),
-            outbox: MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh()), fleetCache: nil, now: clock.now)
+            outbox: MessageOutbox(), fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         coordinator.attach(to: home)
         // A chat is read only while its page stands in a window.
@@ -692,7 +692,7 @@ extension SessionRouteTests {
         let lifetime = SessionRouteLifetime()
         let sender = SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: .occipital, lifetime: lifetime, harness: "opencode")
         let store = SentMessageStore(directory: directory)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3_600))
+        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
         defer { outbox.stop() }
         let record = SentMessage(text: "routed send")
         await store.append(record, forSession: "s")
@@ -715,7 +715,7 @@ extension SessionRouteTests {
             await persistence.save(.init(
                 recordID: id, session: "s", text: "restored", createdAt: Date(), attachments: [],
                 phase: .pending, problem: nil, mayHaveArrived: false, computer: client.computerID), attachments: [])
-            let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3_600))
+            let outbox = MessageOutbox(retryInterval: .seconds(3_600))
             defer { outbox.stop() }
             await outbox.start(persistence: persistence) { session, computer in
                 SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session,
@@ -742,7 +742,7 @@ extension SessionRouteTests {
             defer { try? FileManager.default.removeItem(at: directory) }
             let registry = SessionRouteRegistry()
             let client = RouteComputer(session: "s", lookup: nil)
-            let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3_600))
+            let outbox = MessageOutbox(retryInterval: .seconds(3_600))
             let store = SentMessageStore(directory: directory.appendingPathComponent("sent"))
             let id = UUID().uuidString
             let inbox = directory.appendingPathComponent("inbox")
@@ -803,7 +803,7 @@ extension SessionRouteTests {
         let client = RouteComputer(session: "unused", lookup: Self.row(runner: "broca"), agents: agents)
         let registry = SessionRouteRegistry()
         let coordinator = HomeShellLiveCoordinator(
-            client: client, outbox: MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh()),
+            client: client, outbox: MessageOutbox(),
             routeRegistry: registry, fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -896,7 +896,7 @@ extension SessionRouteTests {
     @Test func aWaitingOutboxEntryImmediatelyReverifiesAResolvedAgentsRoute() async throws {
         let agents = Dictionary(uniqueKeysWithValues: (0..<8).map { ("agent_\($0)", "outbox_\($0)_\(UUID().uuidString)") })
         let client = RouteComputer(session: "unused", lookup: Self.row(runner: "broca"), agents: agents)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3_600))
+        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
         let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: SessionRouteRegistry(), fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -952,7 +952,7 @@ extension SessionRouteTests {
         await client.holdNextLookup()
         let registry = SessionRouteRegistry()
         let publisher = ShareTargetsPublisher(root: directory)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let coordinator = HomeShellLiveCoordinator(client: client,
             boardSnapshots: BoardSnapshotStore(directory: directory.appendingPathComponent("boards")),
@@ -1450,7 +1450,7 @@ extension SessionRouteTests {
         let session = "ses_00000000000000000000000002"
         let client = RouteComputer(session: session, lookup: Self.row(runner: "thalamus-harness", session: session))
         let registry = SessionRouteRegistry()
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3_600))
+        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
         let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: registry, fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -1482,7 +1482,7 @@ extension SessionRouteTests {
     func aNotFoundWithoutARunnerHintStaysRefusedOnEitherRoute(route: SessionRoute) async throws {
         let client = RouteComputer(session: "s", lookup: nil)
         await client.setSendRefusal(Data(#"{"code":"not_found","message":"not here"}"#.utf8))
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let directory = Self.directory()
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -1882,7 +1882,7 @@ private struct HomeWithChats {
         let client = HomeChatsComputer(sessions: sessions)
         let clock = ReadTestClock()
         let coordinator = HomeShellLiveCoordinator(
-            client: client, outbox: MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh()),
+            client: client, outbox: MessageOutbox(),
             routeRegistry: SessionRouteRegistry(), fleetCache: nil, now: clock.now)
         let controller = HomeViewController(pageProvider: coordinator)
         coordinator.attach(to: controller)

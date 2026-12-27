@@ -57,6 +57,20 @@ enum QuotasPresentation {
         return order.map { ProviderGroup(provider: $0, entries: byProvider[$0] ?? []) }
     }
 
+    /// Why an account has no reading. A class that this build doesn't know says only that there is none.
+    static func noReading(_ errorClass: String) -> String {
+        let reason: String? = switch errorClass {
+        case "credential_unusable": "The sign-in or key can't be used."
+        case "credential_rejected": "The provider refused the sign-in or key."
+        case "local_source_unavailable": "The program on the computer that it comes from can't be read."
+        case "upstream_failed": "The provider or the Credential Vault can't be reached right now."
+        case "decode_failed": "The provider answered in a way that Usage Limits doesn't understand."
+        case "internal_error": "Usage Limits has a fault."
+        default: nil
+        }
+        return ["No reading.", reason].compactMap(\.self).joined(separator: " ")
+    }
+
     private static let hiddenErrorClasses: Set<String> = ["credential_absent", "no_quota_reported"]
 
     static func shows(_ entry: QuotaEntry) -> Bool {
@@ -295,14 +309,18 @@ enum QuotasPresentation {
     }
 
     /// Why a refresh fails, in words: `upstream_failed` reads "the provider
-    /// isn't answering".
+    /// isn't answering". A reason that this build doesn't know is left out.
     static func staleReason(_ reason: String?) -> String? {
         switch reason {
         case nil: nil
         case "upstream_failed": "the provider isn't answering"
         case "auth_failed", "credential_rejected": "the sign-in was refused"
         case "rate_limited": "the provider is limiting reads"
-        case let other?: other.replacingOccurrences(of: "_", with: " ")
+        case "credential_unusable": "the sign-in or key can't be used"
+        case "local_source_unavailable": "the program it comes from can't be read"
+        case "decode_failed": "the provider's answer can't be read"
+        case "internal_error": "Usage Limits has a fault"
+        default: nil
         }
     }
 

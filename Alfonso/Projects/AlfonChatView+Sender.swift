@@ -54,9 +54,8 @@ actor LiveAlfonChatSender: AlfonChatSender {
     let route: SessionRoute?
     let harness: String?
     /// Whether this sender already has a message on its way to the agent.
-    /// Checked here rather than only in the composer, because this is where a
-    /// second copy would be sent: a computer running an older version ignores
-    /// the message id and can't recognise a repeat.
+    /// Checked at dispatch, not just in the composer, to keep sends through
+    /// this sender from running concurrently.
     private var isSending = false
 
     init(client: any ManagementClient, session: String, route: SessionRoute? = nil, harness: String? = nil) {
@@ -113,19 +112,17 @@ actor LiveAlfonChatSender: AlfonChatSender {
             throw ManagementCallError(message: "an empty message is not sendable")
         }
         guard isSending == false else {
-            // A second send while the first is in flight can deliver the same
-            // words twice: a computer running an older version can't tell the
-            // repeat from a new message. Marked as never sent, because it
-            // wasn't: a later try may send it.
+            // Two sends with different ids are distinct even if their words
+            // match. Reject the concurrent send before it reaches the computer.
             throw UndispatchedCallError(
                 ManagementCallError(message: "a message is already being sent"))
         }
         isSending = true
         defer { isSending = false }
-        guard let route else { throw UndispatchedCallError(SessionRoutePending()) }
+        guard route != nil else { throw UndispatchedCallError(SessionRoutePending()) }
         return try await client.enqueueUserMessage(
             session: session, text: message, attachments: attachments,
-            clientMessageID: clientMessageID, route: route, harness: harness)
+            clientMessageID: clientMessageID, harness: harness)
     }
 }
 

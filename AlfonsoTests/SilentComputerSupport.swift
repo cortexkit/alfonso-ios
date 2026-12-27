@@ -153,7 +153,7 @@ actor ReadTestComputer: ModuleRoutingClient {
 
 @MainActor func readTestProgress(_ label: String = "controlled tasks did not make progress",
                                 _ condition: @MainActor () async -> Bool) async throws {
-    let deadline = ContinuousClock.now.advanced(by: .seconds(5))
+    let deadline = ContinuousClock.now.advanced(by: .seconds(60)) // the machines of the full check are slow
     var turn = 0
     while ContinuousClock.now < deadline {
         if await condition() { return }

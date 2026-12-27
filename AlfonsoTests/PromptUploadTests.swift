@@ -281,33 +281,27 @@ extension PromptUploadTests {
         #expect(enqueues.count == 2 && enqueues[0].params != enqueues[1].params)
     }
 
-    @Test(arguments: [false, true]) func uncertainPromptSendRetriesOnlyWithRepeatEvidenceAndTheSameId(_ supportsRepeats: Bool) async throws {
+    @Test func aPromptSendThatLosesItsAnswerRetriesWithTheSameIdAndParts() async throws {
         let root = try PromptSamples.scratch()
         defer { try? FileManager.default.removeItem(at: root) }
         let host = PromptHost()
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        if supportsRepeats { await evidence.note(receiptShowsRepeats: true, session: "s", computer: host.computerID, route: .occipital) }
         let journal = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
         let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let sender = PromptSender(send: .init(client: host, store: journal, sentStore: sent, dedupeEvidence: evidence))
+        let sender = PromptSender(send: .init(client: host, store: journal, sentStore: sent))
         let sleeper = HeldSleep()
-        let outbox = MessageOutbox(uploadStore: journal, dedupeEvidence: evidence, retryInterval: .seconds(60), sleep: { await sleeper.sleep($0) })
+        let outbox = MessageOutbox(uploadStore: journal, retryInterval: .seconds(60), sleep: { await sleeper.sleep($0) })
         defer { outbox.stop() }
         let record = SentMessage(text: "Look")
         await sent.append(record, forSession: "s")
         await host.disconnectOnce()
         outbox.enqueue(record: record, session: "s", computer: host.computerID,
             attachments: [.init(mime: "image/jpeg", filename: "photo.jpg", data: Data([1]))], sender: sender, store: sent, route: .occipital)
-        if supportsRepeats {
-            #expect(await eventually { await sleeper.waiting(for: .seconds(60)) == 1 })
-            #expect(outbox.routeNeeds.first?.waiting == true)
-        } else {
-            #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
-        }
+        try #require(await eventually { await sleeper.waiting(for: .seconds(60)) == 1 })
+        #expect(outbox.routeNeeds.first?.waiting == true)
         outbox.retryAllNow()
-        if supportsRepeats { #expect(await eventually { await sent.messages(forSession: "s").first?.deliveredAt != nil }) }
+        #expect(await eventually { await sent.messages(forSession: "s").first?.deliveredAt != nil })
         let enqueues = await host.calls.filter { $0.method == "session.enqueue_user_message" }
-        #expect(enqueues.count == (supportsRepeats ? 2 : 1))
+        try #require(enqueues.count == 2)
         #expect(enqueues.allSatisfy { $0.params == enqueues[0].params })
     }
 

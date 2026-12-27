@@ -7,7 +7,7 @@ extension RecoveryPasskeyPhoneCard {
         guard let body = card["vaultRecoveryPasskey"] as? [String: Any], Set(body.keys) == ["statement_b64url"],
               let encoded = body["statement_b64url"] as? String,
               let statement = try? RecoveryPasskeyPhoneStatement(base64URL: encoded),
-              (try? ManifestBindingReading.integer(card, "expiresAtMs")) == statement.expiresAtMillis else { return nil }
+              (try? StatementReading.integer(card, "expiresAtMs")) == statement.expiresAtMillis else { return nil }
         return statement
     }
 

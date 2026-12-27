@@ -183,7 +183,7 @@ def rust_toolchain(source):
 def name_a_license(package):
     """Give the app's own crates in this copy a license, because cargo-about stops at a crate without one.
 
-    The app is private and its crates name none. What is written here never
+    The app's own crates name none. What is written here never
     reaches the list: the shared program leaves out the crates of the workspace
     itself, and names only the work of others in them.
     """

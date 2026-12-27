@@ -58,16 +58,20 @@ final class SessionStop {
     }
 
     var offered: Bool {
-        route == .occipital && interrupt && !refused && hasStoppableRun
+        route == .occipital && interrupt && !refused && Self.canStop(lastRun)
             && lastRun?.runID != nil && lastRun?.runID != acknowledgedRunID
     }
 
-    /// A paused run can be stopped while it waits on a held tool call or on its
-    /// runner restarting. A pause for an account's limit offers no Stop: the
-    /// reply goes on by itself when the account frees up.
-    private var hasStoppableRun: Bool {
-        lastRun?.state == "active"
-            || (lastRun?.state == "paused" && ["tool_held", "restart"].contains(lastRun?.reason ?? ""))
+    /// A paused reply keeps the model and account it began with, and the chat
+    /// takes no other work meanwhile. Someone who would rather go on with
+    /// another model than wait can only stop it, so every known pause offers
+    /// Stop.
+    private static let stoppablePauses: Set<String> = [
+        "tool_held", "restart", "auth_required", "spend_limit", "account_limit", "concurrency_full",
+    ]
+
+    static func canStop(_ run: TranscriptLastRun?) -> Bool {
+        run?.state == "active" || (run?.state == "paused" && stoppablePauses.contains(run?.reason ?? ""))
     }
 
     func open() {
@@ -196,7 +200,7 @@ final class SessionStop {
                     ])
                     let reply = try JSONDecoder().decode(StopReply.self, from: data)
                     if ["stopped", "not_active"].contains(reply.state),
-                       lastRun?.runID == runID, hasStoppableRun {
+                       lastRun?.runID == runID, Self.canStop(lastRun) {
                         acknowledgedRunID = runID
                     }
                     return

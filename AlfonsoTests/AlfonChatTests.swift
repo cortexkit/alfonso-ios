@@ -38,7 +38,7 @@ struct AlfonChatTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("core-sender-precedence-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SentMessageStore(directory: directory.appendingPathComponent("sent"))
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         var factoryRequests: [String?] = []
         await outbox.start(persistence: OutboxPersistence(directory: directory.appendingPathComponent("outbox"))) { session, computer in
@@ -142,31 +142,12 @@ struct AlfonChatTests {
         #expect(await client.calls.first?.clientMessageID == "rec-1")
     }
 
-    /// A receipt with a `duplicate` field shows that the conversation's
-    /// computer keeps message ids, so `MessageDedupeEvidence` records the
-    /// conversation as one whose dropped messages may be resent. A receipt
-    /// without the field doesn't, and a send that carried no id records
-    /// nothing at all.
-    @Test func aReceiptCarryingDuplicateConfirmsItsConversation() async throws {
-        let evidence = MessageDedupeEvidenceTests.fresh()
+    @Test func aDirectSendCanOmitTheMessageId() async throws {
         let current = RecordingChatClient(reply: ["ok": true, "duplicate": false])
-        _ = try await occipitalTestSender(current).enqueueUserMessage(
-            session: "ses_current", text: "hello", clientMessageID: "rec-1",
-            dedupeEvidence: evidence, harness: "opencode")
-        #expect(await evidence.confirms(session: "ses_current", computer: nil))
-
-        let older = RecordingChatClient(reply: ["ok": true, "effectId": "eff_1"])
-        _ = try await occipitalTestSender(older).enqueueUserMessage(
-            session: "ses_older", text: "hello", clientMessageID: "rec-2",
-            dedupeEvidence: evidence, harness: "opencode")
-        let olderConfirmed = await evidence.confirms(session: "ses_older", computer: nil)
-        #expect(!olderConfirmed)
-
-        _ = try await occipitalTestSender(current).enqueueUserMessage(
-            session: "ses_without_id", text: "hello", dedupeEvidence: evidence, harness: "opencode")
-        let withoutIDConfirmed = await evidence.confirms(session: "ses_without_id", computer: nil)
-        #expect(!withoutIDConfirmed, "a send without an id was taken as evidence")
-        #expect(await current.calls.last?.clientMessageID == nil)
+        #expect(try await occipitalTestSender(current).enqueueUserMessage(
+            session: "ses_without_id", text: "hello", harness: "opencode") == .delivered)
+        let call = try #require(await current.calls.first)
+        #expect(call.clientMessageID == nil)
     }
 
     /// Sending is offered only when the daemon's per-device catalog carries the

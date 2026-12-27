@@ -69,7 +69,7 @@ struct ChatNotReadableTests {
         fixture.window.rootViewController = nil
         fixture.chat.list.close(keeping: false)
 
-        fixture.computer.refuse(try RefusalSample("01-page").code)
+        fixture.computer.refuse(try RefusalSample("05-chat-read").code)
         await ChatListReader.catchUp(
             client: fixture.computer, session: fixture.session, harness: fixture.harness, copies: fixture.copies)
         #expect(await WatchTestSupport.eventually { await !fixture.copies.has(fixture.key) })
@@ -158,7 +158,7 @@ private struct RefusalSample: Decodable {
 
     init(_ name: String) throws {
         let directory = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/phone-reader-chat-not-readable-v1")
+            .appendingPathComponent("Fixtures/phone-reader-chat-not-readable-v2")
         self = try JSONDecoder().decode(Self.self, from: Data(contentsOf: directory.appendingPathComponent(name + ".json")))
     }
 
@@ -251,7 +251,7 @@ private final class Fixture {
 
     /// Asks the question that is answered with the refusal.
     func meets(_ refusal: Refusal) async throws {
-        let chatRefusal = try RefusalSample("01-page").code
+        let chatRefusal = try RefusalSample("05-chat-read").code
         switch refusal {
         case .chat:
             computer.refuse(chatRefusal)

@@ -11,6 +11,10 @@ final class AccountDeletionRequestFlow {
         /// The code proved an address whose account other ways open, so it
         /// can't prove that account. The person can prove it with one of them.
         case addressHasAccount(PhoneLogin.AddressHasAccount)
+        /// The account has no address to send a code to, as after a sign-in
+        /// with Apple that shared none. The person proves it with the way
+        /// they sign in.
+        case chooseWay
     }
 
     /// Settings offers the request only in Debug builds until the account
@@ -25,6 +29,7 @@ final class AccountDeletionRequestFlow {
         #endif
     }
 
+    /// Empty for an account without an address.
     let email: String
     private let accountID: String
     private let client: AccountClient
@@ -64,6 +69,11 @@ final class AccountDeletionRequestFlow {
 
     func begin() async {
         guard canBegin else { return }
+        guard !email.isEmpty else {
+            failureSentence = nil
+            step = .chooseWay
+            return
+        }
         isWorking = true
         defer { isWorking = false }
         failureSentence = nil
@@ -100,9 +110,13 @@ final class AccountDeletionRequestFlow {
         }
     }
 
-    /// Gives the proof with one of the ways the refusal named.
+    private var takesAnotherWay: Bool {
+        if case .addressHasAccount = step { true } else { step == .chooseWay }
+    }
+
+    /// Gives the proof with one of the ways the page shows.
     func prove(with prompt: LoginProviderPrompt) async {
-        guard case .addressHasAccount = step, !isWorking, !Task.isCancelled else { return }
+        guard takesAnotherWay, !isWorking, !Task.isCancelled else { return }
         isWorking = true
         provider = prompt.method
         defer {
@@ -174,6 +188,10 @@ final class AccountDeletionRequestFlow {
                 // Another code would only be refused again.
                 if let knownWays {
                     step = .addressHasAccount(knownWays)
+                    return
+                }
+                guard !email.isEmpty else {
+                    step = .chooseWay
                     return
                 }
                 do {

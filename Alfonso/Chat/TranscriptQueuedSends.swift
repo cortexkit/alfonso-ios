@@ -22,13 +22,63 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
     /// A damaged explanation must not discard the acceptance receipt or
     /// the other messages on the same watch notice.
     struct Wait: Decodable, Equatable, Sendable {
-        /// What the runner waits for, where this app has words for it.
-        enum Reason: String { case restart = "runner_restart", vault = "credential_vault_unavailable" }
+        /// What the message waits for, where this app has words for it.
+        enum Reason: String {
+            case restart = "runner_restart", vault = "credential_vault_unavailable", asleep = "agent_asleep"
+            /// Chat Views holds the message as long as these three last.
+            case restoring = "session_restoring", paused = "run_paused", locked = "key_unavailable"
+
+            /// Who can end the wait: the runner, the person, or either by its cause.
+            fileprivate var parties: Set<String> {
+                switch self {
+                case .restart, .vault: ["runner"]
+                case .asleep, .locked: ["person"]
+                case .restoring, .paused: ["person", "runner"]
+                }
+            }
+        }
+
+        private enum CodingKeys: String, CodingKey { case cause, path }
+
         let reason: Reason?
+        /// The runner's own reason for the wait, and the folder it names.
+        let cause: String?
+        let path: String?
 
         init(from decoder: Decoder) throws {
             let wait = try? TranscriptLastRun.Awaits(from: decoder)
-            reason = wait?.party == "runner" ? wait?.reason.flatMap(Reason.init) : nil
+            let named = wait?.reason.flatMap(Reason.init)
+            reason = named?.parties.contains(wait?.party ?? "") == true ? named : nil
+            let fields = try? decoder.container(keyedBy: CodingKeys.self)
+            cause = try? fields?.decodeIfPresent(String.self, forKey: .cause)
+            path = try? fields?.decodeIfPresent(String.self, forKey: .path)
+        }
+
+        /// Nil for a wait that this app has no words for.
+        func sentence(agentName: String, computerName: String?) -> String? {
+            func goesOut(_ code: String) -> String { "Your message goes out when \(RunnerRefusal.end(of: code))." }
+            switch reason {
+            case .restart: return "The runner is restarting. Your message will start when it’s ready."
+            case .vault:
+                return "The \(TranscriptQueuedSends.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back."
+            case .asleep: return "This waits until \(agentName) wakes up."
+            case .restoring:
+                return ChatRestoring(reason: cause, path: path).sentence(computerName: computerName) + " " + goesOut(ChatRestoring.code)
+            case .paused: return RunnerRefusal.pause(cause, of: agentName) + " " + goesOut(RunnerRefusal.pausedCode)
+            case .locked:
+                return "The \(TranscriptQueuedSends.vault(of: computerName)) is locked or still starting. " + goesOut(RunnerRefusal.vaultCause)
+            case nil: return nil
+            }
+        }
+    }
+
+    /// Why its runner refused it, where this app has words for that.
+    fileprivate func refusal(computerName: String?) -> String? {
+        switch runnerCode {
+        case ModelListProblem.code: ModelListProblem(cause: cause)?.unsent(computerName: computerName)
+        case ChatRestoring.code: ChatRestoring(reason: cause).sentence(computerName: computerName)
+        case ChatLoadProblem.notBackedUpCode: ChatLoadProblem.notBackedUp.sentence(computerName: computerName)
+        default: UnusableModel(runnerCode: runnerCode)?.sentence(computerName: computerName)
         }
     }
 
@@ -78,15 +128,10 @@ struct TranscriptQueuedSends: Equatable, Sendable {
         case "queued":
             // The same receipt stays queued after the wait. Only the latest
             // reply can say whether the runner is still waiting.
-            switch entry.awaits?.reason {
-            case .restart:
-                return .init(text: "The runner is restarting. Your message will start when it’s ready.",
-                             canSendAgain: false, stillGoes: true)
-            case .vault:
-                return .init(text: "The \(Self.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back.",
-                             canSendAgain: false, stillGoes: true)
-            case nil: return entry.held == nil ? nil : .sending
+            guard let wait = entry.awaits?.sentence(agentName: agentName, computerName: computerName) else {
+                return entry.held == nil ? nil : .sending
             }
+            return .init(text: wait, canSendAgain: false, stillGoes: true)
         case "unknown": return .init(text: "May not have arrived", canSendAgain: false)
         case "unsent":
             if let problem = entry.hostRefusal { return .hostRefused(problem) }
@@ -94,9 +139,8 @@ struct TranscriptQueuedSends: Equatable, Sendable {
                 return .init(text: "\(problem.title)\n\(problem.explanation)", canSendAgain: false, problem: problem,
                              stillGoes: true)
             }
-            let modelList = entry.runnerCode == ModelListProblem.code ? ModelListProblem(cause: entry.cause) : nil
             let reason = entry.cause == SendProblem.folderMissingCause ? entry.cause : entry.reason
-            return .unsent(reason: reason, modelList: modelList, agentName: agentName, computerName: computerName,
+            return .unsent(reason: reason, refusal: entry.refusal(computerName: computerName), agentName: agentName, computerName: computerName,
                            canSendAgain: !retried.contains(id))
         default: return nil
         }
@@ -132,15 +176,16 @@ struct HeldSendPresentation: Equatable {
     static let takingBack = Self(text: "Taking it back…", canSendAgain: false, stillGoes: true)
 
     static func unsent(
-        reason: String?, modelList: ModelListProblem?, agentName: String, computerName: String?, canSendAgain: Bool
+        reason: String?, refusal: String?, agentName: String, computerName: String?, canSendAgain: Bool
     ) -> Self {
         let title = SendProblem.notDelivered(since: .distantPast, agentName: agentName).title
         let explanation = switch reason {
+        case "session_moving": "\(agentName) was moving, so this wasn't sent."
         case "runner_unavailable": "\(agentName) was restarting and didn't come back in time."
         case SendProblem.folderMissingCause:
             "This chat's folder on \(computerName ?? "the computer") isn't there any more. Put it back, then send again."
         case "credential_vault_unavailable": "The \(TranscriptQueuedSends.vault(of: computerName)) couldn't be reached in time."
-        default: modelList?.unsent(computerName: computerName)
+        default: refusal
         }
         return .init(text: explanation.map { "\(title)\n\($0)" } ?? title, canSendAgain: canSendAgain, isUnsent: true)
     }

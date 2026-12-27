@@ -55,7 +55,7 @@ final class ComputersController: MenuScrollPage {
         let dot: MenuBox = switch status.state {
         case .checking: .dot(9, color: PaperPalette.inkFaint, ring: 1.5)
         case .answering: .dot(9, color: PaperPalette.inkFaint)
-        case .notAnswering, .unconfirmed: .dot(9, color: PaperPalette.amber)
+        case .notAnswering, .unconfirmed, .unpaired: .dot(9, color: PaperPalette.amber)
         }
         let arrow = MenuBox.icon("chevron.right", size: 13, weight: .semibold)
         let textWidth = width - 32 - 9 - 36 - arrow.size.width

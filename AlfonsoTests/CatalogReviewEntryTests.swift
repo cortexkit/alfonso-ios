@@ -28,11 +28,12 @@ import UIKit
             defer { visit.leave() }
             let page = try await visit.openPackage(fixture.title)
             let title = appearance.updates ? Self.update : Self.install
-            let button = try await visit.button(title, in: page)
+            _ = try await visit.button(title, in: page)
             #expect(visit.control(appearance.updates ? Self.install : Self.update, in: page) == nil)
             #expect(await fixture.a.reviewEvents.isEmpty, "Browsing or drawing must not prepare anything")
             try visit.capture("package-\(appearance.rawValue)")
-            try visit.tap(button)
+            // The page may have drawn the button anew since.
+            try visit.tap(try await visit.button(title, in: page))
 
             let sheet = try await visit.sheet(showing: "Cancel")
             #expect(visit.text(in: sheet).contains("Checking this package and what it needs…"))

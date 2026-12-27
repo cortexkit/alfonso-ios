@@ -121,7 +121,9 @@ import UIKit
                 try setDirectory(true, in: list)
                 try #require(await completed.waitUntilHeld())
                 completed.release()
-                try #require(await ready(host, list) { visit.directoryEntry(0) != nil })
+                try #require(await ready(host, list) {
+                    visit.directoryEntry(0) != nil && hasDirectoryEntry(in: list)
+                })
                 let entryButton = try revealButton(in: list, prefix: "Open Notes,")
                 try capture("a4-plugins-directory", host: host)
                 entryButton.sendActions(for: .touchUpInside)
@@ -138,7 +140,9 @@ import UIKit
                 #expect(visit.directoryState == .off && visit.selection == nil)
 
                 try setDirectory(true, in: list)
-                try #require(await ready(host, list) { visit.directoryEntry(0) != nil })
+                try #require(await ready(host, list) {
+                    visit.directoryEntry(0) != nil && hasDirectoryEntry(in: list)
+                })
                 try revealButton(in: list, prefix: "Open Notes,").sendActions(for: .touchUpInside)
                 _ = try await shown(CatalogDirectoryPage.self, host: host)
                 await profile.setRead(profileReply(1))
@@ -501,7 +505,7 @@ private enum CatalogViewport: String, Sendable {
     }
 
     func ready(_ host: Host, _ page: UIViewController, when condition: @escaping @MainActor () -> Bool = { true }) async -> Bool {
-        await WatchTestSupport.eventually(seconds: 5) {
+        await WatchTestSupport.eventually {
             host.window.layoutIfNeeded()
             return host.router.navigation.topViewController === page && page.viewIfLoaded?.window === host.window
                 && host.router.navigation.transitionCoordinator == nil && condition()
@@ -509,7 +513,7 @@ private enum CatalogViewport: String, Sendable {
     }
 
     func shown<T: UIViewController>(_ type: T.Type, host: Host) async throws -> T {
-        try #require(await WatchTestSupport.eventually(seconds: 5) { host.router.navigation.topViewController is T })
+        try #require(await WatchTestSupport.eventually { host.router.navigation.topViewController is T })
         let page = try #require(host.router.navigation.topViewController as? T)
         try #require(await ready(host, page))
         return page
@@ -657,7 +661,7 @@ private enum CatalogViewport: String, Sendable {
         }
     }
 
-    func reveal<T: UIView>(in view: UIScrollView, find: () -> T?) throws -> T {
+    func reveal<T: UIView>(in view: UIScrollView, sourceLocation: SourceLocation = #_sourceLocation, find: () -> T?) throws -> T {
         view.layoutIfNeeded()
         if let visible = find(), canTap(visible) { return visible }
         for offset in offsets(in: view) {
@@ -667,7 +671,11 @@ private enum CatalogViewport: String, Sendable {
             scroll(view, to: min(bottom(of: view), max(top(of: view), rect.midY - view.bounds.height / 2)))
             if let mounted = find(), canTap(mounted) { return mounted }
         }
-        return try #require(nil as T?, "No tappable control was found across the scroll range")
+        let shown = view.subviews.compactMap(\.accessibilityLabel).prefix(12).joined(separator: " | ")
+        return try #require(nil as T?, """
+        No tappable control was found across the scroll range: found \(String(describing: find())) in \(view.bounds), \
+        content \(view.contentSize), \(shown)
+        """, sourceLocation: sourceLocation)
     }
 
     func scrollToEnd(_ page: MenuScrollPage) {

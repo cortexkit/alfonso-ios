@@ -25,7 +25,7 @@ struct UnconfirmedComputerTests {
     }
 
     private func proofRead(_ manager: FedManagementClient, times: Int = 1) async -> Bool {
-        await WatchTestSupport.eventually(seconds: 5) { await manager.ownProofReadsCompletedForTesting == times }
+        await WatchTestSupport.eventually { await manager.ownProofReadsCompletedForTesting == times }
     }
 
     // MARK: Detecting whether the computer has confirmed the app
@@ -125,7 +125,7 @@ struct UnconfirmedComputerTests {
 
         await coordinator.pollOnce()
         // The proof's answer can arrive after the poll. Home follows it without another poll.
-        #expect(await WatchTestSupport.eventually(seconds: 5) {
+        #expect(await WatchTestSupport.eventually {
             controller.emptyState == .unconfirmed(computers: ["studio"])
         })
         #expect(manager.reachabilitySnapshot.state == .ready)

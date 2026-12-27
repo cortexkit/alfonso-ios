@@ -11,14 +11,15 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 base64 = "0.22"
-phone-signed = { path = "../vendor/phone-signed" }
+phone-signed = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true, features = ["raw_value"] }
 
 [dev-dependencies]
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
+# Has the recorded cards of the shared reader.
+phone-signed-fakes = { workspace = true }
 
-# Not the workspace's lints: those forbid unsafe code, and a C interface can't do without.
 [lints.rust]
 missing_docs = "warn"
 unsafe_op_in_unsafe_fn = "deny"

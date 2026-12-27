@@ -548,7 +548,7 @@ struct ConfigurationTabsTests {
             !($0 is UIButton) && $0.accessibilityLabel == group.title
         })
         open.sendActions(for: .touchUpInside)
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             hosted.navigation.topViewController !== hosted.page && hosted.navigation.transitionCoordinator == nil
         })
         let child = try #require(hosted.navigation.topViewController)
@@ -664,7 +664,7 @@ struct Hosted {
     }
 
     func waitForPushedPage() async throws {
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             guard let child = navigation.topViewController, child !== page else { return false }
             return child.viewIfLoaded?.window === window && navigation.transitionCoordinator == nil
         }, "The capability page did not finish appearing")

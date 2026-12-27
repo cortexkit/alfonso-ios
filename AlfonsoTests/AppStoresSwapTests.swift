@@ -53,7 +53,7 @@ struct AppStoresSwapTests {
             ("AttachmentRefusalLog", { AttachmentRefusalLog.shared }), ("PushWakeLog", { PushWakeLog.shared }),
             ("AvatarRenderDiagnosticLog", { AvatarRenderDiagnosticLog.shared }),
             ("VoiceRecordingStore", { VoiceRecordingStore.shared }), ("SecretApprovalJournal", { SecretApprovalJournal.device }),
-            ("ManifestBindingJournal", { ManifestBindingJournal.device }), ("ReviewServices", { ReviewServices.shared }),
+            ("ReviewServices", { ReviewServices.shared }),
             ("OccipitalThumbnailStore", { OccipitalThumbnailStore.shared }), ("BoardSnapshotStore", { BoardSnapshotStore.shared }),
             ("RoomCacheStore", { RoomCacheStore.shared }), ("CatalogLogoStore", { CatalogLogoStore.shared }),
             ("CatalogPluginFaces", { CatalogPluginFaces.shared }), ("SiteIconStore", { SiteIconStore.shared }),
@@ -62,7 +62,7 @@ struct AppStoresSwapTests {
             ("AppearancePreference", { AppearancePreference.shared }), ("SharedPreferences", { SharedPreferences.current }),
             ("AgentHistoryPreferences", { AgentHistoryPreferences.shared }), ("SendEffectSettings", { SendEffectSettings.shared }),
             ("ToolDesignCopies", { AppStores.current.toolDesigns }), ("AgentPageGreetings", { AgentPageGreetings.shared }),
-            ("AgentPageRobotSettings", { AgentPageRobotSettings.shared }), ("MessageDedupeEvidence", { MessageDedupeEvidence.shared }),
+            ("AgentPageRobotSettings", { AgentPageRobotSettings.shared }),
             ("ThinkingLatencyStore", { ThinkingLatencyStore.shared }), ("PageRunFullyStore", { PageRunFullyStore.shared }),
             ("SpentPairingCodes", { SpentPairingCodes.live }), ("ReviewViewedStore", { ReviewViewedStore.standard }),
             ("ChatCompositionCache", { ChatCompositionCache.shared }), ("SeenInApp", { SeenInApp.shared }),
@@ -124,9 +124,6 @@ struct AppStoresSwapTests {
         await AvatarRenderDiagnosticLog.shared.record("detail")
         _ = VoiceRecordingStore.shared.newRecording(fileExtension: "m4a")
         try SecretApprovalJournal.device.save(.init(effect: "effect", computerKey: "computer", cardID: "card", envelope: Data()))
-        try ManifestBindingJournal.device.save(.init(
-            cardComputerKey: "computer", cardID: "card", vaultComputerKey: "vault",
-            envelope: Data(#"{"proposal_id":"proposal"}"#.utf8), effect: nil, approved: false))
         let reviews = try #require(ReviewServices.shared.drafts)
         try reviews.save(ReviewNoteDraft(kind: .comment, text: "note"), for: .init(computer: "computer", subject: .review("review")))
         try reviews.finishWriting()
@@ -195,7 +192,6 @@ struct AppStoresSwapTests {
         _ = FedManagementClient.appSessionID()
         #expect(ComputerMachineIDs.record("machine", forComputer: "computer"))
         FleetFilterStore(defaults: AppStores.current.settings).save(FleetFilter(labels: ["label"]))
-        await MessageDedupeEvidence.shared.note(receiptShowsRepeats: true, session: "session", computer: "computer")
         AgentHistoryPreferences.shared.tab = .timeline
         SendEffectSettings.shared.isOn = true
         ThinkingLatencyStore.shared.record(1, connection: "computer")
@@ -220,7 +216,7 @@ struct AppStoresSwapTests {
 
             #expect(Set(second.settings.dictionaryRepresentation().keys) == [
                 "alfonso.account.email", "rdv.token-renewal.state", "fed.app.session.id", "fed.computer.machine-ids",
-                "home.dock-filter", "messageDedupeEvidenceByComputer", "agentDetails.tab", "chat.sendEffect.isOn",
+                "home.dock-filter", "agentDetails.tab", "chat.sendEffect.isOn",
                 "chat.thinking.receipt-latencies.v1", "avatar.pageGreetings",
                 "avatar.robotsOnAgentPages", "pages.runFully", "reviews.lastOpenedAtMs", "alfonso.pairing.spent-codes",
                 "account-deletion.terminal", "account-deletion.deleted-ids", "account-deletion.last-latched-at",
@@ -273,7 +269,7 @@ struct AppStoresSwapTests {
 
     @Test func aStoreTakenBeforeKeepsItsPlace() async throws {
         try await withTwoContainers { first, second in
-            let drafts = UnsentDraftStore.shared, sent = SentMessageStore.shared, evidence = MessageDedupeEvidence.shared
+            let drafts = UnsentDraftStore.shared, sent = SentMessageStore.shared
             let tokens = DeviceTokenStore()
             pairComputer()
             AppStores.use(second)
@@ -281,13 +277,11 @@ struct AppStoresSwapTests {
             drafts.setText("draft", for: .init(computer: "computer", place: .chat, id: "session"))
             await drafts.settledForTesting()
             _ = await sent.append(SentMessage(id: "message", text: "sent"), forSession: "session")
-            await evidence.note(receiptShowsRepeats: true, session: "session", computer: "computer")
             try tokens.store("token")
 
             #expect(try files(of: second) == [])
             #expect(FileManager.default.fileExists(atPath: first.places.unsentDrafts.path))
             #expect(FileManager.default.fileExists(atPath: first.places.sentMessages.path))
-            #expect(first.settings.object(forKey: "messageDedupeEvidenceByComputer") != nil)
             #expect(second.settings.dictionaryRepresentation().isEmpty)
             #expect(tokens.load() == "token")
             #expect(keychainIsEmpty(of: second))

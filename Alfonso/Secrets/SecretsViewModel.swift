@@ -55,6 +55,9 @@ final class SecretsViewModel {
     /// home. It belongs to the list it came with, so it is nil while another
     /// vault is current.
     var fleet: SecretFleetListing? { session === listOwner ? listedFleet : nil }
+    private var listedPrograms: [SecretProgramElsewhere] = []
+    /// The passwords for programs of other computers, as this vault lists them.
+    var programsElsewhere: [SecretProgramElsewhere] { session === listOwner ? listedPrograms : [] }
     private var listTakesRulePorts = false
     /// Whether the listed vault would save a key for a port or an IP address.
     var takesRulePorts: Bool { session === listOwner && listTakesRulePorts }
@@ -211,6 +214,7 @@ final class SecretsViewModel {
             listedKeys = inventory.sshKeys
             unreadableKeys = inventory.unreadableSSHKeyCount
             listedFleet = inventory.fleet
+            listedPrograms = inventory.programsElsewhere
             listTakesRulePorts = inventory.takesRulePorts
             revokedElsewhere.formIntersection(copies.filter { $0.state != .removed }.map(\.grantID))
             isShowingStale = false
@@ -232,6 +236,7 @@ final class SecretsViewModel {
         listedKeys = []
         unreadableKeys = 0
         listedFleet = nil
+        listedPrograms = []
         listTakesRulePorts = false
         revokedElsewhere = []
         isShowingStale = false

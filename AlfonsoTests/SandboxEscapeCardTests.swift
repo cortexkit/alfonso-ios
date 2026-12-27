@@ -227,6 +227,17 @@ struct SandboxEscapeCardTests {
         #expect(ElicitationCardPresentation.moduleLine(card) == "From Agent Foundational Toolkit")
     }
 
+    /// A card that lost the line about its command must not offer to run it.
+    @Test func aCardWithAnUnreadableNoteIsRefused() throws {
+        var wire = try F.pending()
+        wire["commandNote"] = "Some files aren't shown."
+        #expect(try ElicitationRecord(wire: wire).commandNote == "Some files aren't shown.")
+        for value: Any in ["", "One line\nand another", String(repeating: "a", count: 501), 7, NSNull()] {
+            wire["commandNote"] = value
+            #expect(throws: ElicitationDecodeError.self) { try ElicitationRecord(wire: wire) }
+        }
+    }
+
     @Test func pinnedReadsOnlyOfferAlwaysProgramsWithTheFeature() throws {
         let record = try ElicitationRecord(wire: F.pending(in: "always", name: "get-with-feature"))
         let offer = try #require(record.sandboxEscape?.alwaysPrograms)

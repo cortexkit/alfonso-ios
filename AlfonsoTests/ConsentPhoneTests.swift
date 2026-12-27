@@ -665,7 +665,8 @@ struct ConsentPhoneVectorTests {
         let read = try #require(calls.first?.params["clientFeatures"] as? [String])
         let answers = calls.filter { $0.method == FedOperation.consentAnswer.rawValue }
         let extras = [[], ["transient-preview"],
-                      ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch", "grant-card-alternatives"],
+                      ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch", "grant-card-alternatives",
+                       "secret-hour", "secret-sign-in"],
                       ["secret-use-approval", "flow-install-grants"]]
         try #require(answers.count == extras.count)
         for (answer, additional) in zip(answers, extras) {

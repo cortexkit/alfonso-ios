@@ -625,7 +625,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     computerKey: computerKey,
                     model: computersList,
                     attention: attentionList,
-                    environment: environment, navigator: navigator)
+                    environment: environment, navigator: navigator, pairAgain: onAddComputer)
             }
         case .lookAndFeel:
             controller = LookAndFeelPage(onBack: navigator.close)

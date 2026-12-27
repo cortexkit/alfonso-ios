@@ -113,7 +113,8 @@ struct CatalogKeyClient: Sendable {
     private static func decodeReply(_ data: Data) -> Outcome {
         guard let fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .unconfirmed }
         if fields.count == 1, let refusal = SecretRefusal(reply: data) { return .refused(Refusal(code: refusal.code)) }
-        guard fields.count == 2, let id = fields["id"] as? String, !id.isEmpty,
+        // A newer vault may add members beside these two. That's no reason to call a saved key unconfirmed.
+        guard fields["error"] == nil, let id = fields["id"] as? String, !id.isEmpty,
               let incarnation = fields["incarnation"] as? String, incarnation.utf8.count == 32,
               incarnation.utf8.allSatisfy({ (0x30...0x39).contains($0) || (0x61...0x66).contains($0) })
         else { return .unconfirmed }

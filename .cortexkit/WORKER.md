@@ -33,7 +33,7 @@ This is an iOS app. Its builds and tests need Xcode and an iOS simulator, so a w
 Do the following without asking, and say in the delivery report which approvals you used:
 
 - Regenerate `Alfonso.xcodeproj` with `xcodegen generate` whenever `project.yml` or the source file list changes, and commit the generated project.
-- Copy a tagged sample set byte for byte from a sibling repository after checking its `SHA256SUMS`, and pin the tag object in `project.yml` and the workflow.
+- Copy a tagged sample set byte for byte from a sibling repository after checking its `SHA256SUMS`, and pin the tag object in `project.yml` (`samplePins`).
 - Update a source-scan test when the change deliberately rewrites the line it scans. Before changing any existing line, search the whole repository, `AlfonsoTests` included, for its exact text.
 - Add test-only seams, such as injected clocks or stand-in clients, that do not change shipped behaviour.
 - Write renders into your own checkout, in the investigations folder your task names: set `TEST_RUNNER_MOCK_RENDER_DIR` (or `MOCK_RENDER_DIR`) to `<checkout>/.cortexkit/internal-docs/investigations/<name>/`. You can read files there without a permission request, and ignored files under `.cortexkit/internal-docs/` are copied to the main checkout with your finished work. Don't render under `/tmp`.

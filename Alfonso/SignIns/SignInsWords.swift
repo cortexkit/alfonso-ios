@@ -290,7 +290,9 @@ enum SignInsWords {
         case .rowChanged: changed
         case .notFound: reviewedSet ? changed : "This is no longer in the vault."
         case .syncConflictUnresolved: "Two computers saved different keys under this name. Choose one first."
-        case .syncNotReady: "\(computer) isn’t sharing keys with your other computers yet."
+        case .syncNotReady(.savedKeys): "Sharing saved keys is turned off on \(computer). Turn it on there, then try again."
+        case .syncNotReady(.signIns): "Sharing sign-ins is turned off on \(computer). Turn it on there, then try again."
+        case .syncNotReady(nil): "\(computer) isn’t sharing keys with your other computers yet."
         case .pairingUnavailable: "\(computer) couldn’t check this phone in time. Try again."
         case .phoneNotRegistered: "\(computer) doesn’t list this phone. Pair it again from its page."
         case .phoneAccessOff: phoneAccessOff(computer)

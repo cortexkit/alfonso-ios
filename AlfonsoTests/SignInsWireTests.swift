@@ -291,7 +291,7 @@ enum ManageSamples {
             case "row_changed": .rowChanged
             case "not_found": .notFound
             case "reviewed_set": recorded.name == "reviewed_set.conflict" ? .syncConflictUnresolved : .notFound
-            case "sync_not_ready": .syncNotReady
+            case "sync_not_ready": .syncNotReady(nil)
             case "pairing_unavailable": .pairingUnavailable
             case "phone_not_registered": .phoneNotRegistered
             case "phone_not_attested": .phoneNotAttested
@@ -442,5 +442,30 @@ enum ManageSamples {
         #expect(try ManageSamples.sent(row.signOut) == ["id": row.id, "incarnation": "<incarnation>"])
         #expect(try ManageSamples.sent(row.turnBackOn) == ["id": row.id, "incarnation": "<incarnation>"])
         #expect(try ManageSamples.sent(row.clearCondition) == ["credential_id": row.id, "incarnation": "<incarnation>"])
+    }
+}
+
+/// The vault says what is switched off on its computer when a change can't travel to the others.
+struct SharingOffRefusalTests {
+    @Test(arguments: ["manage-phone-v1.2-pretag/cases.json", "manage-this-computer-only-v1.1-pretag/samples.json"])
+    func theRecordedRefusalsNameWhatIsOff(_ path: String) throws {
+        let file = ManageSamples.folder.deletingLastPathComponent().appendingPathComponent(path)
+        let root = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        let ops = try #require(root["ops"] as? [String: [String: [String: [String: Any]]]])
+        let refused = try ops.compactMap { operation, groups -> SignInRefusal? in
+            guard let reply = groups["refusals"]?["sync_not_ready"]?["reply"] as? [String: Any] else { return nil }
+            return try SignInRefusal(reply: ManageSamples.body(reply, method: operation))
+        }
+        #expect(refused.count >= 2 && refused.allSatisfy { $0.code == .syncNotReady(.savedKeys) })
+    }
+
+    @Test func eachReasonHasItsSentence() {
+        func sentence(_ reason: String?) -> String {
+            SignInsWords.refusal(.init(code: "sync_not_ready", detail: nil, reason: reason), name: "Tides", computer: "Studio",
+                                 home: nil, reviewedSet: false)
+        }
+        #expect(sentence("secrets_sync_off") == "Sharing saved keys is turned off on Studio. Turn it on there, then try again.")
+        #expect(sentence("login_sharing_off") == "Sharing sign-ins is turned off on Studio. Turn it on there, then try again.")
+        #expect(sentence("member_mapping_off") == sentence(nil))
     }
 }

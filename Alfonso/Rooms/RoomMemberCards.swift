@@ -49,6 +49,7 @@ final class RoomMemberCard: UIView {
         let author: RoomAuthor
         let detail: String?
         let canRemove: Bool
+        /// "Adding Cedar…" or "Removing Cedar…", in place of the name.
         var invitingStatus: String? = nil
 
         var name: String { invitingStatus ?? author.name }

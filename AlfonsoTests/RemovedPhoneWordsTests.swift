@@ -103,6 +103,7 @@ struct RemovedPhoneWordsTests {
     @Test func theCardSaysWhoRemovedThePhone() {
         #expect(card() == "This phone was removed from your account.")
         #expect(card(.removedElsewhere) == "This phone was removed from your account on another device.")
+        #expect(card(.newPhone) == "This is a new phone. Sign in and pair it with each computer again.")
     }
 
     @Test func theCardCountsWhatIsLostWithoutTheZeros() {

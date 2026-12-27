@@ -71,7 +71,7 @@ struct AskDiagramTests {
         ])
         let (page, window, close) = try await Self.show(ask)
         defer { close() }
-        try #require(await WatchTestSupport.eventually(seconds: 10) {
+        try #require(await WatchTestSupport.eventually {
             window.layoutIfNeeded()
             return Self.descendants(ChatDiagramView.self, in: page.view).count == 3
         })
@@ -93,7 +93,7 @@ struct AskDiagramTests {
         let source = "flowchart TD\n  A[\"España & 東京\"] --> B[\"İstanbul\"]"
         let (page, window, close) = try await Self.show(Self.ask(["context": Self.fence(source)]))
         defer { close() }
-        try #require(await WatchTestSupport.eventually(seconds: 10) {
+        try #require(await WatchTestSupport.eventually {
             window.layoutIfNeeded()
             return !Self.descendants(ChatDiagramView.self, in: page.view).isEmpty
         })
@@ -125,7 +125,7 @@ struct AskDiagramTests {
         ])
         let (page, window, close) = try await Self.show(ask)
         defer { close() }
-        try #require(await WatchTestSupport.eventually(seconds: 10) {
+        try #require(await WatchTestSupport.eventually {
             window.layoutIfNeeded()
             return !Self.descendants(ChatDiagramView.self, in: page.view).isEmpty
         })
@@ -141,9 +141,9 @@ struct AskDiagramTests {
         let (page, window, close) = try await Self.show(ask)
         defer { close() }
         let thread = try #require(page.clarificationThreadView)
-        try #require(await WatchTestSupport.eventually(seconds: 10) { thread.preparedRowCount == 2 })
+        try #require(await WatchTestSupport.eventually { thread.preparedRowCount == 2 })
         page.scroll.setContentOffset(CGPoint(x: 0, y: thread.convert(thread.bounds, to: page.scroll).minY), animated: false)
-        try #require(await WatchTestSupport.eventually(seconds: 10) {
+        try #require(await WatchTestSupport.eventually {
             window.layoutIfNeeded()
             return !Self.descendants(ChatDiagramView.self, in: thread).isEmpty
         })

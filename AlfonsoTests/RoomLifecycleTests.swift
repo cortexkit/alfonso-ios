@@ -567,14 +567,15 @@ extension RoomLifecycleTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let journal = folder.appendingPathComponent("pending.json")
         let client = LifecycleRecordingClient(reply: try LifecycleSamples.reply(kind.rawValue))
-        let action = RoomLifecycleActions.Action(kind: kind, roomId: "room", agent: kind == .invite ? "Scout" : nil)
+        let action = RoomLifecycleActions.Action(kind: kind, roomId: "room",
+            agent: kind == .invite ? "Scout" : nil, agentID: kind == .invite ? "scout-agent-id" : nil)
         client.failure = ManagementCallError(message: "lost reply")
         do { _ = try await RoomLifecycleActions(storageURL: journal).perform(action, computer: "c", client: client) }
         catch {}
         let restored = RoomLifecycleActions(storageURL: journal)
         #expect(restored.pendingAction(computer: "c", roomId: "room")?.sendId == action.sendId)
         client.failure = nil
-        _ = try await restored.perform(.init(kind: kind, roomId: "room", agent: action.agent), computer: "c", client: client)
+        _ = try await restored.perform(.init(kind: kind, roomId: "room", agent: action.agent, agentID: action.agentID), computer: "c", client: client)
         #expect(client.requests.count == 2)
         #expect(client.requests[0] == client.requests[1])
         #expect(restored.pendingAction(computer: "c", roomId: "room") == nil)
@@ -604,7 +605,8 @@ extension RoomLifecycleTests {
         let actions = RoomLifecycleActions()
         let client = LifecycleRecordingClient(reply: try LifecycleSamples.reply(kind.rawValue))
         let original = RoomLifecycleActions.Action(kind: kind, roomId: kind == .create ? nil : "room",
-            draft: kind == .create ? .init(title: "  Fleet  ") : nil, agent: kind == .invite ? "Scout" : nil)
+            draft: kind == .create ? .init(title: "  Fleet  ") : nil, agent: kind == .invite ? "Scout" : nil,
+            agentID: kind == .invite ? "scout-agent-id" : nil)
         client.failure = ManagementCallError(message: "lost reply")
         do { _ = try await actions.perform(original, computer: "c", client: client) }
         catch {}
@@ -617,6 +619,7 @@ extension RoomLifecycleTests {
         case .invite: expected = "Inviting Scout isn't confirmed yet. Tap Try again in Invite Fonsos to check."
         case .leave: expected = "Leaving this room isn't confirmed yet. Tap Leave room again to check."
         case .adjourn: expected = "Adjourning this room isn't confirmed yet. Tap Adjourn room again to check."
+        case .remove: Issue.record("removing a member has its own test"); return
         }
         do {
             _ = try await actions.perform(changed, computer: "c", client: client)

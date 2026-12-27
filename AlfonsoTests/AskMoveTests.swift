@@ -322,6 +322,25 @@ import Testing
         #expect(!model.isOpen(try Self.decoded(.answer)))
     }
 
+    /// The question moved, and somebody answered it there in the same words.
+    /// The photo was never sent to that computer.
+    @Test func theSameWordsOnTheNewComputerSayThatThePhotoStayedBehind() async throws {
+        let studio = MoveComputer("studio", records: [try Self.record(.answer)])
+        let vm = MoveComputer("vm")
+        let model = Self.model([studio, vm])
+        await model.refresh()
+        Self.addPhotos(.answer, to: model)
+        await studio.forget(Change.answer.id)
+        await vm.hold(try Self.record(.answer, answer: "Yes"))
+
+        try await Self.make(.answer, with: model)
+
+        #expect(await vm.taken.isEmpty)
+        #expect(model.actionNotice?.text
+            == "Already answered — showing the recorded answer. Your photo didn't go with it.")
+        #expect(Self.heldPhotos(.answer, in: model).isEmpty)
+    }
+
     // MARK: Gone, and back
 
     /// The computer that said a question is gone may list it for a moment

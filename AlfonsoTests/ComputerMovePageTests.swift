@@ -220,7 +220,7 @@ struct ComputerMovePageTests {
         window.rootViewController = navigation
         window.makeKeyAndVisible()
         window.layoutIfNeeded()
-        _ = await WatchTestSupport.eventually { self.words.contains("Model") && (self.rig.model.offered || offers.count < 5) }
+        _ = await WatchTestSupport.eventually(seconds: 5) { self.words.contains("Model") && (self.rig.model.offered || offers.count < 5) }
     }
 
     /// The creature of one fixed seed, drawn once.

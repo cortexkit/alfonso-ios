@@ -127,6 +127,29 @@ struct RemovedPhoneLeavesTests {
         }
     }
 
+    // MARK: A new phone with another one's backup
+
+    @Test func aPhoneWithAnotherPhonesSettingsStartsOver() async throws {
+        let computers = [PairedComputer(peerPublicKeyHex: String(repeating: "ab", count: 32), name: "Studio")]
+        try await withStores { stores in
+            stores.startOverOnAnotherPhone()
+            #expect(!stores.accountDeletionGate.isDeleted, "nothing was paired")
+            PairedComputerList.save(computers, preferences: stores.sharedPreferences)
+            stores.startOverOnAnotherPhone()
+            #expect(stores.accountDeletionGate.reason == .newPhone)
+        }
+        // One key of its own shows that the settings are this phone's.
+        try await withStores { stores in
+            PairedComputerList.save(computers, preferences: stores.sharedPreferences)
+            _ = try await stores.keychain.phoneKeys().staticPrivateKey()
+            stores.startOverOnAnotherPhone()
+            #expect(!stores.accountDeletionGate.isDeleted)
+        }
+        // Before the first unlock the keychain can't say.
+        #expect(DeviceKeys.areMissing(in: MemoryKeychain()))
+        #expect(!DeviceKeys.areMissing(in: LockedKeychain()))
+    }
+
     // MARK: A phone an earlier build left behind
 
     @Test func aPhoneRemovedUnderAnEarlierBuildLeavesAtItsFirstLaunch() async throws {
@@ -334,8 +357,9 @@ struct RemovedPhoneLeavesTests {
         }
         await stores.messageOutbox.start(persistence: stores.outboxPersistence, makeSender: { _, _ in nil })
         let posts = RoomPostOutbox(directory: stores.places.roomPostOutbox) { _ in nil }
-        _ = try posts.enqueue(.init(destination: .init(computer: "computer", roomId: "room"), sendId: UUID().uuidString,
-                                    text: "A post", urgent: false))
+        // Until its first try has ended, a post may be on its way.
+        await (try posts.enqueue(.init(destination: .init(computer: "computer", roomId: "room"), sendId: UUID().uuidString,
+                                       text: "A post", urgent: false)))?.value
         stores.unsentDrafts.setText("A draft", for: .init(computer: "computer", place: .chat, id: "another chat"))
         await stores.unsentDrafts.settledForTesting()
         stores.askDrafts.save(PreservedDraft(question: "Q", answer: "Perhaps"), for: .init(computerID: "computer", requestID: "ask"))
@@ -398,4 +422,14 @@ struct RemovedPhoneLeavesTests {
             .replacingOccurrences(of: "/", with: "_").replacingOccurrences(of: "=", with: "")
         return body + ".bWFj"
     }
+}
+
+/// What the keychain answers on a phone that nobody has unlocked since it started.
+private struct LockedKeychain: KeychainCalls {
+    func copyData(_ query: [String: Any]) -> (status: OSStatus, data: Data?) { (errSecInteractionNotAllowed, nil) }
+    func copyAccounts(_ query: [String: Any]) -> (status: OSStatus, accounts: [String]) { (errSecInteractionNotAllowed, []) }
+    func copyGroup(_ query: [String: Any]) -> (status: OSStatus, group: String?) { (errSecInteractionNotAllowed, nil) }
+    func add(_ attributes: [String: Any]) -> OSStatus { errSecInteractionNotAllowed }
+    func update(_ query: [String: Any], _ changes: [String: Any]) -> OSStatus { errSecInteractionNotAllowed }
+    func delete(_ query: [String: Any]) -> OSStatus { errSecInteractionNotAllowed }
 }

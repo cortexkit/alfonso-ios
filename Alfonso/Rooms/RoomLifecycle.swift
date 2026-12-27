@@ -67,8 +67,14 @@ enum RoomLifecycleWording {
             return "Leaving this room isn't confirmed yet. Tap Leave room again to check."
         case .adjourn:
             return "Adjourning this room isn't confirmed yet. Tap Adjourn room again to check."
+        case .remove:
+            return "Removing \(action.agent ?? "this Fonso") isn't confirmed yet. Tap Remove again to check."
         }
     }
+
+    /// Under "Cedar couldn't be added.", for a saved invite that names its
+    /// Fonso only by name and so isn't sent again.
+    static let chooseFonsoAgain = "Another Fonso may have this name by now. Choose the Fonso again."
 
     static func pendingCreation(title: String) -> String {
         "Creating “\(title)” isn't confirmed yet. Tap Try again in New room to check."
@@ -79,6 +85,7 @@ enum RoomLifecycleWording {
         case .leave: "Leave room"
         case .adjourn: "Adjourn room"
         case .create, .invite: "Try again"
+        case .remove: "Remove"
         }
     }
 }
@@ -89,15 +96,22 @@ struct RoomLifecycleUnresolved: Error {
 
 /// Unanswered actions keep both their payload and id on disk. A create that
 /// already returned a receipt stays here until the list includes the room or
-/// the pending create entry.
+/// the pending create entry. A removal that the computer has only passed on
+/// stays here with its receipt until the room has decided it.
 @MainActor @Observable
 final class RoomLifecycleActions {
     struct Action: Codable, Equatable {
-        enum Kind: String, Codable { case create, invite, leave, adjourn }
+        enum Kind: String, Codable { case create, invite, leave, adjourn, remove }
         var kind: Kind
         var roomId: String? = nil
         var draft: NewRoomDraft? = nil
+        /// The name of the invited or removed Fonso as the person confirmed it,
+        /// for the sentences about it.
         var agent: String? = nil
+        /// Its registry id, which the request names it by: a name can go to
+        /// another Fonso before the request arrives. Nil for a removal from a
+        /// row without an id, and in an invite saved before ids were kept.
+        var agentID: String? = nil
         var sendId = UUID().uuidString
         var createReceipt: RoomWriteReceipt?
         /// Set when the computer last refused this create because its hub link
@@ -105,11 +119,32 @@ final class RoomLifecycleActions {
         /// action so it outlasts a relaunch; actions saved before this field
         /// existed decode with it absent.
         var hubNotReady: Bool? = nil
+        /// Set once the computer has taken a removal and passed it on to the
+        /// room, which can still reject it.
+        var removalReceipt: RoomWriteReceipt? = nil
+        var removalAskedAt: Date? = nil
 
         var scope: String { roomId ?? "new-room" }
         var isHubNotReady: Bool { kind == .create && hubNotReady == true }
         func matches(_ other: Self) -> Bool {
-            kind == other.kind && roomId == other.roomId && draft == other.draft && agent == other.agent
+            guard kind == other.kind, roomId == other.roomId, draft == other.draft, agentID == other.agentID else { return false }
+            // A renamed Fonso is still the same one.
+            return agentID != nil || agent == other.agent
+        }
+
+        /// An invite saved with only a name. It must not be sent, because the
+        /// name can belong to another Fonso by now.
+        var needsNewChoice: Bool { kind == .invite && agentID == nil }
+
+        static func removal(roomId: String, name: String, agentID: String?) -> Self {
+            Self(kind: .remove, roomId: roomId, agent: name, agentID: agentID, sendId: "remove-\(UUID().uuidString)",
+                 removalAskedAt: Date())
+        }
+
+        /// A computer forgets a finished request after seven days. The same key
+        /// would then remove the Fonso anew, even if it was added again since.
+        var isExpiredRemoval: Bool {
+            kind == .remove && (removalAskedAt ?? .distantPast) < Date().addingTimeInterval(-6 * 24 * 60 * 60)
         }
     }
     enum Reply { case mutation(RoomsMutationResult), invite(RoomsMutationResult) }
@@ -155,6 +190,7 @@ final class RoomLifecycleActions {
         if let storageURL, FileManager.default.fileExists(atPath: storageURL.path) {
             do {
                 pending = try JSONDecoder().decode([String: Action].self, from: Data(contentsOf: storageURL))
+                    .filter { !$0.value.isExpiredRemoval }
             } catch {
                 Self.logger.debug("Discarding unreadable room action journal.")
                 try? FileManager.default.removeItem(at: storageURL)
@@ -168,9 +204,35 @@ final class RoomLifecycleActions {
     func pendingActions(computer: String, roomId: String? = nil) -> [Action] {
         let prefix = key(computer, roomId ?? "new-room")
         return pending.sorted { $0.key < $1.key }.compactMap { key, action in
-            guard (key == prefix || key.hasPrefix(prefix + "\u{1}")), action.createReceipt == nil else { return nil }
+            guard (key == prefix || key.hasPrefix(prefix + "\u{1}")), action.createReceipt == nil,
+                  !action.needsNewChoice, !action.isExpiredRemoval else { return nil }
             return action
         }
+    }
+
+    /// The saved invites that ended because they name their Fonso only by name.
+    func invitesNeedingNewChoice(computer: String, roomId: String) -> [Action] {
+        saved(computer: computer, roomId: roomId) { $0.needsNewChoice }
+    }
+
+    /// Every removal from the room that is unanswered or on its way.
+    func removals(computer: String, roomId: String) -> [Action] {
+        saved(computer: computer, roomId: roomId) { $0.kind == .remove && !$0.isExpiredRemoval }
+    }
+
+    private func saved(computer: String, roomId: String, where wanted: (Action) -> Bool) -> [Action] {
+        let prefix = key(computer, roomId) + "\u{1}"
+        return pending.sorted { $0.key < $1.key }.filter { $0.key.hasPrefix(prefix) && wanted($0.value) }.map { $0.value }
+    }
+
+    /// Ends invites that need a new choice, once the person made one or put
+    /// the notice away, or the room has a member of that name.
+    func forgetInvitesNeedingNewChoice(computer: String, roomId: String, where ended: (Action) -> Bool) {
+        settle(computer: computer) { $0.roomId == roomId && $0.needsNewChoice && ended($0) }
+    }
+
+    func forgetRemoval(computer: String, sendId: String) {
+        settle(computer: computer) { $0.kind == .remove && $0.sendId == sendId }
     }
 
     func pendingAction(computer: String, roomId: String? = nil) -> Action? {
@@ -201,7 +263,7 @@ final class RoomLifecycleActions {
 
     func reconcileWrites(computer: String, roomId: String, writes: [PendingRoomWrite]) {
         let seen = Set(writes.compactMap(\.sendId))
-        settle(computer: computer) { $0.roomId == roomId && seen.contains($0.sendId) }
+        settle(computer: computer) { $0.roomId == roomId && $0.kind != .remove && seen.contains($0.sendId) }
     }
 
     func dismissCreate(computer: String, sendId: String) {
@@ -220,8 +282,11 @@ final class RoomLifecycleActions {
     }
 
     /// Every action no computer has confirmed. One that the computer refused
-    /// for now is known not to have happened.
-    var unanswered: [Action] { pending.values.filter { $0.createReceipt == nil && !$0.isHubNotReady } }
+    /// for now is known not to have happened, and one it passed on to the room
+    /// goes through without this phone.
+    var unanswered: [Action] {
+        pending.values.filter { $0.createReceipt == nil && !$0.isHubNotReady && $0.removalReceipt == nil }
+    }
 
     func forgetAccount() {
         pending = [:]
@@ -240,14 +305,17 @@ final class RoomLifecycleActions {
             guard let draft = proposed.draft, draft.titleRefusal == nil else { throw RoomLifecycleUnresolved() }
         } else {
             guard proposed.roomId != nil else { throw RoomLifecycleUnresolved() }
-            if proposed.kind == .invite, proposed.agent == nil { throw RoomLifecycleUnresolved() }
+            if proposed.needsNewChoice { throw RoomLifecycleUnresolved() }
+            if proposed.kind == .remove, proposed.agentID == nil, proposed.agent == nil { throw RoomLifecycleUnresolved() }
         }
         let scopeKey = key(computer, proposed.scope)
         let sameScope = pending.filter { $0.key == scopeKey || $0.key.hasPrefix(scopeKey + "\u{1}") }
         if let reused = sameScope.values.first(where: { $0.sendId == proposed.sendId }), !reused.matches(proposed) {
             throw RoomLifecycleUnresolved(action: reused)
         }
-        let prior = sameScope.first { $0.value.createReceipt == nil && $0.value.matches(proposed) }
+        let prior = sameScope.first {
+            $0.value.createReceipt == nil && !$0.value.isExpiredRemoval && $0.value.matches(proposed)
+        }
         var action = prior?.value ?? proposed
         let key = prior?.key ?? scopeKey + "\u{1}" + action.sendId
         guard !isRunning(action, computer: computer) else { throw RoomLifecycleUnresolved(action: action) }
@@ -269,7 +337,7 @@ final class RoomLifecycleActions {
                 action.createReceipt = result.receipt
                 reply = .mutation(result)
             case .invite:
-                var result = try await client.roomsInvite(roomId: action.roomId!, agentName: action.agent!, sendId: action.sendId)
+                var result = try await client.roomsInvite(roomId: action.roomId!, agentID: action.agentID!, sendId: action.sendId)
                 result.requestSendId = action.sendId
                 reply = .invite(result)
             case .leave:
@@ -278,10 +346,20 @@ final class RoomLifecycleActions {
                 reply = .mutation(result)
             case .adjourn:
                 reply = .mutation(try await client.roomsAdjourn(roomId: action.roomId!, sendId: action.sendId))
+            case .remove:
+                let result: RoomsMutationResult
+                if let agentID = action.agentID {
+                    result = try await client.roomsRemove(roomId: action.roomId!, agentID: agentID, sendId: action.sendId)
+                } else {
+                    result = try await client.roomsRemove(roomId: action.roomId!, agentName: action.agent!, sendId: action.sendId)
+                }
+                let isDecided = [.committed, .rejected].contains(result.receipt.state)
+                action.removalReceipt = isDecided ? nil : result.receipt
+                reply = .mutation(result)
             }
             if pending[key] != nil {
                 let original = pending[key]
-                pending[key] = action.createReceipt == nil ? nil : action
+                pending[key] = action.createReceipt == nil && action.removalReceipt == nil ? nil : action
                 do { try save() }
                 catch { pending[key] = original; throw error }
             }

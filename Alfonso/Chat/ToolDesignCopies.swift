@@ -23,6 +23,9 @@ final class ToolDesignCopies: Sendable {
 
     private let file: URL
     private let state = Mutex(State())
+    /// Held while the file is written or deleted, so that a write that has
+    /// begun can't bring back what is just being deleted.
+    private let fileInUse = Mutex(())
 
     private let mayKeep: @Sendable () -> Bool
 
@@ -71,7 +74,7 @@ final class ToolDesignCopies: Sendable {
 
     func clear() {
         state.withLock { $0.kept = Kept() }
-        try? FileManager.default.removeItem(at: file)
+        fileInUse.withLock { _ in try? FileManager.default.removeItem(at: file) }
     }
 
     func storedBytes() -> Int64 {
@@ -88,14 +91,16 @@ final class ToolDesignCopies: Sendable {
     }
 
     private func write() {
-        let kept = state.withLock { state in
-            state.isWriting = false
-            return state.kept
+        fileInUse.withLock { _ in
+            let kept = state.withLock { state in
+                state.isWriting = false
+                return state.kept
+            }
+            // The copies can have been deleted since this write was planned.
+            guard let kept, !kept.views.isEmpty || !kept.templates.isEmpty, mayKeep(), let data = try? JSONEncoder().encode(kept) else { return }
+            try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         }
-        // The copies can have been deleted since this write was planned.
-        guard let kept, !kept.views.isEmpty || !kept.templates.isEmpty, mayKeep(), let data = try? JSONEncoder().encode(kept) else { return }
-        try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-        try? data.write(to: file, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 
     private static func shorten(_ kept: inout Kept) {

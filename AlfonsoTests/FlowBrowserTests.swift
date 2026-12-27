@@ -73,7 +73,9 @@ struct FlowBrowserTests {
 
     @Test func whenAndWhyAFlowRunsUseTheRecordedTriggerNotTheTemplateTitle() throws {
         let now = try #require(ISO8601DateFormatter().date(from: "2026-04-30T18:00:00Z"))
-        let madrid = FlowDateText(now: now, zoneID: "Europe/Madrid", locale: Locale(identifier: "en_GB"), phoneZone: .gmt)
+        let home = try #require(TimeZone(identifier: "Europe/Madrid"))
+        let madrid = FlowDateText(now: now, zoneID: "Europe/Madrid", locale: Locale(identifier: "en_GB"), phoneZone: home)
+        let away = FlowDateText(now: now, zoneID: "Europe/Madrid", locale: Locale(identifier: "en_GB"), phoneZone: .gmt)
         let utc = FlowDateText(now: now, zoneID: nil, locale: Locale(identifier: "en_GB"), phoneZone: .gmt)
         func first(_ filename: String) throws -> FlowSummary {
             let body = try FlowSamples.served(filename, method: .flowOverview)
@@ -83,11 +85,13 @@ struct FlowBrowserTests {
         let reminder = try first("overview-own-remind-at.json")
         #expect(FlowPresentation.isWaiting(reminder) && FlowPresentation.isReminder(reminder))
         #expect(FlowPresentation.scheduleText(reminder, dates: madrid) == "Tomorrow at 02:30")
+        #expect(FlowPresentation.scheduleText(reminder, dates: away) == "Tomorrow at 02:30 (Europe/Madrid)")
         let repeating = try FlowDetails(reply: FlowSamples.served("details-catalog-template.json", method: .flowDetails)).flow
         #expect(!FlowPresentation.isReminder(repeating))
         #expect(FlowPresentation.scheduleText(repeating, dates: madrid) == "Every minute")
         let cron = try first("overview-own-cron.json")
         #expect(FlowPresentation.scheduleText(cron, dates: madrid) == "Weekdays at 09:30")
+        #expect(FlowPresentation.scheduleText(cron, dates: away) == "Weekdays at 09:30 (Europe/Madrid)")
         #expect(FlowPresentation.scheduleText(cron, dates: utc) == "Weekdays at 09:30 (Europe/Madrid)")
         let firstMatch = try first("overview-first-match.json")
         let proposal = try first("overview-own-docs-proposals.json")
@@ -96,6 +100,22 @@ struct FlowBrowserTests {
         }
         #expect(FlowPresentation.stopText(firstMatch) == "After the first match")
         #expect(FlowPresentation.stopText(proposal) == nil)
+    }
+
+    /// The desktop's own cases (`times.rs`, `a_schedule_reads_in_words`).
+    @Test func aCronScheduleReadsInTheDesktopsWords() throws {
+        let home = try #require(TimeZone(identifier: "Europe/Madrid"))
+        let dates = FlowDateText(now: FlowBrowserFixture.now, zoneID: "Europe/Madrid", phoneZone: home)
+        for (cron, zone, words) in [
+            ("* * * * *", "UTC", "Every minute"), ("*/10 * * * *", "UTC", "Every 10 minutes"),
+            ("0 */3 * * *", "Europe/Madrid", "Every 3 hours"), ("15 * * * *", "UTC", "Every hour"),
+            ("30 9 * * *", "Europe/Madrid", "Daily at 09:30"), ("30 9 * * *", "UTC", "Daily at 09:30 (UTC)"),
+            ("0 9 * * 1", "Europe/Madrid", "Every Monday at 09:00"), ("0 8 * * 7", "UTC", "Every Sunday at 08:00 (UTC)"),
+            ("0 8 * * 0", "Europe/Madrid", "Every Sunday at 08:00"),
+        ] { #expect(dates.recurringTime(cron, zone: zone) == words, "\(cron)") }
+        for cron in ["0 9 1 * *", "0 8 * * 1-6", "0 8 * * MON-FRI", "0 8,20 * * *", "60 8 * * *", "0 24 * * *", "0 8 * * 8", "*/0 * * * *", "0 8 * *"] {
+            #expect(dates.recurringTime(cron, zone: "UTC") == nil, "\(cron)")
+        }
     }
 
     /// A Fonso's own copy of a template that its persona brings names the

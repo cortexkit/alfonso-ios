@@ -66,6 +66,30 @@ struct SecretSSHKeySummary: Equatable, Sendable, Identifiable {
     var id: String { credentialID }
 }
 
+/// A password for a program of another computer, such as `sudo`. It works only there. This computer's vault lists it and can neither
+/// use nor delete it.
+struct SecretProgramElsewhere: Equatable, Sendable {
+    /// `fed-computer:` and 32 lowercase hex characters. It can name a computer that isn't paired any more.
+    let memberID: String
+    let name: String
+    /// Nil for a program that this build doesn't know.
+    let scope: SecretLocalProgramScope?
+
+    /// `programs_elsewhere` of a `secret.list` reply. Nothing can be done with these entries here, so one that can't be read is
+    /// left out instead of refusing the whole list.
+    static func list(_ value: Any?) -> [Self] {
+        (value as? [[String: Any]] ?? []).flatMap { computer -> [Self] in
+            guard let memberID = computer["computer"] as? String, SecretRules.isMemberID(memberID),
+                  let secrets = computer["secrets"] as? [[String: Any]] else { return [] }
+            return secrets.compactMap { secret in
+                guard let name = secret["name"] as? String else { return nil }
+                let fields = secret.filter { ["program", "use", "targets"].contains($0.key) }
+                return Self(memberID: memberID, name: name, scope: try? SecretLocalProgramScope(object: fields))
+            }
+        }
+    }
+}
+
 struct SecretInventory: Equatable, Sendable {
     let secrets: [SecretListEntry]
     let sshKeys: [SecretSSHKeySummary]
@@ -76,6 +100,7 @@ struct SecretInventory: Equatable, Sendable {
     /// (`rule_ports`). It leaves the member out when it's too old for one, and
     /// when Approvals on its computer is.
     var takesRulePorts = false
+    var programsElsewhere: [SecretProgramElsewhere] = []
 }
 
 extension SecretReply {
@@ -84,8 +109,9 @@ extension SecretReply {
         let root = try SecretStatementReader.object(data)
         let fleet = try SecretFleetListing.isFleet(root) ? SecretFleetListing(root: root) : nil
         let takesRulePorts = root["rule_ports"] as? Bool == true
+        let programs = SecretProgramElsewhere.list(root["programs_elsewhere"])
         guard let value = root["ssh_keys"] else {
-            return .init(secrets: secrets, sshKeys: [], fleet: fleet, takesRulePorts: takesRulePorts)
+            return .init(secrets: secrets, sshKeys: [], fleet: fleet, takesRulePorts: takesRulePorts, programsElsewhere: programs)
         }
         guard let rows = value as? [Any] else { throw SecretReplyFault.malformed("ssh_keys") }
         var unreadable = 0
@@ -131,6 +157,6 @@ extension SecretReply {
             }
         }
         return .init(secrets: secrets, sshKeys: keys, unreadableSSHKeyCount: unreadable, fleet: fleet,
-                     takesRulePorts: takesRulePorts)
+                     takesRulePorts: takesRulePorts, programsElsewhere: programs)
     }
 }

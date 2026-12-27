@@ -218,6 +218,9 @@ actor DeviceTokenRenewal {
     private var flight: Task<Void, Never>?
     private var flightIsForced = false
     private var pendingForce = false
+    /// How many renewals the account has granted. Each of them says that this
+    /// phone is in the account.
+    private var grants = 0
     /// Set once a service said that this version of the app is too old. A
     /// renewal takes two requests, and one whose second is refused would
     /// otherwise ask for a new challenge at every trigger.
@@ -270,6 +273,19 @@ actor DeviceTokenRenewal {
         if askedHere { askedRemovalOf = tokenID }
         await trigger(force: true)
         return tokenID != nil && removedTokenID == tokenID
+    }
+
+    /// Asks the account whether this phone is still in it, and is true only if
+    /// the account says so now. False means that it said no, or that nobody
+    /// knows: the account couldn't be reached, or can't be asked again yet.
+    ///
+    /// A renewal that is under way may have been answered before the reason to
+    /// ask came up, so its answer doesn't count.
+    func isStillInAccount() async -> Bool {
+        while let flight { await flight.value }
+        let before = grants
+        await trigger(force: true)
+        return grants > before
     }
 
     /// Has the app leave the account, which has removed this phone as the phone
@@ -334,6 +350,7 @@ actor DeviceTokenRenewal {
                       renewed.macByteCount == claims.macByteCount,
                       renewed.expiryMilliseconds >= claims.expiryMilliseconds
                 else { throw RenewalFailure.invalidReply }
+                grants += 1
                 // Enrollment can replace the bearer while the network is in
                 // flight. Never overwrite that newly enrolled identity.
                 do {

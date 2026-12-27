@@ -64,12 +64,12 @@ struct OptionPresenceTests {
     /// The card as Service Connections files it for a real Gmail send, and the
     /// rule that the lasting choice leaves behind.
     @Test func theCardServiceConnectionsFilesOffersTheRuleThatPermissionsThenLists() throws {
-        let sample = try ConfigConsentSamples.json(ConfigConsentSamples.fixtures.appendingPathComponent("email-send-v1.4-pretag"),
+        let sample = try ConfigConsentSamples.json(ConfigConsentSamples.fixtures.appendingPathComponent("email-send-v1"),
                                                    "always-allow.json")
         let filed = try #require((sample["consent_request"] as? [String: Any])?["params"] as? [String: Any])
         // Approvals serves the filed members unchanged and keeps the email out of the card.
         var served = try #require((step("get")["reply"] as? [String: Any])?["result"] as? [String: Any])
-        for key in ["prompt", "title", "options", "facts", "target", "scope", "kind", "default"] { served[key] = try #require(filed[key]) }
+        for key in ["prompt", "title", "options", "facts", "target", "scope", "kind", "default", "everyday"] { served[key] = try #require(filed[key]) }
         let record = try ElicitationRecord(wire: served)
         #expect(record.title == "Send email with Gmail" && record.prompt == "Send this email with Gmail?")
         #expect(record.options.map(\.label) == ["Send", "Always allow emails to zoe@example.com", "Don't send"])

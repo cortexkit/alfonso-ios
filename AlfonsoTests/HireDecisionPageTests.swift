@@ -29,7 +29,7 @@ struct HireDecisionPageTests {
             #expect(destinations.compactMap { ($0 as? UILabel)?.text } == ["Studio"])
             let change = try #require(page.view.button("Change first…"))
             #expect(change.accessibilityActivate())
-            try #require(await WatchTestSupport.eventually(seconds: 5) {
+            try #require(await WatchTestSupport.eventually {
                 presentationFinished(from: page)
             })
             let form = try #require(page.presentedViewController as? HiringForm)
@@ -41,7 +41,7 @@ struct HireDecisionPageTests {
             #expect(texts.contains("/work/hire-persona/project"))
             #expect(form.nameEditor.text == "persona-hire")
             #expect(form.purposeEditor.text == "Triage new GitHub issues for this project.")
-            try #require(await WatchTestSupport.eventually(seconds: 5) {
+            try #require(await WatchTestSupport.eventually {
                 form.view.hiringControl("Model")?.accessibilityValue == "Claude Opus 4.7"
                     && form.view.hiringControl("Issue Triage") != nil
             })
@@ -57,11 +57,11 @@ struct HireDecisionPageTests {
                 })
                 #expect(form.view.hiringControl("SWE head") != nil)
             }
-            try #require(await WatchTestSupport.eventually(seconds: 5) {
+            try #require(await WatchTestSupport.eventually {
                 form.view.hiringControl("Hire persona-hire")?.isEnabled == true
             })
             try #require(form.view.hiringControl("Hire persona-hire")).sendActions(for: .touchUpInside)
-            try #require(await WatchTestSupport.eventually(seconds: 5) { presentationFinished(from: form) })
+            try #require(await WatchTestSupport.eventually { presentationFinished(from: form) })
             try #require(await WatchTestSupport.eventually { await source.sentHire != nil })
             let request = try #require(await source.sentHire)
             let sent = try #require(JSONSerialization.jsonObject(with: request) as? [String: Any])

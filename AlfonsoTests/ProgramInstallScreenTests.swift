@@ -236,6 +236,8 @@ import UIKit
 
             await computer.set(["received_bytes": 84_000_000, "total_bytes": 231_000_000])
             try await readTestProgress { Self.words(page).contains("Installing Claude Code, 84 of 231 MB") }
+            // The sheet that just left draws the page once more.
+            await WatchTestSupport.settle()
             let label = try #require(Self.tree(page.view).compactMap { $0 as? ProgramInstallingLabel }.first)
             await computer.set(["received_bytes": 100_000_000])
             try await readTestProgress { label.text == "Installing Claude Code, 100 of 231 MB" }

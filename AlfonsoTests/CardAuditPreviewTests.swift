@@ -106,16 +106,15 @@ struct CardAuditPreviewTests {
         let settled = try askFixture("ask-closed-v1/answered-option.json")
         let flow = try ElicitationRecord(wire: result("flow-card-structure-v1/install-phone-get.json"))
         let settings = try ElicitationRecord(wire: ConfigConsentSamples.filingCard("plain-change"))
-        let bot = try ManifestCardSamples.record()
         let secret = try SecretUseSamples.record("batch-phone-get.json")
         let directory = AgentCreatureDirectory()
         directory.update([.init(agentID: "<asking-agent>", name: "Release review", harness: "broca",
                                 session: "<asking-session>", creature: nil)])
 
-        try await exportAttention(draw, asks: [choice, form], consents: [flow, settings, bot, secret], directory: directory)
+        try await exportAttention(draw, asks: [choice, form], consents: [flow, settings, secret], directory: directory)
         try await exportAsks(draw, choice: choice, form: form, photos: photos, earlier: earlier,
                              answered: answered, settled: settled)
-        try await exportApprovals(draw, flow: flow, settings: settings, bot: bot, secret: secret)
+        try await exportApprovals(draw, flow: flow, settings: settings, secret: secret)
         try await exportToastsAndBanners(draw, ask: choice, settled: settled, directory: directory)
     }
 
@@ -276,12 +275,11 @@ struct CardAuditPreviewTests {
     }
 
     private func exportApprovals(_ draw: CardAuditImages, flow: ElicitationRecord, settings: ElicitationRecord,
-                                 bot: ElicitationRecord, secret: ElicitationRecord) async throws {
+                                 secret: ElicitationRecord) async throws {
         let withSecrets = try ElicitationRecord(wire: ConsentCardExplanationSamples.flowSecretsCard())
         for (name, record, height) in [
             ("approval-flow", flow, CGFloat(1_420)), ("approval-flow-secrets", withSecrets, 1_660),
-            ("approval-settings", settings, 1_500), ("approval-bot-repository", bot, 1_260),
-            ("approval-secret-use", secret, 1_280),
+            ("approval-settings", settings, 1_500), ("approval-secret-use", secret, 1_280),
         ] {
             let ms = record.createdAtMs ?? (record.expiresAtMs ?? 10_000) - 10_000
             let date = Date(timeIntervalSince1970: Double(ms + 1_000) / 1_000)
@@ -304,10 +302,6 @@ struct CardAuditPreviewTests {
                 try await draw.save("approval-flow-folded", height: 960, controller: ApprovalCardTestHost(
                     ElicitationCardView(store: store, record: record, clock: { date }),
                     asker: AskAsker.resolve(record, in: .shared)))
-            } else if name == "approval-bot-repository" {
-                try await draw.save("approval-bot-repository-pending", height: 760, controller: ApprovalCardTestHost(
-                    ManifestBindingCardView(store: store, record: record, computerNames: ["Studio"], clock: { date }),
-                    asker: AskAsker(title: "A Fonso asks", creature: nil, tint: .neutral)))
             } else if name == "approval-settings" {
                 let client = ConfigConsentClient()
                 let (registry, _) = try ConfigConsentKeyTests.registry()
@@ -329,12 +323,10 @@ struct CardAuditPreviewTests {
         try draw.sheet("approval-secret-contact", names: ["approval-secret-use"])
         try draw.sheet("approval-flow-contact", names: ["approval-flow", "approval-flow-armed", "approval-flow-secrets"])
         try draw.sheet("approval-settings-contact", names: ["approval-settings-pending", "approval-settings"])
-        try draw.sheet("approval-bot-contact", names: ["approval-bot-repository-pending", "approval-bot-repository"])
         try draw.sheet("approval-sudo-contact", names: ["approval-sudo-typed", "approval-sudo-vault"])
         try draw.sheet("approval-ssh-contact", names: ["approval-ssh-agent", "approval-ssh-passphrase", "approval-ssh-vault"])
         try draw.sheet("approval-contact", names: ["approval-secret-use", "approval-flow", "approval-flow-armed",
-            "approval-flow-folded", "approval-flow-secrets", "approval-settings-pending", "approval-settings",
-            "approval-bot-repository-pending", "approval-bot-repository"])
+            "approval-flow-folded", "approval-flow-secrets", "approval-settings-pending", "approval-settings"])
         try draw.sheet("local-approval-contact", names: ["approval-sudo-typed", "approval-sudo-vault",
             "approval-ssh-agent", "approval-ssh-passphrase", "approval-ssh-vault"])
     }

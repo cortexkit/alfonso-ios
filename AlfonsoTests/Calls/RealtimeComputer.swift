@@ -79,7 +79,8 @@ final class RealtimeComputer: RealtimeTransport, @unchecked Sendable {
 
 @MainActor
 func realtimeEventually(_ condition: () async -> Bool) async -> Bool {
-    for _ in 0..<300 {
+    let deadline = ContinuousClock.now + .seconds(15)
+    while ContinuousClock.now < deadline {
         if await condition() { return true }
         try? await Task.sleep(for: .milliseconds(10))
     }

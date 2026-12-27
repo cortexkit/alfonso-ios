@@ -136,7 +136,7 @@ struct HiringPhoneFormRenderTests {
         stage.show(form)
         let caption = "Metered Models International · Pay per token"
         let paidValue = "Shared Model · \(caption)"
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             form.view.layoutIfNeeded()
             return stage.control("Model", in: form.view)?.accessibilityValue == (hasMatchingChoice ? paidValue : "Shared Model")
         })
@@ -167,11 +167,11 @@ struct HiringPhoneFormRenderTests {
         #expect(row.bounds.height > normalHeight)
         #expect(captionLabel.numberOfLines == 0 && row.bounds.contains(captionLabel.convert(captionLabel.bounds, to: row)))
 
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             stage.control("Hire persona-hire", in: form.view)?.isEnabled == true
         })
         try stage.press("Hire persona-hire", in: form.view)
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             guard let progress = form.presentedViewController?.viewIfLoaded else { return false }
             return stage.texts(in: progress).contains("Model Runner doesn't offer Shared Model right now.")
         })
@@ -182,11 +182,11 @@ struct HiringPhoneFormRenderTests {
         // Hiring again with nothing changed is a new request, or the computer
         // would only repeat its first answer.
         try stage.press("Back", in: #require(form.presentedViewController?.view))
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             form.presentedViewController == nil && stage.control("Hire persona-hire", in: form.view)?.isEnabled == true
         })
         try stage.press("Hire persona-hire", in: form.view)
-        try #require(await WatchTestSupport.eventually(seconds: 5) { await client.hireKeys.count == 2 })
+        try #require(await WatchTestSupport.eventually { await client.hireKeys.count == 2 })
         let keys = await client.hireKeys.compactMap { $0 }
         #expect(keys.count == 2 && Set(keys).count == 2)
         #expect(await client.choiceReads == 2, "the list of models is read again after a model wasn't offered")

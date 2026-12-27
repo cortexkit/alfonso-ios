@@ -232,18 +232,26 @@ final class RoomsViewModel {
     private var inviting: [String: Set<String>] = [:]
     var isInviting: Bool { activeRoomId.flatMap { inviting[$0] }?.isEmpty == false }
 
-    func isInviting(_ name: String) -> Bool { activeRoomId.flatMap { inviting[$0] }?.contains(name) == true }
+    func isInviting(_ agentID: String) -> Bool { activeRoomId.flatMap { inviting[$0] }?.contains(agentID) == true }
     /// Whether the open room's computer lets this device remove members
     /// (`rooms.remove`), per its catalog, asked with `canInvite`.
     private(set) var canRemove = false
-    /// Whether a removal is on its way, so the members list sends one at a time.
+    /// Whether a removal waits for the computer's answer, so the members list
+    /// sends one at a time.
     private(set) var isRemoving = false
-    /// The `sendId` of each removal the computer hasn't answered yet, by room
-    /// and agent name, so tapping Remove again after a lost reply repeats the
-    /// same request. It lives only in memory: after a relaunch a new request
-    /// for an agent already removed is refused as `unknown_member`, which says
-    /// the agent is gone, so nothing is removed twice either way.
-    private var unansweredRemovals: [String: String] = [:]
+    /// What became of an add or a removal that was only on its way when the
+    /// computer answered, for the line above the members list.
+    private(set) var memberNews: String?
+    @ObservationIgnored private var removalCheck: Task<Void, Never>?
+    /// The invites this phone sent that the room hasn't shown yet, so the read
+    /// that shows one can say that the Fonso was added.
+    private struct InviteOnItsWay {
+        let origin: SharedRoomOrigin
+        let eventId: String
+        let sendId: String?
+        let invitee: PendingRoomWrite.Invitee
+    }
+    @ObservationIgnored private var invitesOnTheirWay: [InviteOnItsWay] = []
     /// The `sendId` of each signal the computer hasn't answered yet, keyed by
     /// the exact request so a repeat uses the same id.
     private var unansweredSends: [String: String] = [:]
@@ -490,7 +498,10 @@ final class RoomsViewModel {
         roomComputers[roomID] = computer
     }
 
-    deinit { pollTask?.cancel() }
+    deinit {
+        pollTask?.cancel()
+        removalCheck?.cancel()
+    }
 
     // MARK: Polling
 
@@ -958,6 +969,7 @@ final class RoomsViewModel {
         canAdjourn = false
         canRepair = false
         repairNotice = nil
+        memberNews = nil
         rebuildingRoom = false
         waitingForCreate = false
         reachedStart = true
@@ -1091,6 +1103,7 @@ final class RoomsViewModel {
             openRoomHub = result.hub
             merge(result.events)
             reconcileSharedWrites(result.pending, scope: scope)
+            settleRemovals(in: scope)
             // Only a read moves the cursor, because only a read returns everything
             // up to the point it served. A reply without that point falls back to
             // the newest beat it did return, which it returned as part of reading.
@@ -1285,8 +1298,9 @@ final class RoomsViewModel {
 
     var unansweredInvites: [InviteCandidate] {
         pendingRoomActions.compactMap { action in
-            guard action.kind == .invite, let name = action.agent else { return nil }
-            return InviteCandidate(agentID: name, name: name,
+            guard action.kind == .invite, let agentID = action.agentID else { return nil }
+            let name = action.agent ?? creatures.entry(agentID: agentID)?.name ?? "this Fonso"
+            return InviteCandidate(agentID: agentID, name: name,
                 author: RoomAuthor(name: name, creature: nil, tint: RoomStyle.tint(for: name), isSelf: false))
         }
     }
@@ -1683,25 +1697,41 @@ final class RoomsViewModel {
         /// Where the member's invitation stands when it isn't accepted:
         /// "Invited" while they haven't answered, "Declined" when they declined.
         let invitation: String?
-        /// The agent's registry name, which a removal names it by. Nil for a
-        /// member that can't be removed from the app: a chair, or a member
-        /// whose session the app knows no agent for, which takes in the reader
-        /// and anyone else who is a person rather than an agent.
+        /// The agent's registry name, for the question and the sentences about
+        /// its removal. Nil for a member that can't be removed from the app: a
+        /// chair, or a member whose session the app knows no agent for, which
+        /// takes in the reader and anyone else who is a person rather than an
+        /// agent.
         let removableName: String?
+        /// The agent's registry id, which a removal names it by, so the one
+        /// the person confirmed is removed even if its name has changed hands.
+        let agentID: String?
+        /// "Removing Cedar…" while a removal is on its way, which can still be
+        /// rejected. Another one isn't offered meanwhile.
+        let removalStatus: String?
     }
 
     /// The open room's members: chairs first, then everyone else by name, and
     /// the reader last, as "You".
     var memberRows: [MemberRow] {
+        let underWay = (openRoomScope.map { removals(in: $0) } ?? []).filter { $0.removalReceipt != nil }
         let rows = (snapshot?.members ?? []).map { member in
-            MemberRow(
+            let author = author(EventAuthor(
+                kind: "member", harness: member.identity.harness,
+                sessionId: member.identity.sessionId))
+            let agentID = agentID(of: member)
+            let name = removableName(member)
+            let removal = name.flatMap { name in
+                underWay.first { $0.agentID == nil ? $0.agent == name : $0.agentID == agentID }
+            }
+            return MemberRow(
                 id: member.identity.harness + "\u{1}" + member.identity.sessionId,
-                author: author(EventAuthor(
-                    kind: "member", harness: member.identity.harness,
-                    sessionId: member.identity.sessionId)),
+                author: author,
                 isChair: member.role == "chair",
                 invitation: Self.invitationWording(member.rsvp),
-                removableName: removableName(member))
+                removableName: name,
+                agentID: agentID,
+                removalStatus: removal.map { _ in "Removing \(author.name)…" })
         }
         return rows.sorted { lhs, rhs in
             if lhs.author.isSelf != rhs.author.isSelf { return rhs.author.isSelf }
@@ -1710,7 +1740,14 @@ final class RoomsViewModel {
         }
     }
 
-    /// The registry name a removal would name `member` by, or nil when the
+    /// The registry id of a member's agent: the room's own record of it, or
+    /// else the agent the fleet runs in the member's session.
+    private func agentID(of member: RoomMember) -> String? {
+        [member.agentId, creatures.entry(harness: member.identity.harness, session: member.identity.sessionId)?.agentID]
+            .compactMap { $0 }.first { !$0.isEmpty }
+    }
+
+    /// The registry name of the agent a removal would remove, or nil when the
     /// computer would refuse to remove it, or the app can't name it. Only the
     /// fleet's agent sessions have a name here, so the reader and any other
     /// person never do.
@@ -1721,8 +1758,9 @@ final class RoomsViewModel {
 
     /// One agent the members list offers to add to the open room.
     struct InviteCandidate: Identifiable {
+        /// The agent's registry id, which the invite names it by.
         let agentID: String
-        /// The agent's registry name, which the invite names it by.
+        /// Its registry name, for the question and the sentences about it.
         let name: String
         let author: RoomAuthor
         var id: String { agentID }
@@ -1740,15 +1778,13 @@ final class RoomsViewModel {
     /// has its name in the room.
     var inviteCandidates: [InviteCandidate] {
         let members = snapshot?.members ?? []
-        let memberAgents = Set(members.compactMap {
-            creatures.entry(harness: $0.identity.harness, session: $0.identity.sessionId)?.agentID
-        })
+        let memberAgents = Set(members.compactMap { agentID(of: $0) })
         let memberNames = Set(members.compactMap { $0.displayName?.lowercased() })
-        let sendingNames = Set(invitingNames.map { $0.lowercased() })
+        let sending = invitingMembers
         var seen = Set<String>()
         return creatures.entries.values
             .filter { !memberAgents.contains($0.agentID) && !memberNames.contains($0.name.lowercased())
-                && !sendingNames.contains($0.name.lowercased()) }
+                && !Self.isInvited($0.agentID, name: $0.name, among: sending) }
             .filter { seen.insert($0.agentID).inserted }
             .map { entry in
                 InviteCandidate(
@@ -1766,30 +1802,44 @@ final class RoomsViewModel {
 
     /// What adding a member came to, in the words the person sees: an added
     /// member's line shows above the members list, a failure on the Add list.
+    /// While the invite is on its way, `invitingMembers` says so, and
+    /// `memberNews` once the room has the member.
     enum InviteOutcome: Equatable {
         case added(String)
+        case onItsWay
         case failed(String)
     }
 
     /// Adds `candidate` to the open room on the computer that serves it. The
     /// receipt tracks the invite until the room's next read confirms it.
     func invite(_ candidate: InviteCandidate) async -> InviteOutcome? {
-        guard let roomId = activeRoomId, !isInviting(candidate.name), !invitingNames.contains(candidate.name) else { return nil }
-        inviting[roomId, default: []].insert(candidate.name)
-        defer { inviting[roomId]?.remove(candidate.name) }
+        guard let roomId = activeRoomId, !isInviting(candidate.agentID),
+              !Self.isInvited(candidate.agentID, name: candidate.name, among: invitingMembers) else { return nil }
+        inviting[roomId, default: []].insert(candidate.agentID)
+        defer { inviting[roomId]?.remove(candidate.agentID) }
+        memberNews = nil
         let isMeeting = snapshot?.room.mode == "meeting"
         let computerName = lifecycleComputerName(computer(for: roomId))
         do {
             let computer = computer(for: roomId)
-            let reply = try await lifecycle.perform(.init(kind: .invite, roomId: roomId, agent: candidate.name),
+            lifecycle.forgetInvitesNeedingNewChoice(computer: computerKeys[computer], roomId: roomId) { $0.agent == candidate.name }
+            let reply = try await lifecycle.perform(
+                .init(kind: .invite, roomId: roomId, agent: candidate.name, agentID: candidate.agentID),
                 computer: computerKeys[computer], client: client(for: roomId))
             guard case let .invite(result) = reply else { throw RoomLifecycleUnresolved() }
             let origin = SharedRoomOrigin(computer: computer, roomId: roomId)
-            recordReceipt(result.receipt, kind: "invite", sendId: result.requestSendId, origin: origin,
-                          invitee: .init(agentId: candidate.agentID, displayName: candidate.name))
+            let invitee = PendingRoomWrite.Invitee(agentId: candidate.agentID, displayName: candidate.name)
+            recordReceipt(result.receipt, kind: "invite", sendId: result.requestSendId, origin: origin, invitee: invitee)
             if result.receipt.state == .rejected { return nil }
-            let name = candidate.name
-            return .added(isMeeting ? "\(name) was invited." : "\(name) was added.")
+            // A shared room can still reject the invite. A read may have shown
+            // its event before this answer came.
+            guard result.receipt.state == .committed
+                    || (sharedOrigin == origin && committedEventIds.contains(result.receipt.eventId)) else {
+                invitesOnTheirWay.append(.init(origin: origin, eventId: result.receipt.eventId,
+                                               sendId: result.requestSendId, invitee: invitee))
+                return .onItsWay
+            }
+            return .added(Self.addedText(candidate.name, isMeeting: isMeeting))
         } catch {
             if error.managementCode == "already_exists" { return .added("\(candidate.name) is already a member.") }
             if error.managementCode != nil && error.storeBusyRetryDelay == nil {
@@ -1804,7 +1854,7 @@ final class RoomsViewModel {
     /// actions' general wording, never the computer's own text.
     static func inviteFailureText(_ error: Error, name: String, computer: String = HiringWords.unnamedComputer) -> String {
         switch error.managementCode {
-        case "name_unknown": return "\(name) isn't a registered Fonso on this room's computer."
+        case "name_unknown", "agent_unknown": return "\(name) isn't a registered Fonso on this room's computer."
         case "forbidden": return "\(name) can't be added to this room."
         case "unknown_member": return "\(name) couldn't be added."
         case "remote_invite_unavailable": return "\(name) can't be invited right now."
@@ -1813,37 +1863,49 @@ final class RoomsViewModel {
         }
     }
 
+    private static func addedText(_ name: String, isMeeting: Bool) -> String {
+        isMeeting ? "\(name) was invited." : "\(name) was added."
+    }
+
     /// What removing a member came to, in the words the person sees above
-    /// the members list.
+    /// the members list. While the removal is on its way, the member's row
+    /// says so, and `memberNews` once the member is gone.
     enum RemoveOutcome: Equatable {
         case removed(String)
+        case onItsWay
         case failed(String)
     }
 
     /// Removes `row`'s agent from the open room on the computer that serves
     /// it. After an accepted receipt, the room reads again rather than assuming
     /// the member has already disappeared from its snapshot.
+    ///
+    /// `lifecycle` keeps the request until the computer refuses it or the
+    /// room's log decides it, so a repeat after a lost reply or a relaunch goes
+    /// out under the same `sendId`.
     func remove(_ row: MemberRow) async -> RemoveOutcome? {
-        guard let roomId = activeRoomId, let name = row.removableName, !isRemoving else { return nil }
+        guard let scope = openRoomScope, let name = row.removableName, !isRemoving,
+              memberRows.first(where: { $0.id == row.id })?.removalStatus == nil else { return nil }
         isRemoving = true
         defer { isRemoving = false }
-        let key = roomId + "\u{1}" + name
-        let sendId = unansweredRemovals[key] ?? "remove-\(UUID().uuidString)"
-        unansweredRemovals[key] = sendId
+        memberNews = nil
+        return await send(.removal(roomId: scope.roomId, name: name, agentID: row.agentID), name: name, scope: scope)
+    }
+
+    private func send(_ removal: RoomLifecycleActions.Action, name: String, scope: OpenRoom) async -> RemoveOutcome {
+        let roomId = scope.roomId
         do {
-            let result = try await client(for: roomId).roomsRemove(roomId: roomId, agentName: name, sendId: sendId)
-            unansweredRemovals[key] = nil
+            let reply = try await lifecycle.perform(removal, computer: computerKeys[scope.computer], client: clients[scope.computer])
+            guard case let .mutation(result) = reply else { throw RoomLifecycleUnresolved() }
             if result.receipt.state == .rejected {
                 return .failed("\(name) couldn't be removed.\n" + SharedRoomWording.reason(result.receipt.reason,
-                    for: .other, computer: computerName(computer(for: roomId))))
+                    for: .other, computer: computerName(scope.computer)))
             }
+            // Until the room has decided it, read the room on the computer that has the request.
+            if result.receipt.state != .committed { sharedActivity.pinnedComputers[roomId] = scope.computer }
             if activeRoomId == roomId { postsChanged(in: roomId) }
-            return .removed("\(name) was removed.")
+            return result.receipt.state == .committed ? .removed(Self.removedText(name)) : .onItsWay
         } catch {
-            // A refusal is the computer's answer, so the next tap is a new
-            // request. Without one, the request may have arrived, so the next
-            // tap repeats it under the same `sendId`.
-            if error.managementCode != nil { unansweredRemovals[key] = nil }
             if error.managementCode == "unknown_member" {
                 if activeRoomId == roomId { postsChanged(in: roomId) }
                 return .removed("\(name) isn't in this room anymore.")
@@ -1998,7 +2060,9 @@ extension RoomsViewModel {
     private var needsSharedRoomRead: Bool {
         guard let roomId = activeRoomId else { return false }
         return hubFault != nil || pendingRoomWrites.contains { $0.state != .rejected }
-            || postOutbox.posts(in: roomId).contains { $0.problem?.kind != .refused } || !pendingRoomActions.isEmpty
+            || postOutbox.posts(in: roomId).contains { $0.problem?.kind != .refused }
+            // A removal that got no answer waits for the person's next tap.
+            || pendingRoomActions.contains { $0.kind != .remove || $0.removalReceipt != nil }
     }
 
     var pendingPosts: [RoomPendingPost] {
@@ -2022,45 +2086,129 @@ extension RoomsViewModel {
     }
 
     struct InvitingMember: Identifiable {
+        var agentID: String?
         var author: RoomAuthor
+        var isMeeting: Bool
         var waiting: RoomHubState?
-        var id: String { author.name }
+        var id: String { agentID ?? author.name }
+        /// A channel seats a Fonso at once; a meeting asks it to come.
         var status: String {
-            waiting == nil ? "Inviting \(author.name)…" : "Inviting \(author.name) · \(SharedRoomWording.waitingForHub)"
+            let action = "\(isMeeting ? "Inviting" : "Adding") \(author.name)"
+            return waiting == nil ? "\(action)…" : "\(action) · \(SharedRoomWording.waitingForHub)"
+        }
+    }
+
+    /// Compared by id where the invite has one: another Fonso can have the
+    /// name of the one that is being invited.
+    private static func isInvited(_ agentID: String, name: String, among members: [InvitingMember]) -> Bool {
+        members.contains {
+            $0.agentID.map { $0 == agentID } ?? ($0.author.name.caseInsensitiveCompare(name) == .orderedSame)
         }
     }
 
     var invitingMembers: [InvitingMember] {
         let members = currentInviteMembers
+        let isMeeting = snapshot?.room.mode == "meeting"
         var seen: Set<String> = []
         return pendingRoomWrites.compactMap { write -> InvitingMember? in
             guard write.kind == "invite", write.state != .rejected, let invitee = write.invitee,
                   !Self.matchesInviteMember(invitee, members: members),
-                  let name = invitee.displayName, seen.insert(name).inserted else { return nil }
-            let agent = creatures.entries.values.first { $0.agentID == invitee.agentId }
-                ?? creatures.entries.values.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }
-            return InvitingMember(author: RoomAuthor(name: name, creature: agent?.creature,
-                tint: agent?.tint ?? RoomStyle.tint(for: name), isSelf: false), waiting: write.waiting)
+                  let name = invitee.displayName, seen.insert(invitee.agentId ?? name).inserted else { return nil }
+            let agent: AgentCreatureDirectory.Entry? = if let agentID = invitee.agentId {
+                creatures.entry(agentID: agentID)
+            } else {
+                creatures.entries.values.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }
+            }
+            return InvitingMember(agentID: invitee.agentId, author: RoomAuthor(name: name, creature: agent?.creature,
+                tint: agent?.tint ?? RoomStyle.tint(for: name), isSelf: false), isMeeting: isMeeting, waiting: write.waiting)
         }.sorted { $0.author.name < $1.author.name }
     }
 
     var invitingNames: [String] { invitingMembers.map(\.author.name) }
 
-    private var currentInviteMembers: (ids: Set<String>, names: Set<String>) {
-        let members = snapshot?.members ?? []
-        let ids = Set(members.compactMap { creatures.entry(harness: $0.identity.harness, session: $0.identity.sessionId)?.agentID })
-        return (ids, Set(members.compactMap { $0.displayName?.lowercased() }))
+    private var currentInviteMembers: [PendingRoomWrite.Invitee] {
+        (snapshot?.members ?? []).map { .init(agentId: agentID(of: $0), displayName: $0.displayName) }
     }
 
-    private static func matchesInviteMember(_ invitee: PendingRoomWrite.Invitee?, members: (ids: Set<String>, names: Set<String>)) -> Bool {
-        if let id = invitee?.agentId, members.ids.contains(id) { return true }
-        if let name = invitee?.displayName, members.names.contains(name.lowercased()) { return true }
-        return false
+    /// Whether the invited Fonso is a member. Only a member or an invite
+    /// without an id is compared by name, which two Fonsos can share in turn.
+    private static func matchesInviteMember(_ invitee: PendingRoomWrite.Invitee?, members: [PendingRoomWrite.Invitee]) -> Bool {
+        guard let invitee else { return false }
+        return members.contains { member in
+            if let id = invitee.agentId, let other = member.agentId { return id == other }
+            guard let name = invitee.displayName, let other = member.displayName else { return false }
+            return name.lowercased() == other.lowercased()
+        }
     }
+
+    private func removals(in scope: OpenRoom) -> [RoomLifecycleActions.Action] {
+        lifecycle.removals(computer: computerKeys[scope.computer], roomId: scope.roomId)
+    }
+
+    /// Whether a removed Fonso may still be a member. A member whose id the
+    /// app doesn't know can be the one, unless it chairs the room or is a
+    /// person, because neither can be removed.
+    private func mayStillBeMember(_ removal: RoomLifecycleActions.Action) -> Bool {
+        guard let members = snapshot?.members else { return true }
+        return members.contains { member in
+            guard member.role != "chair", member.identity.harness != Self.operatorHarness else { return false }
+            guard let removed = removal.agentID else { return removableName(member).map { $0 == removal.agent } ?? true }
+            return agentID(of: member).map { $0 == removed } ?? true
+        }
+    }
+
+    /// Says that a member was removed once a read of the room shows it: the
+    /// removal is in its log, or the member is gone. Reads don't list a removal
+    /// that is still on its way or was rejected, so for the others the computer
+    /// is asked again, after a pause.
+    private func settleRemovals(in scope: OpenRoom) {
+        let committed = committedEventIds
+        for removal in removals(in: scope) {
+            let isInLog = removal.removalReceipt.map { committed.contains($0.eventId) } ?? false
+            guard isInLog || !mayStillBeMember(removal) else { continue }
+            lifecycle.forgetRemoval(computer: computerKeys[scope.computer], sendId: removal.sendId)
+            memberNews = Self.removedText(removal.agent)
+        }
+        guard removalCheck == nil, removals(in: scope).contains(where: { $0.removalReceipt != nil }) else { return }
+        removalCheck = Task { [weak self, sleep] in
+            await sleep(.seconds(5))
+            await self?.checkRemovals(in: scope)
+            self?.removalCheck = nil
+        }
+    }
+
+    /// Repeats each removal that is on its way under its own `sendId`. The
+    /// computer answers with what became of the first one and removes nobody
+    /// twice.
+    private func checkRemovals(in scope: OpenRoom) async {
+        for removal in removals(in: scope) where removal.removalReceipt != nil {
+            guard isCurrent(scope) else { return }
+            let outcome = await send(removal, name: removal.agent ?? "The Fonso", scope: scope)
+            guard isCurrent(scope) else { return }
+            switch outcome {
+            case let .removed(text): memberNews = text
+            case let .failed(text):
+                // Without an answer it is still on its way.
+                if !removals(in: scope).contains(where: { $0.sendId == removal.sendId }) { memberNews = text }
+            case .onItsWay: break
+            }
+        }
+    }
+
+    private static func removedText(_ name: String?) -> String { "\(name ?? "The Fonso") was removed." }
+
+    /// The members page was closed, so what it said has been read.
+    func forgetMemberNews() { memberNews = nil }
 
     var pendingLifecycleRefusals: [RoomPendingRefusal] {
         guard let origin = sharedOrigin else { return [] }
-        return pendingRoomWrites.compactMap { write in
+        let computer = computerKeys[origin.computer]
+        // These were never sent again, so the computer has nothing to list.
+        let unnamed = lifecycle.invitesNeedingNewChoice(computer: computer, roomId: origin.roomId).map { action in
+            RoomPendingRefusal(write: PendingRoomWrite(eventId: action.sendId, kind: "invite", state: .rejected, sendId: action.sendId),
+                status: "\(action.agent ?? "The Fonso") couldn't be added.", reasonLine: RoomLifecycleWording.chooseFonsoAgain)
+        }
+        return unnamed + pendingRoomWrites.compactMap { write -> RoomPendingRefusal? in
             guard write.state == .rejected else { return nil }
             let status: String?
             let action: SharedRoomWording.Action
@@ -2117,6 +2265,11 @@ extension RoomsViewModel {
     func dismissLifecycleRefusal(_ row: RoomPendingRefusal) async {
         guard let origin = sharedOrigin, let id = row.write.sendId,
               pendingLifecycleRefusals.contains(where: { $0.id == row.id }) else { return }
+        let computer = computerKeys[origin.computer]
+        if lifecycle.invitesNeedingNewChoice(computer: computer, roomId: origin.roomId).contains(where: { $0.sendId == id }) {
+            lifecycle.forgetInvitesNeedingNewChoice(computer: computer, roomId: origin.roomId) { $0.sendId == id }
+            return
+        }
         _ = await dismissWrite(row.id, sendId: id, origin: origin)
     }
 
@@ -2156,6 +2309,10 @@ extension RoomsViewModel {
         let ids = Set(writes.filter(\.isPost).compactMap(\.sendId) + events.compactMap { $0.body?.sendId })
         guard !ids.isEmpty else { return }
         postOutbox.computerHas(ids, at: .init(computer: computerKeys[computer], roomId: roomId))
+        // Every computer's copy of a shared room has the same posts. One in the
+        // log arrived, even if it was sent through another computer.
+        let own = events.filter { $0.beat == .post && isSelf($0.author) }.compactMap { $0.body?.sendId }
+        postOutbox.roomHas(Set(own), roomId: roomId)
     }
 
     private func reconcileSharedWrites(_ writes: [PendingRoomWrite], scope: OpenRoom) {
@@ -2172,12 +2329,45 @@ extension RoomsViewModel {
         }
         sharedActivity.received(writes.filter { !alreadyInTranscript($0) }, origin: origin, committed: committed)
         let members = currentInviteMembers
+        settleInvites(writes, origin: origin, committed: committed, members: members)
         sharedActivity.retireOptimisticWrites(origin: origin) { write in
             alreadyInTranscript(write)
                 || (write.kind == "invite" && write.state != .rejected && Self.matchesInviteMember(write.invitee, members: members))
         }
         lifecycle.reconcileWrites(computer: computerKeys[scope.computer], roomId: scope.roomId, writes: writes)
         reconcilePosts(writes, events: events, computer: scope.computer, roomId: scope.roomId)
+    }
+
+    /// Says that a Fonso was added once a read of the room shows it: the invite
+    /// is in its log, or the Fonso is a member.
+    private func settleInvites(_ writes: [PendingRoomWrite], origin: SharedRoomOrigin, committed: Set<String>,
+                               members: [PendingRoomWrite.Invitee]) {
+        let key = computerKeys[origin.computer]
+        // The reply to an invite was lost, and the room's list shows that it arrived.
+        for action in lifecycle.pendingActions(computer: key, roomId: origin.roomId) where action.kind == .invite {
+            guard let write = writes.first(where: { $0.sendId == action.sendId && $0.state != .rejected }) else { continue }
+            invitesOnTheirWay.append(.init(origin: origin, eventId: write.eventId, sendId: action.sendId,
+                                           invitee: .init(agentId: action.agentID, displayName: action.agent)))
+        }
+        // A saved invite without an id isn't sent again, but it did arrive if
+        // the room has a member of that name.
+        lifecycle.forgetInvitesNeedingNewChoice(computer: key, roomId: origin.roomId) { action in
+            members.contains { $0.displayName != nil && $0.displayName == action.agent }
+        }
+        let isMeeting = snapshot?.room.mode == "meeting"
+        var waiting: [InviteOnItsWay] = []
+        for invite in invitesOnTheirWay {
+            if invite.origin != origin {
+                waiting.append(invite)
+            } else if committed.contains(invite.eventId) || Self.matchesInviteMember(invite.invitee, members: members) {
+                if let name = invite.invitee.displayName { memberNews = Self.addedText(name, isMeeting: isMeeting) }
+            } else if !writes.contains(where: {
+                $0.state == .rejected && ($0.eventId == invite.eventId || ($0.sendId != nil && $0.sendId == invite.sendId))
+            }) {
+                waiting.append(invite)
+            }
+        }
+        invitesOnTheirWay = waiting
     }
 }
 

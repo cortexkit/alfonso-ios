@@ -13,6 +13,7 @@ extension UserProfileStore {
 final class FlowDateText {
     private let now: Date
     private let locale: Locale
+    private let phoneZone: TimeZone
     private var calendar: Calendar
     private var formatters: [String: DateFormatter] = [:]
 
@@ -20,6 +21,7 @@ final class FlowDateText {
          phoneZone: TimeZone = .autoupdatingCurrent) {
         self.now = now
         self.locale = locale
+        self.phoneZone = phoneZone
         calendar = locale.calendar
         calendar.timeZone = zoneID.flatMap(TimeZone.init(identifier:)) ?? phoneZone
     }
@@ -47,7 +49,8 @@ final class FlowDateText {
         let fractional = iso.date(from: spelling)
         iso.formatOptions = [.withInternetDateTime]
         guard let date = fractional ?? iso.date(from: spelling) else { return nil }
-        let time = text(date, template: "jmm")
+        // Away from home the phone's clock shows another hour, so the time names its zone.
+        let time = text(date, template: "jmm") + zoneName(calendar.timeZone, as: calendar.timeZone.identifier)
         if calendar.isDate(date, inSameDayAs: now) { return "Today at \(time)" }
         if let tomorrow = calendar.date(byAdding: .day, value: 1, to: now), calendar.isDate(date, inSameDayAs: tomorrow) {
             return "Tomorrow at \(time)"
@@ -55,23 +58,50 @@ final class FlowDateText {
         return "\(day(Int64(date.timeIntervalSince1970 * 1_000))) at \(time)"
     }
 
+    /// A cron schedule in the desktop's words (`cron_words`): "Every 10 minutes",
+    /// "Daily at 08:00", "Every Monday at 09:30". Nil for any other schedule.
+    ///
     /// A recurring wall-clock time stays in the schedule's zone. Converting it once
     /// to the phone's zone would be wrong across changes in daylight saving time.
     func recurringTime(_ expression: String, zone: String?) -> String? {
         let fields = expression.split(separator: " ")
-        guard fields.count == 5, fields[2] == "*", fields[3] == "*",
-              fields[0].allSatisfy(\.isNumber), let minute = Int(fields[0]), (0...59).contains(minute),
-              fields[1].allSatisfy(\.isNumber), let hour = Int(fields[1]), (0...23).contains(hour) else { return nil }
+        guard fields.count == 5, fields[2] == "*", fields[3] == "*" else { return nil }
+        func number(_ field: Substring, below end: Int) -> Int? {
+            field.utf8.allSatisfy { (48...57).contains($0) } ? Int(field).flatMap { $0 < end ? $0 : nil } : nil
+        }
+        func step(_ field: Substring, below end: Int) -> Int? {
+            field.hasPrefix("*/") ? number(field.dropFirst(2), below: end).flatMap { $0 > 0 ? $0 : nil } : nil
+        }
+        func every(_ count: Int, _ unit: String) -> String { count == 1 ? "Every \(unit)" : "Every \(count) \(unit)s" }
+        if fields[4] == "*" {
+            if fields[1] == "*" {
+                if fields[0] == "*" { return every(1, "minute") }
+                if let count = step(fields[0], below: 60) { return every(count, "minute") }
+                return number(fields[0], below: 60).map { _ in every(1, "hour") }
+            }
+            if let count = step(fields[1], below: 24) { return number(fields[0], below: 60).map { _ in every(count, "hour") } }
+        }
+        guard let minute = number(fields[0], below: 60), let hour = number(fields[1], below: 24) else { return nil }
         let days: String
         switch fields[4] {
         case "*": days = "Daily"
         case "1-5": days = "Weekdays"
-        default: return nil
+        default:
+            // Sunday is both 0 and 7.
+            guard let day = number(fields[4], below: 8) else { return nil }
+            days = "Every " + ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][day % 7]
         }
         let id = zone ?? "UTC"
         guard let scheduleZone = TimeZone(identifier: id) else { return nil }
-        let suffix = scheduleZone == calendar.timeZone ? "" : " (\(id))"
-        return "\(days) at \(String(format: "%02d:%02d", hour, minute))\(suffix)"
+        return "\(days) at \(String(format: "%02d:%02d", hour, minute))\(zoneName(scheduleZone, as: id))"
+    }
+
+    /// " (Europe/Madrid)" behind a time that the phone's own clock doesn't show.
+    /// `id` is the zone as the schedule names it: iOS calls UTC "GMT".
+    private func zoneName(_ zone: TimeZone, as id: String) -> String {
+        let halfAYearOn = now.addingTimeInterval(182 * 86_400)
+        let same = [now, halfAYearOn].allSatisfy { zone.secondsFromGMT(for: $0) == phoneZone.secondsFromGMT(for: $0) }
+        return same ? "" : " (\(id))"
     }
 
     private func text(_ date: Date, template: String) -> String {

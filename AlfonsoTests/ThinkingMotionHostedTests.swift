@@ -496,12 +496,18 @@ struct ThinkingMotionHostedTests {
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
     }
 
+    private func screenForExpiredSend() throws -> (Screen, OutboxTestClock) {
+        let clock = OutboxTestClock()
+        return (try Screen(outbox: MessageOutbox(retryInterval: .seconds(3600), now: { clock.now })), clock)
+    }
+
     @Test func uncertainSendFoldsTheBudAndStaysHiddenWhenReopened() async throws {
-        let screen = try Screen()
+        let (screen, clock) = try screenForExpiredSend()
         defer { screen.close() }
         try await screen.send()
         try await Task.sleep(for: .milliseconds(700))
         try screen.renderCloud(name: "uncertain-in-flight")
+        clock.now += MessageOutbox.resendWindow
         await screen.gate.dropConnection()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         let id = try #require(await screen.gate.messageID)
@@ -642,10 +648,11 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func uncertainSendCanResumeOnlyAfterAcceptanceWhileWorking() async throws {
-        let screen = try Screen()
+        let (screen, clock) = try screenForExpiredSend()
         defer { screen.close() }
         try await screen.send()
         let id = try #require(await screen.gate.messageID)
+        clock.now += MessageOutbox.resendWindow
         await screen.gate.dropConnection()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         screen.computer.put(.waiting("A new turn", id: id))
@@ -669,10 +676,11 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func editingAnUncertainSendCannotReviveItsBudOnReturn() async throws {
-        let screen = try Screen()
+        let (screen, clock) = try screenForExpiredSend()
         defer { screen.close() }
         try await screen.send()
         let id = try #require(await screen.gate.messageID)
+        clock.now += MessageOutbox.resendWindow
         await screen.gate.dropConnection()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         try #require(await screen.outbox.takeForEditing(recordID: id) != nil)
@@ -683,12 +691,13 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func backgroundedUncertainSendStaysHiddenAfterRestoring() async throws {
-        let screen = try Screen()
+        let (screen, clock) = try screenForExpiredSend()
         defer { screen.close() }
         try await screen.send()
         screen.visibility.foreground = false
         NotificationCenter.default.post(name: UIApplication.willResignActiveNotification, object: nil)
         try #require(await screen.until { !screen.bar.thinkingMotion.state.visible })
+        clock.now += MessageOutbox.resendWindow
         await screen.gate.dropConnection()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         screen.visibility.foreground = true

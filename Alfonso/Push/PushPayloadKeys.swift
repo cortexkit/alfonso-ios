@@ -621,13 +621,6 @@ enum PushPayloadReader {
               elicitationID(inPlaintext: plaintext) != nil,
               let kind = fields[PushPayloadKeys.cardKind] as? String else { return nil }
         let heading: String
-        if kind == "manifest_binding" {
-            // Never append a card subject: it could carry repository details.
-            guard let name = agentName(inPlaintext: plaintext),
-                  let shown = displayText(name.split(whereSeparator: \.isWhitespace).joined(separator: " "), limit: 64)
-            else { return "Approve a repository" }
-            return "Approve a repository for \(shown)"
-        }
         // A settings change never shows its subject or any plan detail on the
         // lock screen; the card itself shows the change once opened.
         if kind == "config_plan" { return "Approve a settings change" }

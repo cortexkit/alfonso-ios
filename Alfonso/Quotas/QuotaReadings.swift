@@ -98,6 +98,11 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
     let stale: QuotaStale?
     /// Why there is no reading at all, such as `credential_absent`.
     let errorClass: String?
+    /// What to do where nobody can tell whose key an entry is, for example
+    /// because two are stored for one provider. The service writes it for
+    /// people. Nil for an entry that names its account or sign-in, whose error
+    /// text is a technical one.
+    var advice: String? = nil
     /// Whether the entry carries a `usage` object, even an empty one: what
     /// `ck quota` calls a connected account. A credit-only provider is
     /// connected with no limits; an account insula can't read is not.
@@ -142,6 +147,9 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
         savedResets = try container.decodeIfPresent(QuotaSavedResets.self, forKey: .savedResets)
         stale = try container.decodeIfPresent(QuotaStale.self, forKey: .stale)
         errorClass = try container.decodeIfPresent(String.self, forKey: .errorClass)
+        if errorClass != nil, account == nil, !container.contains(.credentialRef) {
+            advice = try container.decodeIfPresent(String.self, forKey: .error).flatMap { PushPayloadReader.displayText($0, limit: 300) }
+        }
     }
 
     struct Identity: Hashable {
@@ -159,7 +167,7 @@ struct QuotaEntry: Decodable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass
+        case provider, account, personId, accountInfo, fetchedAt, usage, spend, savedResets, stale, errorClass, error, credentialRef
     }
 
     private struct AccountInfo: Decodable {

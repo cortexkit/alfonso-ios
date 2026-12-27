@@ -9,6 +9,7 @@ import UIKit
     private static let linkedAccount = "Use the CortexKit account already linked to this phone."
     private static let firstUseInstructions = "Sign in the same way you did on the computer. Another method can create a separate account."
     private static let firstUseFootnote = "New to CortexKit? Your first sign-in creates an account."
+    private static let legalLinks = ["Privacy policy", "Terms"]
 
     @Test(arguments: [false, true], [false, true])
     func methodArtworkOrderAndWrapping(_ dark: Bool, _ largest: Bool) async throws {
@@ -20,7 +21,7 @@ import UIKit
         try await withFirstUse(rig, style: style, category: category) { navigation, window in
             let page = try #require(navigation.topViewController as? PhoneSignInPage)
             let expected = ["Sign in to CortexKit", Self.firstUseInstructions, "This phone: Test iPhone"] + Self.methods
-                + [Self.firstUseFootnote + " Use a passkey if you already have one."]
+                + [Self.firstUseFootnote + " Use a passkey if you already have one."] + Self.legalLinks
             #expect(labels(window) == expected)
             try checkMethods(page, window: window, dark: dark, largest: largest)
             try reviewScroll(page, in: window, named: "choices")
@@ -46,7 +47,7 @@ import UIKit
         let settings = settingsBytes(rig)
 
         try await withFirstUse(rig, style: .light, category: .large) { navigation, window in
-            #expect(labels(window) == ["Sign in to CortexKit", "This phone: Test iPhone", Self.email, Self.firstUseFootnote])
+            #expect(labels(window) == ["Sign in to CortexKit", "This phone: Test iPhone", Self.email, Self.firstUseFootnote] + Self.legalLinks)
             try await checkEmailPage(in: navigation, window: window, rig: rig, named: "first-use-email-only")
         }
         try await rig.withDiagnostics { navigation, _, window in

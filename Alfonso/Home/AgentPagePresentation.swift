@@ -92,7 +92,7 @@ enum AgentPagePresentation {
             case working
             /// Running but not working right now.
             case quiet
-            /// Not running, not answering, not confirmed, or status unknown.
+            /// Not running, not answering, not confirmed, unpaired, or status unknown.
             case away
             /// A chat start failed.
             case fault
@@ -128,8 +128,8 @@ enum AgentPagePresentation {
     /// When the computer running the agent isn't answering, the row is only
     /// what that computer last sent, so the line says that instead, with when
     /// the computer last answered if it did since the app started. A computer
-    /// that hasn't confirmed this app leaves the row just as old, and the line
-    /// names that reason.
+    /// that hasn't confirmed this app, or has ended the pairing, leaves the
+    /// row just as old, and the line names that reason.
     static func stateLine(
         for row: AgentFleetRow, now: Date, reach: ComputerReach = .answering, holderName: String? = nil,
         showingChatStart: Bool = true
@@ -138,6 +138,7 @@ enum AgentPagePresentation {
             return StateLine(text: notAnsweringText(lastAnswered: lastAnswered, now: now), tone: .away)
         }
         if reach == .unconfirmed { return StateLine(text: UnconfirmedAppWords.state, tone: .away) }
+        if reach == .unpaired { return StateLine(text: EndedPairingWords.state, tone: .away) }
         if let move = row.harnessMove {
             return StateLine(text: HarnessMoveWords.moving(to: move.to.harness), tone: .quiet)
         }
@@ -191,6 +192,8 @@ enum AgentPagePresentation {
         /// Answers, but hasn't confirmed this app, so it tells the phone
         /// nothing about the agent.
         case unconfirmed
+        /// Has ended the pairing with this phone, so it answers nothing.
+        case unpaired
     }
 
     /// An age without its "ago": "now", "25m", "3h", "2d".

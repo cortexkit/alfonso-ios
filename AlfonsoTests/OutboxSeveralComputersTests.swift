@@ -16,11 +16,10 @@ struct OutboxSeveralComputersTests: AsyncPredicateTestWaits, OutboxTestSchedulin
     private let unreachable = UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
 
     private func makeOutbox(
-        _ sleep: HeldSleep, _ clock: OutboxTestClock,
-        evidence: MessageDedupeEvidence = MessageDedupeEvidenceTests.fresh()
+        _ sleep: HeldSleep, _ clock: OutboxTestClock
     ) -> MessageOutbox {
         MessageOutbox(
-            dedupeEvidence: evidence, retryInterval: retry,
+            retryInterval: retry,
             sleep: { await sleep.sleep($0) }, now: { clock.now })
     }
 
@@ -39,7 +38,7 @@ struct OutboxSeveralComputersTests: AsyncPredicateTestWaits, OutboxTestSchedulin
 
     @discardableResult
     private func send(
-        _ text: String, to computer: String?, on outbox: MessageOutbox, sender: ScriptedSender,
+        _ text: String, to computer: String?, on outbox: MessageOutbox, sender: any AlfonChatSender,
         store: SentMessageStore
     ) async -> SentMessage {
         let record = SentMessage(text: text)
@@ -127,19 +126,15 @@ struct OutboxSeveralComputersTests: AsyncPredicateTestWaits, OutboxTestSchedulin
     }
 
     /// A message that may have arrived stays with its computer: only that
-    /// computer can tell a repeat from a new message. Here the studio
-    /// recognises repeats, so the dropped message waits in line to be sent
-    /// again; the conversation moving to the virtual machine doesn't take it
-    /// along, and its next try goes to the studio.
+    /// computer can recognise a repeat. Moving the conversation to the
+    /// virtual machine does not move the waiting message along with it.
     @Test func aWaitingMessageThatMayHaveArrivedStaysWithItsComputer() async throws {
         let (persistence, directory) = temporaryPersistence()
         defer { try? FileManager.default.removeItem(at: directory) }
         let sleep = HeldSleep()
         let clock = OutboxTestClock()
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: session, computer: "studio")
         let asked = SenderRequests()
-        let outbox = makeOutbox(sleep, clock, evidence: evidence)
+        let outbox = makeOutbox(sleep, clock)
         defer { outbox.stop() }
         await outbox.start(persistence: persistence) { session, computer in
             asked.record(session: session, computer: computer)
@@ -171,25 +166,18 @@ struct OutboxSeveralComputersTests: AsyncPredicateTestWaits, OutboxTestSchedulin
             asked.record(session: session, computer: computer)
             return ScriptedSender([])
         }
-        let studio = ScriptedSender([.failure(FedFailure.disconnected)])
+        let studio = GatedOutboxSender([.failure(FedFailure.disconnected)])
         let record = await send("hello", to: "studio", on: outbox, sender: studio, store: temporaryStore())
-        #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
+        try #require(await eventually { await studio.isHeld })
+        clock.now += MessageOutbox.resendWindow
+        await studio.releaseFirstAttempt()
+        try #require(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
 
         outbox.conversation(session, runsOn: "vm")
         outbox.sendAgain(recordID: record.id)
         #expect(await eventually { !outbox.holds(recordID: record.id) })
-        #expect(await studio.sent == ["hello", "hello"], "sending again didn't go to the message's own computer")
+        #expect(await studio.clientMessageIDs == [record.id, record.id], "sending again didn't go to the message's own computer")
         #expect(asked.computers.isEmpty, "the message that may have arrived was sent to another computer")
-    }
-
-    /// Whether a computer recognises repeated messages is known per computer
-    /// and conversation, since paired computers can run different versions.
-    @Test func repeatEvidenceIsKeptPerComputer() async {
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: session, computer: "studio")
-        #expect(await evidence.confirms(session: session, computer: "studio"))
-        let otherComputer = await evidence.confirms(session: session, computer: "vm")
-        #expect(!otherComputer, "one computer's receipt vouched for another")
     }
 
     /// The chat screen queues each message with the key of the computer its

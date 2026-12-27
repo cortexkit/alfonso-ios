@@ -169,7 +169,9 @@ final class SecretUseCardView: ApprovalCardBody {
                                                               includesAgentClaims: showsAgentDetails))
             } else {
                 details.append(secretRow(statement))
-                details.append(Furniture.scope(SecretUseCard.useDetails(statement), traits: traitCollection))
+                let signsIn = statement.signsIn && SecretUseCard.signingIn(items) < count
+                details.append(Furniture.scope(SecretUseCard.useDetails(statement) + (signsIn ? [SecretUseCard.alsoSignsIn] : []),
+                                               traits: traitCollection))
             }
             if showsAgentDetails {
                 details.append(AskPageUI.caption(SecretUseCard.coverageLine(statement), symbol: "person.2",

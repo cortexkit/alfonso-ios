@@ -72,7 +72,7 @@ struct SharedPiecesReferenceTests {
                     board.preparationSettled && board.rowIDs.contains(.lane("ln_layout"))
                         && board.rowIDs.contains(.lane("ln_notes"))
                 })
-                try Self.layout(window)
+                try #require(await WatchTestSupport.stands(window))
                 try Self.check(window, name: Self.name("dock", style))
                 // The dock preloads neighbouring pages into its own parent.
                 // Use a separate provider so the chat can be its own root.
@@ -89,7 +89,7 @@ struct SharedPiecesReferenceTests {
                     return chat.collectionController.drawnEntriesForTesting.contains { $0.replyTurn != nil }
                         && chat.list.drawing.look == chat.look.number
                 })
-                try Self.layout(window)
+                try #require(await WatchTestSupport.stands(window))
                 try Self.check(window, name: Self.name("chat", style))
             }
         }

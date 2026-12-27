@@ -22,6 +22,9 @@ final class AccountDeletionGate: NSObject, @unchecked Sendable {
         case removedHere
         /// The account says that it doesn't have this phone any more.
         case removedElsewhere
+        /// The settings came from another phone, in a backup. The account
+        /// doesn't know this one yet.
+        case newPhone
 
         var isRemoval: Bool { self != .accountDeleted }
     }
@@ -173,9 +176,10 @@ final class AccountDeletionGate: NSObject, @unchecked Sendable {
         if changed { NotificationCenter.default.post(name: Self.didDelete, object: self) }
     }
 
-    /// Closes the latch because the account no longer has this phone. Only the
-    /// account may say so: call this only once it confirmed the removal this
-    /// phone asked for, or answered a token renewal with `device_removed`.
+    /// Closes the latch because the account doesn't have this phone. Of a phone
+    /// that was signed in only the account may say so: call this only once it
+    /// confirmed the removal this phone asked for, or answered a token renewal
+    /// with `device_removed`.
     ///
     /// The account's id isn't recorded, since the same person may sign in to the
     /// same account again. A latch that is already closed keeps its reason.

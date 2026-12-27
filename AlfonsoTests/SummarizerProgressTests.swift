@@ -110,6 +110,34 @@ struct SummarizerProgressTests {
         #expect(off.progress(in: .card)?.detail == nil)
     }
 
+    /// Magic Context's own recordings of a chat whose summaries no model may write.
+    @Test func aMissingModelIsNamedInPlaceOfAPauseOrAWait() throws {
+        let folder = MagicContextV10Samples.folder.deletingLastPathComponent().appendingPathComponent("mc-app-read-summarizer-cause-v1")
+        func presentation(_ name: String) throws -> SummarizerPresentation {
+            let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name + ".session-data.reply.json"))) as? [String: Any])
+            let reply = try FedManagementClient.decodeReply(body: JSONSerialization.data(withJSONObject: #require(sample["response"])),
+                                                            method: FedOperation.sessionDataRead.rawValue)
+            return .init(value: try #require(try MagicContextReads.summarizer(reply)), formatTime: { _ in "14:05" })
+        }
+        let reason = "The pay-per-use key for \"example-provider\" could take this job, but it is used only when a model is named; "
+            + "this can be allowed in the AI Model Routing settings."
+        for (name, count) in [("paused", "0 of 30"), ("waiting", "36 waiting")] {
+            let shown = try #require(try presentation(name).progress(in: .details))
+            #expect(shown.title == "Summarizing history is paused." && shown.detail == reason + "\nTries again at 14:05", "\(name)")
+            #expect(shown.tone == .needsPerson && shown.isActive && shown.count == count, "\(name)")
+        }
+        #expect(try presentation("waiting").joinNotice?.title == "Summarizing is paused.")
+        #expect(try presentation("cleared").progress(in: .details) == nil)
+
+        // Without a sentence the settings are named, and a cause that isn't known changes nothing.
+        let silent = try SummarizerSamples.presentation(SummarizerSamples.wireState(["state": "waiting", "on": "capacity", "cause": ["code": "no_model"]]))
+        #expect(silent.progress(in: .card)?.detail == "Choose a model for summaries in the settings of AI Model Routing.")
+        for cause in [["code": "something_new"], "no_model"] as [Any] {
+            let other = try SummarizerSamples.presentation(SummarizerSamples.wireState(["state": "waiting", "on": "capacity", "cause": cause]))
+            #expect(other.progress(in: .card)?.title == "Waiting for a model to be free.")
+        }
+    }
+
     @Test func runningAndFinishedWrapupUseEachPlacesWords() throws {
         let running = try SummarizerSamples.presentation(SummarizerSamples.reply("wrapup-running"))
         let card = try #require(running.progress(in: .card))

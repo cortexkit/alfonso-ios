@@ -70,6 +70,8 @@ final class DiagnosticsComputerStore {
                 live = .path(route.path, localNetworkUnavailable: reading.snapshot.lanPathUnavailable)
             } else if case .notAnswering? = status?.state {
                 live = .status(.notAnswering)
+            } else if status?.state == .unpaired {
+                live = .status(.unpaired)
             } else {
                 live = .status(.notChecked)
             }

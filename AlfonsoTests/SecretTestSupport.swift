@@ -503,3 +503,43 @@ enum SecretGolden {
         scope: .apiKey(host: "x.test", pathPrefix: "/repos/a", location: "header:X-Api-Key"),
         grants: [])
 }
+
+/// Records the full production parameter object, including feature arrays, while
+/// delegating scripted transport behavior and effect settlement to the shared fake.
+actor VaultAccessTestClient: ManagementClient {
+    let vault: SecretFakeVault
+    nonisolated let computerID: String?
+    nonisolated let vaultMemberID: String?
+    private(set) var requests: [(String, Data)] = []
+
+    init(_ vault: SecretFakeVault = SecretFakeVault()) {
+        self.vault = vault
+        computerID = vault.computerID
+        vaultMemberID = vault.vaultMemberID
+    }
+    func isOperationAvailable(_ method: String) async -> Bool { await vault.isOperationAvailable(method) }
+    func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        requests.append((method, try #require(SecretCanonicalJSON.encode(params))))
+        return try await vault.call(method: method, params: params)
+    }
+    func callTracked(method: String, params: [String: any Sendable]) async throws -> ManagementTrackedReply {
+        try await callTracked(method: method, params: params, dispatchAllowed: nil)
+    }
+    func callTracked(method: String, params: [String: any Sendable],
+                     dispatchAllowed: (@Sendable () -> Bool)?) async throws -> ManagementTrackedReply {
+        guard dispatchAllowed?() != false else {
+            throw ManagementTrackedCallError(effect: nil, underlying: UndispatchedCallError(ManagementDispatchVeto()))
+        }
+        if method == FedOperation.consentAnswer.rawValue {
+            let wire = try FedManagementClient.wireParams(params, harness: "unused", sessionID: "unused",
+                                                          callerDirectory: "/unused", method: method)
+            #expect(try wire == FedJSONObject.snapshot(params))
+        }
+        requests.append((method, try #require(SecretCanonicalJSON.encode(params))))
+        return try await vault.callTracked(method: method, params: params)
+    }
+    func settledOutcome(ofEffect effect: String, method: String, timeout: Duration) async throws -> Data {
+        try await vault.settledOutcome(ofEffect: effect, method: method, timeout: timeout)
+    }
+    func bodies(_ operation: FedOperation) -> [Data] { requests.filter { $0.0 == operation.rawValue }.map(\.1) }
+}

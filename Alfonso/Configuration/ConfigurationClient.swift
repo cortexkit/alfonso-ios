@@ -90,9 +90,27 @@ struct ConfigurationClient: Sendable {
 
     /// Removes every current grant the plugin list's `permission_id` names, through the same tracked
     /// Approvals sender the Permissions page uses. Sent once per Save; an unclear answer is read back by its
-    /// effect, never sent again.
-    func revokePlugin(permissionID: String) async -> PermissionRevokeAttempt {
-        await management.sendPermissionRevoke(module: ConfigurationWire.pluginModule, id: permissionID)
+    /// effect, never sent again. Without a `scope` a permission that counts on several computers ends on this one alone.
+    func revokePlugin(permissionID: String, scope: PermissionRevokeScope? = nil) async -> PermissionRevokeAttempt {
+        await management.sendPermissionRevoke(module: ConfigurationWire.pluginModule, id: permissionID, scope: scope)
+    }
+
+    enum PluginReach {
+        case everywhere(PermissionRevokeScope)
+        /// Approvals lists the permission, but this computer can't remove it from the others.
+        case onlyHere
+        /// The list doesn't show exactly one such permission with a record that can be read.
+        case unclear
+    }
+
+    /// What `permissions.revoke` needs to end a plugin on all of the person's computers. The plugin list only says that its permission
+    /// counts on several of them; the signed record's names stand in Approvals' list.
+    func pluginReach(permissionID: String) async throws -> PluginReach {
+        guard case let .inventory(_, modules) = try await management.permissionsListAll(),
+              case let .listed(grants, _)? = modules.first(where: { $0.module == ConfigurationWire.pluginModule })?.state else { return .unclear }
+        let rows = grants.filter { $0.grantsAccess && ConfigurationWire.Plugin.sameID($0.id, permissionID) }
+        guard rows.count == 1, let scope = PermissionRevokeScope(.allComputers, of: rows[0]) else { return .unclear }
+        return rows[0].shared?.revokesEverywhere == true ? .everywhere(scope) : .onlyHere
     }
 
     func abilities(_ agentID: String) async throws -> [ConfigurationWire.Ability] {

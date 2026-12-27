@@ -889,7 +889,7 @@ struct AskSendProgressTests {
     }
 
     private static func until(
-        _ description: String, since start: ContinuousClock.Instant = .now, within timeout: Duration = .seconds(2),
+        _ description: String, since start: ContinuousClock.Instant = .now, within timeout: Duration = .seconds(15),
         _ ready: () -> Bool
     ) async throws {
         let end = start + timeout

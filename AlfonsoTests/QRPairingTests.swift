@@ -115,6 +115,7 @@ struct QRPairingModelTests: AsyncPredicateTestWaits {
         dialer: ScriptedDialer, rows: [RdvRegistryRow]? = [row(studioKey)], saved: Saved,
         spentCodes: SpentPairingCodes = SpentPairingCodes(),
         appAttestSupported: Bool = true, now: Date = QRSample.now, phoneClock: PhoneClockCheck = PhoneClockCheck(),
+        endedPairings: Set<String> = [],
         reconnectAfterProof: @escaping @MainActor (String) async -> Void = { _ in }
     ) -> QRPairingModel {
         QRPairingModel(
@@ -124,6 +125,7 @@ struct QRPairingModelTests: AsyncPredicateTestWaits {
                 return rows
             },
             paired: { saved.computers },
+            endedPairings: { endedPairings },
             save: { saved.computers.append($0) },
             reconnectAfterProof: reconnectAfterProof,
             now: { now },
@@ -314,6 +316,40 @@ struct QRPairingModelTests: AsyncPredicateTestWaits {
         #expect(await attempt.closed)
         #expect(QRPairingModel.provedTitle("Studio") == "Studio has checked this phone")
         #expect(QRPairingModel.proveTitle("Studio") == "Studio is already paired with this phone")
+    }
+
+    /// A computer that has ended the pairing is still in the list. It is paired
+    /// as one that isn't: with the account's list, the words and the person's
+    /// yes, and it isn't warned about for having its own name.
+    @Test func aListedComputerThatEndedThePairingIsPairedAnew() async throws {
+        let listed = PairedComputer(peerPublicKeyHex: Self.studioKey, name: "Studio")
+        let saved = Saved()
+        saved.computers = [listed]
+        // Without App Attest, too: a listed computer would stop there.
+        let model = makeModel(dialer: ScriptedDialer(attempt: ScriptedAttempt(words: Self.words, decision: .granted)),
+                              saved: saved, appAttestSupported: false, endedPairings: [listed.id])
+        await model.scanned(QRSample.text())
+        guard case let .confirming(computer, words) = model.step else {
+            Issue.record("expected the confirmation, got \(model.step)")
+            return
+        }
+        #expect(words == Self.words && !computer.proving)
+        #expect(saved.computers == [listed], "saved before the person confirmed")
+        let token = try #require(model.confirmationToken)
+        await model.confirmAccepted(token: token).value
+        #expect(model.step == .paired(computer))
+        #expect(saved.computers.count == 2, "the pairing wasn't saved")
+
+        // The account still has a say, and so does another computer's name.
+        let off = makeModel(dialer: ScriptedDialer(attempt: nil), rows: [], saved: saved, endedPairings: [listed.id])
+        await off.scanned(QRSample.text())
+        #expect(off.step == .refused(QRPairingModel.notOnAccount))
+        let twin = Saved()
+        twin.computers = [listed, PairedComputer(peerPublicKeyHex: String(repeating: "9", count: 64), name: "Studio")]
+        let warned = makeModel(dialer: ScriptedDialer(attempt: nil), saved: twin, endedPairings: [listed.id])
+        warned.startScan(QRSample.text())
+        #expect(await eventually { if case .sameName = warned.step { return true }; return false })
+        await warned.cancel().value
     }
 
     @Test func attestCommandUsesThePhoneFingerprint() async {

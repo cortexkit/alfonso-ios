@@ -108,7 +108,19 @@ struct AskAttachmentReferenceTests {
             else { try #require(pager.pages[0]?.imageScrollView).setZoomScale(2.5, animated: false) }
             try await Task.sleep(for: .milliseconds(100))
         }
-        let result = try UIKitComparison.capture(window)
+        let review = UIKitComparison.ReviewArtifacts(folder: Self.artifacts.appendingPathComponent("diff"),
+            referencePNGFolder: Self.artifacts.appendingPathComponent("before"))
+        var result = try UIKitComparison.capture(window)
+        var differences = try UIKitComparison.compare(window, referenceIn: Self.references, named: name,
+            review: review, capture: result)
+        // A slow machine needs longer than the pause above to lay out a document.
+        let deadline = ContinuousClock.now + .seconds(8)
+        while !differences.isEmpty, ContinuousClock.now < deadline {
+            try await Task.sleep(for: .milliseconds(200))
+            result = try UIKitComparison.capture(window)
+            differences = try UIKitComparison.compare(window, referenceIn: Self.references, named: name,
+                review: review, capture: result)
+        }
         let labels = result.accessibility.compactMap(\.label)
         try #require(labels.contains("Close"), "Missing native AX for \(name): \(labels)")
         if state == .videoPlaying {
@@ -117,15 +129,11 @@ struct AskAttachmentReferenceTests {
             #expect(player.showsPlaybackControls)
         }
         assertVisibleControls(in: window, host: host, name: name)
-        let review = UIKitComparison.ReviewArtifacts(folder: Self.artifacts.appendingPathComponent("diff"),
-            referencePNGFolder: Self.artifacts.appendingPathComponent("before"))
         if ProcessInfo.processInfo.environment["ALFONSO_WRITE_ATTACHMENT_REVIEW"] == "1" {
             let after = UIKitComparison.ReviewArtifacts(folder: Self.artifacts.appendingPathComponent("after"))
             try after.writeReferencePNG(result.png, named: name)
             try result.writeAccessibility(to: after.folder, named: name)
         }
-        let differences = try UIKitComparison.compare(window, referenceIn: Self.references, named: name,
-            review: review, capture: result)
         #expect(differences.isEmpty, "\(name): \(differences.joined(separator: "; "))")
     }
 

@@ -918,30 +918,25 @@ extension ManagementClient {
     /// The computer's reply is read rather than assumed: a refusal comes back
     /// as a call that succeeded.
     ///
-    /// `clientMessageID` is the same on every attempt to send this message. A
-    /// computer that keeps message ids answers a repeated attempt with its
-    /// first receipt and doesn't deliver the message again; its receipts have
-    /// a `duplicate` field. Whether this receipt has it is recorded for the
-    /// conversation in `dedupeEvidence`, which the outbox reads to decide
-    /// whether it may resend a message whose connection dropped.
+    /// `clientMessageID` stays the same on each attempt so Chat Views can
+    /// return the first receipt instead of delivering a repeat.
     func enqueueUserMessage(
         session: String, text: String, attachments: [MessageAttachment] = [],
         clientMessageID: String? = nil,
         photoStore: SentPhotoStore = .shared,
-        dedupeEvidence: MessageDedupeEvidence = .shared,
-        route: SessionRoute = .occipital,
         harness: String? = nil
     ) async throws -> EnqueueMessageOutcome {
         guard readsOccipitalTranscript, let harness, !harness.isEmpty else {
             throw UndispatchedCallError(SessionRoutePending())
         }
         if !attachments.isEmpty {
-            return try await PromptUploadSend(client: self, photoStore: photoStore, dedupeEvidence: dedupeEvidence)
+            return try await PromptUploadSend(client: self, photoStore: photoStore)
                 .send(session: session, harness: harness, text: text, attachments: attachments,
                       messageID: clientMessageID ?? UUID().uuidString)
         }
         var params: [String: any Sendable] = ["session": session, "harness": harness, "text": text, "mode": "steer"]
         if let clientMessageID { params["clientMessageId"] = clientMessageID }
+        if let age = MessageAge.milliseconds { params["ageMs"] = age }
         let raw: Any
         do {
             raw = try await callValue(method: FedOperation.sessionEnqueueUserMessage.rawValue, params: params)
@@ -950,13 +945,7 @@ extension ManagementClient {
             // Let the outbox retry at its usual cadence with the same id.
             return .notSent
         }
-        let outcome = EnqueueMessageOutcome(reply: raw)
-        if clientMessageID != nil, outcome == .delivered {
-            await dedupeEvidence.note(
-                receiptShowsRepeats: MessageDedupeEvidence.showsRepeats(raw), session: session,
-                computer: computerID, route: route)
-        }
-        return outcome
+        return EnqueueMessageOutcome(reply: raw)
     }
 
     // MARK: Decoding helpers

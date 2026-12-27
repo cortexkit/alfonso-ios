@@ -1,6 +1,5 @@
 """Reconcile Swift Testing's total with the tests that passed or were skipped."""
 
-from collections import Counter
 import json
 import re
 import subprocess
@@ -14,62 +13,61 @@ PASSED = re.compile(r"^\u200b*✔ Test (?!run with )(.+?)(?: with \d+ test cases
 SKIPPED = re.compile(r"^\u200b*[➜↷] Test (.+?) skipped\b", re.M)
 PART = re.compile(r"^==> test part (\d+) of (\d+)\n", re.M)
 COUNTS = re.compile(r"(\d+) tests? in (\d+) suites? \((\d+) passed, (\d+) skipped\)")
-SUMMARY = re.compile(r"^\u200b*✔ Test run with ((\d+) tests? in \d+ suites?) passed\b", re.M)
+SUMMARY = re.compile(r"✔ Test run with ((\d+) tests? in \d+ suites?) passed\b")
+# The app's diagnostics can be written into the middle of a result line. Then the results stand after this line once more, from
+# Xcode's own record.
+FROM_XCODE = "\n==> the same results as Xcode recorded them\n"
+
+
+def readable(text):
+    """The part of a log whose result lines are whole."""
+    return text.rpartition(FROM_XCODE)[2]
 
 
 def counts(text):
+    if "✘ Test " in text:
+        raise ValueError("a test reported a failure before the passing summary")
+    text = readable(text)
     summaries = SUMMARY.findall(text)
     if len(summaries) != 1:
         raise ValueError(f"expected one passing Swift Testing summary, found {len(summaries)}")
     label, total = summaries[0]
     passed = len(PASSED.findall(text))
     skipped = len(SKIPPED.findall(text))
-    if re.search(r"^\u200b*✘ Test ", text, re.M):
-        raise ValueError("a test reported a failure before the passing summary")
     if not passed or passed + skipped != int(total):
         raise ValueError(f"cannot verify {label}: found {passed} passes and {skipped} skips")
     return f"{label} ({passed} passed, {skipped} skipped)"
 
 
-def reconcile(text, tree):
-    """Separate interleaved writes, but only when Xcode confirms every result."""
+def from_xcode(text, tree):
+    """The result lines of a run by Xcode's record, if every test in it passed or was skipped and none is missing."""
     plans = tree['testNodes']
     if len(plans) != 1 or plans[0]['nodeType'] != 'Test Plan' or plans[0]['result'] != 'Passed':
         raise ValueError('Xcode did not report one passing plan')
+    summaries = SUMMARY.findall(text)
+    if len(summaries) != 1 or "✘ Test " in text:
+        raise ValueError('the log itself has no single passing summary, or it has a failure')
     pending = plans.copy()
-    seen = set()
-    expected = Counter()
+    lines = {}
     while pending:
         node = pending.pop()
-        pending.extend(node.get('children', []))
         result = node.get('result')
+        # Under a skipped test stands only why it was skipped, and Xcode calls that a failure message too.
+        if node['nodeType'] != 'Test Case' or result != 'Skipped':
+            pending.extend(node.get('children', []))
         if node['nodeType'] == 'Failure Message' or result not in (None, 'Passed', 'Skipped'):
-            raise ValueError('Xcode recorded a failure or an unexpected result')
+            raise ValueError(f"Xcode recorded a failure or an unexpected result: {node['nodeType']} "
+                             f"{node.get('name', '')!r}, {result}")
         if node['nodeType'] == 'Test Case':
             identifier = node['nodeIdentifier']
-            if not identifier or identifier in seen or not result:
+            if not identifier or identifier in lines or not result:
                 raise ValueError('missing or repeated Xcode test result')
-            seen.add(identifier)
-            expected[result, node['name']] += 1
-
-    # Simulator diagnostics can start in the middle of a pass line or lose
-    # their newline just before one. Keep the diagnostic, and never invent the
-    # missing part of a name, outcome or duration: the two halves of a pass
-    # line must follow each other with only whole diagnostics in between.
-    diagnostic = r'\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+[+-]\d{4} Alfonso\[\d+:\d+\] [^\n]*?'
-    separated = re.sub(rf'(?m)^({diagnostic})(?=\u200b*✔ Test )', r'\1\n', text)
-    separated = re.sub(rf'(?m)^(\u200b*✔ (?:(?! passed after )[^\n])*?)({diagnostic}(?:\n{diagnostic})*)\n(?!\d{{4}}-)([^\n]*)$',
-                       lambda cut: f'{cut[2]}\n{cut[1]}{cut[3]}' if PASSED.match(cut[1] + cut[3]) else cut[0], separated)
-    counts(separated)
-    # Swift Testing prints a test's display name in quotes, Xcode without them.
-    def name(printed):
-        return printed[1:-1] if len(printed) > 1 and printed[0] == printed[-1] == '"' else printed
-
-    actual = Counter(('Passed', name(printed)) for printed in PASSED.findall(separated))
-    actual.update(('Skipped', name(printed)) for printed in SKIPPED.findall(separated))
-    if actual != expected:
-        raise ValueError('console results disagree with the Xcode test cases')
-    return separated
+            lines[identifier] = (f"✔ Test {node['name']} passed after unknown seconds." if result == 'Passed'
+                                 else f"➜ Test {node['name']} skipped.")
+    label, total = summaries[0]
+    if len(lines) != int(total):
+        raise ValueError(f'Xcode recorded {len(lines)} tests, and the log says {label}')
+    return FROM_XCODE + "\n".join([*lines.values(), f"✔ Test run with {label} passed.", ""])
 
 
 def check_phase(log, bundle):
@@ -82,14 +80,11 @@ def check_phase(log, bundle):
     tree = json.loads(subprocess.check_output([
         'xcrun', 'xcresulttool', 'get', 'test-results', 'tests', '--path', str(bundle), '--compact'
     ]))
-    separated = reconcile(text, tree)
-    # Keep the original bytes next to the log that prepush and the keyboard
-    # filter check read. Never replace an earlier run's evidence.
-    with Path(str(log) + '.interleaved').open('xb') as original:
-        original.write(log.read_bytes())
-    log.write_text(separated)
-    print(f'Checked interrupted console lines against {bundle}; original log: {log}.interleaved', file=sys.stderr)
-    return counts(separated)
+    text += from_xcode(text, tree)
+    result = counts(text)
+    log.write_text(text)
+    print(f'The console lines of this run were written into each other. Its results are from {bundle}.', file=sys.stderr)
+    return result
 
 
 def app_counts(text):

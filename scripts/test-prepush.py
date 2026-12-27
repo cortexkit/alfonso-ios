@@ -462,57 +462,36 @@ esac
 
 
 class SwiftResultTests(unittest.TestCase):
-    def test_interleaved_results_require_the_same_complete_xcode_record(self):
-        from swift_results import counts, reconcile
+    def test_a_log_that_cannot_be_counted_takes_xcodes_complete_record(self):
+        from swift_results import counts, from_xcode
 
+        # Diagnostics of the app stand in the middle of result lines and the other way round.
         warning = '2026-12-17 15:09:53.323086+0100 Alfonso[49918:164914802] interrupted'
         summary = '✔ Test run with 3 tests in 1 suite passed after 2 seconds.\n'
-        log = (f'✔ T{warning}\nest first() passed after 1 second.\n'
-               f'{warning}✔ Test second() with 2 test cases passed after 1 second.\n'
+        log = (f'✔ T{warning}\nest first() passed after 1 second.\n{warning[:30]}✔ Test second() passed after 1 second.\n{warning[30:]}\n'
                '➜ Test last() skipped: requires keyboard\n' + summary)
         def case(name, result='Passed'):
             return dict(name=name, nodeIdentifier='Example/' + name, nodeType='Test Case', result=result)
-
-        rows = [case('first()'), case('second()'), case('last()', 'Skipped')]
         def plan(children):
             return dict(testNodes=[dict(nodeType='Test Plan', result='Passed', children=children)])
 
+        why = dict(name='Test skipped', nodeType='Failure Message')
+        rows = [case('first()'), case('second()'), dict(case('last()', 'Skipped'), children=[why])]
         with self.assertRaises(ValueError):
             counts(log)
-        restored = reconcile(log, plan(rows))
-        self.assertEqual(restored.count(warning), 2)
-        self.assertEqual(counts(restored), '3 tests in 1 suite (2 passed, 1 skipped)')
-        for bad in [rows[:-1], rows + rows[:1], rows[1:] + [case('other()')],
-                    rows[:2] + [case('last()')], rows[1:] + [case('first()', 'Failed')],
-                    [dict(rows[0], children=[dict(nodeType='Arguments', result='Failed')]), *rows[1:]]]:
+        repaired = log + from_xcode(log, plan(rows))
+        self.assertTrue(repaired.startswith(log))
+        self.assertEqual(counts(repaired), '3 tests in 1 suite (2 passed, 1 skipped)')
+        for bad in [rows[:-1], rows + rows[:1], rows + [case('other()')], rows[1:] + [case('first()', 'Failed')],
+                    [dict(rows[0], children=[dict(nodeType='Arguments', result='Failed')]), *rows[1:]],
+                    [dict(rows[0], children=[dict(nodeType='Failure Message')]), *rows[1:]]]:
             with self.subTest(rows=bad), self.assertRaises(ValueError):
-                reconcile(log, plan(bad))
-        for bad in [log.replace('est first()', 'est corrupt()'), log.replace('✔ T', 'T'),
-                    log.replace('✔ Test second()', ''), log + '✘ Test first() failed\n', log + summary]:
+                from_xcode(log, plan(bad))
+        for bad in [log + '✘ Test first() failed\n', log + summary, log.replace(summary, '')]:
             with self.subTest(log=bad), self.assertRaises(ValueError):
-                reconcile(bad, plan(rows))
-
-    def test_a_pass_line_can_be_interrupted_inside_its_name(self):
-        from swift_results import counts, reconcile
-
-        warning = '2026-12-23 08:05:50.047811+0100 Alfonso[79716:471992474] Unbalanced calls'
-        summary = '✔ Test run with 2 tests in 1 suite passed after 2 seconds.\n'
-        log = (f'✔ Test reportsThe{warning}\n{warning} again\nStateVerbatim() passed after 0.001 seconds.\n'
-               '✔ Test "a display name" passed after 1 second.\n' + summary)
-        def plan(*names):
-            return dict(testNodes=[dict(nodeType='Test Plan', result='Passed', children=[
-                dict(name=name, nodeIdentifier='Example/' + name, nodeType='Test Case', result='Passed') for name in names])])
-
-        restored = reconcile(log, plan('reportsTheStateVerbatim()', 'a display name'))
-        self.assertEqual(restored.count(warning), 2)
-        self.assertEqual(counts(restored), '2 tests in 1 suite (2 passed, 0 skipped)')
-        for bad in [plan('reportsTheState()', 'a display name'), plan('reportsTheStateVerbatim()', '"a display name"')]:
-            with self.subTest(plan=bad), self.assertRaises(ValueError):
-                reconcile(log, bad)
-        for broken in [log.replace('StateVerbatim() passed after 0.001 seconds.\n', ''),
-                       log.replace('StateVerbatim()', '◇ Test other() started.\nStateVerbatim()')]:
-            with self.subTest(log=broken), self.assertRaises(ValueError):
-                reconcile(broken, plan('reportsTheStateVerbatim()', 'a display name'))
+                from_xcode(bad, plan(rows))
+        with self.assertRaises(ValueError):
+            counts('✘ Test first() recorded an issue\n' + repaired)
 
     def test_incomplete_or_retried_runs_do_not_pass(self):
         from swift_results import counts

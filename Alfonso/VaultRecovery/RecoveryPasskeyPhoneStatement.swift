@@ -38,13 +38,13 @@ struct RecoveryPasskeyPhoneStatement: Equatable, Sendable {
                                    "prf_input_b64url", "kem", "kem_public_b64url", "issued_at_ms", "expires_at_ms"],
               object["v"] as? String == Self.version, object["rp_id"] as? String == Self.relyingParty,
               object["kem"] as? String == "ML-KEM-768",
-              let requestID = try? ManifestBindingReading.text(object, "request_id", pattern: "[0-9a-f]{32}"),
-              let computer = try? ManifestBindingReading.text(object, "computer", pattern: "fed-computer:[0-9a-f]{32}"),
+              let requestID = try? StatementReading.text(object, "request_id", pattern: "[0-9a-f]{32}"),
+              let computer = try? StatementReading.text(object, "computer", pattern: "fed-computer:[0-9a-f]{32}"),
               let recoveryKeyID = object["recovery_key_id"] as? String, !recoveryKeyID.isEmpty,
               let input = (object["prf_input_b64url"] as? String).flatMap(Base64URL.decode), input.count == 32,
               let publicKey = (object["kem_public_b64url"] as? String).flatMap(Base64URL.decode), publicKey.count == 1_184,
-              let issued = try? ManifestBindingReading.integer(object, "issued_at_ms"), Self.wireMillis.contains(issued),
-              let expires = try? ManifestBindingReading.integer(object, "expires_at_ms"), Self.wireMillis.contains(expires),
+              let issued = try? StatementReading.integer(object, "issued_at_ms"), Self.wireMillis.contains(issued),
+              let expires = try? StatementReading.integer(object, "expires_at_ms"), Self.wireMillis.contains(expires),
               expires == issued + 600_000,
               SecretCanonicalJSON.encode(object) == bytes
         else { throw .statement }

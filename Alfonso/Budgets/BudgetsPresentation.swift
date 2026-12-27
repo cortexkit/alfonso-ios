@@ -84,11 +84,7 @@ struct BudgetsPresentation {
     /// The Spending Tracker sends `stop`.
     var stopPaidWork: Bool { status.whenUnreachable == "stop" }
 
-    var noLimits: Bool {
-        status.alfonsoDefault.dayNanos == nil && status.alfonsoDefault.monthNanos == nil
-            && ([status.overall] + Array(status.alfonso.values) + Array(status.project.values) + Array(status.signIn.values))
-                .allSatisfy { $0.day.limitNanos == nil && $0.month.limitNanos == nil }
-    }
+    var noLimits: Bool { status.hasNoLimits }
 
     var zoneSentence: String {
         let id = status.timeZone
@@ -219,6 +215,11 @@ struct BudgetsPresentation {
     private func computer(name: String, report: BudgetStatus.Computer?, day: BudgetStatus.Spend?,
                           month: BudgetStatus.Spend?) -> ComputerRow {
         let hasPart = day != nil || month != nil
+        if let report, !report.this, report.timeZone == nil, !hasPart {
+            return ComputerRow(row: Row(name: name, detail: "Its spending can't be read", artwork: .symbol("desktopcomputer"),
+                                        today: Period(amount: nil), month: Period(amount: nil)),
+                               notes: ["Update CortexKit on this computer and on \(reading.computer.name)."])
+        }
         let reported = report?.writtenAtMs.map(Self.date) ?? (report?.this == true && hasPart ? reading.readAt : nil)
         let stale = report?.stale == true || (reported.map { now.timeIntervalSince($0) > 5 * 60 } ?? false)
         let detail: String

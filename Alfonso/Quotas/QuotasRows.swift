@@ -180,7 +180,7 @@ private enum QuotaAccountBlock {
         if let line = freshness(entry, now: now) {
             let warning = MenuBox.icon("exclamationmark.arrow.triangle.2.circlepath", size: 12, color: PaperPalette.amber)
             rows.append(.line([warning, .text(line, MenuFurnitureLayout.meta, PaperPalette.amber,
-                                             width: inside - warning.size.width - 5, lines: 2)], gap: 5))
+                                             width: inside - warning.size.width - 5, lines: entry.advice == nil ? 2 : 0)], gap: 5))
             labels.append(line)
         }
         for window in entry.windows {
@@ -211,7 +211,7 @@ private enum QuotaAccountBlock {
             return line
         }
         if let error = entry.errorClass, entry.windows.isEmpty, entry.unmeteredPools.isEmpty, entry.pools.isEmpty {
-            return "No reading · \(error.replacingOccurrences(of: "_", with: " "))"
+            return entry.advice ?? QuotasPresentation.noReading(error)
         }
         return nil
     }

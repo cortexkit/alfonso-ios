@@ -16,7 +16,7 @@ struct ElicitationLocalSecretServedRenderTests {
                 let store = ElicitationStore(client: client)
                 let id = name == "browser" ? "el_3" : "el_1"
                 let record = try #require(await store.loadRecord(id: id))
-                #expect(!record.isSecretUse && !record.isConfigPlan && !record.isManifestBinding && !record.isFlowInstallSecrets)
+                #expect(!record.isSecretUse && !record.isConfigPlan && !record.isFlowInstallSecrets)
                 _ = try await drawHeaderComparison(store: store, record: record, name: "existing-" + name, style: style)
             }
         }

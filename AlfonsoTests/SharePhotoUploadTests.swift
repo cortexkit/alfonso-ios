@@ -293,7 +293,7 @@ extension SharePhotoUploadTests {
 
         let sentDirectory = root.appendingPathComponent("Sent")
         let store = SentMessageStore(directory: sentDirectory)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let importer = ShareInboxImporter(root: root, outbox: outbox, store: store,
             client: { _ in Issue.record("A settled share went to the outbox"); return nil },
@@ -490,7 +490,7 @@ extension SharePhotoUploadTests {
         try #require(SharePending.loadAll(from: fixture.root).first?.upload?.id == uploadID)
 
         let resumed = PhotoSharePeer(filePath: Self.uploadedLog)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let importer = ShareInboxImporter(root: fixture.root, outbox: outbox,
             store: SentMessageStore(directory: fixture.root.appendingPathComponent("Sent")),
@@ -557,7 +557,7 @@ extension SharePhotoUploadTests {
         var pending = try #require(try sender.record([item], caller: ShareCallTests.caller).first)
         pending.upload?.id = FedShareCodec.mintShareID()
         try pending.save(to: fixture.root)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let store = SentMessageStore(directory: fixture.root.appendingPathComponent("Sent"))
         let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: store,
@@ -588,7 +588,7 @@ extension SharePhotoUploadTests {
         #expect(originalFrames.count == 2)
         let next = PhotoSharePeer()
         let appSender = try fixture.sender(next)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         let store = SentMessageStore(directory: fixture.root.appendingPathComponent("Sent"))
         let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: store,

@@ -53,15 +53,34 @@ struct SummarizerState: Decodable, Equatable, Sendable {
         }
     }
 
+    /// Why the newest summary couldn't run. A cause this app can't read counts as none.
+    struct Cause: Decodable, Equatable, Sendable {
+        let code: String
+        /// The sentence that AI Model Routing gave for the person.
+        let message: String?
+
+        private enum CodingKeys: CodingKey { case code, message }
+
+        init(from decoder: any Decoder) {
+            let fields = try? decoder.container(keyedBy: CodingKeys.self)
+            code = (try? fields?.decodeIfPresent(String.self, forKey: .code)) ?? ""
+            message = ServiceNotice.read(try? fields?.decodeIfPresent(String.self, forKey: .message), maximumLength: 300)
+        }
+    }
+
     let state: String
     let on: String?
     let untilMS: Int64?
     let unsummarizedMessages: Int?
     let unsummarizedTokens: Int?
     let wrapup: Wrapup?
+    let cause: Cause?
 
     enum CodingKeys: String, CodingKey {
         case state, on, untilMS = "until_ms", unsummarizedMessages = "unsummarized_messages"
-        case unsummarizedTokens = "unsummarized_tokens", wrapup
+        case unsummarizedTokens = "unsummarized_tokens", wrapup, cause
     }
+
+    /// Whether summarizing is held up because no model may write the summaries, which the person can change.
+    var hasNoModel: Bool { cause?.code == "no_model" && (state == "paused" || state == "waiting") }
 }

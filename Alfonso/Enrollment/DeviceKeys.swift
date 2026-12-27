@@ -65,12 +65,25 @@ enum DeviceKeys {
     }
 
     private static func companionQuery(service: String) -> [String: Any] {
+        query(companionAccount, service: service)
+    }
+
+    private static func query(_ account: String, service: String) -> [String: Any] {
         [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
-            kSecAttrAccount as String: companionAccount,
+            kSecAttrAccount as String: account,
             kSecUseDataProtectionKeychain as String: true,
         ]
+    }
+
+    /// Whether the keychain says for certain that this phone has neither of the
+    /// keys its computers and its account know it by. A keychain that can't be
+    /// read, as before the first unlock, doesn't say so.
+    static func areMissing(in keychain: any KeychainCalls) -> Bool {
+        [ContainedPhoneKeyStore.noiseAccount, companionAccount].allSatisfy {
+            keychain.copyData(query($0, service: service)).status == errSecItemNotFound
+        }
     }
 
     private static func addIfAbsent(

@@ -473,14 +473,18 @@ struct FlowAudience: Decodable, Equatable, Sendable {
     }
 }
 
-/// Who disabled a flow (`operator`, `owner`, `auto` or `core`) and why.
+/// Who disabled a flow: `operator`, `owner`, `auto`, `core`, or `move` for one that came with its Fonso from another computer.
 struct FlowDisable: Decodable, Equatable, Sendable {
     let by: String
+    /// After a move a sentence to the person, unless the flow waits for them. Otherwise a code, or a sentence for the Fonso.
     let reason: String?
+    /// Why a flow that came along with a move doesn't run.
+    let code: String?
 
-    init(by: String, reason: String? = nil) {
+    init(by: String, reason: String? = nil, code: String? = nil) {
         self.by = by
         self.reason = reason
+        self.code = code
     }
 }
 

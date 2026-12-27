@@ -13,7 +13,7 @@ enum VaultAccessCard {
     static func read(_ card: [String: Any]) throws -> VaultAccessStatement {
         guard let bytes = statementBytes(from: card) else { throw VaultAccessStatement.Invalid.statement }
         let statement = try VaultAccessStatement(bytes: bytes)
-        guard try ManifestBindingReading.integer(card, "expiresAtMs") == statement.expiresAtMillis
+        guard try StatementReading.integer(card, "expiresAtMs") == statement.expiresAtMillis
         else { throw VaultAccessStatement.Invalid.statement }
         return statement
     }

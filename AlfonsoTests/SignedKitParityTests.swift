@@ -12,8 +12,9 @@ import Testing
 /// differ, neither is adjusted here:** the difference is named below with its reason, and any other one fails and is printed
 /// by card and field.
 struct SignedKitParityTests {
-    /// Cards that the app doesn't let the person allow, although the library does.
     enum KnownDifference {
+        // All of them are cards that the app doesn't let the person allow, although the library does.
+
         /// An automation's connection that is asked for as a permission. The app only knows a connection as a statement, and
         /// has no words for this row.
         static let connectionAsPermission = [

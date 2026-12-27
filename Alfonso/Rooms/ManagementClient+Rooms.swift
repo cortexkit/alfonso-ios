@@ -65,10 +65,11 @@ extension ManagementClient {
         return try Self.roomsDecode(RoomsMutationResult.self, from: raw)
     }
 
-    /// Adds a registry agent to a room, named by its registry name. The
-    /// computer takes the caller from the connection, so the request names
-    /// only the room and the agent. A channel seats the agent at once; a
-    /// meeting invites it, and it enters once it answers.
+    /// Adds a registry agent to a room, named by its registry name. The app
+    /// itself invites by id, because a name can go to another agent before the
+    /// request arrives. The computer takes the caller from the connection, so
+    /// the request names only the room and the agent. A channel seats the
+    /// agent at once; a meeting invites it, and it enters once it answers.
     func roomsInvite(roomId: String, agentName: String, sendId: String? = nil) async throws -> RoomsMutationResult {
         try await roomsInvite(roomId: roomId, invitee: ["agent": agentName], sendId: sendId)
     }
@@ -107,14 +108,25 @@ extension ManagementClient {
         return try Self.roomsDecode(RoomsMutationResult.self, from: raw)
     }
 
-    /// Removes an agent from a room, named by its registry name. `sendId` is
+    /// Removes an agent from a room, named by its registry id. `sendId` is
     /// minted by the phone and repeated when a request's reply was lost: the
-    /// computer returns the original receipt on a retry. It refuses removal
-    /// of the room's chair, the caller, or other human members with `forbidden`.
+    /// computer returns the original receipt, with its current state, on a
+    /// retry. It refuses removal of the room's chair, the caller, or other
+    /// human members with `forbidden`.
+    func roomsRemove(roomId: String, agentID: String, sendId: String) async throws -> RoomsMutationResult {
+        try await roomsRemove(roomId: roomId, member: ["agent_id": agentID], sendId: sendId)
+    }
+
+    /// Removes the agent that has the name when the request arrives. Only for
+    /// a member whose id the app doesn't know.
     func roomsRemove(roomId: String, agentName: String, sendId: String) async throws -> RoomsMutationResult {
+        try await roomsRemove(roomId: roomId, member: ["agent": agentName], sendId: sendId)
+    }
+
+    private func roomsRemove(roomId: String, member: [String: String], sendId: String) async throws -> RoomsMutationResult {
         let raw = try await roomsCallValue(
             method: FedOperation.roomsRemove.rawValue,
-            params: ["roomId": roomId, "member": ["agent": agentName], "sendId": sendId])
+            params: ["roomId": roomId, "member": member, "sendId": sendId])
         return try Self.roomsDecode(RoomsMutationResult.self, from: raw)
     }
 

@@ -234,7 +234,7 @@ private final class NativeShellReference {
                 openAsk: OpenAskAction(perform: { _ in }))
         case .computer:
             controller = ComputerScreen(computerKey: "studio", model: models.computers,
-                attention: models.attention, environment: environment, navigator: navigator)
+                attention: models.attention, environment: environment, navigator: navigator, pairAgain: {})
         case .pageTopBar:
             controller = ShellReferencePageBar(close: navigator.close)
         case .workGraph:

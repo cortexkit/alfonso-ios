@@ -48,7 +48,8 @@ struct SettingsRenderTests {
         try renderNative("remove-computer", height: 340) {
             PaperConfirmationController(.init(
                 title: "Remove Workshop from this phone?",
-                message: "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again.",
+                message: "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again. "
+                    + "Workshop still knows this phone and goes on sending it alerts. To stop that, unpair the phone on Workshop, too.",
                 confirmTitle: "Remove"), onConfirm: {})
         }
     }

@@ -354,10 +354,6 @@ enum FedOperation: String, CaseIterable, Sendable {
     case harnessStatus = "harness.status"
     case harnessInstall = "harness.install"
 
-    /// A repository approval signed with the registered agent-secrets key,
-    /// sent to claustrum on the same home vault as agent secrets.
-    case manifestApprove = "manifest.approve"
-
     /// A signed vault access approval on the computer that filed the card.
     case accessApprove = "access.approve"
     case recoveryPasskeySealPhone = "recovery.passkey_seal_phone"
@@ -499,7 +495,7 @@ enum FedOperation: String, CaseIterable, Sendable {
              .roomsRemove, .roomsCreate, .roomsLeave, .roomsAdjourn, .roomsRepair, .roomsDismissRejected,
              .reviewCreate, .reviewRound, .reviewSetState, .reviewRespond, .pushSenderKeyAck, .pageBundle,
              .secretPhoneKeysRegister, .secretDeposit, .keyDeposit, .secretApprove, .secretDelete, .secretRevokeGrant,
-             .manifestApprove, .accessApprove, .mediaSubmit, .mediaCancel, .routeSelect, .runnerHeadSetModel,
+             .accessApprove, .mediaSubmit, .mediaCancel, .routeSelect, .runnerHeadSetModel,
              .manageLogout, .manageRemove, .manageReactivate, .manageSetPlan, .manageSetChargeBasis,
              .manageClearCondition, .manageRevokeGrant, .manageSyncResolve,
              .manageSetThisComputerOnly, .manageSecretSetThisComputerOnly, .harnessInstall,

@@ -38,7 +38,6 @@ struct RemovedPhoneForgetsTests {
         "localNetworkWarmed": (\.localNetworkWarmed, .stays),
         "voiceRecordings": (\.voiceRecordings, .goes),
         "secretApprovals": (\.secretApprovals, .goes),
-        "manifestBindings": (\.manifestBindings, .goes),
         "roomActions": (\.roomActions, .goes),
         "reviewDrafts": (\.reviewDrafts, .goes),
         "reviewReads": (\.reviewReads, .goes),
@@ -187,7 +186,6 @@ struct RemovedPhoneForgetsTests {
         _ = ChatLevelStore(defaults: stores.settings, table: try #require(ChatLevelsTable.load()))
         FleetFilterStore(defaults: stores.settings).save(FleetFilter(labels: ["\(mark)-label"]))
         DetailsTabPreferences(defaults: stores.settings).remember(.setup, agentID: "\(mark)-agent")
-        await stores.dedupeEvidence.note(receiptShowsRepeats: true, session: "\(mark)-session", computer: "computer")
         choices.remember(RunnerHeadDetails(runnerHeadModel: nil, runnerModule: "\(mark)-runner", runnerHarness: nil,
                                           pendingPlanChanges: nil, pendingPlanChangesSince: nil), agent: "\(mark)-agent")
         await choices.flush()
@@ -200,13 +198,13 @@ struct RemovedPhoneForgetsTests {
     private static let settingsThatGo: Set<String> = [
         "alfonso.account.email", "alfonso.pairing.spent-codes", "attention.mutedComputers", "avatar.pageGreetings",
         "chat.thinking.receipt-latencies.v1", "chatLevels.agentDetails", "details.tabByAgent", "fed.app.session.id",
-        "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
+        "fed.computer.ended-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
         "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fonso.move.unanswered-starts",
-        "home.dock-filter", "messageDedupeEvidence", "messageDedupeEvidenceByComputer", "pages.runFully", "presence.closedUntil",
+        "home.dock-filter", "pages.runFully", "presence.closedUntil",
         "quotas.savedResetOpenRequests", "quotas.savedResetOpenEffects", "rdv.token-renewal.state", "reviews.lastOpenedAtMs",
         // Only ever removed: what earlier builds wrote.
         "account-deletion.signed-out", "account-deletion.needs-replacement-push-key", "chatToolDetails", "dictation.failures.v1",
-        "reader.transcript-content",
+        "messageDedupeEvidenceByComputer", "reader.transcript-content",
     ]
 
     @Test func everySettingInTheSourceStaysForAReasonOrGoes() throws {

@@ -51,6 +51,25 @@ struct SandboxEscapeCardRenderTests {
         #expect(UIKitComparison.accessibility(in: window).contains { $0.label == warning })
     }
 
+    /// Code Tools couldn't read the whole command. The computer's sentence about it stands between the command and its folder.
+    @Test func aPartlyReadCommandSaysSoRightUnderIt() async throws {
+        let sample = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/sandbox-escape-v1.4-pretag/partly-read.json")
+        let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: sample)) as? [String: [String: Any]])
+        let client = ScriptedConsentClient()
+        await client.setGet(try F.decode(#require(cases["phone-get"])))
+        let store = ElicitationStore(clients: [client], now: { F.now })
+        let record = try #require(await store.loadRecord(id: "el_1"))
+        let (window, _, restore) = try await present(store: store, record: record)
+        defer { restore() }
+        let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
+        let note = try #require(labels.firstIndex(of: "AFT couldn't read every part of this command, so it may use files that aren't shown here."))
+        let command = try #require(labels.firstIndex { $0.hasPrefix("2: ") })
+        let folder = try #require(labels.firstIndex { $0.hasPrefix(SandboxEscapeCard.folderLabel) })
+        #expect(command < note && note < folder)
+        #expect(record.sandboxEscape?.isFaithful == true)
+    }
+
     @Test func voiceOverReadsFolderAndShellBeforeRunOnce() async throws {
         for marked in [false, true] {
             var wire = try F.pending()

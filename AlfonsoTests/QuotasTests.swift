@@ -136,6 +136,20 @@ struct QuotasPresentationTests {
         #expect(groups[1].entries.count == 2)
     }
 
+    /// Whoever only reads "credential unusable" signs in once more, and has a third key.
+    @Test func anEntryThatNobodyCanPlaceSaysWhatToDo() throws {
+        func advice(_ more: [String: Any]) throws -> String? {
+            let fields = ["provider": "deepseek", "errorClass": "credential_unusable",
+                          "error": "Two keys are stored for this provider. Keep one."].merging(more) { $1 }
+            return try JSONDecoder().decode(QuotaEntry.self, from: JSONSerialization.data(withJSONObject: fields)).advice
+        }
+        #expect(try advice([:]) == "Two keys are stored for this provider. Keep one.")
+        #expect(QuotasPresentation.noReading("credential_rejected") == "No reading. The provider refused the sign-in or key.")
+        #expect(QuotasPresentation.noReading("a_newer_class") == "No reading.")
+        #expect(QuotasPresentation.staleReason("a_newer_class") == nil)
+        #expect(try advice(["account": "a@example.com"]) == nil && advice(["credentialRef": "apikey:deepseek"]) == nil)
+    }
+
     @Test func namesReadAsCkQuotaNamesThem() {
         #expect(QuotasPresentation.providerName("kimi-for-coding") == "Kimi For Coding")
         #expect(QuotasPresentation.providerName("claude-console") == "Claude Console")

@@ -935,29 +935,6 @@ struct SecretDraft: Sendable {
     let material: SecretMaterial
 }
 
-// Repository approvals share the cached, registered phone key. Keeping signing
-// inside this session prevents a second key store or key-creation policy.
-extension SecretVaultSession {
-    func signManifestBinding(_ statement: ManifestBindingStatement) async throws -> ManifestBindingApproval.Signed {
-        switch await prepare() {
-        case .ready: break
-        case let .cannotHoldKeys(state): throw SecretFault.signingKeyUnavailable(state)
-        case .keyConflict, .notRegistered: throw ManifestBindingSigningFault.notReady
-        }
-        guard let fingerprint = await deviceFingerprint() else {
-            throw SecretFault.signingKeyUnavailable(.fingerprintUnavailable)
-        }
-        return try await ManifestBindingApproval(
-            keys: loadKeys(), deviceFingerprint: fingerprint,
-            clock: { [clock] in Int64(clock().timeIntervalSince1970 * 1_000) }
-        ).allow(statement)
-    }
-
-    func manifestBindingRefused(_ code: String) {
-        forgetRegistration(after: SecretRefusal(code: code))
-    }
-}
-
 extension SecretVaultSession {
     func prepareRecoveryPasskeyPhone() async throws {
         _ = try await recoveryPasskeyApprovalKey()

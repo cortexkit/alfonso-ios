@@ -28,7 +28,7 @@ struct WorkSpendLimitTests {
         #expect(AgentHistoryPresentation.status(of: entry) == "Paused")
         #expect(AgentHistoryPresentation.tone(of: entry) == .paused)
         #expect(AgentHistoryPresentation.pausedReason(entry, locale: Self.locale)
-            == "The project reached its US$0.20 daily spending limit.")
+            == "The next step could cost more than the project's US$0.20 daily spending limit has left. US$0.19 is spent or held back today.")
         #expect(entry.spendLimit?.cardId == (sample == "spend-limit-with-card" ? "example-card" : nil))
         let other = try #require(page.work.first { $0.id == "wi_bg_native" })
         #expect(AgentHistoryPresentation.status(of: other) == "Running")
@@ -52,7 +52,7 @@ struct WorkSpendLimitTests {
         let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
         #expect(labels.contains("Paused"), "\(labels)")
         #expect(!labels.contains("Running"), "\(labels)")
-        #expect(labels.contains { $0.contains("reached its") && $0.contains("daily spending limit") }, "\(labels)")
+        #expect(labels.contains { $0.contains("could cost more than") && $0.contains("daily spending limit") }, "\(labels)")
     }
 }
 

@@ -38,10 +38,13 @@ enum ElicitationWireKeys {
     /// `signature_b64url` on `consent.answer`). Without it Cingulate hides
     /// fleet cards from the list and refuses an answer to one.
     static let featureSecretUseEnvelope = "secret-use-envelope"
+    /// Declares that this app shows on the card of a saved secret that an
+    /// hour counts from the yes, and that a yes to a saved login also presses
+    /// the website's sign-in button. Without them Cingulate refuses the yes
+    /// to such a card (its `consent-phone-v2.md`).
+    static let savedSecretFeatures = ["secret-hour", "secret-sign-in"]
     /// The signature over `envelope_b64url` a fleet `secret_use` allow carries.
     static let paramSignature = "signature_b64url"
-    static let featureManifestBindingApproval = "manifest-binding-approval"
-    static let kindManifestBinding = "manifest_binding"
     /// The signed approval envelope a `secret_use` allow carries, as the exact
     /// unpadded base64url text sent to the vault.
     static let paramEnvelope = "envelope_b64url"
@@ -531,11 +534,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     var secretUseAnswerEnvelope: Data? = nil
 
     var isSecretUse: Bool { kind == ElicitationWireKeys.kindSecretUse }
-    var isManifestBinding: Bool { kind == ElicitationWireKeys.kindManifestBinding }
-    /// Read independently from raw statement bytes, never from the card's labels.
-    /// Nil preserves an unreadable card without enabling its Allow action.
-    var manifestBinding: ManifestBindingStatement? = nil
-    var manifestBindingAnswer: ManifestBindingCard.Answer? = nil
 
     var isVaultAccess: Bool { kind == VaultAccessCard.kind }
     /// Nil preserves a card that can be declined but not approved.
@@ -581,6 +579,8 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
         return subject.label.hasPrefix("reserved:") ? "Quick session" : subject.label
     }
     var sandboxEscape: SandboxEscapeCard.Request? = nil
+    /// The computer's sentence below the command of a sandbox card, when part of the command couldn't be read.
+    var commandNote: String?
     private(set) var includeWorktrees: Bool? = nil
 
     var sealedTextInput: SealedTextInput? = nil
@@ -836,6 +836,14 @@ extension ElicitationRecord {
         Wire.int64(object, key).map { min(max($0, 0), 253_402_300_799_999) }
     }
 
+    /// The card kinds this build knows how to answer. A card of any other kind
+    /// has no answer path of its own here, so it can only be declined.
+    private static let knownKinds: Set<String> = [
+        "consent", "flow_decision", ElicitationWireKeys.kindFlowInstall, "macos_permission", "package", "tool_permission",
+        ConfigPlanCard.kind, SandboxEscapeCard.kind, VaultAccessCard.kind, RecoveryPasskeyPhoneCard.kind,
+        ElicitationWireKeys.kindSecretUse, "grant",
+    ]
+
     /// Whether the card has a fact, a preview or a text that isn't in the form in which this phone shows it. An empty one
     /// is nothing to show, and so is a member that isn't there.
     private static func leavesOut(_ object: [String: Any]) -> Bool {
@@ -962,6 +970,7 @@ extension ElicitationRecord {
         // ways to answer the other kinds don't look for one, so a yes there
         // would leave out its signature.
         if kind != "consent", options.contains(where: { $0.carriesPermission }) { inputsUnreadable = true }
+        if !Self.knownKinds.contains(kind) { inputsUnreadable = true }
         requirePresence = Self.presenceRequired(object[K.requirePresence])
         isTapEnough = kind == SandboxEscapeCard.kind && object[K.requirePresence] != nil && !requirePresence
         if let rawPicks = object[K.cardPicks] {
@@ -1098,10 +1107,6 @@ extension ElicitationRecord {
         if isSecretUse, let answer = object["secretUseAnswer"] as? [String: Any] {
             secretUseAnswerEnvelope = Wire.string(answer, K.paramEnvelope).flatMap(Base64URL.decode)
         }
-        if isManifestBinding {
-            manifestBinding = try? ManifestBindingCard.read(object)
-            manifestBindingAnswer = ManifestBindingCard.Answer(wire: object["manifestBindingAnswer"])
-        }
         if isConfigPlan {
             configPlan = ConfigPlanCard.plan(wire: object["configPlan"])
             configPlanTexts = ConfigPlanTexts(texts: object["fieldTexts"], directions: object["fieldDirections"], plan: configPlan)
@@ -1115,6 +1120,13 @@ extension ElicitationRecord {
         }
         if isSandboxEscape {
             sandboxEscape = SandboxEscapeCard.Request.read(object["sandboxEscape"])
+            if let value = object["commandNote"] {
+                // The line warns that something isn't shown, so a card that loses it must not offer to run the command.
+                guard let note = value as? String, (1...500).contains(note.count), SecretLocalUse.isSingleLineText(note) else {
+                    throw ElicitationDecodeError(reason: "the sandbox card has an unreadable note about its command")
+                }
+                commandNote = note
+            }
             if let value = object["includeWorktrees"] {
                 guard let number = value as? NSNumber, CFGetTypeID(number) == CFBooleanGetTypeID() else {
                     throw ElicitationDecodeError(reason: "the sandbox answer has an invalid worktree scope")

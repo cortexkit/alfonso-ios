@@ -8,7 +8,7 @@ import UIKit
 @Suite(.serialized)
 struct CallViewSampleTests {
     nonisolated static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/call-view-pretag")
+        .appendingPathComponent("Fixtures/call-view-v1")
     /// The library leaves these to the module's page, or has nothing to say yet.
     nonisolated static let notDescribed: Set<String> = ["page-of-the-module.json", "plain-nothing-held.json", "read-still-being-read.json"]
     nonisolated static let tools: [String] = ["", "more/"].flatMap { sub in

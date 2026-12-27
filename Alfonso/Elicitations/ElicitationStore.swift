@@ -78,9 +78,8 @@ final class ElicitationStore {
     private let supportsSandboxEscapeAlways: Bool
     private(set) var unlockingSandboxEscapeID: String?
     @ObservationIgnored private var sandboxReview: ElicitationDispatchCheck?
-    @ObservationIgnored private var manifestAnswerWaiters: [CheckedContinuation<Void, Never>] = []
-    @ObservationIgnored var onManifestAnswerQueued: (() -> Void)?
-    private(set) var manifestHomeComputers: [String: Int] = [:]
+    /// Continuations waiting for the answer in flight (`submittingID`) to finish, resumed by `releaseAnswerSlot`.
+    @ObservationIgnored private var answerSlotWaiters: [CheckedContinuation<Void, Never>] = []
     private(set) var failure: ElicitationFailure?
     /// Records that left the pending list without this device answering them.
     private(set) var settledElsewhereIDs = Set<String>()
@@ -233,10 +232,6 @@ final class ElicitationStore {
     /// the store's life so an approval the vault holds isn't lost when the
     /// card is closed and opened again.
     @ObservationIgnored private var secretUseModels: [String: SecretUseCardModel] = [:]
-    @ObservationIgnored private var manifestBindingModels: [String: ManifestBindingCardModel] = [:]
-    // Approval cards are memory-only; their final refusals must not reach disk either.
-    @ObservationIgnored private var manifestBindingFinalRefusals: [String: String] = [:]
-    let manifestBindingJournal: ManifestBindingJournal
     /// Each flow install card that asks for secrets, by card key, kept for
     /// the store's life for the same reason.
     @ObservationIgnored private var flowSecretsModels: [String: FlowSecretsCardModel] = [:]
@@ -282,7 +277,6 @@ final class ElicitationStore {
          noticeReadGap: Duration = PollCadence.active,
          makeSecretSession: @escaping @MainActor (any ManagementClient) -> SecretVaultSession
              = ElicitationStore.deviceSecretSession,
-         manifestBindingJournal: ManifestBindingJournal = .device,
          configConsent: ConfigConsentKeyRegistry = .shared,
          consentAuthenticator: any OperatorAuthenticating = DeviceOwnerOperatorAuthenticator(),
          supportsSandboxEscapeAlways: Bool = CingulateClientFeatures.declared.contains(SandboxEscapeCard.alwaysProgramsFeature),
@@ -300,7 +294,6 @@ final class ElicitationStore {
         self.dispatchNow = dispatchNow
         servedClocks = clients.map { _ in ServedClock(steadyNow: dispatchNow) }
         self.makeSecretSession = makeSecretSession
-        self.manifestBindingJournal = manifestBindingJournal
         listReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
     }
 
@@ -1029,9 +1022,6 @@ final class ElicitationStore {
     func offersUnreadableDecline(_ option: ElicitationRecord.Option, on record: ElicitationRecord) -> Bool {
         guard option.effect.isDecline else { return false }
         if record.isGrantCard { return false }
-        if record.isManifestBinding {
-            return option.id == "decline" && manifestBindingModel(for: record).offersDecline
-        }
         if record.isConfigPlan {
             return Self.isConfigPlanDecline(option, on: record) && configPlanModel(for: record).offersDecline
         }
@@ -1074,6 +1064,13 @@ final class ElicitationStore {
     func releaseDispatchCheck(_ check: ElicitationDispatchCheck, for id: String) {
         check.invalidate()
         if dispatchChecks[id] === check { dispatchChecks[id] = nil }
+    }
+
+    private func releaseAnswerSlot() {
+        submittingID = nil
+        let waiters = answerSlotWaiters
+        answerSlotWaiters.removeAll()
+        for waiter in waiters { waiter.resume() }
     }
 
     /// Whether the card may still be answered from this device: not while it
@@ -1134,11 +1131,6 @@ final class ElicitationStore {
         }
         if record.inputsUnreadable, !option.effect.isDecline { return }
         if record.inputsUnreadable {
-            if record.isManifestBinding {
-                guard option.id == "decline" else { return }
-                await declineManifestBinding(record)
-                return
-            }
             if record.isConfigPlan {
                 guard Self.isConfigPlanDecline(option, on: record) else { return }
                 await declineConfigPlan(record)
@@ -1151,9 +1143,6 @@ final class ElicitationStore {
                   let sealedText, input.accepts(sealedText.text),
                   record.expiresAtMs.map({ $0 > Int64(clamping: nowMillis(for: record.computer)) }) ?? true else { return }
         }
-        // Repository approvals have their own decline and signed-allow path;
-        // generic options must not bypass a pending vault outcome.
-        if record.isManifestBinding { return }
         // A settings-change approval must carry this phone's signed
         // statement, so it goes only through `answerConfigPlan`. The only
         // option a tap may send is the card's own decline, by its id.
@@ -1415,7 +1404,7 @@ final class ElicitationStore {
         settlingIDs.insert(id)
         defer {
             settlingIDs.remove(id)
-            releaseManifestAnswerSlot()
+            releaseAnswerSlot()
             restoreFreshPending(id)
         }
 
@@ -1484,7 +1473,6 @@ final class ElicitationStore {
                         : fleet ? CingulateClientFeatures.fleetSecretUseAnswer
                         : record.flowSecrets?.requiresVaultFlowAnswer == true ? flowInstallAnswerFeatures(record)
                         : record.isSandboxEscape ? SandboxEscapeCard.Choice(rawValue: choiceID)?.answerFeatures
-                        : record.isManifestBinding ? [ElicitationWireKeys.featureManifestBindingApproval]
                         : record.isVaultAccess ? [VaultAccessCard.feature]
                         : record.isConfigPlan && configConsent.isEnabled ? [ConfigPlanCard.feature]
                         : record.previewFeatures,
@@ -1686,14 +1674,6 @@ final class ElicitationStore {
             store(returned)
             return
         }
-        if record.isManifestBinding {
-            guard let returned = outcome.record, ManifestBindingCard.sameCard(returned, record), !returned.isPending,
-                  returned.answeredChoiceID != "allow" || ManifestBindingCard.allowed(returned, envelope: manifestBindingModels[id]?.pending?.envelope)
-            else {
-                failure = ElicitationFailure(cardKey: id, text: "The request's answer couldn't be confirmed.")
-                return
-            }
-        }
         switch outcome {
         case var .settled(settled):
             settled.computer = record.computer
@@ -1737,15 +1717,6 @@ final class ElicitationStore {
         // There is nothing to confirm when the transport never sent the answer.
         if error is UndispatchedCallError {
             showNotAnswered(record, error: error)
-            return
-        }
-        // A card approved through the vault has its refusals read by code
-        // into its own sentences. Nothing was recorded, and nothing is
-        // sent again by itself.
-        if record.isManifestBinding, let code = error.managementCode {
-            failure = ElicitationFailure(cardKey: id, text: code == "elicitation_expired"
-                ? ManifestBindingCard.expired : "The computer didn't accept the answer. The request wasn't answered.")
-            await loadRecord(id: id)
             return
         }
         // A settings-change card shows only this app's own sentences.
@@ -2011,7 +1982,6 @@ final class ElicitationStore {
     func resolveJournaledSecretApprovals() async {
         guard !resolvedJournal else { return }
         resolvedJournal = true
-        await resolveJournaledManifestBindings()
         for computer in clients.indices {
             for card in secretSession(forComputer: computer).journaledCards() {
                 guard let cardComputer = clients.firstIndex(where: { $0.computerID == card.cardComputerKey }),
@@ -2224,24 +2194,13 @@ final class ElicitationStore {
         if failure?.cardKey == id { failure = nil }
         secretUseModels[id] = nil
         flowSecretsModels[id] = nil
-        manifestBindingModels[id] = nil
         configPlanModels[id] = nil
-        manifestBindingFinalRefusals[id] = nil
-        manifestHomeComputers[id] = nil
         if let key = secretCardComputerKey(record) {
             for computer in clients.indices {
                 _ = secretSession(forComputer: computer).journaledApproval(
                     cardID: record.elicitationID, cardComputerKey: key, round: record.round)
             }
         }
-        discardOlderManifestApproval(for: record)
-    }
-
-    private func discardOlderManifestApproval(for record: ElicitationRecord) {
-        guard let key = secretCardComputerKey(record),
-              let entry = manifestBindingJournal.entry(cardComputerKey: key, cardID: record.elicitationID),
-              (entry.round ?? 0) < record.round else { return }
-        manifestBindingJournal.remove(entry)
     }
 
     // MARK: Temporary previews
@@ -2527,11 +2486,6 @@ final class ElicitationStore {
             awaitedAnswers[id] = awaited
             return
         }
-        if awaited.record.isManifestBinding, !validManifestRead(record, attempted: awaited.record) {
-            failure = ElicitationFailure(cardKey: id, text: "The request's answer couldn't be confirmed.")
-            awaitedAnswers[id] = awaited
-            return
-        }
         if !awaited.record.isSandboxEscape, awaited.effect == nil, failure == Self.unavailableAnswerReadFailure(id) {
             failure = nil
         }
@@ -2593,172 +2547,6 @@ private extension ElicitationListPage {
     }
 }
 
-// Repository cards name no home member. Resolve through the same account-home
-// probe as Secrets, rather than trusting the computer that happened to file it.
-extension ElicitationStore {
-    func manifestBindingHome() async -> Int? {
-        let computers = clients.compactMap { client in
-            client.computerID.map { SecretHomeComputer(key: $0, name: nil, client: client) }
-        }
-        let (resolution, _) = await SecretHomeProbe.resolve(computers, remembered: nil)
-        guard case let .found(home, _) = resolution else { return nil }
-        return manifestBindingComputer(home.computerKey)
-    }
-
-    func manifestBindingClient(_ computer: Int) -> any ManagementClient { clients[computer] }
-    func manifestBindingComputerKey(_ computer: Int) -> String? { clients[computer].computerID }
-    func manifestBindingComputer(_ key: String) -> Int? {
-        let matches = clients.indices.filter { clients[$0].computerID == key }
-        return matches.count == 1 ? matches.first : nil
-    }
-
-    func manifestBindingExpired(_ record: ElicitationRecord) -> Bool {
-        guard let expiry = record.manifestBinding?.expiresAtMillis ?? record.expiresAtMs else { return true }
-        return Int64(clamping: nowMillis(for: record.computer)) >= expiry
-    }
-
-    func manifestBindingModel(for record: ElicitationRecord) -> ManifestBindingCardModel {
-        let record = records[record.id] ?? record
-        discardOlderManifestApproval(for: record)
-        if let model = manifestBindingModels[record.id] { return model }
-        let model = ManifestBindingCardModel()
-        if let key = secretCardComputerKey(record),
-           let entry = manifestBindingJournal.entry(cardComputerKey: key, cardID: record.elicitationID),
-           (entry.round ?? 0) == record.round {
-            model.restore(entry)
-        } else if let statement = record.manifestBinding,
-                  let key = secretCardComputerKey(record),
-                  manifestBindingJournal.blocks(proposalID: statement.proposalID, exceptComputer: key, cardID: record.elicitationID) {
-            model.block()
-        } else if manifestBindingJournal.unreadable {
-            model.block()
-        }
-        if let sentence = manifestBindingFinalRefusals[record.id] { model.restoreFinalRefusal(sentence) }
-        manifestBindingModels[record.id] = model
-        return model
-    }
-
-    func rememberManifestBindingFinalRefusal(_ sentence: String, for record: ElicitationRecord) {
-        guard (records[record.id]?.round ?? record.round) == record.round else { return }
-        manifestBindingFinalRefusals[record.id] = sentence
-        manifestBindingModels[record.id]?.restoreFinalRefusal(sentence)
-    }
-
-    #if DEBUG
-    /// Tests discard only the view model to check the store's memory-only state.
-    func discardManifestBindingModel(for record: ElicitationRecord) {
-        manifestBindingModels[record.id] = nil
-    }
-    #endif
-
-    private func resolveJournaledManifestBindings() async {
-        for entry in manifestBindingJournal.entries() {
-            guard let computer = manifestBindingComputer(entry.cardComputerKey),
-                  let record = await loadRecord(id: ElicitationRecord.key(entry.cardID, computer: computer)),
-                  record.isManifestBinding else { continue }
-            await manifestBindingModel(for: record).resolve(record, store: self)
-        }
-    }
-
-    func declineManifestBinding(_ record: ElicitationRecord) async {
-        guard record.isManifestBinding, canAnswer(record), !manifestBindingExpired(record),
-              manifestBindingModel(for: record).offersDecline else { return }
-        rememberIfMissing(record)
-        await send(choiceID: "decline", record: record, feedback: true)
-    }
-}
-
-extension ElicitationStore {
-    private func validManifestRead(_ record: ElicitationRecord, attempted: ElicitationRecord) -> Bool {
-        ManifestBindingCard.sameCard(record, attempted)
-            && (record.answeredChoiceID != "allow" || ManifestBindingCard.allowed(record, envelope: manifestBindingModels[attempted.id]?.pending?.envelope))
-    }
-
-    func currentManifestRecord(_ tapped: ElicitationRecord, hash: String, answering: Bool = false) -> ElicitationRecord? {
-        let current = records[tapped.id] ?? tapped
-        guard current.id == tapped.id, current.round == tapped.round, current.isManifestBinding, current.isPending,
-              current.atConsole == nil, !current.inputsUnreadable, !settledElsewhereIDs.contains(tapped.id),
-              !isAwaitingFreshCard(tapped.id),
-              (answering || (submittingID == nil && !isLocallySettled(tapped.id))), !manifestBindingExpired(current),
-              current.manifestBinding?.statementSHA256 == hash else { return nil }
-        return current
-    }
-
-    func rememberManifestHome(_ computer: Int, card: ElicitationRecord) {
-        guard (records[card.id]?.round ?? card.round) == card.round else { return }
-        manifestHomeComputers[card.id] = computer
-    }
-    func manifestVaultComputer(for card: ElicitationRecord) -> Int? {
-        if let entry = manifestBindingModel(for: card).pending { return manifestBindingComputer(entry.vaultComputerKey) }
-        return manifestHomeComputers[card.id]
-    }
-
-    private func releaseManifestAnswerSlot() {
-        submittingID = nil
-        let waiters = manifestAnswerWaiters
-        manifestAnswerWaiters.removeAll()
-        for waiter in waiters { waiter.resume() }
-    }
-
-    enum ManifestAnswerResult {
-        case outcome(ElicitationAnswerOutcome, effect: String?)
-        case failed(any Error, effect: String?)
-        case closed
-    }
-
-    /// Queue behind an answer already in flight. The caller durably marks the
-    /// attempt only after owning the slot and rechecking the current card.
-    func dispatchManifestAnswer(_ record: ElicitationRecord, envelope: Data,
-                                willDispatch: () throws -> Void) async -> ManifestAnswerResult {
-        while submittingID != nil {
-            await withCheckedContinuation {
-                manifestAnswerWaiters.append($0)
-                onManifestAnswerQueued?()
-            }
-        }
-        guard let hash = record.manifestBinding?.statementSHA256,
-              let current = currentManifestRecord(record, hash: hash, answering: true) else { return .closed }
-        let check = dispatchCheck(for: current)
-        defer {
-            check.invalidate()
-            if dispatchChecks[record.id] === check { dispatchChecks[record.id] = nil }
-        }
-        do { try willDispatch() } catch { return .failed(UndispatchedCallError(error), effect: nil) }
-        submittingID = record.id
-        settlingIDs.insert(record.id)
-        defer { settlingIDs.remove(record.id); releaseManifestAnswerSlot() }
-        let clock = servedClocks[current.computer]
-        let sent = clock.moment()
-        do {
-            let reply = try await clients[current.computer].callTracked(method: FedOperation.consentAnswer.rawValue, params: [
-                "elicitationId": current.elicitationID, "choiceId": "allow",
-                "clientFeatures": CingulateClientFeatures.answer(adding: [ElicitationWireKeys.featureManifestBindingApproval]),
-                "envelope_b64url": Base64URL.encode(envelope),
-            ], dispatchAllowed: { check.allowsWrite() })
-            ElicitationReplyParser.set(clock, fromAnswer: reply.body, sentAt: sent)
-            do { return .outcome(try ElicitationReplyParser.answerOutcome(data: reply.body, vault: clients[current.computer].vaultMemberID), effect: reply.effect) }
-            catch { return .failed(error, effect: reply.effect) }
-        } catch let error as ManagementTrackedCallError {
-            return .failed(error.underlying, effect: error.effect)
-        } catch { return .failed(error, effect: nil) }
-    }
-
-    func acceptManifestOutcome(_ outcome: ElicitationAnswerOutcome, attempted: ElicitationRecord, envelope: Data) async -> Bool {
-        guard (records[attempted.id]?.round ?? attempted.round) == attempted.round else { return false }
-        if var returned = outcome.record, returned.round > attempted.round {
-            returned.computer = attempted.computer
-            store(returned)
-            return false
-        }
-        guard let returned = outcome.record,
-              ManifestBindingCard.sameCard(returned, attempted),
-              !returned.isPending,
-              returned.answeredChoiceID != "allow" || ManifestBindingCard.allowed(returned, envelope: envelope) else { return false }
-        await answerSettled(outcome, record: attempted)
-        return true
-    }
-}
-
 // MARK: Vault access
 
 extension ElicitationStore {
@@ -2800,7 +2588,15 @@ extension ElicitationStore {
     func proveVaultAccessHome(_ record: ElicitationRecord) async -> Bool {
         guard let statement = record.vaultAccess, clients.indices.contains(record.computer),
               statement.computer == nil || statement.computer == clients[record.computer].vaultMemberID else { return false }
-        return await manifestBindingHome() == record.computer
+        // A vault access card goes only to the account's home, found through
+        // the same probe as Secrets, not the computer that filed the card.
+        let computers = clients.compactMap { client in
+            client.computerID.map { SecretHomeComputer(key: $0, name: nil, client: client) }
+        }
+        let (resolution, _) = await SecretHomeProbe.resolve(computers, remembered: nil)
+        guard case let .found(home, _) = resolution else { return false }
+        let matches = clients.indices.filter { clients[$0].computerID == home.computerKey }
+        return matches.count == 1 && matches.first == record.computer
     }
 
     func vetoVaultAccessReview(_ record: ElicitationRecord) {
@@ -2994,7 +2790,7 @@ extension ElicitationStore {
     private func finishVaultAccessApproval(_ record: ElicitationRecord) async -> VaultAccessOutcome {
         let outcome = rememberVaultAccess(.approved, record: record)
         while submittingID != nil {
-            await withCheckedContinuation { manifestAnswerWaiters.append($0) }
+            await withCheckedContinuation { answerSlotWaiters.append($0) }
         }
         if let current = records[record.id], VaultAccessCard.sameCard(current, record),
            canSendVaultAccessChoice(.allow, on: current) {

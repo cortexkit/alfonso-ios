@@ -354,6 +354,9 @@ final class AskListViewModel {
         setStatus(.failed(AskPhotos.unfinishedText(clarification: clarification)), for: requestID)
     }
     private(set) var answerPhotos: [String: [MessageAttachment]] = [:]
+    /// The photos that went along with an answer sent from here, by request id,
+    /// however it ended. They belong to the round they were sent for.
+    @ObservationIgnored private var sentAnswerPhotos: [String: Set<UUID>] = [:]
     private(set) var clarificationPhotos: [String: [MessageAttachment]] = [:]
     private(set) var sentClarificationThreads: [String: [AskThreadEntry]] = [:]
     /// The question that made each thread in `sentClarificationThreads`, as sent.
@@ -373,6 +376,15 @@ final class AskListViewModel {
         let retainedIDs = Set((answerPhotos.values.flatMap { $0 } + clarificationPhotos.values.flatMap { $0 }).map(\.id))
         photoPreviews = photoPreviews.filter { retainedIDs.contains($0.key) }
         disarmAnswer()
+    }
+
+    /// Takes photos sent for an earlier round out of the composer. Every round
+    /// of a form has the same request id, so without this they would go along
+    /// with answers they weren't chosen for.
+    private func dropPhotosOfEarlierRound(_ requestID: String) {
+        guard let sent = sentAnswerPhotos.removeValue(forKey: requestID), let held = answerPhotos[requestID] else { return }
+        let left = held.filter { !sent.contains($0.id) }
+        answerPhotos[requestID] = left.isEmpty ? nil : left
     }
 
     private func showPhotoFailure(_ error: any Error, requestID: String, clarification: Bool = false) -> Bool {
@@ -1609,6 +1621,7 @@ final class AskListViewModel {
         if let existing, (record.revision ?? 1) > (existing.record.revision ?? 1) {
             dropInlineAttachmentFetches(requestID: record.requestID)
         }
+        if let existing, (record.round ?? 0) > (existing.record.round ?? 0) { dropPhotosOfEarlierRound(record.requestID) }
         liveRecords[record.requestID] = next
         // A line about an attempt on the open ask says nothing about a closed one.
         if !record.isPending, existing?.record.isPending != false { askStatuses[record.requestID] = nil }
@@ -2227,8 +2240,9 @@ final class AskListViewModel {
         }
 
         let change = AskChange(
-            requestID: requestID, action: .answer(trimmed, reply: proposalReply, isHireDecision: isHireDecision),
-            seen: seenCopy(requestID, revision: expectedRevision))
+            requestID: requestID, action: .answer(trimmed, reply: proposalReply),
+            seen: seenCopy(requestID, revision: expectedRevision),
+            photos: isHireDecision ? [] : answerPhotos[requestID] ?? [])
         let result = await send(change)
         guard case let .failed(error) = result else { return await conclude(result, of: change) }
         if let refusal = error as? AskOptionRemovedError {
@@ -2236,6 +2250,9 @@ final class AskListViewModel {
             return optionRemoved(refusal, requestID: requestID)
         }
         if let revised = error as? AskRevised {
+            // The answer was refused as a whole, so its photos stay with the
+            // typed words, also when the question is in a later round now.
+            sentAnswerPhotos[requestID] = nil
             _ = await askRevised(revised, requestID: requestID)
             Haptics.play(.warning)
             // A returned record tells the page to clear its typed answer. The
@@ -2251,19 +2268,20 @@ final class AskListViewModel {
         // A refusal, a reply that couldn't be read, or a call the transport
         // gave no effect id: there is no outcome to read back, so the record
         // is read instead.
-        let ended = await resolveUncertainAnswer(requestID: requestID, answer: trimmed, error: error)
+        let ended = await resolveUncertainAnswer(change, sent: trimmed, error: error)
         if !isSettledHere(requestID) { Haptics.play(.error) }
         return ended
     }
 
     /// Shows a recorded answer, from the computer's reply or from the reply
     /// the transport recorded after the connection lost it, then re-reads the
-    /// record and the pending list.
-    private func answerRecorded(_ outcome: AskPersistAnswerOutcome, sent: String, requestID: String) async -> AskRequest? {
+    /// record and the pending list. `notice` replaces the outcome's own words.
+    private func answerRecorded(_ outcome: AskPersistAnswerOutcome, sent: String, requestID: String,
+                                notice: String? = nil) async -> AskRequest? {
         answerPhotos[requestID] = nil
         noteRecordedAnswer(outcome.request?.answer, sent: sent, requestID: requestID)
         settle(requestID, gone: outcome == .notFound)
-        actionNotice = ScopedAskNotice(requestID: requestID, text: outcome.presentation)
+        actionNotice = ScopedAskNotice(requestID: requestID, text: notice ?? outcome.presentation)
 
         // Refresh failures after a recorded answer must not look like answer
         // failures: the reply already carries the authoritative record.
@@ -2304,11 +2322,8 @@ final class AskListViewModel {
     /// and stays available exactly when a mutation could not complete. If it
     /// answers, the record is authoritative and the user gets a fact. If it
     /// cannot, only then does the answer read as still settling.
-    private func resolveUncertainAnswer(
-        requestID: String,
-        answer: String,
-        error: any Error
-    ) async -> AskRequest? {
+    private func resolveUncertainAnswer(_ change: AskChange, sent answer: String, error: any Error) async -> AskRequest? {
+        let requestID = change.requestID
         let record: AskRequest?
         do {
             record = try await readAfterFailure(requestID, on: askComputers[requestID] ?? 0)
@@ -2341,12 +2356,9 @@ final class AskListViewModel {
         // Recorded after all. Whether it was this answer or one made elsewhere,
         // the ask is resolved and the local state must match the server.
         noteRecordedAnswer(record.answer, sent: answer, requestID: requestID)
+        answerPhotos[requestID] = nil
         settle(requestID, as: record)
-        actionNotice = ScopedAskNotice(
-            requestID: requestID,
-            text: record.answer == answer
-                ? "Answer sent."
-                : "Already answered — showing the recorded answer.")
+        actionNotice = ScopedAskNotice(requestID: requestID, text: Self.endedText(record, after: change))
         setStatus(.live, for: requestID)
         await refresh()
         await onAnswerRecorded?()
@@ -2454,16 +2466,15 @@ final class AskListViewModel {
         }
         defer { answerFinished(requestID) }
         guard documentNotes(for: requestID).going > 0 else {
-            return await deliverForm(ask, draft: draft, round: round, answers: answers)
+            return await deliverForm(ask, answers: answers)
         }
         // As for one answer, the app is held over the notes and the answers.
         var record: AskRequest?
-        await backgroundTime.during { record = await formAfterNotes(ask, draft: draft, round: round, answers: answers) }
+        await backgroundTime.during { record = await formAfterNotes(ask, answers: answers) }
         return record
     }
 
-    private func formAfterNotes(_ ask: AskRequest, draft: AskFormDraft, round: AskFormRound,
-                                answers: [String: AskFormAnswerValue]) async -> AskRequest? {
+    private func formAfterNotes(_ ask: AskRequest, answers: [String: AskFormAnswerValue]) async -> AskRequest? {
         let requestID = ask.requestID
         // The form stays armed until the notes are accepted, so a try that
         // fails leaves its answers ready to send.
@@ -2474,11 +2485,10 @@ final class AskListViewModel {
             syncFormDraft(with: latest)
             return nil
         }
-        return await deliverForm(ask, draft: draft, round: round, answers: answers)
+        return await deliverForm(ask, answers: answers)
     }
 
-    private func deliverForm(_ ask: AskRequest, draft: AskFormDraft, round: AskFormRound,
-                             answers: [String: AskFormAnswerValue]) async -> AskRequest? {
+    private func deliverForm(_ ask: AskRequest, answers: [String: AskFormAnswerValue]) async -> AskRequest? {
         let requestID = ask.requestID
         armedForm = nil
 
@@ -2490,8 +2500,9 @@ final class AskListViewModel {
             settlingRequestIDs.remove(requestID)
         }
 
-        // The draft was checked above to be for this revision and round.
-        let change = AskChange(requestID: requestID, action: .form(ask: ask, sent: answers), seen: SettledCopy(ask))
+        // `submitForm` checked that the answers are for this revision and round.
+        let change = AskChange(requestID: requestID, action: .form(ask: ask, sent: answers), seen: SettledCopy(ask),
+                               photos: answerPhotos[requestID] ?? [])
         let result = await send(change)
         guard case let .failed(error) = result else { return await conclude(result, of: change) }
         if let refusal = error as? AskFormAnswersRefused {
@@ -2509,15 +2520,16 @@ final class AskListViewModel {
             return nil
         }
         // As for a one-question answer, there is no outcome to read back.
-        let ended = await resolveUncertainForm(requestID: requestID, round: round.round, sent: answers, error: error)
+        let ended = await resolveUncertainForm(change, error: error)
         if !isSettledHere(requestID) { Haptics.play(.error) }
         return ended
     }
 
     /// Shows a form's recorded answers, from the computer's reply or from the
     /// reply the transport recorded after the connection lost it, then
-    /// re-reads the record and the pending list.
-    private func formRecorded(_ outcome: AskPersistAnswerOutcome, ask: AskRequest) async -> AskRequest? {
+    /// re-reads the record and the pending list. `notice` replaces the
+    /// outcome's own words.
+    private func formRecorded(_ outcome: AskPersistAnswerOutcome, ask: AskRequest, notice: String? = nil) async -> AskRequest? {
         let requestID = ask.requestID
         answerPhotos[requestID] = nil
         // The list can already contain the next round under this same ID.
@@ -2532,7 +2544,7 @@ final class AskListViewModel {
         settle(requestID, as: ask, gone: outcome == .notFound)
         formDrafts[requestID] = nil
         formRefusals[requestID] = nil
-        actionNotice = ScopedAskNotice(requestID: requestID, text: Self.formOutcomeText(outcome))
+        actionNotice = ScopedAskNotice(requestID: requestID, text: notice ?? Self.formOutcomeText(outcome))
 
         // As for a one-question answer, a failed re-read after a recorded
         // answer must not read as a failed answer: the reply's record stands.
@@ -2613,9 +2625,8 @@ final class AskListViewModel {
     /// After a send whose reply was lost, reads the form to learn what
     /// happened instead of guessing from the failure, as
     /// `resolveUncertainAnswer` does for a one-question answer.
-    private func resolveUncertainForm(
-        requestID: String, round: Int, sent: [String: AskFormAnswerValue], error: any Error
-    ) async -> AskRequest? {
+    private func resolveUncertainForm(_ change: AskChange, error: any Error) async -> AskRequest? {
+        let requestID = change.requestID
         let record: AskRequest?
         do {
             record = try await readAfterFailure(requestID, on: askComputers[requestID] ?? 0)
@@ -2638,14 +2649,10 @@ final class AskListViewModel {
             }
             return nil
         }
+        answerPhotos[requestID] = nil
         settle(requestID, as: record)
         formDrafts[requestID] = nil
-        let recorded = record.rounds?.first { $0.round == round }?.answers
-        actionNotice = ScopedAskNotice(
-            requestID: requestID,
-            text: AskFormAnswerValue.recorded(recorded, match: sent)
-                ? "Answers sent."
-                : "Already answered. Showing the recorded answers.")
+        actionNotice = ScopedAskNotice(requestID: requestID, text: Self.endedText(record, after: change))
         setStatus(.live, for: requestID)
         await refresh()
         await onAnswerRecorded?()
@@ -2658,7 +2665,7 @@ final class AskListViewModel {
     /// to send it once more to the computer its Fonso moved to.
     private struct AskChange {
         enum Action {
-            case answer(String, reply: String?, isHireDecision: Bool)
+            case answer(String, reply: String?)
             case form(ask: AskRequest, sent: [String: AskFormAnswerValue])
             case dismissal(askerSessionID: String)
             case parking(AskParkingChange, ask: AskRequest)
@@ -2670,6 +2677,10 @@ final class AskListViewModel {
         /// The copy of the question the person saw and changed. Nil when the
         /// phone held none, so no copy can be told to be the same.
         let seen: SettledCopy?
+        /// The photos that go with an answer or a form's answers. Held with the
+        /// change, because after a lost reply the recorded answer is this one
+        /// only if it has them.
+        var photos: [MessageAttachment] = []
 
         var method: String {
             switch action {
@@ -2800,15 +2811,16 @@ final class AskListViewModel {
     /// computer that takes the answer.
     private func transmit(_ change: AskChange, to computer: Int) async throws -> AskChangeReply {
         let id = change.requestID, client = clients[computer], revision = change.seen?.revision ?? 1
+        if !change.photos.isEmpty { sentAnswerPhotos[id, default: []].formUnion(change.photos.map(\.id)) }
         switch change.action {
-        case let .answer(text, reply, isHireDecision):
+        case let .answer(text, reply):
             return .answer(try await client.persistAnswer(
                 requestID: id, expectedRevision: revision, answer: text,
-                photos: isHireDecision ? [] : answerPhotos[id] ?? [], replyText: reply, sleep: changeSleep))
+                photos: change.photos, replyText: reply, sleep: changeSleep))
         case let .form(_, answers):
             return .answer(try await client.persistFormAnswers(
                 requestID: id, expectedRevision: revision, answers: answers,
-                photos: answerPhotos[id] ?? [], sleep: changeSleep))
+                photos: change.photos, sleep: changeSleep))
         case let .dismissal(askerSessionID):
             return .dismissal(try await client.dismissAsk(
                 requestID: id, askerSessionID: askerSessionID, expectedRevision: revision, sleep: changeSleep))
@@ -2933,7 +2945,7 @@ final class AskListViewModel {
         switch (reply, change.action) {
         case let (.answer(outcome), .form(ask, _)):
             return await formRecorded(outcome, ask: ask)
-        case let (.answer(outcome), .answer(sent, _, _)):
+        case let (.answer(outcome), .answer(sent, _)):
             return await answerRecorded(outcome, sent: sent, requestID: requestID)
         case let (.dismissal(outcome), _):
             _ = await dismissalAnswered(outcome, requestID: requestID)
@@ -2965,15 +2977,14 @@ final class AskListViewModel {
             return shown
         }
         applyLiveRecord(record)
+        let match = Self.match(record, with: change)
+        let outcome = Self.recordedOutcome(record, isOurs: match == .ours)
+        let notice = match == .withoutPhotos ? Self.endedText(record, after: change) : nil
         switch change.action {
-        case let .answer(sent, _, _):
-            return await answerRecorded(
-                Self.recordedOutcome(record, isOurs: record.answer == sent), sent: sent, requestID: requestID)
-        case let .form(ask, sent):
-            let round = AskForm.currentRound(of: ask)?.round ?? ask.round ?? 0
-            let recorded = record.rounds?.first { $0.round == round }?.answers
-            return await formRecorded(
-                Self.recordedOutcome(record, isOurs: AskFormAnswerValue.recorded(recorded, match: sent)), ask: record)
+        case let .answer(sent, _):
+            return await answerRecorded(outcome, sent: sent, requestID: requestID, notice: notice)
+        case .form:
+            return await formRecorded(outcome, ask: record, notice: notice)
         case .dismissal:
             _ = await dismissalAnswered(record.answeredAt != nil ? .alreadyAnswered : .alreadyResolved, requestID: requestID)
         case .parking, .clarification:
@@ -3122,10 +3133,10 @@ final class AskListViewModel {
             try AskPhotos.checkReply(body, hasPhotos: clarificationPhotos[requestID]?.isEmpty == false)
             return .clarification(try AskReplies.clarification(body))
         case .answer:
-            try AskPhotos.checkReply(body, hasPhotos: answerPhotos[requestID]?.isEmpty == false)
+            try AskPhotos.checkReply(body, hasPhotos: !change.photos.isEmpty)
             return .answer(try AskReplies.answerOutcome(body))
         case .form:
-            try AskPhotos.checkReply(body, hasPhotos: answerPhotos[requestID]?.isEmpty == false)
+            try AskPhotos.checkReply(body, hasPhotos: !change.photos.isEmpty)
             return .answer(try AskReplies.formOutcome(body))
         case .dismissal:
             return .dismissal(try AskReplies.dismissOutcome(body))
@@ -3139,6 +3150,7 @@ final class AskListViewModel {
         let change = awaited.change, requestID = change.requestID
         if let refusal = error as? AskOptionRemovedError { return optionRemoved(refusal, requestID: requestID) }
         if let revised = error as? AskRevised {
+            if case .answer = change.action { sentAnswerPhotos[requestID] = nil }
             let record = await askRevised(revised, requestID: requestID)
             if case .answer = change.action { return nil }
             return record
@@ -3249,9 +3261,10 @@ final class AskListViewModel {
         }
         guard record.isPending else {
             awaitedOutcomes[requestID] = nil
-            if case let .answer(sent, _, _) = change.action {
+            if case let .answer(sent, _) = change.action {
                 noteRecordedAnswer(record.answer, sent: sent, requestID: requestID)
             }
+            if !change.photos.isEmpty { answerPhotos[requestID] = nil }
             settle(requestID, as: record)
             actionNotice = ScopedAskNotice(requestID: requestID, text: Self.endedText(record, after: change))
             if case .form = change.action { formDrafts[requestID] = nil }
@@ -3284,17 +3297,49 @@ final class AskListViewModel {
         }
     }
 
-    /// The notice for an ask that ended while its lost call was awaited:
-    /// whether the record shows this phone's own answer or something else.
-    private static func endedText(_ record: AskRequest, after change: AskChange) -> String {
+    /// How the recorded answer of a closed question compares with the one that
+    /// this phone sent and got no reply to.
+    private enum RecordedMatch {
+        case ours
+        /// The same words, but the photos sent with them aren't there. The
+        /// computer saves an answer and its photos together, so somebody gave
+        /// this answer elsewhere, and the photos didn't reach the Fonso.
+        case withoutPhotos
+        case other
+    }
+
+    private static func match(_ record: AskRequest, with change: AskChange) -> RecordedMatch {
         switch change.action {
-        case let .answer(answer, _, _):
-            return record.answer == answer ? "Answer sent." : "Already answered — showing the recorded answer."
+        case let .answer(sent, _):
+            guard record.answer == sent else { return .other }
         case let .form(ask, sent):
             let round = AskForm.currentRound(of: ask)?.round ?? ask.round ?? 0
             let recorded = record.rounds?.first { $0.round == round }?.answers
-            return AskFormAnswerValue.recorded(recorded, match: sent)
-                ? "Answers sent." : "Already answered. Showing the recorded answers."
+            guard AskFormAnswerValue.recorded(recorded, match: sent) else { return .other }
+            // The record lists only the photos of its latest round. Once a
+            // later one is there, it can't say which went with this one.
+            guard AskForm.currentRound(of: record)?.round == round else { return change.photos.isEmpty ? .ours : .other }
+        case .dismissal, .clarification, .parking:
+            return .other
+        }
+        if AskPhotos.recorded(record.answerAttachments, match: change.photos) { return .ours }
+        return change.photos.isEmpty ? .other : .withoutPhotos
+    }
+
+    /// The notice for an ask that ended while the reply to a change of it was
+    /// lost: whether the record shows this phone's own answer, photos
+    /// included, or something else.
+    private static func endedText(_ record: AskRequest, after change: AskChange) -> String {
+        let match = Self.match(record, with: change)
+        switch change.action {
+        case .answer:
+            if match == .ours { return "Answer sent." }
+            let ended = "Already answered — showing the recorded answer."
+            return match == .withoutPhotos ? "\(ended) \(AskPhotos.leftBehindText(change.photos.count))" : ended
+        case .form:
+            if match == .ours { return "Answers sent." }
+            let ended = "Already answered. Showing the recorded answers."
+            return match == .withoutPhotos ? "\(ended) \(AskPhotos.leftBehindText(change.photos.count, answers: true))" : ended
         case .dismissal:
             if record.canceledAt != nil { return AskDismissOutcome.dismissed.presentation }
             if record.answeredAt != nil { return AskDismissOutcome.alreadyAnswered.presentation }

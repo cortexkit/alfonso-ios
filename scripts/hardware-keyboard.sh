@@ -13,11 +13,10 @@
 #
 # The setting lasting only one boot is why run-suite.sh has this script run by
 # scripts/bin/xcodebuild once the test run holds a build slot: that wrapper
-# shuts a waiting run's simulator down, and on 1 Dec 2026 the reboot that
-# followed undid a disconnect made before the wait. The same reboot happened
-# inside xcodebuild, which shut the simulator down again when its run ended,
-# and connecting a shut-down simulator fails ("Unable to lookup in current
-# state: Shutdown").
+# shuts a waiting run's simulator down, and the reboot after the wait undoes a
+# disconnect made before it. xcodebuild itself shuts the simulator down when
+# its run ends, too, and connecting a shut-down simulator fails ("Unable to
+# lookup in current state: Shutdown").
 set -euo pipefail
 
 if [ "$#" -ne 2 ]; then

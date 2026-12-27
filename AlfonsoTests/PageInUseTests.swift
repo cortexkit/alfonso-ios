@@ -80,22 +80,32 @@ struct PageInUseTests {
     /// stays readable in dark mode.
     @Test func aPageWithoutAGroundIsWhiteInDarkModeToo() async throws {
         try await shown(style: .dark) { page, window in
-            try await Task.sleep(for: .milliseconds(300))
             let format = UIGraphicsImageRendererFormat()
             format.scale = 1
-            let image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
-                window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+            var image = UIImage()
+            var ground: [UInt8] = []
+            // The page draws in a process of its own, some time after it has loaded.
+            let isWhite = await WatchTestSupport.eventually(seconds: 20) {
+                image = UIGraphicsImageRenderer(bounds: window.bounds, format: format).image { _ in
+                    window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+                }
+                ground = Self.color(of: image, at: CGPoint(x: 200, y: 500))
+                return ground.count == 4 && ground[0] > 240 && ground[1] > 240 && ground[2] > 240
             }
             if let folder = try TestRenders.folder("page-in-use") {
                 try image.pngData()?.write(to: folder.appendingPathComponent("no-ground-dark.png"))
             }
-            let pixel = try #require(image.cgImage?.cropping(to: CGRect(x: 200, y: 500, width: 1, height: 1)))
-            var bytes = [UInt8](repeating: 0, count: 4)
-            let context = try #require(CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
-                                                 space: CGColorSpaceCreateDeviceRGB(),
-                                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
-            context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-            #expect(bytes[0] > 240 && bytes[1] > 240 && bytes[2] > 240, "the ground is \(bytes)")
+            #expect(isWhite, "the ground is \(ground)")
         }
+    }
+
+    private static func color(of image: UIImage, at point: CGPoint) -> [UInt8] {
+        var bytes = [UInt8](repeating: 0, count: 4)
+        guard let pixel = image.cgImage?.cropping(to: CGRect(origin: point, size: CGSize(width: 1, height: 1))),
+              let context = CGContext(data: &bytes, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4,
+                                      space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return [] }
+        context.draw(pixel, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        return bytes
     }
 }

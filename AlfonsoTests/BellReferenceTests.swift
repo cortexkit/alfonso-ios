@@ -144,7 +144,7 @@ struct BellReferenceTests {
             func age(at time: Date) -> String { "Review the clock?, \(AgentPagePresentation.compactAge(raised, now: time))" }
             let before = UIKitComparison.accessibility(in: window).compactMap(\.label)
             #expect(before.contains(age(at: start)))
-            #expect(sleeps == [.seconds(60)])
+            #expect(await WatchTestSupport.eventually { sleeps == [.seconds(60)] })
             now = start.addingTimeInterval(59)
             await Task.yield()
             #expect(UIKitComparison.accessibility(in: window).compactMap(\.label) == before)

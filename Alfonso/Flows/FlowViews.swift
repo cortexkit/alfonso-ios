@@ -328,6 +328,9 @@ final class FlowSheet: MenuScrollPage {
         if let hold = value.installHold {
             items.append(.text(FlowPresentation.holdDetail(hold, computerName: computerName), FlowRow.meta, PaperPalette.inkSoft, width: width))
         }
+        if let moved = AgentNameLine.writeIfAny(agentName: agentName, { names in
+            FlowPresentation.movedDetail(value, computerName: computerName, agentName: names.name)
+        }) { items.append(layout.meta(moved, width: width, creature: creature)) }
         if let purpose = FlowRow.trimmed(FlowPresentation.purposeBelowTitle(value)) {
             items.append(.text(purpose, layout.bodyFont, PaperPalette.inkSoft, width: width).inset(top: 2))
         }

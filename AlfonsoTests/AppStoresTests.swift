@@ -40,7 +40,7 @@ struct AppStoresTests {
             "push wakes": try hiddenURL("fileURL", of: PushWakeLog(directory: places.own)),
             "avatar failures": try hiddenURL("fileURL", of: AvatarRenderDiagnosticLog(directory: places.own)),
             "voice recordings": places.voiceRecordings,
-            "secret approvals": places.secretApprovals, "manifest bindings": places.manifestBindings,
+            "secret approvals": places.secretApprovals,
             "room actions": places.roomActions, "review drafts": places.reviewDrafts, "review reads": places.reviewReads,
             "connection state": places.support, "caller directory": places.own,
         ]
@@ -55,6 +55,32 @@ struct AppStoresTests {
             "permissions": places.permissions,
         ]
         #expect(caches.mapValues { below("/caches", $0) } == InstalledPlaces.caches)
+    }
+
+    @Test func launchRemovesTheLeftoverManifestBindingJournal() async throws {
+        try await withTemporaryFolder { support in
+            let manager = FileManager.default
+            let leftover = support.appendingPathComponent("ManifestBindingJournal", isDirectory: true)
+            let kept = support.appendingPathComponent("SecretApprovalJournal", isDirectory: true)
+            try manager.createDirectory(at: leftover, withIntermediateDirectories: true)
+            try manager.createDirectory(at: kept, withIntermediateDirectories: true)
+            try Data(#"{"approved":true,"envelope":"signed"}"#.utf8).write(to: leftover.appendingPathComponent("entry.json"))
+            try Data("keep".utf8).write(to: kept.appendingPathComponent("keep.json"))
+
+            AppEnvironment.removeLeftoverManifestBindingJournal(in: support)
+
+            #expect(!manager.fileExists(atPath: leftover.path))
+            #expect(manager.fileExists(atPath: kept.appendingPathComponent("keep.json").path))
+
+            // Removing again, with the folder already gone, changes nothing else.
+            AppEnvironment.removeLeftoverManifestBindingJournal(in: support)
+            #expect(!manager.fileExists(atPath: leftover.path))
+            #expect(manager.fileExists(atPath: kept.appendingPathComponent("keep.json").path))
+        }
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+        let source = try String(contentsOf: root.appendingPathComponent("Alfonso/AppEnvironment.swift"), encoding: .utf8)
+        let bootstrap = try #require(source.range(of: "static func bootstrap() -> AppEnvironment"))
+        #expect(source[bootstrap.lowerBound...].contains("Self.removeLeftoverManifestBindingJournal(in: places.support)"))
     }
 
     @Test func theInstalledContainerUsesTheAppsOwnFoldersSettingsAndKeychain() {

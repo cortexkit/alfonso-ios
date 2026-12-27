@@ -566,7 +566,7 @@ struct ChoicePermissionTests: AsyncPredicateTestWaits {
     }
 
     /// The other kinds have ways of their own to say yes, which look for no permission behind an option.
-    @Test(arguments: ["recovery_passkey_phone", "manifest_binding", "flow_install", "plugin_access", "something_new"])
+    @Test(arguments: ["recovery_passkey_phone", "flow_install", "plugin_access", "something_new"])
     func onlyAnOrdinaryCardHasPermissionsBehindItsChoices(_ kind: String) throws {
         var card = try S.card("option")
         #expect(try !ElicitationRecord(wire: card).inputsUnreadable)

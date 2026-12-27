@@ -106,6 +106,9 @@ final class SpentPairingCodes {
 /// because the handshake only completes with the computer that holds the
 /// paired key, so no fake code can lead the phone elsewhere.
 ///
+/// A computer that has ended its pairing with this phone is still in the list.
+/// Its code goes through every step of a new pairing all the same.
+///
 /// The App Attest key an attempt attests is stored only after the computer
 /// grants, so a refused attempt keeps the key reference the computer knows.
 @MainActor
@@ -166,6 +169,7 @@ final class QRPairingModel: Identifiable {
     @ObservationIgnored private let dialer: any QRPairingDialer
     @ObservationIgnored private let accountRows: @Sendable () async throws -> [RdvRegistryRow]
     @ObservationIgnored private let paired: @MainActor () -> [PairedComputer]
+    @ObservationIgnored private let endedPairings: @MainActor () -> Set<String>
     @ObservationIgnored private let save: @MainActor (PairedComputer) async -> Void
     @ObservationIgnored private let reconnectAfterProof: @MainActor (String) async -> Void
     @ObservationIgnored private let now: @Sendable () -> Date
@@ -201,7 +205,9 @@ final class QRPairingModel: Identifiable {
     /// - Parameters:
     ///   - accountRows: reads the account's signed device list.
     ///   - paired: the computers this phone has paired.
-    ///   - save: adds a computer to the paired list and connects to it.
+    ///   - endedPairings: the ids of those that have ended the pairing.
+    ///   - save: adds a computer to the paired list, in the place of an entry
+    ///     from an earlier pairing, and connects to it.
     ///   - reconnectAfterProof: drops the old session after this phone stores its new proof key.
     ///   - appAttestSupported: whether this device can prove the app to an
     ///     already-paired computer. The simulator can't.
@@ -209,6 +215,7 @@ final class QRPairingModel: Identifiable {
         dialer: any QRPairingDialer,
         accountRows: @escaping @Sendable () async throws -> [RdvRegistryRow],
         paired: @escaping @MainActor () -> [PairedComputer],
+        endedPairings: @escaping @MainActor () -> Set<String> = { EndedPairings.computers() },
         save: @escaping @MainActor (PairedComputer) async -> Void,
         reconnectAfterProof: @escaping @MainActor (String) async -> Void = { _ in },
         now: @escaping @Sendable () -> Date = { Date() },
@@ -220,6 +227,7 @@ final class QRPairingModel: Identifiable {
         self.dialer = dialer
         self.accountRows = accountRows
         self.paired = paired
+        self.endedPairings = endedPairings
         self.save = save
         self.reconnectAfterProof = reconnectAfterProof
         self.now = now
@@ -278,7 +286,7 @@ final class QRPairingModel: Identifiable {
             step = .refused(Self.usedCode)
             return nil
         }
-        if let known = paired().first(where: { $0.id == code.computerKeyHex }) {
+        if let known = paired().first(where: { $0.id == code.computerKeyHex }), !endedPairings().contains(known.id) {
             // The name is the one the phone already shows for this computer.
             let computer = Computer(
                 key: code.computerKeyHex, computerName: Self.displayName(known.name), token: UUID(), proving: true)
@@ -309,7 +317,7 @@ final class QRPairingModel: Identifiable {
         }
         let computer = Computer(key: code.computerKeyHex, computerName: Self.displayName(row.name), token: UUID())
         if paired().contains(where: {
-            Self.comparisonName($0.name) == Self.comparisonName(computer.computerName)
+            $0.id != computer.key && Self.comparisonName($0.name) == Self.comparisonName(computer.computerName)
         }) {
             step = .sameName(computer)
             let accepted = await withCheckedContinuation { pendingChoice = $0 }

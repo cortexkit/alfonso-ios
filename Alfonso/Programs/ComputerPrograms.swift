@@ -42,6 +42,8 @@ final class ComputerPrograms {
         /// The person said no when they were asked to verify it's them, or nobody could be asked. That isn't a
         /// failure: the question stands as before.
         case notVerified
+        /// The computer waits for the person's answer to an earlier question.
+        case asksAlready
         /// The request never left the phone.
         case notSent
         /// The answer was lost, and the computer has since said that nothing runs.
@@ -267,6 +269,8 @@ final class ComputerPrograms {
         switch error.managementCode {
         case nil: return .lost(isFinal: true)
         case "operator_declined"?, "operator_presence_unavailable"?, "operator_confirmation_busy"?: return .stopped(.notVerified)
+        // The computer still shows an earlier question, about this install or about others.
+        case "busy"? where ["already_asking", "too_many_questions"].contains(error.managementRefusalReason ?? ""): return .stopped(.asksAlready)
         case let code?: return .stopped(.refused(code: code, message: error.managementRefusalMessage))
         }
     }
@@ -319,11 +323,17 @@ final class ComputerPrograms {
 extension ProgramRow {
     fileprivate var withoutReceivedBytes: ProgramRow {
         ProgramRow(program: program, state: state, canInstall: canInstall, signIns: signIns, version: version, source: source, label: label,
-                   reason: reason, failure: failure, downloadBytes: downloadBytes, receivedBytes: nil, totalBytes: totalBytes)
+                   reason: reason, failure: failure, connection: connection, isSwitchedOff: isSwitchedOff, downloadBytes: downloadBytes, receivedBytes: nil, totalBytes: totalBytes)
     }
 }
 
 extension Error {
+    /// Which case of its code a refusal is, where the computer says so.
+    fileprivate var managementRefusalReason: String? {
+        guard case let .object(fields)? = managementDetail, case let .string(reason)? = fields["reason"] else { return nil }
+        return reason
+    }
+
     /// The computer's own words for a refusal, for quiet type under the app's sentence.
     fileprivate var managementRefusalMessage: String? {
         if let call = unwrappingUndispatched as? ManagementCallError { return call.message }

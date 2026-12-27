@@ -1,14 +1,15 @@
 import Foundation
 
 struct SummarizerProgress: Equatable {
-    enum Tone: Equatable { case running, waiting, paused, finished, stopped }
+    /// `needsPerson` is held up until the person changes something; nothing is broken.
+    enum Tone: Equatable { case running, waiting, needsPerson, paused, finished, stopped }
     let tone: Tone
     let title: String
     var count: String? = nil
     var detail: String? = nil
     var fraction: Double? = nil
 
-    var isActive: Bool { tone == .running || tone == .waiting || tone == .paused }
+    var isActive: Bool { tone == .running || tone == .waiting || tone == .needsPerson || tone == .paused }
     static let closingLine = "Closing this doesn't stop it."
 }
 
@@ -31,6 +32,8 @@ struct SummarizerPresentation {
     var joinNotice: SummarizerProgress? {
         // An ended wrapup doesn't prevent the summarizer from working on its own again.
         guard value.wrapup == nil || value.wrapup?.ended != nil else { return nil }
+        // A run started now would find no model either.
+        if value.hasNoModel { return noModel(in: .card, count: nil, fraction: nil) }
         switch value.state {
         case "running", "waiting", "paused":
             return .init(tone: .running, title: "Magic Context is already summarizing this chat",
@@ -45,6 +48,9 @@ struct SummarizerPresentation {
         let activeRun = run?.ended == nil ? run : nil
         let count = Count(activeRun)
         let detailsCount = activeRun == nil ? value.unsummarizedMessages.map { "\($0.formatted()) waiting" } : count.text
+        if value.hasNoModel {
+            return noModel(in: place, count: place == .card ? count.text : detailsCount, fraction: count.fraction)
+        }
         switch value.state {
         case "running":
             let runNumber: String? = activeRun?.runsDone.flatMap { $0 < Int.max ? ($0 + 1).formatted() : nil }
@@ -80,6 +86,15 @@ struct SummarizerPresentation {
         default:
             return nil
         }
+    }
+
+    /// A pause that doesn't pass by itself, so its reason stands below the title.
+    private func noModel(in place: Place, count: String?, fraction: Double?) -> SummarizerProgress {
+        let reason = value.cause?.message ?? "Choose a model for summaries in the settings of AI Model Routing."
+        let next = value.untilMS.map { "Tries again at \(formatTime($0))" }
+        return .init(tone: .needsPerson, title: place == .card ? "Summarizing is paused." : "Summarizing history is paused.",
+                     count: count,
+                     detail: [reason, next].compactMap { $0 }.joined(separator: "\n"), fraction: fraction)
     }
 
     /// Only a pause with a retry time follows a failed run. Without one,

@@ -493,7 +493,8 @@ extension FolderApprovalCoordinatorTests {
         #expect(await fixture.client.entered.isEmpty)
     }
 
-    @Test func anUnresolvedAttemptNeverShowsApprovedFromPartialEvidence() async throws {
+    /// The folder's own approval is the answer, also when another project's folder is missing.
+    @Test func aFoldersOwnApprovalSettlesAnUnresolvedAttempt() async throws {
         typealias S = FolderApprovalScenario
         let fixture = try S(S.project())
         let visit = try fixture.visit()
@@ -505,10 +506,10 @@ extension FolderApprovalCoordinatorTests {
             S.Inventory.project(id: "other", roots: [3], records: []),
         ]))
         await visit.checkStatus(pending)
-        #expect(visit.pending == [pending])
+        #expect(visit.pending.isEmpty)
         let row = try #require(visit.rows.first)
         try #require(row.showsApproved && row.target == pending.target)
-        #expect(visit.action(for: row) == .pending)
+        #expect(visit.action(for: row) == .approved)
         #expect(visit.choice(for: row) == nil)
     }
 

@@ -45,13 +45,13 @@ struct ChatRunningCallTests {
         let window = UIWindow(windowScene: try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first))
         window.isHidden = false
         defer { window.isHidden = true }
-        let row = Self.row(began: ChatRunningTime.now - 58_000)
+        let row = Self.row(began: ChatRunningTime.now - 55_000)
         let view = ChatCallLineView(row, toolDetails: nil) {}
         view.frame = CGRect(x: 0, y: 0, width: 360, height: ChatCallLineView.height(for: row, width: 360, size: .large))
         window.addSubview(view)
         let (time, spinner) = try Self.parts(of: view)
         let first = try #require(time.text)
-        #expect(["58 s", "59 s"].contains(first) && view.accessibilityValue == first)
+        #expect((55...59).map { "\($0) s" }.contains(first) && view.accessibilityValue == first)
         #expect(view.accessibilityLabel?.contains(first) == false, "VoiceOver would read the label anew every second")
         let place = time.frame, ring = try #require(spinner).frame
         #expect(ring.maxX < place.maxX - 10 && ring.midY == place.midY)

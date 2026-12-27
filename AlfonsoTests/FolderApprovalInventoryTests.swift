@@ -418,6 +418,34 @@ extension FolderApprovalInventoryTests {
         #expect(malformedWorkspace.isCompleteRead(for: FolderApprovalInventoryFixtures.projectTarget))
     }
 
+    /// The computer lists a folder that is gone without its registration, and one that was replaced as such.
+    @Test(arguments: ["unverifiable", "replaced"])
+    func anotherFoldersTroubleDoesntHideAnApproval(_ identity: String) throws {
+        let gone = "/fixture/gone"
+        var record = FolderApprovalInventoryFixtures.record(root: gone, identity: identity)
+        record.removeValue(forKey: "registrationEpoch")
+        var goneWorkspace = FolderApprovalInventoryFixtures.workspace(id: "wk-gone", root: gone)
+        goneWorkspace.removeValue(forKey: "fileId")
+        func inventory(_ state: String) throws -> FolderApprovalInventory {
+            try .decode(FolderApprovalInventoryFixtures.data(
+                projects: [
+                    FolderApprovalInventoryFixtures.project(records: [FolderApprovalInventoryFixtures.record(state: state)]),
+                    FolderApprovalInventoryFixtures.project(id: "pj-gone", roots: [gone], records: [record]),
+                ],
+                workspaces: [FolderApprovalInventoryFixtures.workspace(state: state), goneWorkspace]))
+        }
+        for target in [FolderApprovalInventoryFixtures.projectTarget, FolderApprovalInventoryFixtures.workspaceTarget] {
+            #expect(try inventory("approved").lookup(target) == .unchanged(.approved))
+            #expect(try inventory("unapproved").lookup(target) == .unverified, "a yes that didn't arrive isn't proved by an incomplete list")
+        }
+        // Another place with the same path makes the row ambiguous.
+        let twice = try FolderApprovalInventory.decode(FolderApprovalInventoryFixtures.data(projects: [
+            FolderApprovalInventoryFixtures.project(records: [FolderApprovalInventoryFixtures.record(state: "approved")]),
+            FolderApprovalInventoryFixtures.project(id: "pj-two"),
+        ]))
+        #expect(twice.lookup(FolderApprovalInventoryFixtures.projectTarget) == .unverified)
+    }
+
     @Test func missingFieldsAndUnknownStatesNeverConferApproval() throws {
         for missing in ["identity", "registrationEpoch", "approval"] {
             var record = FolderApprovalInventoryFixtures.record(state: "approved")

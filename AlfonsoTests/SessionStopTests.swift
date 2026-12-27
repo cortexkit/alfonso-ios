@@ -475,7 +475,20 @@ struct SessionStopTests {
         stop.cancel()
     }
 
-    @Test(arguments: ["quota_wait", "restart_pause", "account_limit", "future_unknown_reason", ""])
+    /// A reply that waits for a sign-in or at a limit keeps its model, so someone who wants another one has to stop it.
+    @Test(arguments: ["run-awaits-v3/05-details-auth-required", "run-awaits-v3/02-details-account-limit",
+                      "capacity-wait-v1/01-paused", "spend-limit-v1/02-last-run-paused-no-card"])
+    func aReplyThatWaitsForAccountOrMoneyCanBeStopped(_ sample: String) throws {
+        let data = try Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/phone-reader-\(sample).json"))
+        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        let result = object["result"] as? [String: Any]
+        let run = try #require(AgentTranscriptDecoder.lastRun(from: result?["lastRun"] ?? object["lastRun"]))
+        #expect(run.state == "paused" && run.runID != nil)
+        #expect(SessionStop.canStop(run))
+    }
+
+    @Test(arguments: ["quota_wait", "restart_pause", "future_unknown_reason", ""])
     func otherPausedReasonsDoNotOfferStop(_ reason: String) async throws {
         // Derived from the held-run sample: only the pause reason changes.
         var details = try #require(JSONSerialization.jsonObject(with: HeldStopSamples.body("60-held-details.json")) as? [String: Any])

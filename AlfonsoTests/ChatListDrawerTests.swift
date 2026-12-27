@@ -137,7 +137,7 @@ struct ChatListDrawerTests {
         as [(String?, [String])])
     func aStoppedReplyKeepsItsWordsAndSaysWhatTheyAre(_ ending: String?, _ more: [String]) async throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-stopped-v2/stopped.json")
+            .appendingPathComponent("Fixtures/chat-list-stopped-v3/stopped.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [[String: Any]]])
         var held: [String: ChatListSample] = [:]
         func chat(after step: String) throws -> ChatListFeed.Snapshot {
@@ -179,7 +179,7 @@ struct ChatListDrawerTests {
     @Test(arguments: ["conversation", "everything"])
     func aStoppedMessageToThePersonHasOneLineBelowIt(_ level: String) async throws {
         let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-stopped-v2/say.json")
+            .appendingPathComponent("Fixtures/chat-list-stopped-v3/say.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: [[String: Any]]])
         let settings = await Self.settings(ChatTranscriptFixture.level(level))
         let drawer = Self.drawer()

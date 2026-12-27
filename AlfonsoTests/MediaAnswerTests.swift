@@ -35,7 +35,7 @@ struct MediaAnswerTests {
         if option.effect.isGrant { await store.tap(option, on: card) }
         await client.holdAnswers()
         let task = Task { await store.tap(option, on: card) }
-        let held = await WatchTestSupport.eventually(seconds: 5) { await client.isHoldingAnswer }
+        let held = await WatchTestSupport.eventually { await client.isHoldingAnswer }
         wire["expiresAtMs"] = 9_999
         let page = try Samples.listReply(wire)
         await client.enqueue(.consentListPending, page)

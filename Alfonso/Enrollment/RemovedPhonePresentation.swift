@@ -32,8 +32,12 @@ enum RemovedPhonePresentation {
 
     /// What stands on the card above the sign-in page.
     static func card(_ removal: AccountDeletionGate.Removal) -> String {
-        var sentences = [removal.reason == .removedElsewhere
-            ? "This phone was removed from your account on another device." : failureTitle]
+        let why = switch removal.reason {
+        case .removedElsewhere: "This phone was removed from your account on another device."
+        case .newPhone: "This is a new phone. Sign in and pair it with each computer again."
+        case .removedHere, .accountDeleted: failureTitle
+        }
+        var sentences = [why]
         let counts = removal.losses
         let lost = [
             counted(counts.messages, "message", "messages"),

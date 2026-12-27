@@ -17,7 +17,6 @@ struct ApprovalCardReferenceTests {
         case genericAwaitingExecution, genericExecuted, genericNotRun, genericUnverified, genericUnreadable
         case danger, package, flow, sealed, sealedUnreadable
         case settings, settingsDeclineOnly, settingsUnverified, settingsExpired
-        case repository, repositoryUnreadable, repositoryExpired, repositoryUnconfirmed
         case sandbox, sandboxForeground, sandboxUnreadable, sandboxExpired
         case secret, secretBatch, secretUnreadable, secretDeclined, secretExpired
         case flowSecrets, flowSecretsUnreadable, flowSecretsDeclined, flowSecretsExpired
@@ -137,7 +136,7 @@ struct ApprovalCardReferenceTests {
                 let name = "approval-\(state.rawValue)-\(geometry)-\(style == .light ? "light" : "dark")"
                 try await capture(state, named: name, in: scene, style: style)
             }
-            for state in [State.offline, .sealed, .settings, .repository, .secretBatch, .flowSecrets] {
+            for state in [State.offline, .sealed, .settings, .secretBatch, .flowSecrets] {
                 let name = "approval-\(state.rawValue)-\(geometry)-\(style == .light ? "light" : "dark")-axl"
                 try await capture(state, named: name, in: scene, style: style, category: .accessibilityExtraLarge)
             }
@@ -466,10 +465,6 @@ struct ApprovalCardReferenceTests {
             }
         case .sandboxForeground:
             wire = try SandboxEscapeSamples.pending(in: "development", name: "desktop-get")
-        case .repository, .repositoryExpired, .repositoryUnconfirmed:
-            wire = try ManifestCardSamples.rawCard()
-        case .repositoryUnreadable:
-            wire = try ManifestCardSamples.rawCard("phone-refuse-mismatch")
         case .settings, .settingsExpired:
             wire = try ConfigConsentSamples.typedCard()
         case .settingsDeclineOnly:
@@ -509,13 +504,13 @@ struct ApprovalCardReferenceTests {
             wire["expiresAtMs"] = 1_800_000_600_000 as Int64
             wire["blockUntilMs"] = 1_800_000_060_000 as Int64
         }
-        if [.settings, .settingsDeclineOnly, .settingsUnverified, .repository, .repositoryUnreadable, .repositoryUnconfirmed].contains(state) {
+        if [.settings, .settingsDeclineOnly, .settingsUnverified].contains(state) {
             // The page gets the fixture's clock, which stands at the filing time.
             let filed = (wire["createdAtMs"] as? NSNumber)?.int64Value ?? 1_800_000_000_000
             wire["expiresAtMs"] = filed + 595_000
         }
         switch state {
-        case .genericExpired, .settingsExpired, .repositoryExpired, .sandboxExpired, .secretExpired, .flowSecretsExpired:
+        case .genericExpired, .settingsExpired, .sandboxExpired, .secretExpired, .flowSecretsExpired:
             wire["state"] = "expired"
         case .genericWithdrawn:
             wire["state"] = "withdrawn"
@@ -560,7 +555,6 @@ struct ApprovalCardReferenceTests {
         if state == .genericArmed, let option = record.options.first(where: { $0.effect.isGrant }) {
             await store.tap(option, on: record)
         }
-        if state == .repositoryUnconfirmed { store.manifestBindingModel(for: record).block() }
         return (record, store, clock)
     }
 

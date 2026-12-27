@@ -64,6 +64,8 @@ struct VoiceTranscriptionFailure: Error, Equatable {
     let code: String
     var reason: String? = nil
     var hasApprovalCard = false
+    /// The code of the language that an engine has heard and doesn't know.
+    var language: String? = nil
 
     var serviceCause: VoiceServiceCause? {
         VoiceServiceCause.read(code: code, reason: reason, hasApprovalCard: hasApprovalCard)
@@ -91,7 +93,9 @@ enum VoiceFailureWording {
         case .catalogWithdrawn: short = "AI model list no longer trusted."
         case .catalogUnchecked: short = "Couldn't check the AI model list."
         case .localOnly: short = "Your voice stays on your devices."
-        case nil: return .failed(sentence: sentence(for: failure))
+        case nil:
+            guard let language = unknownLanguage(failure) else { return .failed(sentence: sentence(for: failure)) }
+            short = "The speech model doesn't know \(language)."
         }
         return .failed(sentence: short, accessibilitySentence: sentence(for: failure))
     }
@@ -113,7 +117,16 @@ enum VoiceFailureWording {
         if failure.code == "no_route", failure.reason == "missing_capability" {
             return "No transcription engine can handle this recording."
         }
+        if let language = unknownLanguage(failure) {
+            return "Not turned into text: the speech model doesn't know \(language)."
+        }
         return failure == .speechPermissionDenied ? speechPermission : generic
+    }
+
+    private static func unknownLanguage(_ failure: VoiceTranscriptionFailure) -> String? {
+        guard failure.code == "language_not_supported" else { return nil }
+        // The app is in English, so the name is, too.
+        return failure.language.flatMap { Locale(identifier: "en").localizedString(forLanguageCode: $0) } ?? "this language"
     }
 }
 
@@ -127,6 +140,13 @@ enum VoiceEngineUsed: Equatable {
 /// the phone's recognizer or uploads the recording to colliculus and waits for
 /// its job.
 ///
+/// The Fonso's computer is asked first. If the person wants voice messages
+/// turned into text on a computer and that one has no engine for it, the other
+/// connected computers are asked (`otherComputers`), and only an engine that
+/// runs on such a computer itself counts. When an engine on a computer fails,
+/// the Fonso's computer chooses once more without it. After an online engine
+/// nothing is tried again before the person says so: it can cost money.
+///
 /// Mutations are exactly-once on the computer, so every retry repeats the same
 /// ids: an upload keeps its upload id and offsets, and a submit keeps its
 /// `client_job_id`. A submit refused because its decision expired is not
@@ -134,8 +154,22 @@ enum VoiceEngineUsed: Equatable {
 final class VoiceTranscriber: @unchecked Sendable {
     fileprivate enum Recovery {
         case ready(clientJobID: String? = nil)
-        case awaitingSubmit(clientJobID: String, model: String, effect: String?)
-        case accepted(jobID: String, model: String)
+        case awaitingSubmit(clientJobID: String, place: Place, effect: String?)
+        case accepted(jobID: String, place: Place)
+    }
+
+    /// A computer and the engine that its routing chose. The choice counts only there.
+    fileprivate struct Place: Sendable {
+        let transport: any VoiceMediaTransport
+        /// Whether it's the Fonso's own computer.
+        let isOwn: Bool
+        var choice: VoiceEngineChoice
+    }
+
+    /// An engine on a computer couldn't turn the recording into text, so another one may try.
+    private struct EngineOnComputerFailed: Error {
+        let engine: String
+        let reason: VoiceTranscriptionFailure
     }
 
     struct Job: Sendable {
@@ -162,8 +196,11 @@ final class VoiceTranscriber: @unchecked Sendable {
     static let appendCeiling = 2_097_152
     static let pollInterval: Duration = .seconds(1)
     static let pollLimit = 300
+    /// How long the other computers are waited for. One that's away or slow to answer isn't worth the person's time.
+    static let otherComputersLimit: Duration = .seconds(3)
 
     private let transport: (any VoiceMediaTransport)?
+    private let otherComputers: @Sendable () async -> [any VoiceMediaTransport]
     private let phone: any VoicePhoneRecognizer
     private let nowMs: @Sendable () -> Int64
     private let sleep: @Sendable (Duration) async throws -> Void
@@ -174,10 +211,12 @@ final class VoiceTranscriber: @unchecked Sendable {
     init(
         transport: (any VoiceMediaTransport)?,
         phone: any VoicePhoneRecognizer,
+        otherComputers: (@Sendable () async -> [any VoiceMediaTransport])? = nil,
         nowMs: @escaping @Sendable () -> Int64 = { Int64(Date().timeIntervalSince1970 * 1000) },
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
     ) {
         self.transport = transport
+        self.otherComputers = otherComputers ?? { await VoiceComputers.connected(besides: transport) }
         self.phone = phone
         self.nowMs = nowMs
         self.sleep = sleep
@@ -187,7 +226,21 @@ final class VoiceTranscriber: @unchecked Sendable {
 
     func transcribe(_ job: Job) async throws -> String {
         try Task.checkCancellation()
-        if let transport, let text = try await resumeRemoteJob(job, over: transport) { return text }
+        do {
+            return try await attempt(job)
+        } catch let first as EngineOnComputerFailed {
+            do {
+                return try await attempt(job, excluding: first.engine)
+            } catch {
+                if error.isCancellation || Task.isCancelled { throw error }
+                // The first reason is the one that the person can do something about, such as another language.
+                throw first.reason
+            }
+        }
+    }
+
+    private func attempt(_ job: Job, excluding: String? = nil) async throws -> String {
+        if let text = try await resumeRemoteJob(job) { return text }
         let data: Data
         do { data = try Data(contentsOf: job.recording.url) } catch {
             throw VoiceTranscriptionFailure(code: "recording_missing")
@@ -202,68 +255,70 @@ final class VoiceTranscriber: @unchecked Sendable {
         let livePrivacy = await job.livePrivacy?() ?? recordingPrivacy
         let privacy: VoicePrivacy = recordingPrivacy == .remoteAllowed && livePrivacy == .remoteAllowed
             ? .remoteAllowed : .localOnly
-        let clientJobID = job.recovery.withLock { recovery in
-            if case let .ready(id) = recovery { return id ?? job.clientJobID }
-            return job.clientJobID
-        }
         // The upload starts while routing chooses, when the agent's setting
-        // lets the recording leave the phone; it is abandoned (never
-        // committed) if the phone's engine is chosen.
+        // lets the recording go to an online engine; it is abandoned (never
+        // committed) if the phone's engine or another computer is chosen.
         let upload: Task<String, any Error>? = privacy == .remoteAllowed
             ? Task { try await Self.upload(data, facts: facts, over: transport) }
             : nil
         return try await withTaskCancellationHandler {
             defer { upload?.cancel() }
-            return try await transcribe(job, clientJobID: clientJobID, privacy: privacy, facts: facts,
+            return try await transcribe(job, data: data, facts: facts, privacy: privacy, excluding: excluding,
                                         upload: upload, over: transport)
         } onCancel: {
             upload?.cancel()
         }
     }
 
-    private func transcribe(_ job: Job, clientJobID: String, privacy: VoicePrivacy, facts: VoiceAudioFacts,
+    private func transcribe(_ job: Job, data: Data, facts: VoiceAudioFacts, privacy: VoicePrivacy, excluding: String?,
                             upload: Task<String, any Error>?, over transport: any VoiceMediaTransport) async throws -> String {
+        let clientJobID = job.recovery.withLock { recovery in
+            if case let .ready(id) = recovery { return id ?? job.clientJobID }
+            return job.clientJobID
+        }
         var submitStarted = false
+        var chosen: Place?
         do {
-            guard var choice = try await chooseEngine(job, privacy: privacy, over: transport) else {
-                upload?.cancel()
-                try Task.checkCancellation()
-                return try await onPhone(job)
-            }
+            chosen = try await choosePlace(job, privacy: privacy, excluding: excluding, over: transport)
             try Task.checkCancellation()
-            guard !choice.callerLocal, let upload else {
+            guard var place = chosen, Self.takesRecording(place.choice, privacy: privacy) else {
                 upload?.cancel()
                 return try await onPhone(job)
             }
-            let objectID = try await upload.value
+            let objectID: String
+            if place.isOwn, let upload {
+                objectID = try await upload.value
+            } else {
+                upload?.cancel()
+                objectID = try await Self.upload(data, facts: facts, over: place.transport)
+            }
 
             var committed = false
             var reselected = false
             while true {
                 try Task.checkCancellation()
-                if choice.hasExpired(atMs: nowMs()) {
-                    guard let fresh = try await chooseEngine(job, privacy: privacy, over: transport) else {
+                if place.choice.hasExpired(atMs: nowMs()) {
+                    guard let fresh = try await chooseAgain(job, at: place, privacy: privacy, excluding: excluding) else {
                         return try await onPhone(job)
                     }
-                    if fresh.callerLocal { return try await onPhone(job) }
-                    choice = fresh
+                    place.choice = fresh
                 }
                 if !committed {
                     try Task.checkCancellation()
-                    try await Self.commitUpload(objectID, facts: facts, over: transport)
+                    try await Self.commitUpload(objectID, facts: facts, over: place.transport)
                     committed = true
                 }
                 let params = VoiceWire.submitParams(
-                    clientJobID: clientJobID, model: choice.model, decisionID: choice.decisionID,
+                    clientJobID: clientJobID, model: place.choice.model, decisionID: place.choice.decisionID,
                     objectID: objectID, audio: facts, wordList: job.wordList, agentID: job.agentID)
-                let model = choice.model
+                let submittedTo = place
                 let jobID: String
                 do {
                     try Task.checkCancellation()
                     submitStarted = true
                     jobID = try VoiceWire.jobID(try await Self.trackedCall(VoiceWire.Method.submit, params,
-                        over: transport, recordEffect: { effect in
-                            job.recovery.withLock { $0 = .awaitingSubmit(clientJobID: clientJobID, model: model, effect: effect) }
+                        over: place.transport, recordEffect: { effect in
+                            job.recovery.withLock { $0 = .awaitingSubmit(clientJobID: clientJobID, place: submittedTo, effect: effect) }
                         }, recordUnsent: {
                             job.recovery.withLock { $0 = .ready(clientJobID: clientJobID) }
                         }))
@@ -286,31 +341,47 @@ final class VoiceTranscriber: @unchecked Sendable {
                     // choice and the submit. Nothing was stored for this job id, so
                     // choose again and submit the same job.
                     reselected = true
-                    guard let fresh = try await chooseEngine(job, privacy: privacy, over: transport) else {
+                    guard let fresh = try await chooseAgain(job, at: place, privacy: privacy, excluding: excluding) else {
                         return try await onPhone(job)
                     }
-                    if fresh.callerLocal { return try await onPhone(job) }
-                    choice = fresh
+                    place.choice = fresh
                     continue
                 } catch let refusal as VoiceRefusal {
+                    if place.choice.runsOnComputer {
+                        // For example, the model was removed since the choice. Nothing was stored, so another engine may take it.
+                        job.recovery.withLock { $0 = .ready(clientJobID: Self.newClientJobID()) }
+                        throw EngineOnComputerFailed(engine: place.choice.name, reason: VoiceTranscriptionFailure(
+                            code: refusal.code, language: refusal.language))
+                    }
                     throw VoiceTranscriptionFailure(code: refusal.code)
                 } catch {
                     if error.provedNotSent { job.recovery.withLock { $0 = .ready(clientJobID: clientJobID) } }
                     throw error
                 }
-                job.recovery.withLock { $0 = .accepted(jobID: jobID, model: model) }
-                return try await readRemoteJob(job, jobID: jobID, model: model, over: transport)
+                job.recovery.withLock { $0 = .accepted(jobID: jobID, place: submittedTo) }
+                return try await readRemoteJob(job, jobID: jobID, at: submittedTo)
             }
         } catch {
             // Before submission, a lost connection cannot have started remote
             // transcription. After submission, even a lost answer may mean the
             // job is running, so the phone must not transcribe it again.
-            if !submitStarted, Self.canUsePhoneBeforeSubmit(error) {
+            guard !submitStarted, !error.isCancellation, !Task.isCancelled else { throw error }
+            if chosen?.isOwn != false, Self.canUsePhoneBeforeSubmit(error) {
                 upload?.cancel()
                 return try await onPhone(job)
             }
+            if let chosen, chosen.choice.runsOnComputer, !(error is EngineOnComputerFailed) {
+                throw EngineOnComputerFailed(engine: chosen.choice.name,
+                                             reason: error as? VoiceTranscriptionFailure ?? .init(code: "transport"))
+            }
             throw error
         }
+    }
+
+    /// Whether the recording may go to the computer that made this choice: for an engine on that computer, or, where the Fonso's
+    /// setting allows it, for an online one.
+    private static func takesRecording(_ choice: VoiceEngineChoice, privacy: VoicePrivacy) -> Bool {
+        !choice.callerLocal && (choice.local || privacy == .remoteAllowed)
     }
 
     /// Routing and service restrictions refuse submission before the job is stored.
@@ -319,18 +390,18 @@ final class VoiceTranscriber: @unchecked Sendable {
         refusal.code == "routing_refused" || refusal.serviceCause != nil
     }
 
-    private func resumeRemoteJob(_ job: Job, over transport: any VoiceMediaTransport) async throws -> String? {
+    private func resumeRemoteJob(_ job: Job) async throws -> String? {
         switch job.recovery.withLock({ $0 }) {
         case .ready:
             return nil
-        case let .accepted(jobID, model):
-            return try await readRemoteJob(job, jobID: jobID, model: model, over: transport)
-        case let .awaitingSubmit(clientJobID, model, effect):
+        case let .accepted(jobID, place):
+            return try await readRemoteJob(job, jobID: jobID, at: place)
+        case let .awaitingSubmit(clientJobID, place, effect):
             guard let effect else { throw VoiceTranscriptionFailure(code: "outcome_unknown") }
             let reply: Data
             do {
-                reply = try await transport.voiceSettledOutcome(ofEffect: effect, method: VoiceWire.Method.submit,
-                                                                 timeout: Self.settleTimeout)
+                reply = try await place.transport.voiceSettledOutcome(
+                    ofEffect: effect, method: VoiceWire.Method.submit, timeout: Self.settleTimeout)
             } catch {
                 if error.provedNotSent || Self.refusal(from: error).map(Self.refusedBeforeSubmit) == true {
                     job.recovery.withLock { $0 = .ready(clientJobID: clientJobID) }
@@ -339,39 +410,113 @@ final class VoiceTranscriber: @unchecked Sendable {
                 throw error
             }
             let jobID = try VoiceWire.jobID(reply)
-            job.recovery.withLock { $0 = .accepted(jobID: jobID, model: model) }
-            return try await readRemoteJob(job, jobID: jobID, model: model, over: transport)
+            job.recovery.withLock { $0 = .accepted(jobID: jobID, place: place) }
+            return try await readRemoteJob(job, jobID: jobID, at: place)
         }
     }
 
-    private func readRemoteJob(_ job: Job, jobID: String, model: String,
-                               over transport: any VoiceMediaTransport) async throws -> String {
-        let text = try await poll(jobID: jobID, over: transport) {
-            job.recovery.withLock { $0 = .ready(clientJobID: Self.newClientJobID()) }
+    private func readRemoteJob(_ job: Job, jobID: String, at place: Place) async throws -> String {
+        let didEnd = { job.recovery.withLock { $0 = .ready(clientJobID: Self.newClientJobID()) } }
+        let text: String
+        do {
+            text = try await poll(jobID: jobID, over: place.transport, didEnd: didEnd)
+        } catch let failure as VoiceTranscriptionFailure where place.choice.runsOnComputer && failure != .noSpeech {
+            if failure == .timedOut {
+                didEnd()
+                Self.cancel(jobID, over: place.transport)
+            }
+            throw EngineOnComputerFailed(engine: place.choice.name, reason: failure)
         }
-        lastEngine = .remote(model: model)
+        lastEngine = .remote(model: place.choice.model)
         return text
     }
 
     // MARK: Engine choice
 
+    /// Where the recording is turned into text, or nil when routing isn't
+    /// exposed to this phone, which means the phone's engine.
+    private func choosePlace(
+        _ job: Job, privacy: VoicePrivacy, excluding: String?, over transport: any VoiceMediaTransport
+    ) async throws -> Place? {
+        // After a failed engine the Fonso's computer chooses alone: the same
+        // engine on another computer would fail in the same way.
+        let mayAskOthers = excluding == nil && job.wordList?.order == .localFirst
+        let own: VoiceEngineChoice?
+        do {
+            own = try await chooseEngine(job, privacy: privacy, excluding: excluding, over: transport)
+        } catch let failure as VoiceTranscriptionFailure where failure.code == "no_route" && mayAskOthers {
+            if let place = await placeOnAnotherComputer(job, privacy: privacy) { return place }
+            throw failure
+        }
+        guard let own else { return nil }
+        if !own.runsOnComputer, mayAskOthers, let place = await placeOnAnotherComputer(job, privacy: privacy) { return place }
+        return Place(transport: transport, isOwn: true, choice: own)
+    }
+
+    /// The first of the other connected computers that has an engine of its own for the recording. They get no offer of the phone's
+    /// recognizer, or its choice would look like one of theirs. An online engine doesn't count: whose money that costs is for the
+    /// Fonso's computer to say. A choice that isn't used costs nothing and lapses.
+    private func placeOnAnotherComputer(_ job: Job, privacy: VoicePrivacy) async -> Place? {
+        let computers = await otherComputers()
+        guard !computers.isEmpty else { return nil }
+        let (answers, answered) = AsyncStream<Place?>.makeStream()
+        for computer in computers {
+            // Runs to its end even once another computer is taken: a call that is cut off holds up that computer's next ones.
+            Task {
+                let choice = try? await self.chooseEngine(job, privacy: privacy, offersPhone: false, over: computer)
+                let place = choice.flatMap { $0.runsOnComputer ? Place(transport: computer, isOwn: false, choice: $0) : nil }
+                answered.yield(place)
+            }
+        }
+        let limit = Task { [sleep] in
+            try? await sleep(Self.otherComputersLimit)
+            answered.finish()
+        }
+        defer {
+            limit.cancel()
+            answered.finish()
+        }
+        var open = computers.count
+        for await place in answers {
+            if let place { return place }
+            open -= 1
+            if open == 0 { return nil }
+        }
+        return nil
+    }
+
+    /// A new decision for the same place, once the first can't be used any more, or nil when the phone has to do it.
+    private func chooseAgain(_ job: Job, at place: Place, privacy: VoicePrivacy, excluding: String?) async throws -> VoiceEngineChoice? {
+        let fresh = try await chooseEngine(job, privacy: privacy, excluding: excluding, offersPhone: place.isOwn, over: place.transport)
+        if place.isOwn { return fresh.flatMap { Self.takesRecording($0, privacy: privacy) ? $0 : nil } }
+        guard let fresh, fresh.runsOnComputer else {
+            throw EngineOnComputerFailed(engine: place.choice.name, reason: .init(code: "engine_unavailable"))
+        }
+        return fresh
+    }
+
     /// Routing's choice, or nil when routing isn't exposed to this phone (the
     /// simulator, or a computer without routing), which means the phone's
     /// engine.
     private func chooseEngine(
-        _ job: Job, privacy: VoicePrivacy, over transport: any VoiceMediaTransport
+        _ job: Job, privacy: VoicePrivacy, excluding: String? = nil, offersPhone: Bool = true,
+        over transport: any VoiceMediaTransport
     ) async throws -> VoiceEngineChoice? {
         guard await transport.voiceOperationAvailable(VoiceWire.Method.select) else { return nil }
-        let phoneEngine = phone.supportsOnDevice
+        let phoneEngine = offersPhone && phone.supportsOnDevice
             ? VoiceWire.PhoneEngine(languages: phone.languages, maxDurationMs: VoiceRecorder.maximumDurationMs)
             : nil
         let params = VoiceWire.selectParams(
-            privacy: privacy, durationMs: job.durationMs, language: phone.language, phoneEngine: phoneEngine,
-            wordList: job.wordList)
+            privacy: privacy, durationMs: job.durationMs, phoneEngine: phoneEngine, wordList: job.wordList, excluding: excluding)
         do {
-            return try VoiceWire.engineChoice(try await RoutingRetry.run(sleep: sleep) {
+            let choice = try VoiceWire.engineChoice(try await RoutingRetry.run(sleep: sleep) {
                 try await tracked(VoiceWire.Method.select, params, over: transport)
             })
+            // Only Voice and Media takes a recording. Its engines on the computer come from the Local AI Engine, but under its own name.
+            guard choice.callerLocal || choice.module == nil || choice.module == VoiceWire.mediaModule else {
+                throw VoiceTranscriptionFailure(code: "no_route", reason: "missing_capability")
+            }
+            return choice
         } catch let refusal as VoiceRefusal {
             if Self.notExposedCodes.contains(refusal.code) { return nil }
             throw VoiceTranscriptionFailure(code: refusal.code, reason: refusal.reason)
@@ -487,10 +632,10 @@ final class VoiceTranscriber: @unchecked Sendable {
                           !transcript.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                     else { didEnd(); throw VoiceTranscriptionFailure.noSpeech }
                     return transcript.text
-                case let .failed(code, reason):
+                case let .failed(code, reason, language):
                     didEnd()
                     let cause = VoiceServiceCause.read(code: code, reason: reason)
-                    throw VoiceTranscriptionFailure(code: code, reason: cause == nil ? nil : reason)
+                    throw VoiceTranscriptionFailure(code: code, reason: cause == nil ? nil : reason, language: language)
                 }
             }
             throw VoiceTranscriptionFailure.timedOut
@@ -500,13 +645,16 @@ final class VoiceTranscriber: @unchecked Sendable {
                 // stop it, so it doesn't keep spending on an answer nobody
                 // will read. Try again then needs a new job, not this one.
                 didEnd()
-                Task.detached {
-                    _ = try? await transport.voiceCallTracked(
-                        VoiceWire.Method.cancel, params: VoiceWire.jobParams(jobID: jobID))
-                }
+                Self.cancel(jobID, over: transport)
                 throw CancellationError()
             }
             throw error
+        }
+    }
+
+    private static func cancel(_ jobID: String, over transport: any VoiceMediaTransport) {
+        Task.detached {
+            _ = try? await transport.voiceCallTracked(VoiceWire.Method.cancel, params: VoiceWire.jobParams(jobID: jobID))
         }
     }
 

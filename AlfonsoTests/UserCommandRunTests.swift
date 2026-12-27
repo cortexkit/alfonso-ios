@@ -47,8 +47,8 @@ actor CommandHost: ManagementClient {
 
     init(details: Data? = nil, list: Data? = nil, previews: [Data], runs: [Run] = [], settled: [Settled] = [],
          other: Data? = nil, previewRefusals: [Int: Data] = [:], previewDelay: Duration = .zero) throws {
-        self.details = try details ?? PhoneCommandSamples.reply("phone-01-details", method: .sessionDetails)
-        self.list = try list ?? PhoneCommandSamples.reply("phone-02-list", method: .commandsList)
+        self.details = try details ?? PhoneCommandSamples.reply("02-details-opencode2", method: .sessionDetails)
+        self.list = try list ?? PhoneCommandSamples.reply("05-list-opencode2", method: .commandsList)
         self.previews = previews
         self.runs = runs
         self.settled = settled
@@ -183,7 +183,7 @@ struct UserCommandRunTests {
             runs: [.reply(String(decoding: scheduled, as: UTF8.self))])
         let ids = RequestIDs()
         let palette = try await flushPicked(host, ids: ids)
-        let version = "acf4e9d7a93559f8416cb9484ec68a7e49b395d52cf56298c6b53a09ca97bd2c"
+        let version = "3dd0c2a179159231107b9768dc8aa6b35013e5e807e2831cfdd7307e6beebb6a"
         #expect(palette.runnablePreview?.version == version)
 
         // Flush is reversible and changes context: a tap alone sends nothing.
@@ -199,7 +199,7 @@ struct UserCommandRunTests {
         let result = try #require(palette.result)
         #expect(result.sentence == "Takes effect on the Fonso's next request.")
         #expect(result.facts.map(\.text) == [
-            "125 parts", "about 121k tokens", "about 246k tokens", "26 views",
+            "97 parts", "about 72k tokens", "about 234k tokens",
         ])
         #expect(result.succeeded)
         #expect(palette.picked == nil)
@@ -397,7 +397,7 @@ struct UserCommandRunTests {
 
     @Test func anUnavailablePreviewOffersNoRun() async throws {
         let host = try CommandHost(previews: [
-            try PhoneCommandSamples.reply("phone-03-preview-flush", method: .commandsPreview),
+            try PhoneCommandSamples.reply("13-preview-flush-unavailable", method: .commandsPreview),
         ])
         let palette = try await flushPicked(host, ids: RequestIDs())
         #expect(palette.runnablePreview == nil)
@@ -413,7 +413,7 @@ struct UserCommandRunTests {
 
     @Test func aReadCommandsPreviewIsTheAnswer() async throws {
         let host = try CommandHost(previews: [
-            try PhoneCommandSamples.reply("phone-04-preview-status", method: .commandsPreview),
+            try PhoneCommandSamples.reply("07-preview-status", method: .commandsPreview),
         ])
         let palette = try await flushPicked(host, ids: RequestIDs(), pick: "Context status")
         #expect(palette.picked?.confirmation == .previewOnly)
@@ -505,7 +505,7 @@ struct UserCommandRunTests {
     /// a readable route never reads details, so it never gets one.
     @Test func theChatsDetailsReadNamesTheSubject() async throws {
         let host = try CommandHost(previews: [])
-        let stop = SessionStop(client: host, route: .occipital, session: "ses_ff62ce462ffe6w3gKG1wPcHK6N", harness: "opencode2")
+        let stop = SessionStop(client: host, route: .occipital, session: "ses_opencode000000000000000001", harness: "opencode2")
         var handed: [UserCommandSubject?] = []
         stop.onCommandSubject = { handed.append($0) }
         stop.open()
@@ -537,9 +537,8 @@ struct UserCommandRunTests {
     }
 
     @Test func editsDebouncePreviewAndRunUsesOnlyTheShownChangedArguments() async throws {
-        let recording = PhoneCommandRecording.v3
-        let available = try recording.reply("06-preview-wrapup-opencode2", method: .commandsPreview)
-        let host = try CommandHost(list: recording.reply("01-list-opencode2", method: .commandsList),
+        let available = try PhoneCommandSamples.reply("19-preview-wrapup-opencode2", method: .commandsPreview)
+        let host = try CommandHost(list: PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList),
                                    previews: [available, Data(Self.flushAvailableAgain.utf8)],
                                    runs: [.reply(Self.scheduled)], previewDelay: .milliseconds(200))
         let palette = try await flushPicked(host, ids: RequestIDs(), pick: "Summarize history")

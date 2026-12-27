@@ -50,7 +50,7 @@ actor HeldSleep {
 }
 
 /// Holds the first attempt until the test has delivered a wake to the outbox.
-private actor GatedOutboxSender: AlfonChatSender {
+actor GatedOutboxSender: AlfonChatSender {
     private let sender: ScriptedSender
     private var firstAttempt: CheckedContinuation<Void, Never>?
     private(set) var clientMessageIDs: [String] = []
@@ -75,7 +75,6 @@ private actor GatedOutboxSender: AlfonChatSender {
         firstAttempt = nil
     }
 }
-
 /// Answers each send from a script, then delivers everything after it.
 actor ScriptedSender: AlfonChatSender {
     enum Answer: Sendable {
@@ -152,26 +151,13 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
                                      at: Date()).isAccountDeleted)
     }
 
-    /// An outbox with its own, empty `MessageDedupeEvidence` (the record of
-    /// which conversations' dropped messages may be resent), unless `evidence`
-    /// is given, so no test shares another's.
     private func makeOutbox(
         _ sleep: HeldSleep, _ clock: OutboxTestClock, persistence: OutboxPersistence? = nil,
-        evidence: MessageDedupeEvidence = MessageDedupeEvidenceTests.fresh(),
         messageStopped: @escaping @MainActor (StoppedMessageAlerts.Chat) -> Void = { _ in }
     ) -> MessageOutbox {
         MessageOutbox(
-            persistence: persistence, dedupeEvidence: evidence, messageStopped: messageStopped, retryInterval: retry,
+            persistence: persistence, messageStopped: messageStopped, retryInterval: retry,
             sleep: { await sleep.sleep($0) }, now: { clock.now })
-    }
-
-    /// `MessageDedupeEvidence` that marks this test's conversation as one
-    /// whose dropped messages may be resent, as a receipt with a `duplicate`
-    /// field would.
-    private func evidenceOfRepeats() async -> MessageDedupeEvidence {
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: session, computer: nil)
-        return evidence
     }
 
     private func temporaryStore() -> SentMessageStore {
@@ -181,7 +167,7 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
     @discardableResult
     private func send(
-        _ text: String, on outbox: MessageOutbox, sender: ScriptedSender,
+        _ text: String, on outbox: MessageOutbox, sender: any AlfonChatSender,
         store: SentMessageStore, attachments: [MessageAttachment] = []
     ) async -> SentMessage {
         let record = SentMessage(text: text)
@@ -230,7 +216,7 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     @Test func aWakeDuringATransientRunnerRefusalIsConsumedWithoutShorteningEitherWait() async {
         let sleep = HeldSleep()
         let clock = OutboxTestClock()
-        let outbox = MessageOutbox(persistence: nil, dedupeEvidence: MessageDedupeEvidenceTests.fresh(),
+        let outbox = MessageOutbox(persistence: nil,
                                   retryInterval: .seconds(1), sleep: { await sleep.sleep($0) }, now: { clock.now })
         defer { outbox.stop() }
         let busy = FedManagementClient.moduleSource(for: FedOperation.sessionEnqueueUserMessage.rawValue,
@@ -273,19 +259,19 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         #expect(await sender.clientMessageIDs == [record.id, record.id])
     }
 
-    /// A message whose connection dropped mid-send is tried again under the
-    /// same id when its conversation's computer is known to keep message ids.
-    /// Its alert says the agent won't get the message twice.
-    @Test func aDroppedSendIsTriedAgainWhenItsComputerRecognisesRepeats() async throws {
+    /// Chat Views recognises the message id even if the phone has never received
+    /// a receipt for this conversation.
+    @Test func aLostAnswerOnTheFirstSendRetriesOnceUnderItsOriginalId() async throws {
         let sleep = HeldSleep()
         let clock = OutboxTestClock()
-        let outbox = makeOutbox(sleep, clock, evidence: await evidenceOfRepeats())
+        let outbox = makeOutbox(sleep, clock)
         defer { outbox.stop() }
         let sender = ScriptedSender([.failure(FedFailure.disconnected)])
         let record = await send("hello", on: outbox, sender: sender, store: temporaryStore())
 
-        #expect(await eventually { await sleep.waiting(for: retry) == 1 },
+        try #require(await eventually { await sleep.waiting(for: retry) == 1 },
                 "a dropped send was not set to be tried again")
+        #expect(await sender.clientMessageIDs == [record.id])
         #expect(outbox.standing(for: record.id)?.provablyUnsent == false,
                 "a message that may have arrived was taken as never sent")
         clock.now = clock.now.addingTimeInterval(SendProblem.alertDelay)
@@ -303,18 +289,19 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     @Test func aDroppedSendOlderThanTheResendWindowIsHeld() async throws {
         let sleep = HeldSleep()
         let clock = OutboxTestClock()
-        let outbox = makeOutbox(sleep, clock, evidence: await evidenceOfRepeats())
+        let outbox = makeOutbox(sleep, clock)
         defer { outbox.stop() }
-        let sender = ScriptedSender([.failure(connectionFailure), .failure(FedFailure.disconnected)])
+        let sender = GatedOutboxSender([.failure(FedFailure.disconnected)])
         let record = await send("hello", on: outbox, sender: sender, store: temporaryStore())
-        #expect(await eventually { await sleep.waiting(for: retry) == 1 })
+        try #require(await eventually { await sender.isHeld })
 
         clock.now = clock.now.addingTimeInterval(MessageOutbox.resendWindow)
-        await sleep.end(retry)
+        await sender.releaseFirstAttempt()
         #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain },
                 "a dropped send past the window was not held")
+        outbox.retryAllNow()
         await drain()
-        #expect(await sender.sent.count == 2, "a dropped send past the window was sent again")
+        #expect(await sender.clientMessageIDs == [record.id], "a dropped send past the window was sent again")
     }
 
     /// A message is provably unsent when every attempt failed before reaching
@@ -385,12 +372,15 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         let clock = OutboxTestClock()
         let outbox = makeOutbox(sleep, clock)
         defer { outbox.stop() }
-        let sender = ScriptedSender([.failure(FedFailure.disconnected)])
+        let sender = GatedOutboxSender([.failure(FedFailure.disconnected)])
         let record = await send("hello", on: outbox, sender: sender, store: temporaryStore())
+        try #require(await eventually { await sender.isHeld })
+        clock.now += MessageOutbox.resendWindow
+        await sender.releaseFirstAttempt()
 
         #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
         await drain()
-        #expect(await sender.sent == ["hello"], "a message that may have arrived was sent again")
+        #expect(await sender.clientMessageIDs == [record.id], "a held message was sent again")
         #expect(await sleep.waiting(for: retry) == 0)
 
         outbox.conversationShows(recordIDs: [record.id], in: session)
@@ -499,9 +489,9 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
                 "a message that couldn't get through for six seconds was not marked")
     }
 
-    /// After a restart, a message that was waiting is sent, and one whose try
-    /// was under way when the app closed is held: it may have arrived.
-    @Test func aRestartSendsWhatWasWaitingAndHoldsWhatWasCutOff() async throws {
+    /// A saved attempt with no known route may have reached a service that
+    /// cannot recognise its id, so only the waiting message is sent.
+    @Test func aRestartSendsWhatWasWaitingAndHoldsAnUnknownAttemptRoute() async throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("outbox-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -515,8 +505,8 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
             sender: ScriptedSender([.failure(connectionFailure)]), store: temporaryStore())
         // Waits for the first run to be parked between attempts, not just for
         // the disk to say waiting: the save made at send time says waiting
-        // too. Stopping before the failed attempt is saved would leave the
-        // message on disk as mid-attempt, and the restart would hold it.
+        // too. Stopping while the attempt is still in flight would leave it
+        // marked as dispatching.
         #expect(await eventually {
             let parked = await sleep.waiting(for: retry) == 1
             let saved = await persistence.loadAll()
@@ -529,7 +519,7 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
             OutboxPersistence.Stored(
                 recordID: "rec_cut_off", session: session, text: "cut off",
                 createdAt: clock.now, attachments: [], phase: .dispatching, problem: nil,
-                mayHaveArrived: nil, route: .occipital, lastAttemptRoute: .occipital),
+                mayHaveArrived: nil, route: .occipital, lastAttemptRoute: nil),
             attachments: [])
 
         let sender = ScriptedSender([])
@@ -556,10 +546,9 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         #expect(thirdRun.visibleProblem(for: "rec_cut_off")?.kind == .uncertain)
     }
 
-    /// After a restart, a message whose attempt was under way when the app
-    /// closed is sent again under its id, when its conversation's computer is
-    /// known to keep message ids.
-    @Test func aRestartSendsWhatWasCutOffWhenItsComputerRecognisesRepeats() async throws {
+    /// A saved Chat Views attempt can be repeated after launch if it is still
+    /// within the resend window and uses its original route.
+    @Test func aRestartResendsAnInterruptedMessageOnItsSavedRoute() async throws {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("outbox-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -573,7 +562,7 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
             attachments: [])
 
         let sender = ScriptedSender([])
-        let outbox = makeOutbox(HeldSleep(), clock, evidence: await evidenceOfRepeats())
+        let outbox = makeOutbox(HeldSleep(), clock)
         defer { outbox.stop() }
         await outbox.start(persistence: persistence) { _, _ in sender }
 
@@ -690,7 +679,7 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
     /// Editing it could say the same thing twice.
     @Test func aMessageThatMayHaveArrivedIsNotOfferedForEditing() async {
-        let sleep = HeldSleep(), outbox = makeOutbox(sleep, OutboxTestClock(), evidence: await evidenceOfRepeats())
+        let sleep = HeldSleep(), outbox = makeOutbox(sleep, OutboxTestClock())
         defer { outbox.stop() }
         let sender = ScriptedSender([.failure(FedFailure.indeterminateMutation)])
         let record = await send("hello", on: outbox, sender: sender, store: temporaryStore())
@@ -706,22 +695,28 @@ struct MessageOutboxTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
     // MARK: Telling the person that a message stopped
 
-    @Test func onlyAMessageThatStoppedForGoodIsTold() async {
+    @Test func onlyAMessageThatStoppedForGoodIsTold() async throws {
         var told: [StoppedMessageAlerts.Chat] = []
-        func outcome(_ answers: [ScriptedSender.Answer], until: @escaping (MessageOutbox, SentMessage) -> Bool) async {
+        func outcome(_ answers: [ScriptedSender.Answer], expire: Bool = false,
+                     until: @escaping (MessageOutbox, SentMessage) -> Bool) async throws {
             told = []
-            let outbox = makeOutbox(HeldSleep(), OutboxTestClock()) { told.append($0) }
+            let clock = OutboxTestClock()
+            let outbox = makeOutbox(HeldSleep(), clock) { told.append($0) }
             defer { outbox.stop() }
-            let record = await send("hello", on: outbox, sender: ScriptedSender(answers), store: temporaryStore())
+            let sender = GatedOutboxSender(answers)
+            let record = await send("hello", on: outbox, sender: sender, store: temporaryStore())
+            try #require(await eventually { await sender.isHeld })
+            if expire { clock.now += MessageOutbox.resendWindow }
+            await sender.releaseFirstAttempt()
             #expect(await eventually { until(outbox, record) })
         }
-        await outcome([.failure(refusal)]) { $0.visibleProblem(for: $1.id)?.kind == .refused }
+        try await outcome([.failure(refusal)]) { $0.visibleProblem(for: $1.id)?.kind == .refused }
         #expect(told == [.init(agentID: nil, session: session, computer: nil)])
-        await outcome([.failure(FedFailure.indeterminateMutation)]) { $0.visibleProblem(for: $1.id)?.kind == .uncertain }
+        try await outcome([.failure(FedFailure.indeterminateMutation)], expire: true) { $0.visibleProblem(for: $1.id)?.kind == .uncertain }
         #expect(told.isEmpty, "nobody knows whether it arrived")
-        await outcome([.failure(connectionFailure)]) { $0.standing(for: $1.id)?.provablyUnsent == true }
+        try await outcome([.failure(connectionFailure)]) { $0.standing(for: $1.id)?.provablyUnsent == true }
         #expect(told.isEmpty, "it still goes out by itself")
-        await outcome([]) { !$0.holds(recordID: $1.id) }
+        try await outcome([]) { !$0.holds(recordID: $1.id) }
         #expect(told.isEmpty)
     }
 
@@ -803,6 +798,35 @@ struct SendProblemTests {
         ]]]).presentation(for: "c-1", agentName: "Cedar", computerName: "Studio", storedIDs: [], retried: [])
         #expect(kept?.text == "Didn't reach Cedar\nThis chat's folder on Studio isn't there any more. Put it back, then send again.")
         #expect(kept?.canSendAgain == true)
+    }
+
+    @Test func aModelThatCannotBeUsedNamesWhatIsMissing() {
+        func problem(_ code: String, _ names: [String: FedJSONValue] = [:]) -> SendProblem {
+            var detail: [String: FedJSONValue] = ["class": .string("final"), "runnerCode": .string(code)]
+            detail.merge(names) { $1 }
+            return SendProblem.forError(
+                ManagementCallError(message: "raw", code: "runner_refused", detail: .object(FedJSONObject(detail))),
+                phoneIsOnline: true, at: now, computerName: "Studio").namingAgent("Cedar")
+        }
+        let names: [String: FedJSONValue] = ["provider": .string("anthropic"), "model": .string("claude-opus-5-6")]
+        let noKey = problem("provider_not_signed_in", names)
+        #expect(noKey.kind == .triesEnded, "the same message can be sent again once there's a key")
+        #expect(noKey.title == "Didn't reach Cedar" && noKey.isStopped)
+        #expect(noKey.explanation
+            == "No key or sign-in for Anthropic is left on Studio. Add one there or choose another model, then send again.")
+        #expect(problem("model_unknown", names).explanation
+            == "Claude Opus 5.6 isn't available on Studio any more. Choose another model, then send again.")
+        #expect(problem("model_unknown").explanation == "This Fonso's model isn't available any more. Choose another model, then send again.")
+        #expect(problem("a_later_code", names).kind == .refused)
+    }
+
+    /// Chat Views refuses the upload before a byte of the file is on its way.
+    @Test func aFileForAFolderThatIsGoneNamesTheFolder() {
+        let refusal = ChatUploadRefusal(code: "destination_unsafe", cause: "project_folder_missing", path: "/work/harbor")
+        let problem = SendProblem.forError(UndispatchedCallError(refusal), phoneIsOnline: true, at: now, computerName: "Studio")
+        #expect(problem == SendProblem.folderMissing("/work/harbor", since: now, computerName: "Studio"))
+        #expect(refusal.errorDescription(computerName: "Studio")
+            == "This project's folder isn't there any more on Studio. Put it back, then send again.")
     }
 
     @Test func aTooLongMessageSaysSoAndByHowMuch() {
@@ -998,76 +1022,29 @@ struct MarkedRecordTimelineTests: AsyncPredicateTestWaits {
     }
 }
 
-/// What the phone learns from receipts about whether a conversation's computer
-/// recognises a repeated message.
-struct MessageDedupeEvidenceTests {
-    /// A record kept in a UserDefaults suite of its own, so each test starts
-    /// empty.
-    static func fresh() -> MessageDedupeEvidence {
-        let suite = "MessageDedupeEvidenceTests.\(UUID().uuidString)"
-        return MessageDedupeEvidence(defaults: UserDefaults(suiteName: suite)!)
-    }
-
-    /// Only a receipt carrying `duplicate`, true or false, shows repeats.
-    @Test func onlyAReceiptCarryingDuplicateShowsRepeats() {
-        #expect(MessageDedupeEvidence.showsRepeats(["ok": true, "duplicate": false]))
-        #expect(MessageDedupeEvidence.showsRepeats(["ok": true, "duplicate": true]))
-        #expect(!MessageDedupeEvidence.showsRepeats(["ok": true, "effectId": "eff_1"]))
-        #expect(!MessageDedupeEvidence.showsRepeats(["ok": true, "duplicate": "false"]))
-    }
-
-    @Test func aReceiptShowingRepeatsConfirmsItsConversation() async {
-        let evidence = Self.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: "ses_a", computer: "studio")
-        #expect(await evidence.confirms(session: "ses_a", computer: "studio"))
-        let otherConversation = await evidence.confirms(session: "ses_b", computer: "studio")
-        #expect(!otherConversation, "one conversation's receipt confirmed another")
-    }
-
-    /// A receipt without `duplicate`, as from a computer moved back to a
-    /// version that ignores message ids, withdraws the conversation's record.
-    @Test func aReceiptWithoutDuplicateWithdrawsIt() async {
-        let evidence = Self.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: "ses_a", computer: "studio")
-        await evidence.note(receiptShowsRepeats: false, session: "ses_a", computer: "studio")
-        let stillConfirmed = await evidence.confirms(session: "ses_a", computer: "studio")
-        #expect(!stillConfirmed)
-    }
-
-    /// The record is kept on disk, so a dropped first message after a
-    /// relaunch is still resent.
-    @Test func evidenceOutlivesTheApp() async throws {
-        // Two handles on one defaults domain, as two launches would have.
-        let suite = "MessageDedupeEvidenceTests.\(UUID().uuidString)"
-        await MessageDedupeEvidence(defaults: try #require(UserDefaults(suiteName: suite)))
-            .note(receiptShowsRepeats: true, session: "ses_a", computer: "studio")
-        let relaunched = MessageDedupeEvidence(defaults: try #require(UserDefaults(suiteName: suite)))
-        #expect(await relaunched.confirms(session: "ses_a", computer: "studio"))
-    }
-}
-
 @MainActor
 struct MessageOutboxRouteTests: AsyncPredicateTestWaits, OutboxTestScheduling {
-    @Test func oldReaderEvidenceCannotAuthorizeAnUncertainOccipitalResend() async throws {
-        let name = "old-reader-evidence-\(UUID())"
-        let defaults = UserDefaults(suiteName: name)!
-        defer { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        defaults.set(["computer\u{1}same\u{1}thalamus": Date().timeIntervalSince1970], forKey: "messageDedupeEvidenceByComputer")
-        let evidence = MessageDedupeEvidence(defaults: defaults)
-        #expect(await evidence.confirms(session: "same", computer: "computer", route: .occipital) == false)
-        let script = ScriptedSender([.failure(FedFailure.disconnected)])
-        let outbox = MessageOutbox(dedupeEvidence: evidence)
+    @Test func aDroppedSendWhoseChatRouteChangesIsHeld() async throws {
+        let sleep = HeldSleep()
+        let sender = GatedOutboxSender([.failure(FedFailure.disconnected)])
+        let replacement = ScriptedSender([])
+        let outbox = MessageOutbox(sleep: { await sleep.sleep($0) })
         defer { outbox.stop() }
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("old-reader-outbox-\(UUID())")
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent("changed-route-outbox-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
         let record = SentMessage(text: "uncertain send")
         outbox.enqueue(record: record, session: "same", computer: "computer", attachments: [],
-                       sender: RouteScriptSender(route: .occipital, base: script),
+                       sender: sender,
                        store: SentMessageStore(directory: directory), route: .occipital)
-        #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
-        #expect(await script.clientMessageIDs == [record.id])
-        await evidence.note(receiptShowsRepeats: true, session: "same", computer: "computer", route: .occipital)
-        #expect(await evidence.confirms(session: "same", computer: "computer", route: .occipital))
+        try #require(await eventually { await sender.isHeld })
+        // A route that cannot be verified must not inherit the in-flight attempt.
+        outbox.register(sender: replacement, session: "same", computer: "computer", route: nil)
+        await sender.releaseFirstAttempt()
+        try #require(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
+        outbox.retryAllNow()
+        await drain()
+        #expect(await sender.clientMessageIDs == [record.id])
+        #expect(await replacement.clientMessageIDs.isEmpty)
     }
 
     @Test func thePrivateWorkerPinsItsAttemptRouteBeforePersistingAndDispatching() throws {
@@ -1081,7 +1058,7 @@ struct MessageOutboxRouteTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         let dispatched = try #require(worker.range(of: "try await resolved.sender.send("))
         #expect(stamped.lowerBound < persisted.lowerBound && persisted.lowerBound < dispatched.lowerBound)
         #expect(worker.contains("entry.mayHaveArrived, entry.lastAttemptRoute != resolved.route"))
-        #expect(source.contains("dedupeEvidence.confirms(session: entry.session, computer: entry.computer, route: entry.route)"))
+        #expect(source.contains("entry.route != nil && entry.route == entry.lastAttemptRoute"))
     }
 
     @Test func thePinnedNoRunnerModuleErrorAlsoWaitsOnTheLiveFedErrorPath() async throws {
@@ -1093,7 +1070,7 @@ struct MessageOutboxRouteTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         let sleep = HeldSleep()
         let script = ScriptedSender([.failure(error)])
         let sender = SessionRouteSender(base: RouteScriptSender(route: .occipital, base: script), route: .occipital, lifetime: SessionRouteLifetime())
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(5), sleep: { await sleep.sleep($0) })
+        let outbox = MessageOutbox(retryInterval: .seconds(5), sleep: { await sleep.sleep($0) })
         defer { outbox.stop() }
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("outbox-live-refusal-\(UUID())")
         defer { try? FileManager.default.removeItem(at: directory) }
@@ -1107,19 +1084,9 @@ struct MessageOutboxRouteTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
 
 
-    @Test func legacyRepeatEvidenceIsDiscarded() async {
-        let name = "legacy-route-evidence-\(UUID())"
-        let defaults = UserDefaults(suiteName: name)!
-        defer { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        defaults.set(["computer\u{1}session": Date().timeIntervalSince1970], forKey: "messageDedupeEvidenceByComputer")
-        let evidence = MessageDedupeEvidence(defaults: defaults)
-        #expect(await evidence.confirms(session: "session", computer: "computer", route: nil) == false)
-        #expect(await evidence.confirms(session: "session", computer: "computer", route: .occipital) == false)
-    }
-
     @Test func aProvablyUnsentEntryFollowsTheNewRouteUnderItsOriginalId() async throws {
         let sleep = HeldSleep()
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(5), sleep: { await sleep.sleep($0) })
+        let outbox = MessageOutbox(retryInterval: .seconds(5), sleep: { await sleep.sleep($0) })
         defer { outbox.stop() }
         let core = ScriptedSender([.failure(UndispatchedCallError(SessionRoutePending()))])
         let occipital = ScriptedSender([])
@@ -1141,11 +1108,5 @@ private struct RouteScriptSender: AlfonChatSender {
     func availability() async -> AlfonChatAvailability { .available }
     func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
         try await base.send(text, attachments, clientMessageID: clientMessageID)
-    }
-}
-
-private struct RouteReceiptClient: ManagementClient {
-    func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        Data(#"{"ok":true,"duplicate":true}"#.utf8)
     }
 }

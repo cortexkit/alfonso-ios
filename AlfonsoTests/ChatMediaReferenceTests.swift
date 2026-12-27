@@ -1,5 +1,7 @@
 import AVFoundation
 import AVKit
+import Network
+import Synchronization
 import Testing
 import UIKit
 import WebKit
@@ -72,10 +74,25 @@ struct ChatMediaReferenceTests {
                     let delay = state.rawValue.hasPrefix("confirm") ? 1250
                         : state.rawValue.hasPrefix("html") || state == .videoPlaying ? 1000 : 400
                     try await Task.sleep(for: .milliseconds(delay))
+                    // While a sheet still comes in, it takes no tap.
+                    if state.isConfirmation {
+                        try #require(await WatchTestSupport.eventually { surface.controller.presentedViewController?.isBeingPresented == false })
+                    }
                     window.layoutIfNeeded()
+                    // A page of text is laid out off the main thread.
+                    if state == .markdown {
+                        try #require(await WatchTestSupport.eventually { UIKitComparison.accessibility(in: window).count > 5 })
+                        try #require(await WatchTestSupport.stands(window))
+                    }
                     let suffix = category == .large ? "" : category == .accessibilityExtraLarge ? "-axl" : "-max"
                     let stem = "chat-media-\(state.rawValue)-\(geometry)-\(theme)\(suffix)"
                     if state == .videoPlaying {
+                        // The system's player comes once the movie's start has been read, which takes up to half a minute on a slow machine.
+                        try #require(await WatchTestSupport.eventually(seconds: 90) {
+                            surface.controller.children.contains { $0 is AVPlayerViewController }
+                        })
+                        try await Task.sleep(for: .milliseconds(600))
+                        window.layoutIfNeeded()
                         let player = try #require(surface.controller.children.compactMap { $0 as? AVPlayerViewController }.first)
                         #expect(player.showsPlaybackControls && player.player != nil)
                     }
@@ -248,6 +265,42 @@ struct ChatMediaReferenceTests {
             try button("Run fully", in: confirmRun.view).sendActions(for: .touchUpInside)
             #expect(model.runsFully)
             try #require(await pageEventually { !page.view.subviews.contains { $0 === web } })
+        }
+    }
+
+    /// WebKit connects for a page's `preconnect` lines, and asks for the names in its `dns-prefetch` lines, without scripts and
+    /// without asking a delegate. Only `PageWebView`'s block list stops both. A plain web view proves that these lines do connect.
+    @Test func aPageWithoutNetworkCantOpenAConnectionAhead() async throws {
+        let connections = Mutex(0)
+        let listener = try NWListener(using: .tcp)
+        listener.newConnectionHandler = {
+            connections.withLock { $0 += 1 }
+            $0.cancel()
+        }
+        listener.start(queue: .global())
+        defer { listener.cancel() }
+        try #require(await pageEventually { (listener.port?.rawValue ?? 0) != 0 })
+        let line = "<link rel='preconnect' href='http://127.0.0.1:\(try #require(listener.port?.rawValue))'>"
+        let html = "<!doctype html><title>Report</title>\(line)<iframe srcdoc=\"\(line)\"></iframe>"
+        try await inWindow { window in
+            let host = try #require(window.rootViewController).view!
+            let entry = Data(html.utf8)
+            var artifacts = PageStandIn.artifacts
+            artifacts["art_entry01"] = entry
+            let loader = PageResourceLoader(manifest: try PageStandIn.manifest(entry: entry), client: PageArtifactClient(artifacts: artifacts))
+            defer { loader.close() }
+            let page = PageWebView(loader: loader, allowsScripts: loader.manifest.allowsNetwork, lockdown: true, offerAddress: { _ in }, stopped: {})
+            page.view.frame = window.bounds
+            host.addSubview(page.view)
+            try #require(await pageEventually { page.view.title == "Report" && !page.view.isLoading })
+            try await Task.sleep(for: .seconds(1))
+            #expect(connections.withLock { $0 } == 0)
+            page.stop()
+
+            let plain = WKWebView(frame: window.bounds)
+            host.addSubview(plain)
+            plain.loadHTMLString(html, baseURL: nil)
+            #expect(await pageEventually { connections.withLock { $0 } > 0 }, "these lines don't connect in a plain web view either")
         }
     }
 

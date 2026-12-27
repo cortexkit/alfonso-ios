@@ -118,7 +118,7 @@ import UIKit
         let name: String = switch tone {
         case .running: ""
         case .waiting: "clock"
-        case .paused, .stopped: "exclamationmark.circle"
+        case .needsPerson, .paused, .stopped: "exclamationmark.circle"
         case .finished: "checkmark.circle"
         }
         let image = UIImageView(image: UIImage(systemName: name, withConfiguration: UIImage.SymbolConfiguration(pointSize: 12)))
@@ -132,7 +132,7 @@ private extension SummarizerProgress.Tone {
     var accent: UIColor {
         switch self {
         case .running: PaperPalette.info
-        case .waiting, .stopped: PaperPalette.warning
+        case .waiting, .needsPerson, .stopped: PaperPalette.warning
         case .paused: PaperPalette.brick
         case .finished: PaperPalette.moss
         }
@@ -141,7 +141,7 @@ private extension SummarizerProgress.Tone {
     var wash: UIColor {
         switch self {
         case .running: PaperPalette.transcriptCard
-        case .waiting, .stopped: PaperPalette.amberWash
+        case .waiting, .needsPerson, .stopped: PaperPalette.amberWash
         case .paused, .finished: accent.withAlphaComponent(0.10)
         }
     }

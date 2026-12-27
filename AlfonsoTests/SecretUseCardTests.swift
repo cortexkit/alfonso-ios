@@ -78,7 +78,8 @@ struct SecretUseFeatureTests {
     @Test func fleetCardsAreReadOnDevicesOnly() {
         #expect(ElicitationWireKeys.featureSecretUseEnvelope == "secret-use-envelope")
         #expect(CingulateClientFeatures.device.filter { $0 == "secret-use-envelope" }.count == 1)
-        #expect(CingulateClientFeatures.fleetSecretUseAnswer == ["secret-use-approval", "secret-use-envelope"])
+        #expect(CingulateClientFeatures.fleetSecretUseAnswer
+            == ["secret-use-approval", "secret-use-envelope", "secret-hour", "secret-sign-in"])
         #if targetEnvironment(simulator)
         #expect(!CingulateClientFeatures.declared.contains("secret-use-envelope"))
         #else
@@ -765,8 +766,8 @@ struct SecretUseRefusalTests {
     /// No copy says "your computer" or "Mac".
     @Test func copyNamesTheComputerPlainly() {
         let lines = [
-            SecretUseCard.explanation(logins: 0, others: 1), SecretUseCard.explanation(logins: 1, others: 0),
-            SecretUseCard.explanation(logins: 1, others: 1), SecretUseCard.unconfirmedTitle, SecretUseCard.unconfirmedDetail,
+            SecretUseCard.explanation(logins: 0, signingIn: 0, others: 1), SecretUseCard.explanation(logins: 1, signingIn: 0, others: 0),
+            SecretUseCard.explanation(logins: 1, signingIn: 1, others: 0), SecretUseCard.explanation(logins: 1, signingIn: 1, others: 1), SecretUseCard.unconfirmedTitle, SecretUseCard.unconfirmedDetail,
             ElicitationFailure.notAnsweredLine, SecretUseCard.noneGrantedLine, SecretUseCard.notSentAfterAllLine,
             SecretUseCard.permanentTitle, SecretUseCard.permanentFooter, "Allow until revoked, then verify it’s you",
             SecretUseCard.cancelledLine, SecretUseCard.leftOutLine, SecretUseCard.unreadableLine,

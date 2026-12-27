@@ -58,6 +58,40 @@ struct ChatLoadProblemTests {
             == "The chat's program isn't running right now. The chat goes on when it's back.")
     }
 
+    /// The causes and reasons as Chat Views announced them; its recordings aren't there yet.
+    @Test func aChatThatIsntBackFromTheBackupSaysWhatItWaitsFor() throws {
+        func words(_ fields: [String: String]) -> String? { ChatLoadProblem(named: fields)?.sentence(computerName: "Studio") }
+        for (reason, sentence) in [
+            (nil, "This chat is being brought back from the backup."),
+            ("restoring", "This chat is being brought back from the backup."),
+            ("needs_folder", "This chat comes back once its folder is chosen on Studio. It was /home/ada/garden."),
+            ("still_used", "The computer that the backup is from still uses this chat. It comes back on Studio a few minutes after CortexKit stops there."),
+            ("failing", "This chat couldn't be brought back from the backup yet. CortexKit keeps trying."),
+        ] as [(String?, String)] {
+            var fields = ["cause": "session_restoring", "path": "/home/ada/garden"]
+            fields["reason"] = reason
+            #expect(words(fields) == sentence)
+            // A message meanwhile waits, and says the same.
+            var refusal: [String: FedJSONValue] = [
+                "runnerCode": .string("session_restoring"), "class": .string("transient"), "path": .string("/home/ada/garden"),
+            ]
+            if let reason { refusal["cause"] = .string(reason) }
+            let error = FedFailure.moduleError(code: "runner_refused", message: "", detail: .object(FedJSONObject(refusal)))
+            let now = Date(timeIntervalSince1970: 1_800_000_000)
+            let waits = SendProblem.forError(error, phoneIsOnline: true, at: now, computerName: "Studio")
+            #expect(waits.kind == .waiting && waits.title == "Waiting for this chat to come back")
+            #expect(waits.explanation == sentence + " This message goes out when the chat is back and Alfonso is open.")
+        }
+        let gone = FedFailure.moduleError(code: "session_not_backed_up", message: "", detail: nil)
+        #expect(ChatLoadProblem(gone).sentence(computerName: "Studio")
+            == "This chat's messages are missing on Studio, and the backup doesn't hold them.")
+        let final = FedFailure.moduleError(code: "runner_refused", message: "", detail: .object([
+            "runnerCode": .string("session_not_backed_up"), "class": .string("permanent"),
+        ]))
+        #expect(SendProblem.forError(final, phoneIsOnline: true, at: Date(), computerName: "Studio").kind == .refused)
+        #expect(words(["cause": "a_later_cause"]) == nil)
+    }
+
     /// While a chat is open, a short restart passes without a word.
     @Test func anOpenChatSaysThatItsProgramIsAwayOnlyAfterAWhile() async throws {
         let computer = ChatListComputer(lines: 1)
@@ -68,12 +102,12 @@ struct ChatLoadProblemTests {
         func saysSo() -> Bool { ChatScreenSupport.words(in: screen.window).contains { $0.contains("Model Runner isn't running right now") } }
 
         computer.put(.chat(isWorking: false, away))
-        try #require(await ChatScreenSupport.eventually { screen.controller.seenState?.awayRunner == "broca" })
+        try #require(await ChatScreenSupport.eventually { screen.controller.seenState?.trouble == .programAway(runner: "broca") })
         #expect(!saysSo())
         computer.put(.chat(isWorking: false))
-        try #require(await ChatScreenSupport.eventually { screen.controller.seenState?.awayRunner == nil })
+        try #require(await ChatScreenSupport.eventually { screen.controller.seenState?.trouble == nil })
 
-        screen.controller.programAway = ConversationFreshnessOverrun(
+        screen.controller.troubleLasts = ConversationFreshnessOverrun(
             delay: .milliseconds(20), onVisibilityChange: { [weak controller = screen.controller] in if $0 { controller?.refreshScreen() } })
         computer.put(.chat(isWorking: false, away))
         #expect(await ChatScreenSupport.eventually { saysSo() && ChatScreenSupport.rowTexts(in: screen.window).contains("line 1") })
@@ -94,11 +128,11 @@ struct ChatLoadProblemTests {
         }
         try handle(.shows(.full, between: nil)); try handle(.connection(true)); try handle(.watch(true))
         try bodies("opened").forEach { try handle(.notice(watch), $0) }
-        #expect(chat.state?.awayRunner == nil && chat.entries.count == 3)
+        #expect(chat.state?.trouble == nil && chat.entries.count == 3)
 
-        var named: [String?] = []
-        for body in try bodies("runnerOff") { try handle(.notice(watch), body); named.append(chat.state?.awayRunner) }
-        #expect(named == [nil, nil, "broca"], "the first word of it doesn't say why")
+        var named: [ChatLoadProblem?] = []
+        for body in try bodies("runnerOff") { try handle(.notice(watch), body); named.append(chat.state?.trouble) }
+        #expect(named == [nil, nil, .programAway(runner: "broca")], "the first word of it doesn't say why")
         #expect(chat.entries.last?.state == .waiting)
 
         // The app was away, and opens the chat with its own copy.
@@ -130,7 +164,7 @@ struct ChatLoadProblemTests {
         now += 60_000
         try handle(.tick)
         try bodies("runnerBack").forEach { try handle(.notice(watch), $0) }
-        #expect(chat.trouble == nil && chat.state?.awayRunner == nil)
+        #expect(chat.trouble == nil && chat.state?.trouble == nil)
     }
 
     /// However the way to the computer went away, the chat calls it by one name.

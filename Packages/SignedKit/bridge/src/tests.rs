@@ -266,11 +266,12 @@ fn read_folder(folder: &Path, found: &mut BTreeMap<String, i64>) {
     }
 }
 
-/// Every card in the crate's own samples and in the app's, once, with a time at which it waits.
+/// Every card in the shared reader's own samples and in the app's, once, each with a moment at which it can still be answered:
+/// before its end, if it has one. The tests read the card as if it were that moment.
 fn cards() -> Vec<(String, i64)> {
     let here = Path::new(env!("CARGO_MANIFEST_DIR"));
     let mut found = BTreeMap::new();
-    read_folder(&here.join("../vendor/phone-signed/fixtures"), &mut found);
+    read_folder(&phone_signed_fakes::file(""), &mut found);
     read_folder(&here.join("../../../AlfonsoTests/Fixtures"), &mut found);
     found.into_iter().collect()
 }
@@ -401,8 +402,7 @@ fn a_signed_part_cut_anywhere_offers_no_yes() {
 }
 
 fn sample(path: &str) -> Value {
-    let folder = Path::new(env!("CARGO_MANIFEST_DIR")).join("../vendor/phone-signed/fixtures");
-    serde_json::from_slice(&fs::read(folder.join(path)).unwrap()).unwrap()
+    phone_signed_fakes::sample(path)
 }
 
 fn permission() -> Value {

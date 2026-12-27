@@ -67,13 +67,13 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     @Test func accountWaitSamplesExplainTheWaitAndResendNoEarlierThanPromised() async throws {
         let samples: [(Data, TimeInterval, String)] = [
             (try AccountWaitSamples.data("01-limit-retry-and-reset.json"), 120,
-             "The Fonso's account is at its usage limit. This message sends by itself at "),
+             "The Fonso's account is at its usage limit. This message goes out at "),
             (try AccountWaitSamples.data("02-limit-reset-only.json"), 90,
-             "The Fonso's account is at its usage limit. This message sends by itself at "),
+             "The Fonso's account is at its usage limit. This message goes out at "),
             (try AccountWaitSamples.data("03-selection-retry.json"), 30,
-             "No account can take this message yet. It sends by itself at "),
+             "No account is free yet. This message goes out at "),
             (try CapacityWaitSamples.data("05-send-refused.json"), 30,
-             "The Fonso's account is busy with other replies. This message sends by itself at "),
+             "The Fonso's account is busy with other replies. This message goes out at "),
         ]
         for (data, seconds, sentence) in samples {
             let peer = RunnerRefusedPeer(refusal: data)
@@ -105,7 +105,7 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
             let expectedTime = clockFormat.string(from: refusedAt.addingTimeInterval(seconds))
             #expect(problem.kind == .waiting)
             #expect(problem.title == "Waiting for an account")
-            #expect(problem.explanation == sentence + expectedTime + ".")
+            #expect(problem.explanation == sentence + expectedTime + " if this chat is open then, or when you open it later.")
             #expect(problem.since == refusedAt)
             #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
             outbox.retryAllNow()
@@ -256,8 +256,7 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     }
 
     private func makeOutbox(_ sleep: HeldSleep, _ clock: OutboxTestClock) -> MessageOutbox {
-        MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(),
-                      sleep: { await sleep.sleep($0) }, now: { clock.now })
+        MessageOutbox(sleep: { await sleep.sleep($0) }, now: { clock.now })
     }
 
     private func enqueue(_ outbox: MessageOutbox, script: ScriptedSender, route: SessionRoute = .occipital) -> SentMessage {
@@ -296,7 +295,7 @@ extension SendProblemTests {
         formatter.dateStyle = .medium
         formatter.timeStyle = .short
         #expect(problem.title == "Waiting for an account")
-        #expect(problem.explanation == "The Fonso's account is at its usage limit. This message sends by itself at \(formatter.string(from: retryAt)).")
+        #expect(problem.explanation == "The Fonso's account is at its usage limit. This message goes out at \(formatter.string(from: retryAt)) if this chat is open then, or when you open it later.")
         #expect(problem.since == refusedAt)
         #expect(SendProblem.forError(error, phoneIsOnline: true, at: refusedAt, route: nil).kind == .refused)
     }
@@ -475,9 +474,9 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     }
 
     private func makeOutbox(
-        _ sleep: HeldSleep, _ clock: OutboxTestClock, evidence: MessageDedupeEvidence = MessageDedupeEvidenceTests.fresh()
+        _ sleep: HeldSleep, _ clock: OutboxTestClock
     ) -> MessageOutbox {
-        MessageOutbox(dedupeEvidence: evidence, retryInterval: .seconds(5),
+        MessageOutbox(retryInterval: .seconds(5),
                       sleep: { await sleep.sleep($0) }, now: { clock.now })
     }
 
@@ -616,7 +615,7 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         try await pass(30, sleep, clock)
         try #require(await eventually { await sleep.waiting(for: .seconds(700)) == 1 })
         #expect(outbox.visibleProblem(for: record.id)?.explanation
-                == "The Fonso's account is at its usage limit. This message sends by itself at \(time(start.addingTimeInterval(730))).")
+                == "The Fonso's account is at its usage limit. This message goes out at \(time(start.addingTimeInterval(730))) if this chat is open then, or when you open it later.")
         try await pass(700, sleep, clock)
         try #require(await eventually { await sleep.waiting(for: .seconds(30)) == 1 })
         #expect(outbox.visibleProblem(for: record.id)?.explanation == "The Fonso's account is at its usage limit. "
@@ -646,6 +645,70 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         #expect(await eventually {
             outbox.visibleProblem(for: record.id)?.explanation.hasSuffix(" until \(time(start.addingTimeInterval(600))).") == true
         })
+    }
+
+    /// The old model's usage limit says nothing about another model: the message goes at once, and tries on a new end.
+    @Test func anotherModelForTheFonsoEndsANamedWait() async throws {
+        let (clock, start) = try noonClock()
+        let sleep = HeldSleep()
+        let outbox = makeOutbox(sleep, clock)
+        defer { outbox.stop() }
+        let script = ScriptedSender([
+            .failure(Self.refusal("account_limit_exhausted", retryAfterMs: 18_000_000)), .failure(Self.refusal()),
+        ])
+        let record = send(on: outbox, sender: RunnerTestSender(route: .occipital, base: script))
+        outbox.nextModel(is: SessionNextSendModel(provider: "anthropic", model: "claude", variant: nil), in: session)
+        try #require(await eventually { await sleep.waiting(for: .seconds(18_000)) == 1 })
+        clock.now += 60
+        outbox.nextModel(is: SessionNextSendModel(provider: "anthropic", model: "claude", variant: "high"), in: session)
+        outbox.nextModel(is: SessionNextSendModel(provider: "openai", model: "gpt", variant: nil), in: "another chat")
+        await drain()
+        #expect(await script.clientMessageIDs == [record.id], "the same model, or another chat's, shortened the wait")
+
+        outbox.nextModel(is: SessionNextSendModel(provider: "openai", model: "gpt", variant: nil), in: session)
+        try #require(await eventually { await sleep.waiting(for: .seconds(30)) == 1 })
+        #expect(await script.clientMessageIDs == [record.id, record.id])
+        #expect(outbox.visibleProblem(for: record.id)?.explanation.hasSuffix(" until \(time(start.addingTimeInterval(660))).") == true)
+    }
+
+    @Test(arguments: [
+        ("run_paused", "auth_required", "Waiting for the Fonso's last reply", "The Fonso's last reply is paused until you sign in again.", "the reply goes on"),
+        ("run_paused", "account_limit", "Waiting for the Fonso's last reply", "The Fonso's last reply is paused until its account has room.", "the reply goes on"),
+        ("run_paused", "a_later_cause", "Waiting for the Fonso's last reply", "The Fonso's last reply is paused.", "the reply goes on"),
+        ("store_unavailable", "key_unavailable", "Waiting for the Credential Vault", "It's locked or still starting on Studio.", "the vault is ready"),
+    ])
+    func aMessageNamesWhatItWaitsFor(_ code: String, _ cause: String, _ title: String, _ reason: String, _ end: String) throws {
+        let now = Date(timeIntervalSince1970: 1_800_000_000)
+        let problem = SendProblem.forError(Self.refusal(code, cause: cause), phoneIsOnline: true, at: now, computerName: "Studio")
+        #expect(problem.title == title && problem.kind == .waiting)
+        #expect(problem.explanation == "\(reason) This message goes out when \(end) and Alfonso is open.")
+    }
+
+    /// Ten minutes end the tries of a busy service, but not the wait for a vault that somebody opens in the evening. What holds
+    /// the message back after that gets ten minutes of its own.
+    @Test(arguments: [("store_unavailable", "key_unavailable"), ("run_paused", "auth_required"), ("session_restoring", "restoring")])
+    func aMessageWaitsAsLongAsTheVaultTheBackupOrAPausedReply(_ code: String, _ cause: String) async throws {
+        let (clock, _) = try noonClock()
+        let sleep = HeldSleep()
+        let outbox = makeOutbox(sleep, clock)
+        defer { outbox.stop() }
+        let long: ScriptedSender.Answer = .failure(Self.refusal(code, cause: cause))
+        let script = ScriptedSender([long, long, .failure(Self.refusal()), .failure(Self.refusal())])
+        let record = send(on: outbox, sender: RunnerTestSender(route: .occipital, base: script))
+        for (tries, passed) in [(1, 6 * 3_600), (2, 30), (3, 600)] {
+            try #require(await eventually {
+                let sent = await script.clientMessageIDs.count
+                let waits = await sleep.waiting(for: .seconds(30))
+                return sent == tries && waits == 1
+            }, "try \(tries): \(String(describing: outbox.visibleProblem(for: record.id)))")
+            // The first seconds of a wait show nothing.
+            clock.now += SendProblem.alertDelay
+            #expect(outbox.visibleProblem(for: record.id)?.kind == .waiting)
+            clock.now += TimeInterval(passed) - SendProblem.alertDelay
+            await sleep.end(.seconds(30))
+        }
+        #expect(await eventually { outbox.visibleProblem(for: record.id)?.kind == .triesEnded })
+        #expect(await script.clientMessageIDs == [record.id, record.id, record.id])
     }
 
     @Test func aNamedWaitOffersOnlyDelete() async throws {
@@ -748,9 +811,7 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     func aMessageThatMayHaveArrivedIsNeverSaidNotToHaveReachedTheFonso(refusedFirst: Bool) async throws {
         let (clock, _) = try noonClock()
         let sleep = HeldSleep()
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: session, computer: nil, route: .occipital)
-        let outbox = makeOutbox(sleep, clock, evidence: evidence)
+        let outbox = makeOutbox(sleep, clock)
         defer { outbox.stop() }
         let refused = ScriptedSender.Answer.failure(Self.refusal("catalog_withdrawn"))
         let script = ScriptedSender((refusedFirst ? [refused] : []) + [.failure(FedFailure.disconnected), refused, refused])
@@ -906,7 +967,7 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         defer { try? FileManager.default.removeItem(at: directory) }
         let record = SentMessage(text: "Keep these words")
         let firstSleep = HeldSleep()
-        let firstRun = MessageOutbox(persistence: disk, dedupeEvidence: MessageDedupeEvidenceTests.fresh(),
+        let firstRun = MessageOutbox(persistence: disk,
                                      sleep: { await firstSleep.sleep($0) }, now: { clock.now })
         firstRun.enqueue(record: record, session: session, computer: nil, attachments: [],
                          sender: RunnerTestSender(route: .occipital, base: ScriptedSender([.failure(Self.refusal())])),

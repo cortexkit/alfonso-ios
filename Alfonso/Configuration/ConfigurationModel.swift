@@ -939,7 +939,25 @@ final class ConfigurationModel {
         let request = pluginRemovalSerial
         pluginRemovals[id] = .init(request: request, permissionID: target, sentAfterRead: pluginReadTicket)
         onChange?()
-        let attempt = await client.revokePlugin(permissionID: target)
+        var scope: PermissionRevokeScope?
+        if planned.shared {
+            // The page has said that it turns off on all computers. If this computer can't do that, nothing is sent: a removal here
+            // alone would leave the plugin on for the others.
+            let reach: Result<Client.PluginReach, any Error>
+            do { reach = .success(try await client.pluginReach(permissionID: target)) } catch { reach = .failure(error) }
+            guard targetIsCurrent(), pluginRemovals[id]?.request == request else { return false }
+            guard case let .success(.everywhere(all)) = reach else {
+                pluginRemovals[id] = nil
+                pluginErrors[id] = switch reach {
+                case .success(.onlyHere): PermissionRevokeWords.refusal("scope_unsupported", on: computer)
+                case .failure(let error) where error.managementCode == nil: PermissionSigningWords.notSent(computer)
+                default: PermissionRevokeWords.refusal("grant_id_required", on: computer)
+                }
+                return false
+            }
+            scope = all
+        }
+        let attempt = await client.revokePlugin(permissionID: target, scope: scope)
         guard targetIsCurrent(), pluginRemovals[id]?.request == request else { return false }
         pluginRemovals[id]?.effect = attempt.effect
         var answer: PermissionRevokeOutcome?
@@ -989,9 +1007,9 @@ final class ConfigurationModel {
     /// Returns whether the Turn off is still waiting for a list to settle it.
     private func record(_ outcome: PermissionRevokeOutcome, for id: String) -> Bool {
         switch outcome {
-        case .refused:
+        case .refused(let code):
             pluginRemovals[id] = nil
-            pluginErrors[id] = PermissionsViewModel.notice(for: outcome)
+            pluginErrors[id] = PermissionRevokeWords.refusal(code, on: computer) ?? PermissionsViewModel.notice(for: outcome)
             return false
         case .revoked, .revokedMore, .alreadyGone, .stopping: pluginRemovals[id]?.phase = .confirming(outcome)
         case .pending(let message):

@@ -112,7 +112,7 @@ struct DetailsTeamTests {
                 try #require(image.pngData()).write(to: output.appendingPathComponent("\(name).png"))
             }
             try #require(teamButton(label, in: page.view)).sendActions(for: .touchUpInside)
-            try #require(await WatchTestSupport.eventually(seconds: 5) { page.presentedViewController?.viewIfLoaded?.window != nil })
+            try #require(await WatchTestSupport.eventually { page.presentedViewController?.viewIfLoaded?.window != nil })
             let form = try #require(page.presentedViewController as? HiringForm)
             #expect(teamTexts(in: form.view).contains("\(form.place.subtitle)\nOn Studio"))
             switch form.place.kind {
@@ -211,7 +211,7 @@ extension StoredFedSettingsTests {
             let studioWaiting = await studio.hasPendingFacts
             return deskWaiting && studioWaiting
         })
-        try #require(await WatchTestSupport.eventually(seconds: 5) { menu.presentedViewController?.viewIfLoaded?.window != nil })
+        try #require(await WatchTestSupport.eventually { menu.presentedViewController?.viewIfLoaded?.window != nil })
         let places = try #require(menu.presentedViewController as? HiringPlacesSheet)
         func offers() -> [UIButton] {
             teamViews(in: places.view).compactMap { $0 as? UIButton }
@@ -219,7 +219,7 @@ extension StoredFedSettingsTests {
         }
         func openStudio(expectedModelReads: Int) async throws {
             try #require(offers().first).sendActions(for: .touchUpInside)
-            try #require(await WatchTestSupport.eventually(seconds: 5) { places.presentedViewController?.viewIfLoaded?.window != nil })
+            try #require(await WatchTestSupport.eventually { places.presentedViewController?.viewIfLoaded?.window != nil })
             let form = try #require(places.presentedViewController as? HiringForm)
             #expect(teamTexts(in: form.view).contains("On the Ocean Lab workspace\nOn Studio"))
             try #require(await WatchTestSupport.eventually { await studio.modelReads == expectedModelReads })
@@ -244,7 +244,7 @@ extension StoredFedSettingsTests {
         #expect(offers().map { $0.accessibilityValue } == ["On Studio, Also on Annex", "On Desk, Also on Annex"])
 
         home.openHire(.workspace(workspaceID: "workspace-ocean", computerID: "menu-desk", reportsTo: nil), from: menu)
-        try #require(await WatchTestSupport.eventually(seconds: 5) { menu.presentedViewController?.viewIfLoaded?.window != nil })
+        try #require(await WatchTestSupport.eventually { menu.presentedViewController?.viewIfLoaded?.window != nil })
         let direct = try #require(menu.presentedViewController as? HiringForm)
         #expect(teamTexts(in: direct.view).contains("On the Ocean Lab workspace\nOn Desk"))
         try #require(await WatchTestSupport.eventually { await desk.modelReads == 1 })

@@ -224,11 +224,14 @@ struct PromptUploadV3SampleTests {
             try #require(await WatchTestSupport.eventually { await store.messages(forSession: "s").first?.deliveredAt != nil })
         }
         let calls = await host.calls
-        let enqueues = try calls.filter { $0.method == "session.enqueue_user_message" }.map {
-            try #require(JSONSerialization.jsonObject(with: $0.params) as? NSDictionary)
+        var enqueues = try calls.filter { $0.method == "session.enqueue_user_message" }.map {
+            try #require(JSONSerialization.jsonObject(with: $0.params) as? [String: Any])
         }
         try #require(enqueues.count == (heldByComputer ? 1 : 2))
-        if !heldByComputer { #expect(enqueues[0] == enqueues[1]) }
+        // Only a message that has waited says for how long.
+        let ages = enqueues.indices.map { enqueues[$0].removeValue(forKey: "ageMs") != nil }
+        #expect(ages == (heldByComputer ? [false] : [false, true]))
+        if !heldByComputer { #expect(enqueues[0] as NSDictionary == enqueues[1] as NSDictionary) }
         #expect(enqueues[0]["clientMessageId"] as? String == "two")
         #expect((enqueues[0]["parts"] != nil) == withPhoto)
         #expect(calls.filter { $0.method == "upload.begin" }.count == (withPhoto ? 1 : 0))

@@ -23,4 +23,21 @@ import UIKit
         // A provider with no logo still gets its letter mark.
         #expect(ProviderLogo.lookup("sakana") == .letter("S"))
     }
+
+    /// Xcode draws each SVG of the catalog as bitmaps of its declared size. One logo that declared 12,540 points a side
+    /// took every build four minutes and 26 GB of memory. `scripts/fit-logo.py` declares them small.
+    @Test func everyDrawingInTheCatalogDeclaresASmallSize() throws {
+        let catalog = AppStoresPlacesTests.root.appendingPathComponent("Alfonso/Resources/Assets.xcassets")
+        let drawings = try #require(FileManager.default.enumerator(at: catalog, includingPropertiesForKeys: nil))
+            .compactMap { $0 as? URL }.filter { $0.pathExtension == "svg" }
+        #expect(drawings.count > 200, "the scan didn't reach the catalog")
+        for url in drawings {
+            let name = url.deletingLastPathComponent().lastPathComponent
+            let root = try #require(try String(contentsOf: url, encoding: .utf8).firstMatch(of: /<svg\b[^>]*>/), "\(name)").output
+            for side in [/\swidth="([0-9.]+)"/, /\sheight="([0-9.]+)"/] {
+                let points = try #require(root.firstMatch(of: side)?.output.1, "\(name) declares no size")
+                #expect(try #require(Double(points)) <= 200, "\(name) is \(points) points large")
+            }
+        }
+    }
 }

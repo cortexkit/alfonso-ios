@@ -72,7 +72,7 @@ struct CingulateListReply: Sendable {
 enum CingulateClientFeatures {
     private static let ordinary = [ElicitationWireKeys.featureOptionGroup, ElicitationWireKeys.featureServedTime]
     private static let deviceAnswer = ordinary + [ElicitationWireKeys.featureSecretUseApproval,
-        ElicitationWireKeys.featureManifestBindingApproval, ConfigPlanCard.feature, ConfigPlanCard.filesFeature,
+        ConfigPlanCard.feature, ConfigPlanCard.filesFeature,
         FlowSecretsCard.grantsFeature]
     static let device = deviceAnswer + [ElicitationWireKeys.featureSecretUseEnvelope, SandboxEscapeCard.feature,
         SandboxEscapeCard.alwaysProgramsFeature, VaultAccessCard.feature, RecoveryPasskeyPhoneCard.feature,
@@ -80,7 +80,7 @@ enum CingulateClientFeatures {
         + GrantAnswer.features + [ElicitationWireKeys.featureOptionPresence, ElicitationWireKeys.featureOptionGrant]
     /// The features specific to a fleet-mode `secret_use` answer.
     static let fleetSecretUseAnswer = [ElicitationWireKeys.featureSecretUseApproval,
-        ElicitationWireKeys.featureSecretUseEnvelope]
+        ElicitationWireKeys.featureSecretUseEnvelope] + ElicitationWireKeys.savedSecretFeatures
     /// The computer refuses `consent.preview_open` from a simulator, so only
     /// device builds ask for cards with a temporary preview. Answers declare
     /// it only for a card that carries a preview.

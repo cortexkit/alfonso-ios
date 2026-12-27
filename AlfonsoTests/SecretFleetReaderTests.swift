@@ -263,7 +263,7 @@ struct SecretFleetStatementTests {
             ("v4 mode not a string", v4, { $0["mode"] = 1 }, .malformed("mode")),
             ("v4 with an asker", v4, { $0["asking_member_id"] = asker }, .malformed("statement")),
             ("v4 with an extra member", v4, { $0["extra"] = "hidden" }, .malformed("statement")),
-            ("v4 offering hour", v4, { $0["durations"] = ["once", "hour", "session"] }, .malformed("durations")),
+            ("v4 offering an unknown length", v4, { $0["durations"] = ["once", "week"] }, .malformed("durations")),
             ("v4 offering permanent", v4, { $0["durations"] = ["once", "session", "permanent"] }, .malformed("durations")),
             ("v4 durations out of order", v4, { $0["durations"] = ["session", "once"] }, .malformed("durations")),
             ("v4 covering workers", v4, { $0["coverage"] = "agent_and_workers" }, .malformed("durations")),
@@ -529,7 +529,7 @@ struct SecretFleetApproveTests {
                     "\(name): signed with the wrong key")
             #expect(answers[0].keys == ["choiceId", "clientFeatures", "elicitationId", "envelope_b64url", "signature_b64url"],
                     "\(name)")
-            #expect(answers[0].clientFeatures == ConsentFixture.answerFeatures(["secret-use-approval", "secret-use-envelope"]), "\(name)")
+            #expect(answers[0].clientFeatures == ConsentFixture.answerFeatures(CingulateClientFeatures.fleetSecretUseAnswer), "\(name)")
             #expect(consent.maker.signatures == 1 && maker.signatures == 0, "\(name): one device check, consent key")
             for id in parsed.map(\.requestID) { #expect(model.results[id] == .granted, "\(name)") }
             #expect(model.stage == .finished, "\(name)")

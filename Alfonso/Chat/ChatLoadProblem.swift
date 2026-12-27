@@ -4,7 +4,7 @@ import SubcFed
 
 /// What a failed transcript read means to the reader, independent of the
 /// computer's diagnostic wording.
-enum ChatLoadProblem: Equatable {
+enum ChatLoadProblem: Equatable, Sendable {
     case agentMoved
     case chatNotReadable
     case unlockingAfterRestart
@@ -12,6 +12,10 @@ enum ChatLoadProblem: Equatable {
     /// The module in which the chat runs is stopped or still starting. The
     /// computer itself answers.
     case programAway(runner: String?)
+    /// The chat is in the backup, and isn't back on the computer yet.
+    case restoring(ChatRestoring)
+    /// Neither the computer nor its backup has the chat's messages.
+    case notBackedUp
     case unavailable
     case unsupported
     case notAllowed
@@ -25,21 +29,19 @@ enum ChatLoadProblem: Equatable {
             self = .agentMoved
         case "chat_not_readable":
             self = .chatNotReadable
+        case Self.notBackedUpCode:
+            self = .notBackedUp
         case "provider_unavailable":
             let detail = (inner as? ManagementWatchEnd)?.moduleErrorDetail ?? error.managementDetail
-            guard case .object(let fields)? = detail, case .string(let cause)? = fields["cause"] else {
+            guard case .object(let fields)? = detail else {
                 self = .notReachable
                 return
             }
-            switch cause {
-            case "key_unavailable", "credentials_unavailable":
-                self = .unlockingAfterRestart
-            case "runner_away":
-                let runner: String? = if case .string(let name)? = fields["runner"] { name } else { nil }
-                self = .programAway(runner: runner)
-            default:
-                self = .notReachable
+            var named: [String: String] = [:]
+            for name in ["cause", "runner", "reason", "path"] {
+                if case .string(let text)? = fields[name] { named[name] = text }
             }
+            self = Self(named: named) ?? .notReachable
         case "timeout":
             self = .notReachable
         case "session_unknown", "not_found", "unknown_session", "session_not_found":
@@ -77,6 +79,20 @@ enum ChatLoadProblem: Equatable {
         }
     }
 
+    /// The code of a chat that neither a computer nor its backup holds, for a read and for a message.
+    static let notBackedUpCode = "session_not_backed_up"
+
+    /// The cause that Chat Views names beside `provider_unavailable`, in a
+    /// refusal and in an open chat's own state. Nil for one this app doesn't know.
+    init?(named fields: [String: String]) {
+        switch fields["cause"] {
+        case "key_unavailable", "credentials_unavailable": self = .unlockingAfterRestart
+        case "runner_away": self = .programAway(runner: fields["runner"])
+        case ChatRestoring.code: self = .restoring(ChatRestoring(reason: fields["reason"], path: fields["path"]))
+        default: return nil
+        }
+    }
+
     static func movedSentence(agentName: String, destination: String?) -> String {
         "\(agentName) moved to \(destination ?? "another computer")."
     }
@@ -95,6 +111,10 @@ enum ChatLoadProblem: Equatable {
         case .programAway(let runner):
             let program = runner.flatMap(ModuleNames.knownName) ?? "The chat's program"
             return "\(program) isn't running right now. The chat goes on when it's back."
+        case .restoring(let restoring):
+            return restoring.sentence(computerName: computerName)
+        case .notBackedUp:
+            return "This chat's messages are missing on \(name), and the backup doesn't hold them."
         case .unavailable:
             return "This chat isn't available on \(name)."
         case .unsupported:

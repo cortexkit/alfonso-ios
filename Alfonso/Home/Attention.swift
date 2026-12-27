@@ -12,6 +12,9 @@ struct ComputerProblem: Equatable, Identifiable {
         /// The computer answers, but hasn't confirmed that this phone runs the
         /// genuine Alfonso app, so it offers none of its lists.
         case unconfirmed
+        /// The computer has ended the pairing with this phone, so it answers
+        /// nothing until the two are paired again.
+        case unpaired
         /// The computer answers, but its asks list has never been read, so
         /// none of its asks are on show.
         case asksUnread
@@ -55,6 +58,7 @@ struct ComputerProblem: Equatable, Identifiable {
         // The titles that start with the computer capitalize the unnamed one.
         case .notAnswering: "\(computerName == Self.unnamed ? "A computer" : computerName) isn't answering"
         case .unconfirmed: UnconfirmedAppWords.title(computerName == Self.unnamed ? nil : computerName)
+        case .unpaired: EndedPairingWords.title(computerName == Self.unnamed ? nil : computerName)
         case .asksUnread: "Asks from \(computerName) can't be read"
         case .asksStale: "Asks from \(computerName) can't be refreshed"
         case .approvalsUnread: "Approvals from \(computerName) can't be read"
@@ -66,7 +70,7 @@ struct ComputerProblem: Equatable, Identifiable {
     var detail: String? {
         switch kind {
         case .notAnswering: "Its Fonsos show what it last sent."
-        case .unconfirmed: holdsFonsos ? "Its Fonsos show what it last sent." : nil
+        case .unconfirmed, .unpaired: holdsFonsos ? "Its Fonsos show what it last sent." : nil
         case .asksUnread: "None of its asks are on show."
         case .approvalsUnread: "None of its approvals are on show."
         case .asksStale, .approvalsStale: "Showing the last ones received."
@@ -74,18 +78,20 @@ struct ComputerProblem: Equatable, Identifiable {
     }
 
     /// The problems one poll shows. A computer whose agent list can't be read
-    /// is reported as not answering, or as not having confirmed this app. That
+    /// is reported as not answering, as not having confirmed this app, or as
+    /// having ended the pairing, which counts most. That
     /// also explains its out-of-date asks and approval cards, so neither is
     /// reported beside it. A problem seen in the previous poll keeps the time
     /// it was first seen.
     ///
     /// `computers` are the paired computers' keys and names, in their saved
-    /// order. `unreachable`, `unconfirmed` and the keys of `asksStale` and
+    /// order. `unreachable`, `unconfirmed`, `unpaired` and the keys of `asksStale` and
     /// `approvalsStale` are indexes into them; each of those two maps a
     /// computer whose list keeps failing to whether that list was read before.
     /// `holders` maps each agent to the index of the computer running it.
     static func problems(
-        computers: [(key: String?, name: String)], unreachable: Set<Int>, unconfirmed: Set<Int> = [], asksStale: [Int: Bool],
+        computers: [(key: String?, name: String)], unreachable: Set<Int>, unconfirmed: Set<Int> = [], unpaired: Set<Int> = [],
+        asksStale: [Int: Bool],
         approvalsStale: [Int: Bool], holders: [String: Int] = [:], previous: [ComputerProblem], now: Date
     ) -> [ComputerProblem] {
         let earlier = Dictionary(previous.map { ($0.id, $0.since) }, uniquingKeysWith: { first, _ in first })
@@ -98,13 +104,15 @@ struct ComputerProblem: Equatable, Identifiable {
             if let first = earlier[found.id] { found.since = first }
             return found
         }
-        var found = unreachable.sorted().map { problem($0, .notAnswering) }
-        for index in unconfirmed.sorted() {
-            var confirmation = problem(index, .unconfirmed)
-            confirmation.holdsFonsos = holders.values.contains(index)
-            found.append(confirmation)
+        var found = unreachable.subtracting(unpaired).sorted().map { problem($0, .notAnswering) }
+        for (kind, indexes) in [(Kind.unconfirmed, unconfirmed.subtracting(unpaired)), (Kind.unpaired, unpaired)] {
+            for index in indexes.sorted() {
+                var known = problem(index, kind)
+                known.holdsFonsos = holders.values.contains(index)
+                found.append(known)
+            }
         }
-        let explained = unreachable.union(unconfirmed)
+        let explained = unreachable.union(unconfirmed).union(unpaired)
         for (index, readBefore) in asksStale.sorted(by: { $0.key < $1.key }) where !explained.contains(index) {
             found.append(problem(index, readBefore ? .asksStale : .asksUnread))
         }
@@ -281,9 +289,10 @@ final class AttentionModel {
 
     /// Takes one poll's problems. A computer hidden until it's back alerts
     /// again once a poll shows no problem for it, or finds that it's back but
-    /// hasn't confirmed this app.
+    /// hasn't confirmed this app. One that has ended the pairing won't be back
+    /// by itself, so hiding it doesn't silence that either.
     func update(problems: [ComputerProblem]) {
-        let troubled = Set(problems.filter { $0.kind != .unconfirmed }.map(\.computerKey))
+        let troubled = Set(problems.filter { $0.kind != .unconfirmed && $0.kind != .unpaired }.map(\.computerKey))
         hiddenUntilBack.formIntersection(troubled)
         self.problems = problems
     }

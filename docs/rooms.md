@@ -63,6 +63,47 @@ current unread and mention counts, so the list updates at once; the next
 list read confirms them. `rooms.ack` remains a separate delivery cursor and
 is unchanged.
 
+## Adding and removing members
+
+`RoomLifecycleActions` (`Alfonso/Rooms/RoomLifecycle.swift`) saves an add or a
+removal before it is sent, with the Fonso's registry id, its name and the
+`sendId`. The request, its retry after a lost reply and one after a relaunch all
+name the Fonso by that id, so they mean the one the person confirmed even if its
+name has gone to another Fonso. Only a member without an id is removed by name.
+An invite that an earlier version saved with only a name isn't sent any more:
+the members page says that the Fonso couldn't be added and asks the person to
+choose it again.
+
+In a shared room, the computer first answers `sending`: the request is on its
+way, and the room can still reject it. Meanwhile the members page says "Adding
+Cedar…" ("Inviting Cedar…" in a meeting) or "Removing Cedar…" and doesn't offer
+the same again. "Cedar was added." and "Cedar was removed." come with a
+`committed` answer, or once a read of the room shows it: the request's event is
+in the log, or the member is there or gone.
+
+A read lists the person's own pending invites, with a rejection's reason. It
+doesn't list removals. So while a removal is on its way, the phone repeats the
+same request under its `sendId`, a few seconds after each read of the open room
+(`RoomsViewModel.checkRemovals`). The computer answers a repeat with the
+request's current state and removes nobody twice. It forgets a finished request
+after seven days, so the phone drops a removal after six.
+
+`RoomMembersByIDTests` covers both.
+
+## Posts on their way
+
+`RoomPostOutbox` keeps each post until its computer takes it. A computer that is
+only away is tried again every few seconds. When the computer isn't in the
+phone's list any more (`PairedComputerList`), the post is held as "Computer no
+longer paired", the way a chat message is, with Edit, Copy and Delete. The phone
+never sends it over another computer by itself, since the removed computer may
+have passed it on and the post could then appear twice.
+
+Every computer's copy of a shared room has the same posts with the same
+`sendId`. When a read from any computer shows the reader's own post with the
+`sendId` of a waiting or held one, the post arrived, and the phone's copy goes.
+`RoomPostsOfRemovedComputersTests` covers this.
+
 ## Samples
 
 The shapes above are pinned against samples the computer's room service

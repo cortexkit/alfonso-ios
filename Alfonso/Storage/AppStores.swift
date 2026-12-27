@@ -158,6 +158,16 @@ final class AppStores: AppGroupStores, AppearanceStores, PushKeyStores {
         accountDeletionGate.reportRemoved(.removedHere)
     }
 
+    /// Starts over on a phone that got this app's settings in another phone's
+    /// backup. iOS leaves the keys on the phone that made them, so none of the
+    /// computers in the list knows this one, and each would seem to be away for
+    /// good. Call it before anything has made this phone a key of its own.
+    func startOverOnAnotherPhone() {
+        guard !accountDeletionGate.isDeleted, !PairedComputerList.load(preferences: sharedPreferences).isEmpty,
+              DeviceKeys.areMissing(in: keychain.calls) else { return }
+        accountDeletionGate.reportRemoved(.newPhone)
+    }
+
     /// Stores that others own and that hold something of the account too.
     @MainActor let storesElsewhere = NSHashTable<AnyObject>.weakObjects()
 
@@ -174,11 +184,6 @@ final class AppStores: AppGroupStores, AppearanceStores, PushKeyStores {
     }
 
     // MARK: What was learned or done, kept in settings
-
-    private let dedupeEvidenceSlot = StoreSlot<MessageDedupeEvidence>()
-    var dedupeEvidence: MessageDedupeEvidence {
-        dedupeEvidenceSlot.store { MessageDedupeEvidence(defaults: settings) }
-    }
 
     @MainActor private(set) lazy var thinkingLatency = ThinkingLatencyStore(defaults: settings)
     @MainActor private(set) lazy var pagesRunFully = PageRunFullyStore(defaults: settings)
@@ -232,8 +237,6 @@ final class AppStores: AppGroupStores, AppearanceStores, PushKeyStores {
         secretApprovalsSlot.store { SecretApprovalJournal(folder: places.secretApprovals) }
     }
 
-    @MainActor private(set) lazy var manifestBindings = ManifestBindingJournal(folder: places.manifestBindings)
-
     @MainActor private(set) lazy var accountDeletion = AccountDeletionCenter(
         calls: AccountDeletionCalls(transport: accountClient, bearer: { [tokens = DeviceTokenStore(in: self)] in tokens.load() }),
         marker: places.accountDeletionNotice, retained: places.accountDeletionView,
@@ -286,7 +289,7 @@ final class AppStores: AppGroupStores, AppearanceStores, PushKeyStores {
     // MARK: Senders, and what else is kept only in memory
 
     @MainActor private(set) lazy var messageOutbox = MessageOutbox(
-        sharePhotoRoot: ShareFolder.folder(in: groupFolder), uploadStore: chatUploads, dedupeEvidence: dedupeEvidence,
+        sharePhotoRoot: ShareFolder.folder(in: groupFolder), uploadStore: chatUploads,
         holdsBackgroundTime: true, requiresDurableShareHandoff: true,
         messageStopped: { [weak self] in self?.stoppedMessageAlerts.messageStopped(in: $0) })
 

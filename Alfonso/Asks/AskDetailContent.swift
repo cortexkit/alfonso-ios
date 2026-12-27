@@ -216,6 +216,10 @@ extension AskDetailView {
         return sections
     }
 
+    fileprivate static func deadlinePassedCaption() -> UIView {
+        UI.caption("Silence deadline passed — may auto-proceed at any moment.", symbol: "clock.badge.exclamationmark", color: Pal.amber)
+    }
+
     private func silenceDeadlineRow(_ ask: AskRequest, recipient: AskRecipientFacts?) -> [UIView] {
         if ask.materialDamage == true {
             return [UI.caption("Waits for \(recipient?.who ?? "you") — material damage never auto-proceeds.", symbol: "hand.raised")]
@@ -225,12 +229,14 @@ extension AskDetailView {
         if deadline > now() {
             return [AskSilenceCountdown(deadline: deadline, now: now, locale: locale) { [weak self] in self?.relayoutRows() }]
         }
-        return [UI.caption("Silence deadline passed — may auto-proceed at any moment.", symbol: "clock.badge.exclamationmark", color: Pal.amber)]
+        return [Self.deadlinePassedCaption()]
     }
 }
 
 /// The remaining time changes while the page is open, even when the record
 /// has not changed. Keep the clock in the caption rather than rebuilding the page.
+/// At the deadline the caption becomes the one that a page opened later shows,
+/// and the clock stops: the Fonso can go ahead from then on.
 private final class AskSilenceCountdown: UIView {
     private let deadline: Date
     private let now: () -> Date
@@ -239,6 +245,7 @@ private final class AskSilenceCountdown: UIView {
     private var ticker: Task<Void, Never>?
     private var caption = UIView()
     private var displayed: String?
+    private var passed = false
 
     init(deadline: Date, now: @escaping () -> Date, locale: Locale, relayout: @escaping () -> Void) {
         self.deadline = deadline
@@ -263,23 +270,27 @@ private final class AskSilenceCountdown: UIView {
         super.didMoveToWindow()
         ticker?.cancel()
         ticker = nil
-        guard window != nil else { return }
+        guard window != nil, !passed else { return }
         ticker = Task { [weak self] in
             while !Task.isCancelled {
                 do { try await Task.sleep(for: .seconds(1)) } catch { return }
                 guard let self, self.window != nil else { return }
                 self.updateCaption()
+                if self.passed { return }
             }
         }
     }
 
     private func updateCaption() {
-        let duration = formatter.string(from: abs(deadline.timeIntervalSince(now()))) ?? ""
-        guard displayed != duration else { return }
+        let left = deadline.timeIntervalSince(now())
+        passed = left <= 0
+        let duration: String? = passed ? nil : (formatter.string(from: left) ?? "")
         let first = displayed == nil
-        displayed = duration
+        guard passed || displayed != duration else { return }
+        displayed = duration ?? ""
         caption.removeFromSuperview()
-        caption = UI.caption("Auto-proceeds \(duration) from now", symbol: "clock", color: Pal.amber)
+        caption = duration.map { UI.caption("Auto-proceeds \($0) from now", symbol: "clock", color: Pal.amber) }
+            ?? AskDetailView.deadlinePassedCaption()
         addSubview(caption)
         if !first { relayout() }
     }

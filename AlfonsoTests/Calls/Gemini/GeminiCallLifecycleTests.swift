@@ -1187,7 +1187,10 @@ struct GeminiCallLifecycleTests {
         h.advance(to: returnAt)
         h.background.returnToForeground()
         if returnAt < 120 {
-            try #require(await realtimeEventually { h.finals.count == 1 })
+            try #require(await realtimeEventually { h.finals.count == 1 }, """
+            \(h.finals.count) finals, \(h.computer.count(.realtimeCallEnded)) sent, background tasks \(h.background.begun) begun, \
+            \(h.background.active) active
+            """)
             #expect(h.computer.count(.realtimeCallReport) == 0)
         } else {
             try await Task.sleep(for: .milliseconds(100))

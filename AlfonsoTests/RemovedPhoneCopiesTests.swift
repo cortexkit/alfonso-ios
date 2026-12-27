@@ -12,7 +12,7 @@ import Testing
             try DeviceTokenStore(in: stores).store(Self.token(id: "first"))
             try await keepSomethingOfEachKind(in: stores)
             for row in StorageRow.copies { #expect(await stores.storage.bytes(for: row) > 0, "\(row)") }
-            #expect(FileManager.default.fileExists(atPath: stores.places.toolDesigns.path))
+            #expect(await WatchTestSupport.eventually { FileManager.default.fileExists(atPath: stores.places.toolDesigns.path) })
 
             await stores.tokenRenewal.phoneWasRemoved()
             #expect(stores.accountDeletionGate.reason == .removedHere)

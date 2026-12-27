@@ -2,19 +2,12 @@ import Foundation
 import Testing
 import UIKit
 
-/// Five-second waits for suites whose observations cross an actor boundary.
+/// Waits for suites whose observations cross an actor boundary.
 @MainActor
 protocol AsyncPredicateTestWaits {}
 
 extension AsyncPredicateTestWaits {
-    func eventually(_ predicate: @MainActor () async -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
-        while ContinuousClock.now < deadline {
-            if await predicate() { return true }
-            try? await Task.sleep(for: .milliseconds(5))
-        }
-        return await predicate()
-    }
+    func eventually(_ predicate: @MainActor () async -> Bool) async -> Bool { await WatchTestSupport.eventually(predicate) }
 }
 
 /// Room layout observations run synchronously on the main actor.
@@ -22,14 +15,7 @@ extension AsyncPredicateTestWaits {
 protocol RoomTestWaits {}
 
 extension RoomTestWaits {
-    func eventually(_ condition: @MainActor () -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(5))
-        while ContinuousClock.now < deadline {
-            if condition() { return true }
-            try? await Task.sleep(for: .milliseconds(5))
-        }
-        return condition()
-    }
+    func eventually(_ condition: @MainActor () -> Bool) async -> Bool { await WatchTestSupport.eventually(condition) }
 }
 
 @MainActor

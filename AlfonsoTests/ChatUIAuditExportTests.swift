@@ -826,7 +826,7 @@ private extension ChatUIAuditExport {
             try row(.runOutcome(run), name)
         }
 
-        let refusal = "phone-reader-send-host-refused-v1"
+        let refusal = "phone-reader-send-host-refused-v2"
         let request = try ToolDisplayWire.object(bytes(refusal, "01-send-refused.request"))
         let params = try #require(request["params"] as? [String: Any])
         let text = try #require(params["text"] as? String)

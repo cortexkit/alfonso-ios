@@ -7,7 +7,7 @@ import Testing
 struct DiagnosticsFactsTests {
     @Test func statusVocabularyIsClosed() {
         #expect(DiagnosticsStatus.allCases.map(\.title) == [
-            "Checking", "Not checked", "Couldn't check", "Refused", "Not answering", "Not recorded", "Not paired",
+            "Checking", "Not checked", "Couldn't check", "Refused", "Not answering", "Unpaired", "Not recorded", "Not paired",
         ])
     }
 

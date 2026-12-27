@@ -165,7 +165,8 @@ struct EngineVectorTests {
             case "occ_chat_call_words":
                 actual = try OccipitalChatRules.words(vector.string("request_json"))
             case "occ_chat_items":
-                actual = try OccipitalChatRules.items(row: vector.string("row_json"), facts: vector.string("facts_json"))
+                // The app doesn't ask for these anymore, and the library's next release has no such entry.
+                return
             case "occ_chat_moving_line":
                 actual = try OccipitalChatRules.movingLine(vector.string("words_json"))
             default: throw EngineFixtures.Failure.invalidVector(vector.entry)

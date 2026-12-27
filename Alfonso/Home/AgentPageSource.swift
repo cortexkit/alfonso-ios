@@ -18,7 +18,17 @@ final class AgentPageSource {
     static let pollOwner = "agent-page"
 
     let agentID: String
-    private(set) var row: AgentFleetRow
+    private(set) var row: AgentFleetRow {
+        didSet {
+            if row.quiet.sleep == nil {
+                fellAsleepAt = nil
+            } else if oldValue.quiet.sleep == nil {
+                fellAsleepAt = Date()
+            }
+        }
+    }
+    /// When this phone saw the Fonso's Sleep begin. Nil for one that was there already when the page's content was first made.
+    @ObservationIgnored private(set) var fellAsleepAt: Date?
     private(set) var teamQuietMarks: [String: QuietMark]?
 
     func setTeamQuietMarks(_ marks: [String: QuietMark]) {
@@ -47,9 +57,11 @@ final class AgentPageSource {
         await task.value
     }
 
-    func wakeBeforeSending() async {
+    /// `written` is set for a message that has waited on this phone. One from before the Sleep doesn't end it.
+    func wakeBeforeSending(messageFrom written: Date? = nil) async {
         if let quietChange { await quietChange.value }
         guard row.quiet.sleep != nil else { return }
+        if let written, let fellAsleepAt, written < fellAsleepAt { return }
         await changeQuiet(.end(.sleep))
     }
     /// Nil when nothing waits on the reader; see `AgentPagePresentation.needsYou`.

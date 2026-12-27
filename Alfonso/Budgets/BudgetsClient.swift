@@ -22,10 +22,19 @@ struct BudgetStatus: Decodable, Sendable {
     /// Absent when every key used this month has a known payer.
     let unknownPayer: BudgetUncountedKeys?
 
+    /// Whether nothing has a limit in dollars. Rules for generated media are separate.
+    var hasNoLimits: Bool {
+        alfonsoDefault.dayNanos == nil && alfonsoDefault.monthNanos == nil
+            && ([overall] + Array(alfonso.values) + Array(project.values) + Array(signIn.values))
+                .allSatisfy { $0.day.limitNanos == nil && $0.month.limitNanos == nil }
+    }
+
     struct Computer: Decodable, Sendable {
         let computer: String
         let name: String?
         let this: Bool
+        /// Absent for another computer whose report could never be read. What it spent is unknown then, not zero.
+        let timeZone: String?
         let writtenAtMs: Int64?
         let stale: Bool
         let limitsMatch: Bool

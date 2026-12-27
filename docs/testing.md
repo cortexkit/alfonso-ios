@@ -128,6 +128,8 @@ It has three kinds of jobs. One macOS machine alone would take hours, so the tes
 
 The job **suite** is green only when all of them are. Each machine uploads its log.
 
+A page that differs from its recording is uploaded, too, as a picture and as its accessibility elements. If the page changed on purpose, `scripts/take-changed-pages.sh <run-id>` downloads the pictures to look at, and with the names of the pages it takes them as the new recordings.
+
 This workflow is the gate for landing on `main` through `scripts/train-push.sh`. See [CONTRIBUTING.md](../CONTRIBUTING.md#landing-on-main).
 
 To follow a run from a terminal, `scripts/watch-ci.sh [run-id|sha]` watches the run for the given commit (default `HEAD`) and exits non-zero as soon as any job fails.

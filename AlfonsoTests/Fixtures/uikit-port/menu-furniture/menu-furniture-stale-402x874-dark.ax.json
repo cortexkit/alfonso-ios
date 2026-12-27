@@ -139,7 +139,7 @@
         71.66666666666663
       ]
     ],
-    "label" : "quota-02@example.com, Pro, No reading · credential rejected",
+    "label" : "quota-02@example.com, Pro, No reading. The provider refused the sign-in or key.",
     "readingOrder" : 7,
     "traits" : 1
   },

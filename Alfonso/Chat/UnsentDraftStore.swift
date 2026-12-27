@@ -549,7 +549,9 @@ actor UnsentDraftFiles {
         }
         return change.attachments.compactMap { stage in
             do { return try save(stage, known: known.first { $0.id == stage.id }, in: folder) } catch {
-                Self.log.error("Couldn't save a photo or file of an unsent draft")
+                // The kind of failure only: a description can name the file.
+                let failure = error as NSError
+                Self.log.error("Couldn't save a photo or file of an unsent draft (\(failure.domain, privacy: .public) \(failure.code))")
                 return nil
             }
         }

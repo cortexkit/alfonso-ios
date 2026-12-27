@@ -169,6 +169,8 @@ export TEST_RUNNER_ALFONSO_FRAME_PNGS="${ALFONSO_FRAME_PNGS:-${TEST_RUNNER_ALFON
 # boxes show a microphone. Pin it as an iPhone has it, so screens and their
 # stored references don't depend on which simulator a run claims.
 export TEST_RUNNER_ALFONSO_ON_DEVICE_SPEECH="${TEST_RUNNER_ALFONSO_ON_DEVICE_SPEECH:-1}"
+# A few recorded pages show a time of day as it was in this zone.
+export TEST_RUNNER_TZ=Europe/Madrid
 
 has_paired_computers() {
   local group

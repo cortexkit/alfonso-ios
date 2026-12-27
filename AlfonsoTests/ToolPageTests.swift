@@ -377,6 +377,42 @@ struct ToolPageTests {
         #expect(sheet.presentedViewController is TranscriptImageViewerViewController)
     }
 
+    /// AFT's next page of `read` draws the picture itself. It then stands there once, without the line of text about it.
+    /// A call recorded without its picture keeps that line.
+    @Test(arguments: ["read-picture", "read-picture-without-media"])
+    func aPageThatDrawsThePictureItselfShowsItOnce(_ name: String) async throws {
+        let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/aft-provider-views-read-picture-v1-pretag")
+        func read(_ path: String) throws -> Any {
+            try JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(path)), options: .fragmentsAllowed)
+        }
+        let file = try #require(FileManager.default.contentsOfDirectory(atPath: folder.appendingPathComponent("tool-views").path).first)
+        let views = try #require((read("tool-views/" + file) as? [String: Any])?["views"] as? [String: [String: Any]])
+        let (pin, served) = try #require(views.first)
+        let source = try #require(((served["template"] as? [String: Any])?["page"] as? [String: Any])?["source"] as? String)
+        let arguments = try #require((read("calls/\(name)/001-record.json") as? [String: Any])?["arguments"] as? [String: Any])
+        let body = try #require(arguments["body"])
+        #expect(arguments["schema_pin"] as? String == pin)
+        let media = try #require(read("calls/\(name)/media.json") as? [[String: Any]])
+        let words = try String(contentsOf: folder.appendingPathComponent("calls/\(name)/reply.txt"), encoding: .utf8)
+        var call = AgentToolCall(name: "read", argumentsJSON: try #require(ToolCallJSON.encode(read("calls/\(name)/input.json"))),
+                                 argumentsTruncated: false, outputBytes: Int64(words.utf8.count), index: 0, schemaPin: pin, callKey: name)
+        call.output = words
+        call.resultFiles = try media.map { item in
+            var item = item
+            item["type"] = "file"
+            item["sha256"] = item["id"]
+            return try #require(ToolResultFile(item))
+        }
+        let page = try await preparePage(
+            ToolRowTemplate(digest: name, source: Data(source.utf8), dialect: "1.0"), call, call,
+            ToolCallRecordsReply(calls: [name: ToolCallRecord(record: ToolCallJSON.encode(body), completion: nil, hasDetail: false)]),
+            width: 360, preparer: .shared)
+        let kinds = page.nodes.compactMap { $0.node["c"]?.string }
+        #expect(kinds.filter { $0 == "Picture" }.count == media.count, "\(kinds)")
+        #expect(kinds.contains("CodeBlock") == media.isEmpty, "\(kinds)")
+    }
+
     @Test func aPictureIsReadOnlyForTheVisibleCallThatReturnedIt() async throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/phone-reader-tool-picture-v1")
@@ -1099,6 +1135,9 @@ struct ToolPageTests {
             start: try #require(call.startedAtMs), end: nil, code: nil)
         client.rows.send(WatchTestSupport.notice(["type": "upsert", "row": row, "cursor": "first"]))
         try #require(await eventually { !page.shellsLink.isHidden })
+        // What is sent before the page listens can go to a watch that it closes again.
+        try #require(await WatchTestSupport.eventually { await client.requests.contains { $0.contains(FedOperation.shellsOutput.rawValue) } })
+        await WatchTestSupport.settle()
         client.output.send(ShellOutputTestData.chunk("Output before the command ends\n"))
         try #require(await eventually {
             self.descendants(ToolPageShellOutputView.self, in: page.view).contains {

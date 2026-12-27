@@ -250,7 +250,7 @@ extension OwnProofTests {
             let question = try #require(WindowAccessibilityTree.elements(in: window)
                 .compactMap { $0 as? UIControl }.first { $0.accessibilityLabel == Self.commandQuestion })
             question.sendActions(for: .touchUpInside)
-            let appeared = await WatchTestSupport.eventually(seconds: 3) {
+            let appeared = await WatchTestSupport.eventually {
                 WindowAccessibilityTree.elements(in: window).contains { $0.accessibilityLabel == command }
             }
             #expect(appeared)
@@ -310,7 +310,7 @@ extension OwnProofTests {
         let window = try host(page)
         defer { window.isHidden = true; window.rootViewController = nil }
 
-        let readFirst = await WatchTestSupport.eventually(seconds: 3) { visit.answer?.state == "none" }
+        let readFirst = await WatchTestSupport.eventually { visit.answer?.state == "none" }
         #expect(readFirst)
         try await Task.sleep(for: .milliseconds(30))
         window.layoutIfNeeded()
@@ -327,7 +327,7 @@ extension OwnProofTests {
         // Let the full-screen presentation hide the page, then dismiss it as after a scan.
         try await Task.sleep(for: .milliseconds(400))
         page.dismiss(animated: false)
-        let reread = await WatchTestSupport.eventually(seconds: 3) {
+        let reread = await WatchTestSupport.eventually {
             let count = await client.finishedCallCount()
             return count >= 2 && visit.answer?.state == "accepted" && page.presentedViewController == nil
         }
@@ -345,7 +345,7 @@ extension OwnProofTests {
         let token = NSObject()
 
         visit.appear(token)
-        let firstDone = await WatchTestSupport.eventually(seconds: 3) {
+        let firstDone = await WatchTestSupport.eventually {
             let count = await client.finishedCallCount()
             return count >= 1 && visit.answer?.state == "none"
         }
@@ -354,7 +354,7 @@ extension OwnProofTests {
         #expect(afterFirst == 1)
 
         NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil)
-        let readAgain = await WatchTestSupport.eventually(seconds: 3) {
+        let readAgain = await WatchTestSupport.eventually {
             await client.finishedCallCount() >= 2
         }
         #expect(readAgain)
@@ -415,7 +415,7 @@ extension OwnProofTests {
 
         // S1: asked once, marked from the computer's answer (loopback local appAttest is notConfigured).
         _ = try await manager.ensureClientForTesting()
-        let markedS1 = await WatchTestSupport.eventually(seconds: 3) {
+        let markedS1 = await WatchTestSupport.eventually {
             let done = await manager.ownProofReadsCompletedForTesting
             let mark = await manager.unprovenSessionIDForTesting
             return done == 1 && mark != nil
@@ -437,7 +437,7 @@ extension OwnProofTests {
 
         // S2 also answers false: asked once for S2, not marked, not dropped.
         _ = try await manager.ensureClientForTesting()
-        let checkedS2 = await WatchTestSupport.eventually(seconds: 3) {
+        let checkedS2 = await WatchTestSupport.eventually {
             let done = await manager.ownProofReadsCompletedForTesting
             return done == 2
         }
@@ -483,7 +483,7 @@ extension OwnProofTests {
         let log = Self.quietLog(root: root)
         let manager = try makeLoopbackManager(peer: peer, log: log)
         _ = try await manager.ensureClientForTesting()
-        let checked = await WatchTestSupport.eventually(seconds: 3) {
+        let checked = await WatchTestSupport.eventually {
             let done = await manager.ownProofReadsCompletedForTesting
             return done >= 1
         }
@@ -667,6 +667,7 @@ actor ProofLoopbackPeer {
     private var connections: [Int: Connection] = [:]
     private var proofCalls: [ProofCall] = []
     private var offersFleet = false
+    private var gone = 0
 
     init(offersOwnProof: Bool, byConnection: [Int: [Data]], fallback: Data) {
         self.offersOwnProof = offersOwnProof
@@ -677,8 +678,17 @@ actor ProofLoopbackPeer {
     func proofCallList() -> [ProofCall] { proofCalls }
     func offerFleet() { offersFleet = true }
 
+    /// Ends the newest session with this code, and says nothing more on it.
+    func sayGoodbye(_ code: String) async throws {
+        guard let id = connections.keys.max(), let connection = connections.removeValue(forKey: id) else { return }
+        gone += 1
+        let bye = FedFrame(type: "bye", fields: ["code": .string(code)], body: Data())
+        await connection.wire.enqueueInbound(
+            try FedFrameCodec.encode(bye, negotiationComplete: true, negotiatedFeatures: features))
+    }
+
     private func registerConnection() -> (Int, FedLoopbackByteTransport) {
-        let id = connections.count + 1
+        let id = connections.count + gone + 1
         let wire = FedLoopbackByteTransport()
         connections[id] = Connection(wire: wire)
         return (id, wire)

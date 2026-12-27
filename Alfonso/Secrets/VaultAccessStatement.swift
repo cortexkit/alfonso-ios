@@ -69,13 +69,13 @@ struct VaultAccessStatement: Equatable, Sendable {
     init(bytes: Data) throws(Invalid) {
         guard let object = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any],
               object["v"] as? String == Self.tag,
-              let requestID = try? ManifestBindingReading.hash(object, "request_id"),
-              let opSHA256 = try? ManifestBindingReading.hash(object, "op_sha256"),
+              let requestID = try? StatementReading.hash(object, "request_id"),
+              let opSHA256 = try? StatementReading.hash(object, "op_sha256"),
               let kind = (object["kind"] as? String).flatMap(Kind.init),
               let principal = object["principal"] as? String,
               let grants = object["grants"] as? [Any], grants.count <= 4,
-              let issued = try? ManifestBindingReading.integer(object, "issued_at_ms"),
-              let expiry = try? ManifestBindingReading.integer(object, "expires_at_ms"),
+              let issued = try? StatementReading.integer(object, "issued_at_ms"),
+              let expiry = try? StatementReading.integer(object, "expires_at_ms"),
               expiry == issued + 3_600_000
         else { throw .statement }
         var keys: Set<String> = ["v", "request_id", "op_sha256", "kind", "principal", "grants", "issued_at_ms", "expires_at_ms"]

@@ -27,14 +27,13 @@ enum UserCommandSamples {
     }
 }
 
-/// Occipital's recorded relay replies for the person's commands, copied byte
-/// for byte from occipital's tag `phone-commands-v1` (pinned in project.yml,
-/// which checks every file against the tag). `NN-*` went through the relay as
-/// a local caller, `phone-NN-*` over the phone's own route; each step has its
-/// request file beside its reply.
+/// Chat Views' recorded relay replies for the person's commands, copied byte
+/// for byte from occipital's tag `phone-commands-v4` (pinned in project.yml,
+/// which checks every file against the tag). Each step has its request file
+/// beside its reply; the set's README says what each one is.
 enum PhoneCommandSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/phone-commands-v1")
+        .appendingPathComponent("Fixtures/phone-commands-v4")
 
     static func data(_ name: String) throws -> Data {
         try Data(contentsOf: folder.appendingPathComponent(name))
@@ -46,6 +45,10 @@ enum PhoneCommandSamples {
         try FedManagementClient.decodeReply(body: data(name + ".json"), method: method.rawValue)
     }
 
+    static func preview(_ name: String) throws -> UserCommandPreview {
+        try UserCommandPreview.decode(reply(name, method: .commandsPreview))
+    }
+
     /// The params of a relay step's `{method, params}` request file.
     static func params(_ name: String, method: FedOperation) throws -> NSDictionary {
         let request = try #require(JSONSerialization.jsonObject(with: data(name + ".request.json")) as? [String: Any])
@@ -53,10 +56,10 @@ enum PhoneCommandSamples {
         return try #require(request["params"] as? NSDictionary)
     }
 
-    /// The OpenCode 2 head's subject, as the phone's own details read named it.
+    /// The OpenCode 2 head's subject, as its recorded details name it.
     static var subject: UserCommandSubject {
         get throws {
-            try #require(UserCommandSubject.fromDetails(reply("phone-01-details", method: .sessionDetails)))
+            try #require(UserCommandSubject.fromDetails(reply("02-details-opencode2", method: .sessionDetails)))
         }
     }
 }
@@ -89,19 +92,14 @@ struct UserCommandWireTests {
         try checkManifest(UserCommandSamples.folder,
                           digest: "35bef947730911b5036c0a308ca8456fef0615644e55ff88c41565a46ea2867c", count: 9)
         try checkManifest(PhoneCommandSamples.folder,
-                          digest: "7086c535f70822e1badf38f51284fee612ae4ca29955f11ea63755f70fcc5c0d", count: 36,
+                          digest: "8f42d95436d6ec2c5277bc84a2377e8ea276c99ecadf06e4a550a6c12a610e12", count: 40,
                           unlisted: ["README.md"])
-        try checkManifest(PhoneCommandRecording.v2.folder,
-                          digest: "26fa084ca5a24784aed09c8672490174e703e0a12649b8ff0b81f0c8564e464f", count: 24,
-                          unlisted: ["README.md"])
-        try checkManifest(PhoneCommandRecording.v3.folder,
-                          digest: "f8df7bcb457b759e1d076e609550511eb8dfda4024bdecd8317ffe82a0ea480b", count: 15)
     }
 
     // MARK: Decoding
 
     @Test func decodesContractArgumentsWithoutProducerSamples() throws {
-        // No pinned producer sample (user-commands-v1, phone-commands-v3) declares these kinds yet,
+        // No pinned producer sample (user-commands-v1, phone-commands-v4) declares these kinds yet,
         // so the bodies below follow the user-commands contract's declaration shapes.
         let body = try CommandSettingsSamples.list(args: #"""
         [{"key":"note","kind":"text","label":"Note","default":""},
@@ -176,8 +174,7 @@ struct UserCommandWireTests {
     @Test func detailsNameEachHeadsSubject() throws {
         for (name, runner, harness) in [("01-details-broca", "broca", "broca"),
                                         ("02-details-opencode2", "thalamus-harness", "opencode2"),
-                                        ("03-details-pi", "thalamus-harness", "pi"),
-                                        ("phone-01-details", "thalamus-harness", "opencode2")] {
+                                        ("03-details-pi", "thalamus-harness", "pi")] {
             let subject = try #require(UserCommandSubject.fromDetails(
                 PhoneCommandSamples.reply(name, method: .sessionDetails)), "\(name)")
             #expect(subject.runner == runner, "\(name)")
@@ -195,58 +192,23 @@ struct UserCommandWireTests {
         }
     }
 
-    @Test func decodesTheRecordedListAndPreviews() throws {
-        for name in ["05-list-opencode2", "phone-02-list"] {
-            let commands = try UserCommandList.decode(PhoneCommandSamples.reply(name, method: .commandsList))
-            #expect(commands.map(\.title) == ["Flush context", "Context status"])
-            #expect(commands.map(\.module) == ["magic-context", "magic-context"])
-            #expect(commands.map(\.confirmation) == [.hold, .previewOnly])
-        }
+    @Test func decodesTheRecordedListAndAFlushThatCannotRunYet() throws {
+        let commands = try UserCommandList.decode(PhoneCommandSamples.reply("05-list-opencode2", method: .commandsList))
+        #expect(commands.map(\.title) == ["Flush context", "Context status"])
+        #expect(commands.map(\.module) == ["magic-context", "magic-context"])
+        #expect(commands.map(\.confirmation) == [.hold, .previewOnly])
 
-        for name in ["06-preview-flush", "phone-03-preview-flush"] {
-            let flush = try UserCommandPreview.decode(PhoneCommandSamples.reply(name, method: .commandsPreview))
-            #expect(!flush.available)
-            #expect(flush.reason == "queued_in_recent_tail")
-            #expect(CommandWording.unavailable(flush.reason, module: "magic-context")
-                == "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet.")
-        }
+        let flush = try PhoneCommandSamples.preview("13-preview-flush-unavailable")
+        #expect(!flush.available)
+        #expect(flush.reason == "queued_in_recent_tail")
+        #expect(CommandWording.unavailable(flush.reason, module: "magic-context")
+            == "The queued drops are all in the Fonso's recent work, so nothing can be flushed yet.")
+    }
 
-        let available = try UserCommandPreview.decode(
-            PhoneCommandSamples.reply("10-preview-flush-available", method: .commandsPreview))
-        #expect(available.available)
-        #expect(available.version == "acf4e9d7a93559f8416cb9484ec68a7e49b395d52cf56298c6b53a09ca97bd2c")
-        #expect(available.effect == "Lands queued drops and cleanup in one rebuild")
-        let flushFacts = available.facts.map(CommandFactLine.init)
-        #expect(flushFacts.map(\.label) == ["Queued drops", "Drops remove", "Cleanup removes", "Rewrites once"])
-        #expect(flushFacts.map(\.text) == [
-            "125 parts", "about 115k tokens", "about 6.7k tokens", "about 194k tokens",
-        ])
-        let figure = CommandFactLine.figure(try #require(available.figure))
-        #expect(figure.label == "Context after")
-        #expect(figure.text == "28% (was 42%)")
-
-        for name in ["07-preview-status", "phone-04-preview-status"] {
-            let status = try UserCommandPreview.decode(PhoneCommandSamples.reply(name, method: .commandsPreview))
-            #expect(status.available)
-            #expect(status.effect == "Summaries are idle")
-            let facts = status.facts.map(CommandFactLine.init)
-            #expect(facts.map(\.label) == ["Context share", "Rebuild threshold", "Queued drops", "Unsummarized"])
-            #expect(facts.allSatisfy { !$0.refused })
-            #expect(facts[2].text == "0 parts")
-            #expect(facts[3].text == "96 messages")
-            let table = try #require(status.table)
-            #expect(table.columns == ["Value"])
-            #expect(table.rows.map(\.label) == [
-                "Context now", "Queued tokens", "Held in recent tail", "History", "Summaries", "Applied view",
-                "Project memories",
-            ])
-            let cells = table.rows.map { CommandFactLine.cell($0.cells[0], row: $0.label) }
-            #expect(cells.allSatisfy { !$0.refused })
-            #expect(cells[0].text == "about 280k tokens")
-            // An approximate zero reads "none".
-            #expect(cells[1].text == "none")
-            #expect(cells[4].text == "Ready")
-        }
+    @Test func anApproximateZeroReadsNone() throws {
+        let fact = try #require(CommandFact(object: [
+            "label": "Queued tokens", "value": 0.0, "unit": "tokens", "approx": true] as [String: Any]))
+        #expect(CommandFactLine(fact).text == "none")
     }
 
     @Test func decodesTheRecordedRunsAndRefusals() throws {
@@ -255,7 +217,7 @@ struct UserCommandWireTests {
         #expect(scheduled.outcome == "scheduled")
         #expect(scheduled.open == nil)
         #expect(scheduled.facts.map(CommandFactLine.init).map(\.text) == [
-            "125 parts", "about 121k tokens", "about 246k tokens", "26 views",
+            "97 parts", "about 72k tokens", "about 234k tokens",
         ])
         // A repeat under the same request id is answered from the module's
         // stored reply, byte for byte.
@@ -397,24 +359,12 @@ struct UserCommandWireTests {
 
     // MARK: Requests
 
-    /// Byte for byte the bodies recorded on the phone's route. The relay
-    /// refuses unknown fields, so no identity field may ride along.
-    @Test func listAndPreviewBodiesEqualTheRecordings() throws {
+    /// The bodies equal the recorded ones. The relay refuses unknown fields, so
+    /// no identity field may ride along. The run is the recorded scheduled
+    /// flush, on the head whose context was flushed.
+    @Test func listPreviewAndRunBodiesEqualTheRecordings() throws {
         let subject = try PhoneCommandSamples.subject
-        let commands = try UserCommandList.decode(PhoneCommandSamples.reply("phone-02-list", method: .commandsList))
-        let bodies: [(String, FedOperation, [String: any Sendable])] = [
-            ("phone-02-list", .commandsList, UserCommandRequests.list(subject: subject)),
-            ("phone-03-preview-flush", .commandsPreview, UserCommandRequests.preview(commands[0], subject: subject)),
-            ("phone-04-preview-status", .commandsPreview, UserCommandRequests.preview(commands[1], subject: subject)),
-        ]
-        for (name, method, params) in bodies {
-            let wire = try FedManagementClient.wireParams(
-                params, harness: "ck-app", sessionID: "ckios-ambient", callerDirectory: "/ambient",
-                method: method.rawValue).jsonData()
-            #expect(wire == (try PhoneCommandSamples.data(name + ".request.json")), "\(name)")
-        }
-        // The relay steps' requests, built the same way. Their run is the
-        // recorded scheduled flush, on the head whose context was flushed.
+        let commands = try UserCommandList.decode(PhoneCommandSamples.reply("05-list-opencode2", method: .commandsList))
         func object(_ params: [String: any Sendable], _ method: FedOperation) throws -> NSDictionary {
             let wire = try FedManagementClient.wireParams(
                 params, harness: "ck-app", sessionID: "ckios-ambient", callerDirectory: "/ambient",
@@ -432,35 +382,28 @@ struct UserCommandWireTests {
         let flushedHead = try #require(UserCommandSubject(json: runSubject))
         #expect(try object(UserCommandRequests.run(
             commands[0], subject: flushedHead,
-            previewVersion: "acf4e9d7a93559f8416cb9484ec68a7e49b395d52cf56298c6b53a09ca97bd2c",
-            requestID: "occi-sample-flush-2"), .commandsRun) == recordedRun)
+            previewVersion: "3dd0c2a179159231107b9768dc8aa6b35013e5e807e2831cfdd7307e6beebb6a",
+            requestID: "sample-flush-v2"), .commandsRun) == recordedRun)
     }
 
-    /// The old phone recording includes the caller's folder and session ID.
-    /// Supplying both to the encoder must still give the relay's exact request
-    /// plus the two chat options added since that recording.
+    /// The caller's folder and session ID that the encoder is given stay out of
+    /// the request, which is the recorded one plus the two chat options added
+    /// since that recording.
     @MainActor @Test func detailsRequestCarriesTheCommandSubjectFlagAndKeepsTheHarness() throws {
-        let recorded = try #require(JSONSerialization.jsonObject(
-            with: PhoneCommandSamples.data("phone-01-details.request.json")) as? [String: Any])
+        let recorded = try PhoneCommandSamples.params("02-details-opencode2", method: .sessionDetails)
         let session = try #require(recorded["session"] as? String)
         let harness = try #require(recorded["harness"] as? String)
         let wire = try FedManagementClient.wireParams(
             SessionStop.detailsParams(session: session, harness: harness),
-            harness: "ck-app", sessionID: try #require(recorded["sessionId"] as? String),
-            callerDirectory: try #require(recorded["callerDirectory"] as? String),
+            harness: "ck-app", sessionID: "ambient", callerDirectory: "/ambient",
             method: FedOperation.sessionDetails.rawValue).jsonData()
-        let relay = try PhoneCommandSamples.params("02-details-opencode2", method: .sessionDetails)
-        var target = recorded
-        target.removeValue(forKey: "sessionId")
-        target.removeValue(forKey: "callerDirectory")
-        #expect(target as NSDictionary == relay)
-        let relayed = NSMutableDictionary(dictionary: relay)
-        relayed["attachmentLimits"] = true
-        relayed["messageTool"] = true
-        #expect(try JSONSerialization.jsonObject(with: wire) as? NSDictionary == relayed)
+        let expected = NSMutableDictionary(dictionary: recorded)
+        expected["attachmentLimits"] = true
+        expected["messageTool"] = true
+        #expect(try JSONSerialization.jsonObject(with: wire) as? NSDictionary == expected)
         let built = try JSONSerialization.jsonObject(with: FedJSONObject.snapshot(
             SessionStop.detailsParams(session: session, harness: harness)).jsonData()) as? NSDictionary
-        #expect(built == relayed)
+        #expect(built == expected)
     }
 
     @Test func commonsRequestShapesMatch() throws {

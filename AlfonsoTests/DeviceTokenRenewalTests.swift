@@ -443,6 +443,40 @@ private struct RenewalHarness: Sendable {
         #expect(await harness.removals.reasons == [askedHere ? .removedHere : .removedElsewhere])
     }
 
+    /// Only the account's own yes, given after the question, says that the
+    /// phone is still in it.
+    @Test func onlyAYesOfTheAccountSaysThatThePhoneIsStillInIt() async throws {
+        let granted = try RenewalHarness(entries: RenewalHarness.success())
+        #expect(await granted.renewal.isStillInAccount())
+
+        let lost = try RenewalHarness(entries: [.lost] + RenewalHarness.success())
+        #expect(await !lost.renewal.isStillInAccount())
+        #expect(await !lost.renewal.isStillInAccount(), "a question that wasn't asked has no answer")
+        #expect(await lost.http.requests.count == 1)
+        lost.custody.advance(120)
+        #expect(await lost.renewal.isStillInAccount())
+
+        let removed = try #require(try RenewalCorpus.corpus().vectors.first { $0.name == "device_removed" })
+        var entries: [RenewalHTTP.Entry] = removed.step == "renew" ? [.reply(try RenewalCorpus.vector("challenge").reply)] : []
+        entries.append(.reply(removed.reply))
+        let gone = try RenewalHarness(entries: entries)
+        #expect(await !gone.renewal.isStillInAccount())
+        #expect(await gone.removals.reasons == [.removedElsewhere])
+    }
+
+    /// The renewal that was under way is granted, the one asked for isn't.
+    @Test func anAnswerFromBeforeTheQuestionDoesNotCount() async throws {
+        let harness = try RenewalHarness(entries: RenewalHarness.success(), holdFirst: true)
+        async let earlier: Void = harness.renewal.trigger(force: true)
+        await harness.http.waitForHeldRequest()
+        async let answer = harness.renewal.isStillInAccount()
+        await WatchTestSupport.settle()
+        await harness.http.release()
+        await earlier
+        #expect(await !answer)
+        #expect(await harness.http.requests.count == 3, "the account wasn't asked anew")
+    }
+
     @Test func freshChallengeRetrySucceeds() async throws {
         for code in ["challenge_expired", "challenge_spent"] {
             let second = RenewalChallenge(challenge_id: "fresh-challenge", nonce: "fresh-nonce", expires_at_ms: "1800000060000")

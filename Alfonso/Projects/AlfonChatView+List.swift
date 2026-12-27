@@ -187,8 +187,8 @@ extension AlfonChatViewController {
             freshnessOverrun.begin()
         }
         if drawing.state != seenState {
-            let wasAway = seenState?.awayRunner != nil, isAway = drawing.state?.awayRunner != nil
-            if isAway != wasAway { isAway ? programAway.begin() : programAway.finish() }
+            let wasAway = seenState?.trouble != nil, isAway = drawing.state?.trouble != nil
+            if isAway != wasAway { isAway ? troubleLasts.begin() : troubleLasts.finish() }
             seenState = drawing.state
             stateChanged()
         }
@@ -212,6 +212,7 @@ extension AlfonChatViewController {
     private func stateChanged() {
         guard let state = seenState else { return }
         creaturePanelModel?.nextSendModel = state.nextSendModel
+        if let model = state.nextSendModel { outbox.nextModel(is: model, in: session) }
         if let lifetime = routeLifetime, lifetime.permitsReads { lifetime.readPresentation.acceptHead(state.fallback) }
         if !isReadOnly { sessionStop.observe(state.lastRun) }
     }
@@ -493,8 +494,10 @@ extension AlfonChatViewController {
     /// Whether the words of a refused message are all of it. Then it can be
     /// edited on any device, also where nothing else of it is kept.
     func isWordsAlone(_ record: SentMessage) -> Bool {
-        record.attachments.isEmpty && !record.text.isEmpty
-            && waitingEntries[record.clientMessageID ?? record.id]?.state == .refused
+        guard let entry = waitingEntries[record.clientMessageID ?? record.id] else { return false }
+        // The list can hold only the beginning of a long message. Editing takes the refused one back, and the rest would be gone.
+        return record.attachments.isEmpty && !record.text.isEmpty && entry.state == .refused
+            && !(entry.isCut && isFromAnotherDevice(record))
     }
 
     /// What can be done with a message that waits while the Fonso works, or
@@ -576,7 +579,7 @@ extension AlfonChatViewController {
     var readProblem: String? {
         if readsHaveMoved { return ChatLoadProblem.movedSentence(agentName: agentLabel, destination: movedReadDestination) }
         let problem = (list.drawing.refused ?? list.drawing.trouble).map { ChatLoadProblem($0) }
-            ?? (programAway.isVisible ? .programAway(runner: seenState?.awayRunner) : nil)
+            ?? (troubleLasts.isVisible ? seenState?.trouble : nil)
         return problem?.sentence(computerName: computerName)
     }
 

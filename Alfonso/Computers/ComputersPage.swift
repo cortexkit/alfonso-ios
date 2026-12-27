@@ -210,7 +210,9 @@ private final class AddComputerSheetPage: UITableViewController {
         guard canPair else { return sections }
         sections.append(Section(rows: [.scan], footnote: PairingCommand.instructions))
         if let accountComputers = list.accountComputers {
-            let offered = accountComputers.offered(paired: environment.computerClients.map(\.computer), phoneKeyHex: phoneKeyHex)
+            let ended = EndedPairings.computers()
+            let paired = environment.computerClients.map(\.computer).filter { !ended.contains($0.id) }
+            let offered = accountComputers.offered(paired: paired, phoneKeyHex: phoneKeyHex)
             var rows = offered.map(Row.account)
             if accountComputers.readState == .failed { rows.append(.failure) }
             if !rows.isEmpty {
@@ -386,6 +388,11 @@ private final class AddComputerSheetPage: UITableViewController {
         #if DEBUG
         guard !isFixture else { return }
         #endif
+        // A pairing over the account proves nothing about the app. The proof
+        // that a computer took under an earlier pairing went with that one.
+        if PairedComputerList.load().contains(where: { $0.id == computer.id }), let key = HexEncoding.decode(computer.id) {
+            try? PhoneAppAttestKeys.current.delete(computerKey: key)
+        }
         await environment.addPairedComputer(computer)
         await list.accountComputers?.refresh()
     }

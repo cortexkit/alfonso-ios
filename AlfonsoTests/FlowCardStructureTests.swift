@@ -152,7 +152,7 @@ struct FlowCardStructureTests {
         #expect(!sections.contains("manifestJSON"), "The phone must not invent an explanation from a manifest")
     }
 
-    @Test(arguments: ["consent", "flow_decision", "secret_use", "config_plan", "manifest_binding", "future_kind"])
+    @Test(arguments: ["consent", "flow_decision", "secret_use", "config_plan", "future_kind"])
     func otherKindsIgnoreStructuredMembers(_ kind: String) throws {
         var object = try FlowCardStructureSamples.object()
         object["kind"] = kind

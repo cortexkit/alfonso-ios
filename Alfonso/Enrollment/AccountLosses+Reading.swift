@@ -145,10 +145,6 @@ private struct AccountLossReader {
             cards.insert([entry.cardComputer, entry.cardID])
             countedEffects.insert(entry.effect)
         }
-        for entry in stores.manifestBindings.entries() {
-            cards.insert([entry.cardComputerKey, entry.cardID])
-            countedEffects.formUnion([entry.effect, entry.answerEffect].compactMap(\.self))
-        }
         onTheWay += cards.map { _ in .approval }
     }
 
@@ -176,6 +172,7 @@ private extension RoomLifecycleActions.Action {
         case .invite: .invitingToRoom
         case .leave: .leavingRoom
         case .adjourn: .endingRoom
+        case .remove: .removingFromRoom
         }
     }
 }

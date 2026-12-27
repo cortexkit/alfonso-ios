@@ -108,6 +108,8 @@ extension ConnectionsWire.AuditEntry {
         case "target_denied": "A rule says no"
         case "policy_blocked": "Blocked by the setting"
         case "consent_denied": "You declined"
+        case "consent_expired": "The approval expired"
+        case "consent_withdrawn": "The approval was withdrawn"
         default: "Refused"
         }
     }

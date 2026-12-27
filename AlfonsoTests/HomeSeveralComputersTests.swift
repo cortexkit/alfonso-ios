@@ -165,7 +165,7 @@ struct HomeSeveralComputersTests {
         let dockCreature = try #require(page.source.creature)
         let fixture = HomeCreatureTestFixture(home: home, page: page, role: showDetails ? .details : .board,
                                              dockCreature: dockCreature, resources: resources)
-        try #require(await WatchTestSupport.eventually(seconds: 5) {
+        try #require(await WatchTestSupport.eventually {
             home.view.layoutIfNeeded()
             page.view.layoutIfNeeded()
             let image = fixture.drawnCreature
@@ -201,7 +201,7 @@ struct HomeSeveralComputersTests {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("quiet-home-outbox-\(UUID().uuidString)", isDirectory: true)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(600))
+        let outbox = MessageOutbox(retryInterval: .seconds(600))
         defer { outbox.stop() }
         let asked = ComputerRequests()
         let delivering = ScriptedSender([])
@@ -838,7 +838,7 @@ struct HomeSeveralComputersTests {
 
     private func home(
         _ studio: HostedComputer, _ vm: HostedComputer,
-        outbox: MessageOutbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        outbox: MessageOutbox = MessageOutbox()
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
         home([studio, vm], outbox: outbox)
     }
@@ -848,7 +848,7 @@ struct HomeSeveralComputersTests {
     private func home(
         _ computers: [HostedComputer], names: [String] = [], now: @escaping @Sendable () -> Date = { Date() },
         asksStale: @escaping @MainActor () -> [Int: Bool] = { [:] },
-        outbox: MessageOutbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh()),
+        outbox: MessageOutbox = MessageOutbox(),
         compositions: ChatCompositionCache = .shared
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
         let directory = FileManager.default.temporaryDirectory
@@ -1257,7 +1257,7 @@ struct HomeSeveralComputersTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         // A long retry, so only the poll can prompt the next try.
         let outbox = MessageOutbox(
-            dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(600))
+            retryInterval: .seconds(600))
         defer { outbox.stop() }
         let asked = ComputerRequests()
         let delivering = ScriptedSender([])

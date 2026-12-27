@@ -330,13 +330,13 @@ private extension ToolCallContextTabTests {
         }
 
         func reply(_ index: Int, with body: Data) async throws {
-            try #require(await WatchTestSupport.eventually(seconds: 5) { self.pending[index] != nil })
+            try #require(await WatchTestSupport.eventually { self.pending[index] != nil })
             let continuation = pending.removeValue(forKey: index)
             try #require(continuation).resume(returning: body)
         }
 
         func fail(_ index: Int) async throws {
-            try #require(await WatchTestSupport.eventually(seconds: 5) { self.pending[index] != nil })
+            try #require(await WatchTestSupport.eventually { self.pending[index] != nil })
             let continuation = pending.removeValue(forKey: index)
             try #require(continuation).resume(throwing: ManagementCallError(message: "Fixture transport dropped"))
         }

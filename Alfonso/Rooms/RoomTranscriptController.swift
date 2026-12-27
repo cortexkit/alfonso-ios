@@ -488,20 +488,30 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
         }
     }
 
+    enum ProblemAction: String { case tryNow = "Try now", edit = "Edit", copy = "Copy", delete = "Delete" }
+
+    /// What the card of an unsent post offers. A post for a computer that is
+    /// gone can be copied, too, since it isn't sent again by itself.
+    static func problemActions(for row: RoomPendingPost) -> [ProblemAction] {
+        guard row.write.sendId != nil, let problem = row.problem else { return [] }
+        if RoomPostOutbox.isForRemovedComputer(problem) { return [.edit, .copy, .delete] }
+        return SendProblemCard.ActionKind.offered(for: problem.kind, sendingAgainAllowed: false).compactMap { kind -> ProblemAction? in
+            switch kind {
+            case .tryNow: .tryNow
+            case .edit: .edit
+            case .delete: .delete
+            case .sendAgain: nil
+            }
+        }
+    }
+
     private func presentSendProblem(_ id: String, from mark: UIView) {
         let presenter = parent ?? self
         guard presenter.presentedViewController == nil, model.activeRoomId == roomId,
               let row = model.pendingPosts.first(where: { $0.id == id }), let problem = row.problem else { return }
         guard problem.kind == .waiting || problem.kind == .refused else { return }
-        let kinds = row.write.sendId == nil ? [] : SendProblemCard.ActionKind.offered(for: problem.kind, sendingAgainAllowed: false)
-        let actions: [SendProblemCard.Action] = kinds.compactMap { kind in
-            let title: String
-            switch kind {
-            case .tryNow: title = "Try now"
-            case .edit: title = "Edit"
-            case .delete: title = "Delete"
-            case .sendAgain: return nil
-            }
+        let actions: [SendProblemCard.Action] = Self.problemActions(for: row).map { kind in
+            let title = kind.rawValue
             return SendProblemCard.Action(id: title, title: title, role: kind == .delete ? .destructive : nil,
                 isProminent: kind == .tryNow || kind == .edit) { [weak self, weak presenter] in
                 presenter?.dismiss(animated: true) { [weak self] in
@@ -509,7 +519,7 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
                     switch kind {
                     case .tryNow: model.resendPost(row)
                     case .edit, .delete: Task { [model] in await model.dismissPost(row, edit: kind == .edit) }
-                    case .sendAgain: break
+                    case .copy: TextCopyDestination().copy(row.write.text ?? "")
                     }
                 }
             }

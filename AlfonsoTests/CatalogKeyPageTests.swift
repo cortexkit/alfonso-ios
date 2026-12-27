@@ -537,8 +537,14 @@ import UIKit
                 let cancel = try KeyUI.control("Cancel", in: page)
                 #expect(Self.isAboveKeyboard(cancel, on: page))
 
+                // The keyboard can come in steps, first without its row of suggestions, so measure it once it stands still.
+                var keyboardTop = CGFloat.nan, since = ContinuousClock.now
+                try await readTestProgress("The software keyboard did not stand still") {
+                    let top = page.view.keyboardLayoutGuide.layoutFrame.minY
+                    if top != keyboardTop { (keyboardTop, since) = (top, .now) }
+                    return since.duration(to: .now) >= .milliseconds(400)
+                }
                 // Use a short safe area over the real keyboard even on a tall device.
-                let keyboardTop = page.view.keyboardLayoutGuide.layoutFrame.minY
                 page.additionalSafeAreaInsets.top = max(0, keyboardTop - page.view.safeAreaInsets.top - 147)
                 page.view.layoutIfNeeded()
                 try await readTestProgress("The short viewport did not keep the focused editor visible") {
@@ -555,12 +561,15 @@ import UIKit
                         for y in [frame.minY + 1, frame.maxY - 1] {
                             let edge = CGRect(x: frame.midX, y: y, width: 1, height: 1)
                             scroll.scrollRectToVisible(edge, animated: false)
-                            #expect(scroll.bounds.insetBy(dx: -1, dy: -1).contains(edge))
+                            #expect(scroll.bounds.insetBy(dx: -1, dy: -1).contains(edge), "\(title): \(edge) in \(scroll.bounds)")
                         }
                     } else {
                         scroll.scrollRectToVisible(frame, animated: false)
                         let buttonIsVisible = Self.isReachable(button, in: scroll, on: page)
-                        #expect(buttonIsVisible, "\(title) is not clear of the keyboard")
+                        #expect(buttonIsVisible, """
+                        \(title) is not clear of the keyboard: \(frame) in \(scroll.bounds), keyboard from \(keyboardTop), \
+                        now \(page.view.keyboardLayoutGuide.layoutFrame)
+                        """)
                     }
                     let center = CGRect(x: frame.midX, y: frame.midY, width: 1, height: 1)
                     scroll.scrollRectToVisible(center, animated: false)

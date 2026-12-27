@@ -313,7 +313,7 @@ final class CreaturePanelModel {
     }
 
     private func readLastRun() async {
-        guard let reply = try? await client.usageCacheSteps(.newest(harness, session)),
+        guard let reply = try? await client.usageCacheSteps(.newest(harness, session, limit: 1)),
               let newest = SessionDiagnosticsPresentation.newest(reply.steps),
               let model = newest.model else { return }
         lastRun = HeadModelPick(provider: newest.provider ?? "", model: model)

@@ -11,6 +11,9 @@ enum HomeEmptyState: Equatable {
     /// These computers answer, but haven't confirmed that this phone runs the
     /// genuine Alfonso app, so they don't say which Fonsos they run.
     case unconfirmed(computers: [String?])
+    /// These computers have ended the pairing with this phone, so their Fonsos
+    /// can't show here until they are paired again.
+    case unpaired(computers: [String?])
     /// Every paired computer answered, and none has a Fonso.
     case noFonsos(computers: [String?])
 
@@ -19,12 +22,15 @@ enum HomeEmptyState: Equatable {
         guard !computers.isEmpty else { return nil }
         let silent = computers.filter { if case .notAnswering = $0.state { true } else { false } }
         let unconfirmed = computers.filter { $0.state == .unconfirmed }
+        let unpaired = computers.filter { $0.state == .unpaired }
         if computers.contains(where: { $0.state == .checking }) {
             self = .connecting(computers: computers.map(\.name))
         } else if !silent.isEmpty {
             self = .notAnswering(silent: silent.map(\.name), total: computers.count)
         } else if !unconfirmed.isEmpty {
             self = .unconfirmed(computers: unconfirmed.map(\.name))
+        } else if !unpaired.isEmpty {
+            self = .unpaired(computers: unpaired.map(\.name))
         } else {
             self = .noFonsos(computers: computers.map(\.name))
         }
@@ -46,6 +52,7 @@ enum HomeEmptyState: Equatable {
                 "\(silent.count) computers aren't answering."
             }
         case let .unconfirmed(computers): UnconfirmedAppWords.title(computers) + "."
+        case let .unpaired(computers): EndedPairingWords.title(computers) + "."
         case .noFonsos: "No Fonsos yet."
         }
     }
@@ -56,6 +63,7 @@ enum HomeEmptyState: Equatable {
         case let .notAnswering(silent, _):
             "Your Fonsos show here as soon as \(silent.count == 1 ? "it's" : "they're") on and connected."
         case let .unconfirmed(computers): UnconfirmedAppWords.comeLater("Your Fonsos", from: computers)
+        case let .unpaired(computers): "To see your Fonsos here again, pair \(computers.count == 1 ? "it" : "them") again."
         case let .noFonsos(computers):
             "Create the first one in Alfonso on \(computers.count == 1 ? computers[0] ?? "the computer" : "one of the computers"). It shows here by itself."
         }
@@ -64,7 +72,7 @@ enum HomeEmptyState: Equatable {
     var action: Action? {
         switch self {
         case .filterMatchesNone: .showAll
-        case .notAnswering, .unconfirmed: .openComputers
+        case .notAnswering, .unconfirmed, .unpaired: .openComputers
         case .connecting, .noFonsos: nil
         }
     }

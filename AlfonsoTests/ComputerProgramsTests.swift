@@ -9,7 +9,7 @@ actor ProgramComputer: ManagementClient {
     enum Answer: Sendable {
         /// The row, as the computer has it once the request has arrived.
         case row
-        case refused(String)
+        case refused(String, reason: String? = nil)
         /// The request arrives and its answer doesn't.
         case lost
         /// The request never arrives.
@@ -81,8 +81,9 @@ actor ProgramComputer: ManagementClient {
         case .row:
             start()
             return ManagementTrackedReply(body: try JSONSerialization.data(withJSONObject: rows[program] ?? [:]), effect: "effect")
-        case .refused(let code):
-            throw ManagementTrackedCallError(effect: "effect", underlying: FedFailure.moduleError(code: code, message: "words"))
+        case .refused(let code, let reason):
+            throw ManagementTrackedCallError(effect: "effect", underlying: FedFailure.moduleError(
+                code: code, message: "words", detail: reason.map { .object(FedJSONObject(["reason": .string($0)])) }))
         case .lost:
             throw ManagementTrackedCallError(effect: "effect", underlying: FedFailure.disconnected)
         case .notSent:
@@ -277,6 +278,17 @@ final class SecondHand {
         await computer.set(["state": "installing"])
         await programs.read()
         #expect(programs.troubles.isEmpty && state == .installing)
+    }
+
+    /// "Busy" is also what a computer answers while it still waits for the person. Only an answer there helps then.
+    @Test(arguments: [("already_asking", true), ("too_many_questions", true), ("in_use", false)])
+    func anEarlierQuestionIsNamed(_ reason: String, isQuestion: Bool) async throws {
+        await programs.read()
+        await computer.answer(with: .refused("busy", reason: reason))
+        await programs.install(.claudeCode)?.value
+        #expect(programs.troubles[.claudeCode] == (isQuestion ? .asksAlready : .refused(code: "busy", message: "words")))
+        let page = ProgramPage(.claudeCode, on: "Studio", .init(row: programs.rows[.claudeCode], trouble: programs.troubles[.claudeCode]))
+        #expect(page.paragraphs.first?.contains("earlier question") == isQuestion && page.buttons.map(\.action) == [.install, .close])
     }
 
     @Test(arguments: ["operator_declined", "operator_presence_unavailable", "operator_confirmation_busy"])

@@ -34,7 +34,6 @@ enum InstalledPlaces {
         "avatar failures": "Alfonso/avatar-render-failures.json",
         "voice recordings": "VoiceRecordings",
         "secret approvals": "SecretApprovalJournal",
-        "manifest bindings": "ManifestBindingJournal",
         "room actions": "RoomActions/pending.json",
         "review drafts": "reviews/drafts.json",
         "review reads": "reviews/reads.json",
@@ -109,7 +108,6 @@ struct AppStoresPlacesTests {
             "avatar failures": try hiddenURL("fileURL", of: AvatarRenderDiagnosticLog.shared),
             "voice recordings": VoiceRecordingStore.shared.directory,
             "secret approvals": SecretApprovalJournal.device.folder,
-            "manifest bindings": ManifestBindingJournal.device.folder,
             "room actions": RoomLifecycleActions.defaultURL,
             "review drafts": ReviewDraftStore.defaultURL,
             "review reads": ReviewReadStore.defaultURL,
@@ -205,11 +203,6 @@ struct InstalledNamesTests {
 
     @Test func readingSettingsKeepTheirKeys() async throws {
         #expect(try await keys { FleetFilterStore(defaults: $0).save(FleetFilter(labels: ["a"])) } == ["home.dock-filter"])
-        #expect(try await keys {
-            // An actor keeps them from here on. Any thread may use UserDefaults.
-            nonisolated(unsafe) let defaults = $0
-            await MessageDedupeEvidence(defaults: defaults).note(receiptShowsRepeats: true, session: "a", computer: "b")
-        } == ["messageDedupeEvidenceByComputer"])
         #expect(try await keys {
             let choice = AgentHistoryPreferences(defaults: $0)
             choice.tab = .timeline

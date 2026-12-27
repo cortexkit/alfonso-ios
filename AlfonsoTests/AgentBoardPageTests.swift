@@ -383,7 +383,7 @@ final class BoardUITestComputer: ManagementClient {
         window.makeKeyAndVisible()
         page.view.frame = window.bounds
         window.layoutIfNeeded()
-        try #require(await WatchTestSupport.eventually { page.preparationSettled && !page.rowIDs.isEmpty })
+        try #require(await WatchTestSupport.eventually(seconds: 45) { page.preparationSettled && !page.rowIDs.isEmpty })
         page.collectionView.layoutIfNeeded()
         return window
     }

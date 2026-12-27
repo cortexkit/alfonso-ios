@@ -7,7 +7,7 @@ import UIKit
 
 private enum NotDeliveredSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/phone-reader-send-not-delivered-v1")
+        .appendingPathComponent("Fixtures/phone-reader-send-not-delivered-v2")
 
     static func data(_ name: String) throws -> Data {
         try Data(contentsOf: folder.appendingPathComponent(name))
@@ -204,8 +204,8 @@ struct SendNotDeliveredTests: AsyncPredicateTestWaits {
 
     @Test func producerFilesMatchPinnedManifest() throws {
         let manifest = try NotDeliveredSamples.data("SHA256SUMS")
-        #expect(NotDeliveredSamples.digest(manifest) == "530c49aa3a6365d1d698c2157232120e1074f93c47d1e7efc2ea3fbef0bffefb")
-        #expect(NotDeliveredSamples.digest(try NotDeliveredSamples.data("README.md")) == "54f9847aec1c4d8b739e0532383870e27745d8613c3630bcf0f36dd13b900687")
+        #expect(NotDeliveredSamples.digest(manifest) == "58ee727524a05bf7575a2050fa79b2c3ad5df105a2bd708c2ccd763a3b289a7c")
+        #expect(NotDeliveredSamples.digest(try NotDeliveredSamples.data("README.md")) == "e115d3085893e66526b4c3f6d362f715729f02678f308d3e63591906c55f4760")
         let lines = String(decoding: manifest, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 4)
         for line in lines {

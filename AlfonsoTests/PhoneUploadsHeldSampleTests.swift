@@ -72,19 +72,16 @@ struct PhoneUploadsHeldSampleTests {
         #expect(queued.presentation(for: id, agentName: "Broca", storedIDs: [], retried: []) == .sending)
     }
 
-    @Test func repeatedReceiptIsDeliveredAndConfirmsDedupeForTheConversation() async throws {
+    @Test func repeatedHeldUploadReceiptIsDelivered() async throws {
         let replay = try HeldUploadSamples.fixture("06-send-repeat")
         let request = try HeldUploadSamples.params("06-send-repeat")
         let host = HeldUploadHost([replay])
-        let evidence = MessageDedupeEvidenceTests.fresh()
         let session = try #require(request["session"] as? String)
-        #expect(!(await evidence.confirms(session: session, computer: host.computerID)))
         let outcome = try await occipitalTestSender(host).enqueueUserMessage(
             session: session, text: #require(request["text"] as? String),
-            clientMessageID: #require(request["clientMessageId"] as? String), dedupeEvidence: evidence,
+            clientMessageID: #require(request["clientMessageId"] as? String),
             harness: #require(request["harness"] as? String))
         #expect(outcome == .delivered)
-        #expect(await evidence.confirms(session: session, computer: host.computerID))
     }
 
     @Test func unsentMediaOffersSendAgainButAQueuedReceiptWithoutAHoldShowsNothing() throws {
@@ -129,11 +126,10 @@ struct PhoneUploadsHeldSampleTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let journal = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
         let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let evidence = MessageDedupeEvidenceTests.fresh()
         let sender = HeldUploadSender(upload: .init(client: host, store: journal,
-            photoStore: .init(directory: root.appendingPathComponent("Photos")), sentStore: store, dedupeEvidence: evidence),
+            photoStore: .init(directory: root.appendingPathComponent("Photos")), sentStore: store),
             session: session, harness: harness)
-        let outbox = MessageOutbox(uploadStore: journal, dedupeEvidence: evidence)
+        let outbox = MessageOutbox(uploadStore: journal)
         defer { outbox.stop() }
         var record = SentMessage(id: id, text: text)
         record.attachments = files.map { SentAttachment($0) }

@@ -293,7 +293,7 @@ structs! {
     VaultFirst { vault }
     Permission { issuer, decision, rows, computers, replaces, records, request }
     Record { grant_id, fleet, issued_at_ms, deliver_until_ms, ends_at_ms }
-    Row { holder, subject, resource, abilities, methods }
+    Row { holder, subject, resource, abilities, signs_in, methods }
     Automation { flow_id, install_id, version, code_hash, computer }
     PermissionLine { text, leaves_out }
     Subject { kind, name, destination }
@@ -329,7 +329,7 @@ structs! {
     InstallRequest { id, wants, goes_to, methods, lasts, ends_at_ms }
     SecretUse { requests }
     Request { id, says, only_no }
-    Use { wants, asks, workers, vault, asked_from, lengths, ends_at_ms }
+    Use { wants, signs_in, asks, workers, vault, asked_from, lengths, ends_at_ms }
     Vault { id, name }
     Asker { fonso, part, chat_owner, chat, chat_epoch }
     VaultAccess { request_id, vault, who, change, change_digest, made_at_ms, ends_at_ms }

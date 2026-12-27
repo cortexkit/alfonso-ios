@@ -89,7 +89,7 @@ final class MissingProgramWatch {
 
     private static func stand(of program: HarnessProgram, _ watch: ProgramWatch, _ programs: ComputerPrograms) -> MissingProgram.Stand {
         if programs.isSending(program) { return .installing }
-        guard let state = watch.state, programs.offersInstalling == true else { return .asRefused }
+        guard let state = watch.state, programs.offersInstalling == true, programs.rows[program]?.isSwitchedOff != true else { return .asRefused }
         return switch state {
         case .installing: .installing
         case .ready: .ready

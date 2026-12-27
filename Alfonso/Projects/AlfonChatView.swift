@@ -515,9 +515,10 @@ final class AlfonChatViewController: UIViewController {
     /// while still explaining the materially slower 1–2 second relay path. This is
     /// the same reveal-only-after-an-overrun rule used for transient turn activity.
     static let freshnessRevealDelay = Duration.milliseconds(400)
-    /// Shows that the chat's program is away while the chat stays open. Many
-    /// restarts are over before that, and nobody has to hear of them.
-    lazy var programAway = ConversationFreshnessOverrun(
+    /// Shows why nothing new comes, such as a stopped program, while the chat
+    /// stays open. Many restarts are over before that, and nobody has to hear
+    /// of them.
+    lazy var troubleLasts = ConversationFreshnessOverrun(
         delay: .seconds(10), onVisibilityChange: { [weak self] isVisible in
             if isVisible { self?.refreshScreen() } // and the list's own change redraws once it's back
         })

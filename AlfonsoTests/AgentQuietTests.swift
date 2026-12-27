@@ -230,8 +230,9 @@ struct AgentQuietTests {
         #expect((morning?.params(agentID: "ALF")["scope"] as? [String: String]) == ["kind": "agent_move", "agent_id": "ALF"])
     }
 
-    @Test(arguments: [false, true])
-    func typedMessageWaitsForWakeThenSendsEvenIfWakeIsRefused(_ refuse: Bool) async throws {
+    /// With words, and as a photo alone.
+    @Test(arguments: ["Hello ALF", ""], [false, true])
+    func aMessageWaitsForWakeThenSendsEvenIfWakeIsRefused(_ text: String, _ refuse: Bool) async throws {
         let wake = try FedManagementClient.decodeReply(body: Self.vector("person-clear"), method: FedOperation.dndClear.rawValue)
         let error = try Self.refusal(["code": "operator_required", "message": "Never put this in the interface"])
         let client = QuietTestClient(tracked: refuse ? .failure(error) : .success(wake))
@@ -246,16 +247,17 @@ struct AgentQuietTests {
         let sender = QuietTestSender(source: source)
         let outbox = MessageOutbox()
         defer { outbox.stop() }
-        outbox.wakeBeforeTypedSend = { id in
-            #expect(id == row.id)
+        outbox.wakeBeforeSend = { id, written in
+            #expect(id == row.id && written == nil)
             await source.wakeBeforeSending()
         }
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SentMessageStore(directory: directory)
-        let message = SentMessage(text: "Hello ALF")
+        let message = SentMessage(text: text)
+        let photos = text.isEmpty ? [MessageAttachment(mime: "image/png", filename: "image.png", data: Data([1]))] : []
         await store.append(message, forSession: "chat")
-        outbox.enqueue(record: message, session: "chat", computer: nil, attachments: [], sender: sender,
+        outbox.enqueue(record: message, session: "chat", computer: nil, attachments: photos, sender: sender,
                        store: store, route: .occipital, agentID: row.id)
         try #require(await WatchTestSupport.eventually { gate.waiting })
         #expect(await sender.sent == [])
@@ -263,10 +265,43 @@ struct AgentQuietTests {
         gate.reply()
         try #require(await WatchTestSupport.eventually { await sender.sent.count == 1 })
         #expect(await client.operations == [.dndClear])
-        #expect(await sender.sent == ["Hello ALF"])
+        #expect(await sender.sent == [text])
         #expect(await sender.sleepWhenSent == (refuse ? .person(nil) : nil))
         #expect(source.quietNotices[.sleep] == (refuse ? "This phone doesn't have permission to change this." : nil))
         #expect(source.quietNotices[.doNotDisturb] == nil)
+    }
+
+    /// A phone without a network at 21:00 sends its message at 23:00. A Sleep from 22:00 goes on; one that was there when the
+    /// person wrote ends.
+    @Test(arguments: [(-3600.0, false), (3600.0, true)])
+    func aMessageThatWaitedEndsOnlyAnOlderSleep(_ writtenAfterTheSleep: TimeInterval, _ wakes: Bool) async throws {
+        let asleep = try Self.fleetRow("person-hold")
+        var awake = asleep
+        awake.quietLayers = []
+        let source = AgentPageSource(row: awake, client: QuietTestClient(), computerName: nil)
+        var ended = 0
+        source.writeQuiet = { _ in ended += 1; return [] }
+        #expect(source.fellAsleepAt == nil)
+        source.update(row: asleep, needsYou: nil, creature: nil)
+        let began = try #require(source.fellAsleepAt)
+
+        await source.wakeBeforeSending(messageFrom: began.addingTimeInterval(writtenAfterTheSleep))
+        #expect(ended == (wakes ? 1 : 0))
+        if !wakes {
+            // A message that goes out right away always wakes the Fonso.
+            await source.wakeBeforeSending()
+            #expect(ended == 1)
+        }
+        #expect(source.fellAsleepAt == nil, "a Fonso that's awake has no Sleep to compare with")
+    }
+
+    /// Nobody knows how old a Sleep is that was there first, so the person's message ends it.
+    @Test func aSleepThatWasThereFromTheStartEnds() async throws {
+        let source = AgentPageSource(row: try Self.fleetRow("person-hold"), client: QuietTestClient(), computerName: nil)
+        var ended = 0
+        source.writeQuiet = { _ in ended += 1; return [] }
+        await source.wakeBeforeSending(messageFrom: .distantPast)
+        #expect(ended == 1)
     }
 
     static func fixture(_ path: String) throws -> Data {

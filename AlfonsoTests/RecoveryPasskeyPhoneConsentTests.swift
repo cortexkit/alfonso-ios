@@ -70,12 +70,13 @@ struct RecoveryPasskeyPhoneConsentTests {
     func recoveryAnswersPreserveDeviceFeaturesAndOnlyRequestedPresence(_ needsPresence: Bool) async throws {
         // The recordings name just this card's feature. A device advertises
         // the others too, even though the simulator cannot use them.
-        let device = ["option-group", "served-time", "secret-use-approval", "manifest-binding-approval", "config-plan", "config-plan-files",
+        let device = ["option-group", "served-time", "secret-use-approval", "config-plan", "config-plan-files",
                       "flow-install-grants",
                       "secret-use-envelope",
                       "sandbox-escape-approval", "sandbox-escape-always", "vault-access-approval", "vault-recovery-passkey",
                       "flow-install-entry-statements", "flow-install-fleet-statements",
                       "grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch", "grant-card-alternatives",
+                      "secret-hour", "secret-sign-in",
                       "option-presence", "option-grant"]
         #expect(CingulateClientFeatures.device == device)
         #if !targetEnvironment(simulator)

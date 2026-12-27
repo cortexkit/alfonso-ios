@@ -373,7 +373,7 @@ extension CatalogKeyClientTests {
         }
     }
 
-    @Test func theOnlySuccessfulReplyHasAnOpaqueIDAndLowercaseHexIncarnation() async throws {
+    @Test func aSuccessfulReplyHasAnOpaqueIDAndLowercaseHexIncarnation() async throws {
         let prepared = try LocalVault().prepare()
         let id = " \tNot/A Provider ☃️\n "
         let incarnation = "abcdef0123456789abcdef0123456789"
@@ -385,6 +385,11 @@ extension CatalogKeyClientTests {
         #expect(opaqueID.utf8.elementsEqual(id.utf8))
         #expect(await transport.calls == [.write(method: "key.deposit", keys: Self.depositKeys)])
 
+        // A later vault adds what it has to say about the saved key.
+        let more = try JSONSerialization.data(withJSONObject: valid.merging(["media_dropped": true]) { _, added in added })
+        #expect(await CatalogKeyClient(management: KeyDepositScript(write: .success(more))).deposit(prepared, dispatchAllowed: { true })
+            == .saved(id: id))
+
         let invalidIncarnations: [Any] = [
             "<incarnation>", String(repeating: "0", count: 31), String(repeating: "0", count: 33),
             String(repeating: "é", count: 16), String(repeating: "A", count: 32), String(repeating: "g", count: 32), NSNull(), 1,
@@ -392,7 +397,6 @@ extension CatalogKeyClientTests {
         let invalid: [Any] = [
             [], ["result": valid], ["id": id], ["incarnation": incarnation],
             ["id": "", "incarnation": incarnation], ["id": 1, "incarnation": incarnation],
-            valid.merging(["other_field": true]) { _, added in added },
             valid.merging(["error": ["code": "exists"]]) { _, added in added },
         ] + invalidIncarnations.map { ["id": id, "incarnation": $0] as Object }
         for value in invalid {

@@ -24,7 +24,7 @@ struct SimpleCallHandOffTests {
 
     @Test func aRecordedHandOffSaysWhatWasSaid() async throws {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-draft-6/every-kind.json")
+            .appendingPathComponent("Fixtures/chat-list-draft-11/every-kind.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         let entry = try #require((recording["entries"] as? [[String: Any]])?.first { $0["kind"] as? String == "handOff" })
         checkNote(try #require(await rows([ChatListSample(entry)]).first), text: recordedLine)

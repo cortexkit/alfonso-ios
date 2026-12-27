@@ -230,6 +230,7 @@ struct TransientPreviewScreenTests: AsyncPredicateTestWaits {
         #expect(await page.client.dispatchChecks == 0)
         #expect(current.accessibilityActivate())
         try #require(await eventually { page.store.localState(id: page.record.id) == .settling })
+        try #require(await WatchTestSupport.eventually { await !page.client.sent(.consentAnswer).isEmpty })
         let answers = try await page.client.sent(.consentAnswer).map(json)
         try #require(answers.count == 1)
         #expect(answers[0]["choiceId"] as? String == "approve")

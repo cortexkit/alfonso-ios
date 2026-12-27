@@ -606,21 +606,6 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
 
     // MARK: Unreadable detail reads
 
-    @Test func aRepositoryApprovalWaitingForTheAnswerSlotAlsoNeedsAReadableCard() async throws {
-        let computer = GatedCardComputer(cards: [try ManifestCardSamples.body("phone-get")])
-        let store = ElicitationStore(clients: [computer], now: { ManifestCardSamples.now })
-        try #require(await store.refresh())
-        let shown = try #require(store.pending.first)
-        let hash = try #require(shown.manifestBinding?.statementSHA256)
-        try #require(store.currentManifestRecord(shown, hash: hash) != nil)
-        await computer.queueGet(.bytes(Data("{}".utf8)))
-        _ = await store.loadRecord(id: shown.id)
-        try #require(store.isAwaitingFreshCard(shown.id))
-        #expect(store.currentManifestRecord(shown, hash: hash) == nil)
-        #expect(store.currentManifestRecord(shown, hash: hash, answering: true) == nil)
-        #expect(await computer.answers.isEmpty)
-    }
-
     @Test(arguments: ["not JSON", "an object without an id", "another card"])
     func anUnreadableDetailHoldsTheCardUntilAFreshRead(_ reply: String) async throws {
         let computer = GatedCardComputer(cards: [Self.card()])

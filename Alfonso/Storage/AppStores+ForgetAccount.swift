@@ -39,7 +39,6 @@ extension AppStores {
         await sentMessages.forgetAll()
         await sentPhotos.clear()
         secretApprovals.forgetAll()
-        manifestBindings.forgetAll()
         accountDeletion.forgetDeletedAccount()
         await attachmentRefusals.forgetAll()
         await pushWakes.forgetAll()

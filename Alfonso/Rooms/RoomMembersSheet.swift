@@ -43,6 +43,11 @@ final class RoomMembersSheet: UIViewController {
         navigation.didMove(toParent: self)
     }
 
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if isBeingDismissed { model.forgetMemberNews() }
+    }
+
     func open(_ route: Route, animated: Bool = true) {
         switch route {
         case .members: navigation.popToRootViewController(animated: animated)
@@ -67,7 +72,7 @@ final class RoomMembersSheet: UIViewController {
     /// Whether `row` offers Remove; see `offersRemove(canRemove:takesMembers:isRemoving:removable:)`.
     static func offersRemove(_ row: RoomsViewModel.MemberRow, model: RoomsViewModel) -> Bool {
         offersRemove(canRemove: model.canRemove, takesMembers: model.takesMembers,
-                     isRemoving: model.isRemoving, removable: row.removableName != nil)
+                     isRemoving: model.isRemoving, removable: row.removableName != nil && row.removalStatus == nil)
     }
 
     /// A member offers Remove when the computer serves removal to this
@@ -165,7 +170,8 @@ private final class RoomMembersController: UIViewController {
         withObservationTracking { render() } onChange: { [weak self] in Task { @MainActor in self?.observe() } }
     }
 
-    func showNotice(_ text: String) {
+    /// Nil when a row of the list says it instead.
+    func showNotice(_ text: String?) {
         notice = text
         failure = nil
         render()
@@ -184,7 +190,9 @@ private final class RoomMembersController: UIViewController {
         let state = lifecycle.state
         var items: [RoomsCollection<Row>.Item] = []
         func add(_ id: String, _ row: Row) { items.append(.init(id: id, row: row)) }
-        if let line = failure ?? notice { add("notice", .line(line, footnote: true)) }
+        // What a read of the room showed is newer than this page's own line,
+        // which each new action replaces.
+        if let line = model.memberNews ?? failure ?? notice { add("notice", .line(line, footnote: true)) }
         for row in model.invitingMembers {
             add("inviting-\(row.id)", .member(.init(id: row.id, author: row.author, detail: nil, canRemove: false, invitingStatus: row.status)))
         }
@@ -193,7 +201,8 @@ private final class RoomMembersController: UIViewController {
         if members.isEmpty { add("empty", .empty) }
         for row in members {
             let canRemove = RoomMembersSheet.offersRemove(row, model: model)
-            add("member-\(row.id)", .member(.init(id: row.id, author: row.author, detail: RoomMembersSheet.detail(row), canRemove: canRemove)))
+            add("member-\(row.id)", .member(.init(id: row.id, author: row.author, detail: RoomMembersSheet.detail(row), canRemove: canRemove,
+                                                   invitingStatus: row.removalStatus)))
         }
         for action in model.pendingRoomActions where action.kind == .leave || action.kind == .adjourn {
             add("pending-\(action.sendId)", .pending(RoomLifecycleWording.pending(action), action.kind,
@@ -258,6 +267,7 @@ private final class RoomMembersController: UIViewController {
                 guard let outcome = await model.remove(row) else { return }
                 switch outcome {
                 case let .removed(text): notice = text; failure = nil
+                case .onItsWay: notice = nil; failure = nil
                 case let .failed(text): failure = text
                 }
                 render()
@@ -309,7 +319,7 @@ private final class RoomMembersBarControl: UIButton {
 
 final class RoomAddMemberList: UIViewController {
     private let model: RoomsViewModel
-    private let onAdded: (String) -> Void
+    private let onAdded: (String?) -> Void
     private var search: String
     private var failure: String?
     private var candidates: [RoomsViewModel.InviteCandidate] = []
@@ -323,6 +333,7 @@ final class RoomAddMemberList: UIViewController {
 
     private struct HeaderState: Equatable {
         struct Invite: Equatable {
+            let agentID: String
             let name: String
             let busy: Bool
         }
@@ -333,7 +344,7 @@ final class RoomAddMemberList: UIViewController {
         let category: UIContentSizeCategory
     }
 
-    init(model: RoomsViewModel, search: String = "", failure: String? = nil, onAdded: @escaping (String) -> Void) {
+    init(model: RoomsViewModel, search: String = "", failure: String? = nil, onAdded: @escaping (String?) -> Void) {
         self.model = model
         self.search = search
         self.failure = failure
@@ -362,7 +373,7 @@ final class RoomAddMemberList: UIViewController {
 
     private func render() {
         candidates = model.inviteCandidates
-        let pending = model.unansweredInvites.map { HeaderState.Invite(name: $0.name, busy: model.isInviting($0.name)) }
+        let pending = model.unansweredInvites.map { HeaderState.Invite(agentID: $0.agentID, name: $0.name, busy: model.isInviting($0.agentID)) }
         let busy = model.isInviting
         if (navigationItem.rightBarButtonItem != nil) != busy {
             if busy { spinner.startAnimating(); navigationItem.rightBarButtonItem = UIBarButtonItem(customView: spinner) }
@@ -387,7 +398,7 @@ final class RoomAddMemberList: UIViewController {
         for pending in state.pending {
             let text = RoomLifecycleWording.pending(.init(kind: .invite, agent: pending.name))
             let content = RoomPendingActionView(text: text, title: "Try again", enabled: !pending.busy) { [weak self] in
-                guard let self, let candidate = model.unansweredInvites.first(where: { $0.name == pending.name }) else { return }
+                guard let self, let candidate = model.unansweredInvites.first(where: { $0.agentID == pending.agentID }) else { return }
                 add(candidate)
             }
             let size = content.size(width: state.width - 32, category: state.category)
@@ -435,6 +446,7 @@ final class RoomAddMemberList: UIViewController {
             guard let outcome = await model.invite(candidate) else { return }
             switch outcome {
             case let .added(text): onAdded(text)
+            case .onItsWay: onAdded(nil)
             case let .failed(text): failure = text; render()
             }
         }

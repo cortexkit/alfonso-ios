@@ -84,7 +84,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/cortexkit/occipital.git",
       "state" : {
-        "revision" : "7264beff7c91718020af90b4c3b1b84b1a73dc7f"
+        "revision" : "0f56ee9775508c56d236fc84625e80d07f793320"
       }
     },
     {

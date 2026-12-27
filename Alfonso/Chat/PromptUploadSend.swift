@@ -7,7 +7,6 @@ struct PromptUploadSend {
     var store: ChatUploadStore = .shared
     var photoStore: SentPhotoStore = .shared
     var sentStore: SentMessageStore = .shared
-    var dedupeEvidence: MessageDedupeEvidence = .shared
     var now: @Sendable () -> Date = { Date() }
 
     func send(session: String, harness: String, text: String, attachments: [MessageAttachment], messageID: String) async throws -> EnqueueMessageOutcome {
@@ -80,6 +79,7 @@ struct PromptUploadSend {
             var params: [String: any Sendable] = ["session": session, "harness": harness,
                 "text": ChatUpload.messageText(text, uploadedPaths: paths), "clientMessageId": state.id, "mode": "steer"]
             if !parts.isEmpty { params["parts"] = parts }
+            if let age = MessageAge.milliseconds { params["ageMs"] = age }
             let raw: [String: Any]
             do {
                 let reply = try await client.callJSON(method: FedOperation.sessionEnqueueUserMessage.rawValue, params: params)
@@ -99,12 +99,7 @@ struct PromptUploadSend {
                 catch { throw UndispatchedCallError(error) }
                 continue
             }
-            let outcome = EnqueueMessageOutcome(reply: raw)
-            if outcome == .delivered {
-                await dedupeEvidence.note(receiptShowsRepeats: MessageDedupeEvidence.showsRepeats(raw), session: session,
-                                          computer: client.computerID, route: .occipital)
-            }
-            return outcome
+            return EnqueueMessageOutcome(reply: raw)
         }
         // Every refused request has already advanced its durable identity. Yield
         // to the outbox rather than spin if uploads keep expiring at admission.

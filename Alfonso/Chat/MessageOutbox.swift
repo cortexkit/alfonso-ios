@@ -12,9 +12,8 @@ import UIKit
 /// the app next starts. Each conversation's messages go out one at a time, in
 /// the order they were sent.
 ///
-/// Every attempt carries the message's record id as `clientMessageId`. A
-/// computer that keeps these ids answers a repeated message with its first
-/// receipt instead of delivering it again.
+/// Every attempt carries a stable `clientMessageId`. Chat Views answers a
+/// repeated message with its first receipt instead of delivering it again.
 ///
 /// What happens after a failed attempt depends on what the failure shows
 /// (`SendProblem`):
@@ -23,13 +22,14 @@ import UIKit
 ///   app returns to the foreground. Later messages wait behind it.
 /// - The runner refused it for now: it is tried again less often, and for 10
 ///   minutes (`RunnerRefusalWait`). Then it is held until the reader sends it
-///   again or deletes it, and the messages behind it go on.
+///   again or deletes it, and the messages behind it go on. For a locked
+///   vault, a chat on its way back from the backup and a paused reply there
+///   is no such end.
 /// - The computer refused it: it is held, with an alert icon, until the reader
 ///   edits or deletes it. The messages behind it go on.
 /// - The connection dropped mid-send, so the computer may already have it: it
-///   is tried again like a message that never left, if a receipt from the same
-///   conversation has shown that the computer keeps message ids
-///   (`MessageDedupeEvidence`) and the message is younger than
+///   is tried again like a message that never left, if it still uses the
+///   same known route and the message is younger than
 ///   `resendWindow`. Otherwise it is held, with an alert icon, and sent again
 ///   only if the reader asks. It is let go once the conversation shows a turn
 ///   for it, and the messages behind it go on.
@@ -78,6 +78,9 @@ final class MessageOutbox {
         let text: String
         var attachments: [MessageAttachment]
         let createdAt: Date
+        /// When the person wrote it, where that isn't `createdAt`: a share is written before it's taken in here, and "Send again"
+        /// counts as writing it anew.
+        var writtenAt: Date? = nil
         /// The local record store the conversation reads.
         let store: SentMessageStore
         /// The paired computer the message is for (`PairedComputer.id`), or nil
@@ -160,7 +163,6 @@ final class MessageOutbox {
     }
 
     let retryInterval: Duration
-    private let dedupeEvidence: MessageDedupeEvidence
     private let holdsBackgroundTime: Bool
     private let requiresDurableShareHandoff: Bool
     /// Told each time a message stops for good (`SendProblem.isStopped`).
@@ -189,7 +191,10 @@ final class MessageOutbox {
     private var resolveAgent: (@MainActor (String, Bool) async -> AgentDestination?)?
     private var refreshAgentLocation: (@MainActor (String) async -> Void)?
     private var refreshAgentHead: (@MainActor (String) async -> Void)?
-    var wakeBeforeTypedSend: (@MainActor (String) async -> Void)?
+    /// Wakes a sleeping Fonso before anything the person sends it, whether
+    /// typed, a photo alone or something shared from another app.
+    /// Gets the Fonso's id and, for a message that has waited here, when it was written.
+    var wakeBeforeSend: (@MainActor (String, Date?) async -> Void)?
     /// The Fonsos with an open move, to another program or another computer. Nothing is sent to them, and their messages wait as long
     /// as the move does.
     private var movingAgents: Set<String> = []
@@ -232,6 +237,8 @@ final class MessageOutbox {
     }
 
     private var refusalWaits: [Lane: RefusalWait] = [:]
+    /// The model each conversation's next message uses, as last seen.
+    private var nextModels: [String: SessionNextSendModel] = [:]
     /// Wakes received before a running worker installs its next retry wait.
     private var wakePending: Set<Lane> = []
     private var alertTimers: [String: Task<Void, Never>] = [:]
@@ -258,7 +265,6 @@ final class MessageOutbox {
         persistence: OutboxPersistence? = nil,
         sharePhotoRoot: URL? = ShareFolder.root(),
         uploadStore: ChatUploadStore = .shared,
-        dedupeEvidence: MessageDedupeEvidence = .shared,
         holdsBackgroundTime: Bool = false,
         requiresDurableShareHandoff: Bool = false,
         messageStopped: @escaping @MainActor (StoppedMessageAlerts.Chat) -> Void = { _ in },
@@ -269,7 +275,6 @@ final class MessageOutbox {
         self.persistence = persistence
         self.sharePhotoRoot = sharePhotoRoot
         self.uploadStore = uploadStore
-        self.dedupeEvidence = dedupeEvidence
         self.holdsBackgroundTime = holdsBackgroundTime
         self.requiresDurableShareHandoff = requiresDurableShareHandoff
         self.messageStopped = messageStopped
@@ -323,6 +328,18 @@ final class MessageOutbox {
                 startWorker(session, wake: true)
                 endRefusalWaitIfMoved(id, agentID: agentID, in: session)
             }
+        }
+    }
+
+    /// A time that a refusal named belongs to the model it was given for, such
+    /// as the reset of that model's usage limit. With another model the message
+    /// is tried at once, and its tries get a new end.
+    func nextModel(is model: SessionNextSendModel, in session: String) {
+        let previous = nextModels.updateValue(model, forKey: session)
+        guard let previous, (previous.provider, previous.model) != (model.provider, model.model) else { return }
+        for wait in refusalWaits.values where wait.namesTime && entries[wait.recordID]?.session == session {
+            entries[wait.recordID]?.refusalWait = nil
+            wait.task.cancel()
         }
     }
 
@@ -660,6 +677,7 @@ final class MessageOutbox {
             recordID: record.id, session: session, text: record.text,
             attachments: attachments, createdAt: now(), store: store, computer: computer,
             agentID: agentID)
+        entry.writtenAt = record.sentAt
         entry.position = allocatePosition()
         entry.importedShare = true
         if waitsForMove, agentID != nil {
@@ -801,6 +819,7 @@ final class MessageOutbox {
         workers = [:]
         retryWaits = [:]
         refusalWaits = [:]
+        nextModels = [:]
         alertTimers = [:]
         accountWaits = [:]
         recordMoves = [:]
@@ -1001,10 +1020,11 @@ final class MessageOutbox {
                 continue
             }
             let background = BackgroundWork.begin(if: holdsBackgroundTime)
-            if let wakeBeforeTypedSend, let agentID = current.agentID, !current.importedShare,
-               !current.text.isEmpty, !current.mayHaveArrived, !current.attemptedQuietWake {
+            if let wakeBeforeSend, let agentID = current.agentID, !current.mayHaveArrived,
+               !current.attemptedQuietWake {
                 entries[id]?.attemptedQuietWake = true
-                await wakeBeforeTypedSend(agentID)
+                let written = current.writtenAt ?? current.createdAt
+                await wakeBeforeSend(agentID, MessageAge.waited(since: written, until: now()) == nil ? nil : written)
                 guard let latest = entries[id], latest.phase == .sending, latest.route == resolved.route,
                       !withdrawing.contains(id), !Task.isCancelled, !accountDeleted() else {
                     progress.close()
@@ -1018,7 +1038,11 @@ final class MessageOutbox {
                     progressReporter(for: progress, recordID: id, session: session)
                 ) {
                     try await ChatUpload.$placementRetry.withValue(current.placementRetry) {
-                        try await resolved.sender.send(current.text, current.attachments, clientMessageID: attemptID(for: current))
+                        try await MessageAge.$milliseconds.withValue(
+                            MessageAge.waited(since: current.writtenAt ?? current.createdAt, until: now())
+                        ) {
+                            try await resolved.sender.send(current.text, current.attachments, clientMessageID: attemptID(for: current))
+                        }
                     }
                 })
             } catch {
@@ -1152,7 +1176,7 @@ final class MessageOutbox {
     /// send it again under the same id.
     private func endTriesIfDue(_ id: String, in session: String) -> Bool {
         guard let entry = entries[id], !entry.mayHaveArrived, let wait = entry.refusalWait, !wait.suspended,
-              now() >= wait.end else { return false }
+              let end = wait.end, now() >= end else { return false }
         hold(id, in: session, with: .triesEnded(wait, since: now(), computerName: computerName(entry.computer)))
         return true
     }
@@ -1201,11 +1225,8 @@ final class MessageOutbox {
                     triesEnd: refusal == nil ? nil : refusalWait?.end, text: tried.text)
             }
         }
-        // Whether a resend is safe is read from `MessageDedupeEvidence`, another
-        // actor, so the read can suspend. It is read before the entry changes,
-        // and the entry is fetched again afterwards, because the reader may
-        // delete the message while the read is waiting.
-        let resendable = found?.kind == .uncertain ? await resendIsSafe(tried) : false
+        // The upload and record stores can suspend. Use the current entry in
+        // case it was accepted, withdrawn, deleted, held or rerouted meanwhile.
         guard var entry = entries[id], !withdrawing.contains(id) else { return }
         guard entry.phase != .held else { return }
         if case .terminalFailure("taken_back", _)? = outcome {
@@ -1269,7 +1290,7 @@ final class MessageOutbox {
         if let dropped = found, dropped.kind == .uncertain {
             entry.mayHaveArrived = true
             entry.refusalWait = nil
-            if resendable, entry.route == entry.lastAttemptRoute {
+            if resendIsSafe(entry) {
                 found = .droppedWhileSending(detail: dropped.detail, since: dropped.since)
             }
         }
@@ -1362,14 +1383,11 @@ final class MessageOutbox {
         }
     }
 
-    /// Whether a message that may have arrived can be sent again without the
-    /// agent getting it twice: a receipt from the same conversation has shown
-    /// that its computer keeps message ids, and the message is younger than
-    /// `resendWindow`, so the computer still keeps this one's.
-    private func resendIsSafe(_ entry: Entry) async -> Bool {
-        guard now().timeIntervalSince(entry.createdAt) < Self.resendWindow,
-              entry.route == entry.lastAttemptRoute else { return false }
-        return await dedupeEvidence.confirms(session: entry.session, computer: entry.computer, route: entry.route)
+    /// Only the original Chat Views route can recognise a repeat, and only
+    /// while it still keeps the message id.
+    private func resendIsSafe(_ entry: Entry) -> Bool {
+        now().timeIntervalSince(entry.createdAt) < Self.resendWindow
+            && entry.route != nil && entry.route == entry.lastAttemptRoute
     }
 
     private func waitForRetry(in lane: Lane) async {
@@ -1700,6 +1718,7 @@ final class MessageOutbox {
     func sendAgain(recordID: String) {
         guard var entry = entries[recordID], allowsSendingAgain(recordID: recordID) else { return }
         entry.phase = .pending
+        entry.writtenAt = now()
         entry.placementRetry = entry.problem?.placementRetry ?? entry.placementRetry
         entry.problem = nil
         entry.followsMove = false
@@ -1856,7 +1875,7 @@ final class MessageOutbox {
              followsMove: entry.followsMove, moveSince: entry.moveSince, recordSession: entry.recordSession,
              previousRecordSessions: Array(entry.previousRecordSessions).sorted(), refusedHolder: entry.refusedHolder,
              refreshedRefusal: entry.refreshedRefusal, importedShare: entry.importedShare,
-             placementRetry: entry.placementRetry, refusalWait: entry.refusalWait)
+             placementRetry: entry.placementRetry, refusalWait: entry.refusalWait, writtenAt: entry.writtenAt)
         return enqueueCheckedDiskWork { [weak self] disk in
             let attachments = await disk.save(stored, attachments: entry.attachments)
             if phase != .withdrawn && phase != .consumed {
@@ -1956,6 +1975,7 @@ final class MessageOutbox {
                  refreshedRefusal: stored.refreshedRefusal ?? false, importedShare: stored.importedShare ?? false)
             entry.placementRetry = stored.placementRetry
             entry.refusalWait = stored.refusalWait
+            entry.writtenAt = stored.writtenAt
             entry.needsMoveHead = entry.inMoveCohort
             if stored.phase == .withdrawn || stored.phase == .consumed {
                 if entry.importedShare { consumedShares.insert(entry.recordID) }
@@ -2016,8 +2036,8 @@ final class MessageOutbox {
                     detail: nil, since: now)
                 persist(entry, as: .held)
             case _ where stored.route == nil && (entry.mayHaveArrived || stored.phase == .dispatching):
-                // A saved receipt proves only its original service could deduplicate the send.
-                // It cannot make a retry through a different service safe.
+                // Without the saved route, the outbox cannot tell whether
+                // Chat Views handled the original attempt.
                 entry.mayHaveArrived = true
                 entry.phase = .held
                 entry.problem = stored.problem?.kind != .waiting ? stored.problem
@@ -2038,7 +2058,7 @@ final class MessageOutbox {
                 // The app closed during a try, which may have reached the computer.
                 entry.mayHaveArrived = true
                 entry.refusalWait = nil
-                if await resendIsSafe(entry) {
+                if resendIsSafe(entry) {
                     entry.phase = .pending
                 } else {
                     entry.phase = .held
@@ -2276,6 +2296,7 @@ actor OutboxPersistence {
         /// Missing on entries written before tries had an end. Their time
         /// counts from the next refusal.
         var refusalWait: RunnerRefusalWait? = nil
+        var writtenAt: Date? = nil
     }
 
     struct Restored: Sendable {
@@ -2533,5 +2554,6 @@ extension OutboxPersistence.Stored {
         importedShare = try values.decodeIfPresent(Bool.self, forKey: .importedShare)
         placementRetry = try values.decodeIfPresent(ChatUpload.PlacementRetry.self, forKey: .placementRetry)
         refusalWait = try values.decodeIfPresent(RunnerRefusalWait.self, forKey: .refusalWait)
+        writtenAt = try values.decodeIfPresent(Date.self, forKey: .writtenAt)
     }
 }

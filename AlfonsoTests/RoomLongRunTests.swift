@@ -46,10 +46,16 @@ struct RoomLongRunTests: RoomTestWaits {
         navigation.pushViewController(screen, animated: true)
         #expect(await eventually { navigation.topViewController === screen && navigation.transitionCoordinator == nil },
                 "setup: the room never finished sliding in")
-        try #require(await eventually {
+        let drawn = await eventually {
             window.layoutIfNeeded()
             return roomInkPixels(in: window) > 400
-        }, "the long-run room never rendered its posts")
+        }
+        if !drawn { UIKitComparison.keepChanged(of: window, area: "rooms", named: "long-run-\(runIsMine ? "mine" : "theirs")") }
+        let rows = try #require(AgentDetailsTestPage.first(UICollectionView.self, in: window))
+        try #require(drawn, """
+            the long-run room never rendered its posts: \(rows.numberOfSections == 0 ? 0 : rows.numberOfItems(inSection: 0)) rows, \
+            \(rows.visibleCells.map { Int($0.frame.minY) }.sorted()) drawn, at \(Int(rows.contentOffset.y)) of \(Int(rows.contentSize.height))
+            """)
 
         let ink = roomInkPixels(in: window)
         #expect(ink > 400, "the room opened on blank space: \(ink) pixels of text between the title and the bar")

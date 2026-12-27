@@ -10,10 +10,10 @@ extension SignedCard.Choice {
     var length: SecretModule.Duration? {
         switch lasts {
         case .once: .once
-        case .hour: .hour
+        case .hour, .hourFromNow: .hour
         case .day: .session
         case .untilRevoked: .permanent
-        case .until, .hourFromNow, .whileInstalled, nil: nil
+        case .until, .whileInstalled, nil: nil
         }
     }
 
@@ -72,7 +72,7 @@ extension PermissionCard {
 
     var secretsExplanation: String {
         let logins = rows.filter { if case .login? = $0.subject.destination { true } else { false } }.count
-        return SecretUseCard.explanation(logins: logins, others: rows.count - logins)
+        return SecretUseCard.explanation(logins: logins, signingIn: rows.filter(\.signsIn).count, others: rows.count - logins)
     }
 
     /// The Fonso that all rows are for. The name is this phone's own, as on a `secret_use` card.

@@ -154,9 +154,12 @@ struct PluginRevokeModelTests {
     }
 
     func switchButton(_ page: ConfigurationPage, _ title: String = "plugin-notion") throws -> UIButton {
+        try #require(drawnSwitch(page, title))
+    }
+
+    private func drawnSwitch(_ page: ConfigurationPage, _ title: String = "plugin-notion") -> UIButton? {
         page.view.layoutIfNeeded()
-        return try #require(ConfigurationModelTests.descendants(page.view).compactMap { $0 as? UIButton }
-            .first { $0.accessibilityLabel == title })
+        return ConfigurationModelTests.descendants(page.view).compactMap { $0 as? UIButton }.first { $0.accessibilityLabel == title }
     }
 
     func revokes(_ host: PluginRevokeHost) async -> [String] {
@@ -181,6 +184,63 @@ struct PluginRevokeModelTests {
         #expect(model.status == "Saved")
         #expect(try switchButton(page).accessibilityValue == "Off")
         #expect(await host.settledLookups == 0)
+    }
+
+    /// One recorded row of Approvals' list that counts on two computers, as the plugin's.
+    private static func sharedRow(_ change: (inout [String: Any]) -> Void = { _ in }) throws -> [String: Any] {
+        let url = SignedSample.fixtures.appendingPathComponent("permissions-fleet-v1/served-list-applied.json")
+        let frame = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let modules = try #require((frame["reply"] as? [String: Any])?["modules"] as? [[String: Any]])
+        let recorded = try #require((modules[0]["grants"] as? [[String: Any]])?.first)
+        var row = try #require(S.plugin("list-two-grants", "permission_before") as? [String: Any])
+        var fleet = try #require(recorded["fleet"] as? [String: Any])
+        change(&fleet)
+        row["fleet"] = fleet
+        return row
+    }
+
+    private static func sharedList() throws -> Data {
+        try list([["package": notion, "state": "granted", "permission_id": handle, "shared": true, "tag": "plugin:notion/v1"]])
+    }
+
+    /// The page says "Turns off on all your computers". Without its reach the request would end the plugin on this one alone.
+    @Test func turnOffEndsASharedPluginOnAllComputers() async throws {
+        let host = PluginRevokeHost(list: try Self.sharedList())
+        let row = try Self.sharedRow(), fleet = try #require(row["fleet"] as? [String: Any])
+        try await host.serveInventory(rows: Self.data([row]))
+        let answer = ["results": [["module": "plexus", "id": Self.handle, "outcome": "revoked"]]]
+        await host.script(revoke: [.body(try Self.data(answer), effect: "revoke", listAfter: try Self.removed())])
+        let model = try await turnOff(host)
+        await model.save()
+        let writes = await host.writes
+        #expect(writes.map(\.method) == [Self.revoke])
+        #expect(writes.first?.body == (try FedJSONObject.snapshot([
+            "scope": "all_computers",
+            "targets": [["module": "plexus", "id": Self.handle, "grant_id": try #require(fleet["grant_id"] as? String),
+                         "row_key": try #require(fleet["row_key"] as? String)] as [String: any Sendable]],
+        ] as [String: any Sendable])))
+        #expect(model.status == "Saved" && model.pluginRemovals.isEmpty && model.pluginErrors.isEmpty)
+    }
+
+    /// Ending it on this computer alone isn't what the person has read, so nothing goes out.
+    @Test(arguments: ["cannot", "unreadable", "unreachable"])
+    func aSharedPluginThatCannotEndEverywhereStaysOn(_ why: String) async throws {
+        let host = PluginRevokeHost(list: try Self.sharedList())
+        switch why {
+        case "cannot": try await host.serveInventory(rows: Self.data([Self.sharedRow { $0["revoke_all"] = false }]))
+        case "unreadable": try await host.serveInventory(rows: Self.data([Self.sharedRow { $0["row_key"] = nil }]))
+        default: break
+        }
+        let model = try await turnOff(host)
+        await model.save()
+        #expect(await host.writes.isEmpty)
+        #expect(model.pluginErrors[Self.notion] == [
+            "cannot": "home-mac can't revoke this on all computers. Revoke it on each computer instead.",
+            "unreadable": "home-mac couldn't tell which permission was meant, so nothing was revoked.",
+            "unreachable": "Couldn't reach home-mac, so nothing was sent.",
+        ][why])
+        #expect(model.pluginRemovals.isEmpty && model.draft.count == 0 && model.status != "Saved")
+        #expect(model.plugins?.first?.state == "granted")
     }
 
     @Test func addedServerShowsTheChosenNameButSendsThePackage() async throws {
@@ -471,6 +531,8 @@ struct PluginRevokeModelTests {
         #expect(model.draft.count == 0)
         #expect(model.status == nil)
         #expect(model.canLeave && model.discardTitle == nil)
+        // The page draws itself anew a moment after the model has changed.
+        try #require(await WatchTestSupport.eventually { drawnSwitch(page)?.isEnabled == false })
         let button = try switchButton(page)
         #expect(button.accessibilityValue == "On" && !button.isEnabled)
         let labels: [String] = ConfigurationModelTests.descendants(page.view).compactMap { ($0 as? UILabel)?.text }
@@ -971,6 +1033,12 @@ actor PluginRevokeHost: ManagementClient {
             if revokePending { row["revoke_pending"] = ["requested_at_ms": 2] }
             rows.append(row)
         }
+        try serveInventory(rows: JSONSerialization.data(withJSONObject: rows))
+    }
+
+    /// `rows` is the JSON of Service Connections' rows.
+    func serveInventory(rows: Data) throws {
+        let rows = try JSONSerialization.jsonObject(with: rows)
         inventory = try JSONSerialization.data(withJSONObject: ["result": [
             "version": "v1", "modules": [["module": "plexus", "status": "ok", "grants": rows]],
         ]])

@@ -145,7 +145,7 @@ enum MentionVerbatimProse {
         ]
         let output = NSMutableAttributedString(string: text, attributes: attributes)
         let bytes = Array(text.utf8)
-        for span in TextReferenceLinks.mentions(in: text).reversed() {
+        for span in TextReferenceLinks.mentions(in: text, names: mentions.namesOfSeveralWords).reversed() {
             guard let item = mentions.item(named: span.target), span.start >= 0, span.end <= bytes.count,
                   let prefix = String(bytes: bytes[..<span.start], encoding: .utf8),
                   let label = String(bytes: bytes[span.start..<span.end], encoding: .utf8)

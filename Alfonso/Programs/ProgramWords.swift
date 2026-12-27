@@ -151,15 +151,36 @@ enum ProgramWords {
         "\(name(program)) couldn’t be \(program == .pi ? "set up" : "installed")" + (computer.map { " on \($0)" } ?? "")
     }
 
-    static func failure(_ reason: ProgramRow.FailureReason, on computer: String) -> String {
-        switch reason {
+    static func failure(_ row: ProgramRow, on computer: String) -> String {
+        switch row.failure {
+        case .downloadFailed where row.connection != nil: noConnection(row.connection!, on: computer)
         case .downloadFailed: "The download didn’t finish. Check \(computer)’s internet connection, then try again."
         case .checksumMismatch: "What arrived isn’t the version CortexKit tested, so it wasn’t installed. Try again."
         case .diskFull: "\(computer)’s disk is full. Make some room, then try again."
+        // Nothing is downloaded for a copy of the person's own. The computer's own words, shown below, say what is wrong with it.
+        case .doesntStart where row.source == "person", .unnamed where row.source == "person": "The copy of \(name(row.program)) on \(computer) can’t be used."
         case .doesntStart: "It was downloaded, but it doesn’t start on \(computer)."
+        case .tookTooLong: "\(name(row.program)) didn’t answer in time on \(computer). Close other programs there, then try again."
         case .unsafePath: recordDamaged(computer)
-        case .other: wentWrong(computer)
+        case .other, .unnamed: wentWrong(computer)
         }
+    }
+
+    /// Something stood between the computer and the publisher. What helps differs for each.
+    private static func noConnection(_ trouble: ProgramRow.ConnectionTrouble, on computer: String) -> String {
+        switch trouble {
+        case .proxyUnreachable: "The proxy of \(computer) doesn’t answer. Check its network or its proxy settings, then try again."
+        case .proxyRefused: "The proxy of \(computer) doesn’t let it download this. Whoever runs that network can allow it."
+        case .proxyWantsSignIn: "The proxy of \(computer) wants a sign-in. Add it to the proxy settings of that computer."
+        case .untrusted: "The connection of \(computer) isn’t trusted. A company network or an antivirus program may be inspecting it."
+        case .expired: "The certificate on the connection has expired. Check the date and time of \(computer)."
+        case .wrongHost: "Something else answered in place of the download. Check the network of \(computer), for example for a sign-in page."
+        }
+    }
+
+    static func isOff(_ program: HarnessProgram, on computer: String) -> String { "\(name(program)) is switched off on \(computer)" }
+    static func switchOn(_ computer: String) -> String {
+        "Switch it on in Alfonso on \(computer), in the settings under Third-Party Harnesses."
     }
 
     static func wentWrong(_ computer: String) -> String { "Something went wrong on \(computer). Try again." }
@@ -239,6 +260,9 @@ extension ProgramPage {
         case .refused(let code, let message)?:
             self = Self.refused(program, computer, code: code, message: message)
             return
+        case .asksAlready?:
+            self = Self.stopped(program, computer, "\(computer) is waiting for your answer to an earlier question. Answer that first, then try again.")
+            return
         case .notSent?:
             self = Self.stopped(program, computer, ProgramWords.notReached(computer))
             return
@@ -266,6 +290,11 @@ extension ProgramPage {
             } else {
                 self = Self.elsewhere(program, computer)
             }
+            return
+        }
+        if row.isSwitchedOff {
+            self = ProgramPage(kind: .cantStart, title: ProgramWords.isOff(program, on: computer),
+                               paragraphs: [ProgramWords.switchOn(computer)], buttons: [Self.close])
             return
         }
         if row.settingsCopyFails {
@@ -330,7 +359,7 @@ extension ProgramPage {
         let canHelp = row.canInstall && row.failure != .unsafePath
         return ProgramPage(
             kind: .failed, title: ProgramWords.couldnt(row.program, on: computer),
-            paragraphs: [ProgramWords.failure(row.failure, on: computer)] + (row.canInstall ? [] : [ProgramWords.cantInstall(row, on: computer)]),
+            paragraphs: [ProgramWords.failure(row, on: computer)] + (row.canInstall ? [] : [ProgramWords.cantInstall(row, on: computer)]),
             served: ProgramWords.served(row.reason, limit: 300), buttons: canHelp ? [again, close] : [close])
     }
 
@@ -352,6 +381,9 @@ extension ProgramPage {
         case "no_list", "not_listed":
             stopped(program, computer, "CortexKit doesn’t have its list of tested versions yet. "
                 + "Check \(computer)’s internet connection, then try again.")
+        // Why the list is no good is in the computer's own sentence, with the date.
+        case "list_expired", "clock_wrong":
+            stopped(program, computer, ProgramWords.served(message, limit: 300) ?? ProgramWords.wentWrong(computer))
         case "busy":
             stopped(program, computer, "\(name) is in use right now. Try again in a moment.")
         case "update_required":
@@ -390,6 +422,10 @@ struct ProgramLine: Equatable {
             words = Self.installing(program, on: namesComputer ? computer : nil, received: nil, total: row.totalBytes,
                                     setsUp: row.isOwnUnused || row.isSettingUp)
             isInstalling = true
+            return
+        }
+        if row.isSwitchedOff {
+            words = "\(ProgramWords.isOff(program, on: computer)). \(ProgramWords.switchOn(computer))"
             return
         }
         if row.settingsCopyFails {

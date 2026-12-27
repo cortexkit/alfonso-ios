@@ -235,26 +235,6 @@ struct ApprovalRoundTests {
         }
     }
 
-    @Test func aColdLaunchDiscardsAnOlderManifestApproval() throws {
-        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("round-manifest-\(UUID())")
-        defer { try? FileManager.default.removeItem(at: folder) }
-        let journal = ManifestBindingJournal(folder: folder)
-        let entry = ManifestBindingJournal.Entry(cardComputerKey: "round-computer", cardID: "el_1",
-            vaultComputerKey: "round-computer", envelope: ConsentFixture.data(["proposal_id": "proposal"]),
-            effect: "effect", approved: true)
-        try journal.save(entry)
-        let relaunched = ElicitationStore(clients: [RoundClient()], manifestBindingJournal: journal)
-        let reopened = try RoundSamples.record("phone-reopened")
-        #expect(relaunched.manifestBindingModel(for: reopened).pending == nil)
-        #expect(journal.entries().isEmpty)
-        var current = entry
-        current.round = 1
-        try journal.save(current)
-        try journal.save(entry)
-        journal.remove(entry)
-        #expect(journal.entries() == [current])
-    }
-
     @Test func lateRoundZeroRetractionIsRefusedAndCannotRemoveRoundOneBanner() throws {
         let harness = AuthenticatedPushHarness()
         let service = harness.service()

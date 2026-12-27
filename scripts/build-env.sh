@@ -6,10 +6,8 @@
 # Interface Builder compiles asset catalogs in actool's own process instead of
 # handing them to a shared ibtoold helper. A helper started from an agent's
 # sandboxed command outlives that command, keeps its sandbox, and breaks later
-# builds on the macOS machine; measured on 23 Oct 2026 (an investigation in the ignored
-# .cortexkit/internal-docs/investigations folder): with this set, no helper
-# was left, and without it two sandboxed ones were, at no measurable build
-# cost. A value the caller already set is left alone.
+# builds on the machine. With this set no helper is left behind, at no
+# measurable build cost. A value the caller already set is left alone.
 export IBToolNeverDeque="${IBToolNeverDeque:-1}"
 
 build_env_top="$(git rev-parse --show-toplevel)"

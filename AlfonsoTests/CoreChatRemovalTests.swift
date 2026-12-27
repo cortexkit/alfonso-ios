@@ -53,7 +53,7 @@ struct CoreChatRemovalTests {
         #expect(restored.message.route == nil)
         #expect(restored.attachments?.map(\.data) == [photo.data])
         let sender = WaitingRemovalSender()
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3600))
+        let outbox = MessageOutbox(retryInterval: .seconds(3600))
         defer { outbox.stop() }
         await outbox.start(persistence: persistence) { _, _ in sender }
         #expect(await WatchTestSupport.eventually { outbox.routeNeeds.contains { $0.waiting } })
@@ -87,7 +87,7 @@ struct CoreChatRemovalTests {
         try legacyRoute("core", id: id, root: root)
         let sender = WaitingRemovalSender()
         await sender.proveRoute()
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        let outbox = MessageOutbox()
         defer { outbox.stop() }
         await outbox.start(persistence: persistence) { _, _ in sender }
         outbox.retryAllNow()
@@ -107,19 +107,6 @@ struct CoreChatRemovalTests {
         let edited = try #require(await outbox.takeForEditing(recordID: id))
         #expect(edited.text == "keep visible")
         #expect(edited.attachments.isEmpty)
-    }
-
-    @Test nonisolated func occipitalEvidenceKeepsItsSavedBytesAndCoreEvidenceIsDropped() async throws {
-        let name = "core-removal-\(UUID().uuidString)"
-        let defaults = try #require(UserDefaults(suiteName: name))
-        defer { UserDefaults(suiteName: name)?.removePersistentDomain(forName: name) }
-        let keptKey = "computer\u{1}s\u{1}occipital"
-        defaults.set([keptKey: 123.0, "computer\u{1}s": 456.0,
-                      "computer\u{1}s\u{1}core": 789.0], forKey: "messageDedupeEvidenceByComputer")
-        let evidence = MessageDedupeEvidence(defaults: defaults)
-        #expect(await evidence.confirms(session: "s", computer: "computer", route: .occipital))
-        #expect(!(await evidence.confirms(session: "s", computer: "computer", route: nil)))
-        #expect(UserDefaults(suiteName: name)?.dictionary(forKey: "messageDedupeEvidenceByComputer") as? [String: Double] == [keptKey: 123])
     }
 
     private func legacyRoute(_ route: String, id: String, root: URL) throws {
@@ -196,7 +183,7 @@ extension CoreChatRemovalTests {
         let root = directory()
         defer { try? FileManager.default.removeItem(at: root) }
         let sender = WaitingRemovalSender(failFirst: true)
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh(), retryInterval: .seconds(3600))
+        let outbox = MessageOutbox(retryInterval: .seconds(3600))
         defer { outbox.stop() }
         let record = SentMessage(text: "keep trying the same unsent message")
         let store = SentMessageStore(directory: root)

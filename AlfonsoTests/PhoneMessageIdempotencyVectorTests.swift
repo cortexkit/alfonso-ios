@@ -55,18 +55,16 @@ struct PhoneMessageIdempotencyVectorTests {
         }
     }
 
-    /// The first acceptance and a repeat both read as delivered. Both have a
-    /// `duplicate` field, which only a computer that keeps message ids sends.
-    /// The same holds for a message with a photo.
-    @Test func bothReceiptsReadAsDeliveredAndConfirmRepeats() async throws {
+    /// Chat Views returns a receipt for both the first acceptance and the
+    /// repeat, even for a message with a photo.
+    @Test func bothChatViewsReceiptsReadAsDelivered() async throws {
         for name in [
             "first-enqueue.json", "repeat.json",
             "attachment-first-enqueue.json", "attachment-repeat.json",
         ] {
             let reply = try servedReply(name)
             #expect(EnqueueMessageOutcome(reply: reply) == .delivered, "\(name) was not delivered")
-            #expect(MessageDedupeEvidence.showsRepeats(reply),
-                    "\(name) did not show that the computer recognises a repeat")
+            #expect((reply as? [String: Any])?["duplicate"] is Bool, "\(name) did not carry duplicate")
         }
     }
 

@@ -360,6 +360,25 @@ struct MentionDisplayTests: RoomTestWaits {
         #expect(MentionDraft.plainText(of: text) == "👩🏽‍💻 Ask @ALF, then @SUBC and @unknown. @all @Robin")
     }
 
+    @Test func aNameOfSeveralWordsIsOneMention() throws {
+        let known = MentionDisplaySnapshot(items: [
+            .init(target: .agent("Tax Help", detail: "", creature: nil), agentID: "agent-tax"),
+            .init(target: .agent("Tax", detail: "", creature: nil), agentID: "agent-short"),
+        ])
+        #expect(known.namesOfSeveralWords == ["Tax Help"])
+        let source = "é Ask @tax help today, and @Tax tomorrow."
+        try MentionDisplay.$snapshot.withValue(known) {
+            let marked = MarkdownAttributedText.inline(source, font: .systemFont(ofSize: 16), lineSpacing: 0, keepingLinks: true, mentions: known)
+            #expect(MentionDraft.chips(in: marked).map(\.name) == ["Tax Help", "Tax"])
+            #expect(MentionDraft.plainText(of: marked) == "é Ask @Tax Help today, and @Tax tomorrow.")
+            let verbatim = MentionVerbatimProse.attributed(source, style: ProseStyle(), mentions: known, deferImages: false)
+            #expect(MentionDraft.chips(in: verbatim).map(\.name) == ["Tax Help", "Tax"])
+        }
+        // Without that Fonso, the same words name the other one.
+        let short = MentionDisplaySnapshot(items: [known.items[1]])
+        #expect(TextReferenceLinks.mentions(in: source, names: short.namesOfSeveralWords).map(\.target) == ["tax", "Tax"])
+    }
+
     @Test func codeLinksAndTablesNeverContainMentionChips() {
         let text = attributed("""
             @ALF `@SUBC` [@ALF](https://example.com)

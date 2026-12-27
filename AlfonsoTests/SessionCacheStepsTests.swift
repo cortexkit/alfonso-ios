@@ -572,6 +572,35 @@ struct SessionCacheStepsTests {
         #expect(store.state == .ready)
     }
 
+    /// Coming back to the page reads only what happened meanwhile, not the
+    /// history and the whole feed again.
+    @Test func aLaterRunGoesOnWhereTheLastOneStopped() async throws {
+        let client = ScriptedFeedClient()
+        client.script(history: [try Self.history()])
+        client.script(feed: [ScriptedFeedClient.Row("c0000110", "msg_1")])
+        let (store, _) = Self.makeStore(client)
+        #expect(await Self.follow(store) { store.steps.count == 4 })
+
+        client.append(feed: [ScriptedFeedClient.Row("c0000111", "msg_2", at: 1_792_880_001_000)])
+        client.allowFeedReads()
+        #expect(await Self.follow(store) { store.steps.count == 5 })
+
+        #expect(store.steps.map(\.stepRef) == Self.historySteps + ["msg_1", "msg_2"])
+        #expect(client.historyReads.count == 1)
+        #expect(client.feedReadCursors == [nil, "c0000110"])
+    }
+
+    /// The panel behind the creature needs one model name, so it asks for one step.
+    @Test func thePanelReadsOneStepForTheModel() async throws {
+        let client = ScriptedFeedClient()
+        client.script(history: [try Self.history()])
+        let panel = CreaturePanelModel(client: client, agentID: "agent_demo", harness: "opencode", session: "ses_demo01",
+                                       runner: { nil }, modelNames: nil)
+        await panel.panelOpened()
+        #expect(panel.lastRun != nil)
+        #expect(client.historyReads.map { $0.object["limit"] as? Int } == [1])
+    }
+
     /// A feed with no row for the session still answers the history, and the
     /// session reads as ready rather than unavailable: it simply has no step in
     /// the feed.

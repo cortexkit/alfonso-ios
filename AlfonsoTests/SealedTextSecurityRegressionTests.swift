@@ -62,28 +62,8 @@ struct SealedTextSecurityRegressionTests {
         }
     }
 
-    @Test func manifestApprovalPausedBeforeUnreadableRereadSendsNothing() async throws {
-        let helper = ManifestBindingCardTests()
-        let security = ManifestBindingSecurityTests()
-        let client = ManifestCardTestClient()
-        await helper.scriptHome(client)
-        let gate = SecretTestGate()
-        await client.vault.hold(.manifestApprove, on: gate)
-        await client.vault.script(.manifestApprove, .body(String(decoding: try ManifestBindingSamples.body("approve.reply"), as: UTF8.self)))
-        await client.vault.script(.consentAnswer, .body(String(decoding: try ManifestCardSamples.body("phone-answer-allow"), as: UTF8.self)))
-        let store = helper.setup(clients: [client])
-        let card = try ManifestCardSamples.record()
-        let task = Task { await store.manifestBindingModel(for: card).allow(card, store: store) }
-        await gate.waitUntilEntered()
-        var raw = try ManifestCardSamples.rawCard(); raw["inputs"] = []
-        try await security.publish(raw, client: client, store: store)
-        await gate.release()
-        await task.value
-        #expect(await client.bodies(.consentAnswer).isEmpty)
-    }
-
     @Test func unreadableSpecializedDeclinesRejectAdvisoryChoiceIDsAndBlockedModels() async throws {
-        for kind in ["manifest_binding", "secret_use", "flow_install", "config_plan"] {
+        for kind in ["secret_use", "flow_install", "config_plan"] {
             for blocked in [false, true] {
                 var wire = try SealedTextSamples.card(live: true)
                 wire["kind"] = kind; wire["inputs"] = []
@@ -96,7 +76,6 @@ struct SealedTextSecurityRegressionTests {
                 if blocked {
                     let approval = SecretUnconfirmedApproval(envelope: Data(), requestIDs: ["test"], duration: .once, effect: "pending")
                     switch kind {
-                    case "manifest_binding": store.manifestBindingModel(for: card).block()
                     case "secret_use": store.secretUseModel(for: card).restore(approval, for: card, items: [], sentTo: 0)
                     case "flow_install":
                         let model = store.flowSecretsModel(for: card)

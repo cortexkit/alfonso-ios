@@ -182,7 +182,7 @@ struct AgentQuietUITests {
             let provider = QuietPageProvider(board: page)
             let home = story.home(provider: provider, current: source.row)
             host.show(home)
-            try #require(await WatchTestSupport.eventually(seconds: 5) {
+            try #require(await WatchTestSupport.eventually {
                 host.window.layoutIfNeeded()
                 return labels(in: page.view).contains(text) && page.preparationSettled
             })

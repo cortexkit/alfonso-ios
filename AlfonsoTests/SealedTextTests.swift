@@ -165,7 +165,7 @@ struct SealedTextTests {
         }
     }
 
-    @Test(arguments: ["secret_use", "manifest_binding", "config_plan", "flow_install", "package", "unknown"])
+    @Test(arguments: ["secret_use", "config_plan", "flow_install", "package", "unknown"])
     func inputsOnOtherKindsCannotGrant(_ kind: String) async throws {
         for inputs in [[], [try SealedTextSamples.input()]] {
             var wire = try SealedTextSamples.card(live: true); wire["kind"] = kind; wire["inputs"] = inputs
@@ -179,7 +179,7 @@ struct SealedTextTests {
             #expect(await client.calls.isEmpty)
             let decline = try #require(record.options.first(where: { $0.effect.isDecline }))
             await store.tap(decline, on: record)
-            let requiresFixedDeclineID = ["manifest_binding", "config_plan"].contains(kind)
+            let requiresFixedDeclineID = kind == "config_plan"
             let calls = await client.calls
             #expect(calls.count == (requiresFixedDeclineID ? 0 : 1))
             if !requiresFixedDeclineID {

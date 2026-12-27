@@ -793,7 +793,7 @@ private extension AttentionListController {
                 card.content.addSubview(BellDrawing.label(detail, font: BellDrawing.meta, color: Ink.inkSoft,
                     frame: CGRect(origin: CGPoint(x: 46, y: 20 + title.height), size: description)))
                 var x: CGFloat = 16
-                let actions: [(String, () -> Void)] = problem.kind == .unconfirmed
+                let actions: [(String, () -> Void)] = problem.kind == .unconfirmed || problem.kind == .unpaired
                     ? [("Open Computers", { [weak self] in self?.model.onOpenComputer?(problem.computerKey) })]
                     : [("Try again", { [weak self] in self?.model.onRetry?() }),
                        ("Hide until it's back", { [weak self] in self?.model.hideUntilBack(problem.computerKey) })]

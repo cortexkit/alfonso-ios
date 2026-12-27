@@ -12,6 +12,7 @@ final class AccountDeletedPage: SettingsMenuSurfacePage {
         static let deleted = Words(title: "This account was deleted.",
                                    detail: "This phone keeps its data. Sign in to start a new account.", button: "Sign in")
         static let removed = Words(title: RemovedPhonePresentation.failureTitle, button: RemovedPhonePresentation.failureButton)
+        static let newPhone = Words(title: "This is a new phone.", button: RemovedPhonePresentation.failureButton)
     }
 
     private let words: Words

@@ -351,7 +351,9 @@ struct SignInRefusal: Error, Equatable, Sendable {
         /// The row is a copy. Carries the member id of the computer that keeps
         /// the sign-in, when the vault sent a well-formed one.
         case homeElsewhere(String?)
-        case rowChanged, notFound, syncConflictUnresolved, syncNotReady
+        case rowChanged, notFound, syncConflictUnresolved
+        /// The change has to reach the person's other computers, and the vault can't send it to them.
+        case syncNotReady(SharingOff?)
         case pairingUnavailable, phoneNotRegistered, phoneNotAttested
         /// The vault answers no phone until somebody switches that on there.
         case phoneAccessOff
@@ -359,11 +361,17 @@ struct SignInRefusal: Error, Equatable, Sendable {
         case other(String)
     }
 
+    /// What somebody has switched off on the vault's computer. Older vaults don't say.
+    enum SharingOff: String, Sendable {
+        case savedKeys = "secrets_sync_off"
+        case signIns = "login_sharing_off"
+    }
+
     let code: Code
 
     init(code: Code) { self.code = code }
 
-    init(code: String, detail: [String: Any]?) {
+    init(code: String, detail: [String: Any]?, reason: String? = nil) {
         self.code = switch code {
         case "approval_declined": .approvalDeclined
         case "approval_unavailable": .approvalUnavailable
@@ -374,7 +382,7 @@ struct SignInRefusal: Error, Equatable, Sendable {
         case "condition_home_owned", "remote_record_home_watch", "credential_id_is_remote": .homeElsewhere(nil)
         case "not_found": .notFound
         case "sync_conflict_unresolved": .syncConflictUnresolved
-        case "sync_not_ready": .syncNotReady
+        case "sync_not_ready": .syncNotReady(reason.flatMap(SharingOff.init(rawValue:)))
         case "pairing_unavailable": .pairingUnavailable
         case "phone_not_registered": .phoneNotRegistered
         case "phone_not_attested": .phoneNotAttested
@@ -391,7 +399,7 @@ struct SignInRefusal: Error, Equatable, Sendable {
     init?(reply data: Data) {
         guard let object = try? SignInsWire.object(data), let error = object["error"] as? [String: Any],
               let code = error["code"] as? String else { return nil }
-        self.init(code: code, detail: error["detail"] as? [String: Any])
+        self.init(code: code, detail: error["detail"] as? [String: Any], reason: error["reason"] as? String)
     }
 
     /// The refusal a failed call carries, when the transport raised it as an

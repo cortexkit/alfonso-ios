@@ -117,7 +117,7 @@ struct HireDecisionLayout {
     }
 
     func retireNote(_ name: String) -> String {
-        "Retiring is permanent. \(name) can’t start new chats, and its name is freed."
+        "Retiring is permanent. \(name)’s chat is closed and can’t be opened again, and its name is freed."
     }
 }
 

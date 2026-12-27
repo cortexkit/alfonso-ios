@@ -157,6 +157,11 @@ import Testing
     @Test func aProgramThatDoesntStartSaysSo() throws {
         let page = ProgramPage(.claudeCode, on: "studio", .init(row: try row("failed", ["reason_code": "doesnt_start", "source": "thalamus"])))
         #expect(page.paragraphs == ["It was downloaded, but it doesn’t start on studio."] && page.served == nil)
+        let own = ProgramPage(.pi, on: "studio", .init(row: try row("failed", [
+            "harness": "pi", "reason_code": "doesnt_start", "source": "person", "reason": "Pi was changed while CortexKit copied it.",
+        ])))
+        #expect(own.paragraphs.first == "The copy of Pi on studio can’t be used."
+                && own.served == "Pi was changed while CortexKit copied it.")
     }
 
     /// Every recorded refusal, by its code. Its own message decides nothing.

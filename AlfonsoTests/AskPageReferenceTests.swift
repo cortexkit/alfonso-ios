@@ -160,6 +160,8 @@ struct AskPageReferenceTests {
             scroll.setContentOffset(CGPoint(x: 0, y: distance), animated: false)
             try await Task.sleep(for: .milliseconds(100))
         }
+        // The system places a text's own element for VoiceOver a moment after the text, on a slow machine later than all of the waits above.
+        try #require(await WatchTestSupport.eventually { UIKitComparison.accessibility(in: window).allSatisfy { $0.frame?.isEmpty == false } })
         let capture = try UIKitComparison.capture(window)
         if state == .loading { await client.releaseGets() }
         let labels = capture.accessibility.compactMap(\.label)
@@ -354,6 +356,42 @@ struct AskPageReferenceTests {
         now = now.addingTimeInterval(61)
         #expect(await WatchTestSupport.eventually { countdown().map { $0 != before } == true })
         #expect(page.viewsReconfigured == reconfigurations)
+    }
+
+    /// A page left open past the deadline says what one opened then says, and
+    /// never counts back up.
+    @Test func theVisibleSilenceClockEndsAtItsDeadline() async throws {
+        let raw = #"{"requestID":"ask_clock_end","question":"Proceed?","askedAt":1000,"defaultDecision":"Wait","silencePolicy":{"waitUntil":4120000190000}}"#
+        let ask = try JSONDecoder().decode(AskRequest.self, from: Data(raw.utf8))
+        let model = AskListViewModel(client: LiveUpdateTestClient(recordJSON: raw))
+        var now = Date(timeIntervalSince1970: 4_120_000_189)
+        var clockReads = 0
+        let page = AskDetailView(model: model, ask: ask, sceneState: .foregroundInactive, now: {
+            clockReads += 1
+            return now
+        }, locale: Locale(identifier: "en_US"))
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let prior = scene.keyWindow
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = page
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil; prior?.makeKey() }
+        window.layoutIfNeeded()
+        func labels() -> [String] { UIKitComparison.accessibility(in: window).compactMap(\.label) }
+        #expect(labels().contains("Auto-proceeds 1 second from now"))
+        let reconfigurations = page.viewsReconfigured
+
+        now = now.addingTimeInterval(121)
+        let passed = "Silence deadline passed — may auto-proceed at any moment."
+        #expect(await WatchTestSupport.eventually { labels().contains(passed) })
+        #expect(!labels().contains(where: { $0.hasPrefix("Auto-proceeds ") }))
+        #expect(page.viewsReconfigured == reconfigurations)
+
+        // The clock ticks each second, so a running one would read the time
+        // again within this wait.
+        let reads = clockReads
+        try await Task.sleep(for: .milliseconds(1_500))
+        #expect(clockReads == reads)
     }
 
     private func assertVisibleControlsHit(in root: UIView, window: UIWindow, name: String) {

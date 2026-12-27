@@ -66,7 +66,7 @@ enum ThingOnTheWay: Hashable, Sendable {
     init?(_ operation: FedOperation) {
         guard operation.isMutation else { return nil }
         switch operation {
-        case .consentAnswer, .presenceAnswer, .secretApprove, .manifestApprove, .accessApprove, .recoveryPasskeySealPhone,
+        case .consentAnswer, .presenceAnswer, .secretApprove, .accessApprove, .recoveryPasskeySealPhone,
              .projectApproveRootConfirmed, .workspaceApproveRootConfirmed: self = .approval
         case .askPersistAnswer: self = .answer
         case .askRequestClarification: self = .question

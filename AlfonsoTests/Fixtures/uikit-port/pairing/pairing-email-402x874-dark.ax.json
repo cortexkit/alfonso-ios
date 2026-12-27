@@ -70,5 +70,41 @@
     "label" : "New to CortexKit? Your first sign-in creates an account.",
     "readingOrder" : 3,
     "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        288.33333333333337
+      ],
+      [
+        111,
+        44.333333333333314
+      ]
+    ],
+    "label" : "Privacy policy",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        127.00000000000001,
+        288.33333333333337
+      ],
+      [
+        66.33333333333336,
+        44.333333333333314
+      ]
+    ],
+    "label" : "Terms",
+    "readingOrder" : 5,
+    "traits" : 1
   }
 ]

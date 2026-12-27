@@ -4,14 +4,14 @@ import UIKit
 @testable import Alfonso
 
 /// Editing and deleting a message that waits while the Fonso works, against
-/// the answers Chat Views recorded (`phone-chat-take-back-v1`).
+/// the answers Chat Views recorded (`phone-chat-take-back-v2`).
 @MainActor
 struct WaitingMessageTests: AsyncPredicateTestWaits {
     private typealias Support = ChatScreenSupport
 
     private nonisolated static func sample(_ name: String) throws -> [String: Any] {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/phone-chat-take-back-v1")
+            .appendingPathComponent("Fixtures/phone-chat-take-back-v2")
         return try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name + ".json"))) as? [String: Any])
     }
 

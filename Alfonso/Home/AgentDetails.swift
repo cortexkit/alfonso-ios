@@ -136,6 +136,8 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
         var limitNanos: Int64? = nil
         var spentNanos: Int64? = nil
         var resetsAtMs: Int64? = nil
+        /// Why the work may not go on, when the limit itself isn't the reason.
+        let reason: String?
 
         // `agent.details` reaches the app verbatim, and the limit keeps the
         // runner's snake_case names.
@@ -143,11 +145,12 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
             case cardId = "card_id", limit
         }
         private enum LimitKeys: String, CodingKey {
-            case scope, period, limitNanos = "limit_nanos", spentNanos = "spent_nanos", resetsAtMs = "resets_at_ms"
+            case scope, period, reason, limitNanos = "limit_nanos", spentNanos = "spent_nanos", resetsAtMs = "resets_at_ms"
         }
 
         init(cardId: String? = nil, scope: String? = nil, period: String? = nil, limitNanos: Int64? = nil,
-             spentNanos: Int64? = nil, resetsAtMs: Int64? = nil) {
+             spentNanos: Int64? = nil, resetsAtMs: Int64? = nil, reason: String? = nil) {
+            self.reason = reason
             self.cardId = cardId
             self.scope = scope
             self.period = period
@@ -160,6 +163,7 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
             let values = try? decoder.container(keyedBy: Keys.self)
             cardId = try? values?.decodeIfPresent(String.self, forKey: .cardId)
             let limit = try? values?.nestedContainer(keyedBy: LimitKeys.self, forKey: .limit)
+            reason = try? limit?.decodeIfPresent(String.self, forKey: .reason)
             scope = try? limit?.decodeIfPresent(String.self, forKey: .scope)
             period = try? limit?.decodeIfPresent(String.self, forKey: .period)
             limitNanos = try? limit?.decodeIfPresent(Int64.self, forKey: .limitNanos)
@@ -169,7 +173,7 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
 
         var words: SpendLimitWords {
             SpendLimitWords(scope: scope, period: period, limitNanos: limitNanos, spentNanos: spentNanos,
-                            resetsAtMs: resetsAtMs, cardOpen: cardId != nil)
+                            resetsAtMs: resetsAtMs, reason: reason, cardOpen: cardId != nil)
         }
     }
 

@@ -139,7 +139,7 @@
         120.33333333333337
       ]
     ],
-    "label" : "quota-02@example.com, Pro, Person not known yet, On Studio, No reading · credential rejected",
+    "label" : "quota-02@example.com, Pro, Person not known yet, On Studio, No reading. The provider refused the sign-in or key.",
     "readingOrder" : 7,
     "traits" : 1
   },
@@ -229,7 +229,7 @@
         120.33333333333326
       ]
     ],
-    "label" : "quota-02@example.com, Pro, Person not known yet, On Workstation, No reading · credential rejected",
+    "label" : "quota-02@example.com, Pro, Person not known yet, On Workstation, No reading. The provider refused the sign-in or key.",
     "readingOrder" : 12,
     "traits" : 1
   },

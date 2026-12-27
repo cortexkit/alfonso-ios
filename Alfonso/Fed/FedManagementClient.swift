@@ -50,9 +50,12 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         enum State: Sendable { case unknown, ready, closed, answered }
         fileprivate(set) var state: State = .unknown
         fileprivate(set) var lastAnswer: ContinuousClock.Instant?
+        /// Counts only while the computer can't be reached.
+        fileprivate(set) var absence: ComputerAbsence = .silent
     }
 
     private let reachability = Mutex(Reachability())
+    private var absenceEvidence = ComputerAbsenceEvidence()
     private var reachabilityState: Reachability.State = .unknown
     private var reachabilityObservers: [UUID: AsyncStream<Void>.Continuation] = [:]
     private var pairingSessionObservers: Set<UUID> = []
@@ -91,9 +94,22 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         return session.fed
     }
 
+    private func publishAbsence() {
+        let absence = absenceEvidence.absence
+        let isNew = reachability.withLock { evidence in
+            defer { evidence.absence = absence }
+            return evidence.absence != absence
+        }
+        if isNew { for observer in reachabilityObservers.values { observer.yield() } }
+    }
+
     private func publishReachability(_ state: Reachability.State) {
         let changed = reachabilityState != state
         let positive = state == .ready || state == .answered
+        if positive {
+            absenceEvidence = ComputerAbsenceEvidence()
+            publishAbsence()
+        }
         guard changed || positive else { return }
         reachabilityState = state
         reachability.withLock { evidence in
@@ -169,6 +185,16 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
 
     /// This phone's account pins and the folder its connection state is kept in.
     private let account: FedSettings
+
+    /// Asks the account whether this phone is still in it. True only for a
+    /// clear yes (`DeviceTokenRenewal.isStillInAccount()`).
+    private let isStillInAccount: @Sendable () async -> Bool
+    /// Where the goodbyes of computers that ended the pairing are kept (`EndedPairings`).
+    private let settings: UserDefaults
+    /// How many goodbyes this computer has sent that say it doesn't know the
+    /// phone. An answer of the account to an earlier one doesn't count for a later.
+    private var goodbyes = 0
+    private var askingAccount = false
 
     /// Last observed winner. Screens read currentConnection() instead: SubcFed
     /// can replace the session before the state observer gets to that event.
@@ -425,7 +451,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         link: PhoneLink? = nil,
         authorizationGate: OperatorAuthorizationGate = .shared,
         connectionLog: ConnectionLog = .app,
-        backgroundTime: ChangeBackgroundTime = .live
+        backgroundTime: ChangeBackgroundTime = .live,
+        isStillInAccount: (@Sendable () async -> Bool)? = nil
     ) throws {
         self.computer = computer
         self.connectionLog = connectionLog
@@ -436,6 +463,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         // A client built alone, as in tests, gets a link of its own; the app
         // hands every computer's client the same one.
         self.link = link ?? PhoneLink(stateStoreNamespace: account.stateStoreNamespace)
+        let stores = self.link.stores
+        settings = stores.settings
+        self.isStillInAccount = isStillInAccount ?? { await stores.tokenRenewal.isStillInAccount() }
         accountGeneration = try? self.link.deletionGate.activeGeneration()
         self.dialOverride = dialOverride
         self.handshakePacer = handshakePacer
@@ -1851,6 +1881,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                     else if error is HandshakePacingError { result = .handshakeBudget }
                     else { result = dial.failure ?? ConnectionLog.Cause(error) }
                     if dial.generation == dialGeneration, dial.sessionsAtStart == installedSessions {
+                        // The account couldn't be asked when the computer said
+                        // goodbye. A connection that fails is the next chance.
+                        if EndedPairings.awaitsAccount(computer.id, defaults: settings) { askAccountAboutGoodbye() }
                         if client == nil, reachabilityState == .answered { publishReachability(.closed) }
                         if dial.manualRetry { resumeRelayRetryWaiters(with: .failure(error)) }
                     }
@@ -1898,6 +1931,10 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         installedSessions &+= 1
         let session = installedSessions
         liveSession = session
+        // A computer takes a session only from a phone it is paired with.
+        if EndedPairings.forget(computer.id, defaults: settings) {
+            for observer in reachabilityObservers.values { observer.yield() }
+        }
         publishReachability(.ready)
         wakeRelayRetry()
         connectionLog.record(.session(computer: computer.name, .ready, cause: .success))
@@ -2057,6 +2094,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     }
 
     private func observeInstalledRelayState(_ state: FedConnectionState, from fed: SubcFedClient, ended: Bool) -> Bool {
+        // A call can find the session dead and drop the client before the state
+        // arrives here. The computer won't say its goodbye again, so it's taken
+        // from the dropped client, too, unless a newer session is up.
+        if ended, !Task.isCancelled, client === fed || liveSession == nil, Self.saysPhoneIsUnknown(state) {
+            goodbyes += 1
+            EndedPairings.saidGoodbye(computer.id, defaults: settings)
+            askAccountAboutGoodbye()
+        }
         guard client === fed, !Task.isCancelled else { return false }
         if ended {
             endFromSDKLoss()
@@ -2065,9 +2110,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         if state == .disconnected(reason: .accountDeleted) {
             reportAccountDeleted()
             return false
-        }
-        if ended, Self.saysPhoneIsUnknown(state) {
-            Task.detached { await DeviceTokenRenewal.shared.trigger(force: true) }
         }
         if fed === pathOwner, let path = reconnect.observe(state) {
             pathSessionID = path.id
@@ -2081,6 +2123,28 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             dialSeams?.sdkRelayBackoffCleared?()
         }
         return true
+    }
+
+    /// The goodbye means that the computer ended the pairing, or that the
+    /// account removed this phone. In the second case the renewal behind this
+    /// question has the app leave the account. Without a clear answer nothing
+    /// is claimed, and the next failed connection asks again.
+    private func askAccountAboutGoodbye() {
+        guard !askingAccount else { return }
+        askingAccount = true
+        let asked = goodbyes
+        // The question goes on even if this client is replaced meanwhile.
+        Task { [weak self, isStillInAccount] in
+            let isMember = await isStillInAccount()
+            await self?.accountAnswered(isMember: isMember, aboutGoodbye: asked)
+        }
+    }
+
+    private func accountAnswered(isMember: Bool, aboutGoodbye asked: Int) {
+        askingAccount = false
+        guard asked == goodbyes else { askAccountAboutGoodbye(); return }
+        guard isMember, EndedPairings.confirm(computer.id, defaults: settings) else { return }
+        for observer in reachabilityObservers.values { observer.yield() }
     }
 
     private func publishCatalogChange(from fed: SubcFedClient, session: UInt64) -> Bool {
@@ -2555,6 +2619,10 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         }
         recordRoutedPrivateOutcomes(
             error: firstFailure, candidates: candidates, plan: localPlan, generation: generation, trace: &trace)
+        if generation == dialGeneration, !Task.isCancelled {
+            absenceEvidence.ownAddressesFailed(candidates, with: firstFailure)
+            publishAbsence()
+        }
         if candidates.count == 1 || failedCandidateIDs(firstFailure).contains(wanAttempt?.candidateID ?? "") {
             recordWANDirectFailure(
                 wanAttempt, error: firstFailure, networkID: localPlan.networkID, generation: generation, trace: &trace)
@@ -3389,7 +3457,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
 
     /// Whether the computer ended the connection because it doesn't know this
     /// phone any more. One computer's word deletes nothing here, but it is a
-    /// reason to ask the account whether the phone is still in it.
+    /// reason to ask the account whether the phone is still in it. If it is,
+    /// the computer has ended the pairing (`EndedPairings`).
     nonisolated static func saysPhoneIsUnknown(_ state: FedConnectionState) -> Bool {
         switch state {
         case let .disconnected(reason), let .reconnectWaiting(_, reason):
@@ -3909,6 +3978,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                 if rendezvousBackoff.lastAttemptNanos != 0 {
                     connectionLog.record(.backoff(.set, stage: .rendezvous, reason: cause))
                 }
+                absenceEvidence.account = .unreachable
+                publishAbsence()
             }
             return nil
         }
@@ -3917,6 +3988,13 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             connectionLog.record(.backoff(.cleared, stage: .rendezvous, reason: .success))
         }
         rendezvousBackoff.reset()
+        if queried != nil {
+            AccountListedComputers.add(computer.id, defaults: settings)
+            absenceEvidence.account = .listsIt
+        } else {
+            absenceEvidence.account = AccountListedComputers.contains(computer.id, defaults: settings) ? .lostIt : .unknown
+        }
+        publishAbsence()
         let mirror = queried ?? []
         if let id {
             var counts = ConnectionLog.MirrorCounts()

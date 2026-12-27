@@ -68,7 +68,7 @@ struct CommandPaletteRenderTests {
             .appendingPathComponent("command-render-\(UUID().uuidString)", isDirectory: true)
         let entries = try ChatListSample.entries(page: Data(Self.transcript.utf8)) + [.chat(isWorking: false)]
         let controller = AlfonChatViewController(
-            agentLabel: "Alfonso", session: "ses_ff62ce462ffe6w3gKG1wPcHK6N", sender: Sender(),
+            agentLabel: "Alfonso", session: "ses_opencode000000000000000001", sender: Sender(),
             client: ChatListHost(chat: ChatListComputer(entries), other: host),
             harness: "opencode2", levelWiring: .fixture(), computerName: "home-mac",
             store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
@@ -223,7 +223,7 @@ struct CommandPaletteRenderTests {
             // An unavailable preview.
             do {
                 let screen = try await open(CommandHost(previews: [
-                    try PhoneCommandSamples.reply("phone-03-preview-flush", method: .commandsPreview),
+                    try PhoneCommandSamples.reply("13-preview-flush-unavailable", method: .commandsPreview),
                 ]), style: style)
                 defer { close(screen) }
                 try await pick("Flush context", on: screen)
@@ -232,7 +232,7 @@ struct CommandPaletteRenderTests {
             // Context status: facts, and the table opened.
             do {
                 let screen = try await open(CommandHost(previews: [
-                    try PhoneCommandSamples.reply("phone-04-preview-status", method: .commandsPreview),
+                    try PhoneCommandSamples.reply("07-preview-status", method: .commandsPreview),
                 ]), style: style)
                 defer { close(screen) }
                 try await pick("Context status", on: screen)
@@ -277,11 +277,10 @@ struct CommandPaletteRenderTests {
     @Test func rendersV14AFTStatusInLightAndDark() async throws {
         let folder = URL(fileURLWithPath: "/private/tmp/command-v14-renders", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let samples = PhoneCommandRecording.v3
         for (appearance, style) in [("light", UIUserInterfaceStyle.light), ("dark", .dark)] {
             let screen = try await open(CommandHost(
-                list: samples.reply("01-list-opencode2", method: .commandsList),
-                previews: [samples.reply("03-preview-aft-status-opencode2", method: .commandsPreview)]), style: style, size: CGSize(width: 393, height: 852))
+                list: PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList),
+                previews: [PhoneCommandSamples.reply("16-preview-aft-status-opencode2", method: .commandsPreview)]), style: style, size: CGSize(width: 393, height: 852))
             defer { close(screen) }
             try await pick("AFT status", on: screen)
             screen.controller.commandPalette.tableExpanded = true
@@ -314,17 +313,16 @@ struct CommandPaletteRenderTests {
     @Test func rendersV3StatusAndWrapupInLightAndDark() async throws {
         let folder = URL(fileURLWithPath: "/private/tmp/command-v3-renders", isDirectory: true)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let samples = PhoneCommandRecording.v3
         for (device, size) in [("phone", CGSize(width: 393, height: 852)),
                                 ("narrow", CGSize(width: 320, height: 568))] {
             for (appearance, style) in [("light", UIUserInterfaceStyle.light), ("dark", .dark)] {
                 for (name, title, filename) in [
-                    ("03-preview-aft-status-opencode2", "AFT status", "aft-status"),
-                    ("06-preview-wrapup-opencode2", "Summarize history", "wrapup-preview"),
+                    ("16-preview-aft-status-opencode2", "AFT status", "aft-status"),
+                    ("19-preview-wrapup-opencode2", "Summarize history", "wrapup-preview"),
                 ] {
                     let screen = try await open(CommandHost(
-                        list: samples.reply("01-list-opencode2", method: .commandsList),
-                        previews: [samples.reply(name, method: .commandsPreview)]),
+                        list: PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList),
+                        previews: [PhoneCommandSamples.reply(name, method: .commandsPreview)]),
                         style: style, size: size)
                     defer { close(screen) }
                     try await pick(title, on: screen)
@@ -418,9 +416,8 @@ struct CommandPaletteRenderTests {
         guard env["ALFONSO_COMMAND_SETTINGS_CAPTURE"] == "1", let folder = try TestRenders.folder("") else { return }
         let sizes = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.screen.bounds.size }
         let size = try #require(sizes.first)
-        let recording = PhoneCommandRecording.v3
-        let list = try recording.reply("01-list-opencode2", method: .commandsList)
-        let preview = try recording.reply("06-preview-wrapup-opencode2", method: .commandsPreview)
+        let list = try PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)
+        let preview = try PhoneCommandSamples.reply("19-preview-wrapup-opencode2", method: .commandsPreview)
 
         do {
             let screen = try await open(CommandHost(list: list, previews: [preview],

@@ -66,6 +66,7 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
         turn = raw["turn"] as? String
         let content = raw["content"] as? [String: Any] ?? [:]
         isFinal = kind == .passage && content["final"] as? Bool == true
+        isCut = (content["length"] as? NSNumber).map { $0.intValue > (content["text"] as? String ?? "").utf8.count } ?? false
         id = Self.id(of: kind, name: name)
         guard var message = AgentTranscriptDecoder.message(from: Self.row(raw, name: name, kind: kind, place: place, content: content))
         else { return nil }
@@ -123,6 +124,9 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     /// The step of a reply that it belongs to. Notices that rode a call's
     /// result stand between a step's entries and belong to it as well.
     var step: String? { kind.isOfAReply || kind == .file || kind == .empty || rode != nil ? message.messageID : nil }
+
+    /// Whether the list holds only the beginning of its words.
+    let isCut: Bool
 
     /// Whether it waits below the chat for its place.
     var waits: Bool { place.isEmpty || place.hasPrefix("~") }

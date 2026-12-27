@@ -1,5 +1,6 @@
 import Foundation
 import Synchronization
+import UIKit
 @testable import Alfonso
 
 /// A watch that delivers the events it is given, in order, and otherwise
@@ -37,28 +38,31 @@ final class ScriptedWatch: ManagementWatch {
 
 enum WatchTestSupport {
     /// Waits until `condition` holds, letting the code under test run in
-    /// between, and says whether it did within about two seconds.
+    /// between, and says whether it did. A condition that holds soon costs no
+    /// more for the long limit, which a busy computer and GitHub's small
+    /// machines need. Give a shorter one only where the condition may not hold.
     @MainActor
-    static func eventually(_ condition: @MainActor () async -> Bool) async -> Bool {
-        for _ in 0..<2_000 {
+    static func eventually(seconds: Double = 15, _ condition: @MainActor () async -> Bool) async -> Bool {
+        let deadline = ContinuousClock.now.advanced(by: .seconds(seconds))
+        while ContinuousClock.now < deadline {
             if await condition() { return true }
             try? await Task.sleep(for: .milliseconds(1))
         }
         return await condition()
     }
 
-    /// Waits until `condition` holds or `seconds` of wall time pass. Use it
-    /// when the condition needs a new chat screen to finish loading, such as
-    /// its display watch opening after the first transcript read. That can
-    /// take more than two seconds when the machine running the tests is busy.
+    /// Waits until what VoiceOver finds in the window, and where, hasn't changed for a third of a second: a page that still
+    /// moves isn't the page that a reference shows.
     @MainActor
-    static func eventually(seconds: Double, _ condition: @MainActor () async -> Bool) async -> Bool {
-        let deadline = ContinuousClock.now.advanced(by: .seconds(seconds))
-        while ContinuousClock.now < deadline {
-            if await condition() { return true }
-            try? await Task.sleep(for: .milliseconds(5))
+    static func stands(_ window: UIWindow) async -> Bool {
+        var last: [UIKitComparison.Element] = []
+        var since = ContinuousClock.now
+        return await eventually {
+            let now = UIKitComparison.accessibility(in: window)
+            if now != last { (last, since) = (now, .now) }
+            try? await Task.sleep(for: .milliseconds(30))
+            return !last.isEmpty && ContinuousClock.now - since > .milliseconds(330)
         }
-        return await condition()
     }
 
     /// Lets every task that can run do so, before a check that nothing more

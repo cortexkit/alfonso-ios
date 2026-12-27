@@ -4,37 +4,6 @@ import Testing
 import UIKit
 @testable import Alfonso
 
-/// Later relay recordings stay separate from the frozen first set. Each reply
-/// travels through the same envelope decoder as a live management call.
-struct PhoneCommandRecording {
-    static let v2 = Self(set: "phone-commands-v2")
-    static let v3 = Self(set: "phone-commands-v3")
-    let set: String
-
-    var folder: URL {
-        URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Fixtures/" + set)
-    }
-
-    func data(_ name: String) throws -> Data {
-        try Data(contentsOf: folder.appendingPathComponent(name))
-    }
-
-    func request(_ name: String, method: FedOperation) throws -> [String: Any] {
-        let request = try #require(JSONSerialization.jsonObject(with: data(name + ".request.json")) as? [String: Any])
-        #expect(request["method"] as? String == method.rawValue)
-        return try #require(request["params"] as? [String: Any])
-    }
-
-    func reply(_ name: String, method: FedOperation) throws -> Data {
-        _ = try request(name, method: method)
-        return try FedManagementClient.decodeReply(body: data(name + ".json"), method: method.rawValue)
-    }
-
-    func preview(_ name: String) throws -> UserCommandPreview {
-        try UserCommandPreview.decode(reply(name, method: .commandsPreview))
-    }
-}
-
 extension UserCommandWireTests {
     @MainActor @Test func stateFactsDrawTheirSharedLibraryColours() throws {
         let unavailable = CommandFactLine(try #require(CommandFact(object: ["label": "Errors", "state": "unavailable"])))
@@ -58,72 +27,69 @@ extension UserCommandWireTests {
         }
     }
 
-    @MainActor @Test func everyV2AndV3RequestUsesTheProductionShape() throws {
-        for samples in [PhoneCommandRecording.v2, .v3] {
-            let names = try FileManager.default.contentsOfDirectory(atPath: samples.folder.path)
-                .filter { $0.hasSuffix(".request.json") }.sorted()
-            #expect(names.count == (samples.set == "phone-commands-v2" ? 12 : 7))
-            for file in names {
-                let raw = try #require(JSONSerialization.jsonObject(with: samples.data(file)) as? [String: Any])
-                let method = try #require(raw["method"] as? String)
-                let params = try #require(raw["params"] as? [String: Any])
-                var expected = params
-                let built: [String: any Sendable]
-                if method == FedOperation.sessionDetails.rawValue {
-                    var details = SessionStop.detailsParams(
-                        session: try #require(params["session"] as? String),
-                        harness: try #require(params["harness"] as? String))
-                    // The recordings did not opt into attachment limits or the
-                    // message tool.
-                    details.removeValue(forKey: "attachmentLimits")
-                    details.removeValue(forKey: "messageTool")
-                    built = details
+    @MainActor @Test func everyRecordedRequestUsesTheProductionShape() throws {
+        let names = try FileManager.default.contentsOfDirectory(atPath: PhoneCommandSamples.folder.path)
+            .filter { $0.hasSuffix(".request.json") }.sorted()
+        #expect(names.count == 20)
+        for file in names {
+            let raw = try #require(JSONSerialization.jsonObject(with: PhoneCommandSamples.data(file)) as? [String: Any])
+            let method = try #require(raw["method"] as? String)
+            let params = try #require(raw["params"] as? [String: Any])
+            var expected = params
+            let built: [String: any Sendable]
+            if method == FedOperation.sessionDetails.rawValue {
+                var details = SessionStop.detailsParams(
+                    session: try #require(params["session"] as? String),
+                    harness: try #require(params["harness"] as? String))
+                // The recordings did not opt into attachment limits or the
+                // message tool.
+                details.removeValue(forKey: "attachmentLimits")
+                details.removeValue(forKey: "messageTool")
+                built = details
+            } else {
+                let subjectObject = try #require(params["subject"] as? [String: Any])
+                #expect(subjectObject["kind"] as? String == "session")
+                let session = try #require(subjectObject["session"] as? [String: Any])
+                let subject = try #require(UserCommandSubject(json: session))
+                if method == FedOperation.commandsList.rawValue {
+                    built = UserCommandRequests.list(subject: subject)
                 } else {
-                    let subjectObject = try #require(params["subject"] as? [String: Any])
-                    #expect(subjectObject["kind"] as? String == "session")
-                    let session = try #require(subjectObject["session"] as? [String: Any])
-                    let subject = try #require(UserCommandSubject(json: session))
-                    if method == FedOperation.commandsList.rawValue {
-                        built = UserCommandRequests.list(subject: subject)
+                    let module = try #require(params["module"] as? String)
+                    let id = try #require(params["id"] as? String)
+                    let command = UserCommand(module: module, commandID: id, title: id, summary: "",
+                                              subjectKind: "session", args: [], effects: ["read"], declaresRun: false)
+                    if id == "wrapup", module == "magic-context" {
+                        // The recorder sent the declared default explicitly;
+                        // the phone leaves all defaulted arguments to the module.
+                        #expect(params["args"] as? NSDictionary == ["messages_to_keep": 20] as NSDictionary)
+                        expected["args"] = [String: String]()
+                    }
+                    if method == FedOperation.commandsPreview.rawValue {
+                        built = UserCommandRequests.preview(command, subject: subject)
                     } else {
-                        let module = try #require(params["module"] as? String)
-                        let id = try #require(params["id"] as? String)
-                        let command = UserCommand(module: module, commandID: id, title: id, summary: "",
-                                                  subjectKind: "session", args: [], effects: ["read"], declaresRun: false)
-                        if id == "wrapup", module == "magic-context" {
-                            // The recorder sent the declared default explicitly;
-                            // the phone leaves all defaulted arguments to the module.
-                            #expect(params["args"] as? NSDictionary == ["messages_to_keep": 20] as NSDictionary)
-                            expected["args"] = [String: String]()
-                        }
-                        if method == FedOperation.commandsPreview.rawValue {
-                            built = UserCommandRequests.preview(command, subject: subject)
-                        } else {
-                            #expect(method == FedOperation.commandsRun.rawValue)
-                            built = UserCommandRequests.run(
-                                command, subject: subject,
-                                previewVersion: try #require(params["preview_version"] as? String),
-                                requestID: try #require(params["request_id"] as? String))
-                        }
+                        #expect(method == FedOperation.commandsRun.rawValue)
+                        built = UserCommandRequests.run(
+                            command, subject: subject,
+                            previewVersion: try #require(params["preview_version"] as? String),
+                            requestID: try #require(params["request_id"] as? String))
                     }
                 }
-                // Both details and commands must match the recorded request
-                // even when the phone supplies its own identity to the encoder.
-                let wire = try FedManagementClient.wireParams(
-                    built, harness: "ck-app", sessionID: "ambient", callerDirectory: "/ambient", method: method).jsonData()
-                #expect(try JSONSerialization.jsonObject(with: wire) as? NSDictionary == expected as NSDictionary, "\(file)")
             }
+            // Both details and commands must match the recorded request
+            // even when the phone supplies its own identity to the encoder.
+            let wire = try FedManagementClient.wireParams(
+                built, harness: "ck-app", sessionID: "ambient", callerDirectory: "/ambient", method: method).jsonData()
+            #expect(try JSONSerialization.jsonObject(with: wire) as? NSDictionary == expected as NSDictionary, "\(file)")
         }
     }
 
-    @MainActor @Test func recordedV3CardsKeepEveryFactAndTheFullEffect() async throws {
-        let samples = PhoneCommandRecording.v3
-        for (name, id, count) in [("03-preview-aft-status-opencode2", "aft/status", 5),
-                                  ("04-preview-aft-status-broca", "aft/status", 5),
-                                  ("06-preview-wrapup-opencode2", "magic-context/wrapup", 4)] {
-            let preview = try samples.preview(name)
-            let host = try CommandHost(list: samples.reply("01-list-opencode2", method: .commandsList),
-                                       previews: [samples.reply(name, method: .commandsPreview)])
+    @MainActor @Test func recordedCardsKeepEveryFactAndTheFullEffect() async throws {
+        for (name, id, count) in [("16-preview-aft-status-opencode2", "aft/status", 5),
+                                  ("17-preview-aft-status-broca", "aft/status", 5),
+                                  ("19-preview-wrapup-opencode2", "magic-context/wrapup", 4)] {
+            let preview = try PhoneCommandSamples.preview(name)
+            let host = try CommandHost(list: PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList),
+                                       previews: [PhoneCommandSamples.reply(name, method: .commandsPreview)])
             let palette = CommandPalette(client: host, computerName: "Studio")
             palette.setSubject(try PhoneCommandSamples.subject)
             await palette.listLoaded()
@@ -170,7 +136,7 @@ extension UserCommandWireTests {
 
     @MainActor @Test func longPreviewScrollsWithoutGrowingPastTheCardLimit() throws {
         let command = try #require(UserCommandList.decode(
-            PhoneCommandRecording.v3.reply("01-list-opencode2", method: .commandsList)).first)
+            PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)).first)
         let facts = (0..<40).map { CommandFactLine(label: "Fact \($0)", text: "Ready", tone: .neutral, refused: false) }
         let content = CommandOverlayContent.preview(CommandPreviewCard(
             command: command, body: .available(effect: "Search is ready.", facts: facts, figure: nil, table: nil),
@@ -190,40 +156,14 @@ extension UserCommandWireTests {
         #expect(scroll.bounds.contains(last.convert(last.bounds, to: scroll)))
     }
 
-    @Test func replaysV2DetailsListsAndRefusals() throws {
-        let samples = PhoneCommandRecording.v2
-        for (name, runner, harness) in [("01-details-broca", "broca", "broca"),
-                                        ("02-details-opencode2", "thalamus-harness", "opencode2"),
-                                        ("03-details-pi", "thalamus-harness", "pi")] {
-            let subject = try #require(UserCommandSubject.fromDetails(samples.reply(name, method: .sessionDetails)))
-            #expect(subject.runner == runner)
-            #expect(subject.harness == harness)
-            #expect(subject.members.count == 3)
-        }
-        for (name, method, code) in [("04-details-opencode1", FedOperation.sessionDetails, "invalid_request"),
-                                      ("09-unknown-module", .commandsPreview, "unknown_command")] {
-            do {
-                _ = try samples.reply(name, method: method)
-                Issue.record("\(name) did not refuse")
-            } catch {
-                #expect(error.managementCode == code)
-            }
-        }
-        let commands = try UserCommandList.decode(samples.reply("05-list-opencode2", method: .commandsList))
-        #expect(commands.map(\.id) == ["magic-context/flush", "magic-context/status"])
-        #expect(commands.map(\.title) == ["Flush context", "Context status"])
-        #expect(commands.map(\.confirmation) == [.hold, .previewOnly])
-    }
-
-    @Test func replaysV2PreviewsAndConfirmedFlush() throws {
-        let samples = PhoneCommandRecording.v2
+    @Test func replaysThePreviewsAndTheConfirmedFlush() throws {
         for (name, texts, figure) in [
             ("06-preview-flush", ["105 parts", "about 95k tokens", "about 7.7k tokens", "about 185k tokens"],
              "35% (was 46%)"),
             ("10-preview-flush-available", ["97 parts", "about 63k tokens", "about 8.4k tokens", "about 127k tokens"],
              "27% (was 35%)"),
         ] {
-            let preview = try samples.preview(name)
+            let preview = try PhoneCommandSamples.preview(name)
             #expect(preview.available)
             #expect(preview.effect == "Lands queued drops and cleanup in one rebuild")
             let facts = preview.facts.map(CommandFactLine.init)
@@ -232,7 +172,7 @@ extension UserCommandWireTests {
             #expect(facts.allSatisfy { !$0.refused })
             #expect(CommandFactLine.figure(try #require(preview.figure)).text == figure)
         }
-        let status = try samples.preview("07-preview-status")
+        let status = try PhoneCommandSamples.preview("07-preview-status")
         #expect(status.available)
         #expect(status.effect == "Summaries are idle")
         #expect(status.facts.map(CommandFactLine.init).map(\.text) == ["46%", "75%", "105 parts", "181 messages"])
@@ -246,29 +186,28 @@ extension UserCommandWireTests {
         #expect(cells.map(\.text) == [
             "about 404k tokens", "about 95k tokens", "62 parts", "440 summaries", "Ready", "28 views", "475 memories",
         ])
-        let preview = try samples.preview("10-preview-flush-available")
-        let request = try samples.request("11-run-flush-scheduled", method: .commandsRun)
+        let preview = try PhoneCommandSamples.preview("10-preview-flush-available")
+        let request = try PhoneCommandSamples.params("11-run-flush-scheduled", method: .commandsRun)
         #expect(request["preview_version"] as? String == preview.version)
         for name in ["11-run-flush-scheduled", "12-run-flush-repeat"] {
-            let reply = try UserCommandRunReply.decode(samples.reply(name, method: .commandsRun))
+            let reply = try UserCommandRunReply.decode(PhoneCommandSamples.reply(name, method: .commandsRun))
             #expect(reply.outcome == "scheduled")
             #expect(CommandWording.outcome(reply.outcome) == "Takes effect on the Fonso's next request.")
             #expect(reply.facts.map(CommandFactLine.init).map(\.text) == [
                 "97 parts", "about 72k tokens", "about 234k tokens",
             ])
         }
-        #expect(try samples.data("11-run-flush-scheduled.json") == samples.data("12-run-flush-repeat.json"))
-        #expect(try samples.request("11-run-flush-scheduled", method: .commandsRun) as NSDictionary
-            == samples.request("12-run-flush-repeat", method: .commandsRun) as NSDictionary)
-        let stale = try UserCommandRunReply.decode(samples.reply("08-run-flush-stale", method: .commandsRun))
+        #expect(try PhoneCommandSamples.data("11-run-flush-scheduled.json") == PhoneCommandSamples.data("12-run-flush-repeat.json"))
+        #expect(try PhoneCommandSamples.params("11-run-flush-scheduled", method: .commandsRun)
+            == PhoneCommandSamples.params("12-run-flush-repeat", method: .commandsRun))
+        let stale = try UserCommandRunReply.decode(PhoneCommandSamples.reply("08-run-flush-stale", method: .commandsRun))
         #expect(stale.outcome == "preview_stale")
         #expect(CommandWording.outcome(stale.outcome) == "Things changed since the preview. Check it and run again.")
     }
 
-    @Test func replaysBothV3ListsAndEveryAFTStatusValue() throws {
-        let samples = PhoneCommandRecording.v3
-        for name in ["01-list-opencode2", "02-list-broca"] {
-            let commands = try UserCommandList.decode(samples.reply(name, method: .commandsList))
+    @Test func replaysBothFullListsAndEveryAFTStatusValue() throws {
+        for name in ["14-list-opencode2", "15-list-broca"] {
+            let commands = try UserCommandList.decode(PhoneCommandSamples.reply(name, method: .commandsList))
             #expect(commands.map(\.id) == ["aft/status", "magic-context/flush", "magic-context/status", "magic-context/wrapup"])
             #expect(commands.map(\.title) == ["AFT status", "Flush context", "Context status", "Summarize history"])
             #expect(commands.map(\.confirmation) == [.previewOnly, .hold, .previewOnly, .hold])
@@ -276,9 +215,9 @@ extension UserCommandWireTests {
             #expect(commands[3].args == [.init(key: "messages_to_keep", kind: "number",
                                               label: "Keep the newest N messages", defaultValue: .number(20), options: [])])
         }
-        for (name, shells, files) in [("03-preview-aft-status-opencode2", "1", "3,492"),
-                                       ("04-preview-aft-status-broca", "0", "649")] {
-            let status = try samples.preview(name)
+        for (name, shells, files) in [("16-preview-aft-status-opencode2", "1", "3,492"),
+                                       ("17-preview-aft-status-broca", "0", "649")] {
+            let status = try PhoneCommandSamples.preview(name)
             #expect(status.available)
             #expect(status.effect == "Search ready; code map ready")
             let facts = status.facts.map(CommandFactLine.init)
@@ -299,9 +238,8 @@ extension UserCommandWireTests {
         }
     }
 
-    @Test func replaysV3WrapupAndModuleSpecificRefusals() throws {
-        let samples = PhoneCommandRecording.v3
-        let wrapup = try samples.preview("06-preview-wrapup-opencode2")
+    @Test func replaysTheWrapupAndModuleSpecificRefusals() throws {
+        let wrapup = try PhoneCommandSamples.preview("19-preview-wrapup-opencode2")
         #expect(wrapup.available)
         #expect(wrapup.effect == "Older messages become summaries over one or more model runs; they leave the prompt at the next rebuild or with flush.")
         let facts = wrapup.facts.map(CommandFactLine.init)
@@ -309,10 +247,10 @@ extension UserCommandWireTests {
         #expect(facts.map(\.text) == ["1,199 messages", "about 1.2M tokens", "20 messages", "Ready"])
         #expect(facts.allSatisfy { !$0.refused })
         for (name, module, reason, sentence) in [
-            ("05-preview-aft-status-not-bound", "aft", "not_bound", "Agent Foundational Toolkit isn't working in this chat yet."),
-            ("07-preview-wrapup-not-managed", "magic-context", "not_managed", "Context and Memory Manager doesn't manage this chat."),
+            ("18-preview-aft-status-not-bound", "aft", "not_bound", "Agent Foundational Toolkit isn't working in this chat yet."),
+            ("20-preview-wrapup-not-managed", "magic-context", "not_managed", "Context and Memory Manager doesn't manage this chat."),
         ] {
-            let preview = try samples.preview(name)
+            let preview = try PhoneCommandSamples.preview(name)
             #expect(!preview.available)
             #expect(preview.reason == reason)
             #expect(CommandWording.unavailable(preview.reason, module: module) == sentence)

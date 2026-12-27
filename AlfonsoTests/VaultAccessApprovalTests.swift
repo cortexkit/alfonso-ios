@@ -61,7 +61,7 @@ enum VaultAccessSamples {
         return String(decoding: try body(#require(entry["body"]), method: .accessApprove), as: UTF8.self)
     }
 
-    static func client(member: String? = VaultAccessSamples.member, key: String = "vault-test-computer") -> ManifestCardTestClient {
+    static func client(member: String? = VaultAccessSamples.member, key: String = "vault-test-computer") -> VaultAccessTestClient {
         let fixtures = ["grant-with-computer", "grant-without-computer", "grant-unusual-strings", "enroll-zero-grants", "enroll-four-grants"]
         var records: [String: String] = [:]
         for fixture in fixtures {
@@ -71,17 +71,16 @@ enum VaultAccessSamples {
         }
         let home = member == Self.member ? #"{"home":true,"home_member_id":null}"#
             : #"{"home":false,"home_member_id":"\#(Self.member)"}"#
-        return ManifestCardTestClient(SecretFakeVault(computerID: key, memberID: member,
+        return VaultAccessTestClient(SecretFakeVault(computerID: key, memberID: member,
             standingReplies: [FedOperation.secretHome.rawValue: .body(home)], consentCards: records))
     }
 
-    @MainActor static func store(_ clients: [ManifestCardTestClient], maker: SoftwareApprovalKeyMaker = .init(),
+    @MainActor static func store(_ clients: [VaultAccessTestClient], maker: SoftwareApprovalKeyMaker = .init(),
                                 clock: @escaping @Sendable () -> Date = { now }) -> ElicitationStore {
         let keyStore = SecretPhoneKeyStore(keychain: InMemorySecretKeychain(), maker: maker)
-        let journal = ManifestBindingJournal(folder: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
         return ElicitationStore(clients: clients, now: clock, makeSecretSession: { client in
             SecretVaultSession(client: client, keyStore: keyStore, deviceFingerprint: { fingerprint }, clock: clock)
-        }, manifestBindingJournal: journal)
+        })
     }
 }
 

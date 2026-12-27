@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import Security
+import SubcFed
 import Synchronization
 import Testing
 import UIKit
@@ -275,6 +276,48 @@ struct DeviceMembershipTests {
         #expect(root.pairingModel == nil)
         #expect(EnrollFlowStub.sent(host).isEmpty)
         #expect(await store.isPaired())
+    }
+
+    /// The last computer leaves the phone: the app goes on with the pairing
+    /// page, without a new sign-in and without showing sample data.
+    @Test func removingTheLastComputerLeadsToThePairingPageStillSignedIn() async throws {
+        let host = EnrollFlowStub.newHost()
+        let bearer = try Self.token(Self.account)
+        let account = try client(host: host, pin: Self.account, bearer: { bearer })
+        script(host, try #require(try DeviceAccountCorpus.replies().first { $0.name == "active_email" }))
+        let login = makeLogin(account)
+        try await withTemporaryFolder { folder in
+            try await withOwnStoresInUse {
+                AppStores.use(AppStores(temporaryFolder: folder))
+                let studio = PairedComputer(peerPublicKeyHex: String(repeating: "07", count: 32), name: "Studio")
+                PairedComputerList.save([studio])
+                let link = PhoneLink(stateStoreNamespace: FedSettings.legacyPeerLabel, deletionGate: account.deletionGate)
+                let away = try FedManagementClient(
+                    computer: studio, account: FedSettings(), dialOverride: { throw FedFailure.disconnected },
+                    handshakePacer: HandshakePacer(), link: link, connectionLog: OwnProofTests.quietLog())
+                let environment = AppEnvironment(managementClient: away, transportDescription: "Studio",
+                    enrollmentService: LiveEnrollmentService { login.step == .done },
+                    localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(),
+                    pairingStateStore: DevProvisionedPairingStateStore(), loginModel: login,
+                    computerClients: [.init(computer: studio, client: away)], link: link, deletionGate: account.deletionGate)
+                environment.clearCopies = {}
+                let root = RootViewController(environment: environment, activity: UserActivityMonitor(), sceneState: .foregroundInactive)
+                defer { root.dismantle() }
+                root.loadViewIfNeeded()
+                try await PairingReferenceTests.wait { root.router.home != nil }
+
+                let left = await PhoneAppAttestKeys.$injected.withValue(MemoryPhoneAppAttestKeys()) {
+                    await environment.removePairedComputer(key: studio.id)
+                }
+                #expect(left.isEmpty)
+                try await PairingReferenceTests.wait { root.pairingModel != nil }
+                #expect(root.pairingModel?.state == .pairComputer)
+                #expect(login.step == .done)
+                #expect(root.router.home == nil, "home stayed open over sample data")
+                #expect(root.children.contains { $0 is PairingFlowController })
+                #expect(EnrollFlowStub.sent(host).map(\.path) == [Self.path], "one check of the sign-in, and no new one")
+            }
+        }
     }
 
     @Test func anAddedPhoneCanResumeFromTheMethodChooserButNotAfterChoosingEmail() async throws {

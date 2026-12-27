@@ -232,7 +232,7 @@ struct RoomsOperatorVectorTests {
         #expect(model.pendingRoomActions.isEmpty)
     }
 
-    /// Adding a member names the room and uses the agent's registry name.
+    /// Adding a member names the room and the agent's registry id.
     @Test func anInviteIsTrackedUntilTheRoomReadShowsTheSeatedMember() async throws {
         let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
         client.invites = [.success(try Self.inviteReply("success"))]
@@ -246,7 +246,7 @@ struct RoomsOperatorVectorTests {
         #expect(outcome == .added("Scout was added."))
         #expect(client.inviteRequests.count == 1)
         #expect(client.inviteRequests.first?.roomId == "rm_operator_vector_channel")
-        #expect(client.inviteRequests.first?.invitee == ["agent": "Scout"])
+        #expect(client.inviteRequests.first?.invitee == ["agent_id": "agent_scout"])
         #expect(model.invitingNames == ["Scout"])
         #expect(!model.memberRows.contains { $0.author.name == "Scout" })
         client.reads = [try Self.channelRead(seatingScout: true)]
@@ -372,7 +372,7 @@ struct RoomsOperatorVectorTests {
         }
     }
 
-    /// A removal names the room, the agent by its registry name, and a
+    /// A removal names the room, the agent by its registry id, and a
     /// `sendId`, exactly the fields the recorded request has, and the members
     /// list updates on the read that the receipt starts.
     @Test func aRemovalNamesTheRoomAndTheAgentAndUpdatesTheMembersOnRead() async throws {
@@ -389,7 +389,7 @@ struct RoomsOperatorVectorTests {
         let recorded = try Self.removeRequest("success")
         #expect(Set(sent.keys) == Set(recorded.keys))
         #expect(sent["roomId"] as? String == "rm_operator_vector_channel")
-        #expect(sent["member"] as? [String: String] == ["agent": "Scout"])
+        #expect(sent["member"] as? [String: String] == ["agent_id": "agent_scout"])
         #expect((sent["sendId"] as? String)?.isEmpty == false)
         #expect(await WatchTestSupport.eventually { !model.memberRows.contains { $0.author.name == "Scout" } })
         await WatchTestSupport.settle()

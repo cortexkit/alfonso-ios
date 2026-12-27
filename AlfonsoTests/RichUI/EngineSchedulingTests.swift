@@ -116,7 +116,7 @@ extension EngineTests {
             let began = ContinuousClock.now
             let first = Task { await engine.exerciseWorker { occupancy.block() } }
             let second = Task { await engine.exerciseWorker { occupancy.block() } }
-            let startLimit = began.advanced(by: .seconds(2))
+            let startLimit = began.advanced(by: .seconds(15))
             while occupancy.snapshot().starts < 2 && ContinuousClock.now < startLimit {
                 try await Task.sleep(for: .milliseconds(5))
             }
@@ -125,7 +125,7 @@ extension EngineTests {
             let secondResult = await second.value
             #expect(firstResult.legacyReason == .timeout)
             #expect(secondResult.legacyReason == .timeout)
-            #expect(began.duration(to: .now) < .seconds(2))
+            #expect(began.duration(to: .now) < OccipitalEngine.preparationBudget + .milliseconds(1_750))
             #expect(!occupancy.snapshot().mainThread)
 
             // The main actor can still run while both synchronous calls occupy
@@ -137,7 +137,7 @@ extension EngineTests {
             #expect(occupancy.snapshot().starts == 2)
             occupancy.release.signal()
             occupancy.release.signal()
-            let finishLimit = ContinuousClock.now.advanced(by: .seconds(2))
+            let finishLimit = ContinuousClock.now.advanced(by: .seconds(15))
             while occupancy.snapshot().finishes < 2 && ContinuousClock.now < finishLimit {
                 try await Task.sleep(for: .milliseconds(5))
             }

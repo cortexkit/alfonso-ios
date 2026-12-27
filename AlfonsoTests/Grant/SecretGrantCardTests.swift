@@ -485,6 +485,35 @@ struct SecretGrantCardTests: AsyncPredicateTestWaits {
         #expect(await h.computer.writes.isEmpty)
     }
 
+    /// A vault can let a request wait for a day. The statement says only when it ends.
+    @Test(arguments: ["once", "session"])
+    func aRequestThatWaitsForADayCanBeAllowedAtAnyTime(choice: String) async throws {
+        let hourMs: Int64 = 3_600_000
+        var wire = try Lengths.served()
+        var grant = try Lengths.object(wire["grant"])
+        var statement = try BatchFixtures.object(#require((grant["local_statement_b64url"] as? String).flatMap(Base64URL.decode)))
+        statement["request_expires_at_ms"] = Self.start + 24 * hourMs
+        grant["local_statement_b64url"] = Base64URL.encode(try #require(SecretCanonicalJSON.encode(statement)))
+        wire["grant"] = grant
+        wire["expiresAtMs"] = Self.start + 24 * hourMs
+        let h = try await setup(wire)
+        let card = try #require(h.shown.permissionCard)
+        for hours in [0, 5, 23] as [Int64] {
+            #expect(card.timeState(choice, nowMs: Self.start + hours * hourMs) == .open, "after \(hours) h")
+        }
+        #expect(card.timeState(choice, nowMs: Self.start + 24 * hourMs) == .requestOver)
+
+        let now = Self.start + 5 * hourMs
+        h.clock.date = Date(timeIntervalSince1970: Double(now) / 1_000)
+        await h.computer.scriptGets([try data(wire), try data(wire)])
+        await h.computer.scriptAnswer(try data(Lengths.object(Lengths.answers()[choice], "reply", "result")))
+        await h.store.approveGrant(h.shown, choice: choice)
+        let write = try #require(await h.computer.writes.first)
+        let envelope = try BatchFixtures.object(#require((write["envelope_b64url"] as? String).flatMap(Base64URL.decode)))
+        #expect(envelope["duration"] as? String == choice)
+        #expect(envelope.values.contains { ($0 as? NSNumber)?.int64Value == now }, "\(envelope)")
+    }
+
     @Test func whenNothingCanBeSignedAnyMoreOnlyTheNoIsLeft() async throws {
         var wire = try Lengths.served()
         wire["expiresAtMs"] = nil
@@ -608,7 +637,7 @@ struct SecretGrantCardTests: AsyncPredicateTestWaits {
         #expect(Set(texts(review)).isSuperset(of: places))
 
         let one = try JSONDecoder().decode(SignedCard.Row.self, from: Data(#"""
-        {"holder": {"computer": {}}, "abilities": [], "methods": [], "subject": {"kind": "secret",
+        {"holder": {"computer": {}}, "abilities": [], "methods": [], "signsIn": false, "subject": {"kind": "secret",
          "name": {"id": "key", "namedBy": "", "needsID": true}, "destination": {"key": {"location": "authorization_bearer",
           "rules": [{"host": "api.example.com", "port": 8443, "pathPrefix": "/v1", "text": "api.example.com:8443/v1"}]}}}}
         """#.utf8))
@@ -639,7 +668,7 @@ struct SecretGrantCardTests: AsyncPredicateTestWaits {
                 let other = try ElicitationRecord(wire: Lengths.secretUse(allLengths: state != "once"))
                 let vault = SecretFakeVault(memberID: "fed-computer:10000000000000000000000000000000")
                 let session = SecretSessionFixture()
-                let store = ElicitationStore(clients: [vault], now: { h.clock.date },
+                let store = ElicitationStore(clients: [vault], now: { [clock = h.clock] in clock.date },
                                              makeSecretSession: { session.session(over: $0 as? SecretFakeVault) })
                 store.apply(page: ElicitationListPage(records: [other], unreadable: []))
                 let model = store.secretUseModel(for: other)

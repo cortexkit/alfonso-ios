@@ -337,16 +337,26 @@ enum SecretUseCard {
 
     /// Under the heading: what allowing does and doesn't do.
     /// A login is typed into a page, which is something else than a key that goes along with a request.
-    static func explanation(logins: Int, others: Int) -> String {
+    /// `signingIn` counts the logins whose yes also covers pressing the
+    /// website's sign-in button.
+    static func explanation(logins: Int, signingIn: Int, others: Int) -> String {
         if logins == 0 { return "The Fonso never sees the secret. The computer adds it to the Fonso's requests." }
-        return others == 0 ? "The Fonso never sees the password. The computer types it into the sign-in form."
-            : "The Fonso never sees these secrets."
+        guard others == 0 else { return "The Fonso never sees these secrets." }
+        return signingIn == logins
+            ? "The Fonso never sees the password. The computer types it into the sign-in form and presses the sign-in button."
+            : "The Fonso never sees the password. The computer types it into the sign-in form."
     }
 
     static func explanation(_ items: [SecretUseCardItem]) -> String {
         let logins = items.filter { $0.statement?.use.loginOrigins != nil }.count
-        return explanation(logins: logins, others: items.count - logins)
+        return explanation(logins: logins, signingIn: signingIn(items), others: items.count - logins)
     }
+
+    /// The line on a request whose yes also covers the sign-in button, for a
+    /// card where the explanation can't say it because it isn't true of all.
+    static let alsoSignsIn = SecretScopeDetail.location("Also presses the sign-in button")
+
+    static func signingIn(_ items: [SecretUseCardItem]) -> Int { items.filter { $0.statement?.signsIn == true }.count }
 
     /// The secret's name and kind, as the Secrets page labels the kind.
     static func secretLine(_ statement: SecretUseStatement) -> (name: String, kind: String) {

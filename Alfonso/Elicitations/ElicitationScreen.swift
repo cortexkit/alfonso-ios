@@ -267,8 +267,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         case .generic:
             ElicitationCardView(store: store, record: record, clock: clock, factsExpanded: factsExpanded,
                                  sealedText: sealedText ?? SealedTextEntry(), computerNames: fixtureComputerNames, directory: directory)
-        case .repository:
-            ManifestBindingCardView(store: store, record: record, directory: directory, computerNames: fixtureComputerNames, clock: clock)
         case .settings:
             ConfigPlanCardView(store: store, record: record, computerName: fixtureName, directory: directory, clock: clock)
         case .secret:
@@ -338,12 +336,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         if record.isVaultAccess || record.isRecoveryPasskeyPhone {
             return AskAsker(title: "Approval needed", creature: nil, tint: .neutral)
         }
-        if record.isManifestBinding {
-            if let id = record.manifestBinding?.agentID, let entry = directory.entry(agentID: id) {
-                return AskAsker(title: "\(entry.name) asks", creature: entry.creature, tint: entry.tint)
-            }
-            return AskAsker(title: "A Fonso asks", creature: nil, tint: .neutral)
-        }
         if record.isConfigPlan {
             return AskAsker(title: ConfigPlanCard.fromLine(computer: computerName(record, in: computerNames)), creature: nil, tint: .neutral)
         }
@@ -388,11 +380,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
             return (byline, record.prompt, ApprovalQuestion(record), deadline)
         case .sandbox:
             return (asker, SandboxEscapeCard.title, nil, deadline)
-        case .repository:
-            let statement = record.manifestBinding
-            let agent = ManifestBindingCard.agent(statement?.agentID, directory: directory)
-            return (asker, ManifestBindingCard.heading(statement: statement, agentName: agent?.name), nil,
-                    statement?.expiresAtMillis ?? deadline)
         case .settings:
             return (asker, ConfigPlanCard.heading(computer: computer), nil, deadline)
         case .secret:
@@ -432,7 +419,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     }
 
     private enum Kind {
-        case sandbox, generic, repository, settings, secret, flow, vaultAccess, recoveryPasskey, grant, secretGrant
+        case sandbox, generic, settings, secret, flow, vaultAccess, recoveryPasskey, grant, secretGrant
 
         init(_ record: ElicitationRecord) {
             if record.permissionCard?.offersLengths == true { self = .secretGrant }
@@ -441,7 +428,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
             else if record.isVaultAccess { self = .vaultAccess }
             else if record.isRecoveryPasskeyPhone { self = .recoveryPasskey }
             else if record.inputsUnreadable { self = .generic }
-            else if record.isManifestBinding { self = .repository }
             else if record.isConfigPlan { self = .settings }
             else if record.isSecretUse { self = .secret }
             else if record.isFlowInstallSecrets { self = .flow }

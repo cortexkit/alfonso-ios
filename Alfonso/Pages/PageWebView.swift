@@ -27,7 +27,9 @@ struct PageWebView {
     var view: WKWebView { browser }
 
     /// The rules for a page without network: block every load, then let the
-    /// bundle's own scheme through.
+    /// bundle's own scheme through. They alone also keep WebKit from asking
+    /// for the names in `<link rel="dns-prefetch">` and connecting for
+    /// `<link rel="preconnect">`, which it does even without scripts.
     static let offlineRules = """
         [{"trigger":{"url-filter":".*"},"action":{"type":"block"}},\
         {"trigger":{"url-filter":"^alfonso-page:"},"action":{"type":"ignore-previous-rules"}}]

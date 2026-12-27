@@ -61,6 +61,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var transportStatusBar: TransportStatusBar?
     private var homeClient: ObjectIdentifier?
     private var homeComputerClients: [ObjectIdentifier] = []
+    private var homeHasComputers = false
     private var coverController: UIViewController?
     private var spinner: UIActivityIndicatorView?
     private var pairingTask: Task<Void, Never>?
@@ -150,7 +151,9 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         self.spinner = spinner
     }
 
-    private func startPairingGate() {
+    /// `afterRemoval` says that the person has just removed the last computer.
+    private func startPairingGate(afterRemoval: Bool = false) {
+        pairingTask?.cancel()
         pairingTask = Task { @MainActor [weak self] in
             guard let self else { return }
             let paired = await environment.pairingStateStore.isPaired()
@@ -172,19 +175,34 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
                 let returning = login?.hasPreviousEnrollment == true
                 if returning { await login?.resumeBeforeFirstPairing() }
                 guard !Task.isCancelled else { return }
+                var model: PairingFlowModel?
+                if afterRemoval, login?.step == .done {
+                    // The page before this one says that the phone was added to
+                    // the account. Someone who was using the app until now
+                    // goes past it.
+                    let signedIn = makePairingModel()
+                    signedIn.continueFromWelcome()
+                    await signedIn.signInContinue()
+                    guard !Task.isCancelled else { return }
+                    model = signedIn
+                }
                 // The sign-in page still has to say that the phone was removed.
-                showPairing(signIn: returning || environment.deletionGate.removalToShow != nil)
+                showPairing(model, signIn: returning || environment.deletionGate.removalToShow != nil)
             }
         }
     }
 
-    private func showPairing(signIn: Bool = false) {
-        guard !environment.deletionGate.isDeleted else { return }
-        let model = PairingFlowModel(
+    private func makePairingModel() -> PairingFlowModel {
+        PairingFlowModel(
             enrollmentService: environment.enrollmentService,
             localNetworkWarmer: environment.localNetworkWarmer,
             stateStore: environment.pairingStateStore)
-        if signIn || environment.loginModel?.showsApprovalWait == true {
+    }
+
+    private func showPairing(_ started: PairingFlowModel? = nil, signIn: Bool = false) {
+        guard !environment.deletionGate.isDeleted else { return }
+        let model = started ?? makePairingModel()
+        if started == nil, signIn || environment.loginModel?.showsApprovalWait == true {
             model.continueFromWelcome()
         }
         pairingModel = model
@@ -262,11 +280,32 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         } onChange: { [weak self] in
             Task { @MainActor in self?.replaceHomeAfterTransition() }
         }
+        let hadComputers = homeHasComputers
+        homeHasComputers = !environment.computerClients.isEmpty
+        if hadComputers, !homeHasComputers {
+            leaveHomeWithoutComputer()
+            return
+        }
         defer { homeClient = client; homeComputerClients = computers }
         guard let homeClient, homeClient != client || homeComputerClients != computers else { return }
         router.replaceHome()
         installToast()
         if homeClient != client { replaceClientBoundCover() }
+    }
+
+    /// The last computer was removed. Without one the app has only sample data
+    /// for the home screen, so home closes before it can read any, and the app
+    /// goes on as at a launch without a computer.
+    private func leaveHomeWithoutComputer() {
+        homeClient = nil
+        observesBell = false
+        environment.toasts.dismiss()
+        dismissCurrentCover(animated: false)
+        if presentedViewController != nil { dismiss(animated: false) }
+        router.stop()
+        removeContent()
+        showSpinner()
+        startPairingGate(afterRemoval: true)
     }
 
     private func replaceHomeAfterTransition() {
@@ -361,7 +400,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     }
 
     private func showRemovalFailed() {
-        installContent(AccountDeletedPage(words: .removed) { [weak self] in
+        installContent(AccountDeletedPage(words: environment.deletionGate.reason == .newPhone ? .newPhone : .removed) { [weak self] in
             guard let self else { return }
             try await environment.leaveRemovedAccount()
             showSignInAfterRemoval()

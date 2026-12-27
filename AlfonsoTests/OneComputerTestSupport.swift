@@ -57,6 +57,7 @@ actor OneComputerVault: ManagementClient {
     nonisolated let vaultMemberID: String?
     private(set) var sent: [Sent] = []
     private var rows = Data("[]".utf8)
+    private var programs = Data("[]".utf8)
     private var listed: Bool? = true
     private var isSilent = false
     private var isFleet = true
@@ -74,6 +75,8 @@ actor OneComputerVault: ManagementClient {
 
     func setRows(_ rows: [[String: Any]]) throws { self.rows = try JSONSerialization.data(withJSONObject: rows) }
     func setRows(_ rows: Data) { self.rows = rows }
+    /// The passwords for programs that other computers have (`programs_elsewhere`).
+    func setPrograms(_ programs: [[String: Any]]) throws { self.programs = try JSONSerialization.data(withJSONObject: programs) }
     func lists(_ value: Bool?) { listed = value }
     func setSilent(_ value: Bool) { isSilent = value }
     func setFleet(_ value: Bool) { isFleet = value }
@@ -115,7 +118,8 @@ actor OneComputerVault: ManagementClient {
         case FedOperation.secretList.rawValue:
             await listGate?.wait()
             if isSilent { throw FedFailure.disconnected }
-            return Data(#"{"mode":"fleet","catch_up":{"complete":true},"secrets":"#.utf8) + rows + Data("}".utf8)
+            return Data(#"{"mode":"fleet","catch_up":{"complete":true},"programs_elsewhere":"#.utf8) + programs
+                + Data(#","secrets":"#.utf8) + rows + Data("}".utf8)
         case FedOperation.connectorsList.rawValue:
             return Data(#"{"rows":"#.utf8) + rows + Data("}".utf8)
         default:

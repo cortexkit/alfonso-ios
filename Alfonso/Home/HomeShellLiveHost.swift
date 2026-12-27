@@ -495,6 +495,14 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private(set) var unconfirmedComputers: Set<Int> = [] {
         didSet { if unconfirmedComputers != oldValue { checkCreatureMoods() } }
     }
+    /// Computers that have ended the pairing with this phone, as indexes into
+    /// `computers`. They answer nothing, so they are among
+    /// `unreachableComputers`, too, once a read has failed.
+    private(set) var unpairedComputers: Set<Int> = [] {
+        didSet { if unpairedComputers != oldValue { checkCreatureMoods() } }
+    }
+    /// What the phone knows about why a computer can't be reached, by its index in `computers`.
+    private var computerAbsences: [Int: ComputerAbsence] = [:]
 
     /// `fleetClients` holds every paired computer's client, which the agent
     /// list, boards and chats are read from; empty reads them from `client`
@@ -615,9 +623,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         }, refreshHead: { [weak self] id in
             await self?.refreshOutboxHead(for: id)
         })
-        outbox.wakeBeforeTypedSend = { [weak self] id in
+        outbox.wakeBeforeSend = { [weak self] id, written in
             guard let self, let row = loader.rows.first(where: { $0.id == id }) else { return }
-            await pageSource(for: row.agent).wakeBeforeSending()
+            await pageSource(for: row.agent).wakeBeforeSending(messageFrom: written)
         }
         for fed in computers.compactMap({ $0 as? FedManagementClient }) {
             guard let key = fed.computerID, reachabilityTasks[key] == nil else { continue }
@@ -625,7 +633,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 for await _ in await fed.reachabilityChanges() {
                     guard !Task.isCancelled, let self else { return }
                     if self.unreachableComputers != self.loader.unreachable
-                        || self.unconfirmedComputers != self.loader.unconfirmed {
+                        || self.unconfirmedComputers != self.loader.unconfirmed
+                        || self.unpairedComputers != self.readUnpaired()
+                        || self.computerAbsences != self.readAbsences() {
                         self.refreshFleetStatus()
                         self.updateEmptyState()
                     }
@@ -665,6 +675,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             apply(rearrange: true)
         }
         if firstAttach {
+            unpairedComputers = readUnpaired()
             computersList.update(computerStatuses(polled: false))
             updateEmptyState()
             boardSnapshots.pruneStale()
@@ -1178,6 +1189,21 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func takeReach() {
         unreachableComputers = loader.unreachable
         unconfirmedComputers = loader.unconfirmed
+        unpairedComputers = readUnpaired()
+        computerAbsences = readAbsences()
+    }
+
+    /// What each computer's dials found out about why it can't be reached.
+    private func readAbsences() -> [Int: ComputerAbsence] {
+        Dictionary(uniqueKeysWithValues: computers.enumerated().compactMap { index, computer in
+            (computer as? FedManagementClient).map { (index, $0.reachabilitySnapshot.absence) }
+        })
+    }
+
+    /// The computers that have ended the pairing, as indexes into `computers`.
+    private func readUnpaired() -> Set<Int> {
+        let ended = EndedPairings.computers()
+        return Set(computers.indices.filter { computers[$0].computerID.map(ended.contains) == true })
     }
 
     private func updateFleetStaleness() {
@@ -2508,7 +2534,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func updateProblemLabels(now: Date) {
         attentionList.update(problems: ComputerProblem.problems(
             computers: computers.indices.map { (computers[$0].computerID, displayName(at: $0) ?? "") },
-            unreachable: unreachableComputers, unconfirmed: unconfirmedComputers,
+            unreachable: unreachableComputers, unconfirmed: unconfirmedComputers, unpaired: unpairedComputers,
             asksStale: asksStale(), approvalsStale: approvalsStale(), holders: holders,
             previous: attentionList.problems, now: now))
     }
@@ -2519,8 +2545,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func computerStatuses(polled: Bool) -> [ComputerStatus] {
         ComputerStatus.statuses(
             computers: computers.indices.map { (computers[$0].computerID, Self.computerName($0, names: computerNames) ?? "") },
-            polled: polled, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers,
-            lastAnswered: lastAnswered, holders: holders,
+            polled: polled, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers, unpaired: unpairedComputers,
+            lastAnswered: lastAnswered, holders: holders, absences: computerAbsences,
             displayNames: pairedDisplayNames)
     }
 
@@ -2529,6 +2555,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// agent's own state rather than a computer's silence.
     private func reach(for agentID: String) -> AgentPagePresentation.ComputerReach {
         guard let holder = holders[agentID] else { return .answering }
+        if unpairedComputers.contains(holder) { return .unpaired }
         if unconfirmedComputers.contains(holder) { return .unconfirmed }
         guard unreachableComputers.contains(holder) else { return .answering }
         return .silent(lastAnswered: lastAnswered[holder])

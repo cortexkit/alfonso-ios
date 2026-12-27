@@ -4,7 +4,10 @@ import SubcFed
 import UIKit
 
 /// Keeps a post until its computer takes it. Each room works on its oldest
-/// retryable post independently; a held post doesn't stop newer posts.
+/// retryable post independently; a held post doesn't stop newer posts. A post
+/// for a computer this phone is no longer paired with is held for the person
+/// to copy, edit or delete. It never goes to another computer by itself: the
+/// removed one may have passed it on already, and it could arrive twice.
 @MainActor @Observable
 final class RoomPostOutbox {
     struct Destination: Hashable, Codable {
@@ -46,6 +49,7 @@ final class RoomPostOutbox {
     private let directory: URL?
     private let now: @MainActor () -> Date
     private let sleep: @Sendable (Duration) async throws -> Void
+    private let isPaired: @MainActor (String) -> Bool
     private let route: @MainActor (String) -> Route?
     private let retryInterval: TimeInterval = 5
     private var phoneIsOnline: Bool?
@@ -59,12 +63,16 @@ final class RoomPostOutbox {
     @ObservationIgnored private var activation: Task<Void, Never>?
     @ObservationIgnored var onReceipt: ((Entry, RoomWriteReceipt) -> Void)?
 
+    /// `route` answers nil for a computer that has no connection right now;
+    /// `isPaired` says whether it can have one again.
     init(directory: URL? = nil, now: @escaping @MainActor () -> Date = { Date() },
          sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+         isPaired: @escaping @MainActor (String) -> Bool = { _ in true },
          route: @escaping @MainActor (String) -> Route?) {
         self.directory = directory
         self.now = now
         self.sleep = sleep
+        self.isPaired = isPaired
         self.route = route
         AppStores.current.storesElsewhere.add(self)
         restore()
@@ -172,6 +180,46 @@ final class RoomPostOutbox {
         kick(destination)
     }
 
+    /// The room's own log holds these posts, whichever computer it was read
+    /// from. No other post has their send ids, so each of them arrived.
+    func roomHas(_ ids: Set<String>, roomId: String) {
+        let arrived = entries.values.filter {
+            ids.contains($0.id) && $0.request.destination.roomId == roomId && $0.problem?.isAccountDeleted != true
+        }
+        guard !arrived.isEmpty else { return }
+        for entry in arrived { forgetAccepted(entry.id) }
+        for destination in Set(arrived.map(\.request.destination)) { kick(destination) }
+    }
+
+    /// Whether the phone's list still has the computer with this key. A
+    /// computer that is only away is still in it. A list that can't be read
+    /// says nothing, so the post keeps waiting.
+    static func isPaired(_ computer: String, preferences: SharedPreferences = .current) -> Bool {
+        guard let paired = PairedComputerList.savedComputerIDs(preferences: preferences) else { return true }
+        return paired.contains(PairedComputer(peerPublicKeyHex: computer, name: "").id)
+    }
+
+    static func isForRemovedComputer(_ problem: SendProblem) -> Bool {
+        problem == .computerNotPaired(since: problem.since)
+    }
+
+    private func holdPosts(forRemoved computer: String) {
+        for id in Array(entries.keys) {
+            guard var entry = entries[id], entry.request.destination.computer == computer, entry.phase != .held,
+                  attempts[entry.request.destination] == nil else { continue }
+            retryTimers.removeValue(forKey: entry.request.destination)?.cancel()
+            entry.phase = .held
+            entry.problem = .computerNotPaired(since: now())
+            entry.lostReplyEffect = nil
+            entry.retryAt = nil
+            entry.respectsRetryHint = false
+            // If this write fails, the next launch finds the computer gone again.
+            try? save(entry)
+            entries[id] = entry
+            scheduleAlert(entry)
+        }
+    }
+
     private func forget(_ id: String) {
         alertTimers.removeValue(forKey: id)?.cancel()
         waitingMarks.remove(id)
@@ -196,6 +244,10 @@ final class RoomPostOutbox {
             $0.request.destination == destination && $0.phase != .held
         }).min(by: { $0.position < $1.position }) else { return nil }
         guard let route = route(destination.computer) else {
+            guard isPaired(destination.computer) else {
+                holdPosts(forRemoved: destination.computer)
+                return nil
+            }
             scheduleRetry(destination, after: retryInterval)
             return nil
         }

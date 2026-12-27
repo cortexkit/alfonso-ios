@@ -75,10 +75,7 @@ struct SecretDeleteStatement: Equatable, Sendable {
     /// A `v2` statement's `items`, after checking its `all_computers` is the
     /// JSON literal `true`.
     private static func items(_ root: [String: Any]) throws(SecretReplyFault) -> [Item] {
-        // A JSON boolean only: `1` would read as true through NSNumber.
-        guard let all = root["all_computers"] as? NSNumber, CFGetTypeID(all) == CFBooleanGetTypeID(),
-              all.boolValue
-        else { throw .malformed("all_computers") }
+        try SecretStatementReader.requireTrue(root, "all_computers")
         guard let values = root["items"] as? [Any], !values.isEmpty else { throw .malformed("items") }
         var items: [Item] = []
         for value in values {
@@ -125,7 +122,8 @@ struct SecretDeleteStatement: Equatable, Sendable {
 /// locally or forwarded. `v4` (`fleetTag`) is drawn up by a vault whose
 /// secrets are kept for the whole fleet: the v3 object, whose `use` is either
 /// the v1 shape or the extended one, plus `mode: "fleet"`, never with
-/// `asking_member_id`, and offering only `once` and `session`. Local program
+/// `asking_member_id`, and offering only `once`, `hour` and `session`. For a
+/// saved login it can also carry `sign_in: true` (`signsIn`). Local program
 /// calls use `ck-secret-local-use-statement/v1`, or `/v2` from a fleet vault.
 /// Any other version is refused.
 struct SecretUseStatement: Equatable, Sendable {
@@ -139,7 +137,7 @@ struct SecretUseStatement: Equatable, Sendable {
     /// The only durations a fleet statement may offer. Any other length of
     /// grant exists in fleet mode only as a signed record, never as an answer
     /// to a statement.
-    static let fleetDurations: Set<SecretModule.Duration> = [.once, .session]
+    static let fleetDurations: Set<SecretModule.Duration> = [.once, .hour, .session]
     /// The coverage that reaches the asking agent's workers as well.
     static let agentAndWorkers = "agent_and_workers"
 
@@ -190,6 +188,10 @@ struct SecretUseStatement: Equatable, Sendable {
     /// in the `v4` and local `v2` versions). False for every earlier version,
     /// which carries no `mode`.
     let isFleet: Bool
+    /// Whether a yes also lets the computer press the website's sign-in
+    /// button after it has typed the login. A statement that doesn't say so
+    /// means no.
+    let signsIn: Bool
 
     init(bytes: Data) throws(SecretReplyFault) {
         let root = try SecretStatementReader.object(bytes)
@@ -208,6 +210,7 @@ struct SecretUseStatement: Equatable, Sendable {
             durations = local.durations
             requestExpiresAtMillis = local.requestExpiresAtMillis
             isFleet = local.isFleet
+            signsIn = false
             return
         }
         // A fleet statement is never forwarded: its key set below has no
@@ -220,8 +223,16 @@ struct SecretUseStatement: Equatable, Sendable {
             "durations", "request_expires_at_ms",
         ], forwarded: forwarded)
         if fleet { keys.insert("mode") }
+        signsIn = fleet && root["sign_in"] != nil
+        if signsIn { keys.insert("sign_in") }
         try SecretStatementReader.requireKeys(root, keys)
         if fleet { try SecretStatementReader.requireFleetMode(root) }
+        // The vault leaves the member out where it means no, and only a website has a sign-in button.
+        if signsIn {
+            try SecretStatementReader.requireTrue(root, "sign_in")
+            guard (root["secret"] as? [String: Any])?["kind"] as? String == SecretModule.Kind.siteLogin.rawValue
+            else { throw .malformed("sign_in") }
+        }
         isFleet = fleet
         requestID = try SecretStatementReader.ulid(root, "request_id")
         memberID = try SecretStatementReader.memberID(root)
@@ -693,6 +704,12 @@ enum SecretStatementReader {
     /// presence is the key set's business.
     static func requireFleetMode(_ object: [String: Any]) throws(SecretReplyFault) {
         guard object["mode"] as? String == fleetMode else { throw .malformed("mode") }
+    }
+
+    /// The member must be the JSON literal `true`: `1` would read as true through NSNumber.
+    static func requireTrue(_ object: [String: Any], _ key: String) throws(SecretReplyFault) {
+        guard let value = object[key] as? NSNumber, CFGetTypeID(value) == CFBooleanGetTypeID(), value.boolValue
+        else { throw .malformed(key) }
     }
 
     /// A version's key set: the local statement's `keys`, plus

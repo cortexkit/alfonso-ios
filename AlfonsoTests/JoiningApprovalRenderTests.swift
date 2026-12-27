@@ -211,8 +211,7 @@ struct JoiningApprovalRenderTests {
             control.sendActions(for: .touchUpInside)
             if exit == "Forget the key" { control.sendActions(for: .touchUpInside) }
         }
-        try await Task.sleep(for: .milliseconds(650))
-        #expect(presenter.presentedViewController == nil)
+        #expect(await WatchTestSupport.eventually { presenter.presentedViewController == nil })
         #expect(forgetCalls == (exit == "Forget the key" ? 1 : 0))
     }
 

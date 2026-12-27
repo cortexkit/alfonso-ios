@@ -176,9 +176,9 @@ struct BoardVersionVectorTests {
 }
 
 /// Waits on something outside the fleet, as the computer serves them: a
-/// `board.state` reply copied byte for byte from prefrontal's tag
-/// `board-external-waits-vectors-v1`, with one item waiting on a person's
-/// reply to a GitHub issue and one on a CI run. Each wait's reference is
+/// recorded `board.state` reply, whose run number is an invented one, with one
+/// item waiting on a person's reply to a GitHub issue and one on a CI run.
+/// Each wait's reference is
 /// `external:` followed by the agent's own words for what it waits on.
 @MainActor
 struct ExternalWaitSampleTests {
@@ -187,7 +187,7 @@ struct ExternalWaitSampleTests {
 
     @Test func theSampleMatchesItsPinnedDigests() throws {
         let pinned = [
-            "board-state.json": "19fd91099a9435092f3caad9b162df981e65750695c73430f6dc225cfe036449",
+            "board-state.json": "473b37ffd82aa3a2a47ad887de4597a2fca0a9b76e82a82eaf3d72bb91187863",
             "README.md": "b09869a45190b33e6bb840340513a6c667f1f5c9578be57c56488d24dc36f174",
         ]
         for (name, digest) in pinned {

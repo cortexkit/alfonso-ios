@@ -341,6 +341,39 @@ struct AddressHasAccountTests {
         #expect(EnrollFlowStub.remaining(rig.host) == 0 && EnrollFlowStub.unscripted(rig.host).isEmpty)
     }
 
+    /// An account made with Apple may have no address. The service would refuse to send its code, so the page goes straight to
+    /// the ways that people sign in with.
+    @Test func anAccountWithoutAnAddressIsProvedByTheWayItSignsIn() async throws {
+        let pending = try AccountDeletionVectors.sample("request-pending", from: "account")
+        let again = EnrollFlowSamples.Case(name: "step-up", method: "POST", path: "/v1/account/deletion", authorization: nil,
+                                           requestBody: nil, status: 403, headers: [:], body: Data(#"{"error":"step_up_required"}"#.utf8))
+        let proof = try AddressDeletionRig.signIn(.apple, account: nil)
+        let rig = try AddressDeletionRig(withoutAddress: proof + [again] + proof + [pending.http()])
+        try await rig.withPage { page, window in
+            @MainActor func press(_ title: String) throws {
+                let control = try #require(PairingReferenceTests.controls(in: page.view).first { $0.accessibilityLabel == title })
+                control.sendActions(for: .touchUpInside)
+            }
+            #expect(!UIKitComparison.accessibility(in: window).compactMap(\.label).contains { $0.contains("email") })
+            try press("Continue")
+            try await readTestProgress { rig.flow.step == .chooseWay }
+            page.view.layoutIfNeeded()
+            let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
+            #expect(labels.contains("Sign in with Apple") && labels.contains("Sign in with GitHub") && labels.contains("Use a passkey"), "\(labels)")
+            #expect(!labels.contains("Sign in with email"), "\(labels)")
+            try press("Sign in with Apple")
+            try await readTestProgress { rig.flow.step == .hold }
+        }
+        // A proof that has expired leads back to the same ways, not to a code.
+        await rig.flow.confirmHold()
+        #expect(rig.flow.step == .chooseWay)
+        await rig.flow.prove(with: AddressReplies.prompt(.apple, host: rig.host))
+        await rig.flow.confirmHold()
+        #expect(rig.flow.step == .finished)
+        #expect(!rig.paths.contains("/v1/login/email/start"))
+        #expect(EnrollFlowStub.remaining(rig.host) == 0 && EnrollFlowStub.unscripted(rig.host).isEmpty)
+    }
+
     @Test(arguments: providers)
     func aProofOfAnotherAccountCountsForNothing(_ method: LoginMethod) async throws {
         let rig = try AddressDeletionRig(then: try AddressDeletionRig.signIn(method, account: "01K00000000000000000000E05"))
@@ -576,13 +609,23 @@ private final class AddressDeletionRig {
     private(set) var refreshes = 0
     private let client: AccountClient
     private let accountID: String
-    lazy var flow = AccountDeletionRequestFlow(email: "person@example.com", accountID: accountID, client: client,
+    private let email: String
+    lazy var flow = AccountDeletionRequestFlow(email: email, accountID: accountID, client: client,
                                                toasts: ToastCenter(), readAgain: { [weak self] in
                                                    self?.refreshes += 1
                                                    return false
                                                })
 
+    /// An account without an address: the service is asked for no code.
+    init(withoutAddress replies: [Reply]) throws {
+        email = ""
+        refusal = PhoneLogin.AddressHasAccount(reply: Data())
+        accountID = try AccountClient.accountID(fromJWT: Self.credentials().jwt)
+        (client, host) = AccountDeletionVectors.client(gate: try AccountDeletionVectors.gate(), cases: replies)
+    }
+
     init(methods: String = #"["github","passkey"]"#, then replies: [Reply]) throws {
+        email = "person@example.com"
         let refused = try AddressReplies.refusal(finishing: .email, methods: methods)
         refusal = PhoneLogin.AddressHasAccount(reply: refused.body)
         accountID = try AccountClient.accountID(fromJWT: Self.credentials().jwt)

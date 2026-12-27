@@ -18,7 +18,13 @@ actor OccipitalEngine {
         return previous
     }
     #endif
-    static let preparationBudget: Duration = .milliseconds(250)
+    static let preparationBudget: Duration = {
+        #if DEBUG
+        // The full check runs on machines much slower than an iPhone, where a page would fall back to plain text by chance.
+        if let text = ProcessInfo.processInfo.environment["ALFONSO_PREPARATION_BUDGET_MS"], let value = Int(text) { return .milliseconds(value) }
+        #endif
+        return .milliseconds(250)
+    }()
     /// A live revision's measurements share the chunk's deadline rather than
     /// starting a fresh budget for each inline component or block.
     @TaskLocal static var preparationDeadline: ContinuousClock.Instant?

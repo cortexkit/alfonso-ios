@@ -54,10 +54,13 @@ final class PairingSignInController: PhoneSignInPage {
     private var removal: AccountDeletionGate.Removal?
     private let section: PairingLoginSection?
     private let makePrompt: ((LoginMethod) -> LoginProviderPrompt)?
+    private let openWeb: (URL) -> Void
     private var nameRejected = false
 
     init(model: PairingFlowModel, login: LoginModel?, removals: AccountDeletionGate? = nil,
-         makePrompt: ((LoginMethod) -> LoginProviderPrompt)? = nil) {
+         makePrompt: ((LoginMethod) -> LoginProviderPrompt)? = nil,
+         openWeb: @escaping (URL) -> Void = { UIApplication.shared.open($0) }) {
+        self.openWeb = openWeb
         self.model = model
         self.removals = removals
         removal = removals?.removalToShow
@@ -223,7 +226,17 @@ final class PairingSignInController: PhoneSignInPage {
         if !notices.isEmpty { boxes.append(menu.card(notices, retainRows: true)) }
         let introduction = "New to CortexKit? Your first sign-in creates an account."
         boxes.append(menu.footnote(methods.contains(.passkey) ? introduction + " Use a passkey if you already have one." : introduction))
+        boxes.append(legalLinks(menu, width: width))
         return boxes
+    }
+
+    /// A first sign-in creates an account, so both pages are in reach before it.
+    private func legalLinks(_ menu: PairingPaperMenu, width: CGFloat) -> MenuBox {
+        let links = [("Privacy policy", SettingsPage.privacyPolicy), ("Terms", SettingsPage.terms)].map { title, page in
+            menu.link(title) { [openWeb] in openWeb(page) }
+        }
+        let fits = links.reduce(0) { $0 + $1.size.width } <= width
+        return fits ? .line(links, gap: 0) : .column(links, gap: 0, width: width)
     }
 }
 
@@ -704,7 +717,12 @@ enum PhoneSignInMethodButton {
     /// One button for each way that the account knows and this phone offers.
     static func boxes(for refusal: PhoneLogin.AddressHasAccount, offered: LoginAvailability, menu: PairingPaperMenu, dark: Bool,
                       enabled: Bool, working: LoginMethod? = nil, action: @escaping (LoginMethod) -> Void) -> [MenuBox] {
-        refusal.methods.filter(offered.methods.contains).map { method in
+        boxes(refusal.methods.filter(offered.methods.contains), menu: menu, dark: dark, enabled: enabled, working: working, action: action)
+    }
+
+    static func boxes(_ methods: [LoginMethod], menu: PairingPaperMenu, dark: Bool, enabled: Bool, working: LoginMethod? = nil,
+                      action: @escaping (LoginMethod) -> Void) -> [MenuBox] {
+        methods.map { method in
             box(method, menu: menu, dark: dark, enabled: enabled, isWorking: method == working) { action(method) }
         }
     }

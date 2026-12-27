@@ -33,16 +33,18 @@ struct RunnerHeldSendTests: AsyncPredicateTestWaits {
         #expect(one.presentation(for: "c-first", agentName: agentName, storedIDs: ["c-first"], retried: []) == nil)
     }
 
+    private func result(_ name: String) throws -> [String: Any] {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("Fixtures/phone-reader-send-awaits-v2/\(name).json")
+        let reply = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        return try #require(reply["result"] as? [String: Any])
+    }
+
+    private func receipts(_ name: String) throws -> [[String: Any]] { try #require(result(name)["queuedSends"] as? [[String: Any]]) }
+
     /// The words about the restart stand under the message that waits for it,
     /// and go when the runner has taken it.
     @Test func aRunnerRestartExplainsOnlyTheMessageThatWaitsForIt() throws {
-        func result(_ name: String) throws -> [String: Any] {
-            let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-                .appendingPathComponent("Fixtures/phone-reader-send-awaits-v2/\(name).json")
-            let reply = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
-            return try #require(reply["result"] as? [String: Any])
-        }
-        func receipts(_ name: String) throws -> [[String: Any]] { try #require(result(name)["queuedSends"] as? [[String: Any]]) }
         let id = try #require(result("01-send-restarting")["clientMessageId"] as? String)
         let expected = HeldSendPresentation(text: "The runner is restarting. Your message will start when it’s ready.",
                                             canSendAgain: false, stillGoes: true)
@@ -72,7 +74,7 @@ struct RunnerHeldSendTests: AsyncPredicateTestWaits {
     /// Chat Views' own two answers for a message whose computer can't reach its Credential Vault: while the runner tries, and
     /// after it has given up.
     @Test func aMissingVaultIsNamedWhileItIsAwaitedAndAfterwards() throws {
-        let samples = ServedSampleFolder(name: "chat-list-vault-wait-v1", manifest: "f26f9323fb3179e21bc163552397f4bc77530b5a52a8bdbfbcf1a16a2fcfeda3")
+        let samples = ServedSampleFolder(name: "chat-list-vault-wait-v2", manifest: "e223a3fe29eebe6b8c4c14a9d75bd98bc46ba4cb37a6356f7e753c24eee8bdb9")
         try samples.checkManifest()
         func shown(_ name: String, on computer: String?) throws -> HeldSendPresentation? {
             let raw = try #require(samples.object("vault-wait", [name])["entries"] as? [[String: Any]])
@@ -93,6 +95,61 @@ struct RunnerHeldSendTests: AsyncPredicateTestWaits {
             == "No answer: the Credential Vault on studio couldn't be reached in time.")
         let wait = TranscriptLastRun(state: "active", awaits: .init(party: "runner", reason: "credential_vault_unavailable"))
         #expect(wait.reportingText(computerName: "studio") == "Waiting for the Credential Vault on studio.")
+    }
+
+    /// The computer keeps such a message for as long as the Sleep lasts, so no time stands beside it.
+    @Test func aMessageToASleepingFonsoSaysThatItWaitsForItToWake() throws {
+        let receipt = try #require(receipts("02-page-restarting").first)
+        let name = try #require(receipt["clientMessageId"] as? String)
+        func shown(_ change: [String: Any]) throws -> HeldSendPresentation? {
+            presentation(name, in: try RunnerHeldSamples.sends([receipt.merging(change) { $1 }]))
+        }
+        #expect(try shown(["awaits": ["party": "person", "reason": "agent_asleep", "sinceMs": 1]]) == HeldSendPresentation(
+            text: "This waits until \(agentName) wakes up.", canSendAgain: false, stillGoes: true))
+        #expect(try shown(["awaits": ["party": "person", "reason": "runner_restart"]]) == nil)
+        let moved = try #require(try shown(["state": "unsent", "reason": "session_moving"]))
+        #expect(moved.text.hasSuffix("\n\(agentName) was moving, so this wasn't sent.") && moved.canSendAgain)
+    }
+
+    /// Chat Views holds the message as long as these last, so it names what ends them and no time.
+    @Test(arguments: [
+        ("session_restoring", "person", "needs_folder",
+         "This chat comes back once its folder is chosen on Studio. It was /work/meadow. Your message goes out when the chat is back."),
+        ("session_restoring", "runner", "restoring",
+         "This chat is being brought back from the backup. Your message goes out when the chat is back."),
+        ("run_paused", "person", "auth_required",
+         "Broca's last reply is paused until you sign in again. Your message goes out when the reply goes on."),
+        ("run_paused", "runner", "account_limit",
+         "Broca's last reply is paused until its account has room. Your message goes out when the reply goes on."),
+        ("run_paused", "person", "spend_limit", "A spending limit pauses Broca's last reply. Your message goes out when the reply goes on."),
+        ("key_unavailable", "person", nil,
+         "The Credential Vault on Studio is locked or still starting. Your message goes out when the vault is ready."),
+    ] as [(String, String, String?, String)])
+    func aMessageHeldWithoutAnEndSaysWhatEndsTheWait(_ reason: String, party: String, cause: String?, words: String) throws {
+        let receipt = try #require(receipts("02-page-restarting").first)
+        let name = try #require(receipt["clientMessageId"] as? String)
+        var awaits: [String: Any] = ["party": party, "reason": reason, "sinceMs": 1, "path": "/work/meadow"]
+        awaits["cause"] = cause
+        let sends = try RunnerHeldSamples.sends([receipt.merging(["awaits": awaits]) { $1 }])
+        #expect(sends.presentation(for: name, agentName: agentName, computerName: "Studio", storedIDs: [], retried: [])
+            == HeldSendPresentation(text: words, canSendAgain: false, stillGoes: true))
+    }
+
+    /// The entry of a kept message has only the code, and the chat may have another model by now.
+    @Test(arguments: [
+        ("provider_not_signed_in", nil, "No key or sign-in is left for this Fonso's model. Add one on Studio or choose another model, then send again."),
+        ("model_unknown", nil, "This Fonso's model isn't available any more. Choose another model, then send again."),
+        ("session_restoring", "needs_owner",
+         "You can read this chat, but it takes no messages: nobody on Studio answers for its account yet."),
+    ] as [(String, String?, String)])
+    func aMessageItsRunnerRefusedSaysWhy(_ code: String, cause: String?, words: String) throws {
+        let receipt = try #require(receipts("02-page-restarting").first)
+        let name = try #require(receipt["clientMessageId"] as? String)
+        var change: [String: Any] = ["state": "unsent", "reason": "runner_refused", "runnerCode": code, "endedAtMs": 2]
+        change["cause"] = cause
+        let sends = try RunnerHeldSamples.sends([receipt.merging(change) { $1 }])
+        let shown = try #require(sends.presentation(for: name, agentName: agentName, computerName: "Studio", storedIDs: [], retried: []))
+        #expect(shown.text == "Didn't reach Broca\n\(words)" && shown.canSendAgain && shown.isUnsent)
     }
 
     @Test func timeoutExplainsWhyAndOffersOneNewSend() throws {

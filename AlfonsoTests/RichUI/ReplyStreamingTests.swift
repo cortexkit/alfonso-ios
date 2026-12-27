@@ -441,7 +441,7 @@ extension EngineTests {
                 let delay = slow && !delayed
                 delayed = true
                 lock.unlock()
-                if delay { Thread.sleep(forTimeInterval: 0.35) }
+                if delay { Thread.sleep(forTimeInterval: OccipitalEngine.preparationBudget / .seconds(1) + 0.1) }
                 if slow { return 20 }
                 return .nan
             }

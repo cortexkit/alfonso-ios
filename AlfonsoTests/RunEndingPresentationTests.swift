@@ -621,11 +621,13 @@ extension RunEndingPresentationTests {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("Fixtures/phone-reader-spend-limit-v1")
         let pausedAt = Date(timeIntervalSince1970: 1_900_000_235) // 65 s before the limit resets.
-        let limit = "Paused: the project reached its US$0.20 daily spending limit."
+        let limit = "Paused: the next step could cost more than the project's US$0.20 daily spending limit has left. "
+            + "US$0.19 is spent or held back today."
+        let room = "by itself when there is room: after other work has finished, after you raise the limit, or when it resets"
         let samples: [(String, String?, String?)] = [
             ("01-last-run-paused-card-open.json", "example-card",
-             "\(limit) It goes on when you approve the card, or when the limit resets in 1 min."),
-            ("02-last-run-paused-no-card.json", nil, "\(limit) It goes on when the limit resets in 1 min."),
+             "\(limit) It goes on when you approve the card, or \(room) in 1 min."),
+            ("02-last-run-paused-no-card.json", nil, "\(limit) It goes on \(room) in 1 min."),
             ("03-last-run-resumed-and-finished.json", nil, nil),
         ]
         for (file, card, sentence) in samples {
@@ -646,13 +648,25 @@ extension RunEndingPresentationTests {
         }
         let resets: Int64 = (1_793_707_200 + 2 * 3_600 + 14 * 60) * 1_000 // 14:14 UTC, 2 h 14 min after noon.
         let goesOn = "It goes on when the limit resets in 2 h 14 min, at 14:14."
+        let withRoom = "It goes on by itself when there is room: after other work has finished, after you raise the limit, "
+            + "or when it resets in 2 h 14 min, at 14:14."
         let cases: [(TranscriptLastRun, String)] = [
             (paused(.init(scope: "alfonso", id: "agent-a", period: "month", limitNanos: 5_000_000_000,
                           spentNanos: 4_820_000_000, resetsAtMs: resets)),
-             "Paused: the Fonso reached its US$5.00 monthly spending limit. US$4.82 spent this month. \(goesOn)"),
+             "Paused: the Fonso's next step could cost more than its US$5.00 monthly spending limit has left. "
+                + "US$4.82 is spent or held back this month. \(withRoom)"),
+            (paused(.init(scope: "alfonso", id: "agent-a", period: "month", limitNanos: 5_000_000_000,
+                          spentNanos: 5_120_000_000, resetsAtMs: resets)),
+             "Paused: the Fonso reached its US$5.00 monthly spending limit. US$5.12 spent this month. \(goesOn)"),
+            (paused(.init(scope: "overall", period: "day", limitNanos: 5_000_000_000, spentNanos: 5_000_000_000, resetsAtMs: resets)),
+             "Paused: your US$5.00 daily spending limit is reached. \(goesOn)"),
+            (paused(.init(scope: "overall", period: "day", limitNanos: 5_000_000_000, spentNanos: 2_800_000_000, resetsAtMs: resets)),
+             "Paused: the next step could cost more than your US$5.00 daily spending limit has left. "
+                + "US$2.80 is spent or held back today. \(withRoom)"),
             (paused(.init(scope: "sign_in", id: "key-1", period: "day", limitNanos: 2_000_000_000,
                           spentNanos: 1_500_000_000, resetsAtMs: resets)),
-             "Paused: the Fonso's sign-in reached its US$2.00 daily spending limit. US$1.50 spent today. \(goesOn)"),
+             "Paused: the next step could cost more than the US$2.00 daily spending limit of the Fonso's sign-in has left. "
+                + "US$1.50 is spent or held back today. \(withRoom)"),
             (paused(.init(scope: "overall", period: "month", limitNanos: 50_000_000_000, resetsAtMs: resets)),
              "Paused: your US$50.00 monthly spending limit is reached. \(goesOn)"),
             // A scope added later still names the amount; a period added later doesn't.
@@ -674,8 +688,25 @@ extension RunEndingPresentationTests {
         }
         let after = Self.now.addingTimeInterval(3 * 3_600)
         #expect(cases[0].0.reportingText(now: after, calendar: Self.calendar, locale: Self.locale)
-            == "Paused: the Fonso reached its US$5.00 monthly spending limit. US$4.82 spent this month. "
-            + "The limit reset at 14:14.")
+            == "Paused: the Fonso's next step could cost more than its US$5.00 monthly spending limit has left. "
+            + "US$4.82 is spent or held back this month. The limit reset at 14:14.")
+    }
+
+    /// The limit may not be reached at all, and then no words may say so.
+    @Test func aPauseForAnotherReasonNeverSaysThatTheLimitIsReached() {
+        func words(_ reason: String?, card: String? = nil) -> String? {
+            TranscriptLastRun(runID: "run", state: "paused", reason: "spend_limit",
+                              awaits: .init(party: "runner", reason: "spend_limit"),
+                              spendLimit: .init(scope: "overall", period: "day", limitNanos: 5_000_000_000, spentNanos: 1_200_000_000,
+                                                resetsAtMs: 1_793_715_240_000, reason: reason, cardId: card))
+                .reportingText(now: Self.now, calendar: Self.calendar, locale: Self.locale)
+        }
+        let unseen = "Paused: CortexKit can't see what your other computers have spent. "
+            + "You chose to stop paid work until they're connected again. It goes on by itself then"
+        #expect(words("totals_unsynced") == unseen + ".")
+        #expect(words("totals_unsynced", card: "card") == unseen + ", or when you approve the card.")
+        #expect(words("a_later_reason") == "Paused: a spending limit holds this work for now. It goes on by itself.")
+        #expect(words("limit_reached") == words(nil))
     }
 
     /// A member of the wrong type drops only that part: the pause still shows,

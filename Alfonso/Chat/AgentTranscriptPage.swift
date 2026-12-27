@@ -662,11 +662,14 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         var spentNanos: Int64? = nil
         /// When the period ends and the run can go on by itself.
         var resetsAtMs: Int64? = nil
+        /// Why the run may not go on, when the limit itself isn't the reason.
+        var reason: String? = nil
         /// The person's approval card for this pause, while it is open.
         var cardId: String? = nil
 
         init(scope: String? = nil, id: String? = nil, period: String? = nil, limitNanos: Int64? = nil,
-             spentNanos: Int64? = nil, resetsAtMs: Int64? = nil, cardId: String? = nil) {
+             spentNanos: Int64? = nil, resetsAtMs: Int64? = nil, reason: String? = nil, cardId: String? = nil) {
+            self.reason = reason
             self.scope = scope
             self.id = id
             self.period = period
@@ -686,6 +689,7 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
             limitNanos = try? values?.decodeIfPresent(Int64.self, forKey: .limitNanos)
             spentNanos = try? values?.decodeIfPresent(Int64.self, forKey: .spentNanos)
             resetsAtMs = try? values?.decodeIfPresent(Int64.self, forKey: .resetsAtMs)
+            reason = try? values?.decodeIfPresent(String.self, forKey: .reason)
             cardId = try? values?.decodeIfPresent(String.self, forKey: .cardId)
         }
     }
@@ -972,7 +976,7 @@ extension TranscriptLastRun {
 
     private var spendLimitWords: SpendLimitWords {
         SpendLimitWords(scope: spendLimit?.scope, period: spendLimit?.period, limitNanos: spendLimit?.limitNanos,
-                        spentNanos: spendLimit?.spentNanos, resetsAtMs: spendLimit?.resetsAtMs,
+                        spentNanos: spendLimit?.spentNanos, resetsAtMs: spendLimit?.resetsAtMs, reason: spendLimit?.reason,
                         cardOpen: spendLimit?.cardId != nil)
     }
 
@@ -986,7 +990,8 @@ extension TranscriptLastRun {
 
         enum Wording: Equatable {
             case resets
-            case goesOn(afterCard: Bool)
+            /// `withRoom`: the limit still has money left, so other work that ends can make room for the next step.
+            case goesOn(afterCard: Bool, withRoom: Bool)
         }
 
         func text(now: Date, calendar: Calendar, locale: Locale) -> String {
@@ -1024,9 +1029,10 @@ extension TranscriptLastRun {
             let weekday = formatter.string(from: date)
             let (ahead, passed) = switch wording {
             case .resets: ("It resets", "It reset at \(time).")
-            case .goesOn(let afterCard):
-                (afterCard ? "It goes on when you approve the card, or when the limit resets"
-                           : "It goes on when the limit resets",
+            case let .goesOn(afterCard, withRoom):
+                ("It goes on " + (afterCard ? "when you approve the card, or " : "")
+                    + (withRoom ? "by itself when there is room: after other work has finished, after you raise the limit, or when it resets"
+                                : "when the limit resets"),
                  "The limit reset at \(time).")
             }
             return minutes.map { minutes in

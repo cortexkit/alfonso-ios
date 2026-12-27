@@ -52,6 +52,20 @@ enum AskPhotos {
             : "The photos didn't finish sending. Nothing was answered. Try again."
     }
 
+    /// Whether a recorded answer has exactly the photos that were sent with an
+    /// answer, in their order. The computer gives each photo an id of its own
+    /// when it saves the answer, and the record doesn't name the upload. It
+    /// keeps the sent name, type and bytes as they were, so those are compared.
+    static func recorded(_ attachments: [AskAttachment]?, match sent: [MessageAttachment]) -> Bool {
+        (attachments ?? []).elementsEqual(sent) { recorded, photo in
+            recorded.title == photo.filename && recorded.mime == photo.mime && recorded.byteCount == photo.data.count
+        }
+    }
+
+    static func leftBehindText(_ count: Int, answers: Bool = false) -> String {
+        "Your \(count == 1 ? "photo" : "photos") didn't go with \(answers ? "them" : "it")."
+    }
+
     /// A fresh attempt starts fresh uploads. No refused or expired reference is
     /// kept in the draft, and a lost mutation reply never calls this again.
     static func upload(_ photos: [MessageAttachment], client: any ManagementClient) async throws -> [AskPhotoReference] {

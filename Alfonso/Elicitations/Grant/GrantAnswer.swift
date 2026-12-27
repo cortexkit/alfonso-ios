@@ -41,7 +41,7 @@ enum GrantAnswer: Sendable {
     }
 
     static let features = ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch",
-                           "grant-card-alternatives"]
+                           "grant-card-alternatives"] + ElicitationWireKeys.savedSecretFeatures
 
     var choiceID: String {
         switch self {

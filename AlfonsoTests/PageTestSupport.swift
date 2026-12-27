@@ -31,9 +31,9 @@ enum PageStandIn {
 
     /// A manifest listing the three files above, with unknown fields that
     /// must be ignored.
-    static func manifestJSON(network: String = "no") -> Data {
+    static func manifestJSON(network: String = "no", entry: Data = entryHTML) -> Data {
         let files: [(String, String, Data, String)] = [
-            ("index.html", "art_entry01", entryHTML, "text/html"),
+            ("index.html", "art_entry01", entry, "text/html"),
             ("app.js", "art_app01", appJS, "text/javascript"),
             ("css/style.css", "art_style01", styleCSS, "text/css"),
         ]
@@ -53,8 +53,8 @@ enum PageStandIn {
         "art_entry01": entryHTML, "art_app01": appJS, "art_style01": styleCSS,
     ]
 
-    static func manifest(network: String = "no") throws -> PageManifest {
-        try PageManifest.decode(manifestJSON(network: network))
+    static func manifest(network: String = "no", entry: Data = entryHTML) throws -> PageManifest {
+        try PageManifest.decode(manifestJSON(network: network, entry: entry))
     }
 
     /// A manifest built from `files` (path, artifact id, bytes), with the
@@ -208,7 +208,7 @@ final class RecordingPageRequest: PageResourceRequest {
 
 /// Waits, up to `timeout`, for `condition` to hold. Answers whether it did.
 @MainActor
-func pageEventually(timeout: Duration = .seconds(5), _ condition: @MainActor () -> Bool) async -> Bool {
+func pageEventually(timeout: Duration = .seconds(15), _ condition: @MainActor () -> Bool) async -> Bool {
     let deadline = ContinuousClock.now + timeout
     while !condition() {
         if ContinuousClock.now >= deadline { return false }

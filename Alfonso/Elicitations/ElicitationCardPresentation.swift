@@ -232,7 +232,7 @@ enum ElicitationCardPresentation {
         // vault's own reply.
         // A permission decision is final here. Each computer applies it
         // separately; only Permissions can say where it took effect.
-        guard !record.isSecretUse, !record.isManifestBinding, !record.isVaultAccess, !record.isGrantCard,
+        guard !record.isSecretUse, !record.isVaultAccess, !record.isGrantCard,
               record.state == ElicitationWireKeys.stateAnswered,
               record.answeredOption?.effect.isDecline != true
         else { return false }
@@ -268,15 +268,6 @@ enum ElicitationCardPresentation {
         let hours = minutes / 60
         let rest = minutes % 60
         return rest == 0 ? "\(hours) h" : "\(hours) h \(rest) min"
-    }
-
-    /// Characters of a preview shown before the reader expands it.
-    static let previewExcerptLimit = 280
-
-    /// The preview as the card first shows it, and whether anything was cut.
-    static func previewExcerpt(_ text: String) -> (text: String, truncated: Bool) {
-        guard text.count > previewExcerptLimit else { return (text, false) }
-        return (String(text.prefix(previewExcerptLimit)) + "…", true)
     }
 
     /// The icon for a target, by its kind. An unknown kind gets a generic mark;

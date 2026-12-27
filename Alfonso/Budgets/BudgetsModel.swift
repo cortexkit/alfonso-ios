@@ -87,6 +87,8 @@ final class BudgetsModel {
         // Show the readings without waiting for the event history to catch up.
         reading = Reading(computer: computer, status: status, events: held.rows, readAt: readAt)
         failure = nil
+        // Without a limit the page has no list of reached ones.
+        guard !status.hasNoLimits else { return }
         let history = await readEvents(of: computer.client, starting: held)
         guard !Task.isCancelled, generation == ticket else { return }
         eventsByKey[computer.key] = history

@@ -45,6 +45,22 @@ enum TextReferenceLinks {
     private struct Key: Hashable {
         let text: String
         let repository: ProjectInformation.Repository?
+        let names: [String]
+    }
+
+    /// What the library reads beside the text: the project's record, and the names of several words that an
+    /// `@` may be meant for. A name of one word is found without being named here.
+    private struct Context: Encodable {
+        let project: ProjectInformation?
+        let names: [String]
+
+        private enum Keys: String, CodingKey { case names = "mention_names" }
+
+        func encode(to encoder: any Encoder) throws {
+            try project?.encode(to: encoder)
+            var container = encoder.container(keyedBy: Keys.self)
+            if !names.isEmpty { try container.encode(names, forKey: .names) }
+        }
     }
 
     /// The resolver is pure and independent of UIKit. A lock lets rich-reply
@@ -102,15 +118,17 @@ enum TextReferenceLinks {
         resolution(source, project: project, transient: transient).text(tableLinks: tableLinks, ids: ids)
     }
 
-    /// The same cached library call supplies mention spans and issue links.
-    static func mentions(in source: String, transient: Bool = false) -> [Reference] {
-        resolution(source, project: nil, transient: transient).mentions
+    /// The same cached library call supplies mention spans and issue links. `names` are the names of several
+    /// words that the text may address (`MentionDisplaySnapshot.namesOfSeveralWords`).
+    static func mentions(in source: String, names: [String] = [], transient: Bool = false) -> [Reference] {
+        resolution(source, project: nil, names: names, transient: transient).mentions
     }
 
-    private static func resolution(_ source: String, project: ProjectInformation?, transient: Bool) -> Resolution {
+    private static func resolution(_ source: String, project: ProjectInformation?, names: [String] = [],
+                                   transient: Bool) -> Resolution {
         let probe = Self.probe
         probe?.noteLookup()
-        let key = Key(text: source, repository: project?.repository)
+        let key = Key(text: source, repository: project?.repository, names: names)
         cache.lock.lock()
         defer { cache.lock.unlock() }
         if let cached = cache.values[key] { return cached }
@@ -119,7 +137,7 @@ enum TextReferenceLinks {
             return cached.value
         }
         probe?.noteResolution()
-        let result = resolve(source, project: project)
+        let result = resolve(source, project: project, names: names)
         if transient {
             cache.live.append((key, result))
             if cache.live.count > 8 { cache.live.removeFirst(cache.live.count - 8) }
@@ -129,14 +147,15 @@ enum TextReferenceLinks {
         return result
     }
 
-    private static func resolve(_ source: String, project: ProjectInformation?) -> Resolution {
+    private static func resolve(_ source: String, project: ProjectInformation?, names: [String]) -> Resolution {
         MarkdownReadMeter.note(.references, source)
         var project = project
         if let repository = project?.repository,
            repository.host == nil || repository.owner == nil || repository.name == nil {
             project?.repository = nil
         }
-        let projectJSON = project.flatMap { try? JSONEncoder().encode($0) }
+        let context = project == nil && names.isEmpty ? nil : Context(project: project, names: names)
+        let projectJSON = context.flatMap { try? JSONEncoder().encode($0) }
             .map { String(decoding: $0, as: UTF8.self) } ?? "null"
         guard let json = try? OccipitalReferenceResolver.references(in: source, project: projectJSON),
               let response = try? JSONDecoder().decode(Response.self, from: Data(json.utf8))

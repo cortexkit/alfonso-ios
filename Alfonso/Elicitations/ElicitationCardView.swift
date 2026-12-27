@@ -23,7 +23,6 @@ final class ElicitationCardView: ApprovalCardBody {
     private var computerNames: [String] { store.displayComputerNames(fixtureNames: fixtureComputerNames) }
     private var picks: ElicitationPicksSelection
     var factsExpanded: Bool
-    private var previewExpanded = false
     private var explanationExpanded = false
     private var sourceExpanded = false
     private var dangerExpanded = false
@@ -492,18 +491,10 @@ final class ElicitationCardView: ApprovalCardBody {
         invalidateRowMeasurements()
     }
 
+    /// The whole text, however long it is: it's what a yes sends, and the
+    /// buttons stand below it.
     private func previewSection(_ preview: ElicitationRecord.Preview) -> UIView {
-        let excerpt = ElicitationCardPresentation.previewExcerpt(preview.text)
-        let contents = { (previewExpanded: Bool) in
-            ApprovalUI.selectable(previewExpanded ? preview.text : excerpt.text)
-        }
-        if excerpt.truncated {
-            let disclosure = ApprovalUI.textDisclosure(expanded: previewExpanded, color: Palette.amber,
-                makeBody: { contents($0) }, didToggle: { [weak self] in self?.previewExpanded = $0 },
-                relayout: { [weak self] in self?.layoutDisclosure($0) })
-            return ApprovalUI.block(preview.label, [disclosure])
-        }
-        return ApprovalUI.block(preview.label, [contents(previewExpanded)])
+        ApprovalUI.block(preview.label, [ApprovalUI.selectable(preview.text)])
     }
 
     private func dryRunSection(_ dryRun: ElicitationRecord.DryRun) -> UIView {

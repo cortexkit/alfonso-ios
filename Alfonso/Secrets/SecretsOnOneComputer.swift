@@ -145,16 +145,27 @@ final class SecretsOnOneComputer {
     /// The secrets on the list that the page reads.
     var homeEntries: [SecretListEntry] { homeKey.map { entries(on: $0) } ?? page?.entries ?? [] }
 
-    /// The secrets that each other computer keeps alone.
+    /// The secrets that each other computer keeps alone, or that work nowhere else, such as its password for `sudo`.
     var cards: [Card] {
         guard let homeKey else { return [] }
         let fleet = fleetKeys
         return computers.flatMap { computer -> [Card] in
             guard computer.key != homeKey, fleet.contains(computer.key), let model = others[computer.key] else { return [] }
             return entries(on: computer.key).filter {
-                $0.sharing.isKeptOnOneComputer || onTheirWay.contains(Target(key: computer.key, name: $0.name))
+                $0.isForAProgram || $0.sharing.isKeptOnOneComputer || onTheirWay.contains(Target(key: computer.key, name: $0.name))
             }.map { Card(place: place(computer.key), entry: $0, model: model, answers: answers(computer.key)) }
         }
+    }
+
+    /// Passwords for programs of computers that have no card above, because this phone isn't paired with them or can't reach them.
+    var programsWithoutCard: [SecretProgramElsewhere] {
+        let shown = keptNames
+        return (page?.programsElsewhere ?? []).filter { shown[$0.memberID]?.contains($0.name) != true }
+    }
+
+    /// The paired computer's name, or nil for one that this phone isn't paired with.
+    func computerName(of program: SecretProgramElsewhere) -> String? {
+        computers.first { $0.client.vaultMemberID == program.memberID }.map { place($0.key).name }
     }
 
     /// The names that other computers keep alone, by the id of their vault.
@@ -503,6 +514,7 @@ extension SecretsOnOneComputer {
         let rows: [Row]
         let work: [String: Work]
         let keptNames: [String: Set<String>]
+        let programs: [SecretProgramElsewhere]
         let notices: [String]
         let sending: Target?
     }
@@ -518,7 +530,7 @@ extension SecretsOnOneComputer {
                                        deleting: card.model.deleting, checkingDelete: card.model.checkingDelete,
                                        fleet: card.model.fleetPage))
             }, uniquingKeysWith: { first, _ in first }),
-            keptNames: keptNames, notices: notices, sending: sending)
+            keptNames: keptNames, programs: programsWithoutCard, notices: notices, sending: sending)
     }
 
     /// What became of the last changes here and on the other computers' cards.

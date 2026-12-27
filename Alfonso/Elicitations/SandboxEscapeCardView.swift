@@ -100,7 +100,9 @@ final class SandboxEscapeCardView: ApprovalCardBody {
         let command = request.codeCommand
         let folder = request.codeFolder
         let shell = request.codeShell
-        var rows: [UIView] = [captioned(SandboxEscapeCard.commandLabel, ApprovalUI.block(nil, [commandBlock(command)])),
+        var commandRows: [UIView] = [captioned(SandboxEscapeCard.commandLabel, ApprovalUI.block(nil, [commandBlock(command)]))]
+        if let note = record.commandNote { commandRows.append(ApprovalUI.text(note, AskPageFonts.body, Palette.inkSoft)) }
+        var rows: [UIView] = [ApprovalUI.column(commandRows, gap: 8),
             ApprovalUI.block(nil, [captioned(SandboxEscapeCard.folderLabel, SandboxEscapeCodeText(text: folder, speaksValue: true)),
                                    captioned(SandboxEscapeCard.shellLabel, SandboxEscapeCodeText(text: shell, speaksValue: true))], gap: 12)]
         let alwaysOffered = choices.contains(.alwaysPrograms)

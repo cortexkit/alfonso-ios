@@ -17,13 +17,14 @@ struct ShareInboxImporterTests: AsyncPredicateTestWaits {
             .appendingPathComponent("\(name)-\(UUID().uuidString)", isDirectory: true)
     }
 
-    private func outbox(evidence: MessageDedupeEvidence = MessageDedupeEvidenceTests.fresh()) -> MessageOutbox {
-        MessageOutbox(dedupeEvidence: evidence, retryInterval: .seconds(60))
+    private func outbox() -> MessageOutbox {
+        MessageOutbox(retryInterval: .seconds(60))
     }
 
-    private func agentShare(_ id: String, state: ShareInboxItem.State = .notSent) -> ShareInboxItem {
+    private func agentShare(_ id: String, state: ShareInboxItem.State = .notSent,
+                            createdAt: Date = Date(timeIntervalSince1970: 100)) -> ShareInboxItem {
         ShareInboxItem(
-            id: id, createdAt: Date(timeIntervalSince1970: 100),
+            id: id, createdAt: createdAt,
             target: .agent(agentId: "a1", session: Self.session, harness: "opencode", computer: Self.computer),
             text: "Look\n\n[Page](https://example.com)", state: state)
     }
@@ -91,10 +92,12 @@ struct ShareInboxImporterTests: AsyncPredicateTestWaits {
         withExtendedLifetime((inbox, box)) {}
     }
 
-    @Test func aShareThatMayHaveArrivedIsHeldWithoutRepeatEvidence() async throws {
+    /// The extension may have sent the share through a different session,
+    /// whose first receipt cannot be recovered by repeating it in this chat.
+    @Test func aShareFromAnUncertainExtensionSendIsHeld() async throws {
         let root = Self.folder("share-inbox")
         defer { try? FileManager.default.removeItem(at: root) }
-        try agentShare("share-2", state: .uncertain).save(to: root)
+        try agentShare("share-2", state: .uncertain, createdAt: Date()).save(to: root)
         let sender = ScriptedSender([])
         let box = outbox()
         await importer(root: root, outbox: box, store: SentMessageStore(directory: Self.folder("share-records")),
@@ -104,28 +107,10 @@ struct ShareInboxImporterTests: AsyncPredicateTestWaits {
         #expect(box.visibleProblem(for: "share-2")?.kind == .uncertain
                     || box.standing(for: "share-2")?.problem?.kind == .uncertain,
                 "an uncertain share wasn't held")
-        try? await Task.sleep(for: .milliseconds(100))
-        #expect(await sender.sent.isEmpty, "a share that may have arrived was sent again without evidence")
-    }
-
-    /// A share that may have arrived is never sent again, even when its
-    /// computer has shown it recognises repeated message ids: it may have run
-    /// through the share sheet's own share session, whose record of it this
-    /// session's repeat check can't see.
-    @Test func aShareThatMayHaveArrivedIsNeverSentAgainEvenWhenRepeatsAreRecognised() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try agentShare("share-3", state: .uncertain).save(to: root)
-        let evidence = MessageDedupeEvidenceTests.fresh()
-        await evidence.note(receiptShowsRepeats: true, session: Self.session, computer: Self.computer)
-        let sender = ScriptedSender([])
-        let box = outbox(evidence: evidence)
-        await importer(root: root, outbox: box,
-                       store: SentMessageStore(directory: Self.folder("share-records")),
-                       client: ShareRoomsClient(), sender: sender, said: SaidLog()).drain()
+        #expect(!box.allowsSendingAgain(recordID: "share-2"))
+        box.retryAllNow()
         try? await Task.sleep(for: .milliseconds(100))
         #expect(await sender.clientMessageIDs.isEmpty, "a share that may have arrived was sent again")
-        #expect(!box.allowsSendingAgain(recordID: "share-3"))
         withExtendedLifetime(box) {}
     }
 

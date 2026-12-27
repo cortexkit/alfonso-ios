@@ -79,6 +79,19 @@ import UIKit
         #expect(await newer.calls == [FedOperation.spendLimitsStatus.rawValue, FedOperation.spendLimitsEvents.rawValue])
     }
 
+    /// The page lists reached limits only when there are any limits, so without one their list isn't read.
+    @Test func withoutALimitTheReachedOnesAreNotRead() async throws {
+        let unlimited: [String: Any] = ["priced_nanos": 5, "held_nanos": 0, "estimated_nanos": 0, "reached": false, "resets_at_ms": 9]
+        let client = Self.Client(status: try Self.statusData("status-in-period", edits: [
+            "alfonso_default": [String: Any](), "overall": ["day": unlimited, "month": unlimited],
+            "alfonso": [String: Any](), "project": [String: Any](), "sign_in": [String: Any](),
+        ]), events: try Self.sample("budget-owner-v1.4", "events.reply"))
+        let model = BudgetsModel(computers: [computer("home", "Studio", client)])
+        await model.refresh()
+        #expect(model.reading?.status.hasNoLimits == true)
+        #expect(await client.calls == [FedOperation.spendLimitsStatus.rawValue])
+    }
+
     @Test func sharesFollowEachPeriodAndMissingIsNotZero() throws {
         let status = try Self.status("status-stale-rollover")
         let date = BudgetsPresentation.date(1767398400000)
@@ -92,6 +105,20 @@ import UIKit
         #expect(rows[2].row.today.amount == nil && rows[2].row.month.amount == 0)
         #expect(rows[3].row.detail == "No report yet")
         #expect(rows[3].row.today.amount == nil && rows[3].row.month.amount == nil)
+    }
+
+    /// The tracker knows only that this computer exists, because one of the two has an older version.
+    @Test func aComputerWhoseReportCannotBeReadSaysWhatHelps() throws {
+        let status = try BudgetWire.decode(
+            BudgetStatus.self, from: Self.sample("budget-fleet-v1.6-pretag", "status-unreadable-computer.reply"))
+        let rows = presentation(status, at: BudgetsPresentation.date(1767340800000), single: true).computerRows
+        try #require(rows.count == 2)
+        #expect(rows[1].row.detail == "Its spending can't be read" && rows[1].row.today.amount == nil && rows[1].row.month.amount == nil)
+        #expect(rows[1].notes == ["Update CortexKit on this computer and on home-mac."])
+        // One that could be read before still counts with its last amounts.
+        let known = try BudgetWire.decode(
+            BudgetStatus.self, from: Self.sample("budget-fleet-v1.6-pretag", "status-unreadable-after-a-readable-record.reply"))
+        #expect(known.computers?.allSatisfy { $0.timeZone != nil } == true)
     }
 
     @Test func aMissingShareDrawsADashButACountedZeroDrawsMoney() throws {

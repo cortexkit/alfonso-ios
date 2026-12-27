@@ -33,6 +33,7 @@ actor LostAnswerClient: ManagementClient {
     /// Every effect id whose outcome was asked for, in order.
     private(set) var settledLookups: [String] = []
     private(set) var getCalls = 0
+    private var uploads = 0
 
     /// `record` is the body `ask.get` serves; nil makes that read fail.
     init(record: Data?, tracksEffects: Bool = true) {
@@ -95,6 +96,17 @@ actor LostAnswerClient: ManagementClient {
             case let .json(data): return data
             case .lost: throw ManagementCallError(message: "\(method): the connection closed")
             }
+        case FedOperation.attachmentBegin.rawValue:
+            uploads += 1
+            return try JSONSerialization.data(withJSONObject: [
+                "attachmentId": "upload-\(uploads)", "chunkBytes": 1_024, "maxBytes": 1_000_000, "expiresAt": 4_000_000_000_000,
+            ])
+        case FedOperation.attachmentAppend.rawValue:
+            return try JSONSerialization.data(withJSONObject: ["landedOffset": params["offset"] as? Int ?? 0])
+        case FedOperation.attachmentStatus.rawValue:
+            return try JSONSerialization.data(withJSONObject: ["landedOffsets": [0]])
+        case FedOperation.attachmentCommit.rawValue:
+            return try JSONSerialization.data(withJSONObject: ["committed": true])
         default:
             throw ManagementCallError(message: "\(method): not served by LostAnswerClient")
         }
@@ -128,6 +140,20 @@ enum LostAnswerFixture {
 
     static func record(answer: String? = nil, dismissed: Bool = false) -> Data {
         try! JSONSerialization.data(withJSONObject: object(answer: answer, dismissed: dismissed))
+    }
+
+    static let photo = MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: Data([1, 2, 3, 4]))
+
+    /// A photo as a closed ask lists it (`Fixtures/ask-attachments-v1`): by an
+    /// id the computer gave it, never by the id of its upload.
+    static func recordedPhoto(title: String = "photo.jpg", mime: String = "image/jpeg", bytes: Int = 4) -> [String: Any] {
+        ["artifactId": "art_answer", "title": title, "mime": mime, "byteCount": bytes, "kind": "file", "sealed": true]
+    }
+
+    static func answered(_ answer: String, photos: [[String: Any]]) -> Data {
+        var record = object(answer: answer)
+        if !photos.isEmpty { record["answerAttachments"] = photos }
+        return try! JSONSerialization.data(withJSONObject: record)
     }
 
     static func pending() throws -> AskRequest {
@@ -350,14 +376,66 @@ enum LostAnswerFixture {
         #expect(model.status == .unsettled)
         #expect(await client.settledLookups.count == 2)
     }
+
+    // MARK: Answers with photos
+
+    /// Sends "Ship now" with `photos` and loses the reply. The transport can't
+    /// say what became of it, so the record read afterwards decides.
+    private func answerWithPhotosLosingTheReply(
+        _ photos: [MessageAttachment], record: Data, tracksEffects: Bool
+    ) async -> AskListViewModel {
+        let client = LostAnswerClient(record: record, tracksEffects: tracksEffects)
+        await client.script(.askPersistAnswer, .lost)
+        await client.settle(LostAnswerClient.effect(1), .indeterminate)
+        let model = AskListViewModel(client: client)
+        model.setPhotos(photos, requestID: F.requestID)
+        _ = await model.submitConfirmedAnswer("Ship now", requestID: F.requestID)
+        #expect(await client.sentCount(.askPersistAnswer) == 1)
+        return model
+    }
+
+    /// Somebody gave the same answer on another device, without the photo. The
+    /// words alone would pass for this phone's answer.
+    @Test(arguments: [true, false])
+    func theSameWordsWithoutThePhotoAreNotTheSentAnswer(tracksEffects: Bool) async {
+        let model = await answerWithPhotosLosingTheReply(
+            [F.photo], record: F.answered("Ship now", photos: []), tracksEffects: tracksEffects)
+        #expect(model.actionNotice?.text
+            == "Already answered — showing the recorded answer. Your photo didn't go with it.")
+        #expect(model.answerPhotos[F.requestID] == nil, "the photo stayed in the composer of a closed question")
+        #expect(!model.isAwaitingOutcome(F.requestID))
+    }
+
+    @Test(arguments: [true, false])
+    func theSameWordsWithOtherPhotosAreNotTheSentAnswer(tracksEffects: Bool) async {
+        for recorded in [F.recordedPhoto(bytes: 5), F.recordedPhoto(title: "other.jpg"), F.recordedPhoto(mime: "image/png")] {
+            let model = await answerWithPhotosLosingTheReply(
+                [F.photo, F.photo], record: F.answered("Ship now", photos: [F.recordedPhoto(), recorded]),
+                tracksEffects: tracksEffects)
+            #expect(model.actionNotice?.text
+                == "Already answered — showing the recorded answer. Your photos didn't go with it.")
+        }
+        let model = await answerWithPhotosLosingTheReply(
+            [], record: F.answered("Ship now", photos: [F.recordedPhoto()]), tracksEffects: tracksEffects)
+        #expect(model.actionNotice?.text == "Already answered — showing the recorded answer.")
+    }
+
+    @Test(arguments: [true, false])
+    func theSameWordsWithTheSentPhotoReadAsSent(tracksEffects: Bool) async {
+        let model = await answerWithPhotosLosingTheReply(
+            [F.photo], record: F.answered("Ship now", photos: [F.recordedPhoto()]), tracksEffects: tracksEffects)
+        #expect(model.actionNotice?.text == "Answer sent.")
+        #expect(model.answerPhotos[F.requestID] == nil)
+    }
 }
 
 /// A form's answers whose reply was lost, decided as a one-question answer is.
 @Suite @MainActor struct AskLostFormTests {
     private static let requestID = "ask_form_v1_kinds"
 
-    private static func kindsData(answered: Bool = false) throws -> Data {
+    private static func kindsData(answered: Bool = false, photos: [[String: Any]] = []) throws -> Data {
         var raw = try AskFormVectors.object("records.json")["kinds_get"] as! [String: Any]
+        if !photos.isEmpty { raw["answerAttachments"] = photos }
         if answered {
             raw["answeredAt"] = 2_000
             var rounds = raw["rounds"] as! [[String: Any]]
@@ -381,14 +459,17 @@ enum LostAnswerFixture {
     /// Sends the untouched form, loses the reply, and has the transport answer
     /// the lookup with `outcome`.
     private func sendLosingTheReply(
-        _ outcome: SecretFakeVault.Settled, answered: Bool = false, tracksEffects: Bool = true
+        _ outcome: SecretFakeVault.Settled, answered: Bool = false, tracksEffects: Bool = true,
+        photos: [MessageAttachment] = [], recordedPhotos: [[String: Any]] = []
     ) async throws -> (AskListViewModel, LostAnswerClient, AskRequest) {
         let ask = try AskFormVectors.record("kinds_get")
-        let client = LostAnswerClient(record: try Self.kindsData(answered: answered), tracksEffects: tracksEffects)
+        let client = LostAnswerClient(
+            record: try Self.kindsData(answered: answered, photos: recordedPhotos), tracksEffects: tracksEffects)
         await client.script(.askPersistAnswer, .lost)
         await client.settle(LostAnswerClient.effect(1), outcome)
         let model = AskListViewModel(client: client)
         model.syncFormDraft(with: ask)
+        model.setPhotos(photos, requestID: Self.requestID)
         _ = await model.submitForm(ask)
         _ = await model.submitForm(ask)
         #expect(await client.sentCount(.askPersistAnswer) == 1)
@@ -458,6 +539,49 @@ enum LostAnswerFixture {
         #expect(model.status.message == AskLostAnswerTests.notRecorded)
         #expect(await client.settledLookups.isEmpty)
         #expect(model.canAnswer(ask))
+    }
+
+    // MARK: Forms with photos
+
+    @Test(arguments: [true, false])
+    func theSameFormAnswersWithoutThePhotoAreNotTheSentOnes(tracksEffects: Bool) async throws {
+        let (model, _, _) = try await sendLosingTheReply(
+            .indeterminate, answered: true, tracksEffects: tracksEffects, photos: [LostAnswerFixture.photo])
+        #expect(model.actionNotice?.text
+            == "Already answered. Showing the recorded answers. Your photo didn't go with them.")
+        #expect(model.answerPhotos[Self.requestID] == nil, "the photo would show up in the next round's composer")
+    }
+
+    @Test(arguments: [true, false])
+    func theSameFormAnswersWithTheSentPhotoReadAsSent(tracksEffects: Bool) async throws {
+        let (model, _, _) = try await sendLosingTheReply(
+            .indeterminate, answered: true, tracksEffects: tracksEffects, photos: [LostAnswerFixture.photo],
+            recordedPhotos: [LostAnswerFixture.recordedPhoto()])
+        #expect(model.actionNotice?.text == "Answers sent.")
+        #expect(model.answerPhotos[Self.requestID] == nil)
+    }
+
+    /// Answers that weren't recorded keep their photo for another try. When
+    /// somebody else answers and the Fonso adds a round, that photo doesn't
+    /// belong to the questions asked then.
+    @Test func aPhotoSentForOneRoundDoesNotReachTheNextRoundsComposer() async throws {
+        let photo = LostAnswerFixture.photo
+        let (model, _, ask) = try await sendLosingTheReply(.notSent, photos: [photo])
+        model.applyLiveRecord(ask)
+        #expect(model.answerPhotos[Self.requestID] == [photo])
+
+        let followUp = try AskFormVectors.record("kinds_get") { raw in
+            raw["revision"] = 2
+            raw["round"] = 2
+            var rounds = raw["rounds"] as! [[String: Any]]
+            rounds.append(["round": 2, "questions": [
+                ["id": "extra_note", "kind": "text", "title": "One more thing", "recommended": "Nothing"],
+            ]])
+            raw["rounds"] = rounds
+        }
+        model.applyLiveRecord(followUp)
+        #expect(model.isOpen(followUp))
+        #expect(model.answerPhotos[Self.requestID] == nil)
     }
 }
 

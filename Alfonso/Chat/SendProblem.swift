@@ -60,8 +60,8 @@ struct SendProblem: Codable, Equatable, Sendable {
         case notDelivered
         /// The runner refused the message for now until the outbox stopped
         /// trying (`RunnerRefusalWait`), or something is missing that only a
-        /// person can put right (`harnessMissing`, `folderMissing`). It was never taken, so the
-        /// reader can send it again under the same message id.
+        /// person can put right (`harnessMissing`, `folderMissing`, `UnusableModel`). It was never
+        /// taken, so the reader can send it again under the same message id.
         case triesEnded
         case agentMoving
         case agentMoved
@@ -212,6 +212,7 @@ extension SendProblem {
            case let .string(code)? = fields["runnerCode"], ["harness_not_installed", "harness_broken"].contains(code) {
             var harness: String?
             if case let .string(name)? = fields["harness"] { harness = name }
+            if fields["cause"] == .string("switched_off") { return harnessOff(harness, since: now, computerName: computerName) }
             return harnessMissing(harness, broken: code == "harness_broken", since: now, computerName: computerName)
         }
         if error.managementCode == "runner_refused", case let .object(fields)? = error.managementDetail,
@@ -220,7 +221,26 @@ extension SendProblem {
             if case let .string(folder)? = fields["path"], !folder.isEmpty { path = folder }
             return folderMissing(path, since: now, computerName: computerName)
         }
+        if let upload = error.unwrappingUndispatched as? ChatUploadRefusal, upload.isFolderMissing {
+            return folderMissing(upload.path, since: now, computerName: computerName)
+        }
         let detail = technicalDetail(error)
+        if error.managementCode == "runner_refused", case let .object(fields)? = error.managementDetail,
+           case let .string(code)? = fields["runnerCode"], fields["class"] != .string("transient") {
+            if code == ChatRestoring.code, case let .string(reason)? = fields["cause"] {
+                return refused("Couldn't be sent", ChatRestoring(reason: reason).sentence(computerName: computerName),
+                               detail: detail, since: now)
+            }
+            func text(_ key: String) -> String? { if case let .string(value)? = fields[key] { value } else { nil } }
+            if let model = UnusableModel(runnerCode: code, provider: text("provider"), model: text("model")) {
+                return SendProblem(kind: .triesEnded, title: notDelivered(since: now).title,
+                                   explanation: model.sentence(computerName: computerName), detail: detail, since: now)
+            }
+            if code == ChatLoadProblem.notBackedUpCode {
+                return refused("Couldn't be sent", ChatLoadProblem.notBackedUp.sentence(computerName: computerName),
+                               detail: detail, since: now)
+            }
+        }
         if let refusal = error.transientRunnerRefusal(on: route) {
             return refusedForNow(refusal, triesEnd: triesEnd, since: now, computerName: computerName, detail: detail)
         }
@@ -316,9 +336,8 @@ extension SendProblem {
                     since: since, reason: "taken_back")
     }
 
-    /// For a message whose connection dropped mid-send, when its computer
-    /// recognises a repeat: the outbox sends it again under the same id, and
-    /// the computer answers with its first receipt if it already has it.
+    /// For a dropped send the outbox can repeat on the same route within the
+    /// resend window. Chat Views returns the first receipt for the same id.
     static func droppedWhileSending(detail: String?, since now: Date) -> SendProblem {
         waiting(
             "Connection dropped",
@@ -411,6 +430,17 @@ extension SendProblem {
             harness: harness, isHarnessBroken: broken)
     }
 
+    /// The person switched the program off, so installing it again wouldn't help and isn't offered.
+    private static func harnessOff(_ harness: String?, since: Date, computerName: String?) -> SendProblem {
+        let program = harness.flatMap(HarnessMoveWords.Harness.init(rawValue:))?.title ?? "its program"
+        let computer = computerName ?? "the computer"
+        return SendProblem(
+            kind: .triesEnded, title: "\(program.prefix(1).uppercased())\(program.dropFirst()) is switched off",
+            explanation: "This chat needs \(program), and it's switched off on \(computer). Switch it on in Alfonso there, in the settings "
+                + "under Third-Party Harnesses, then send again. Your message stays here.",
+            detail: nil, since: since, reason: "harness_off")
+    }
+
     /// The runner's name for a chat whose folder isn't there.
     static let folderMissingCause = "workdir_missing"
 
@@ -418,7 +448,7 @@ extension SendProblem {
         let computer = computerName ?? "the computer"
         return SendProblem(
             kind: .triesEnded, title: "The chat's folder is gone",
-            explanation: "This chat works in \(path ?? "a folder") on \(computer), and that folder isn't there any more. "
+            explanation: "This chat works in \(path.flatMap { PushPayloadReader.displayText($0, limit: 300) } ?? "a folder") on \(computer), and that folder isn't there any more. "
                 + "Put it back, then send again. Your message stays here.",
             detail: nil, since: since, reason: "folder_missing")
     }
@@ -574,12 +604,13 @@ extension SendProblem {
         // Show the outbox's next attempt, not the account's reset or the time the card opens.
         let retryAt = refusal.retryAt(after: now)
         var problem = computerNotReady(detail: detail, since: now, computerName: computerName)
-        if let triesEnd {
+        if refusal.waitsWithoutEnd, let known = refusal.waitsFor(computerName: computerName) {
+            problem = waiting(known.title, known.reason, detail: detail, since: now)
+        } else if let triesEnd {
             let until = accountTime(triesEnd, now: now)
             let keepsTrying = "The app keeps trying to send this message until \(until)."
-            if refusal.runnerCode == ModelListProblem.code,
-               let reason = ModelListProblem(cause: refusal.cause)?.waiting(computerName: computerName) {
-                problem = waiting("Waiting for the AI model list", "\(reason) \(keepsTrying)", detail: detail, since: now)
+            if let known = refusal.waitsFor(computerName: computerName) {
+                problem = waiting(known.title, "\(known.reason) \(keepsTrying)", detail: detail, since: now)
             } else if refusal.namedWait != nil, retryAt < triesEnd {
                 if let code = refusal.accountCode {
                     problem = accountWait(code: code, retryAt: retryAt, since: now, detail: detail)
@@ -631,13 +662,16 @@ extension SendProblem {
         return formatter.string(from: date)
     }
 
+    /// iOS lets no app send while it's closed, so the time alone would promise
+    /// too much. "This chat" and not "Alfonso", because what a computer
+    /// accepted and gave back later is watched only by its open chat.
     static func accountWait(code: String, retryAt: Date, since: Date, detail: String? = nil) -> SendProblem {
-        let time = accountTime(retryAt, now: since)
-        let explanation = switch code {
-        case "account_limit_exhausted": "The Fonso's account is at its usage limit. This message sends by itself at \(time)."
-        case "concurrency_full": "The Fonso's account is busy with other replies. This message sends by itself at \(time)."
-        default: "No account can take this message yet. It sends by itself at \(time)."
+        let reason = switch code {
+        case "account_limit_exhausted": "The Fonso's account is at its usage limit."
+        case "concurrency_full": "The Fonso's account is busy with other replies."
+        default: "No account is free yet."
         }
+        let explanation = "\(reason) This message goes out at \(accountTime(retryAt, now: since)) if this chat is open then, or when you open it later."
         return waiting("Waiting for an account", explanation, detail: detail, since: since)
     }
 

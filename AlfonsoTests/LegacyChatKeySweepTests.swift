@@ -13,6 +13,7 @@ struct LegacyChatKeySweepTests {
         defaults.set(true, forKey: "reader.transcript-content.simple.3:one")
         defaults.set(false, forKey: "reader.transcript-content.simple.3:two")
         defaults.set(true, forKey: "chatToolDetails")
+        defaults.set(["computer\u{1}session\u{1}occipital": 123.0], forKey: "messageDedupeEvidenceByComputer")
         let unrelatedKey = "reader.transcript-content.simple-preview"
         defaults.set("keep", forKey: unrelatedKey)
 

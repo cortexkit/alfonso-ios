@@ -203,13 +203,13 @@ struct VoiceTranscriberTests {
         _ transport: FakeVoiceTransport?, phone: FakePhoneRecognizer = FakePhoneRecognizer(),
         nowMs: Int64 = 1_750_000_000_000
     ) -> VoiceTranscriber {
-        VoiceTranscriber(transport: transport, phone: phone, nowMs: { nowMs }, sleep: { _ in })
+        VoiceTranscriber(transport: transport, phone: phone, otherComputers: { [] }, nowMs: { nowMs }, sleep: { _ in })
     }
 
     // MARK: Engine choice
 
     @Test(arguments: ["en-US", "fr-FR"])
-    func theSelectionUsesTheRecognizersLanguage(_ language: String) async throws {
+    func thePhoneOffersItsLanguageAndNamesNoneForTheRecording(_ language: String) async throws {
         let transport = try remoteTransport()
         let phone = FakePhoneRecognizer()
         phone.language = language
@@ -217,7 +217,7 @@ struct VoiceTranscriberTests {
         let params = try #require(transport.params(of: VoiceWire.Method.select).first)
         let requirements = try #require(params["requirements"] as? [String: Any])
         let engine = try #require((params["caller_local"] as? [[String: Any]])?.first)
-        #expect(requirements["language"] as? String == language)
+        #expect(requirements["language"] == nil)
         #expect(engine["languages"] as? [String] == [language])
     }
 
@@ -789,6 +789,16 @@ struct VoiceTranscriberTests {
         }
         #expect(away.params(of: VoiceWire.Method.select).count == 4)
         #expect(!away.methods().contains(VoiceWire.Method.submit))
+    }
+
+    /// Without a hosted engine, routing can choose one of the Local AI Engine. Voice and Media doesn't know its models.
+    @Test func anEngineOfAnotherModuleIsNoEngineForThisPhone() async throws {
+        let transport = try remoteTransport()
+        transport.choices = [.success(Data(#"{"decision_id":"d","expires_at_ms":4000000000000,"engine":{"module":"synapse","provider":"local","model":"parakeet-tdt-0.6b-v3"}}"#.utf8))]
+        await #expect(throws: VoiceTranscriptionFailure(code: "no_route", reason: "missing_capability")) {
+            _ = try await transcriber(transport).transcribe(job())
+        }
+        #expect(!transport.methods().contains(VoiceWire.Method.submit))
     }
 
     @Test func anUnknownSelectionReasonUsesTheGenericSentence() async throws {

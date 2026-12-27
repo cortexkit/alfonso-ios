@@ -4,6 +4,7 @@ enum LegacyChatKeySweep {
     static func remove(from defaults: UserDefaults) {
         defaults.removeObject(forKey: "reader.transcript-content")
         defaults.removeObject(forKey: "chatToolDetails")
+        defaults.removeObject(forKey: "messageDedupeEvidenceByComputer")
         for key in defaults.dictionaryRepresentation().keys where key.hasPrefix("reader.transcript-content.simple.") {
             defaults.removeObject(forKey: key)
         }

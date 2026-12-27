@@ -210,7 +210,10 @@ final class AppEnvironment {
     }
 
     @ObservationIgnored private lazy var roomPostOutbox: RoomPostOutbox = {
-        let outbox = RoomPostOutbox(directory: RoomPostOutbox.standardDirectory) { [weak self] key in
+        let outbox = RoomPostOutbox(directory: RoomPostOutbox.standardDirectory, isPaired: { [weak self] key in
+            // Deleting the account ends every post in its own way (`refuseDeletedAccount`).
+            self?.deletionGate.isDeleted != false || RoomPostOutbox.isPaired(key)
+        }) { [weak self] key in
             guard let self, !deletionGate.isDeleted,
                   let entry = computerClients.first(where: { $0.computer.peerPublicKeyHex == key }) else { return nil }
             return .init(client: entry.client, name: entry.computer.name)
@@ -435,11 +438,20 @@ final class AppEnvironment {
         }
     }
 
+    /// Earlier builds kept signed answers to repository approval cards in
+    /// `ManifestBindingJournal` below Application Support. Nothing reads those
+    /// answers now, so launch removes the leftover folder.
+    static func removeLeftoverManifestBindingJournal(in support: URL) {
+        try? FileManager.default.removeItem(
+            at: support.appendingPathComponent("ManifestBindingJournal", isDirectory: true))
+    }
+
     /// Chooses the transport at launch: a live client for every saved
     /// computer, or fixtures when none is saved. A first computer is paired
     /// in the first-run flow; more can be paired from the Computers page.
     static func bootstrap() -> AppEnvironment {
         AppStores.current.leaveAccountIfRemovedEarlier()
+        AppStores.current.startOverOnAnotherPhone()
         let settings = FedSettings.load()
         let transport = Self.transport(account: settings,
             computers: AccountDeletionGate.live.isDeleted ? [] : PairedComputerList.load())
@@ -447,6 +459,7 @@ final class AppEnvironment {
         // Nothing reads it now, so the leftover folder is removed.
         let places = AppStores.current.places
         try? FileManager.default.removeItem(at: places.formerFleet)
+        Self.removeLeftoverManifestBindingJournal(in: places.support)
         LegacyChatKeySweep.removeShared(from: AppGroup.defaults)
         Task.detached(priority: .utility) { BackupExclusion.applyAtLaunch(places: places) }
         // The first chat is drawn with it, on the main thread.
@@ -487,6 +500,7 @@ final class AppEnvironment {
         // when each is tried. A message names the paired computer it is for;
         // one that names none, saved before messages recorded their computer
         // or queued on fixtures, goes to the first.
+        VoiceComputers.paired = { [weak environment] in environment?.computerClients.map(\.client) ?? [] }
         MessageOutbox.shared.accountDeleted = { [weak environment] in environment?.deletionGate.isDeleted != false }
         ReviewServices.shared.outbox?.accountDeleted = { [weak environment] in environment?.deletionGate.isDeleted != false }
         environment.startAccountQueues = Task { @MainActor in
@@ -555,13 +569,27 @@ final class AppEnvironment {
                                         session: session, computerID: client.computerID)
     }
 
-    /// Adds `computer` to the saved list, unless it is there already, and
-    /// reconnects to every computer. It starts from the current stored list.
-    /// Returns the saved list.
+    /// Adds `computer`, which this phone has just been paired with, to the
+    /// saved list, and reconnects to every computer. If an entry for it is
+    /// there already, the new pairing takes that one's place in the list, and
+    /// nothing learned under the old one counts for it. That is so even if the
+    /// computer doesn't count as unpaired any more (`EndedPairings`): it can
+    /// have taken a session as soon as it accepted, before the person said yes
+    /// here. It starts from the current stored list. Returns the saved list.
     @discardableResult
     func addPairedComputer(_ computer: PairedComputer) async -> [PairedComputer] {
         guard !deletionGate.isDeleted else { return PairedComputerList.load() }
-        persistPairedComputer(computer)
+        var saved = PairedComputerList.load()
+        if let place = saved.firstIndex(where: { $0.id == computer.id }) {
+            // Saved without the old entry first: the list forgets what belongs
+            // to a pairing when the pairing leaves it.
+            saved.remove(at: place)
+            persistPairedList(saved)
+            saved.insert(computer, at: place)
+            persistPairedList(saved)
+        } else {
+            persistPairedComputer(computer)
+        }
         await applyConnectionSettings(account: FedSettings.load())
         return PairedComputerList.load()
     }
@@ -701,9 +729,9 @@ final class AppEnvironment {
     }
 
     /// Removes the computer with `key` from the saved list and reconnects to
-    /// the computers left. Returns the saved list. The Computers page offers
-    /// it only while another computer stays paired, since with none the app
-    /// falls back to sample data.
+    /// the computers left. Returns the saved list. With none left, the root
+    /// leads to the pairing page (`RootViewController`), as it does at a launch
+    /// without a computer.
     ///
     /// After the account was deleted the copies stay, and so does what the
     /// person hadn't sent: `AccountDeletedPage` promises that the phone keeps its data.

@@ -6,6 +6,7 @@
 #
 #   scripts/ci-suite.sh build <file>            builds the app and its tests, and packs them into <file>
 #   scripts/ci-suite.sh part <n> <of> <file>    runs one part of the tests from that file
+#   scripts/ci-suite.sh suites <file> <filter>...   runs the named tests from that file, "-only-testing:AlfonsoTests/<Suite>"
 #   scripts/ci-suite.sh keyboard <file>         runs the tests that need the on-screen keyboard
 #
 # Every machine needs this checkout at the same path: many tests read their samples from the source folder.
@@ -13,12 +14,17 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib/check-tests.sh
+. scripts/lib/prepare-simulator.sh
 
 DATA="$PWD/DerivedData/suite"
 LOGS="$PWD/DerivedData/suite-logs"
 mkdir -p "$DATA" "$LOGS"
-# The same two settings as in scripts/run-suite.sh, which says why.
-export TEST_RUNNER_ALFONSO_FRAME_PNGS=0 TEST_RUNNER_ALFONSO_ON_DEVICE_SPEECH=1
+# The same settings as in scripts/run-suite.sh, which says why.
+export TEST_RUNNER_ALFONSO_FRAME_PNGS=0 TEST_RUNNER_ALFONSO_ON_DEVICE_SPEECH=1 TEST_RUNNER_TZ=Europe/Madrid
+# These machines are slow: a rich reply gets more time than the 250 ms that it has in the app.
+export TEST_RUNNER_ALFONSO_PREPARATION_BUDGET_MS=5000
+# Where the tests keep a page that differs from its recording, for scripts/take-changed-pages.sh.
+export TEST_RUNNER_ALFONSO_CHANGED_PAGES="$LOGS/changed-pages"
 
 build() {
   xcodegen generate
@@ -32,6 +38,12 @@ build() {
     grep -E "error:|Killed|signal" "$LOGS/build.log" | sort -u | head -40 >&2 || tail -40 "$LOGS/build.log" >&2
     exit "$status"
   fi
+  # The machines with iOS 26.5 have an older Xcode, whose test library lacks what these tests were compiled against.
+  # Tests look beside themselves first, so they take the library of the Xcode that built them along.
+  local platform="$(xcrun --sdk iphonesimulator --show-sdk-platform-path)/Developer"
+  local products="$DATA/Build/Products/Debug-iphonesimulator"
+  cp -R "$platform"/Library/Frameworks/*Testing*.framework "$products/"
+  cp "$platform"/usr/lib/*Testing*.dylib "$products/"
   # The tests need what was built, not what the compiler read to build it.
   tar --zstd -cf "$1" --exclude '*.swiftmodule' --exclude '*.a' --exclude '*.o' -C "$DATA/Build/Products" .
   ls -lh "$1"
@@ -60,6 +72,7 @@ print(found[0] if found else "")
   fi
   xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
   xcrun simctl bootstatus "$SIM_UDID" -b >/dev/null
+  prepare_simulator "$SIM_UDID"
 }
 
 run() {
@@ -68,6 +81,8 @@ run() {
   xcodebuild test-without-building -xctestrun "$RUN" -destination "platform=iOS Simulator,id=$SIM_UDID" \
     -derivedDataPath "$DATA/run" -collect-test-diagnostics never -parallel-testing-enabled NO \
     -resultBundlePath "$bundle" "$@" > "$log" 2>&1 || status=$?
+  # The app keeps no photo of an unsent message when less than a gigabyte is free, so a full disk fails tests.
+  df -h . | awk 'NR == 2 {print "free disk space after the tests: " $4}'
   check_tests "$log" "$name" "$bundle" "$status"
 }
 
@@ -82,6 +97,13 @@ case "${1:-}" in
     while IFS= read -r filter; do filters+=("$filter"); done < "$plan/$(($2 - 1)).args"
     run "part-$2-of-$3" "${filters[@]}"
     ;;
+  suites)
+    unpack "${2:?the file from the build}"
+    shift 2
+    [ $# -gt 0 ] || { echo "error: no test named" >&2; exit 2; }
+    simulator
+    run suites "$@"
+    ;;
   keyboard)
     unpack "${2:?the file from the build}"
     simulator
@@ -92,5 +114,5 @@ case "${1:-}" in
     run keyboard "${filters[@]}"
     python3 -B scripts/check-software-keyboard-results.py "$LOGS/keyboard.log" "${filters[@]}"
     ;;
-  *) sed -n '2,14p' "$0" >&2; exit 2 ;;
+  *) sed -n '2,/^set /{/^#/p;}' "$0" >&2; exit 2 ;;
 esac

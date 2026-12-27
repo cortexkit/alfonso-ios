@@ -76,7 +76,7 @@ struct PresenceMarksTests {
         }
 
         func watch(_ number: Int = 1) async throws -> ScriptedWatch {
-            try #require(await WatchTestSupport.eventually(seconds: 5) { await self.computer.watches.count >= number })
+            try #require(await WatchTestSupport.eventually { await self.computer.watches.count >= number })
             return await computer.watches[number - 1]
         }
 

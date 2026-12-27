@@ -22,6 +22,7 @@
 #   Set ALFONSO_SIM_DEVICE=ipad on each command for the iPad pool.
 
 set -euo pipefail
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/prepare-simulator.sh"
 
 SIM_DEVICE="${ALFONSO_SIM_DEVICE-iphone}"
 case "$SIM_DEVICE" in
@@ -149,15 +150,15 @@ reap_stale() {
 }
 
 # The simulator keeps two caches that nothing ever empties: a symbolication
-# entry for each test host it has run (on 19 Nov 2026 one pool simulator held
-# 90 GB of them), and the wallpaper service's poster snapshots, which grow
-# slowly from boot to boot (10 GB in one pool simulator on 27 Nov 2026).
+# entry for each test host it has run, which can reach 90 GB in a simulator
+# that is used every day, and the wallpaper service's poster snapshots, which
+# grow slowly from boot to boot, to 10 GB and more.
 # The symbolication cache is emptied whenever a pool simulator is shut down
 # after a run. The poster store is emptied only once it passes 2 GB: an empty
 # store makes the next boot render every poster again, about 1,200 snapshots
-# with several poster extensions at full CPU each, and emptying it after
-# every run did that on every boot, pushing the Mac's one-minute load average
-# (runnable threads, as `uptime` shows it) past 400 on 27 Nov 2026.
+# with several poster extensions at full CPU each. Emptied after every run, it
+# would cost that on every boot, and several simulators booting together would
+# take the whole machine for minutes.
 POSTER_STORE_LIMIT_KB=2097152
 clear_rebuilt_caches() {
   [ -n "$1" ] || return 0
@@ -172,42 +173,14 @@ clear_rebuilt_caches() {
   fi
 }
 
-# SwiftUI builds its accessibility tree only while the simulator has
-# application accessibility switched on; UIKit views answer either way. The
-# reference tests that compare a screen before and after its port to UIKit read
-# that tree, so with the setting off every SwiftUI capture comes back empty and
-# reads as a screen that lost its content. Pool simulators had it on or off
-# depending on which tools had touched them, so every claim boots its
-# simulator and switches it on. The claimed UDID is this script's only output,
-# so a failure is reported on stderr.
-boot_with_app_accessibility() {
+# The claimed UDID is this script's only output, so a failure is reported on
+# stderr.
+boot_prepared() {
   local u="$1"
   # bootstatus -b boots the simulator if needed and returns once it is up;
-  # `simctl spawn` needs a running simulator.
+  # the setting needs a running simulator.
   xcrun simctl bootstatus "$u" -b >/dev/null 2>&1 || true
-  if ! { xcrun simctl spawn "$u" defaults write com.apple.Accessibility ApplicationAccessibilityEnabled -bool true \
-      && xcrun simctl spawn "$u" defaults write com.apple.Accessibility AccessibilityEnabled -bool true; } >/dev/null 2>&1; then
-    echo "warning: couldn't switch on application accessibility on $u; SwiftUI accessibility reads there come back empty" >&2
-  fi
-}
-
-# SwiftUI builds its accessibility tree only while the simulator has
-# application accessibility switched on; UIKit views answer either way. The
-# reference tests that compare a screen before and after its port to UIKit read
-# that tree, so with the setting off every SwiftUI capture comes back empty and
-# reads as a screen that lost its content. Pool simulators had it on or off
-# depending on which tools had touched them, so every claim boots its
-# simulator and switches it on. The claimed UDID is this script's only output,
-# so a failure is reported on stderr.
-boot_with_app_accessibility() {
-  local u="$1"
-  # bootstatus -b boots the simulator if needed and returns once it is up;
-  # `simctl spawn` needs a running simulator.
-  xcrun simctl bootstatus "$u" -b >/dev/null 2>&1 || true
-  if ! { xcrun simctl spawn "$u" defaults write com.apple.Accessibility ApplicationAccessibilityEnabled -bool true \
-      && xcrun simctl spawn "$u" defaults write com.apple.Accessibility AccessibilityEnabled -bool true; } >/dev/null 2>&1; then
-    echo "warning: couldn't switch on application accessibility on $u; SwiftUI accessibility reads there come back empty" >&2
-  fi
+  prepare_simulator "$u"
 }
 
 # A claim whose recorded owner process no longer exists was never released,
@@ -283,7 +256,7 @@ cmd_claim() {
         u="$(udid_for_slot "$i")"
       fi
       if [ -n "$u" ]; then
-        boot_with_app_accessibility "$u"
+        boot_prepared "$u"
         echo "$u"; return 0
       fi
     fi
@@ -302,7 +275,7 @@ cmd_claim() {
       local u; u="$(udid_for_slot "$i")"
       if [ -z "$u" ]; then rm -rf "$CLAIM_ROOT/$i"; continue; fi
       echo "$owner" > "$CLAIM_ROOT/$i/owner"
-      boot_with_app_accessibility "$u"
+      boot_prepared "$u"
       echo "$u"; return 0
     fi
   done

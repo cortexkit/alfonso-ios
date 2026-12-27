@@ -484,13 +484,14 @@ import UIKit
         try await readTestProgress { list.model.projection.entries.first?.services.count == 2 }
         try await settle(navigation)
         #expect(list.model.projection.entries.count == 1)
+        try await readTestProgress { host.view(label: "Shared key") != nil }
         try host.tap(label: "Shared key")
         let detail = try #require(navigation.topViewController as? UnifiedSignInsPage)
         try await readTestProgress { host.view(label: "Gmail") != nil && host.view(label: "Mail") != nil }
         try await settle(navigation)
         #expect(host.texts().contains("Studio · work · Connected"))
         #expect(host.texts().contains("Home · account · Switched off"))
-        #expect(host.view(label: "Manage on Studio") != nil && host.view(label: "Manage on Home") != nil)
+        try await readTestProgress { host.view(label: "Manage on Studio") != nil && host.view(label: "Manage on Home") != nil }
         #expect(!host.texts().contains { $0.contains("PRIVATE-") })
 
         try host.tap(label: "Manage on Studio")

@@ -2,7 +2,7 @@ import Foundation
 
 /// The programs some sign-ins work only through, and installing one on a paired computer: the two
 /// operations of Third-Party Harnesses (module `thalamus-harness`) that it serves to a phone, as its
-/// `thalamus-harness-install-v1.5` samples record them.
+/// `thalamus-harness-install-v1.6` samples record them.
 ///
 /// The module refuses a request with members it doesn't know, and it tells which phone is asking from the
 /// connection. So the requests go out without the identity fields this app adds to others
@@ -65,7 +65,9 @@ struct ProgramRow: Equatable, Sendable {
 
     /// Why an installation failed.
     enum FailureReason: Equatable, Sendable {
-        case downloadFailed, checksumMismatch, diskFull, doesntStart, unsafePath, other
+        case downloadFailed, checksumMismatch, diskFull, doesntStart, tookTooLong, unsafePath, other
+        /// The computer gives only its own sentence. For a copy of the person's own that is the whole answer.
+        case unnamed
 
         init(wire: String?) {
             self = switch wire {
@@ -73,10 +75,22 @@ struct ProgramRow: Equatable, Sendable {
             case "checksum_mismatch": .checksumMismatch
             case "disk_full": .diskFull
             case "doesnt_start": .doesntStart
+            case "took_too_long": .tookTooLong
             case "unsafe_path": .unsafePath
+            case nil: .unnamed
             default: .other
             }
         }
+    }
+
+    /// Why a download found no connection. The words are those of a failed reply's `provider_code`.
+    enum ConnectionTrouble: String, Sendable {
+        case proxyUnreachable = "proxy_unreachable"
+        case proxyRefused = "proxy_refused"
+        case proxyWantsSignIn = "proxy_wants_sign_in"
+        case untrusted = "tls_untrusted"
+        case expired = "tls_expired"
+        case wrongHost = "tls_wrong_host"
     }
 
     let program: HarnessProgram
@@ -95,6 +109,10 @@ struct ProgramRow: Equatable, Sendable {
     /// after `ProgramWords.served`.
     let reason: String?
     let failure: FailureReason
+    /// Nil if the computer doesn't say, or says it with a word newer than this app.
+    let connection: ConnectionTrouble?
+    /// The person switched the program off in the computer's settings, so no chat runs in it, however it stands.
+    let isSwitchedOff: Bool
     let downloadBytes: UInt64?
     let receivedBytes: UInt64?
     let totalBytes: UInt64?
@@ -111,9 +129,9 @@ struct ProgramRow: Equatable, Sendable {
     /// instead, and the row names the person's until that one is there.
     var isSettingUp: Bool { state == .installing && source == "person" && label != "known_broken" }
 
-    /// Whether a press on Install can do something.
+    /// Whether a press on Install can do something. A program that is switched off could be installed, but wouldn't be used.
     var isInstallable: Bool {
-        guard canInstall, !settingsCopyFails else { return false }
+        guard canInstall, !settingsCopyFails, !isSwitchedOff else { return false }
         return switch state {
         case .notInstalled, .needsUpdate, .failed: true
         case .installing, .ready, .unknown: false
@@ -132,6 +150,7 @@ struct ProgramRow: Equatable, Sendable {
 extension ProgramRow: Decodable {
     private enum CodingKeys: String, CodingKey {
         case harness, state, canInstall = "can_install", signIns = "sign_ins", version, source, label, reason
+        case connection, isSwitchedOff = "switched_off"
         case reasonCode = "reason_code", downloadBytes = "download_bytes", receivedBytes = "received_bytes"
         case totalBytes = "total_bytes"
     }
@@ -152,6 +171,8 @@ extension ProgramRow: Decodable {
         label = try fields.decodeIfPresent(String.self, forKey: .label)
         reason = try fields.decodeIfPresent(String.self, forKey: .reason)
         failure = FailureReason(wire: try fields.decodeIfPresent(String.self, forKey: .reasonCode))
+        connection = try fields.decodeIfPresent(String.self, forKey: .connection).flatMap(ConnectionTrouble.init(rawValue:))
+        isSwitchedOff = try fields.decodeIfPresent(Bool.self, forKey: .isSwitchedOff) ?? false
         downloadBytes = try fields.decodeIfPresent(UInt64.self, forKey: .downloadBytes)
         receivedBytes = try fields.decodeIfPresent(UInt64.self, forKey: .receivedBytes)
         totalBytes = try fields.decodeIfPresent(UInt64.self, forKey: .totalBytes)

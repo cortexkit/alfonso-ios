@@ -470,7 +470,10 @@ struct FolderApprovalInventory: Sendable {
 
     /// Looks up the captured identity without using nil to mean both absence and
     /// unreadable evidence. Absence and change require a complete read for the target.
+    /// Its approval doesn't: that stands on the target's own row, whatever happened to
+    /// the person's other folders, of which one may be missing or replaced.
     func lookup(_ target: FolderApprovalTarget) -> FolderApprovalLookup {
+        if currentStatus(for: target) == .approved { return .unchanged(.approved) }
         guard isCompleteRead(for: target) else { return .unverified }
         switch target {
         case let .project(projectID, root, registrationEpoch):

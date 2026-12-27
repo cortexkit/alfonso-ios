@@ -32,12 +32,7 @@ struct ChatFoldVectorTests {
         #expect(String(decoding: sums, as: UTF8.self).split(separator: "\n").contains("\(hash(data))  cases.json"))
     }
 
-    @Test func messageItemsAndCallWording() throws {
-        for example in try recordings("items", count: 17) {
-            let name = try #require(example["name"] as? String)
-            let items = try OccipitalChatRules.items(row: json(example, "row"), facts: json(example, "facts"))
-            try check(items, against: example, "items", name: name)
-        }
+    @Test func callWording() throws {
         for example in try recordings("words", count: 6) {
             let name = try #require(example["name"] as? String)
             let words = try OccipitalChatRules.words(json(example, "request"))
@@ -129,29 +124,5 @@ struct ChatFoldVectorTests {
                 #expect(try JSONDecoder().decode([String].self, from: Data(before.utf8)) == ["s1"])
             }
         }
-    }
-
-    @Test func oneFoldPerConversationThroughEveryUpdate() throws {
-        var updates = 0
-        for example in try recordings("folds", count: 27) {
-            let name = try #require(example["name"] as? String)
-            let fold = try OccipitalChatRules.Fold(settings: json(example, "settings"))
-            let steps = try #require(example["steps"] as? [Object])
-            try #require(!steps.isEmpty)
-            var choices: [String: Bool] = [:]
-            var visible: [String] = []
-            for step in steps {
-                let result = try fold.update(json(step, "change"), choices: &choices)
-                try check(result, against: step, "update", name: name)
-                let update = try #require(step["update"] as? Object)
-                let prefix = try #require(update["from"] as? Int)
-                let suffix = try #require(update["entries"] as? [Object])
-                try #require((0...visible.count).contains(prefix))
-                visible.replaceSubrange(prefix..., with: try suffix.map { try #require($0["id"] as? String) })
-                #expect(fold.projection.entries.map(\.id) == visible, "\(name): visible entries")
-                updates += 1
-            }
-        }
-        #expect(updates == 41)
     }
 }

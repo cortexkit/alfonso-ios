@@ -2,11 +2,11 @@
 
 Reads approval cards that are answered with a signature: permissions, settings, automations, saved secrets and access to the vault. It also reads the permissions behind the options and the ticks of an ordinary card (`ChoiceGrants`). It says what a card asks for, makes the bytes to sign, and makes the answer from the signature. For the Permissions page it reads what a computer has prepared for "Confirm…" and "Allow again…" and makes the containers to publish (`PreparedRecords`). For the review of an installation it says which ticks need a signature and reads the permissions behind them (`ReviewPromises`, `ReviewGrants`), and for a plugin that is turned on for a Fonso what the computer has prepared (`PluginAccess`). The app hands over the computer's replies for both as they came, never a value that was read and written out again. It never signs, and has no state, clock or connection.
 
-The reader is the Rust crate `phone-signed` from alfonso-android, so both phones say and sign the same thing. It's the app's only reader of permission cards. `AlfonsoTests/SignedKitParityTests` compares its reading of every recorded one with the table in `AlfonsoTests/Fixtures/signed-permission-readings-v1`, and sends the other kinds of cards also through the app's own Swift readers.
+The reader is the Rust crate `phone-signed` from [cortexkit/alfonso-rules](https://github.com/cortexkit/alfonso-rules), the rules that the Alfonso apps share, so both phones say and sign the same thing. It's the app's only reader of permission cards. `AlfonsoTests/SignedKitParityTests` compares its reading of every recorded one with the table in `AlfonsoTests/Fixtures/signed-permission-readings-v1`, and sends the other kinds of cards also through the app's own Swift readers.
 
 | Folder | What |
 |---|---|
-| `vendor/phone-signed` | A copy of the crate, byte for byte. `vendor/PHONE_SIGNED` names its commit and hash. Never edit it here. |
+| `Cargo.toml` | Names the commit of the shared rules. |
 | `bridge` | The C interface and the JSON on both sides of it. |
 | `SignedCore.xcframework` | The built library with its header, for the iPhone and its simulator. |
 | `Sources/SignedKit` | The Swift side with typed values. |
@@ -26,7 +26,7 @@ The review of an installation has the names of a card, so it's read like one. A 
 
 ## Taking a new version of the crate
 
-1. `scripts/take-phone-signed.sh <commit>`, with alfonso-android beside this repository. `--check` compares the copy with its hash at any time.
-2. Compare `Cargo.toml` and `Cargo.lock` with those in `alfonso-android/rust`. A fact that is new in the crate stops the build in `bridge/src/say.rs` until it's passed on, and then needs its place in `Sources/SignedKit/SignedCardContents.swift`.
-3. On Linux: `cargo test --locked -p signed-kit`, then `scripts/build-xcframework.sh build`. The crate's own tests also read recordings that lie beside other crates of alfonso-android, so they run there.
+1. Put the new commit of `cortexkit/alfonso-rules` into `Cargo.toml`, in both lines, and run `cargo update -p phone-signed`. Read what changed in the crate between the two commits: it decides what a person signs.
+2. Compare the versions in `Cargo.lock` with those of the shared repository, so that both phones build on the same crates. A fact that is new in the crate stops the build in `bridge/src/say.rs` until it's passed on, and then needs its place in `Sources/SignedKit/SignedCardContents.swift`.
+3. On Linux: `cargo test --locked -p signed-kit`, then `scripts/build-xcframework.sh build`. The crate's own tests run in its repository.
 4. On macOS, with the build's `.build/archives`: `scripts/build-xcframework.sh pack`. `check` says whether the committed library is exactly that build.

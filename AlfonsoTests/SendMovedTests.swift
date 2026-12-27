@@ -933,7 +933,9 @@ extension SendMovedTests {
         let session = UUID().uuidString
         let computer = SendMovedFleetComputer(id: "first", session: session)
         await computer.setSendReplies([.failure(.disconnected)])
-        let outbox = MessageOutbox(dedupeEvidence: MessageDedupeEvidenceTests.fresh())
+        await computer.holdSend(true)
+        let clock = OutboxTestClock()
+        let outbox = MessageOutbox(now: { clock.now })
         let home = HomeShellLiveCoordinator(client: computer, outbox: outbox,
             routeRegistry: SessionRouteRegistry(), fleetCache: nil)
         defer { home.stopPolling(); home.stopWatches(); outbox.stop() }
@@ -941,6 +943,9 @@ extension SendMovedTests {
         let store = SentMessageStore(directory: scratch())
         let record = try await queue("Uncertain", session: session, computer: "first", outbox: outbox, store: store,
                                     sender: homeSender(home))
+        try #require(await eventually { await computer.enqueues.count == 1 })
+        clock.now += MessageOutbox.resendWindow
+        await computer.holdSend(false)
         try #require(await eventually { outbox.visibleProblem(for: record.id)?.kind == .uncertain })
         let new = UUID().uuidString
         await computer.setHead(new, harness: "claude-code", publishInFleet: true)

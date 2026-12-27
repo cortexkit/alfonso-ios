@@ -71,11 +71,13 @@ enum VoiceWire {
         }
     }
 
+    /// No request names a language: the phone knows the one it's set to, not the one that somebody speaks. `excluding` is an engine
+    /// that has just failed with this recording, as `VoiceEngineChoice.name` gives it.
     static func selectParams(
-        privacy: VoicePrivacy, durationMs: Int, language: String, phoneEngine: PhoneEngine?,
-        wordList: VoiceWordList? = nil
+        privacy: VoicePrivacy, durationMs: Int, phoneEngine: PhoneEngine?, wordList: VoiceWordList? = nil,
+        excluding: String? = nil
     ) -> [String: any Sendable] {
-        var requirements: [String: any Sendable] = ["duration_ms": durationMs, "format": mime, "language": language]
+        var requirements: [String: any Sendable] = ["duration_ms": durationMs, "format": mime]
         if let wordList, !wordList.terms.isEmpty { requirements["bias"] = true }
         var params: [String: any Sendable] = [
             "consumer": consumer,
@@ -84,6 +86,7 @@ enum VoiceWire {
             "requirements": requirements,
         ]
         if let phoneEngine { params["caller_local"] = [phoneEngine.wire] }
+        if let excluding { params["exclude"] = [excluding] }
         return params
     }
 
@@ -156,7 +159,8 @@ enum VoiceWire {
         let privacy = (transcribe["media"] as? String).flatMap(VoicePrivacy.init(rawValue:)) ?? .localOnly
         return .full(VoiceWordList(
             version: version, terms: words, privacy: privacy,
-            biasRemote: transcribe["bias_remote"] as? Bool ?? false))
+            biasRemote: transcribe["bias_remote"] as? Bool ?? false,
+            order: (transcribe["order"] as? String).flatMap(VoiceMessageOrder.init(rawValue:))))
     }
 
     static func engineChoice(_ data: Data) throws -> VoiceEngineChoice {
@@ -170,7 +174,7 @@ enum VoiceWire {
         return VoiceEngineChoice(
             decisionID: decision, model: model, provider: engine["provider"] as? String,
             module: engine["module"] as? String, callerLocal: callerLocal,
-            callerLocalIndex: (engine["index"] as? NSNumber)?.intValue, expiresAtMs: expires)
+            local: engine["local"] as? Bool ?? false, callerLocalIndex: (engine["index"] as? NSNumber)?.intValue, expiresAtMs: expires)
     }
 
     static func uploadID(_ data: Data) throws -> String {
@@ -206,7 +210,7 @@ enum VoiceWire {
         case "done": return .done
         case "failed":
             let failure = VoiceRefusal.terminalFailure(in: object)
-            return .failed(code: failure?.code ?? "failed", reason: failure?.reason)
+            return .failed(code: failure?.code ?? "failed", reason: failure?.reason, language: failure?.language)
         case "cancelled", "canceled": return .failed(code: "cancelled")
         default: throw VoiceWireError.malformed
         }
@@ -229,6 +233,12 @@ enum VoicePrivacy: String, Equatable, Sendable {
     case localOnly = "local_only"
 }
 
+/// What the person wants first for voice messages on the Fonso's computer. Older versions of Voice and Media don't say.
+enum VoiceMessageOrder: String, Equatable, Sendable {
+    case localFirst = "local_first"
+    case onlineFirst = "online_first"
+}
+
 /// The names the agent's world uses (projects, modules, people), so either
 /// engine spells "fusiform" as Fusiform.
 struct VoiceWordList: Equatable, Sendable {
@@ -241,6 +251,7 @@ struct VoiceWordList: Equatable, Sendable {
     let terms: [Term]
     let privacy: VoicePrivacy
     let biasRemote: Bool
+    var order: VoiceMessageOrder? = nil
 
     /// The words for the phone's recognizer, heaviest first. The recognizer
     /// works best with a short list, so it gets at most `limit`.
@@ -263,8 +274,15 @@ struct VoiceEngineChoice: Equatable, Sendable {
     let module: String?
     /// True when routing picked the engine the phone offered.
     let callerLocal: Bool
+    /// True when the engine runs on a device of the person: the phone, or the computer that answered.
+    var local = false
     let callerLocalIndex: Int?
     let expiresAtMs: Int64
+
+    /// Whether the recording stays on the computer that answered.
+    var runsOnComputer: Bool { local && !callerLocal }
+    /// How routing names the engine where a request leaves it out.
+    var name: String { [provider, model].compactMap(\.self).joined(separator: "/") }
 
     func hasExpired(atMs now: Int64) -> Bool { now >= expiresAtMs }
 }
@@ -278,7 +296,7 @@ struct VoiceAudioFacts: Equatable, Sendable {
 
 enum VoiceJobStatus: Equatable {
     case queued, running, done
-    case failed(code: String, reason: String? = nil)
+    case failed(code: String, reason: String? = nil, language: String? = nil)
 }
 
 struct VoiceTranscript: Equatable, Sendable {
@@ -328,6 +346,8 @@ struct VoiceRefusal: Error, Equatable {
     /// `detail.reason`, used for routing and catalog refusals.
     var reason: String? = nil
     var cardID: String? = nil
+    /// `detail.language` of a `language_not_supported`: the code of the language that the engine has heard.
+    var language: String? = nil
     /// `detail.retry_after_ms`, when the same call can work again after it.
     var retryAfterMs: Int? = nil
 
@@ -342,7 +362,7 @@ struct VoiceRefusal: Error, Equatable {
     static func terminalFailure(in object: [String: Any]) -> Self? {
         guard let failure = object["failure"] as? [String: Any], let code = failure["code"] as? String else { return nil }
         let detail = failure["detail"] as? [String: Any]
-        return VoiceRefusal(code: code, reason: detail?["reason"] as? String)
+        return VoiceRefusal(code: code, reason: detail?["reason"] as? String, language: detail?["language"] as? String)
     }
 
     /// Decodes a refusal from a sample's or a transport's `{code, detail}` body.

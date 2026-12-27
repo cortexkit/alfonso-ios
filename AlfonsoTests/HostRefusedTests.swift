@@ -7,7 +7,7 @@ import UIKit
 
 private enum HostRefusedSamples {
     static let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-        .appendingPathComponent("Fixtures/phone-reader-send-host-refused-v1")
+        .appendingPathComponent("Fixtures/phone-reader-send-host-refused-v2")
 
     static func data(_ name: String) throws -> Data {
         try Data(contentsOf: folder.appendingPathComponent(name))
@@ -30,7 +30,7 @@ struct HostRefusedTests: AsyncPredicateTestWaits {
         let direct = try #require(SendProblem.forOutcome(outcome, at: .distantPast))
         #expect(direct.kind == .refused)
         #expect(direct.title == "Couldn't be sent")
-        #expect(direct.explanation.isEmpty)
+        #expect(direct.explanation == "The Fonso's host can't read a file in this message.")
         #expect(SendProblemCard.ActionKind.offered(for: direct.kind, sendingAgainAllowed: true) == [.edit, .delete])
 
         let sends = ChatTranscriptFixture.queuedSends(from: try HostRefusedSamples.object("02-newest-page.json"))
@@ -327,7 +327,7 @@ struct HostRefusedTests: AsyncPredicateTestWaits {
             SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
         }
         let manifest = try HostRefusedSamples.data("SHA256SUMS")
-        #expect(digest(manifest) == "45e3d6509e4c985b64cefd2f23d902b185ee661c609dd7796d9dc071c40bb8d0")
+        #expect(digest(manifest) == "26f7b54bc9f407b814cd10d015fe0c99c8ea70b9763abcfab4139ce128109632")
         let lines = String(decoding: manifest, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 4)
         for line in lines {

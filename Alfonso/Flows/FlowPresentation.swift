@@ -52,6 +52,20 @@ enum FlowPresentation {
         return "Waiting for \(trimmed(computerName) ?? "the computer") to confirm this version"
     }
 
+    /// Whether a flow that came here with its Fonso from another computer doesn't run and has no approval card that could change it.
+    private static func stayedStoppedAfterMove(_ flow: FlowSummary) -> Bool {
+        guard let disabled = flow.disabled, disabled.by == "move" else { return false }
+        return !["waits_for_card", "waits_for_key"].contains(disabled.code)
+    }
+
+    static func movedDetail(_ flow: FlowSummary, computerName: String?, agentName: (String) -> String?) -> String? {
+        guard flow.disabled?.by == "move", flow.state != FlowState.removed else { return nil }
+        let owner = flow.owner.map { agentName($0) ?? $0 } ?? "its Fonso"
+        let came = "This came along when \(owner) moved to \(trimmed(computerName) ?? "this computer")"
+        guard stayedStoppedAfterMove(flow) else { return "\(came)." }
+        return trimmed(flow.disabled?.reason) ?? "\(came), and it doesn't run there. To have it run, ask \(owner) to install a new version."
+    }
+
     static func holdDetail(_ hold: FlowInstallHold, computerName: String?) -> String {
         let since = hold.sinceMs.map {
             " Held since \(Date(timeIntervalSince1970: Double($0) / 1_000).formatted(date: .abbreviated, time: .shortened))."
@@ -104,6 +118,7 @@ enum FlowPresentation {
             // A declined first install keeps the pending state on its overview row.
             if let reason = flow.installDeclineReason { return declineLine(reason, prefix: "Not installed.") }
             if flow.waitingOn == "keys" { return "Waiting for key access" }
+            if stayedStoppedAfterMove(flow) { return "Not running" }
         }
         return stateLabel(flow.state)
     }
@@ -120,7 +135,7 @@ enum FlowPresentation {
     }
 
     static func tone(_ flow: FlowSummary) -> Tone {
-        if flow.state == FlowState.pendingApproval, flow.installDeclineReason != nil { return .problem }
+        if flow.state == FlowState.pendingApproval, flow.installDeclineReason != nil || stayedStoppedAfterMove(flow) { return .problem }
         return tone(flow.state)
     }
 

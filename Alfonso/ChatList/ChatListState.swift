@@ -22,9 +22,9 @@ struct ChatListState: Equatable, Sendable {
     let takesInHistory: Bool
     /// Nobody can tell whether the chat's program still runs.
     let hostIsUnknown: Bool
-    /// The module in which the chat runs, while it's stopped or still starting.
-    /// The chat goes on by itself once it's back.
-    let awayRunner: String?
+    /// Why nothing new can come at the moment, such as a stopped program. The
+    /// chat goes on by itself once that is over.
+    let trouble: ChatLoadProblem?
     /// Whether the chat's program can give back a message that still waits.
     let givesBackWaiting: Bool
 
@@ -47,7 +47,7 @@ struct ChatListState: Equatable, Sendable {
         hostIsUnknown = content["host"] as? String == "unknown"
         // `trouble` without a detail only says that nothing new comes at the moment, not why.
         let why = content["trouble"] == nil ? nil : content["troubleDetail"] as? [String: Any]
-        awayRunner = why?["cause"] as? String == "runner_away" ? why?["runner"] as? String ?? "" : nil
+        trouble = why.flatMap { ChatLoadProblem(named: $0.compactMapValues { $0 as? String }) }
         givesBackWaiting = (content["sender"] as? [String: Any])?["takeBack"] as? Bool == true
     }
 }

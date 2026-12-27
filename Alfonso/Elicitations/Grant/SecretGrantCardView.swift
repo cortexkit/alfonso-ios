@@ -102,7 +102,8 @@ final class SecretGrantCardView: ApprovalCardBody {
                 SecretUseAgentRow(agent: agent, askedFrom: nil).view(),
                 Furniture.secret(name: row.subject.name.id, kind: SecretPresentation.kindLabel(row.secretKind?.rawValue ?? ""),
                                  traits: traitCollection),
-                Furniture.scope(row.secretUseDetails, traits: traitCollection),
+                Furniture.scope(row.secretUseDetails + (row.signsIn && !rows.allSatisfy(\.signsIn) ? [SecretUseCard.alsoSignsIn] : []),
+                                traits: traitCollection),
             ]
             if let coverage {
                 details.append(AskPageUI.caption(coverage, symbol: "person.2", font: AskPageFonts.body, color: Palette.inkSoft))

@@ -186,7 +186,22 @@ enum UIKitComparison {
                 print("Could not write pixel review for \(name): \(error)")
             }
         }
+        if !differences.isEmpty { keepChanged(capture, of: window, area: folder.lastPathComponent, named: name) }
         return differences
+    }
+
+    /// Keeps what a page that differs looks like now, when ALFONSO_CHANGED_PAGES names a folder. The full check on GitHub
+    /// keeps it with its logs, so a page that changed on purpose needs no recording run of its own.
+    static func keepChanged(_ capture: Capture? = nil, of window: UIWindow, area: String, named name: String) {
+        guard let path = ProcessInfo.processInfo.environment["ALFONSO_CHANGED_PAGES"], !path.isEmpty else { return }
+        let folder = URL(fileURLWithPath: path, isDirectory: true).appendingPathComponent(area, isDirectory: true)
+        do {
+            let seen = try capture ?? self.capture(window)
+            try ReviewArtifacts(folder: folder).writeReferencePNG(seen.png, named: name)
+            try seen.writeAccessibility(to: folder, named: name)
+        } catch {
+            print("Could not keep the changed page \(name): \(error)")
+        }
     }
 
     /// UILabels hidden from VoiceOver (including a button's drawn title) can

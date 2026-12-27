@@ -231,7 +231,7 @@ struct ChatApprovalTests {
         #expect(replacement != button)
         await computer.setCard("el_3")
         computer.stream.send(WatchTestSupport.notice(["seq": 1, "rows": []]))
-        try #require(await WatchTestSupport.eventually(seconds: 5) { feed.rows.first?.cardId == "el_3" })
+        try #require(await WatchTestSupport.eventually { feed.rows.first?.cardId == "el_3" })
         #expect(await !feed.stillWaiting(replacement))
         computer.stream.send(WatchTestSupport.ended(ManagementWatchEnd.unsupported))
         try #require(await WatchTestSupport.eventually { feed.rows.isEmpty })

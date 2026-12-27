@@ -106,7 +106,7 @@ struct HostPartTranscriptTests {
 
         // As Chat Views recorded it, the host's words are the message's text.
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-draft-6/every-kind.json")
+            .appendingPathComponent("Fixtures/chat-list-draft-11/every-kind.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         let recorded = try #require((recording["entries"] as? [[String: Any]])?.first { $0["id"] as? String == "m5" })
         try expect(await drawn(Sample(recorded)), toSay: "You stopped the previous reply.", not: rawHostText)

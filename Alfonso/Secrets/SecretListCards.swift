@@ -152,6 +152,15 @@ struct SecretListCards {
         return retainedCards.box(for: .elsewhere(secretName), rows: rows, width: width, watermark: true, gap: 0, padding: 0)
     }
 
+    /// A card for a password of another computer's program. It has no buttons: only that computer can use or delete it.
+    func program(_ program: SecretProgramElsewhere, computer: String?) -> MenuBox {
+        var rows = [name(program.name, kind: SecretPresentation.kindLabel(SecretModule.Kind.localProgram.rawValue),
+                         tag: SignInsWords.onlyOn(computer ?? SecretFleetPresentation.unpairedInLine), header: true)]
+        if let scope = program.scope { rows.append(layout.scopedDetails(SecretPresentation.useDetails(.localProgram(scope)), width: inner)) }
+        return retainedCards.box(for: .program(on: program.memberID, name: program.name), rows: rows.map { $0.inset(x: 16, width: width) },
+                                 width: width, watermark: nil, gap: 8, padding: 16)
+    }
+
     func sshKey(_ key: SecretSSHKeySummary) -> MenuBox {
         var rows = [name(key.credentialID, kind: "ssh key", header: false).inset(x: 16, width: width),
                     layout.text(key.fingerprint, .detail, width: inner, selectable: true).inset(x: 16, width: width)]
@@ -434,6 +443,8 @@ final class SecretInventoryCards {
         case elsewhere(String)
         /// A secret that another computer keeps alone.
         case kept(on: String, name: String, incarnation: String)
+        /// A password for a program of a computer whose own list isn't read here.
+        case program(on: String, name: String)
     }
 
     private struct WeakCard { weak var view: SecretInventoryCardView? }

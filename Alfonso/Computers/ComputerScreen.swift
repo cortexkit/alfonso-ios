@@ -23,6 +23,7 @@ final class ComputerScreen: MenuScrollPage {
     private let readSnapshot: (() async -> ComputerConnectionSnapshot)?
     private let savedRemovalAvailable: () -> Bool
     private let removeFromPairings: () async -> Void
+    private let pairAgain: () -> Void
     private var snapshot: ComputerConnectionSnapshot
     private var snapshotTask: Task<Void, Never>?
     private let operations: PhoneOperationsVisit?
@@ -42,7 +43,7 @@ final class ComputerScreen: MenuScrollPage {
     private(set) weak var pairingScanner: QRPairingController?
 
     convenience init(computerKey: String, model: ComputersModel, attention: AttentionModel,
-                     environment: AppEnvironment, navigator: ScreenNavigator) {
+                     environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void) {
         let source = environment.computerClients.first { $0.computer.id == computerKey }
         let name = environment.computerDisplayNames.label(for: computerKey)
             ?? model.computers.first { $0.key == computerKey }?.title ?? "The computer"
@@ -52,7 +53,7 @@ final class ComputerScreen: MenuScrollPage {
                       $0.computer.id == computerKey
                   }?.client.connectionSnapshot() ?? .disconnected },
                   canRemove: { Self.canRemove(computerKey: computerKey, saved: PairedComputerList.load()) },
-                  remove: { await environment.removePairedComputer(key: computerKey) }, close: navigator.close,
+                  remove: { await environment.removePairedComputer(key: computerKey) }, pairAgain: pairAgain, close: navigator.close,
                   operations: operations, openOperations: { navigator.open(.phoneOperations($0)) },
                   openFolders: { navigator.open(.folderApprovals($0)) },
                   proof: OwnProofVisit(computerName: name, client: source?.client),
@@ -71,7 +72,8 @@ final class ComputerScreen: MenuScrollPage {
     init(computerKey: String, model: ComputersModel, attention: AttentionModel,
          snapshot: ComputerConnectionSnapshot = .disconnected,
          readSnapshot: (() async -> ComputerConnectionSnapshot)? = nil, canRemove: @escaping () -> Bool,
-         remove: @escaping () async -> Void = {}, close: @escaping () -> Void = {}, clock: MenuPageClock = MenuPageClock(),
+         remove: @escaping () async -> Void = {}, pairAgain: @escaping () -> Void = {},
+         close: @escaping () -> Void = {}, clock: MenuPageClock = MenuPageClock(),
          operations: PhoneOperationsVisit? = nil, openOperations: @escaping (PhoneOperationsRoute) -> Void = { _ in },
          openFolders: ((FolderApprovalsRoute) -> Void)? = nil, proof: OwnProofVisit? = nil,
          appAttestSupported: Bool = AppleAppAttestService().isSupported,
@@ -87,6 +89,7 @@ final class ComputerScreen: MenuScrollPage {
         self.readSnapshot = readSnapshot
         savedRemovalAvailable = canRemove
         removeFromPairings = remove
+        self.pairAgain = pairAgain
         self.operations = operations
         self.openOperations = openOperations
         self.openFolders = openFolders
@@ -171,18 +174,32 @@ final class ComputerScreen: MenuScrollPage {
         }
         var status = [MenuBox.text(copy.line, headline, PaperPalette.ink, width: inside)]
         if let connection = copy.connection { status.append(text(connection)) }
-        if copy.hasNewIdentity {
+        // Pairing again takes the computer's identity anew, without removing it first.
+        if copy.hasNewIdentity, copy.state != .unpaired {
             status.append(.text("The identity of \(copy.title) has changed since you paired it, so its alerts don't open on this phone. "
                 + "Remove it below, then pair it again.", detail, PaperPalette.brick, width: inside, bodyLeading: true))
         }
-        if case .notAnswering = copy.state {
+        if case let .notAnswering(_, absence) = copy.state {
+            if let why = ComputerAbsenceWords.explanation(absence, computer: copy.title) { status.append(text(why)) }
             status.append(text("Its Fonsos show what it last sent."))
             status.append(.capsule("Try again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
                                    width: inside, compact: true) { [weak self] in self?.attention.onRetry?() })
+            if absence == .closesUnanswered {
+                status.append(.capsule("Pair again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
+                                       width: inside, compact: true) { [weak self] in self?.pairAgain() })
+            }
         }
         // Its computer answers, so there is nothing to try again.
         if copy.state == .unconfirmed, copy.holdsFonsos {
             status.append(text("Its Fonsos show what it last sent."))
+        }
+        // Nor is there anything to try again with one that doesn't know this
+        // phone any more: it closes every connection until they are paired.
+        if copy.state == .unpaired {
+            status.append(text(EndedPairingWords.wayBack(copy.title)))
+            if copy.holdsFonsos { status.append(text("Its Fonsos show what it last sent.")) }
+            status.append(.capsule("Pair again", font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
+                                   width: inside, compact: true) { [weak self] in self?.pairAgain() })
         }
         let alerts = alertToggle(isOn: copy.alertsOn, font: headline, width: inside)
         let explanation = text("When this is off, the bell never lists \(copy.title), even while it isn't answering.")
@@ -190,7 +207,7 @@ final class ComputerScreen: MenuScrollPage {
         let statusBlock = status.count == 1 ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
         let offersNothing = copy.state == .unconfirmed
-        if appAttestSupported, offersNothing || copy.proofState == "none" {
+        if appAttestSupported, offersNothing || copy.proofState == "none", copy.state != .unpaired {
             result.append(proofCard(title: copy.title, offersNothing: offersNothing, category: category, font: headline, detailFont: detail, width: width))
         }
         result.append(card([alerts, explanation]))
@@ -301,9 +318,16 @@ final class ComputerScreen: MenuScrollPage {
 
     func confirmRemoval(animated: Bool = true) {
         guard presentedViewController == nil, savedRemovalAvailable() else { return }
+        let status = model.computers.first { $0.key == computerKey }
+        var message = "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again."
+        // Removing happens on the phone alone. A computer that ended the
+        // pairing itself has nothing left to forget.
+        if status?.state != .unpaired {
+            let name = status?.name ?? "the computer"
+            message += " \(copy.title) still knows this phone and goes on sending it alerts. To stop that, unpair the phone on \(name), too."
+        }
         let prompt = PaperConfirmationContent.Prompt(title: "Remove \(copy.title) from this phone?",
-            message: "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again.",
-            confirmTitle: "Remove", multilineTextSpacing: 1.8)
+            message: message, confirmTitle: "Remove", multilineTextSpacing: 1.8)
         let confirmation = PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [weak self] in self?.remove() }
         confirmation.present(from: self, animated: animated)
     }
@@ -318,7 +342,7 @@ final class ComputerScreen: MenuScrollPage {
     }
 
     static func canRemove(computerKey: String, saved: [PairedComputer]) -> Bool {
-        saved.count > 1 && saved.contains { $0.id == computerKey }
+        saved.contains { $0.id == computerKey }
     }
 
     /// A key's first eight and last four characters distinguish it at a glance.

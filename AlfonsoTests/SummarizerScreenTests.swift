@@ -162,7 +162,7 @@ struct SummarizerScreenTests {
         // Once the preview's watch opens, it reads once more to cover the time
         // before the watch delivered hints. Count from after that read, which
         // can land after the first read has drawn the idle state.
-        try #require(await WatchTestSupport.eventually(seconds: 8) {
+        try #require(await WatchTestSupport.eventually {
             let watches = await host.watchCount
             let reads = await host.readCount
             return watches == 1 && reads >= 2
@@ -293,9 +293,8 @@ struct SummarizerScreenTests {
     }
 
     private func makeChatHost() throws -> SummarizerHost {
-        let recording = PhoneCommandRecording.v3
-        let list = try recording.reply("01-list-opencode2", method: .commandsList)
-        let initialPreview = try recording.reply("06-preview-wrapup-opencode2", method: .commandsPreview)
+        let list = try PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)
+        let initialPreview = try PhoneCommandSamples.reply("19-preview-wrapup-opencode2", method: .commandsPreview)
         let details = Data(#"{"subject":{"runner":"thalamus-harness","harness":"opencode2","session":"s"}}"#.utf8)
         let callReplies = [
             FedOperation.sessionDetails.rawValue: details,
@@ -397,7 +396,7 @@ struct SummarizerScreenTests {
     }
 
     private func waitFor(_ description: String, _ condition: @escaping @MainActor () -> Bool) async throws {
-        try #require(await WatchTestSupport.eventually(seconds: 8) { condition() }, "Missing \(description)")
+        try #require(await WatchTestSupport.eventually { condition() }, "Missing \(description)")
     }
 
     private func views(in view: UIView) -> [UIView] {

@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   checks:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -34,6 +35,7 @@ jobs:
           python3 scripts/test-suite-parts.py
 
   build:
+    if: ${{ !github.event.repository.private }}
     runs-on: xcode-27
     timeout-minutes: 120
     env:
@@ -92,12 +94,14 @@ jobs:
           else
             scripts/ci-suite.sh part "$PART" 12 "$RUNNER_TEMP/built.tar.zst"
           fi
-      - name: Keep the log
+      - name: Keep the log, and the pages that differ from their recording
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: log-${{ matrix.part }}
-          path: alfonso-ios/DerivedData/suite-logs/*.log
+          path: |
+            alfonso-ios/DerivedData/suite-logs/*.log
+            alfonso-ios/DerivedData/suite-logs/changed-pages
           retention-days: 5
 
   # One result to wait for, whatever the number of parts.

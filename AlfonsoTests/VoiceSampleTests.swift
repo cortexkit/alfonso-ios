@@ -39,6 +39,17 @@ enum VoiceSamples {
         try object(Data(contentsOf: routing.appendingPathComponent("\(name).json")))
     }
 
+    /// A recorded request without the spoken language, which this phone never names.
+    static func withoutLanguage(_ request: [String: Any]) throws -> [String: Any] {
+        var request = request
+        var params = try #require(request["params"] as? [String: Any])
+        var requirements = try #require(params["requirements"] as? [String: Any])
+        requirements["language"] = nil
+        params["requirements"] = requirements
+        request["params"] = params
+        return request
+    }
+
     static func routingRequest(_ name: String) throws -> Data {
         let pair = try Data(contentsOf: routing.appendingPathComponent("\(name).json"))
         let prefix = Data("{\"request\":".utf8)
@@ -271,11 +282,11 @@ struct VoiceSampleTests {
             version: "v1", terms: hasTerms ? [.init(text: "Fusiform", weight: 1)] : [],
             privacy: .remoteAllowed, biasRemote: true)
         let params = VoiceWire.selectParams(
-            privacy: .remoteAllowed, durationMs: 30_000, language: "en-US",
+            privacy: .remoteAllowed, durationMs: 30_000,
             phoneEngine: .init(languages: ["en-US"], maxDurationMs: VoiceRecorder.maximumDurationMs),
             wordList: list)
         let pair = try VoiceSamples.object(Data(contentsOf: VoiceSamples.biasRouting.appendingPathComponent("\(name).json")))
-        let expected = try #require(pair["request"] as? [String: Any])
+        let expected = try VoiceSamples.withoutLanguage(#require(pair["request"] as? [String: Any]))
         #expect(try VoiceSamples.sameJSON(["method": VoiceWire.Method.select, "params": params], expected))
         if !hasTerms { #expect(!containsBias(params)) }
     }
@@ -293,7 +304,7 @@ struct VoiceSampleTests {
         let lists: [VoiceWordList?] = [nil, empty]
         for list in lists {
             let selection = VoiceWire.selectParams(
-                privacy: .remoteAllowed, durationMs: 30_000, language: "en-US",
+                privacy: .remoteAllowed, durationMs: 30_000,
                 phoneEngine: .init(languages: ["en-US"], maxDurationMs: 600_000), wordList: list)
             let submit = VoiceWire.submitParams(
                 clientJobID: "job", model: "model", decisionID: "decision", objectID: "object",
@@ -385,18 +396,16 @@ struct VoiceSampleTests {
         #expect(phone.hasExpired(atMs: 1_750_000_600_000) && !phone.hasExpired(atMs: 1_750_000_599_999))
     }
 
-    /// These samples offer an English-only engine to isolate routing's
-    /// language filter. Only the requested locale changes in the French pair;
-    /// the real recognizer's matching offer is checked separately below.
+    /// Routing's samples for its language filter. They name the language that is
+    /// spoken, which the phone doesn't know and leaves out.
     @Test(arguments: [
         ("en-US", "voice-message-caller-local-en", true),
         ("fr-FR", "voice-message-caller-local-fr", false),
     ])
-    func theLocaleAwareRequestsAndRepliesMatchTheSamples(_ language: String, _ name: String, _ callerLocal: Bool) throws {
-        let recognizer = OnDeviceSpeechRecognizer(locale: Locale(identifier: language))
+    func theLocaleAwareRequestsAndRepliesMatchTheSamples(_: String, _ name: String, _ callerLocal: Bool) throws {
         let englishOnly = OnDeviceSpeechRecognizer(locale: Locale(identifier: "en_US"))
         let params = VoiceWire.selectParams(
-            privacy: .remoteAllowed, durationMs: 30_000, language: recognizer.language,
+            privacy: .remoteAllowed, durationMs: 30_000,
             phoneEngine: .init(languages: englishOnly.languages, maxDurationMs: VoiceRecorder.maximumDurationMs))
         let request = try JSONSerialization.data(
             withJSONObject: ["method": VoiceWire.Method.select, "params": params],
@@ -409,7 +418,7 @@ struct VoiceSampleTests {
         expectedEngines[0]["bias_limit"] = ["unit": "phrases", "max": 100]
         expectedParams["caller_local"] = expectedEngines
         expected["params"] = expectedParams
-        #expect(try VoiceSamples.sameJSON(VoiceSamples.object(request), expected))
+        #expect(try VoiceSamples.sameJSON(VoiceSamples.object(request), VoiceSamples.withoutLanguage(expected)))
         let engine = try #require((params["caller_local"] as? [[String: Any]])?.first)
         let format = try #require((params["requirements"] as? [String: Any])?["format"] as? String)
         #expect(engine["formats"] as? [String] == [format])
@@ -421,7 +430,7 @@ struct VoiceSampleTests {
             decisionID: callerLocal ? "dec_000000000008" : "dec_000000000009",
             model: callerLocal ? "phone-transcriber" : "fixture-transcribe",
             provider: callerLocal ? "apple" : "media-vendor",
-            module: callerLocal ? nil : "colliculus", callerLocal: callerLocal,
+            module: callerLocal ? nil : "colliculus", callerLocal: callerLocal, local: callerLocal,
             callerLocalIndex: callerLocal ? 0 : nil, expiresAtMs: 1_750_000_600_000))
         let reply = try VoiceWire.object(bytes)
         if callerLocal {
@@ -433,16 +442,16 @@ struct VoiceSampleTests {
         }
     }
 
-    @Test func theRecognizerLocaleSuppliesRoutingLanguage() throws {
+    @Test func thePhoneOffersItsOwnLanguageAndAsksForNone() throws {
         let recognizer = OnDeviceSpeechRecognizer(locale: Locale(identifier: "fr_FR"))
         #expect(recognizer.language == "fr-FR")
         #expect(recognizer.languages == ["fr-FR"])
         let params = VoiceWire.selectParams(
-            privacy: .remoteAllowed, durationMs: 30_000, language: recognizer.language,
+            privacy: .remoteAllowed, durationMs: 30_000,
             phoneEngine: .init(languages: recognizer.languages, maxDurationMs: VoiceRecorder.maximumDurationMs))
         let requirements = try #require(params["requirements"] as? [String: Any])
         let engine = try #require((params["caller_local"] as? [[String: Any]])?.first)
-        #expect(requirements["language"] as? String == "fr-FR")
+        #expect(requirements["language"] == nil)
         #expect(engine["languages"] as? [String] == ["fr-FR"])
     }
 
@@ -454,7 +463,7 @@ struct VoiceSampleTests {
         #expect(FedManagementClient.moduleOverrides[method] == "striatum")
         #expect(FedManagementClient.identityFreeOperations.contains(method))
         #expect(FedManagementClient.verbatimReplyOperations.contains(method))
-        let params = VoiceWire.selectParams(privacy: .remoteAllowed, durationMs: 30_000, language: "en-US", phoneEngine: nil)
+        let params = VoiceWire.selectParams(privacy: .remoteAllowed, durationMs: 30_000, phoneEngine: nil)
         let wire = try FedManagementClient.wireParams(
             params, harness: "alfonso", sessionID: "ses", callerDirectory: "/", method: method)
         #expect(Set(wire.keys) == Set(params.keys))

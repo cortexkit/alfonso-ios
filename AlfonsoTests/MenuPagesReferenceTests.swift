@@ -394,6 +394,10 @@ struct MenuPagesReferenceTests {
                     if state == .computerConfirm, let computer = page as? ComputerScreen {
                         computer.confirmRemoval(animated: false)
                         try await Task.sleep(for: .milliseconds(250))
+                        try #require(await WatchTestSupport.eventually {
+                            UIKitComparison.accessibility(in: window).contains { $0.label == "Remove Studio from this phone?" }
+                        })
+                        try #require(await WatchTestSupport.stands(window))
                     }
                     window.layoutIfNeeded()
                     let capture = try UIKitComparison.capture(window)

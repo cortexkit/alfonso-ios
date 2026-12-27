@@ -245,7 +245,7 @@ struct SimpleAskCardTests {
     /// A recorded chat with a message, a `say`, an ask and its answer.
     private func recordedDialogue() throws -> [ChatListSample] {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-draft-6/every-kind-simple.json")
+            .appendingPathComponent("Fixtures/chat-list-draft-11/every-kind-simple.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         return try #require(recording["entries"] as? [[String: Any]]).map(ChatListSample.init)
     }

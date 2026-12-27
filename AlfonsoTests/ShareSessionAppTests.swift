@@ -13,7 +13,7 @@ struct ShareSessionAppTests: AsyncPredicateTestWaits {
     private static let session = "ses_chat"
 
     private func outbox(persistence: OutboxPersistence? = nil) -> MessageOutbox {
-        MessageOutbox(persistence: persistence, dedupeEvidence: MessageDedupeEvidenceTests.fresh(),
+        MessageOutbox(persistence: persistence,
                       retryInterval: .seconds(60))
     }
 

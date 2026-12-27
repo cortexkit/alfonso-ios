@@ -130,8 +130,12 @@ enum ModuleNameRender {
             window.makeKeyAndVisible()
             defer { window.isHidden = true; window.rootViewController = nil }
             try await Task.sleep(for: .milliseconds(300))
-            window.layoutIfNeeded()
-            afterLayout(screen)
+            // A slow machine needs longer for a page at the largest text size.
+            _ = await WatchTestSupport.eventually {
+                window.layoutIfNeeded()
+                afterLayout(screen)
+                return Self.labels(in: window).contains { $0.text.map(matches) == true }
+            }
             try check(window, named: "\(name)-\(size)", category: category, label: matches, also: additionalLabels)
         }
     }
@@ -145,13 +149,14 @@ enum ModuleNameRender {
         return window
     }
 
+    private static func labels(in view: UIView) -> [UILabel] {
+        guard !view.isHidden, view.alpha > 0.01 else { return [] }
+        return (view as? UILabel).map { [$0] } ?? view.subviews.flatMap(labels)
+    }
+
     private static func check(_ window: UIWindow, named name: String, category: UIContentSizeCategory,
                               label matches: (String) -> Bool, also additionalLabels: Set<String> = []) throws {
         window.layoutIfNeeded()
-        func labels(in view: UIView) -> [UILabel] {
-            guard !view.isHidden, view.alpha > 0.01 else { return [] }
-            return (view as? UILabel).map { [$0] } ?? view.subviews.flatMap(labels)
-        }
         let visibleLabels = labels(in: window)
         let primary = try #require(visibleLabels.first { $0.text.map(matches) == true }, "Missing label in \(name)")
         let required = try additionalLabels.map { text in

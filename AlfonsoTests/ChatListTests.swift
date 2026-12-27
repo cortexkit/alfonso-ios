@@ -54,7 +54,7 @@ struct ChatListTests {
     /// An answer that Chat Views gave to a read.
     private static func read(_ name: String) throws -> [String: Any] {
         let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/chat-list-draft-6/\(name).json")
+            .appendingPathComponent("Fixtures/chat-list-draft-11/\(name).json")
         return try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
     }
 
@@ -205,12 +205,12 @@ struct ChatListTests {
         #expect(try entry("m14").message.sentBy != nil)
     }
 
-    /// Someone who doesn't use `say`: the reply's words speak, the ones before
-    /// a call are work, and a notice stands with the call it came with.
+    /// Someone who doesn't use `say`: all the reply's words speak, also the ones
+    /// before a call, and a notice stands with the call it came with.
     @Test func plainWordsAndANoticeThatRodeAResult() throws {
         let raw = try #require(Self.read("plain-text")["entries"] as? [[String: Any]])
         let entries = try raw.map { try #require(ChatListEntry($0)) }.filter { $0.kind != .chat }
-        #expect(entries.filter(\.isFinal).map(\.words) == ["Only README.md.", "I'm reading it.", "It has one section."])
+        #expect(entries.filter(\.isFinal).map(\.words) == ["Let me look.", "Only README.md.", "I'm reading it.", "It has one section."])
         let rode = try #require(entries.first { $0.rode != nil })
         #expect(rode.rode?.sender == "aft" && rode.rode?.text == "The background command finished.")
         let calls = ChatListRows.pieces(entries).compactMap { piece -> ChatFold.Call? in

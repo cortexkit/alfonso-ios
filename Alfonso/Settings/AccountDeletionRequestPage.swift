@@ -77,7 +77,7 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
             }
             onlyAdmin = sheet
             present(sheet, animated: true)
-        case .overview, .code, .addressHasAccount: break
+        case .overview, .code, .addressHasAccount, .chooseWay: break
         }
     }
 
@@ -116,11 +116,17 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
             boxes = [Self.heading("Confirm it's you", width: width, category: category),
                      Self.prose("We sent a code to \(flow.email).", width: width, category: category).inset(top: 12),
                      menu.card([entry], retainRows: true).inset(top: 24)]
-        case .addressHasAccount(let refusal):
+        case .addressHasAccount, .chooseWay:
             let menu = PairingPaperMenu(width: width, category: category)
+            let known: (sentence: String, methods: [LoginMethod]) = if case let .addressHasAccount(refusal) = flow.step {
+                (refusal.sentence, refusal.methods)
+            } else {
+                ("This account has no email address, so we can't send a code. Sign in the way you always do.",
+                 LoginMethod.allCases.filter { $0 != .email })
+            }
             boxes = [Self.heading("Confirm it's you", width: width, category: category),
-                     Self.prose(refusal.sentence, width: width, category: category).inset(top: 12)]
-            let ways = PhoneSignInMethodButton.boxes(for: refusal, offered: availability, menu: menu,
+                     Self.prose(known.sentence, width: width, category: category).inset(top: 12)]
+            let ways = PhoneSignInMethodButton.boxes(known.methods.filter(availability.methods.contains), menu: menu,
                 dark: traitCollection.userInterfaceStyle == .dark, enabled: !flow.isWorking,
                 working: flow.provider) { [weak self] in self?.prove(with: $0) }
             boxes += ways.enumerated().map { index, button in button.inset(top: index == 0 ? 24 : PairingPaperMenu.gap) }
@@ -149,7 +155,9 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
             "This deletes your account and everything CortexKit keeps for it online: sign-ins, devices, notifications, GitHub connections, the computers CortexKit lends you for builds, and cloud backups.",
             "Nothing is deleted on the account's computers or on this phone. They are signed out and keep their data.",
             "What stays: usage and billing records, for 13 months. Packages you published in the catalog stay, and nothing new can be published under your name.",
-            "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone.",
+            flow.email.isEmpty
+                ? "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
+                : "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone.",
         ]
         let inset: CGFloat = category.isAccessibilityCategory ? 16 : 20
         let inner = width - 2 * inset
@@ -158,7 +166,7 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
         let button = Self.button("Continue", width: width, category: category, enabled: !flow.isWorking) { [flow] in
             Task { await flow.begin() }
         }
-        return [title, email.inset(top: 10), card.inset(top: 24), button.inset(top: 20)]
+        return [title] + (flow.email.isEmpty ? [] : [email.inset(top: 10)]) + [card.inset(top: 24), button.inset(top: 20)]
     }
 
     private static func heading(_ title: String, width: CGFloat, category: UIContentSizeCategory) -> MenuBox {

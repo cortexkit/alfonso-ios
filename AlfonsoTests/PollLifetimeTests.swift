@@ -212,7 +212,7 @@ private actor PollClient: ManagementClient {
         }
     }
 
-    /// Waits for `condition` through scheduling drains, then for up to five
+    /// Waits for `condition` through scheduling drains, then for up to fifteen
     /// seconds of real time: on a busy machine a reply can reach the model only
     /// after every drain has run. Neither wait advances the injected poll clock.
     private func requireEventually(_ label: String = "", _ condition: @MainActor () async -> Bool) async throws {
@@ -220,7 +220,7 @@ private actor PollClient: ManagementClient {
             if await condition() { return }
             await drain()
         }
-        let deadline = ContinuousClock.now + .seconds(5)
+        let deadline = ContinuousClock.now + .seconds(15)
         while ContinuousClock.now < deadline {
             if await condition() { return }
             try await Task.sleep(for: .milliseconds(10))

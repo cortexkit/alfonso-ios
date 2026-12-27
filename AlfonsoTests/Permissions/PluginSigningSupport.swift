@@ -11,7 +11,7 @@ import UIKit
 enum PluginSamples {
     typealias Object = [String: Any]
     typealias S = SigningSamples
-    static let folder = SignedSample.fixtures.appendingPathComponent("shared-permissions-writing-v1-pretag")
+    static let folder = SignedSample.fixtures.appendingPathComponent("shared-permissions-writing-v1")
     static let ada = "agent_0000000000000001", notes = "@example/plugin-notes", mail = "@example/plugin-mail"
     static let studio = "0000000000000000000000000000000a", laptop = "0000000000000000000000000000000b"
 

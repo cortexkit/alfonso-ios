@@ -19,6 +19,10 @@ import Foundation
 /// 5. After the subscription reconnects, read once more a few seconds later: a
 ///    step that has just finished can take a few seconds to be committed.
 ///
+/// A later `run()`, after the page was left or the app was in the background,
+/// keeps the steps and goes on after the held cursor. The feed announces every
+/// change to a step, so nothing has to be read again.
+///
 /// Two kinds of row arrive and are joined on the step's identity, its harness
 /// and its `step_ref`: a feed row supersedes the history step for the same step,
 /// and a row seen twice replaces itself, because the provider re-sends a step
@@ -68,6 +72,8 @@ final class SessionCacheSteps {
     /// The last feed cursor held: where the next read starts. Never a history
     /// step's cursor.
     private var feedCursor: String?
+    /// Whether the history was read, so a later `run()` doesn't read it again.
+    private var hasHistory = false
     /// The feed's newest commit, as the last page read named it.
     private(set) var through: String?
     /// What `run()` waited for, in order. Kept so a screen or a test can see the
@@ -137,8 +143,7 @@ final class SessionCacheSteps {
             try await poll()
             return
         }
-        guard try await loadHistory() else { return }
-        guard try await readFeed(after: nil) else { return }
+        guard try await catchUp() else { return }
 
         var waiting = opened
         // How many subscriptions in a row have ended without ever delivering a
@@ -181,7 +186,7 @@ final class SessionCacheSteps {
                 // Without a subscription the session is still read, on a timer,
                 // unless the end showed the session can't be shown at all.
                 if case .unavailable = state { return }
-                try await ManagementReadPriority.withBackground { try await poll(after: feedCursor) }
+                try await ManagementReadPriority.withBackground { try await poll() }
                 return
             }
             // After any reconnect, one more read takes the rows committed while
@@ -189,7 +194,7 @@ final class SessionCacheSteps {
             // `reconnectReadDelay` for them.
             guard try await rereadFeed() else { return }
             if endedWithoutNotice >= 2 {
-                try await ManagementReadPriority.withBackground { try await poll(after: feedCursor) }
+                try await ManagementReadPriority.withBackground { try await poll() }
                 return
             }
             waiting = resumed
@@ -272,6 +277,16 @@ final class SessionCacheSteps {
 
     // MARK: Reads
 
+    /// Reads what isn't held yet: the history once, and the feed after the held
+    /// cursor, or from its oldest row the first time. Should the feed no longer
+    /// hold that cursor, `readFeed` reads the history again.
+    private func catchUp() async throws -> Bool {
+        if !hasHistory {
+            guard try await loadHistory() else { return false }
+        }
+        return try await readFeed(after: feedCursor)
+    }
+
     /// The session's stored history, which reaches back further than the feed
     /// holds. Its rows join the feed's on the step's identity.
     private func loadHistory() async throws -> Bool {
@@ -298,6 +313,7 @@ final class SessionCacheSteps {
             }
         }
         merge(rows: reply.steps)
+        hasHistory = true
         hasEarlierSteps = reply.earlierSteps
         return true
     }
@@ -347,7 +363,13 @@ final class SessionCacheSteps {
                     continue
                 case .invalidRequest?, .rangeTooLarge?, .subscriptionCapacity?, .cancelled?,
                      .unknownHarness?, .none:
-                    // The request is built here and cannot differ next time.
+                    // The request is built here and cannot differ next time,
+                    // unless the held cursor is what was refused. A later run
+                    // starts over without it.
+                    if error.usageStepsRefusal == .invalidRequest {
+                        feedCursor = nil
+                        hasHistory = false
+                    }
                     state = .failed(code: error.usageStepsRefusalCode)
                     return false
                 }
@@ -369,11 +391,9 @@ final class SessionCacheSteps {
     }
 
     /// Reads the feed every few seconds, for a computer that serves no usable
-    /// subscription. `after` is the cursor to start from, nil for the oldest row
-    /// the feed still holds.
-    private func poll(after: String? = nil) async throws {
-        guard try await loadHistory() else { return }
-        guard try await readFeed(after: after) else { return }
+    /// subscription.
+    private func poll() async throws {
+        guard try await catchUp() else { return }
         while !Task.isCancelled {
             try await wait(Self.pollInterval)
             guard try await rereadFeed() else { return }

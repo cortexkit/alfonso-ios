@@ -10,11 +10,14 @@ struct ComputerStatus: Equatable, Identifiable {
         case answering
         /// The latest poll couldn't read the computer's agent list.
         /// `lastAnswered` is when a poll last could since launch, or nil when
-        /// none has.
-        case notAnswering(lastAnswered: Date?)
+        /// none has. `absence` is what the phone found out about the reason.
+        case notAnswering(lastAnswered: Date?, absence: ComputerAbsence = .silent)
         /// The computer answers, but hasn't confirmed that this phone runs the
         /// genuine Alfonso app, so it doesn't offer its agent list.
         case unconfirmed
+        /// The computer has ended the pairing, so it closes every connection of
+        /// this phone until the two are paired again (`EndedPairings`).
+        case unpaired
     }
 
     /// The computer's key, the same one its problems behind the bell are
@@ -32,15 +35,19 @@ struct ComputerStatus: Equatable, Identifiable {
     var title: String { name ?? "The computer" }
 
     /// Every paired computer, in the saved order. `computers` are their keys
-    /// and names. Until a poll has finished (`polled` false), each is still
-    /// being checked. After one, `unreachable` holds the indexes of the
+    /// and names. `unpaired` holds the indexes of those that have ended the
+    /// pairing, which is known without a poll. Until a poll has finished
+    /// (`polled` false), each other one is still being checked. After one,
+    /// `unreachable` holds the indexes of the
     /// computers the latest poll couldn't read, `unconfirmed` those that
     /// answer but offer this phone nothing, and `lastAnswered` maps an index
     /// to when that computer last answered. `holders` maps each
-    /// agent to the index of the computer running it.
+    /// agent to the index of the computer running it, and `absences` say why
+    /// an unreachable one is, where the phone knows more than that.
     static func statuses(
         computers: [(key: String?, name: String)], polled: Bool, unreachable: Set<Int>,
-        unconfirmed: Set<Int> = [], lastAnswered: [Int: Date], holders: [String: Int], displayNames: ComputerDisplayNames? = nil
+        unconfirmed: Set<Int> = [], unpaired: Set<Int> = [], lastAnswered: [Int: Date], holders: [String: Int], absences: [Int: ComputerAbsence] = [:],
+        displayNames: ComputerDisplayNames? = nil
     ) -> [ComputerStatus] {
         let displayNames = displayNames ?? ComputerDisplayNames(names: Dictionary(computers.compactMap { computer in
             computer.key.map { ($0, computer.name) }
@@ -49,10 +56,12 @@ struct ComputerStatus: Equatable, Identifiable {
             let computer = computers[index]
             let name = computer.key.flatMap { displayNames.label(for: $0) }
                 ?? computer.name.trimmingCharacters(in: .whitespacesAndNewlines)
-            let state: State = if !polled {
+            let state: State = if unpaired.contains(index) {
+                .unpaired
+            } else if !polled {
                 .checking
             } else if unreachable.contains(index) {
-                .notAnswering(lastAnswered: lastAnswered[index])
+                .notAnswering(lastAnswered: lastAnswered[index], absence: absences[index] ?? .silent)
             } else if unconfirmed.contains(index) {
                 .unconfirmed
             } else {
@@ -75,14 +84,20 @@ struct ComputerStatus: Equatable, Identifiable {
             parts = ["Checking…"]
         case .answering:
             parts = ["Connected"]
-        case let .notAnswering(lastAnswered):
+        case .notAnswering(_, .notInAccount):
+            parts = [ComputerAbsenceWords.notInAccount]
+        case let .notAnswering(lastAnswered, _):
             parts = [AgentPagePresentation.notAnsweringText(lastAnswered: lastAnswered, now: now)]
         case .unconfirmed:
             parts = [UnconfirmedAppWords.state]
+        case .unpaired:
+            parts = [EndedPairingWords.computerState]
         }
-        // An unconfirmed computer hasn't said how many it runs. Only the ones
-        // the phone still holds from before are counted, never "0 Fonsos".
-        if state != .checking, state != .unconfirmed || agentCount > 0 {
+        // An unconfirmed computer hasn't said how many it runs, and one that
+        // ended the pairing no longer does. Only the ones the phone still
+        // holds from before are counted, never "0 Fonsos".
+        let saysHowMany = state != .unconfirmed && state != .unpaired
+        if state != .checking, saysHowMany || agentCount > 0 {
             parts.append(agentCount == 1 ? "1 Fonso" : "\(agentCount) Fonsos")
         }
         if alertsOff { parts.append("Alerts off") }

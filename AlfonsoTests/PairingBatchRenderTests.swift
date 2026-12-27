@@ -25,7 +25,7 @@ import UIKit
                 let host = PairingBatchLaunchFixture(stage: stage, animate: false)
                 window.rootViewController = host
                 window.makeKeyAndVisible()
-                try #require(await WatchTestSupport.eventually(seconds: 4) {
+                try #require(await WatchTestSupport.eventually {
                     host.sheet?.viewIfLoaded?.window === window && (host.sheet?.view.bounds.height ?? 0) > 0
                 })
                 let sheet = try #require(host.sheet)
