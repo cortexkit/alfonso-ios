@@ -77,15 +77,17 @@ struct FonsoListTests {
 
     /// When the system takes a quick flick for a pull, the finger is most of the way up already, and may leave the glass at once.
     @Test func aQuickFlickOpensTheListByItsWholeWay() {
-        for (steps, opens) in [([QuickPull(.began, way: 90, speed: 3_000)], true),
+        for (steps, opens) in [([QuickPull(.began, way: 130, speed: 3_000)], true),
                                ([QuickPull(.began, way: 40, speed: 900), QuickPull(.ended, way: 50, speed: 900)], true),
                                ([QuickPull(.began, way: 12, speed: 900), QuickPull(.ended, way: 20, speed: 900)], false),
-                               ([QuickPull(.began, way: 40, speed: 90), QuickPull(.ended, way: 50, speed: 90)], false)] {
+                               ([QuickPull(.began, way: 40, speed: 90), QuickPull(.ended, way: 100, speed: 90)], false)] {
             let (home, pages) = home()
             defer { withExtendedLifetime(pages) {} }
             #expect(home.dock.gestureRecognizer(home.dock.pull, shouldReceive: Touch()))
             for step in steps { home.dock.pulled(step) }
             #expect(home.fonsoList.isOpen == opens, "\(steps.map(\.way))")
+            // However the pull ended, the strip is on its way back to rest. Otherwise it's still bent when the list closes.
+            #expect(home.dock.lift == 0, "\(steps.map(\.way))")
         }
     }
 

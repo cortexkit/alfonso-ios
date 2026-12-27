@@ -326,10 +326,10 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
     private static let pullHeadroom: CGFloat = 90
 
     /// How far a finger goes up until the glass lets go.
-    static let pullToOpen: CGFloat = 84
+    static let pullToOpen: CGFloat = 124
     /// The release speed, in points a second, that counts as a flick up, once the finger went `flickToOpen`.
     private static let flickUpVelocity: CGFloat = 700
-    private static let flickToOpen: CGFloat = 28
+    private static let flickToOpen: CGFloat = 48
 
     /// The glass follows the finger less and less, as something elastic does.
     static func lift(forPull pull: CGFloat) -> CGFloat {
@@ -410,9 +410,11 @@ final class AlfonsoDockView: UIView, UIScrollViewDelegate {
     private func letGo() {
         Haptics.play(.rigid)
         delegate?.dockDidPullOpen(self)
-        // Ends this drag. The strip goes back to rest behind the avatars that have left it.
+        // Ends this drag. The strip goes back to rest behind the avatars that have left it. A flick has ended already, so nothing else
+        // would send it back, and it would still be bent when the list closes.
         pull.isEnabled = false
         pull.isEnabled = true
+        springBack()
     }
 
     private func springBack() {
