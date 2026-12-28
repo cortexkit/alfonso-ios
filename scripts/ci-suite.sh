@@ -4,7 +4,8 @@
 # A free macOS machine there has 3 processors and 7 GB of memory, so one alone would take hours. GitHub starts many
 # at once. .github/workflows/tests.yml calls this script; on a computer use scripts/run-suite.sh.
 #
-#   scripts/ci-suite.sh build <file>            builds the app and its tests, and packs them into <file>
+#   scripts/ci-suite.sh build <file> [<filter>...]  builds the app and its tests, or only the test bundles of those filters, and
+#                                                   packs them into <file>
 #   scripts/ci-suite.sh part <n> <of> <file>    runs one part of the tests from that file
 #   scripts/ci-suite.sh suites <file> <filter>...   runs the named tests from that file, "-only-testing:AlfonsoTests/<Suite>"
 #   scripts/ci-suite.sh keyboard <file>         runs the tests that need the on-screen keyboard
@@ -26,13 +27,26 @@ export TEST_RUNNER_ALFONSO_PREPARATION_BUDGET_MS=5000
 # Where the tests keep a page that differs from its recording, for scripts/take-changed-pages.sh.
 export TEST_RUNNER_ALFONSO_CHANGED_PAGES="$LOGS/changed-pages"
 
+# Every suite stands in the test bundle of its area. Puts the filters for the named ones into `filters`.
+resolve() {
+  local filter named
+  filters=()
+  named="$(printf '%s\n' "$@" | python3 -B scripts/test_bundles.py resolve-stdin)" || exit 1
+  while IFS= read -r filter; do if [ -n "$filter" ]; then filters+=("$filter"); fi; done <<< "$named"
+}
+
 build() {
+  local scheme=Alfonso
   xcodegen generate
+  if [ $# -gt 1 ]; then
+    resolve "${@:2}"
+    scheme="$(python3 -B scripts/narrow-scheme.py "${filters[@]}")"
+  fi
   # One processor architecture, no index and no separate debug files: nothing here reads them, and disk is short.
   local status=0
   # Go on after an error, so that one run names all of them.
   xcodebuild -IDEBuildingContinueBuildingAfterErrors=YES \
-    -project Alfonso.xcodeproj -scheme Alfonso -sdk iphonesimulator -configuration Debug \
+    -project Alfonso.xcodeproj -scheme "$scheme" -sdk iphonesimulator -configuration Debug \
     -destination 'generic/platform=iOS Simulator' -derivedDataPath "$DATA" \
     ARCHS=arm64 COMPILER_INDEX_STORE_ENABLE=NO DEBUG_INFORMATION_FORMAT=dwarf \
     build-for-testing > "$LOGS/build.log" 2>&1 || status=$?
@@ -98,7 +112,7 @@ run() {
 }
 
 case "${1:-}" in
-  build) build "${2:?the file to write}" ;;
+  build) : "${2:?the file to write}"; build "${@:2}" ;;
   part)
     unpack "${4:?the file from the build}"
     simulator
@@ -113,10 +127,7 @@ case "${1:-}" in
     shift 2
     [ $# -gt 0 ] || { echo "error: no test named" >&2; exit 2; }
     simulator
-    # Every suite stands in the test bundle of its area.
-    filters=()
-    named="$(printf '%s\n' "$@" | python3 -B scripts/test_bundles.py resolve-stdin)" || exit 1
-    while IFS= read -r filter; do if [ -n "$filter" ]; then filters+=("$filter"); fi; done <<< "$named"
+    resolve "$@"
     run suites "${filters[@]}"
     ;;
   keyboard)

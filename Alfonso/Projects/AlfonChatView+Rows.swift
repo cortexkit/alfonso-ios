@@ -663,7 +663,7 @@ final class TranscriptRowView: UIView {
         case .message(let turn, _): return date(turn.createdAtMs)
         case .ask(let turn, _, _): return date(turn.createdAtMs)
         case .fold(let row): return date(row.time)
-        case .loadingOlder, .runOutcome, .display: return nil
+        case .loadingOlder, .runOutcome, .modelNow, .display: return nil
         }
     }
 
@@ -883,6 +883,10 @@ final class TranscriptRowView: UIView {
             stack.addArrangedSubview(note)
             runOutcomeNote = note
             note.setDisplaying(retryOutcomeDisplaying)
+        case .modelNow(_, let model):
+            stack.alignment = .fill
+            let line = TranscriptModelNowView(model: model, names: linkScope.map { ModelNamesStore.shared(client: $0.client) })
+            addWidthMeasured(line) { TranscriptModelNowView.height(for: model, width: $0) }
         }
         if case let .turn(message) = entry, !message.handOff, !message.unreadable, message.unreadableParts > 0 {
             stack.addArrangedSubview(TranscriptUnreadablePartsView(count: message.unreadableParts))
@@ -1834,6 +1838,8 @@ final class TranscriptRowView: UIView {
         case .runOutcome(let outcome):
             heights.append(TranscriptRunOutcomeView.height(for: outcome, width: contentWidth,
                 context: runOutcomeContext, sizeCategory: runOutcomeSize))
+        case .modelNow(_, let model):
+            heights.append(TranscriptModelNowView.height(for: model, width: contentWidth))
         }
         if case let .turn(message) = entry, !message.unreadable, message.unreadableParts > 0 {
             heights.append(TranscriptUnreadableRowView.contentHeight)

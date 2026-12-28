@@ -708,9 +708,9 @@ extension SendProblem {
         return calendar.isDate(date, inSameDayAs: now) ? values.time(date) : values.dayAndTime(date, year: .always)
     }
 
-    /// iOS lets no app send while it's closed, so the time alone would promise
-    /// too much. "This chat" and not "Alfonso", because what a computer
-    /// accepted and gave back later is watched only by its open chat.
+    /// iOS lets no app send while it's closed, so the time is that of a try and
+    /// not a promise. A message whose time has passed goes out when its chat is
+    /// opened.
     static func accountWait(code: String, retryAt: Date, since: Date, detail: String? = nil) -> SendProblem {
         let reason = switch code {
         case "account_limit_exhausted": String(localized: .Chat.postLimit)

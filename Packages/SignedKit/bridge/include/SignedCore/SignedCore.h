@@ -85,6 +85,19 @@ RulesWorker *rules_worker_new(void);
 void rules_worker_handle(RulesWorker *worker, const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_worker_free(RulesWorker *worker);
 
+// Another model in the middle of a turn, for one chat. A state machine like RulesApproval: one owner, no calls at the same time.
+typedef struct RulesModelChange RulesModelChange;
+
+// Milliseconds after a pick until the event `slow`.
+uint64_t rules_model_change_opens_after(void);
+// NULL means that the library failed to start.
+RulesModelChange *rules_model_change_new(void);
+// Takes one event and overwrites reply with what to do and the open sheet. The module `model_change` has the forms.
+void rules_model_change_handle(RulesModelChange *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_model_change_free(RulesModelChange *rules);
+// The row of a change that waits or that didn't happen. `request` is {change, facts}.
+void rules_model_change_row(const uint8_t *request, size_t len, SignedKitReply *reply);
+
 // One of several inputs of a call.
 typedef struct {
     const uint8_t *bytes;

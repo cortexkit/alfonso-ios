@@ -4221,6 +4221,24 @@
         }
       }
     },
+    "model_now": {
+      "comment": "A quiet line between two replies in a chat: from here on the Fonso works with another AI model, because the person picked it. model: its name, such as GPT-5.6. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now %(model)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi %(model)@"
+          }
+        }
+      }
+    },
     "news_refuses_phone": {
       "comment": "Above the messages of a chat that the phone still has, when its computer has ended the pairing with this phone or tablet. “The two”: the phone and the computer. Computers: the page of that name. computer: such as Studio.",
       "extractionState": "manual",
@@ -5392,13 +5410,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Fonso's account is busy with other replies."
+            "value": "The account is busy."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsonun kullandığı hesap başka yanıtlarla meşgul."
+            "value": "Hesap meşgul."
           }
         }
       }
@@ -5530,19 +5548,19 @@
       }
     },
     "post_goes_out_at": {
-      "comment": "On the card about a message that waits to be sent. why: a whole sentence, such as “No account is free yet.” time: such as 14:02. It: the chat.",
+      "comment": "In the chat, one line under a message that waits to be sent, so it has to be short. Also on the card about it. why: a whole sentence, such as “No account is free yet.” time: such as 14:02.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(why)@ This message goes out at %(time)@ if this chat is open then, or when you open it later."
+            "value": "%(why)@ Next try: %(time)@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(why)@ Sohbet o sırada açıksa mesaj şu zamanda gönderilecek: %(time)@. Değilse sohbeti açtığınızda gönderilecek."
+            "value": "%(why)@ Sonraki deneme: %(time)@."
           }
         }
       }
@@ -5572,13 +5590,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The Fonso's account is at its usage limit."
+            "value": "Usage limit reached."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsonun kullandığı hesap, kullanım sınırına ulaştı."
+            "value": "Kullanım sınırına ulaşıldı."
           }
         }
       }

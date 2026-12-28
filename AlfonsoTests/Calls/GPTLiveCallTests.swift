@@ -633,6 +633,22 @@ extension GPTLiveCallTests {
         await rig.tearDown()
     }
 
+    /// The computer ends a running call and says why. The app says that the call has ended, and has the reason to show below it.
+    @Test func aCallThatTheComputerEndsKeepsItsReason() async throws {
+        let rig = try await Rig.make()
+        _ = try await rig.live()
+        let causes: [[String: any Sendable]] = [["code": "spending_unsettled", "group": "connection"]]
+        try rig.push("ended", ["causes": causes, "failure": ["code": "spending_unsettled"] as [String: any Sendable]])
+        try #require(await realtimeEventually { rig.session.phase == .ended })
+        let trouble = try #require(rig.session.told?.trouble(on: nil))
+        #expect(trouble.first.code == "spending_unsettled" && rig.session.serviceCause == nil)
+        var screen = rig.screen
+        #expect(screen.closesByItself)
+        screen.trouble = trouble
+        #expect(!screen.closesByItself && screen.statusLine(agent: "ALE") == "Call ended")
+        await rig.tearDown()
+    }
+
     @Test(arguments: ["catalog_withdrawn", "catalog_unchecked"])
     func aCatalogRefusalBeforeGPTLiveUsesTheCallStartLine(_ reason: String) async throws {
         let rig = try await Rig.make()

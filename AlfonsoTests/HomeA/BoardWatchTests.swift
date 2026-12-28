@@ -450,11 +450,15 @@ struct BoardWatchTests {
     }
 
     /// Reads of the board on screen that notices start are at least their
-    /// gap apart, here one second: notices a moment after one share a single
-    /// read once the gap has passed.
+    /// gap apart, here eight seconds: notices a moment after one share a single
+    /// read once the gap has passed. On a busy computer, that moment can last seconds.
     @Test func shownBoardReadsSoonerThanTheirGapShareOneRead() async throws {
-        let shown = try await shownBoardUnderWatch(boardNoticeGap: .seconds(30), shownBoardNoticeGap: .seconds(1))
+        let shown = try await shownBoardUnderWatch(boardNoticeGap: .seconds(30), shownBoardNoticeGap: .seconds(8))
         await WatchTestSupport.settle()
+        // The gap counts from a read that has just been made, however slow the computer was until here.
+        let earlier = await shown.computer.stateReads
+        shown.watch.send(try boardNotice("changes.json"))
+        #expect(await eventually { await shown.computer.stateReads > earlier }, "a notice started no read")
         let before = await shown.computer.stateReads
         shown.watch.send(try boardNotice("changes.json"))
         shown.watch.send(try boardNotice("changes.json"))

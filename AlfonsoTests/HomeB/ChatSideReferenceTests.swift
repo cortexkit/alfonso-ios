@@ -66,10 +66,11 @@ struct ChatSideReferenceTests {
                     } else if state == .promptReader || (state == .problemMoved && category.isAccessibilityCategory) {
                         try await settlePresentation(in: window, root: root)
                     }
-                    if state == .peerEarlier, let earlier = controls(in: root.view).first(where: {
-                        $0.accessibilityLabel == "Load earlier messages"
-                    }) {
-                        earlier.sendActions(for: .touchUpInside)
+                    if state == .peerEarlier {
+                        func earlier() -> UIControl? { controls(in: root.view).first { $0.accessibilityLabel == "Load earlier messages" } }
+                        // A slow computer still reads the conversation when the others have been drawn.
+                        try #require(await WatchTestSupport.eventually { earlier() != nil })
+                        earlier()?.sendActions(for: .touchUpInside)
                         try await Task.sleep(for: .milliseconds(350))
                     }
                     let name = "\(state.rawValue)-\(geometry)-\(theme)\(category == .large ? "" : "-axl")"

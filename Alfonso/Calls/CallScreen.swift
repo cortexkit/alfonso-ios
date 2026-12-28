@@ -13,7 +13,7 @@ struct CallScreenState: Equatable {
     /// Why the agent can't take the call, when the computer said why.
     var unavailableReason: String?
     var serviceCause: VoiceServiceCause?
-    /// The computer's own reason why the call couldn't start, below the line that says that it didn't.
+    /// The computer's own reason why the call couldn't start or has ended, below the line that says so.
     var trouble: Trouble?
     /// A Gemini call claims no hand-off: see `statusLine(agent:)`.
     var gemini = false
@@ -24,8 +24,10 @@ struct CallScreenState: Equatable {
     /// Camera access was refused; the screen says where to allow it.
     var cameraDenied = false
 
-    /// The reason, on the screen that it's about: a call that has run ends without one.
-    var startTrouble: Trouble? { phase == .failed || phase == .unavailable ? trouble : nil }
+    /// The reason, once the call is over. Without a microphone the screen says what to do itself.
+    var shownTrouble: Trouble? { finished && phase != .microphoneDenied ? trouble : nil }
+    /// Nobody can read a reason in the moment that an ended call stays on the screen. So it stays until the person closes it.
+    var closesByItself: Bool { phase == .ended && shownTrouble == nil }
 
     var finished: Bool { [.ended, .failed, .unavailable, .microphoneDenied].contains(phase) }
 
@@ -37,7 +39,7 @@ struct CallScreenState: Equatable {
 
     func statusLine(agent: String) -> String {
         // The app says what became of the call, and the reason below it says why.
-        if startTrouble != nil { return String(localized: .Calls.callCantStart) }
+        if shownTrouble != nil { return phase == .ended ? String(localized: .Calls.callEnded) : String(localized: .Calls.callCantStart) }
         switch phase {
         case .connecting: return String(localized: .Calls.callNoticeConnecting)
         case .failed:
@@ -125,7 +127,7 @@ final class CallScreen: UIViewController {
     private let speakerLabel = UILabel()
     private let captionLabel = UILabel()
     private let statusLabel = UILabel()
-    /// Takes the place of ``statusLabel`` when the computer says why a call couldn't start.
+    /// Takes the place of ``statusLabel`` when the computer says why a call couldn't start or has ended.
     private var reasonView: CenteredReasonView?
     /// Opens a place of the app where the person can do something about the reason, once this screen has gone.
     var openPlace: ((TroublePlace) -> Void)?
@@ -387,7 +389,7 @@ final class CallScreen: UIViewController {
         mute.accessibilityTraits = state.muted ? [.button, .selected] : [.button]
         for control in [mute, speaker, hangup, muteLabel, routeLabel, endLabel] { control.isHidden = finished }
         retry.isHidden = !failed
-        close.isHidden = !(failed || microphoneDenied)
+        close.isHidden = !finished || state.closesByItself
         speakerLabel.isHidden = finished || state.caption.isEmpty
         applyCamera(finished: finished)
         applyCreatureMotion()
@@ -395,8 +397,8 @@ final class CallScreen: UIViewController {
     }
 
     private func applyReason() {
-        statusLabel.isHidden = state.startTrouble != nil
-        guard let trouble = state.startTrouble else {
+        statusLabel.isHidden = state.shownTrouble != nil
+        guard let trouble = state.shownTrouble else {
             reasonView?.isHidden = true
             return
         }

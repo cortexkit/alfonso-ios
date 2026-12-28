@@ -7,7 +7,7 @@ The suite is Swift Testing, in one test bundle for each area (`AlfonsoTests/<Are
 - **A suite goes into the folder of its area,** such as `AlfonsoTests/ChatA/` or `AlfonsoTests/Rooms/`. Every folder is a bundle of its own, so a change to one suite compiles that area only. Two halves of one area (`ChatA`, `ChatB`) exist only to keep a bundle small; put a new suite into the smaller one.
 - **What suites of two areas need goes into `AlfonsoTestSupport/`,** a framework that every bundle links: sample readers, scripted computers, waits. A bundle can't use another bundle's files. Helpers for one area stay in its folder. A change to the shared framework compiles all bundles again.
 - **Samples and references stay in `AlfonsoTests/Fixtures/`** and are read from the source folder: `TestFolders.fixtures`, `TestFolders.tests` and `TestFolders.repository` lead there, wherever the test file lies.
-- **A filter names the suite.** `scripts/run-suite.sh RootRouterTests` and the older form `-only-testing:AlfonsoTests/RootRouterTests` both find its bundle (`scripts/test_bundles.py`).
+- **A filter names the suite.** `scripts/run-suite.sh RootRouterTests` and the older form `-only-testing:AlfonsoTests/RootRouterTests` both find its bundle (`scripts/test_bundles.py`). Only the named bundles are built, through a scheme of their own that `scripts/narrow-scheme.py` writes for the run. Whether the other bundles still compile after a change of an interface, only a full run says.
 
 ## Prerequisites
 

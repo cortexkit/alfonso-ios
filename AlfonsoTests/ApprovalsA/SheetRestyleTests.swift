@@ -107,6 +107,8 @@ struct SheetRestyleTests {
             let model = ChatHistorySearch(client: client, runner: "pi", harness: "pi", session: "s", availability: ChatSearchAvailability())
             try await draw(ChatHistorySearchScreen(search: model, agentName: "Alfonso", openNewest: {}, initialQuery: text),
                            name: name, style: style)
+            // On a slow computer the picture is drawn before the search has answered.
+            if name != "search-idle", name != "search-loading" { try await ReviewVectors.waitUntil { model.state != .idle && model.state != .loading } }
             switch name {
             case "search-idle": #expect(model.state == .idle)
             case "search-results": #expect(model.state == .ready && model.hits.count == 2)

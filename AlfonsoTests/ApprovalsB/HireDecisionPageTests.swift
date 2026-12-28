@@ -461,7 +461,7 @@ struct HireChangeTitleSamplesTests {
     }
 
     @Test func theSamplesAreTheRecordedOnes() throws {
-        try ServedSampleFolder(name: Self.folder, manifest: "2321d03de26264995e032211d80262a52263784c6ce730065be120c140549013").checkManifest()
+        try ServedSampleFolder(name: Self.folder, manifest: "7b122108e24b85a052f418d806b96346a36802243a33781f29353882270c22d7").checkManifest()
     }
 
     @Test(arguments: [

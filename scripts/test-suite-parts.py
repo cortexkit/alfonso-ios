@@ -23,6 +23,7 @@ def load(name, filename=None):
 
 
 shards, results, test_bundles = load("test-shards"), load("swift_results"), load("test_bundles")
+narrow_scheme = load("narrow-scheme")
 
 
 def log(passed, skipped=0, line="", suites=2):
@@ -124,6 +125,25 @@ class BundleLookup(unittest.TestCase):
             "-only-testing:AlfonsoChatATests/FooTests",
             "-parallel-testing-enabled", "NO",
         ])
+
+
+class NarrowScheme(unittest.TestCase):
+    """A run of named suites builds only their bundles."""
+
+    def test_only_filters_for_whole_suites_narrow_the_scheme(self):
+        self.assertEqual(narrow_scheme.bundles(["-only-testing:OneTests/A", "-only-testing:OneTests/B/c()", "-only-testing:TwoTests"]),
+                         {"OneTests", "TwoTests"})
+        self.assertIsNone(narrow_scheme.bundles(["-parallel-testing-enabled", "NO"]))
+        self.assertIsNone(narrow_scheme.bundles(["-only-testing:OneTests", "-skip-testing:OneTests/A"]))
+
+    def test_the_app_stays_and_every_other_bundle_goes(self):
+        scheme = ROOT / "Alfonso.xcodeproj/xcshareddata/xcschemes/Alfonso.xcscheme"
+        wanted = sorted(test_bundles.test_targets())[0]
+        tree, kept = narrow_scheme.narrowed(scheme, {wanted})
+        built = [e.get("BlueprintName") for e in tree.getroot().findall("BuildAction/BuildActionEntries/BuildActionEntry/BuildableReference")]
+        self.assertEqual(kept, {wanted})
+        self.assertIn("Alfonso", built)
+        self.assertEqual([name for name in built if name.endswith("Tests")], [wanted])
 
 
 class Results(unittest.TestCase):

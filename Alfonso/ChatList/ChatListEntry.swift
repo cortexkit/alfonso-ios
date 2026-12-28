@@ -54,6 +54,8 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     let rodeCall: String?
     /// What is known of a message of the person's that waits or was refused.
     let queued: TranscriptQueuedSend?
+    /// The model that this step was asked of, as `provider/model`. Nil when nobody knows it, as while the step is still being written.
+    let askedModel: String?
 
     init?(_ raw: [String: Any]) {
         guard let name = raw["id"] as? String, !name.isEmpty else { return nil }
@@ -92,6 +94,11 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
            SessionWakeRecord.noticeCardRejection(record.sender, rowSender: notice.sender, wake: notice.wake) != nil {
             rode?.noticeRecord = nil
         }
+        let model = (content["step"] as? [String: Any])?["model"] as? [String: Any]
+        // Another model that answered in place of the asked one has a note of its own.
+        askedModel = message.modelFallback?.requested ?? (model?["model"] as? String).flatMap { name in
+            (model?["provider"] as? String).map { ModelNames.id(model: name, provider: $0) }
+        }
         queued = kind == .person && state != .settled
             ? .read(content.merging(["clientMessageId": name]) { own, _ in own }) : nil
     }
@@ -120,6 +127,9 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     /// The step of a reply that it belongs to. Notices that rode a call's
     /// result stand between a step's entries and belong to it as well.
     var step: String? { kind.isOfAReply || kind == .file || kind == .empty || rode != nil ? message.messageID : nil }
+
+    /// Whether a step of a reply wrote it, also when nothing of it is drawn.
+    var isOfAStep: Bool { kind.isOfAReply || [.file, .empty, .closing].contains(kind) }
 
     /// Whether the list holds only the beginning of its words.
     let isCut: Bool

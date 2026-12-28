@@ -66,8 +66,8 @@ struct CallSampleTests {
     @Test func theRecordedSpendingLimitEndingIsRead() throws {
         let sample = try MediaSpendingSamples.exchange("call-ended")
         let event = try VoiceSamples.json(try #require(sample["event"]))
-        guard case .ended(.spendingLimit) = try CallWire.watchEvent(event, callID: "invented-call"),
-              case .ended(.spendingLimit) = try GeminiCallWire.watchEvent(event, callID: "invented-call") else {
+        guard case .ended(.spendingLimit, _) = try CallWire.watchEvent(event, callID: "invented-call"),
+              case .ended(.spendingLimit, _) = try GeminiCallWire.watchEvent(event, callID: "invented-call") else {
             Issue.record("the watch's ending lost its cause")
             return
         }

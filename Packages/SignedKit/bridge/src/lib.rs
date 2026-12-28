@@ -64,6 +64,7 @@ mod bytes;
 mod causes;
 mod fonsos;
 mod links;
+mod model_change;
 mod notices;
 mod permission_words;
 mod records;
@@ -75,6 +76,7 @@ mod worker;
 
 pub use answers::RulesAnswers;
 pub use approval::RulesApproval;
+pub use model_change::RulesModelChange;
 pub use worker::RulesWorker;
 
 /// One reading of one card.

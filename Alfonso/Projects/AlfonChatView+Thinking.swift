@@ -18,6 +18,12 @@ extension AlfonChatViewController {
         }.map(\.id))
         let visible = thinkingPageVisible && isInView && isForeground() && routeIsActive
         if !visible { composerContainer.receiveThinking(.visibility(false)) }
+        // The computer can take a message and give it back without a reply, such as when its account is at the limit. Then the Fonso
+        // has nothing to think about.
+        if let wait = thinkingTracker.wait, let record = sentMessages.first(where: { $0.id == wait.id }),
+           let entry = waitingEntries[record.clientMessageID ?? record.id], [.refused, .unknown].contains(entry.state) {
+            thinkingTracker.fail(id: wait.id)
+        }
         thinkingTracker.reconcile(queuedIDs: queuedIDs, agentIsWorking: isWorking)
         if visible {
             if composerContainer.thinkingMotion.state.phase == .idle, let wait = thinkingTracker.wait {
@@ -97,7 +103,7 @@ extension AlfonChatViewController {
                 case .stretch: hasEntryOfReply(to: id)
                 case .arrival, .caption, .now, .ride, .boxTop, .boxEnd: false
                 }
-            case .sent, .heldSend, .loadingOlder, .runOutcome: false
+            case .sent, .heldSend, .loadingOlder, .runOutcome, .modelNow: false
             }
         }
     }

@@ -277,7 +277,7 @@ struct UserCommandWireTests {
     /// Agent Coordination's own exchanges for stopping everything and for Do not disturb. Each reason and each outcome has a sentence of
     /// its own, and only what was done counts as done.
     @Test func stoppingEverythingAndDoNotDisturbHaveTheirOwnWords() throws {
-        let file = TestFolders.fixtures.appendingPathComponent("chat-commands-v1-pretag/exchanges.json")
+        let file = TestFolders.fixtures.appendingPathComponent("chat-commands-v1/exchanges.json")
         let recorded = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: [String: Any]])
         let offered = try #require((recorded["describe"]?["reply"] as? [String: Any])?["commands"] as? [[String: Any]])
         let commands = offered.compactMap { UserCommandList.decodeCommand($0, module: "prefrontal-core") }

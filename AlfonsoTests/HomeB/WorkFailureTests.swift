@@ -22,7 +22,7 @@ struct WorkFailureTests {
 
     /// One row of `work.row`, which is a row of `agent.details`, too.
     private static func row(_ name: String) throws -> AgentWorkEntry {
-        let row = try #require(try reply("work-row-project-providers-pretag/\(name).json")["result"])
+        let row = try #require(try reply("work-row-v1/\(name).json")["result"])
         return try JSONDecoder().decode(AgentWorkEntry.self, from: JSONSerialization.data(withJSONObject: row))
     }
 
@@ -59,7 +59,7 @@ struct WorkFailureTests {
 
     @Test func theCardShowsBothReasons() async throws {
         let entry = try Self.row("worker-failed-project-provider-not-allowed")
-        let row = try #require(try Self.reply("work-row-project-providers-pretag/worker-failed-project-provider-not-allowed.json")["result"])
+        let row = try #require(try Self.reply("work-row-v1/worker-failed-project-provider-not-allowed.json")["result"])
         let model = AgentDetailsModel(agentID: "agent_99999999", client: FailedWorkClient(row: try JSONSerialization.data(withJSONObject: row)))
         await model.refresh()
         try #require(model.entry(id: entry.id) != nil)

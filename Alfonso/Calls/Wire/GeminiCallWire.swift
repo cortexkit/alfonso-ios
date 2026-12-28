@@ -46,7 +46,8 @@ enum GeminiCallWire {
     }
 
     enum WatchEvent: Sendable, Equatable {
-        case started, ended(cause: VoiceServiceCause?), say(id: String, text: String), other
+        /// `told` is the computer's own reason, only to be said.
+        case started, ended(cause: VoiceServiceCause?, told: RefusalReason? = nil), say(id: String, text: String), other
     }
 
     struct Refusal: Error, Equatable {
@@ -209,7 +210,8 @@ enum GeminiCallWire {
         switch type {
         case "started": return .started
         case "ended":
-            return .ended(cause: terminalFailure(object)?.endingCause)
+            let failure = terminalFailure(object)
+            return .ended(cause: failure?.endingCause, told: failure?.told)
         case "say":
             guard case let .string(id)? = object["say_id"], validSayID(id),
                   case let .string(text)? = object["text"], text.utf8.count <= textByteLimit else {
@@ -240,7 +242,9 @@ enum GeminiCallWire {
     private static func terminalFailure(_ object: FedJSONObject) -> VoiceRefusal? {
         guard case let .object(failure)? = object["failure"], let code = string(failure["code"]) else { return nil }
         let reason: String? = if case let .object(detail)? = failure["detail"] { string(detail["reason"]) } else { nil }
-        return VoiceRefusal(code: code, reason: reason)
+        // An end has its causes beside the failure.
+        let causes = Trouble.Causes(detail: .object(object), message: string(failure["message"]))
+        return VoiceRefusal(code: code, reason: reason, told: causes.map { RefusalReason(causes: $0, module: VoiceWire.mediaModule) })
     }
 
     private static func string(_ value: FedJSONValue?) -> String? {

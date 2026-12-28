@@ -23,7 +23,7 @@ import Testing
 
     @Test func theTaggedSamplesMatchTheirSums() throws {
         let manifest = try Samples.data("\(Self.folder)/SHA256SUMS")
-        #expect(Self.digest(manifest) == "a839279c51dd138bbccf7e918fbac00654a4169c2b2f921e4e36aed8f18179be")
+        #expect(Self.digest(manifest) == "b84703f20d571496912fa650d6a6fb0697929a8a87cd7d94868fe3082a83ec60")
         #expect(Self.digest(try Samples.data("\(Self.folder)/README.md"))
                 == "97dce0091e437bea12968bcb1caf82d547648a9d584b32284fdf43d0e6666820")
         let samples = try Samples.data("\(Self.folder)/samples.json")

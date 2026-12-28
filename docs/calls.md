@@ -85,6 +85,13 @@ typed call-ended event, hang-up, the lease deadline or refusal, 60 seconds
 without audio activity, or 60 minutes total end the call. The transcript
 message's chat card is intentionally not implemented.
 
+The computer can say why it refused a start or ended a running call: `causes` in
+the refusal's detail, and beside `failure` in the call-ended event. The screen
+shows them below "Couldn't start the call" or "Call ended", in the words of the
+shared rules (`CallScreenState.shownTrouble`). They never decide what the app
+does. An ended call's screen closes after two seconds, but with a reason on it
+it stays until the person closes it (`closesByItself`).
+
 Denied microphone permission shows the microphone notice and Close,
 without Try again. No lease, selection or token request is sent.
 

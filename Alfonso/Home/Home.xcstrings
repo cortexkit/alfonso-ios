@@ -6438,7 +6438,7 @@
       }
     },
     "menu_hire": {
-      "comment": "Last entry in the app’s main menu, and a row on the page about a Fonso’s team: opens a form to make a new Fonso. A command. The three dots mean that a page follows. A Fonso is one of the person’s AI partners.",
+      "comment": "Read aloud for the plus beside “Fonsos” in the app’s main menu, and a row on the page about a Fonso’s team: opens a form to make a new Fonso. A command. The three dots mean that a page follows. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {

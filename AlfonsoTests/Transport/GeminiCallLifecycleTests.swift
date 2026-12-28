@@ -549,8 +549,12 @@ struct GeminiCallLifecycleTests {
         try #require(await realtimeEventually { h.computer.watchOpens == 1 })
         try h.peers[0].deliver(H.usage(2))
         try await Task.sleep(for: .milliseconds(20))
-        try h.computer.push(["call_id": H.callID, "type": "ended", "at_ms": 1])
-        try #require(await realtimeEventually { h.ends == [.computerEnded(cause: nil)] })
+        let causes: [[String: any Sendable]] = [["code": "spending_unsettled", "group": "connection"]]
+        try h.computer.push(["call_id": H.callID, "type": "ended", "at_ms": 1, "causes": causes,
+                             "failure": ["code": "spending_unsettled"] as [String: any Sendable]])
+        try #require(await realtimeEventually { h.ends.count == 1 })
+        guard case let .computerEnded(cause, told) = h.ends[0] else { Issue.record("the computer didn't end it"); return }
+        #expect(cause == nil && told?.trouble(on: nil)?.first.code == "spending_unsettled")
         h.advance(to: 40)
         try await Task.sleep(for: .milliseconds(50))
         #expect(h.computer.count(.realtimeCallEnded) == 0)

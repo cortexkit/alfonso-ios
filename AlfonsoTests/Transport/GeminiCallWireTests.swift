@@ -82,7 +82,7 @@ struct GeminiCallWireTests {
                 [your full self answered the request you passed on; the person didn't say this and hasn't heard it: tell them now]
                 The release is ready.
                 """),
-            "watch_ended": .ended(cause: nil), "watch_ended_spend_limit_reached": .ended(cause: .spendingLimit())]
+            "watch_ended": .ended(cause: nil)]
         var frames: [String: Int] = [:]
         var negativeRequestsWritten = 0
         for name in try VoiceSamples.names(in: CallSamples.folder("phone-gemini-live-v1")) where name.hasSuffix(".json") {
@@ -152,7 +152,13 @@ struct GeminiCallWireTests {
                 outgoing = try Wire.toolCallParams(callID: callID, toolCallID: id, name: name, arguments: args, elapsedMs: elapsed)
             case FedOperation.realtimeWatch.rawValue:
                 outgoing = try Wire.watchParams(callID: callID)
-                #expect(try Wire.watchEvent(answer.jsonData(), callID: callID) == watches[tag])
+                let event = try Wire.watchEvent(answer.jsonData(), callID: callID)
+                if tag == "watch_ended_spend_limit_reached" {
+                    guard case let .ended(cause, told) = event else { Issue.record("\(tag) isn't an end"); continue }
+                    #expect(cause == .spendingLimit() && told?.trouble(on: nil)?.first.code == "spending_approval_open")
+                } else {
+                    #expect(event == watches[tag])
+                }
             case FedOperation.realtimeCallEnded.rawValue:
                 let reports = try array(object(params["final"])["reports"]).map { try report(object($0)) }
                 outgoing = try Wire.callEndedParams(callID: callID, reports: reports)

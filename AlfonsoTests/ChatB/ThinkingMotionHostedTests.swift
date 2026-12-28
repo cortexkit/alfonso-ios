@@ -610,6 +610,24 @@ struct ThinkingMotionHostedTests {
         try screen.renderCloud(name: "queued-active")
     }
 
+    /// The computer took the message and gave it back, because the account is at its limit. The Fonso never got it.
+    @Test(arguments: ["refused", "unknown"]) func aSendThatTheComputerGivesBackFoldsItsCloud(state: String) async throws {
+        let screen = try Screen()
+        defer { screen.close() }
+        try await screen.send()
+        let id = try #require(await screen.gate.messageID)
+        await screen.gate.release(.delivered)
+        try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
+        let now = Int(Date().timeIntervalSince1970 * 1000)
+        screen.computer.put(.waiting("A new turn", id: id, state: state, state == "unknown" ? [:] : [
+            "endedAtMs": now, "retryAfterMs": 900_000, "runnerCode": "account_limit_exhausted",
+        ]))
+        try #require(await screen.until { screen.controller.waitingEntries[id] != nil })
+        try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
+        #expect(screen.controller.thinkingTracker.wait == nil)
+        try screen.renderCloud(name: "given-back-\(state)")
+    }
+
     @Test func shortQueueDoesNotFoldOrMoveTheConversation() async throws {
         let screen = try Screen()
         defer { screen.close() }

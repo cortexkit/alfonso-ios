@@ -11,7 +11,7 @@ struct VoiceSampleTests {
     /// Every held file is listed in its producer's manifest with the same
     /// digest, and the inventory is complete: 20 colliculus exchanges, 26
     /// original routing pairs and three bias pairs, beside their README and manifest.
-    @Test(arguments: [("media", 20), ("routing", 26), ("biasRouting", 3)])
+    @Test(arguments: [("media", 21), ("routing", 26), ("biasRouting", 3)])
     func theHeldSamplesMatchTheirManifests(_ set: String, _ count: Int) throws {
         let folder = set == "media" ? VoiceSamples.media : (set == "routing" ? VoiceSamples.routing : VoiceSamples.biasRouting)
         let manifest = try String(contentsOf: folder.appendingPathComponent("SHA256SUMS"), encoding: .utf8)
@@ -65,7 +65,7 @@ struct VoiceSampleTests {
             Issue.record("context_full did not decode as a full list")
             return
         }
-        #expect(list.version == "daa409851309dbf981c376fb808f3868ee941c4a146ed2f26d8de8696ea395a7")
+        #expect(list.version == "884191b47d555fc372b49a99c684bbb05d4115b3673345e75641ff6a95b7281f")
         #expect(list.terms == [
             VoiceWordList.Term(text: "example-agent", weight: 1),
             VoiceWordList.Term(text: "example-colleague", weight: 0.4),
@@ -79,12 +79,19 @@ struct VoiceSampleTests {
         #expect(try VoiceWire.jobStatus(VoiceSamples.mediaResult("status_queued")) == .queued)
         #expect(try VoiceWire.jobStatus(VoiceSamples.mediaResult("status_running")) == .running)
         #expect(try VoiceWire.jobStatus(VoiceSamples.mediaResult("status_done")) == .done)
-        #expect(try VoiceWire.jobStatus(VoiceSamples.mediaResult("status_failed")) == .failed(code: "engine_empty_result"))
+        guard case .failed("engine_empty_result", nil, nil, let told?) = try VoiceWire.jobStatus(VoiceSamples.mediaResult("status_failed")) else {
+            Issue.record("status_failed isn't a failure with a reason")
+            return
+        }
+        #expect(told.trouble(on: nil)?.first.code == "no_words_found")
         #expect(try VoiceWire.transcript(VoiceSamples.mediaResult("result_done"))
             == VoiceTranscript(text: "Please open the example project.", noSpeech: false))
         #expect(try VoiceSamples.mediaRefusal("result_job_not_done").code == "job_not_done")
-        #expect(try VoiceSamples.mediaRefusal("submit_routing_refused")
-            == VoiceRefusal(code: "routing_refused", routingCode: "unknown_decision"))
+        var refused = try VoiceSamples.mediaRefusal("submit_routing_refused")
+        #expect(refused.told?.trouble(on: nil)?.first.code == "no_model_available")
+        refused.told = nil
+        #expect(refused == VoiceRefusal(code: "routing_refused", routingCode: "unknown_decision"))
+        #expect(try VoiceSamples.mediaRefusal("submit_privacy_local_only").serviceCause == .localOnly)
         #expect(try VoiceSamples.mediaRefusal("submit_input_too_large").code == "input_too_large")
     }
 
@@ -102,7 +109,7 @@ struct VoiceSampleTests {
         #expect(try VoiceSamples.sameJSON(
             VoiceWire.contextParams(
                 agentID: "example-agent",
-                ifVersion: "daa409851309dbf981c376fb808f3868ee941c4a146ed2f26d8de8696ea395a7"),
+                ifVersion: "884191b47d555fc372b49a99c684bbb05d4115b3673345e75641ff6a95b7281f"),
             params("context_unchanged")))
         #expect(try VoiceSamples.sameJSON(VoiceWire.uploadBeginParams(audio), params("upload_begin")))
         #expect(try VoiceSamples.sameJSON(

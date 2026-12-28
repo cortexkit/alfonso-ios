@@ -28,6 +28,26 @@ struct PermissionWordsTests {
         #expect(row.detailLanguages.values.contains("tr"))
     }
 
+    /// Every phrase that a permission of a module in the chats can carry. In English it is the text on the row, letter for letter.
+    @Test func everyPhraseAboutModulesInChatsIsSaidInTurkish() throws {
+        let url = SignedSample.fixtures.appendingPathComponent("prefrontal-permission-words-v1/list.json")
+        let rows = try #require(BatchFixtures.object(Data(contentsOf: url))["grants"] as? [[String: Any]])
+        #expect(rows.count == 16)
+        let model = PermissionsFleetViewModel(computers: [.init(id: "source-id", name: "Studio", client: ConfigConsentClient(computerID: "source-id"))],
+                                              resolveAgentNames: { _ in [:] }, machineIDs: { [:] })
+        for served in rows {
+            let grant = try #require(PermissionsReplyParser.grant(served, in: "prefrontal"))
+            let row = LocatedPermissionGrant(computerID: "source-id", computerName: "Studio", grant: grant)
+            let turkish = try #require(model.recordText(for: row, languages: ["tr"])), english = try #require(model.recordText(for: row, languages: ["en"]))
+            for path in try #require(served["words"] as? [String: Any]).keys {
+                let filed = path == "problem" ? (served[path] as? [String: Any])?["text"] as? String : served[path] as? String
+                #expect(english.text(at: path, filed: nil)?.text == filed, "\(path)")
+                let said = try #require(turkish.text(at: path, filed: nil))
+                #expect(said.language == "tr" && said.text != filed, "\(path): \(said.text)")
+            }
+        }
+    }
+
     @Test func searchUsesWhatTheTurkishRowShows() throws {
         let grant = try #require(try PermissionsReplyParser.grant(sample(), in: "plexus"))
         let row = show(grant, languages: ["tr"])

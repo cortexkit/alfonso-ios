@@ -196,17 +196,14 @@ extension StoredFedSettingsTests {
         let menu = try #require(home.makeMenu() as? MenuDrawerViewController)
         window.rootViewController = menu
         window.makeKeyAndVisible()
-        func hireRow() -> IndexPath? {
-            let table = menu.tableView
-            guard table.numberOfRows(inSection: 0) > 0 else { return nil }
-            let row = IndexPath(row: table.numberOfRows(inSection: 0) - 1, section: 0)
-            let cell = menu.tableView(table, cellForRowAt: row)
-            return (cell.contentConfiguration as? UIListContentConfiguration)?.text == "Hire a Fonso…" ? row : nil
+        func plus() -> UIButton? {
+            let fonsos = menu.tableView(menu.tableView, cellForRowAt: IndexPath(row: 0, section: 0))
+            return (fonsos.accessoryView as? UIButton).flatMap { $0.accessibilityLabel == "Hire a Fonso…" ? $0 : nil }
         }
-        try #require(await WatchTestSupport.eventually { hireRow() != nil })
-        let row = try #require(hireRow())
-        menu.tableView(menu.tableView, didSelectRowAt: row)
-        menu.tableView(menu.tableView, didSelectRowAt: row)
+        try #require(await WatchTestSupport.eventually { plus() != nil })
+        let hire = try #require(plus())
+        hire.sendActions(for: .touchUpInside)
+        hire.sendActions(for: .touchUpInside)
         try #require(await WatchTestSupport.eventually {
             let deskWaiting = await desk.hasPendingFacts
             let studioWaiting = await studio.hasPendingFacts

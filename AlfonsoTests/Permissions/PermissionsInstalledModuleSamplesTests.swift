@@ -90,7 +90,7 @@ struct PermissionsInstalledModuleSamplesTests {
     /// Agent Coordination's own rows, as Approvals passes them on: what's wrong with a module that is allowed stands below its row, and
     /// what its removal changes stands in the question before it.
     @Test func aModuleThatDoesntWorkSaysWhyAndWhatItsRemovalChanges() async throws {
-        let hooks = ServedSampleFolder(name: "module-hooks-permission-v1", manifest: "0657aa2697977ebfbe377a0631704fb0d6c5b74e32b535ac8654f172e8deb87c")
+        let hooks = ServedSampleFolder(name: "module-hooks-permission-v1", manifest: "37ac5afa9e8c32c0f68ffd8dda8134cd1982d37cf249e5a5b14db2a914724a2a")
         try hooks.checkManifest()
         func list(_ file: String) throws -> Data {
             let grants = try #require(try hooks.object(file, ["reply", "result"])["grants"])
@@ -115,7 +115,7 @@ struct PermissionsInstalledModuleSamplesTests {
                 }
             }
             #expect(model.revokeConfirmationMessage(for: allowed)
-                == "This revokes it on Studio. key-guard, a module you installed, will have to ask again. From now on, your Fonsos see your messages and results without it.")
+                == "This revokes it on Studio. key-guard, a module you installed, will have to ask again. From now on, your Fonsos see your messages and tool results without its changes.")
             #expect(!model.revokeConfirmationMessage(for: refused).contains("From now on"))
         }
     }

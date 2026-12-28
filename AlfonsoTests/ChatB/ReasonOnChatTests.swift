@@ -131,7 +131,7 @@ struct ReasonOnMessageTests {
         let limit = try ReasonSamples.detail(runner + #","retryAfterMs":60000"#, causes: ReasonSamples.stopping)
         let goesOut = SendProblem.accountTime(now.addingTimeInterval(60), now: now)
         #expect(problem("runner_refused", limit, triesEnd: end).worded(on: "studio", now: now).explanation
-            == "Chat Views is stopping. This message goes out at \(goesOut) if this chat is open then, or when you open it later.")
+            == "Chat Views is stopping. Next try: \(goesOut).")
         let starting = try ReasonSamples.detail(causes: ReasonSamples.stopping)
         #expect(problem("fed_target_unavailable", starting).worded(on: "studio", now: now).explanation
             == "Chat Views is stopping. The message sends when it's ready.")

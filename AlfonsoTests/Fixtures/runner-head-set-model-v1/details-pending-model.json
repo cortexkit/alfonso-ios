@@ -2,19 +2,15 @@
   "operator": true,
   "reply": {
     "activeCounts": {},
-    "appliedRunnerHeadModel": {
-      "model": "claude-sonnet-4-6",
-      "provider": "anthropic",
-      "service_tier": "standard"
-    },
     "closedAsks": [],
     "paused": [],
     "pausedCounts": {},
-    "pendingPlanChanges": 1,
-    "pendingPlanChangesSince": 3,
+    "pendingPlanChanges": 0,
     "project": {
-      "id": "project-runner"
+      "id": "project-runner",
+      "working_root": "$FIXTURE_ROOT"
     },
+    "reports": [],
     "runnerHarness": "opencode2",
     "runnerHeadModel": {
       "model": "claude-opus-5-5",
@@ -35,7 +31,7 @@
   "request": {
     "method": "agent.details",
     "params": {
-      "agentId": "agent_11111111"
+      "agentId": "agent_00000011"
     }
   }
 }

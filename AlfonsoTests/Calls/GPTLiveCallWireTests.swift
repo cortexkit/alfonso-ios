@@ -51,7 +51,7 @@ struct GPTLiveCallWireTests {
             let preservedOffer = try string(encoded["offer_sdp"]).utf8.elementsEqual(offer.utf8)
             #expect(preservedOffer)
             if recording == .unsupportedProtocol {
-                #expect(params["protocols"] == .array([.string("openai_realtime")]))
+                #expect(params["protocols"] == .array([.string("gemini_live")]))
                 var compatible = params.dictionary
                 compatible["protocols"] = .array([.string("openai_live")])
                 expectSame(encoded, FedJSONObject(compatible))

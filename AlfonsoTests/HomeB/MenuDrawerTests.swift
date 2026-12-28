@@ -23,6 +23,27 @@ import UIKit
         #expect(opened.map(\.section) == [.alfonsos, .rooms, .flows, nil, .computers, nil, .quotas, nil, nil])
     }
 
+    /// A new Fonso is hired with the plus on the Fonsos row, and only once a paired computer offers it. It opens its page and not the
+    /// row's.
+    @Test func thePlusOnTheFonsosRowHires() throws {
+        let drawer = MenuDrawerViewController(current: .rooms)
+        drawer.loadViewIfNeeded()
+        func buttons() -> [UIButton?] {
+            (0..<drawer.tableView(drawer.tableView, numberOfRowsInSection: 0)).map {
+                drawer.tableView(drawer.tableView, cellForRowAt: IndexPath(row: $0, section: 0)).accessoryView as? UIButton
+            }
+        }
+        #expect(buttons().allSatisfy { $0 == nil })
+        var hired = 0, opened: [MenuDrawerViewController.Destination] = []
+        drawer.onSelect = { opened.append($0) }
+        drawer.offerHiring { hired += 1 }
+        #expect(buttons().dropFirst().allSatisfy { $0 == nil })
+        let plus = try #require(buttons().first ?? nil)
+        #expect(plus.accessibilityLabel == "Hire a Fonso…" && plus.frame.width >= 44 && plus.frame.height >= 44)
+        plus.sendActions(for: .touchUpInside)
+        #expect(hired == 1 && opened.isEmpty)
+    }
+
     /// The section the screen shows now is marked, to VoiceOver too.
     @Test func theSectionShownIsMarked() {
         let rooms = MenuDrawerViewController(current: .rooms)

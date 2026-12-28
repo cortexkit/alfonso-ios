@@ -211,7 +211,7 @@ extension AlfonChatViewController {
 
     private func stateChanged() {
         guard let state = seenState else { return }
-        creaturePanelModel?.nextSendModel = state.nextSendModel
+        creaturePanelModel?.take(state)
         if let model = state.nextSendModel { outbox.nextModel(is: model, in: session) }
         if let lifetime = routeLifetime, lifetime.permitsReads { lifetime.readPresentation.acceptHead(state.fallback) }
         if !isReadOnly { sessionStop.observe(state.lastRun) }

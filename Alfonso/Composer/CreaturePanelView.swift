@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// What the creature panel shows: the head's model, the chat's context and
@@ -7,6 +8,8 @@ struct CreaturePanelContent {
     var topRow: HeadModelPresentation.TopRow
     /// Whether a picked model waits for the next message.
     var pendingChange: Bool
+    /// A change that a running turn doesn't follow yet, or couldn't. It takes the place of the line for `pendingChange`.
+    var waiting: Waiting? = nil
     /// What fills the chat's context, from Magic Context. The panel shows it
     /// only for a breakdown Magic Context measured; otherwise the section is
     /// left out and the panel is shorter.
@@ -31,6 +34,12 @@ struct CreaturePanelContent {
     var nextPlan: String? = nil
     /// Why the picker has no models to list, if the computer refused to list them.
     var refusedModels: RefusedModelList? = nil
+
+    struct Waiting: Equatable {
+        /// The model that still answers, which the model line names meanwhile.
+        let running: HeadModelPick
+        let row: ModelChoosing.Row
+    }
 }
 
 /// One of the panel's ways to add something to the message.
@@ -85,6 +94,8 @@ final class CreaturePanelView: UIView {
     let chevron = UIImageView(image: UIImage(
         systemName: "chevron.down", withConfiguration: UIImage.SymbolConfiguration(pointSize: 11, weight: .semibold)))
     let pendingLabel = UILabel()
+    /// Over the pending line while a change waits, and larger than it, so that a thumb finds it.
+    let waitingButton = UIControl()
     let contextHeader = CompactContextHeaderView()
     /// The 44-point New plan row between the model and the context, shown
     /// only while a plan waits.
@@ -95,6 +106,10 @@ final class CreaturePanelView: UIView {
     var onOpenPicker: (() -> Void)?
     var onTile: ((CreaturePanelTile) -> Void)?
     var onNextPlan: (() -> Void)?
+    /// A tap on the line of a change that waits.
+    var onWaiting: (() -> Void)?
+    /// VoiceOver's own way to take that change back.
+    var onKeepModel: (() -> Void)?
     /// A tap on the context section; nil leaves the section a plain picture.
     var onContext: (() -> Void)? {
         get { contextHeader.onTap }
@@ -199,10 +214,16 @@ final class CreaturePanelView: UIView {
         pendingLabel.font = .systemFont(ofSize: 12)
         pendingLabel.textColor = AgentPagePalette.UIColors.inkFaint
         // A refusal's sentence can run to a second line; it is never cut.
-        pendingLabel.numberOfLines = 2
+        pendingLabel.numberOfLines = 0
         pendingLabel.accessibilityIdentifier = "creature-panel-pending"
         pendingLabel.translatesAutoresizingMaskIntoConstraints = false
         addSubview(pendingLabel)
+        waitingButton.translatesAutoresizingMaskIntoConstraints = false
+        waitingButton.accessibilityIdentifier = "creature-panel-waiting"
+        waitingButton.isAccessibilityElement = true
+        waitingButton.accessibilityTraits = .button
+        waitingButton.addAction(UIAction { [weak self] _ in self?.onWaiting?() }, for: .touchUpInside)
+        addSubview(waitingButton)
     }
 
     private let tilesRow = UIStackView()
@@ -258,6 +279,11 @@ final class CreaturePanelView: UIView {
                 return snug
             }(),
 
+            waitingButton.leadingAnchor.constraint(equalTo: modelButton.leadingAnchor),
+            waitingButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -padding),
+            waitingButton.topAnchor.constraint(equalTo: pendingLabel.topAnchor, constant: -8),
+            waitingButton.bottomAnchor.constraint(equalTo: pendingLabel.bottomAnchor, constant: 12),
+
             contextHeader.leadingAnchor.constraint(equalTo: leadingAnchor, constant: padding),
             contextHeader.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -padding),
 
@@ -310,10 +336,11 @@ final class CreaturePanelView: UIView {
         if let pick {
             // A model the usage history names without its provider has no
             // logo to show.
-            logoView.isHidden = pick.provider.isEmpty
-            logoView.show(provider: pick.provider)
+            let answering = content.waiting?.running ?? pick
+            logoView.isHidden = answering.provider.isEmpty
+            logoView.show(provider: answering.provider)
             modelLabel.text = HeadModelPresentation.modelLine(
-                pick, answer: content.names[pick.modelID], defaultVariant: content.defaultVariant)
+                answering, answer: content.names[answering.modelID], defaultVariant: content.waiting == nil ? content.defaultVariant : nil)
         } else {
             logoView.isHidden = true
             modelLabel.text = nil
@@ -339,8 +366,22 @@ final class CreaturePanelView: UIView {
         modelButton.accessibilityTraits = switchable ? .button : .staticText
         modelButton.accessibilityHint = switchable ? String(localized: .Composer.panelOpensModels) : nil
 
-        let note = content.note ?? (content.pendingChange ? HeadModelPresentation.pendingLine : nil)
+        // While a change is on its way, its own line says so.
+        let waiting = content.note == nil ? content.waiting?.row : nil
+        let note = content.note ?? waiting.map { CauseText().string($0.text) }
+            ?? (content.pendingChange ? HeadModelPresentation.pendingLine : nil)
         pendingLabel.text = note
+        pendingLabel.textColor = waiting?.problem == true ? PaperPalette.warning : waiting == nil
+            ? AgentPagePalette.UIColors.inkFaint : AgentPagePalette.UIColors.inkSoft
+        pendingLabel.isAccessibilityElement = waiting == nil
+        waitingButton.isHidden = waiting == nil
+        waitingButton.accessibilityAttributedLabel = waiting.map { CauseText().attributed($0.text) }
+        waitingButton.accessibilityCustomActions = waiting.map { row in
+            [UIAccessibilityCustomAction(attributedName: CauseText().attributed(row.keep)) { [weak self] _ in
+                self?.onKeepModel?()
+                return true
+            }]
+        }
         pendingLabel.isHidden = note == nil
 
         var measured = false

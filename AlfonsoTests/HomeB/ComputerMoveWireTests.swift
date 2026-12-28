@@ -200,6 +200,23 @@ struct ComputerMoveWireTests {
             second: "It couldn’t finish, so it stopped before Computer B took it over."))
     }
 
+    /// A module's reasons travel with the move to the computer that the Fonso leaves. A refusal that is too long comes without them, and
+    /// then the card says who refused. Both computers tell it alike.
+    @Test func aRecordedRefusalComesWithItsReasonOrWithoutIt() throws {
+        let bare = "Agent Coordination refused the move to Computer B."
+        for (file, keeps) in [("import-participant-failed-causes", true), ("import-participant-failed-truncated", false)] {
+            let record = try MoveSamples.record("source-status-participant-failed-" + (keeps ? "causes" : "truncated"), in: file)
+            let detail = try #require(record.refusalDetail)
+            #expect(detail.code == "participant_failed" && detail.moduleId == "prefrontal" && (detail.causes != nil) == keeps)
+            let known = Trouble(detail.causes, module: "prefrontal", on: "Computer B")?.first
+            guard case let .stopped(_, _, second) = card(record) else { Issue.record("\(file) isn't a stopped move"); continue }
+            #expect((second == bare) == (known?.isKnown != true), "\(second)")
+            for sample in try MoveSamples.cases(file) where sample.method != FedOperation.agentMove.rawValue {
+                #expect(try MoveSamples.record(sample.name, in: file).refusalDetail?.code == "participant_failed", "\(sample.name)")
+            }
+        }
+    }
+
     /// A module can say why it refused. The app says that in place of the bare refusal, if it knows the reason.
     @Test func aRefusalWithAKnownReasonSaysWhy() throws {
         func why(_ causes: String) throws -> String? {

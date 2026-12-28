@@ -15,6 +15,7 @@ base64 = "0.22"
 card-words = { workspace = true }
 cause-words = { workspace = true }
 link-words = { workspace = true }
+model-change = { workspace = true }
 phone-approval = { workspace = true }
 phone-signed = { workspace = true }
 phone-worker = { workspace = true }

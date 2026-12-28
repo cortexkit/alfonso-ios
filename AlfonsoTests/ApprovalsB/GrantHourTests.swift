@@ -13,7 +13,7 @@ struct GrantHourTests {
     private typealias Phone = ApprovalPageTestsHelpers.Phone
 
     private static func file(_ name: String) throws -> [String: Any] {
-        let url = TestFolders.fixtures.appendingPathComponent("grant-hour-v1-pretag/\(name).json")
+        let url = TestFolders.fixtures.appendingPathComponent("grant-hour-v1/\(name).json")
         return try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
     }
 

@@ -136,8 +136,9 @@ keep the screen tests' English expectations unchanged.
 
 ## Other languages
 
-Turkish, German, Spanish, French and Simplified Chinese follow. A language comes into the catalogs only after somebody who speaks it has read
-it, because iOS offers every language that a catalog has.
+Turkish is in the catalogs. German, Spanish, French and Simplified Chinese follow. Somebody who speaks a language reads at least the sentences
+that protect a person (approvals, signing in, deleting an account) before it comes into the catalogs, because iOS offers every language that a
+catalog has.
 
 - `scripts/translations.py export <folder>` writes the English of each catalog for translators, with the comments as notes. A place is written
   `{computer}` there, and a sentence whose number isn't shown has a whole sentence for each form.

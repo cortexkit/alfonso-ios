@@ -335,7 +335,7 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
         }
         if !endingLocally { id = nil }
         releaseAudio()
-        if session?.phase == .ended {
+        if screen?.state.closesByItself == true {
             dismissTask = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(2)) } catch { return }
                 self?.closeScreen()

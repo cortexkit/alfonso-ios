@@ -21,7 +21,17 @@ enum HeadModelWire {
 
     /// `runner_head.set_model`: the agent and the model, with the level and
     /// speed only when the pick names them.
-    static func setModelParams(agentID: String, pick: HeadModelPick) -> [String: any Sendable] {
+    ///
+    /// `model_from` and `model_basis` only go to a computer that offers the costs. An older one refuses members it doesn't know.
+    static func setModelParams(agentID: String, change: ModelChange.Sent) -> [String: any Sendable] {
+        var params = costsParams(agentID: agentID, pick: change.pick)
+        if let from = change.from { params["model_from"] = from }
+        if let basis = change.basis { params["model_basis"] = basis }
+        return params
+    }
+
+    /// `runner_head.model_change_costs`: the change as it would be sent, without a moment.
+    static func costsParams(agentID: String, pick: HeadModelPick) -> [String: any Sendable] {
         var model: [String: any Sendable] = ["provider": pick.provider, "model": pick.model]
         if let variant = pick.variant { model["variant"] = variant }
         if let tier = pick.serviceTier { model["service_tier"] = tier }

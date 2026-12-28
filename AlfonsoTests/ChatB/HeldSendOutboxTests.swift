@@ -308,10 +308,10 @@ extension HeldSendOutboxTests: OutboxTestScheduling {
         let formatter = DateFormatter()
         formatter.timeStyle = .short
         let time = formatter.string(from: due)
-        let explanation = "The Fonso's account is busy with other replies. This message goes out at \(time) if this chat is open then, or when you open it later."
+        let explanation = "The account is busy. Next try: \(time)."
 
         let presentation = try #require(held.presentation(for: "q1", agentName: "Ada", storedIDs: [], retried: []))
-        #expect(presentation.text == "Waiting for an account\n" + explanation)
+        #expect(presentation.text == explanation)
         #expect(!presentation.canSendAgain && !presentation.isUnsent)
         #expect(receipt.accountRetryAt() == due)
         #expect(presentation.problem?.kind == .waiting)
@@ -355,14 +355,14 @@ extension HeldSendOutboxTests: OutboxTestScheduling {
         formatter.timeStyle = .short
         let time = formatter.string(from: due)
         let explanation = switch sample {
-        case "05-queued-limit.json": "The Fonso's account is at its usage limit. This message goes out at \(time) if this chat is open then, or when you open it later."
-        case "04-queued-unsent.json": "The Fonso's account is busy with other replies. This message goes out at \(time) if this chat is open then, or when you open it later."
-        default: "No account is free yet. This message goes out at \(time) if this chat is open then, or when you open it later."
+        case "05-queued-limit.json": "Usage limit reached. Next try: \(time)."
+        case "04-queued-unsent.json": "The account is busy. Next try: \(time)."
+        default: "No account is free yet. Next try: \(time)."
         }
         #expect(problem.title == "Waiting for an account")
         #expect(problem.explanation == explanation)
         #expect(problem.since == ended)
-        #expect(presentation.text == "Waiting for an account\n" + explanation)
+        #expect(presentation.text == explanation)
         #expect(!presentation.canSendAgain && !presentation.isUnsent)
         #expect(receipt.accountRetryAt() == due)
         outbox.reconcileAccountWaits(session: "s", held: held, records: [original], storedIDs: [],
@@ -471,7 +471,7 @@ extension HeldSendOutboxTests {
             let formatter = DateFormatter()
             formatter.timeStyle = .short
             let time = formatter.string(from: ended.addingTimeInterval(Double(seconds)))
-            #expect(presentation.problem?.explanation == "The Fonso's account is at its usage limit. This message goes out at \(time) if this chat is open then, or when you open it later.")
+            #expect(presentation.problem?.explanation == "Usage limit reached. Next try: \(time).")
             outbox.reconcileAccountWaits(session: "s", held: held, records: records, storedIDs: [],
                 computer: nil, sender: sender, store: store)
             #expect(await eventually { await sleep.waiting(for: .seconds(seconds)) == 1 })

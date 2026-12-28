@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import UIKit
 
 /// The creature panel's live data for one chat: the head's model and any
@@ -52,6 +53,18 @@ final class CreaturePanelModel {
             if nextSendModel != oldValue { changed() }
         }
     }
+    /// The turn that a change of the model would meet, as the chat knows it.
+    var turn = ModelChoosing.Facts.Turn.none {
+        didSet { if turn != oldValue { change.factsMayHaveChanged(facts) } }
+    }
+    /// A change that doesn't count yet, or that didn't happen, as the chat says it.
+    var waitingChange: WaitingModelChange? {
+        didSet { if waitingChange != oldValue { changed() } }
+    }
+    /// What another model costs, and from when it counts.
+    private(set) lazy var change = ModelChange(
+        readCosts: { [weak self] in await self?.costs(of: $0) ?? .lost },
+        send: { [weak self] change in Task { await self?.pick(change) } })
     /// The model the chat last ran, from the same usage history Chat
     /// details reads its model from: the read-only line for a head that
     /// can't switch.
@@ -69,7 +82,7 @@ final class CreaturePanelModel {
 
     /// The newest pick made while another was being sent: sent next, so the
     /// last tap wins and no two changes race.
-    private var queued: HeadModelPick?
+    private var queued: ModelChange.Sent?
     private var sending = false
 
     init(
@@ -90,6 +103,13 @@ final class CreaturePanelModel {
         adoptCachedChoices()
     }
 
+    /// What the chat says about its model and its turn.
+    func take(_ state: ChatListState) {
+        turn = state.turnToChange
+        waitingChange = state.modelChange
+        nextSendModel = state.nextSendModel
+    }
+
     // MARK: - What the panel shows
 
     /// Which tiles the panel offers, given what the chat accepts and whether
@@ -103,6 +123,7 @@ final class CreaturePanelModel {
         return CreaturePanelContent(
             topRow: topRow,
             pendingChange: pendingModelChange,
+            waiting: waitingRow,
             context: context,
             names: names,
             note: note,
@@ -169,7 +190,10 @@ final class CreaturePanelModel {
         return ids
     }
 
-    private func changed() { onChange?() }
+    private func changed() {
+        change.factsMayHaveChanged(facts)
+        onChange?()
+    }
 
     /// Takes the breakdown the chat read when it opened, while this panel
     /// has none of its own, so the first opening lays the card out at the
@@ -336,11 +360,62 @@ final class CreaturePanelModel {
 
     // MARK: - Picking
 
-    /// Asks prefrontal to run `pick`. While a pick is on its way, a newer one waits
-    /// and is sent after it, so only the last tap's choice is left standing.
-    func pick(_ pick: HeadModelPick) async {
+    /// The person picked a model. In the middle of a turn the shared rules may ask from when it counts. A computer that can't say what
+    /// that costs takes the change as before.
+    func choose(_ pick: HeadModelPick) async {
         guard head?.canSwitchModel == true else { return }
-        queued = pick
+        guard await client.listsOperation(FedOperation.runnerHeadModelChangeCosts.rawValue) == true else {
+            return await self.pick(.init(pick: pick))
+        }
+        change.pick(pick, facts: facts)
+    }
+
+    /// The person tapped the row of a change that waits, or that didn't happen.
+    func openWaitingChange() {
+        guard let waitingChange, let picked = head?.model else { return }
+        change.open(waitingChange, pick: HeadModelPick(picked), facts: facts)
+    }
+
+    /// Puts the change back that waits, without asking: the running model stays.
+    func keepRunningModel() async {
+        guard let waitingChange else { return }
+        await pick(.init(pick: waitingChange.running, from: "next_run"))
+    }
+
+    private var waitingRow: CreaturePanelContent.Waiting? {
+        guard let waitingChange, let picked = head?.model,
+              let row = ModelChoosing.row(change: waitingChange.raw, facts: facts(HeadModelPick(picked))) else { return nil }
+        return .init(running: waitingChange.running, row: row)
+    }
+
+    private func facts(_ pick: HeadModelPick) -> ModelChange.Facts {
+        func model(_ pick: HeadModelPick) -> ModelChange.Facts.Model {
+            let answer = names[pick.modelID]
+            return .init(selection: pick.selection, name: HeadModelPresentation.modelName(provider: pick.provider, model: pick.model, answer: answer),
+                         full: HeadModelPresentation.modelLine(pick, answer: answer))
+        }
+        let running = waitingChange?.running ?? (details?.runnerHeadModel).map(HeadModelPick.init) ?? pick
+        let billing = choices.first { pick.isModel(of: $0) }?.billing
+        let fonso = fonsoName(agentID)
+        return .init(fonso: fonso, picked: model(pick), current: model(running),
+                     pays: billing == "subscription" ? .plan(name: nil) : billing == "per_token" ? .byUse(price: nil) : .unknown, turn: turn,
+                     computer: computer, names: .init(fonsos: fonso.map { [agentID: $0] } ?? [:]))
+    }
+
+    private func costs(of pick: HeadModelPick) async -> ModelChoosing.CostsAnswer {
+        do {
+            return .answer(body: try await client.call(
+                method: FedOperation.runnerHeadModelChangeCosts.rawValue, params: HeadModelWire.costsParams(agentID: agentID, pick: pick)))
+        } catch {
+            return .lost
+        }
+    }
+
+    /// Asks prefrontal to run a model. While a change is on its way, a newer one waits
+    /// and is sent after it, so only the last tap's choice is left standing.
+    func pick(_ change: ModelChange.Sent) async {
+        guard head?.canSwitchModel == true else { return }
+        queued = change
         guard !sending else { return }
         sending = true
         defer { sending = false }
@@ -350,13 +425,13 @@ final class CreaturePanelModel {
         }
     }
 
-    private func send(_ pick: HeadModelPick) async {
-        let method = FedOperation.runnerHeadSetModel.rawValue
+    private func send(_ change: ModelChange.Sent) async {
+        let method = FedOperation.runnerHeadSetModel.rawValue, pick = change.pick
         status = .saving
         changed()
         do {
             let reply = try await client.callTracked(
-                method: method, params: HeadModelWire.setModelParams(agentID: agentID, pick: pick))
+                method: method, params: HeadModelWire.setModelParams(agentID: agentID, change: change))
             await recorded(reply.body)
         } catch let tracked as ManagementTrackedCallError {
             if let effect = tracked.lostReplyEffect {

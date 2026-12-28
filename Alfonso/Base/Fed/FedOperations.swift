@@ -387,6 +387,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// Changes the model a runner head runs: prefrontal records it and the runner
     /// applies it from the next message. A tracked mutation.
     case runnerHeadSetModel = "runner_head.set_model"
+    /// What `runner_head.set_model` would cost in the middle of a turn, for the moments from which it can count. Read only.
+    case runnerHeadModelChangeCosts = "runner_head.model_change_costs"
     /// What a runner head's waiting plan changes, and when it will apply:
     /// the tools, instructions and model that differ from the plan it runs.
     /// Served by prefrontal to the operator's paired phone; read only.
@@ -476,7 +478,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .reviewGet, .reviewList, .reviewWatch, .reviewDiff,
              .pushSenderKeys, .pushSecretsRead, .secretList, .secretHome, .connectDescribe, .connectorsList, .planPrices, .harnessStatus,
              .contextForAgent,
-             .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadPendingChanges,
+             .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
              .userGet, .userScopeInventory, .projectComputers:
             return .queuedRead
 

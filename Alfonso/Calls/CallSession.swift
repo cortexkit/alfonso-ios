@@ -268,8 +268,9 @@ final class CallSession {
         call.onVideoChange = { [weak self] in self?.onChange?() }
         call.onEnded = { [weak self, weak call] end in
             guard let self, let call, self.gptLiveCall === call else { return }
-            if case let .computer(cause) = end {
+            if case let .computer(cause, told) = end {
                 self.serviceCause = cause
+                self.told = told
             }
             let failed = !call.isConnected || (self.phase == .connecting && self.serviceCause == .catalogWithdrawn)
             self.finish(failed: failed, agentID: agentID)
@@ -312,6 +313,7 @@ final class CallSession {
     private func geminiEnded(_ end: GeminiCallEnd, agentID: String) {
         guard phase == .live || phase == .connecting else { return }
         serviceCause = end.serviceCause
+        told = end.told
         finish(failed: phase == .connecting && serviceCause == .catalogWithdrawn, geminiEnd: end, agentID: agentID)
     }
 
@@ -403,7 +405,8 @@ final class CallSession {
                     nextAttempt = requestedAt + 60
                 } catch {
                     guard !Task.isCancelled else { return }
-                    if RealtimeRefusal.from(error) != nil {
+                    if let refusal = RealtimeRefusal.from(error) {
+                        self?.told = refusal.told
                         self?.finish(failed: self?.phase != .live, agentID: agentID)
                         return
                     }

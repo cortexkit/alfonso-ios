@@ -13,6 +13,8 @@ enum AlfonChatEntry: Identifiable, Equatable, Sendable {
     case ask(AgentTranscriptMessage, AgentToolCall, TranscriptAskQuestion)
     case loadingOlder
     case runOutcome(TranscriptLastRun)
+    /// From here on the Fonso works with another model (`provider/model`).
+    case modelNow(id: String, model: String)
     /// Words of a reply that are still coming.
     case display(String, TranscriptInFlightDisplay)
     case fold(ChatFoldLine)
@@ -73,7 +75,7 @@ enum AlfonChatEntry: Identifiable, Equatable, Sendable {
             return "p:loading-older"
         case .runOutcome(let outcome):
             return "outcome:\(outcome.runID ?? "latest")"
-        case .display(let id, _):
+        case .modelNow(let id, _), .display(let id, _):
             return id
         case .fold(let row):
             return row.id
@@ -133,7 +135,7 @@ extension AlfonChatViewController {
             return turn.createdAtMs
         case .fold(let row):
             return row.time
-        case .loadingOlder, .runOutcome, .display:
+        case .loadingOlder, .runOutcome, .modelNow, .display:
             return nil
         }
     }

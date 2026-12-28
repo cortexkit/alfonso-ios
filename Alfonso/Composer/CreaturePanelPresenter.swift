@@ -54,6 +54,10 @@ final class CreaturePanelPresenter {
     var onTile: ((CreaturePanelTile) -> Void)?
     /// Opens the New plan sheet from the panel's New plan row.
     var onNextPlan: (() -> Void)?
+    /// A tap on the line of a model change that waits.
+    var onWaitingModel: (() -> Void)?
+    /// VoiceOver's way to take that change back.
+    var onKeepModel: (() -> Void)?
     /// Opens Details from the context section; the page leaves the
     /// section untappable when it has nowhere to open it.
     var onContext: (() -> Void)? {
@@ -104,6 +108,8 @@ final class CreaturePanelPresenter {
         panel.onOpenPicker = { [weak self] in self?.openPicker(animated: true) }
         panel.onTile = { [weak self] tile in self?.onTile?(tile) }
         panel.onNextPlan = { [weak self] in self?.onNextPlan?() }
+        panel.onWaiting = { [weak self] in self?.onWaitingModel?() }
+        panel.onKeepModel = { [weak self] in self?.onKeepModel?() }
         picker.onBack = { [weak self] in self?.closePicker(animated: true) }
         picker.onPick = { [weak self] pick, done in
             guard let self else { return }

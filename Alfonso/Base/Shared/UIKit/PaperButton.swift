@@ -43,7 +43,18 @@ package final class PaperButton: UIControl {
         didSet {
             guard title != oldValue else { return }
             text.text = title
-            accessibilityLabel = title
+            accessibilityLabel = [title, note].compactMap(\.self).joined(separator: ", ")
+            invalidateIntrinsicContentSize()
+            setNeedsLayout()
+        }
+    }
+    /// A quiet second line below the title that says what the press means. A button with an icon has none.
+    package var note: String? {
+        didSet {
+            guard note != oldValue else { return }
+            noteText.text = note
+            noteText.isHidden = note == nil
+            accessibilityLabel = [title, note].compactMap(\.self).joined(separator: ", ")
             invalidateIntrinsicContentSize()
             setNeedsLayout()
         }
@@ -52,6 +63,7 @@ package final class PaperButton: UIControl {
     package let iconOnly: Bool
     package let style: Style
     private let text: UILabel
+    private let noteText: UILabel
     private let icon = UIImageView()
     private var spinner: UIActivityIndicatorView?
     /// What the button has started is under way: it shows a spinner, stays strong, and can't be pressed again.
@@ -82,12 +94,16 @@ package final class PaperButton: UIControl {
         self.iconOnly = iconOnly
         self.style = style
         text = PaperText.label(title, color: style.ink)
+        noteText = PaperText.label("", color: style.ink.withAlphaComponent(0.72))
         super.init(frame: .zero)
+        noteText.textAlignment = .center
+        noteText.isAccessibilityElement = false
+        noteText.isHidden = true
         text.textAlignment = .center
         text.isAccessibilityElement = false
         icon.tintColor = style.ink
         icon.contentMode = .center
-        if !iconOnly { addSubview(text) }
+        if !iconOnly { addSubview(text); addSubview(noteText) }
         if symbol != nil { addSubview(icon) }
         backgroundColor = style.ground
         isAccessibilityElement = true
@@ -124,6 +140,13 @@ package final class PaperButton: UIControl {
         size(for: title, width: width, category: category, style: style, symbol: symbol, iconOnly: iconOnly).height
     }
 
+    private static func noteFont(_ category: UIContentSizeCategory) -> UIFont { PaperText.font(.caption1, category: category) }
+
+    private func noteSize(width: CGFloat, category: UIContentSizeCategory) -> CGSize {
+        guard let note else { return .zero }
+        return PaperText.size(note, font: Self.noteFont(category), width: width - 2 * style.horizontal)
+    }
+
     private static func iconSize(_ symbol: String?, font: UIFont, fixedSide: CGFloat?) -> CGSize {
         if let fixedSide { return CGSize(width: fixedSide, height: fixedSide) }
         guard let symbol else { return .zero }
@@ -131,7 +154,9 @@ package final class PaperButton: UIControl {
     }
 
     package func measuredSize(width: CGFloat, category: UIContentSizeCategory) -> CGSize {
-        Self.size(for: title, width: width, category: category, style: style, symbol: symbol, iconOnly: iconOnly)
+        let own = Self.size(for: title, width: width, category: category, style: style, symbol: symbol, iconOnly: iconOnly)
+        let below = noteSize(width: width, category: category)
+        return CGSize(width: max(own.width, min(width, below.width + 2 * style.horizontal)), height: own.height + below.height)
     }
 
     package override var intrinsicContentSize: CGSize {
@@ -140,8 +165,11 @@ package final class PaperButton: UIControl {
 
     package override func layoutSubviews() {
         super.layoutSubviews()
-        layer.cornerRadius = min(bounds.width, bounds.height) / 2
-        let font = Self.font(traitCollection.preferredContentSizeCategory, style: style)
+        // Two lines of words in a full capsule would touch its ends.
+        layer.cornerRadius = min(bounds.width, bounds.height, note == nil ? .infinity : 52) / 2
+        let category = traitCollection.preferredContentSizeCategory
+        let font = Self.font(category, style: style)
+        let below = noteSize(width: bounds.width, category: category)
         text.font = font
         let iconSize = Self.iconSize(symbol, font: font, fixedSide: fixedIconSide)
         let gap: CGFloat = iconOnly || symbol == nil ? 0 : 6
@@ -161,7 +189,11 @@ package final class PaperButton: UIControl {
         }
         let drawingWidth = PaperText.drawingWidth(size.width, scale: traitCollection.displayScale)
         text.frame = CGRect(x: x + iconSize.width + gap - (drawingWidth - size.width) / 2,
-            y: bounds.midY - size.height / 2, width: drawingWidth, height: size.height)
+            y: bounds.midY - (size.height + below.height) / 2, width: drawingWidth, height: size.height)
+        if note != nil {
+            noteText.font = Self.noteFont(category)
+            noteText.frame = CGRect(x: style.horizontal, y: text.frame.maxY, width: bounds.width - 2 * style.horizontal, height: below.height)
+        }
         if let spinner {
             // As tall as a line, so the button needs no more room than with its words alone.
             let side = min(20, PaperText.lineHeight(font))

@@ -51,13 +51,13 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
     @Test func accountWaitSamplesExplainTheWaitAndResendNoEarlierThanPromised() async throws {
         let samples: [(Data, TimeInterval, String)] = [
             (try AccountWaitSamples.data("01-limit-retry-and-reset.json"), 120,
-             "The Fonso's account is at its usage limit. This message goes out at "),
+             "Usage limit reached. Next try: "),
             (try AccountWaitSamples.data("02-limit-reset-only.json"), 90,
-             "The Fonso's account is at its usage limit. This message goes out at "),
+             "Usage limit reached. Next try: "),
             (try AccountWaitSamples.data("03-selection-retry.json"), 30,
-             "No account is free yet. This message goes out at "),
+             "No account is free yet. Next try: "),
             (try CapacityWaitSamples.data("05-send-refused.json"), 30,
-             "The Fonso's account is busy with other replies. This message goes out at "),
+             "The account is busy. Next try: "),
         ]
         for (data, seconds, sentence) in samples {
             let peer = RunnerRefusedPeer(refusal: data)
@@ -89,7 +89,7 @@ struct RunnerRefusedTests: AsyncPredicateTestWaits, OutboxTestScheduling {
             let expectedTime = clockFormat.string(from: refusedAt.addingTimeInterval(seconds))
             #expect(problem.kind == .waiting)
             #expect(problem.title == "Waiting for an account")
-            #expect(problem.explanation == sentence + expectedTime + " if this chat is open then, or when you open it later.")
+            #expect(problem.explanation == sentence + expectedTime + ".")
             #expect(problem.since == refusedAt)
             #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
             outbox.retryAllNow()
@@ -277,7 +277,7 @@ extension SendProblemTests {
         let retryAt = try #require(calendar.date(bySettingHour: 0, minute: 0, second: 15, of: nextDay))
         let time = SentenceValues(now: refusedAt).dayAndTime(retryAt, year: .always)
         #expect(problem.title == "Waiting for an account")
-        #expect(problem.explanation == "The Fonso's account is at its usage limit. This message goes out at \(time) if this chat is open then, or when you open it later.")
+        #expect(problem.explanation == "Usage limit reached. Next try: \(time).")
         #expect(problem.since == refusedAt)
         #expect(SendProblem.forError(error, phoneIsOnline: true, at: refusedAt, route: nil).kind == .refused)
     }
@@ -482,10 +482,10 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
 
     @Test(arguments: [
         ("account_limit_exhausted", "Waiting for an account",
-         "The Fonso's account is at its usage limit. The app keeps trying to send this message until ",
+         "Usage limit reached. The app keeps trying to send this message until ",
          "The Fonso's account is at its usage limit."),
         ("concurrency_full", "Waiting for an account",
-         "The Fonso's account is busy with other replies. The app keeps trying to send this message until ",
+         "The account is busy. The app keeps trying to send this message until ",
          "The Fonso's account was busy with other replies."),
         ("account_selection_refused", "Waiting for an account",
          "No account can take this message yet. The app keeps trying to send it until ",
@@ -553,7 +553,7 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         try #require(await eventually { await sleep.waiting(for: .seconds(20)) == 1 })
         #expect(clock.now == start.addingTimeInterval(610.5))
         let problem = try #require(outbox.visibleProblem(for: record.id))
-        #expect(problem.explanation == "The Fonso's account is busy with other replies. "
+        #expect(problem.explanation == "The account is busy. "
                 + "The app keeps trying to send this message until \(time(start.addingTimeInterval(630.5))).")
         #expect(problem.waitsForNamedTime == true)
         try await pass(20, sleep, clock)
@@ -597,10 +597,10 @@ struct RunnerRefusalWaitTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         try await pass(30, sleep, clock)
         try #require(await eventually { await sleep.waiting(for: .seconds(700)) == 1 })
         #expect(outbox.visibleProblem(for: record.id)?.explanation
-                == "The Fonso's account is at its usage limit. This message goes out at \(time(start.addingTimeInterval(730))) if this chat is open then, or when you open it later.")
+                == "Usage limit reached. Next try: \(time(start.addingTimeInterval(730))).")
         try await pass(700, sleep, clock)
         try #require(await eventually { await sleep.waiting(for: .seconds(30)) == 1 })
-        #expect(outbox.visibleProblem(for: record.id)?.explanation == "The Fonso's account is at its usage limit. "
+        #expect(outbox.visibleProblem(for: record.id)?.explanation == "Usage limit reached. "
                 + "The app keeps trying to send this message until \(time(start.addingTimeInterval(1_330))).")
     }
 

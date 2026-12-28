@@ -56,7 +56,7 @@ struct ChatListFold: Sendable {
 
         var fold = stable
         let newest = shown.from(stableEntries)
-        var loose = ChatListRows.pieces(newest)
+        var loose = ChatListRows.pieces(newest, after: lastStep(in: shown))
         // Under words that stand there unfinished, one line says that the reply was stopped. The run's own would say it twice.
         // At a level that leaves such words out, only the run's own is left.
         let cut = newest.last { $0.state == .stopped && ($0.kind == .passage || $0.kind == .say) && ChatListRows.grows($0, at: values) }
@@ -125,12 +125,15 @@ struct ChatListFold: Sendable {
             if entry.step == nil || shown.entries[index + 1].step != entry.step { end = index + 1 }
         }
         guard end > stableEntries else { return }
-        let pieces = ChatListRows.pieces(Array(shown.entries[stableEntries..<end]))
+        let pieces = ChatListRows.pieces(Array(shown.entries[stableEntries..<end]), after: lastStep(in: shown))
         stable.append(pieces.map(\.item), live: false)
         for piece in pieces { stableNative[piece.item.id] = piece.entry }
         stableEntries = end
         answeredForGood.formUnion(Self.answers(in: pieces))
     }
+
+    /// The newest entry of a step among those that are folded for good.
+    private func lastStep(in shown: ChatListShown) -> ChatListEntry? { shown.entries[..<stableEntries].last(where: \.isOfAStep) }
 
     /// The asks that one of these answers.
     private static func answers(in pieces: [ChatListRows.Piece]) -> [String] {

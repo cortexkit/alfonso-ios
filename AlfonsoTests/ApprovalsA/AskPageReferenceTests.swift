@@ -157,6 +157,13 @@ struct AskPageReferenceTests {
         navigation.pushViewController(host, animated: false)
         try await Task.sleep(for: .milliseconds(650))
         if [.formChoices, .ownAnswer, .unknownKind, .earlierRounds].contains(state), let scroll = scroller(in: host.view) {
+            // On a slow machine the page still grows after the waits above, and a page that is too short scrolls less far.
+            var height: CGFloat = -1, unchanged = 0
+            for _ in 0..<100 where unchanged < 4 {
+                unchanged = scroll.contentSize.height == height ? unchanged + 1 : 0
+                height = scroll.contentSize.height
+                try await Task.sleep(for: .milliseconds(50))
+            }
             let distance = max(0, min(130, scroll.contentSize.height - scroll.bounds.height))
             scroll.setContentOffset(CGPoint(x: 0, y: distance), animated: false)
             try await Task.sleep(for: .milliseconds(100))

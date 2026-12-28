@@ -62,7 +62,7 @@ import Testing
                 "details and choices leave together, before either reply")
         await model.pickerOpened()
         #expect(model.choices == original)
-        await model.pick(HeadModelPick(provider: "openai", model: "no-longer-offered"))
+        await model.choose(HeadModelPick(provider: "openai", model: "no-longer-offered"))
         #expect(await client.trackedPicks == 1, "a cached capability still uses the tracked mutation")
         let fresh = try choicesBody("with-tiers")
         await client.release(FedOperation.routeHeadChoices.rawValue, .success(fresh))

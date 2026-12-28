@@ -110,7 +110,8 @@ struct TranscriptQueuedSends: Equatable, Sendable {
         case "unsent":
             if let problem = entry.hostRefusal { return .hostRefused(problem) }
             if let problem = entry.accountProblem(attempt: attempt) {
-                return .init(text: "\(problem.title)\n\(problem.explanation)", canSendAgain: false, problem: problem,
+                // Without the title, so that it's one short line.
+                return .init(text: problem.explanation, canSendAgain: false, problem: problem,
                              stillGoes: true)
             }
             let reason = entry.cause == SendProblem.folderMissingCause ? entry.cause : entry.reason

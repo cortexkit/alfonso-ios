@@ -20,10 +20,11 @@ build() {
     mkdir -p "$SDKROOT" .build/archives
     # Any "ar" will do: rustc takes the objects out of ring's archive again and writes its own.
     # No path of the machine that builds stays in the archive.
-    local here cargo_home
+    local here cargo_home toolchain
     here=$(cd ../.. && pwd)
     cargo_home=${CARGO_HOME:-$HOME/.cargo}
-    export RUSTFLAGS="--remap-path-prefix=$here=/alfonso-ios --remap-path-prefix=$cargo_home=/cargo"
+    toolchain=$(rustc --print sysroot)
+    export RUSTFLAGS="--remap-path-prefix=$here=/alfonso-ios --remap-path-prefix=$cargo_home=/cargo --remap-path-prefix=$toolchain=/rust"
     local target flags
     flags="-ffreestanding -DRING_CORE_NOSTDLIBINC=1 -g0 -I$PWD/scripts/ios-headers"
     for target in "${targets[@]}"; do

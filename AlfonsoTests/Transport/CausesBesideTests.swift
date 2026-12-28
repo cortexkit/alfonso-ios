@@ -233,8 +233,8 @@ struct CausesBesideTests {
         #expect(sides[0] == sides[1] && sides[0].code == "routing_not_ready" && sides[0].retryAfterMs == 1_000)
     }
 
-    /// A voice message that fails after it was taken, and a call that the computer ends. What the app does with it stays the same, and only the
-    /// message bar has more to say.
+    /// A voice message that fails after it was taken, and a call that the computer ends. What the app does with it stays the same, and only its
+    /// sentences have more to say.
     @Test func whatFailsLaterInVoiceAndMediaReadsTheSame() throws {
         let folder = "voice-failures-v1-pretag"
         for file in ["phone-voice-message/status_failed", "desktop-voice-message/status_failed", "local-speech-v1/status_language_not_supported",
@@ -256,7 +256,14 @@ struct CausesBesideTests {
                 let sample = try CausesBesideTestsHelpers.object("\(folder)/\(side)/samples/\(file).json")
                 let event = try #require(sample["event"] as? [String: Any] ?? sample["answer"] as? [String: Any]), call = try #require(event["call_id"] as? String)
                 #expect((event["causes"] != nil) == (side == "after"), "\(file)")
-                return try Self.said([GeminiCallWire.watchEvent(CausesBesideTestsHelpers.data(event), callID: call) as Any, CallWire.watchEvent(CausesBesideTestsHelpers.data(event), callID: call) as Any])
+                let data = try CausesBesideTestsHelpers.data(event)
+                guard case let .ended(gemini, geminiTold) = try GeminiCallWire.watchEvent(data, callID: call),
+                      case let .ended(other, told) = try CallWire.watchEvent(data, callID: call) else {
+                    Issue.record("\(file) isn't an end")
+                    return [VoiceServiceCause?]()
+                }
+                #expect((geminiTold != nil) == (side == "after") && geminiTold == told, "\(file)")
+                return [gemini, other]
             }
             #expect(sides[0] == sides[1], "\(file)")
         }

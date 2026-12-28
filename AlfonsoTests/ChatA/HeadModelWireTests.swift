@@ -127,7 +127,7 @@ import UIKit
             variant: model["variant"] as? String, serviceTier: model["service_tier"] as? String)
         let built = try JSONSerialization.jsonObject(with: Self.framed(
             .runnerHeadSetModel,
-            HeadModelWire.setModelParams(agentID: try #require(params["agent_id"] as? String), pick: pick)))
+            HeadModelWire.setModelParams(agentID: try #require(params["agent_id"] as? String), change: .init(pick: pick))))
         let differing = Self.differences(built, request)
         #expect(differing == (name == "refused-invalid-shape" ? [".params.model.extra"] : []), "\(name): \(differing)")
         #expect(FedManagementClient.identityFreeOperations.contains(FedOperation.runnerHeadSetModel.rawValue))
@@ -212,7 +212,7 @@ import UIKit
         client.setModel = .reply(try HeadModelWireTestsHelpers.setModelBody("changed"))
         client.details = try HeadModelWireTestsHelpers.detailsBody("details-pending-model", tier: "standard")
         let before = client.detailsReads
-        await model.pick(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(client.detailsReads == before + 1, "read back after the change")
         #expect(model.status == .idle)
         #expect(model.content.topRow == .switchable(HeadModelPick(
@@ -280,7 +280,7 @@ import UIKit
         await model.panelOpened()
         client.setModel = .reply(try HeadModelWireTestsHelpers.setModelBody("unchanged"))
         let before = client.detailsReads
-        await model.pick(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(client.detailsReads == before, "nothing changed, so nothing is read back")
         #expect(model.status == .idle)
         #expect(!model.content.pendingChange, "nothing changed, so nothing waits")
@@ -297,7 +297,7 @@ import UIKit
         client.settled = .success(try HeadModelWireTestsHelpers.setModelBody("changed"))
         var seen: [CreaturePanelModel.PickStatus] = []
         model.onChange = { seen.append(model.status) }
-        await model.pick(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(client.setModelCalls == 1, "never resent")
         #expect(client.settledEffects == ["effect-1"])
         #expect(seen.contains(.checking))
@@ -312,7 +312,7 @@ import UIKit
         await model.panelOpened()
         client.setModel = .lost(effect: "effect-2")
         client.settled = .failure(ManagementCallError(message: "x", code: "operator_required"))
-        await model.pick(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(client.setModelCalls == 1)
         #expect(model.status == .failed("Only the person who runs Studio can change a Fonso's model."))
     }
@@ -325,7 +325,7 @@ import UIKit
         client.setModel = .lost(effect: "effect-3")
         client.settled = .failure(FedSettledOutcomeError.timedOut)
         let before = client.detailsReads
-        await model.pick(HeadModelPick(provider: "openai", model: "gpt-6.1-sol", variant: "high", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "openai", model: "gpt-6.1-sol", variant: "high", serviceTier: "fast"))
         #expect(client.setModelCalls == 1, "never resent blind")
         #expect(client.detailsReads == before + 1)
         #expect(model.status == .failed(HeadModelFailure.notKnownYet))
@@ -338,7 +338,7 @@ import UIKit
         await model.panelOpened()
         let refusal = try #require(try HeadModelWireTestsHelpers.setModelSample("refused-unsupported-model")["reply"] as? [String: Any])
         client.setModel = .refused(try Self.moduleRefusal(refusal))
-        await model.pick(HeadModelPick(provider: "anthropic", model: "missing-model", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "missing-model", variant: "medium", serviceTier: "fast"))
         #expect(model.status == .failed("This Fonso can't run that model, so it keeps its current one."))
         #expect(client.settledEffects.isEmpty, "a refusal is the answer, not a lost reply")
     }
@@ -357,7 +357,7 @@ import UIKit
         let failure = FedFailure.moduleError(code: refusal.code, message: "text no page may show")
         client.setModel = replyLost ? .lost(effect: "effect-4") : .refused(failure)
         client.settled = .failure(failure)
-        await model.pick(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
+        await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(model.status == .failed(refusal.words))
         #expect(client.setModelCalls == 1)
     }

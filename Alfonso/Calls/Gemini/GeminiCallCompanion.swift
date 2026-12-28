@@ -65,10 +65,10 @@ enum GeminiCallEnd: Equatable, Sendable {
     case hangUp
     /// The vendor ended its leg, a call deadline passed, or the call went quiet.
     case ordinary
-    /// A renewal was refused for the spending limit.
-    case renewalRefused(VoiceServiceCause)
+    /// A renewal was refused for good, for example at a spending limit.
+    case renewalRefused(VoiceServiceCause, told: RefusalReason? = nil)
     /// The computer's watch said the call has ended.
-    case computerEnded(cause: VoiceServiceCause?)
+    case computerEnded(cause: VoiceServiceCause?, told: RefusalReason? = nil)
     case locallyIncomplete
     /// A vendor error, or an event naming another interaction, on the current peer.
     case vendorFailure
@@ -81,8 +81,16 @@ enum GeminiCallEnd: Equatable, Sendable {
 
     var serviceCause: VoiceServiceCause? {
         switch self {
-        case let .renewalRefused(cause): cause
-        case let .computerEnded(cause): cause
+        case let .renewalRefused(cause, _): cause
+        case let .computerEnded(cause, _): cause
+        default: nil
+        }
+    }
+
+    /// The computer's own reason, only to be said.
+    var told: RefusalReason? {
+        switch self {
+        case let .renewalRefused(_, told), let .computerEnded(_, told): told
         default: nil
         }
     }
@@ -747,13 +755,13 @@ final class GeminiCallCompanion {
             if let refusal = GeminiCallWire.refusal(error) {
                 switch refusal.serviceCause {
                 case .spendingLimit:
-                    terminate(.renewalRefused(.spendingLimit()))
+                    terminate(.renewalRefused(.spendingLimit(), told: refusal.told))
                     return .ended
                 case .catalogWithdrawn:
-                    terminate(.renewalRefused(.catalogWithdrawn))
+                    terminate(.renewalRefused(.catalogWithdrawn, told: refusal.told))
                     return .ended
                 case .localOnly:
-                    terminate(.renewalRefused(.localOnly))
+                    terminate(.renewalRefused(.localOnly, told: refusal.told))
                     return .ended
                 case .catalogUnchecked:
                     return renewalRetry()
@@ -881,7 +889,7 @@ final class GeminiCallCompanion {
     private func watchNotice(_ data: Data) {
         guard end == nil, let event = try? GeminiCallWire.watchEvent(data, callID: callID) else { return }
         switch event {
-        case let .ended(cause): terminate(.computerEnded(cause: cause))
+        case let .ended(cause, told): terminate(.computerEnded(cause: cause, told: told))
         case let .say(id, text): speech?.say(id: id, text: text)
         case .started, .other: break
         }

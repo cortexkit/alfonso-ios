@@ -1,5 +1,6 @@
 import Observation
 import PhotosUI
+import SignedKit
 import SubcChatAskSupport
 import UIKit
 import UniformTypeIdentifiers
@@ -20,7 +21,8 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
             client: client, agentID: agentID, harness: harness, session: session,
             runner: { [weak self] in self?.sessionRunner }, modelNames: ModelNamesStore.shared(client: client),
             choicesStore: HeadModelChoicesStore.shared(client: client), computerName: computerName)
-        model.nextSendModel = seenState?.nextSendModel
+        if let seenState { model.take(seenState) }
+        model.change.onSheet = { [weak self] in self?.showModelChange($0) }
         model.onChange = { [weak self] in self?.showCreaturePanelData() }
         creaturePanelModel = model
         composerContainer.onCreatureTap = { [weak self] in self?.toggleCreaturePanel() }
@@ -36,7 +38,9 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
             if openAgentContext != nil {
                 presenter.onContext = { [weak self] in self?.openChatDetailsFromPanel() }
             }
-            presenter.onPick = { [weak model] pick in Task { await model?.pick(pick) } }
+            presenter.onPick = { [weak model] pick in Task { await model?.choose(pick) } }
+            presenter.onWaitingModel = { [weak model] in model?.openWaitingChange() }
+            presenter.onKeepModel = { [weak model] in Task { await model?.keepRunningModel() } }
             presenter.onOpened = { [weak model] in Task { await model?.panelOpened() } }
             presenter.onPickerOpened = { [weak self, weak model] in
                 Task { await model?.pickerOpened { self?.creaturePanel?.isPickerOpen == true } }
@@ -47,6 +51,27 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
         model.seedContext(searchAvailability.context)
         showCreaturePanelData()
         creaturePanel?.toggle(animated: true)
+    }
+
+    /// Opens the sheet for another model, shows what it says now, or takes it away.
+    private func showModelChange(_ content: ModelChoosing.Sheet?) {
+        let shown = presentedViewController as? ModelChangeSheet
+        guard let content else {
+            shown?.dismiss(animated: true)
+            return
+        }
+        if let shown, !shown.isBeingDismissed { return shown.show(content) }
+        if let leaving = presentedViewController {
+            // Behind a page that stays open, nobody could answer, so nothing changes. One that is going away only takes a moment.
+            guard leaving.isBeingDismissed, let coordinator = leaving.transitionCoordinator, coordinator.animate(alongsideTransition: nil, completion: { [weak self] _ in
+                self?.showModelChange(self?.creaturePanelModel?.change.sheet)
+            }) else {
+                creaturePanelModel?.change.leave()
+                return
+            }
+            return
+        }
+        present(ModelChangeSheet(content) { [weak self] in self?.creaturePanelModel?.change.press($0) }, animated: true)
     }
 
     func showCreaturePanelData() {

@@ -290,7 +290,8 @@ extension FedManagementClient {
         // snake_case (`service_tiers`, `applies_from_next_run`); the plan's tool names
         // (`tool_modules` keys) and schema properties must reach the screen as sent.
         FedOperation.routeHeadChoices.rawValue,
-        FedOperation.runnerHeadSetModel.rawValue, FedOperation.runnerHeadPendingChanges.rawValue, FedOperation.runnerHeadFlush.rawValue,
+        FedOperation.runnerHeadSetModel.rawValue, FedOperation.runnerHeadModelChangeCosts.rawValue,
+        FedOperation.runnerHeadPendingChanges.rawValue, FedOperation.runnerHeadFlush.rawValue,
         // A call's replies and watch events are snake_case too, read as
         // colliculus's samples spell them.
         FedOperation.realtimeToken.rawValue,
@@ -537,7 +538,8 @@ extension FedManagementClient {
         // routing takes exactly {runner_module, harness?}; prefrontal {agent_id, model}, {agent_id}
         // and {agent_id, when, pending_generation}. Model change and flush refuse other members.
         FedOperation.routeHeadChoices.rawValue,
-        FedOperation.runnerHeadSetModel.rawValue, FedOperation.runnerHeadPendingChanges.rawValue, FedOperation.runnerHeadFlush.rawValue,
+        FedOperation.runnerHeadSetModel.rawValue, FedOperation.runnerHeadModelChangeCosts.rawValue,
+        FedOperation.runnerHeadPendingChanges.rawValue, FedOperation.runnerHeadFlush.rawValue,
         // A call's requests have closed bodies too, and colliculus binds a
         // key and a call report to their exact `call_id`.
         FedOperation.realtimeToken.rawValue,

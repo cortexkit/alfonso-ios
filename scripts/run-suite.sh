@@ -246,13 +246,14 @@ run_tests() {
     bundle="$bundle/tests.xcresult"
     set -- -resultBundlePath "$bundle" "$@"
   fi
-  echo "==> running the $phase on simulator $SIM_UDID"
+  local scheme; scheme="$(python3 -B scripts/narrow-scheme.py "$@")" || return 1
+  echo "==> running the $phase on simulator $SIM_UDID, scheme $scheme"
   # Without filters every bundle runs, and only the last one's summary is the end.
   export ALFONSO_TEST_BUNDLES
   ALFONSO_TEST_BUNDLES="$(cd scripts && python3 -B -c 'import test_bundles; print(len(test_bundles.test_targets()))')" || return 1
   # Skip simulator diagnostics: on CI their collection can hang for ten
   # minutes even after all tests pass, and the log is all CI keeps.
-  xcodebuild -project Alfonso.xcodeproj -scheme Alfonso \
+  xcodebuild -project Alfonso.xcodeproj -scheme "$scheme" \
     -sdk iphonesimulator -configuration Debug \
     -destination "platform=iOS Simulator,id=$SIM_UDID" \
     -derivedDataPath "$DERIVED_DATA" \

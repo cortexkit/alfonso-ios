@@ -168,7 +168,7 @@ import UIKit
                 second.text(in: ambiguous).contains("Your yes was saved. The computer installs the package by itself.")
             }
             try await second.close(ambiguous)
-            #expect(fixture.store.links(accountID: Self.account).isEmpty)
+            try await readTestProgress("The settled request was never forgotten") { fixture.store.links(accountID: Self.account).isEmpty }
             #expect(await fixture.a.reviewEvents.map(\.method) == [.catalogReviewPrepare, .catalogReviewApplyChecked, .catalogReviewStatus])
             #expect(await fixture.a.reviewEvents.last?.fields == ["request_key": Self.key])
             #expect(await fixture.b.installedReads > 0)

@@ -249,11 +249,26 @@ struct ReasonForACallTests {
         #expect(shown.contains("moon_is_full") && shown.contains("Copy details"))
     }
 
-    /// A call that has run and ended says so, and nothing about a start.
-    @Test func anEndedCallShowsNoReason() {
+    /// A call that has run and ended says so and why, and nothing about a start. The page waits for the person then.
+    @Test func anEndedCallSaysWhyAndCanBeClosed() throws {
         let reason = ReasonSamples.reason(VoiceReasonSamples.appTooNew, module: VoiceWire.mediaModule)
-        #expect(texts(.init(phase: .ended, trouble: reason.trouble(on: nil))).contains("Call ended"))
-        #expect(!texts(.init(phase: .ended, trouble: reason.trouble(on: nil))).contains("Update CortexKit and the app."))
+        let shown = texts(.init(phase: .ended, trouble: reason.trouble(on: nil)))
+        let ended = try #require(shown.firstIndex(of: "Call ended")), why = try #require(shown.firstIndex(of: "Update CortexKit and the app."))
+        #expect(ended < why && !shown.contains("Couldn't start the call"))
+        #expect(shown.count { $0 == "Call ended" } == 1)
+
+        func closeButton(_ state: CallScreenState) -> UIButton? {
+            let screen = CallScreen(agentName: "ALE", creature: nil, makeRobot: nil)
+            screen.loadViewIfNeeded()
+            screen.state = state
+            return screen.view.subviews.compactMap { $0 as? UIButton }.first { $0.accessibilityLabel == String(localized: .Calls.callScreenClose) }
+        }
+        #expect(try !#require(closeButton(.init(phase: .ended, trouble: reason.trouble(on: nil)))).isHidden)
+        // Without a reason the page goes away by itself.
+        #expect(try #require(closeButton(.init(phase: .ended))).isHidden)
+        #expect(CallScreenState(phase: .ended).closesByItself && !CallScreenState(phase: .failed).closesByItself)
+        // The app says itself what to do about the microphone.
+        #expect(CallScreenState(phase: .microphoneDenied, trouble: reason.trouble(on: nil)).shownTrouble == nil)
     }
 }
 
@@ -262,7 +277,7 @@ struct ReasonForACallTests {
 @MainActor @Suite(.serialized)
 struct ReasonRenderTests {
     enum Place: String, CaseIterable {
-        case privateChat = "private-chat", chat, unknownCode = "unknown-code", message, recording, call, contextTab = "context-tab"
+        case privateChat = "private-chat", chat, unknownCode = "unknown-code", message, recording, call, callEnded = "call-ended", contextTab = "context-tab"
 
         var says: [String] {
             switch self {
@@ -271,6 +286,7 @@ struct ReasonRenderTests {
             case .unknownCode: ["Chat Views is missing a permission.", "moon_is_full", "Copy details"]
             case .message: ["Chat Views is stopping. Try again when it starts."]
             case .recording, .call: ["The app asked for something that this version of Voice and Media can’t do.", "Update CortexKit and the app."]
+            case .callEnded: ["Call ended", "Update CortexKit and the app."]
             case .contextTab: ["Context and Memory Manager doesn’t know this chat.", "The chat itself isn’t affected."]
             }
         }
@@ -308,10 +324,10 @@ struct ReasonRenderTests {
                 agentLabel: "Ada", session: UUID().uuidString, sender: ChatScreenSupport.SilentSender(), client: ChatListComputer(lines: 3),
                 harness: ConversationHarness.chat, levelWiring: .fixture(), copies: .scratch, isForeground: { true })
             return screen
-        case .call:
+        case .call, .callEnded:
             let screen = CallScreen(agentName: "ALE", creature: UIImage(systemName: "person.crop.circle"), makeRobot: nil)
             let reason = ReasonSamples.reason(VoiceReasonSamples.appTooNew, module: VoiceWire.mediaModule)
-            screen.state = .init(phase: .failed, trouble: reason.trouble(on: "studio", changes: true))
+            screen.state = .init(phase: place == .call ? .failed : .ended, trouble: reason.trouble(on: "studio", changes: true))
             return screen
         case .contextTab:
             let reason = ReasonSamples.reason(#"{"code":"chat_unknown","group":"not_found"}"#, module: MagicContextReads.moduleID)

@@ -32,7 +32,7 @@ enum GPTLiveCallEnd: Equatable {
     /// The person hung up, or the call's owner ended it for its own reason.
     case owner
     /// The computer's watch said the call has ended.
-    case computer(cause: VoiceServiceCause?)
+    case computer(cause: VoiceServiceCause?, told: RefusalReason? = nil)
     case vendorLost
     /// A minute without speech, or an hour in total.
     case timeLimit
@@ -463,7 +463,7 @@ final class GPTLiveCallCompanion {
     private func watchNotice(_ data: Data) {
         guard isRunning, let event = try? CallWire.watchEvent(data, callID: callID) else { return }
         switch event {
-        case let .ended(cause): terminate(.computer(cause: cause), notify: true)
+        case let .ended(cause, told): terminate(.computer(cause: cause, told: told), notify: true)
         case .lookingUp, .handedOff: onWatchStatus?(event)
         case .started, .other: break
         }

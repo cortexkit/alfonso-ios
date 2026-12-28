@@ -653,14 +653,10 @@ private func transcriber(
     @Test func failuresAreCodesAndTheWordingNeverShowsServerText() async throws {
         let failed = try remoteTransport()
         failed.statuses = [try VoiceSamples.mediaResult("status_failed")]
-        await #expect(throws: VoiceTranscriptionFailure(code: "engine_empty_result")) {
-            try await transcriber(failed).transcribe(job())
-        }
+        await #expect { try await transcriber(failed).transcribe(job()) } throws: { ($0 as? VoiceTranscriptionFailure)?.code == "engine_empty_result" }
         let tooLarge = try remoteTransport()
         tooLarge.submits = [.failure(try VoiceSamples.mediaRefusal("submit_input_too_large"))]
-        await #expect(throws: VoiceTranscriptionFailure(code: "input_too_large")) {
-            try await transcriber(tooLarge).transcribe(job())
-        }
+        await #expect { try await transcriber(tooLarge).transcribe(job()) } throws: { ($0 as? VoiceTranscriptionFailure)?.code == "input_too_large" }
         let silent = FakePhoneRecognizer()
         silent.text = "  "
         await #expect(throws: VoiceTranscriptionFailure.noSpeech) {

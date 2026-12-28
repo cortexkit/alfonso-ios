@@ -7,7 +7,7 @@
   "request": {
     "method": "runner_head.set_model",
     "params": {
-      "agent_id": "agent_11111111",
+      "agent_id": "agent_00000011",
       "model": {
         "extra": true,
         "model": "claude-opus-5-5",

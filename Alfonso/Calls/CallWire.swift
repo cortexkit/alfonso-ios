@@ -50,7 +50,8 @@ enum CallWire {
         switch type {
         case "started": return .started
         case "ended":
-            return .ended(cause: VoiceRefusal.terminalFailure(in: object)?.endingCause)
+            let failure = VoiceRefusal.terminalFailure(in: object)
+            return .ended(cause: failure?.endingCause, told: failure?.told)
         case "tool_call":
             switch object["tool"] as? String {
             case "ask": return .lookingUp
@@ -84,7 +85,10 @@ struct CallSelection: Sendable {
 
 struct CallLease: Equatable { let id: Int64; let expiresAt: Int64 }
 enum CallLeaseEnd: Equatable { case ended(Int), unchanged(String) }
-enum CallWatchEvent: Equatable { case started, lookingUp, handedOff, ended(cause: VoiceServiceCause?), other }
+enum CallWatchEvent: Equatable {
+    /// `told` is the computer's own reason, only to be said.
+    case started, lookingUp, handedOff, ended(cause: VoiceServiceCause?, told: RefusalReason? = nil), other
+}
 
 enum CallAvailability {
     /// A chat's SessionRouteBinding.reader wraps the computer connection.

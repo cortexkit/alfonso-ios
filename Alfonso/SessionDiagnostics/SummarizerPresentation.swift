@@ -90,7 +90,7 @@ struct SummarizerPresentation {
 
     /// A pause that doesn't pass by itself, so its reason stands below the title.
     private func noModel(in place: Place, count: String?, fraction: Double?) -> SummarizerProgress {
-        let reason = value.cause?.message ?? String(localized: .SessionDiagnostics.contextSummaryNoModel)
+        let reason = value.cause?.said ?? value.cause?.message ?? String(localized: .SessionDiagnostics.contextSummaryNoModel)
         let next = value.untilMS.map { String(localized: .SessionDiagnostics.contextSummaryAgain(time: formatTime($0))) }
         return .init(tone: .needsPerson, title: place == .card ? String(localized: .SessionDiagnostics.commandPaused) : String(localized: .SessionDiagnostics.contextSummaryPaused),
                      count: count,
@@ -212,6 +212,7 @@ extension SummarizerState {
     /// Why a pause came that passes by itself. Nothing failed then, although the pause has an end as after a failed run.
     var pauseReason: String? {
         guard state == "paused", let cause else { return nil }
+        if let said = cause.said { return said }
         return cause.code == "spending_placement_changed"
             ? String(localized: .SessionDiagnostics.contextSummarySpending) : cause.message
     }

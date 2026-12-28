@@ -8,9 +8,19 @@ enum ChatListRows {
     /// The pieces of entries that stand next to each other. A notice that came
     /// with a call's result belongs to that call. It stands behind the last call
     /// of its step, so with several calls at once that can be another one.
-    static func pieces(_ entries: [ChatListEntry]) -> [Piece] {
-        var pieces: [Piece] = []
+    ///
+    /// Before the first entry of a step that was asked of another model than the step before it stands a line that says so. `last` is the
+    /// newest entry of a step above these. When the model of one of the two isn't known, nothing is claimed.
+    static func pieces(_ entries: [ChatListEntry], after last: ChatListEntry? = nil) -> [Piece] {
+        var pieces: [Piece] = [], last = last
         for (index, entry) in entries.enumerated() {
+            if entry.isOfAStep {
+                if last?.step != entry.step, let was = last?.askedModel, let now = entry.askedModel, ownName(was) != ownName(now) {
+                    let id = entry.id + ":model"
+                    pieces.append(Piece(item: .message(id: id, kind: .other, source: nobody), entry: .modelNow(id: id, model: now)))
+                }
+                last = entry
+            }
             if let notice = entry.rode, let id = entry.rodeCall.map({ ChatListEntry.id(of: .call, name: $0) }),
                let at = pieces.lastIndex(where: { $0.item.id == id }),
                let call = pieces[at].item.taking(.init(id: entry.id, source: notice)) {
@@ -23,6 +33,9 @@ enum ChatListRows {
         }
         return pieces
     }
+
+    /// A model's id without its provider. The same model from another provider has the same name, and "Now" would repeat it.
+    private static func ownName(_ model: String) -> Substring { model.split(separator: "/").last ?? model[...] }
 
     /// What a step says of itself (an error, the model that stood in, that it
     /// never finished) comes with each of its entries and shows once, below
@@ -37,9 +50,11 @@ enum ChatListRows {
         return [Piece(item: .message(id: id, kind: .other, source: note), entry: .turn(note))]
     }
 
+    /// The source of a line that the app itself puts between the entries.
+    private static let nobody = AgentTranscriptMessage(ordinal: 0, role: "local", messageID: nil, text: "", blockSummaries: [])
+
     /// The line that says how the last run ended, or what it waits for.
     static func outcome(_ run: TranscriptLastRun) -> Piece {
-        let nobody = AgentTranscriptMessage(ordinal: 0, role: "local", messageID: nil, text: "", blockSummaries: [])
         // Both lines can stand in a chat at once.
         let id = run == .stoppedPart ? "stopped-part" : "outcome"
         return Piece(item: .message(id: id, kind: .other, source: nobody), entry: .runOutcome(run))

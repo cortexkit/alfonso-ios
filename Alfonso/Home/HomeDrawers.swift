@@ -621,6 +621,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
     var onSelect: ((Destination) -> Void)?
     private var onHire: (() -> Void)?
 
+    /// Gives the Fonsos row a plus that opens the page for a new Fonso.
     func offerHiring(_ open: @escaping () -> Void) {
         onHire = open
         tableView.reloadData()
@@ -815,7 +816,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
     func numberOfSections(in tableView: UITableView) -> Int { 1 }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
-        entries.count + (onHire == nil ? 0 : 1)
+        entries.count
     }
 
     /// Whether `entry` is the section the screen shows now.
@@ -827,14 +828,14 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
         _ tableView: UITableView, cellForRowAt indexPath: IndexPath
     ) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "entry", for: indexPath)
-        let entry = indexPath.row < entries.count ? entries[indexPath.row] : nil
-        let current = entry.map(isCurrent) ?? false
+        let entry = entries[indexPath.row]
+        let current = isCurrent(entry)
         var config = cell.defaultContentConfiguration()
-        config.text = entry?.title ?? String(localized: .Home.menuHire)
+        config.text = entry.title
         config.textProperties.font = UIFontMetrics(forTextStyle: .body)
             .scaledFont(for: Self.rounded(18, current ? .semibold : .regular))
         config.textProperties.color = Self.ink
-        config.image = UIImage(systemName: entry?.systemImage ?? "person.badge.plus")
+        config.image = UIImage(systemName: entry.systemImage)
         config.imageProperties.preferredSymbolConfiguration =
             UIImage.SymbolConfiguration(pointSize: 19, weight: current ? .semibold : .regular)
         config.imageProperties.tintColor = Self.ink
@@ -860,13 +861,29 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
             cell.backgroundConfiguration = background
         }
         cell.accessibilityTraits = current ? [.button, .selected] : [.button]
+        cell.accessoryView = onHire != nil && entry.destination == .alfonsos ? hireButton : nil
         return cell
     }
 
+    /// Stands under the close button and above the gear.
+    private lazy var hireButton: UIButton = {
+        var look = UIButton.Configuration.plain()
+        look.image = UIImage(systemName: "plus")
+        look.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(pointSize: 18, weight: .semibold)
+        look.baseForegroundColor = Self.ink
+        // The table keeps an accessory 20 points from its edge, and the round buttons are 16 from it.
+        look.contentInsets = .init(top: 0, leading: 8, bottom: 0, trailing: 0)
+        let button = UIButton(configuration: look)
+        button.frame.size = CGSize(width: 48, height: 48)
+        button.accessibilityLabel = String(localized: .Home.menuHire)
+        button.accessibilityIdentifier = "menu.hire"
+        button.addAction(UIAction { [weak self] _ in self?.onHire?() }, for: .touchUpInside)
+        return button
+    }()
+
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: true)
-        if indexPath.row < entries.count { onSelect?(entries[indexPath.row].destination) }
-        else { onHire?() }
+        onSelect?(entries[indexPath.row].destination)
     }
 
     /// The agent page's paper, ink and amber, so the menu reads as part of

@@ -11,6 +11,8 @@ struct ChatListState: Equatable, Sendable {
     let attachable: AttachmentCapability
     let attachments: ChatAttachmentLimits?
     let nextSendModel: SessionNextSendModel?
+    /// A change of the model that doesn't count yet, or that didn't happen.
+    let modelChange: WaitingModelChange?
     let fallback: ModelFallbackRound?
     /// The call that runs, for the line that says what the Fonso does.
     let running: ChatFold.Call?
@@ -36,6 +38,7 @@ struct ChatListState: Equatable, Sendable {
         attachable = AttachmentCapability.from(content)
         attachments = (content["attachments"] as? [String: Any]).flatMap(ChatAttachmentLimits.decode)
         nextSendModel = SessionNextSendModel.decode(content["model"])
+        modelChange = WaitingModelChange(content["modelChange"])
         fallback = ModelFallbackRound.decode(content["fallback"])
         running = (content["running"] as? [String: Any]).flatMap { call in
             ChatListEntry(["id": call["id"] as? String ?? "", "kind": "call", "state": "running", "content": call]).flatMap { entry in

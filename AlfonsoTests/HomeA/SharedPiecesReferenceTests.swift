@@ -77,9 +77,12 @@ enum Sample: String, CaseIterable {
                         && board.rowIDs.contains(.lane("ln_notes"))
                 })
                 try #require(await WatchTestSupport.stands(window))
-                // The chat beside the board is prepared a moment later, sometimes before this picture and sometimes after it.
+                // The pages beside the board are prepared a moment later, sometimes before this picture and sometimes after it.
                 try Self.check(window, name: Self.name("dock", style)) { elements in
-                    elements.filter { ($0.frame?.minX ?? 0) < window.bounds.width || $0.label?.hasPrefix("Alfonso ") == true }
+                    elements.filter { element in
+                        let isInSight = element.frame.map { $0.maxX > 0 && $0.minX < window.bounds.width } ?? true
+                        return isInSight || element.label?.hasPrefix("Alfonso ") == true
+                    }
                         .enumerated().map { index, element in
                             var element = element
                             element.readingOrder = index

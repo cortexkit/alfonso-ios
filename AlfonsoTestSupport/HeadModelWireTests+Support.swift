@@ -25,6 +25,15 @@ final class HeadModelFakeClient: ManagementClient, @unchecked Sendable {
     private var _settledEffects: [String] = []
     private var _choicesParams: [String: any Sendable]?
     private var _choicesReads = 0
+    private var _costs: (@Sendable () async throws -> Data)?
+    private var _sent: [[String: any Sendable]] = []
+    /// What another model costs. Nil on a computer that doesn't offer the reading.
+    var costs: (@Sendable () async throws -> Data)? {
+        get { lock.withLock { _costs } }
+        set { lock.withLock { _costs = newValue } }
+    }
+    /// The parameters of every change that went out.
+    var sent: [[String: any Sendable]] { lock.withLock { _sent } }
     var choicesReads: Int { lock.withLock { _choicesReads } }
 
     var details: Data? {
@@ -49,6 +58,9 @@ final class HeadModelFakeClient: ManagementClient, @unchecked Sendable {
     var choicesParams: [String: any Sendable]? { lock.withLock { _choicesParams } }
 
     func isOperationAvailable(_ method: String) async -> Bool { true }
+    func listsOperation(_ method: String) async -> Bool? {
+        method == FedOperation.runnerHeadModelChangeCosts.rawValue ? costs != nil : nil
+    }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         switch method {
@@ -60,6 +72,9 @@ final class HeadModelFakeClient: ManagementClient, @unchecked Sendable {
             lock.withLock { _choicesParams = params; _choicesReads += 1 }
             guard let choices else { throw ManagementCallError(message: "dropped") }
             return choices
+        case FedOperation.runnerHeadModelChangeCosts.rawValue:
+            guard let costs else { throw ManagementCallError(message: "unscripted") }
+            return try await costs()
         default:
             throw ManagementCallError(message: "\(method) isn't scripted")
         }
@@ -69,7 +84,7 @@ final class HeadModelFakeClient: ManagementClient, @unchecked Sendable {
         guard method == FedOperation.runnerHeadSetModel.rawValue else {
             throw ManagementTrackedCallError(effect: nil, underlying: ManagementCallError(message: "unscripted"))
         }
-        lock.withLock { _setModelCalls += 1 }
+        lock.withLock { _setModelCalls += 1; _sent.append(params) }
         switch setModel {
         case let .reply(body):
             return ManagementTrackedReply(body: body, effect: "effect")
