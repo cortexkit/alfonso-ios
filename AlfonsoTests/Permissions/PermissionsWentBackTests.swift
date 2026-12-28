@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// Somebody has put back an older copy of a computer's CortexKit folder, so permissions that were removed since may count again. The
 /// lists and the answers are Approvals' own recordings.

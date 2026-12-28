@@ -1,6 +1,7 @@
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// A plugin's page while its sign-in lacks something, on Service Connections' recorded lists.
 @MainActor @Suite(.serialized)
@@ -11,8 +12,8 @@ struct ConnectionAccessTests {
     private static let off = "Fonsos see only the tools that this sign-in allows."
 
     private static func recorded(_ path: String) throws -> Data {
-        try Data(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/\(path).json"))
+        try Data(contentsOf: TestFolders.fixtures
+            .appendingPathComponent("\(path).json"))
     }
 
     private static func overview(_ name: String) throws -> ConnectionsFixtureClient.Reply {

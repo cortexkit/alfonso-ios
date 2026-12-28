@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "A Fonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir Fonso"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "%(amount)@ a day"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günde %(amount)@"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(amount)@ a month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayda %(amount)@"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "A project"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir proje"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A rule"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kural"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "A workspace"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir çalışma alanı"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All generated media"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üretilen tüm medya"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "All paid usage"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm ücretli kullanım"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every Fonso, project and sign-in together"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Fonsolar, projeler ve oturumlar birlikte"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Another API key"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir API anahtarı"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another project"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir proje"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Another sign-in"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir oturum"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "API key"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "API key · %(label)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API anahtarı · %(label)@"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ask every time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her seferinde sor"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "You were asked first"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce size soruldu"
+          }
         }
       }
     },
@@ -214,6 +316,12 @@
             "state": "translated",
             "value": "A call or a dictation can't wait for a card. At a limit it ends, and says so."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama ve dikte onay kartı bekleyemez. Sınıra gelince durur ve uygulama bunu bildirir."
+          }
         }
       }
     },
@@ -225,6 +333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You get an approval card that says how much more the job may spend. You allow that much, or you don't."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay kartında işin istediği ek tutarı görürsünüz. Bu tutara izin verip vermemek size kalır."
           }
         }
       }
@@ -250,6 +364,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu ay 1 kez kullanıldı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu ay %(calls)lld kez kullanıldı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -261,6 +393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change this setting in Alfonso on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayarı %(computer)@ bilgisayarındaki Alfonso uygulamasında değiştirin."
           }
         }
       }
@@ -274,6 +412,12 @@
             "state": "translated",
             "value": "Check a Fonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun kurallarına bak"
+          }
         }
       }
     },
@@ -285,6 +429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Also applies: %(rule)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıca geçerli: %(rule)@"
           }
         }
       }
@@ -298,6 +448,12 @@
             "state": "translated",
             "value": "Choose a Fonso to see which rule decides each kind of media."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her medya türü için hangi kuralın geçerli olduğunu görmek üzere bir Fonso seçin."
+          }
         }
       }
     },
@@ -309,6 +465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone can't check %(computer)@'s media rules yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon %(computer)@ bilgisayarındaki medya kurallarını henüz kontrol edemiyor."
           }
         }
       }
@@ -322,6 +484,12 @@
             "state": "translated",
             "value": "This phone can't check the computer's media rules yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon bilgisayardaki medya kurallarını henüz kontrol edemiyor."
+          }
         }
       }
     },
@@ -333,6 +501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No allowance set · Ask every time (default)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medya bütçesi belirlenmemiş · Her seferinde sor (varsayılan)"
           }
         }
       }
@@ -346,6 +520,12 @@
             "state": "translated",
             "value": "%(computer)@'s Spending Tracker isn't running right now, so the rules can't be checked."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki Harcama Takibi şu anda çalışmıyor, bu yüzden kurallar kontrol edilemiyor."
+          }
         }
       }
     },
@@ -357,6 +537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer's Spending Tracker isn't running right now, so the rules can't be checked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki Harcama Takibi şu anda çalışmıyor, bu yüzden kurallar kontrol edilemiyor."
           }
         }
       }
@@ -382,6 +568,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bir sınır daha var, ama bu telefonda gösterilemiyor."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld sınır daha var, ama bu telefonda gösterilemiyor."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -393,6 +597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "See which media rules apply to this Fonso on %(computer)@. This check runs no job and saves nothing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında bu Fonso için hangi medya kurallarının geçerli olduğunu görün. Bu kontrol hiçbir iş başlatmaz ve hiçbir şey kaydetmez."
           }
         }
       }
@@ -406,6 +616,12 @@
             "state": "translated",
             "value": "See which media rules apply to this Fonso. This check runs no job and saves nothing."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso için hangi medya kurallarının geçerli olduğunu görün. Bu kontrol hiçbir iş başlatmaz ve hiçbir şey kaydetmez."
+          }
         }
       }
     },
@@ -417,6 +633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Spending can't be read right now, so the rules can't be checked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcamalar şu anda okunamıyor, bu yüzden kurallar kontrol edilemiyor."
           }
         }
       }
@@ -430,6 +652,12 @@
             "state": "translated",
             "value": "No Fonso names have arrived yet, so there is no one to check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso adları henüz gelmedi. Bu yüzden kurallarına bakabileceğiniz bir Fonso yok."
+          }
         }
       }
     },
@@ -441,6 +669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@'s Spending Tracker can't check media rules yet. Update CortexKit on %(again)@ to check them."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki Harcama Takibi medya kurallarını henüz kontrol edemiyor. Kontrol etmek için %(again)@ bilgisayarında CortexKit yazılımını güncelleyin."
           }
         }
       }
@@ -454,6 +688,12 @@
             "state": "translated",
             "value": "The computer's Spending Tracker can't check media rules yet. Update CortexKit on the computer to check them."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki Harcama Takibi medya kurallarını henüz kontrol edemiyor. Kontrol etmek için bilgisayarda CortexKit yazılımını güncelleyin."
+          }
         }
       }
     },
@@ -465,6 +705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Project"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje"
           }
         }
       }
@@ -478,6 +724,12 @@
             "state": "translated",
             "value": "%(computer)@ isn't answering, so the rules can't be checked."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor, bu yüzden kurallar kontrol edilemiyor."
+          }
         }
       }
     },
@@ -489,6 +741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer isn't answering, so the rules can't be checked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt vermiyor, bu yüzden kurallar kontrol edilemiyor."
           }
         }
       }
@@ -502,6 +760,12 @@
             "state": "translated",
             "value": "This check's answer can't be shown on this phone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kontrolün sonucu bu telefonda gösterilemiyor."
+          }
         }
       }
     },
@@ -513,6 +777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso seç"
           }
         }
       }
@@ -526,6 +796,12 @@
             "state": "translated",
             "value": "This report doesn’t count for today or this month."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rapor ne bugünün ne de bu ayın toplamına dahil."
+          }
         }
       }
     },
@@ -537,6 +813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Every Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her Fonso"
           }
         }
       }
@@ -550,6 +832,12 @@
             "state": "translated",
             "value": "For a Fonso with no limit of its own"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi sınırı olmayan Fonsolar için"
+          }
         }
       }
     },
@@ -561,6 +849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everyone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Fonsolar"
           }
         }
       }
@@ -574,6 +868,12 @@
             "state": "translated",
             "value": "Collapsed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daraltılmış"
+          }
         }
       }
     },
@@ -585,6 +885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expanded"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişletilmiş"
           }
         }
       }
@@ -610,6 +916,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu ay harcaması olmayan %(count)lld tane daha"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu ay harcaması olmayan %(count)lld tane daha"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -621,6 +945,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When %(computer)@ can't reach the others: Keep going"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ diğerlerine ulaşamazsa: Çalışmaya devam et"
           }
         }
       }
@@ -634,6 +964,12 @@
             "state": "translated",
             "value": "Check limits using the last totals reported for this period."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırlar, bu dönem için bildirilen son toplamlara göre kontrol edilir."
+          }
         }
       }
     },
@@ -645,6 +981,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(amount)@ of today's amount is held for jobs that are running now. It is counted until their real cost is known."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünkü tutarın %(amount)@ kadarı süren işler için ayrıldı. Gerçek tutar belli olana kadar bu tutar harcanmış sayılır."
           }
         }
       }
@@ -658,6 +1000,12 @@
             "state": "translated",
             "value": "%(name)@ reached its daily limit of %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(limit)@ tutarındaki günlük sınırına ulaştı."
+          }
         }
       }
     },
@@ -669,6 +1017,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A Fonso reached its daily limit of %(limit)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso, %(limit)@ tutarındaki günlük sınırına ulaştı."
           }
         }
       }
@@ -682,6 +1036,12 @@
             "state": "translated",
             "value": "A project reached its daily limit of %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir proje, %(limit)@ tutarındaki günlük sınırına ulaştı."
+          }
         }
       }
     },
@@ -693,6 +1053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A sign-in reached its daily limit of %(limit)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir oturum, %(limit)@ tutarındaki günlük sınırına ulaştı."
           }
         }
       }
@@ -706,6 +1072,12 @@
             "state": "translated",
             "value": "All paid usage reached the daily limit of %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli kullanımın toplamı, %(limit)@ tutarındaki günlük sınıra ulaştı."
+          }
         }
       }
     },
@@ -717,6 +1089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ reached its monthly limit of %(limit)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(limit)@ tutarındaki aylık sınırına ulaştı."
           }
         }
       }
@@ -730,6 +1108,12 @@
             "state": "translated",
             "value": "A Fonso reached its monthly limit of %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso, %(limit)@ tutarındaki aylık sınırına ulaştı."
+          }
         }
       }
     },
@@ -741,6 +1125,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A project reached its monthly limit of %(limit)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir proje, %(limit)@ tutarındaki aylık sınırına ulaştı."
           }
         }
       }
@@ -754,6 +1144,12 @@
             "state": "translated",
             "value": "A sign-in reached its monthly limit of %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir oturum, %(limit)@ tutarındaki aylık sınırına ulaştı."
+          }
         }
       }
     },
@@ -765,6 +1161,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All paid usage reached the monthly limit of %(limit)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli kullanımın toplamı, %(limit)@ tutarındaki aylık sınıra ulaştı."
           }
         }
       }
@@ -778,6 +1180,12 @@
             "state": "translated",
             "value": "Images"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resimler"
+          }
         }
       }
     },
@@ -789,6 +1197,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This total includes the last amount reported."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu toplama, bildirilen son tutar da dahil."
           }
         }
       }
@@ -802,6 +1216,12 @@
             "state": "translated",
             "value": "%(amount)@ left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ kaldı"
+          }
         }
       }
     },
@@ -813,6 +1233,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asks you first"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce size sorar"
           }
         }
       }
@@ -826,6 +1252,12 @@
             "state": "translated",
             "value": "At its limit"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra ulaştı"
+          }
         }
       }
     },
@@ -837,6 +1269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "They are changed on a computer, not from the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kuralları telefondan değil, bilgisayardan değiştirebilirsiniz."
           }
         }
       }
@@ -850,6 +1288,12 @@
             "state": "translated",
             "value": "Ask every time (default)"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her seferinde sor (varsayılan)"
+          }
         }
       }
     },
@@ -861,6 +1305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Applies when no rule matches."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygun kural yoksa geçerli."
           }
         }
       }
@@ -886,6 +1336,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bir kural bu telefonda gösterilemiyor."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld kural bu telefonda gösterilemiyor."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -897,6 +1365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The rules for generated media can't be shown on this phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üretilen medya kuralları bu telefonda gösterilemiyor."
           }
         }
       }
@@ -910,6 +1384,12 @@
             "state": "translated",
             "value": "Music"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Müzik"
+          }
         }
       }
     },
@@ -921,6 +1401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "no limit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sınır yok"
           }
         }
       }
@@ -934,6 +1420,12 @@
             "state": "translated",
             "value": "No project"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje yok"
+          }
         }
       }
     },
@@ -945,6 +1437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No report yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz rapor yok"
           }
         }
       }
@@ -980,6 +1478,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ ücretli kullanımın fiyatı henüz belli değil, bu yüzden bugünkü tutarlar %#@calls@"
+          },
+          "substitutions": {
+            "calls": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "artabilir."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "artabilir."
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -991,6 +1517,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not synced yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz eşitlenmedi"
           }
         }
       }
@@ -1004,6 +1536,12 @@
             "state": "translated",
             "value": "of %(limit)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %(limit)@"
+          }
         }
       }
     },
@@ -1015,6 +1553,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One-off %(amount)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek seferlik %(amount)@"
           }
         }
       }
@@ -1028,6 +1572,12 @@
             "state": "translated",
             "value": "This report counts for this month but not for today."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rapor bu ayın toplamına dahil, bugünün toplamına dahil değil."
+          }
         }
       }
     },
@@ -1039,6 +1589,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This report counts for today but not for this month."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rapor bugünün toplamına dahil, bu ayın toplamına dahil değil."
           }
         }
       }
@@ -1052,6 +1608,12 @@
             "state": "translated",
             "value": "Other media"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer medya"
+          }
         }
       }
     },
@@ -1063,6 +1625,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Out of date · Last report %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güncel değil · Son rapor: %(time)@"
           }
         }
       }
@@ -1076,6 +1644,12 @@
             "state": "translated",
             "value": "Its own limits"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi sınırları var"
+          }
         }
       }
     },
@@ -1087,6 +1661,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Charged %(charged)@ · Held %(held)@ · Estimated %(estimated)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretlendirilen: %(charged)@ · Ayrılan: %(held)@ · Tahmini: %(estimated)@"
           }
         }
       }
@@ -1100,6 +1680,12 @@
             "state": "translated",
             "value": "At a limit: Ask me first"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince: Önce bana sor"
+          }
         }
       }
     },
@@ -1111,6 +1697,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "At a limit: Refuse"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince: Reddet"
           }
         }
       }
@@ -1124,6 +1716,12 @@
             "state": "translated",
             "value": "Refused"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddedildi"
+          }
         }
       }
     },
@@ -1135,6 +1733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paid work over a limit is refused. A running job pauses, and goes on when you raise the limit or the day or month ends."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırı aşan ücretli işler reddedilir. İş zaten sürüyorsa duraklar; sınırı yükselttiğinizde ya da gün veya ay bittiğinde kaldığı yerden devam eder."
           }
         }
       }
@@ -1148,6 +1752,12 @@
             "state": "translated",
             "value": "%(day)@ at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(day)@ %(time)@"
+          }
         }
       }
     },
@@ -1159,6 +1769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "today at %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bugün %(time)@"
           }
         }
       }
@@ -1172,6 +1788,12 @@
             "state": "translated",
             "value": "Reported %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son rapor: %(time)@"
+          }
         }
       }
     },
@@ -1183,6 +1805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Say how it is paid…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretlendirmeyi belirt…"
           }
         }
       }
@@ -1196,6 +1824,12 @@
             "state": "translated",
             "value": "Some Fonsos"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı Fonsolar"
+          }
         }
       }
     },
@@ -1207,6 +1841,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seslendirme"
           }
         }
       }
@@ -1220,6 +1860,12 @@
             "state": "translated",
             "value": "Its spending can't be read"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcaması okunamıyor"
+          }
         }
       }
     },
@@ -1231,6 +1877,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When %(computer)@ can't reach the others: Stop paid work"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ diğerlerine ulaşamazsa: Ücretli işleri durdur"
           }
         }
       }
@@ -1244,6 +1896,12 @@
             "state": "translated",
             "value": "Media allowances alone use the last known totals."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinen son toplamlar yalnızca medya bütçelerinde kullanılmaya devam eder."
+          }
         }
       }
     },
@@ -1255,6 +1913,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If %(computer)@ hasn't synced for 60 seconds, work covered by a regular spending limit stops until %(again)@ syncs."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ 60 saniyedir harcamaları eşitlemediyse normal harcama sınırlarına tabi işler durur. %(again)@ yeniden eşitleyene kadar bu işler bekler."
           }
         }
       }
@@ -1268,6 +1932,12 @@
             "state": "translated",
             "value": "A subscription isn't listed. Its usage limits are on the Quotas page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonelikler burada listelenmez. Kullanım sınırları Kotalar sayfasındadır."
+          }
         }
       }
     },
@@ -1279,6 +1949,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ay"
           }
         }
       }
@@ -1292,6 +1968,12 @@
             "state": "translated",
             "value": "Today"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
         }
       }
     },
@@ -1303,6 +1985,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transcription"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazıya dökme"
           }
         }
       }
@@ -1324,6 +2012,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "No limit counts %(name)@: %(calls)lld calls this month, and nobody said how it is paid."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(name)@ için harcanan tutar hiçbir sınıra dahil değil. Bu ay 1 kez kullanıldı. Nasıl ücretlendirildiği belirtilmedi."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(name)@ için harcanan tutar hiçbir sınıra dahil değil. Bu ay %(calls)lld kez kullanıldı. Nasıl ücretlendirildiği belirtilmedi."
                 }
               }
             }
@@ -1352,6 +2058,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Başka bir API anahtarının harcaması hiçbir sınıra dahil değil. Bu ay 1 kez kullanıldı. Nasıl ücretlendirildiği belirtilmedi."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Başka bir API anahtarının harcaması hiçbir sınıra dahil değil. Bu ay %(calls)lld kez kullanıldı. Nasıl ücretlendirildiği belirtilmedi."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1363,6 +2087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No limit counts these keys, because nobody said how they are paid:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl ücretlendirildiği belirtilmediği için şu anahtarların harcaması hiçbir sınıra dahil değil:"
           }
         }
       }
@@ -1376,6 +2106,12 @@
             "state": "translated",
             "value": "Can't be shown on this phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda gösterilemiyor"
+          }
         }
       }
     },
@@ -1387,6 +2123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update CortexKit on this computer and on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgisayarda ve %(computer)@ bilgisayarında CortexKit yazılımını güncelleyin."
           }
         }
       }
@@ -1400,6 +2142,12 @@
             "state": "translated",
             "value": "Uses the limit for every Fonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her Fonso için belirlenen genel sınırı kullanır"
+          }
         }
       }
     },
@@ -1408,6 +2156,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Video"
@@ -1424,6 +2178,12 @@
             "state": "translated",
             "value": "Waiting for your answer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız bekleniyor"
+          }
         }
       }
     },
@@ -1435,6 +2195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sınırlar, gerçekten para ödediğiniz kullanımlar içindir: API anahtarları, ağ geçitleri, ön ödemeli kredi, ücretli medya ve internette ücretli arama. Abonelikle yapılan kullanım $0 sayılır, çünkü planın ücreti sabittir."
           }
         }
       }
@@ -1448,6 +2214,12 @@
             "state": "translated",
             "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed. What you use beyond the plan and pay for counts."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sınırlar, gerçekten para ödediğiniz kullanımlar içindir: API anahtarları, ağ geçitleri, ön ödemeli kredi, ücretli medya ve internette ücretli arama. Abonelikle yapılan kullanım $0 sayılır, çünkü planın ücreti sabittir. Planı aşıp ayrıca ödediğiniz kullanım ise sayılır."
+          }
         }
       }
     },
@@ -1459,6 +2231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bilgisayar"
           }
         }
       }
@@ -1472,6 +2250,12 @@
             "state": "translated",
             "value": "These limits apply on %(computer)@. Totals include spending that other computers reported for the same day or month."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sınırlar %(computer)@ bilgisayarında geçerli. Diğer bilgisayarların aynı gün veya ay için bildirdiği harcamalar da toplamlara dahil."
+          }
         }
       }
     },
@@ -1483,6 +2267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "By computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayara göre"
           }
         }
       }
@@ -1496,6 +2286,12 @@
             "state": "translated",
             "value": "This phone can't read %(name)@'s spending yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon %(name)@ bilgisayarındaki harcamaları henüz okuyamıyor."
+          }
         }
       }
     },
@@ -1507,6 +2303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "At a limit, %(there)@ asks you first. %(here)@ stops paid work."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince %(there)@ önce size sorar. %(here)@ ücretli işleri durdurur."
           }
         }
       }
@@ -1520,6 +2322,12 @@
             "state": "translated",
             "value": "At a limit, that computer asks you first. %(here)@ stops paid work."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince o bilgisayar önce size sorar. %(here)@ bilgisayarı ücretli işleri durdurur."
+          }
         }
       }
     },
@@ -1531,6 +2339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limits differ on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki sınırlar farklı."
           }
         }
       }
@@ -1544,6 +2358,12 @@
             "state": "translated",
             "value": "Limits differ on another computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bilgisayardaki sınırlar farklı."
+          }
         }
       }
     },
@@ -1555,6 +2375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "At a limit, %(there)@ stops paid work. %(here)@ asks you first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince %(there)@ ücretli işleri durdurur. %(here)@ önce size sorar."
           }
         }
       }
@@ -1568,6 +2394,12 @@
             "state": "translated",
             "value": "At a limit, that computer stops paid work. %(here)@ asks you first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince o bilgisayar ücretli işleri durdurur. %(here)@ bilgisayarı önce size sorar."
+          }
         }
       }
     },
@@ -1579,6 +2411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If spending can't be checked, %(there)@ goes on. %(here)@ stops paid work."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama kontrol edilemezse %(there)@ çalışmaya devam eder. %(here)@ ücretli işleri durdurur."
           }
         }
       }
@@ -1592,6 +2430,12 @@
             "state": "translated",
             "value": "If spending can't be checked, that computer goes on. %(here)@ stops paid work."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama kontrol edilemezse o bilgisayar çalışmaya devam eder. %(here)@ bilgisayarı ücretli işleri durdurur."
+          }
         }
       }
     },
@@ -1603,6 +2447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If spending can't be checked, %(there)@ stops paid work. %(here)@ goes on."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama kontrol edilemezse %(there)@ ücretli işleri durdurur. %(here)@ çalışmaya devam eder."
           }
         }
       }
@@ -1616,6 +2466,12 @@
             "state": "translated",
             "value": "If spending can't be checked, that computer stops paid work. %(here)@ goes on."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama kontrol edilemezse o bilgisayar ücretli işleri durdurur. %(here)@ bilgisayarı çalışmaya devam eder."
+          }
         }
       }
     },
@@ -1627,6 +2483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A day on %(there)@ starts at another hour. It uses the time zone %(zone)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(there)@ bilgisayarında gün farklı bir saatte başlıyor. Kullandığı saat dilimi: %(zone)@."
           }
         }
       }
@@ -1640,6 +2502,12 @@
             "state": "translated",
             "value": "A day on that computer starts at another hour. It uses the time zone %(zone)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O bilgisayarda gün farklı bir saatte başlıyor. Kullandığı saat dilimi: %(zone)@."
+          }
         }
       }
     },
@@ -1651,6 +2519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@'s Spending Tracker isn't running right now, so this page can't show what was spent. Limits set earlier are not enforced until it runs again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bilgisayarındaki Harcama Takibi şu anda çalışmıyor, bu yüzden bu sayfa harcamaları gösteremiyor. Daha önce belirlenen sınırlar, Harcama Takibi yeniden çalışana kadar uygulanmaz."
           }
         }
       }
@@ -1664,6 +2538,12 @@
             "state": "translated",
             "value": "Fonsos"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolar"
+          }
         }
       }
     },
@@ -1675,6 +2555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Generated media"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üretilen medya"
           }
         }
       }
@@ -1688,6 +2574,12 @@
             "state": "translated",
             "value": "Media allowances count only spending on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medya bütçelerinde yalnızca %(computer)@ bilgisayarındaki harcamalar sayılır."
+          }
         }
       }
     },
@@ -1699,6 +2591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "These rules apply on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kurallar %(computer)@ bilgisayarında geçerli."
           }
         }
       }
@@ -1712,6 +2610,12 @@
             "state": "translated",
             "value": "Voice messages, dictation and calls don't count."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesajlar, dikte ve aramalar sayılmaz."
+          }
         }
       }
     },
@@ -1723,6 +2627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Media made by Fonsos counts across computers with the same rule and period."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı kuralı ve dönemi kullanan bilgisayarlarda Fonsoların medya için yaptığı harcamalar toplanır."
           }
         }
       }
@@ -1736,6 +2646,12 @@
             "state": "translated",
             "value": "No general spending limits are set on %(computer)@. Media rules are separate."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında genel bir harcama sınırı belirlenmemiş. Medya için ayrı kurallar var."
+          }
         }
       }
     },
@@ -1747,6 +2663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@'s Spending Tracker can't limit spending yet. Update CortexKit on %(again)@ to set limits."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki Harcama Takibi harcamaları henüz sınırlayamıyor. Sınır belirlemek için %(again)@ bilgisayarında CortexKit yazılımını güncelleyin."
           }
         }
       }
@@ -1760,6 +2682,12 @@
             "state": "translated",
             "value": "Overall"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam"
+          }
         }
       }
     },
@@ -1771,6 +2699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Projects"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projeler"
           }
         }
       }
@@ -1784,6 +2718,12 @@
             "state": "translated",
             "value": "Limits reached"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşılan sınırlar"
+          }
         }
       }
     },
@@ -1795,6 +2735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign-ins that charge per use"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullandıkça ücretlendirilen oturumlar"
           }
         }
       }
@@ -1808,6 +2754,12 @@
             "state": "translated",
             "value": "Budgets"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bütçeler"
+          }
         }
       }
     },
@@ -1819,6 +2771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ isn't answering, so spending can't be shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor, bu yüzden harcamalar gösterilemiyor."
           }
         }
       }
@@ -1832,6 +2790,12 @@
             "state": "translated",
             "value": "Another computer isn't answering, so spending can't be shown."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bilgisayar yanıt vermiyor, bu yüzden harcamalar gösterilemiyor."
+          }
         }
       }
     },
@@ -1843,6 +2807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No computer is answering, so spending can't be shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir bilgisayar yanıt vermiyor, bu yüzden harcamalar gösterilemiyor."
           }
         }
       }
@@ -1856,6 +2826,12 @@
             "state": "translated",
             "value": "No computer is answering, so these are the amounts as of %(time)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir bilgisayar yanıt vermiyor. Son bilinen tutarların zamanı: %(time)@."
+          }
         }
       }
     },
@@ -1867,6 +2843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ isn't answering, so these are the amounts as of %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor. Son bilinen tutarların zamanı: %(time)@."
           }
         }
       }
@@ -1880,6 +2862,12 @@
             "state": "translated",
             "value": "Another computer isn't answering, so these are the amounts as of %(time)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bilgisayar yanıt vermiyor. Son bilinen tutarların zamanı: %(time)@."
+          }
         }
       }
     },
@@ -1891,6 +2879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Days and months follow %(zone)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günler ve aylar için kullanılan saat dilimi: %(zone)@."
           }
         }
       }
@@ -1904,6 +2898,12 @@
             "state": "translated",
             "value": "Today"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
+          }
         }
       }
     },
@@ -1916,6 +2916,12 @@
             "state": "translated",
             "value": "Yesterday"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dün"
+          }
         }
       }
     },
@@ -1927,6 +2933,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open the card"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kartı aç"
           }
         }
       }

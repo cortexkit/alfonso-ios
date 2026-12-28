@@ -49,6 +49,8 @@ actor ChatListDrawer {
         /// Something is missing above or below the stretch.
         var missesAbove = false
         var missesBelow = false
+        /// Older messages are still on their way, from the computer or into it.
+        var awaitsOlder: Bool { missesAbove || state?.takesInHistory == true }
         /// Words or entries wait for their turn.
         var hasMoreToShow = false
         /// The records of the calls that are new or changed since the drawing before.

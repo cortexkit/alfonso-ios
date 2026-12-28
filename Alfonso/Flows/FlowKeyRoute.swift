@@ -47,7 +47,7 @@ struct FlowKeyRoute: Sendable {
 
     func namesVault(_ vault: String?) -> Bool {
         guard let vault, client.computerID == computerID,
-              let memberID = SecretVaultMembers.memberID(computerID: computerID) else { return false }
+              let memberID = ComputerFingerprint.vaultMember(computerID: computerID) else { return false }
         return vault == memberID
     }
 }

@@ -56,7 +56,7 @@ enum SecretFleetPresentation {
     /// `pairings` carries each pairing's key as `PairedComputer.id` does: the
     /// 32-byte X25519 static public key in hex.
     static func computerName(_ memberID: String, pairings: [(key: String, name: String?)]) -> String? {
-        for pairing in pairings where SecretVaultMembers.memberID(computerID: pairing.key) == memberID {
+        for pairing in pairings where ComputerFingerprint.vaultMember(computerID: pairing.key) == memberID {
             if let name = pairing.name, !name.isEmpty { return name }
         }
         return nil

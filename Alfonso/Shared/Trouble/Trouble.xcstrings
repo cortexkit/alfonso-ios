@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Copied"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalandı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntıları kopyala"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Open approvals"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayları aç"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Permissions"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzinler sayfasını aç"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Open the provider’s page"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcının sayfasını aç"
+          }
         }
       }
     },
@@ -70,6 +100,12 @@
             "state": "translated",
             "value": "Open sign-ins"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturumlar ve anahtarlar sayfasını aç"
+          }
         }
       }
     },
@@ -81,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }

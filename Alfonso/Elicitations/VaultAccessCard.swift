@@ -2,7 +2,6 @@ import Foundation
 
 enum VaultAccessCard {
     static let kind = "vault_access"
-    static let feature = "vault-access-approval"
 
     static func statementBytes(from card: [String: Any]) -> Data? {
         guard let body = card["vaultAccess"] as? [String: Any], Set(body.keys) == ["statement_b64url"],

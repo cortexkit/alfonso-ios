@@ -505,14 +505,32 @@ class SwiftResultTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             counts('✘ Test first() recorded an issue\n' + repaired)
 
+    def test_a_declared_known_issue_is_a_pass(self):
+        from swift_results import counts, from_xcode
+
+        # Swift Testing marks these with another sign than "✔". Seen in a full check of 27 Dec 2026.
+        log = ('━ Test first() recorded a known issue at Example.swift:7:9: Expectation failed: isReady\n'
+               '━ Test first() passed after 1 second with 1 known issue.\n✔ Test second() passed after 1 second.\n'
+               '━ Test run with 2 tests in 1 suite passed after 2 seconds with 1 known issue.\n')
+        self.assertEqual(counts(log), '2 tests in 1 suite (2 passed, 0 skipped)')
+        first = dict(name='first()', nodeIdentifier='Example/first()', nodeType='Test Case', result='Expected Failure',
+                     children=[dict(name='Expectation failed: isReady', nodeType='Failure Message')])
+        second = dict(name='second()', nodeIdentifier='Example/second()', nodeType='Test Case', result='Passed')
+        tree = dict(testNodes=[dict(nodeType='Test Plan', result='Expected Failure', children=[first, second])])
+        self.assertEqual(counts(log.replace('✔ Test sec', '✔ Test s') + from_xcode(log, tree)), '2 tests in 1 suite (2 passed, 0 skipped)')
+        with self.assertRaises(ValueError):
+            counts('✘ Test first() recorded an issue\n' + log)
+
     def test_incomplete_or_retried_runs_do_not_pass(self):
         from swift_results import counts
 
         success = "✔ Test sample() with 1 test case passed after 1 second.\n"
         summary = "✔ Test run with 1 test in 1 suite passed after 1 second.\n"
         self.assertEqual(counts(success + summary), "1 test in 1 suite (1 passed, 0 skipped)")
+        # Every test bundle that runs has a summary of its own.
+        self.assertEqual(counts((success + summary) * 2), "2 tests in 2 suites (2 passed, 0 skipped)")
         for text in ["➜ Test sample() skipped.\n" + summary, success, summary,
-                     (success + summary) * 2, success * 2 + summary,
+                     success + summary * 2, success * 2 + summary,
                      "✘ Test sample() recorded an issue\n" + success + summary]:
             with self.subTest(text=text), self.assertRaises(ValueError):
                 counts(text)

@@ -1642,7 +1642,7 @@ final class RoomsViewModel {
     /// mention against the members' registry names, the same names the
     /// desktop app writes. The name the room gives a member is not used for
     /// an agent, because some older memberships keep a stale one (such as
-    /// "SUBCONSCIOUS" for SUBC) that would reach no one. A member the fleet
+    /// "SUKIYAKI" for SUKI) that would reach no one. A member the fleet
     /// doesn't list, such as a person, goes by the name the room gives them
     /// when it is one word, since a mention ends at the first space. The
     /// reader is left out: a post never needs to wake its own author.
@@ -1935,7 +1935,7 @@ final class RoomsViewModel {
         }
     }
 
-    /// The line for a run of room events, such as "ALF, SUBC and 6 others
+    /// The line for a run of room events, such as "ALE, SUKI and 6 others
     /// joined".
     func systemLine(_ line: RoomSystemLine) -> String {
         let events = line.seqs.compactMap { seq in self.events.first { $0.seq == seq } }
@@ -2380,14 +2380,6 @@ extension RoomsViewModel {
             }
         }
         invitesOnTheirWay = waiting
-    }
-}
-
-extension EventAuthor {
-    init(kind: String, harness: String?, sessionId: String?) {
-        self.kind = kind
-        self.harness = harness
-        self.sessionId = sessionId
     }
 }
 

@@ -83,8 +83,8 @@ extension AskAsker {
             creature: agent?.creature, tint: agent?.tint ?? .neutral)
     }
 
-    /// The title naming who an approval card is for, such as "ALF asks",
-    /// "One of ALF's workers asks" or, for a card no agent owns, "Basal asks".
+    /// The title naming who an approval card is for, such as "ALE asks",
+    /// "One of ALE's workers asks" or, for a card no agent owns, "Basal asks".
     /// Nil when the card names neither an agent nor the module that raised it.
     /// `resolve` supplies the generic fallback for both the page header and bell row.
     @MainActor

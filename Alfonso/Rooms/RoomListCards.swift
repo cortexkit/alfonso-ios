@@ -25,7 +25,12 @@ final class RoomCardView: UIControl {
             syncNote = row.hubFault == nil ? nil : SharedRoomWording.notSyncing
             var parts = [meeting ? String(localized: .Rooms.roomMeeting) : String(localized: .Rooms.roomChannel)]
             let state = row.room.state.lowercased()
-            if state != "active" { parts.append(state == "canceled" ? "cancelled" : state) }
+            switch state {
+            case "active": break
+            case "adjourned": parts.append(String(localized: .Rooms.roomStateAdjourned))
+            case "cancelled", "canceled": parts.append(String(localized: .Rooms.roomStateCancelled))
+            default: parts.append(state)
+            }
             if let activity = RoomWording.lastActivity(row.lastActivityDate, now: now) { parts.append(activity) }
             subtitle = parts.joined(separator: " · ")
             counts = [(row.mentionCount, true), (row.unreadCount, false)].compactMap { amount, mentions in

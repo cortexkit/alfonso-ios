@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 import WebRTC
 import SubcFed
 
@@ -443,7 +442,7 @@ extension GeminiConnection {
         private let budget: CallPayloadBudget
         private let now: @Sendable () -> ContinuousClock.Instant
         private let continuation: AsyncStream<GeminiChannelDelivery>.Continuation
-        private let state = Mutex(State())
+        private let state = LockedValue(State())
 
         init(interactionID: String, budget: CallPayloadBudget, now: @escaping @Sendable () -> ContinuousClock.Instant,
              continuation: AsyncStream<GeminiChannelDelivery>.Continuation) {

@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 
 struct OperatorPresenceSubscription: Sendable {
     static let parameters = ["any_device": true]
@@ -23,13 +24,18 @@ struct OperatorPresenceSubscription: Sendable {
     /// already open.
     static let marksFeature = "presence-marks-v1"
 
+    /// The hello feature of a computer that sends a question's phrase beside its English text, for a watch that asks for `words`.
+    static let wordsFeature = "presence-words-v1"
+
     /// What the phone opens its watch with. The features must come from the
     /// hello of the session the watch opens on: a computer that doesn't know
-    /// `marks` takes the whole request for a plain watch, and any-device
-    /// prompts would be lost.
+    /// `marks` or `words` takes the whole request for a plain watch, and
+    /// any-device prompts would be lost.
     static func openingParameters(peerAdvertisedFeatures: Set<String>) -> [String: Bool] {
-        guard peerAdvertisedFeatures.contains(marksFeature) else { return parameters }
-        return parameters.merging(["marks": true]) { _, new in new }
+        var asked = parameters
+        if peerAdvertisedFeatures.contains(marksFeature) { asked["marks"] = true }
+        if peerAdvertisedFeatures.contains(wordsFeature) { asked["words"] = true }
+        return asked
     }
 
     let watch: any ManagementWatch
@@ -72,6 +78,8 @@ struct OperatorPresenceRequest: Decodable, Equatable, Sendable {
     let facts: ConfigConsentComputerFacts
     private let expiryText: String
     let broadcastComputerName: String?
+    /// The phrase beside `summary`, as served. It's only for showing: what is signed and compared is `summary`.
+    fileprivate(set) var phrase: Data?
     let confirmationReference: ConfirmationReference?
     var isShared: Bool { broadcastComputerName != nil }
     private var purpose: String {
@@ -131,6 +139,17 @@ struct OperatorPresenceRequest: Decodable, Equatable, Sendable {
                                                pairingID: fields.decode(String.self, forKey: .pairing))
     }
 
+    /// The question in the person's language, if the computer sent a phrase that says exactly `summary` in English.
+    /// Otherwise it's `summary`, which is English.
+    func question(on computer: String, languages: [String] = Bundle.main.preferredLocalizations) -> PermissionText {
+        let words = phrase.flatMap { phrase -> PermissionWords? in
+            guard let text = try? JSONEncoder().encode(summary) else { return nil }
+            let record = Data(#"{"text":"#.utf8) + text + Data(#","words":"#.utf8) + phrase + Data("}".utf8)
+            return PermissionWords.read(record, kind: .question, module: "callosum", computer: computer, languages: languages)
+        }
+        return words.flatMap { PermissionRecordText(words: $0).text(at: "text", filed: nil) } ?? PermissionText(summary, language: "en")
+    }
+
     var summaryMatchesHash: Bool {
         summaryHash == "sha256:" + Hex.lowercase(Data(SHA256.hash(data: Data(summary.utf8))))
     }
@@ -178,7 +197,11 @@ enum OperatorPresenceNotice: Decodable, Equatable {
     static func decode(_ bytes: Data, receivedAt: OperatorPresenceMoment = .now) throws -> Self {
         let decoder = JSONDecoder()
         decoder.userInfo[receiptKey] = receivedAt
-        return try decoder.decode(Self.self, from: bytes)
+        let notice = try decoder.decode(Self.self, from: bytes)
+        guard case .request(var request) = notice, let fields = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any],
+              let words = fields["words"] as? [String: Any] else { return notice }
+        request.phrase = try? JSONSerialization.data(withJSONObject: words)
+        return .request(request)
     }
 
     /// Only for a notice that failed decoding. An unrelated, malformed

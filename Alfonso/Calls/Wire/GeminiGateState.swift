@@ -1,4 +1,3 @@
-import Synchronization
 
 /// The synchronous veto shared by queued writes for one attempt. A separate
 /// instance can authorize cleanup without reopening a closed live gate.
@@ -9,14 +8,14 @@ final class GeminiGateState: Sendable {
         var proof: GeminiCatalogProof?
     }
 
-    private let state: Mutex<State>
+    private let state: LockedValue<State>
     private let lifetime: PushPairingLifetime
     private let now: @Sendable () -> ContinuousClock.Instant
 
     init(pairingLifetime: PushPairingLifetime, deadline: ContinuousClock.Instant,
          now: @escaping @Sendable () -> ContinuousClock.Instant = { .now }) {
         lifetime = pairingLifetime
-        state = Mutex(State(deadline: deadline))
+        state = LockedValue(State(deadline: deadline))
         self.now = now
     }
 

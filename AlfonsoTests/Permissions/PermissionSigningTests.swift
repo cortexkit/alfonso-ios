@@ -3,6 +3,7 @@ import Foundation
 import SignedKit
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// "Confirm…" and "Allow again…" from the recorded list to the recorded call, through the real client, models and library.
 @MainActor @Suite(.serialized)
@@ -146,6 +147,32 @@ struct PermissionSigningTests {
             #expect(shown.sent == "Confirmed. Waiting for Studio to apply it." && shown.signing == nil && shown.hold != nil)
             #expect(shown.canRevoke, "it can be in force on another computer")
         }
+    }
+
+    @Test func displayWordsDoNotChangeTheSignedRequest() async throws {
+        let recording = try recording("one_permission"), original = try S.page(for: recording)
+        let worded = try S.changing(original) { row in
+            row["words"] = ["subject_label": "as_written", "scope_label": ["module": "prefrontal", "code": "rooms_stuck"]]
+        }
+        var prepares: [Data] = [], publishes: [Data] = []
+        for (list, refreshed) in [(original, worded), (worded, original)] {
+            let phone = SigningPhone()
+            let signing = try await phone.press(recording, on: list)
+            try #require(signing.stage == .ready)
+            let prepare = await phone.client.calls(.permissionsPrepare)
+            try #require(prepare.count == 1)
+            prepares.append(try S.canonical(prepare[0]))
+            // The refreshed list can gain or lose display words while the signature is being confirmed.
+            try await phone.list(refreshed, refreshed)
+            await phone.client.script(.fleetRecordPublish, try S.answer(recording))
+            try await phone.say(yes: signing)
+            let sent = await phone.published()
+            try #require(sent.count == 1)
+            // The software key may make a different signature; the statements and other sent bytes must be identical.
+            publishes.append(try S.canonical(S.unsigned(sent[0])))
+        }
+        #expect(prepares[0] == prepares[1])
+        #expect(publishes[0] == publishes[1])
     }
 
     /// Without the computer's wish the names stay here.
@@ -516,7 +543,7 @@ struct PermissionSigningTests {
             #expect(!code.isEmpty && !rows.isEmpty, "\(name)")
             read += 1
         }
-        #expect(read == 6)
+        #expect(read == 7)
     }
 
     /// Another phone was faster: the first confirmation stays, and it's the same permission.

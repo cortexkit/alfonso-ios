@@ -46,9 +46,16 @@ macro_rules! transparent {
         }
     )+};
 }
-transparent!(CardText, Version, ChoicesVersion, TextId, RowsId);
+transparent!(Version, ChoicesVersion, TextId, RowsId);
+
+impl Say for str {
+    fn say(&self) -> Value {
+        self.into()
+    }
+}
 
 structs! {
+    CardText { text, at }
     Page { id, version, choices, state, place, who, request_calls_itself, filed_by, what, end, continue_until, silence,
            sections, ticks_allow, text, programs, has_lookalikes, options, only_decline, signed, line }
     Settled { how, by, at, lasting, outcome, replaced_by }
@@ -137,6 +144,11 @@ words! {
 }
 
 enums! {
+    At {
+        Self::Card(path) => "card" (path),
+        Self::Piece => "piece" (),
+        Self::AsWritten => "as_written" (),
+    }
     State {
         Self::Looking => "looking" (),
         Self::Away => "away" (),

@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// A service that couldn't read some of its own permissions, and a removal that took more with it. The `replays…`
 /// tests read Approvals' own recorded replies; the other bodies are written by hand in the same shapes.

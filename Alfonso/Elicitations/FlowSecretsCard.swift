@@ -8,9 +8,6 @@ struct FlowSecretsCardSummary {
 
 /// Reads the automation's name and deadline for the bell's row. The approval page reads the original request.
 enum FlowSecretsCard {
-    static let grantsFeature = "flow-install-grants"
-    static let entryStatementsFeature = "flow-install-entry-statements"
-    static let fleetStatementsFeature = "flow-install-fleet-statements"
 
     /// How many secrets a card may carry, as the vault's envelope limit.
     static let maximumItems = SecretModule.maximumEnvelopeItems

@@ -1,4 +1,3 @@
-import Synchronization
 import UIKit
 
 @MainActor
@@ -184,7 +183,7 @@ final class DiagnosticsConnectionLogPage: DiagnosticsLocalSnapshotPage<Diagnosti
 private final class DiagnosticsConnectionLogShareLease: Sendable {
     private let file: ConnectionReport.ShareFile
     private let onFinish: @MainActor @Sendable (Bool) -> Void
-    private let finished = Mutex(false)
+    private let finished = LockedValue(false)
 
     init(file: ConnectionReport.ShareFile, onFinish: @escaping @MainActor @Sendable (Bool) -> Void) {
         self.file = file

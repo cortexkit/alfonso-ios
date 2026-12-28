@@ -1,6 +1,13 @@
 # Testing
 
-The suite is Swift Testing, in the `AlfonsoTests` target, run on an iOS simulator. One script, `scripts/run-suite.sh`, defines what a green run is for every caller, local or CI, and it gates every landing on `main` (see [CONTRIBUTING.md](../CONTRIBUTING.md#landing-on-main)). A TestFlight release doesn't run it; the shipped commit passes it before it lands on `main` (see [Releasing](releasing.md)). This guide covers running it, the simulator pool, fixture verification, mutation checks, and what CI runs.
+The suite is Swift Testing, in one test bundle for each area (`AlfonsoTests/<Area>/`), run on an iOS simulator. One script, `scripts/run-suite.sh`, defines what a green run is for every caller, local or CI, and it gates every landing on `main` (see [CONTRIBUTING.md](../CONTRIBUTING.md#landing-on-main)). A TestFlight release doesn't run it; the shipped commit passes it before it lands on `main` (see [Releasing](releasing.md)). This guide covers running it, the simulator pool, fixture verification, mutation checks, and what CI runs.
+
+## Where a test goes
+
+- **A suite goes into the folder of its area,** such as `AlfonsoTests/ChatA/` or `AlfonsoTests/Rooms/`. Every folder is a bundle of its own, so a change to one suite compiles that area only. Two halves of one area (`ChatA`, `ChatB`) exist only to keep a bundle small; put a new suite into the smaller one.
+- **What suites of two areas need goes into `AlfonsoTestSupport/`,** a framework that every bundle links: sample readers, scripted computers, waits. A bundle can't use another bundle's files. Helpers for one area stay in its folder. A change to the shared framework compiles all bundles again.
+- **Samples and references stay in `AlfonsoTests/Fixtures/`** and are read from the source folder: `TestFolders.fixtures`, `TestFolders.tests` and `TestFolders.repository` lead there, wherever the test file lies.
+- **A filter names the suite.** `scripts/run-suite.sh RootRouterTests` and the older form `-only-testing:AlfonsoTests/RootRouterTests` both find its bundle (`scripts/test_bundles.py`).
 
 ## Prerequisites
 
@@ -59,7 +66,7 @@ To save review pictures, run `TEST_RUNNER_MOCK_RENDER_DIR=/path/to/renders scrip
 
 Hosted tests mount the actual controllers in a `UIWindow` and can supply fixture clients instead of a paired computer. `RootRouterTests` and `HostedNavigationTests` exercise the real root and sheet navigation, including which screen receives a push or back action. `SceneLifecycleTests` covers the app and scene delegates and the DEBUG fixture that opens home, every menu section, the bell, and a destination of each root route type.
 
-`AlfonsoTests/UIKitComparison.swift` compares the mounted window with the checked-in `.ax.json` references under `AlfonsoTests/Fixtures/uikit-port/`. It checks visible labels for truncation, including button titles; only text visibly cut in the original belongs in a reference's truncation exceptions. Commit the accessibility captures and their notes, not PNGs. The comparison works without a reference PNG and writes a pixel diff when a local one is present. Set `TEST_RUNNER_ALFONSO_UIKIT_PORT_REFERENCE_PNG_DIR` to the folder holding reference pictures to compare against them.
+`AlfonsoTestSupport/UIKitComparison.swift` compares the mounted window with the checked-in `.ax.json` references under `AlfonsoTests/Fixtures/uikit-port/`. It checks visible labels for truncation, including button titles; only text visibly cut in the original belongs in a reference's truncation exceptions. Commit the accessibility captures and their notes, not PNGs. The comparison works without a reference PNG and writes a pixel diff when a local one is present. Set `TEST_RUNNER_ALFONSO_UIKIT_PORT_REFERENCE_PNG_DIR` to the folder holding reference pictures to compare against them.
 
 Accessibility and pixels do not prove that controls receive touches. For changed screens, hit-test the hosted window at visible control centres (as `RootRouterTests` does for home) or verify the controls on a running fixture. For text entry, verify that typing leaves the field focused and the keyboard up. Capture overlays while visible and check their placement, and review the pictures for truncation, colour and disabled states. Exercise scroll views with enough rows to reach the bottom, so a safe-area gap cannot hide behind an empty list.
 

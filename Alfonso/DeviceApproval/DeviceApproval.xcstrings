@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Checking with your account…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmetine son durum soruluyor…"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account didn't accept this phone's sign-in. Sign in again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız bu telefonun oturumunu kabul etmedi. Yeniden oturum açın."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Your account will be deleted"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız silinecek"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approve"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayla"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "This phone can't answer this until it's added to your account again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon, hesabınıza yeniden eklenene kadar bu isteğe cevap veremez."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only approve if you asked to add this device. If you didn't, cancel the request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bu cihazı eklemeyi siz istediyseniz onaylayın. İstemediyseniz isteği iptal edin."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Couldn't check with your account. The request will show under the bell once this phone can check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızdaki istek kontrol edilemedi. Telefon isteği kontrol edebildiğinde onu zil simgesine dokunarak görebileceksiniz."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This request is no longer waiting. Nothing to do here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek artık cevap beklemiyor. Burada yapmanız gereken bir şey yok."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Calls itself %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendini %(name)@ olarak tanıtıyor"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "This phone can't answer requests until it's added to your account again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon, hesabınıza yeniden eklenene kadar istekleri cevaplayamaz."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account holds a different approval key for this phone. This phone can't approve or cancel requests until it's added to your account again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda bu telefon için farklı bir onay anahtarı kayıtlı. Telefon hesabınıza yeniden eklenene kadar istekleri onaylayamaz veya iptal edemez."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "This phone can't approve"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon onay veremiyor"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check the code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodu kontrol edin"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "CODE"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KOD"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "12-digit code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "12 haneli kod"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Asked"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstek tarihi"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel deletion"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silmeyi durdur"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "The account service refused this. The deletion isn't cancelled. Try again, or cancel it on another device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmeti isteği reddetti. Silme işlemi durdurulmadı. Yeniden deneyin veya silme işlemini başka bir cihazda durdurun."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't reach the account service. The deletion isn't cancelled. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmetine ulaşılamadı. Silme işlemi durdurulmadı. Yeniden deneyin."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Deletion cancelled."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işlemi durduruldu."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The account service refused this. Nothing was deleted. Try again later."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmeti isteği reddetti. Hiçbir şey silinmedi. Daha sonra yeniden deneyin."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Deletion starts %(time)@. Any device can cancel it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işlemi başlayacak: %(time)@. Herhangi bir cihazdan durdurabilirsiniz."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deletion starts %(time)@ at the earliest. Any device can cancel it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işleminin başlayabileceği en erken zaman: %(time)@. Herhangi bir cihazdan durdurabilirsiniz."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Couldn't reach the account service. Nothing was deleted. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmetine ulaşılamadı. Hiçbir şey silinmedi. Yeniden deneyin."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Email code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-posta kodu"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "The account service didn't answer. The deletion may be cancelled already. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmeti yanıt vermedi. Silme işlemi zaten durdurulmuş olabilir. Yeniden deneyin."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deletion starts %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işlemi başlayacak: %(time)@."
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Deletion starts %(time)@ at the earliest."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işleminin başlayabileceği en erken zaman: %(time)@."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The account service didn't answer. Your account may be waiting to be deleted. Try again, or look in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap hizmeti yanıt vermedi. Hesabınız silinmeyi bekliyor olabilir. Yeniden deneyin veya Ayarlar sayfasına bakın."
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Approving also removes %(name)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylarsanız ayrıca %(name)@ kaldırılır."
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approving also removes the computer it replaces."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylarsanız yerine geçtiği bilgisayar da kaldırılır."
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Approving also removes the device it replaces."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylarsanız yerine geçtiği cihaz da kaldırılır."
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When it joins, %(name)@ is removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaba katıldığında %(name)@ kaldırılır."
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "When it joins, the computer it replaces is removed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaba katıldığında yerine geçtiği bilgisayar kaldırılır."
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When it joins, the device it replaces is removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaba katıldığında yerine geçtiği cihaz kaldırılır."
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Your account is busy. Try again in a minute."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız şu anda meşgul. Bir dakika sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel removal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırmayı iptal et"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Cancel request"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteği iptal et"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This request changed. Check it again before you decide."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek değişti. Karar vermeden önce yeniden bakın."
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Check again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kontrol et"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone already decided this."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu isteği biri zaten karara bağladı."
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "This phone is waiting to join your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hesabınıza katılmayı bekliyor"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Two accounts are being linked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki hesap birbirine bağlanıyor"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Someone asked to link another account with yours. If it wasn't you, stop it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri, başka bir hesabı sizin hesabınıza bağlamak istedi. Bunu siz istemediyseniz durdurun."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your answer may not have reached your account. Check again to see what happened."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız hesabınıza ulaşmamış olabilir. Ne olduğunu görmek için yeniden kontrol edin."
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Your account has no room for another device. Remove one you don't use, then approve this one again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda başka bir cihaz için yer yok. Kullanmadığınız bir cihazı kaldırın, sonra bunu yeniden onaylayın."
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your answer didn't reach your account. Nothing changed. You can try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız hesabınıza ulaşmadı. Hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "Your account has this removal but hasn't finished it. Remove it again to finish."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız kaldırma isteğini aldı ama işlem bitmedi. “Şimdi kaldır” düğmesine yeniden dokunun."
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account can't take this right now. Nothing changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız bunu şu anda kabul edemiyor. Hiçbir şey değişmedi."
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "This phone isn't signed in to an account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda hiçbir hesapla oturum açılmamış."
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If you didn't ask for this, cancel it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu siz istemediyseniz iptal edin."
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "This phone can no longer answer for this account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon artık bu hesap adına cevap veremez."
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi kaldır"
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "This phone is being removed from your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hesabınızdan kaldırılıyor"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replace now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değiştir"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "This device is also asking to join your account. Answer that request first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihaz hesabınıza katılmak için de istek gönderdi. Önce o isteği cevaplayın."
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Already settled. Nothing to do here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zaten sonuçlandı. Burada yapmanız gereken bir şey yok."
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "Your account didn't accept the signature. Nothing changed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız imzayı kabul etmedi. Hiçbir şey değişmedi."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop linking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamayı durdur"
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "Request to join your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınıza katılma isteği"
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone's request to join"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu hesaba ekleme isteği"
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "Linking two accounts"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İki hesabın bağlanması"
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device removal"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın kaldırılması"
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Removing this phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun kaldırılması"
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Access token replacement"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim tokeninin değiştirilmesi"
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "This phone's access token will be replaced"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun erişim tokeni değiştirilecek"
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type the code shown on “%(name)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” cihazında görünen kodu yazın."
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "Type the code shown on the new device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni cihazda görünen kodu yazın."
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account answered in a way this version of Alfonso can't read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız, Alfonso uygulamasının bu sürümünün okuyamadığı bir yanıt verdi."
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "Approving lets it use your account and connect to your other devices."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylarsanız cihaz hesabınızı kullanabilir ve diğer cihazlarınıza bağlanabilir."
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The code doesn't match. Check the code shown on “%(name)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod eşleşmiyor. “%(name)@” cihazında görünen kodu kontrol edin."
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "The code doesn't match. Check the code shown on the new device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod eşleşmiyor. Yeni cihazda görünen kodu kontrol edin."
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is the earliest time. It may be later."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, en erken zaman. İşlem daha sonra da gerçekleşebilir."
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "We can't send email to this address."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adrese e-posta gönderemiyoruz."
+          }
         }
       }
     },
@@ -909,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The first time, this phone asks twice: once to let Alfonso approve here, once for this request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk seferde telefon kimliğinizi iki kez doğrular: önce Alfonso uygulamasına onay izni vermek, sonra bu isteği cevaplamak için."
           }
         }
       }
@@ -922,6 +1378,12 @@
             "state": "translated",
             "value": "It has joined your account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz hesabınıza katıldı."
+          }
         }
       }
     },
@@ -933,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancelled. It keeps its access."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edildi. Cihazın erişimi sürüyor."
           }
         }
       }
@@ -946,6 +1414,12 @@
             "state": "translated",
             "value": "Cancelled. Its access token stays the same."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edildi. Cihazın erişim tokeni aynı kalıyor."
+          }
         }
       }
     },
@@ -957,6 +1431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The accounts were linked."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaplar birbirine bağlandı."
           }
         }
       }
@@ -970,6 +1450,12 @@
             "state": "translated",
             "value": "Cancelled. It didn't join your account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edildi. Hesabınıza katılmadı."
+          }
         }
       }
     },
@@ -981,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removed from your account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızdan kaldırıldı."
           }
         }
       }
@@ -994,6 +1486,12 @@
             "state": "translated",
             "value": "Removed. It no longer has access."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırıldı. Cihazın artık erişimi yok."
+          }
         }
       }
     },
@@ -1005,6 +1503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its access token was replaced."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın erişim tokeni değiştirildi."
           }
         }
       }
@@ -1018,6 +1522,12 @@
             "state": "translated",
             "value": "Stopped. The accounts stay separate."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduruldu. Hesaplar ayrı kalıyor."
+          }
         }
       }
     },
@@ -1029,6 +1539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A newer request replaced this one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu isteğin yerini daha yeni bir istek aldı."
           }
         }
       }
@@ -1042,6 +1558,12 @@
             "state": "translated",
             "value": "Couldn't reach your account. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınıza ulaşılamadı. Yeniden deneyin."
+          }
         }
       }
     },
@@ -1053,6 +1575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Joins %(time)@ at the earliest, unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse kendiliğinden katılacak. En erken: %(time)@"
           }
         }
       }
@@ -1066,6 +1594,12 @@
             "state": "translated",
             "value": "Joins soon unless cancelled. It was due %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse yakında kendiliğinden katılacak. Planlanan zaman: %(time)@"
+          }
         }
       }
     },
@@ -1077,6 +1611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A computer wants to join your account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bilgisayar hesabınıza katılmak istiyor"
           }
         }
       }
@@ -1090,6 +1630,12 @@
             "state": "translated",
             "value": "A device wants to join your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir cihaz hesabınıza katılmak istiyor"
+          }
         }
       }
     },
@@ -1101,6 +1647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Joins %(time)@ unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse kendiliğinden katılacak: %(time)@"
           }
         }
       }
@@ -1114,6 +1666,12 @@
             "state": "translated",
             "value": "Something didn't match your account. Nothing was set up."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir şey hesabınızla uyuşmadı. Hiçbir şey ayarlanmadı."
+          }
         }
       }
     },
@@ -1125,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set-up may not have finished. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum tamamlanmamış olabilir. Yeniden deneyin."
           }
         }
       }
@@ -1138,6 +1702,12 @@
             "state": "translated",
             "value": "This phone couldn't make a key for approvals."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon bir onay anahtarı oluşturamadı."
+          }
         }
       }
     },
@@ -1149,6 +1719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keep it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalsın"
           }
         }
       }
@@ -1162,6 +1738,12 @@
             "state": "translated",
             "value": "The removal may not have reached your account. It hasn't been confirmed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırma isteği hesabınıza ulaşmamış olabilir. Henüz doğrulanmadı."
+          }
         }
       }
     },
@@ -1173,6 +1755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove this phone from your account?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hesabınızdan kaldırılsın mı?"
           }
         }
       }
@@ -1186,6 +1774,12 @@
             "state": "translated",
             "value": "It stops getting asks and notifications until it's added again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden eklenene kadar bu telefona soru ve bildirim gelmez."
+          }
         }
       }
     },
@@ -1197,6 +1791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove this phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu kaldır"
           }
         }
       }
@@ -1210,6 +1810,12 @@
             "state": "translated",
             "value": "Links them %(time)@ at the earliest, unless stopped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurulmazsa hesaplar bağlanacak. En erken bağlanma zamanı: %(time)@"
+          }
         }
       }
     },
@@ -1221,6 +1827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Links them soon unless stopped. It was due %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurulmazsa hesaplar yakında bağlanacak. Planlanan zaman: %(time)@"
           }
         }
       }
@@ -1234,6 +1846,12 @@
             "state": "translated",
             "value": "Links them %(time)@ unless stopped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurulmazsa hesaplar bağlanacak: %(time)@"
+          }
         }
       }
     },
@@ -1245,6 +1863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "on %(day)@ at %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(day)@ %(time)@"
           }
         }
       }
@@ -1258,6 +1882,12 @@
             "state": "translated",
             "value": "at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@"
+          }
         }
       }
     },
@@ -1269,6 +1899,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
           }
         }
       }
@@ -1282,6 +1918,12 @@
             "state": "translated",
             "value": "If you didn't ask for this, cancel the request instead."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu siz istemediyseniz devam etmek yerine isteği iptal edin."
+          }
         }
       }
     },
@@ -1294,6 +1936,12 @@
             "state": "translated",
             "value": "Platform"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşletim sistemi"
+          }
         }
       }
     },
@@ -1302,6 +1950,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@”"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "“%(name)@”"
@@ -1318,6 +1972,12 @@
             "state": "translated",
             "value": "Approve the new device"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni cihazı onaylamak için"
+          }
         }
       }
     },
@@ -1329,6 +1989,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel the device request"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın isteğini iptal etmek için"
           }
         }
       }
@@ -1342,6 +2008,12 @@
             "state": "translated",
             "value": "Cancel the device removal"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın kaldırılmasını iptal etmek için"
+          }
         }
       }
     },
@@ -1353,6 +2025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove the device now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazı şimdi kaldırmak için"
           }
         }
       }
@@ -1366,6 +2044,12 @@
             "state": "translated",
             "value": "Remove this phone from your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu hesabınızdan kaldırmak için"
+          }
         }
       }
     },
@@ -1377,6 +2061,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replace the device's access token"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın erişim tokenini değiştirmek için"
           }
         }
       }
@@ -1390,6 +2080,12 @@
             "state": "translated",
             "value": "Set up approvals on this phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu onay vermek için ayarlamak üzere"
+          }
         }
       }
     },
@@ -1401,6 +2097,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop linking the accounts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesapların bağlanmasını durdurmak için"
           }
         }
       }
@@ -1414,6 +2116,12 @@
             "state": "translated",
             "value": "This account is waiting to be deleted. No device can join it until the deletion is cancelled."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesap silinmeyi bekliyor. Silme işlemi durdurulana kadar hiçbir cihaz hesaba katılamaz."
+          }
         }
       }
     },
@@ -1425,6 +2133,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This account is no longer active."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesap artık etkin değil."
           }
         }
       }
@@ -1438,6 +2152,12 @@
             "state": "translated",
             "value": "Your account refused this. Nothing changed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek hesabınızda reddedildi. Hiçbir şey değişmedi."
+          }
         }
       }
     },
@@ -1449,6 +2169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone was removed from your account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hesabınızdan kaldırıldı."
           }
         }
       }
@@ -1462,6 +2188,12 @@
             "state": "translated",
             "value": "This request is gone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek artık yok."
+          }
         }
       }
     },
@@ -1473,6 +2205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Something changed on your account. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda bir şey değişti. Yeniden deneyin."
           }
         }
       }
@@ -1486,6 +2224,12 @@
             "state": "translated",
             "value": "The removal didn't reach your account. Nothing changed. You can try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırma isteği hesabınıza ulaşmadı. Hiçbir şey değişmedi. Yeniden deneyebilirsiniz."
+          }
         }
       }
     },
@@ -1497,6 +2241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your account has this removal but hasn't finished it. Try again to finish."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırma isteği hesabınıza ulaştı, ama henüz tamamlanmadı. Tamamlamak için yeniden deneyin."
           }
         }
       }
@@ -1510,6 +2260,12 @@
             "state": "translated",
             "value": "A computer will be removed from your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bilgisayar hesabınızdan kaldırılacak"
+          }
         }
       }
     },
@@ -1521,6 +2277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A device will be removed from your account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir cihaz hesabınızdan kaldırılacak"
           }
         }
       }
@@ -1534,6 +2296,12 @@
             "state": "translated",
             "value": "Remove it now?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi kaldırılsın mı?"
+          }
         }
       }
     },
@@ -1545,6 +2313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removes its access %(time)@ at the earliest, unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse cihazın erişimi kesilecek. En erken kesilme zamanı: %(time)@"
           }
         }
       }
@@ -1558,6 +2332,12 @@
             "state": "translated",
             "value": "Removes its access soon unless cancelled. It was due %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse cihazın erişimi yakında kesilecek. Planlanan zaman: %(time)@"
+          }
         }
       }
     },
@@ -1569,6 +2349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removes this phone's access %(time)@ at the earliest, unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse bu telefonun erişimi kesilecek. En erken kesilme zamanı: %(time)@"
           }
         }
       }
@@ -1582,6 +2368,12 @@
             "state": "translated",
             "value": "Removes this phone's access soon unless cancelled. It was due %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse bu telefonun erişimi yakında kesilecek. Planlanan zaman: %(time)@"
+          }
         }
       }
     },
@@ -1593,6 +2385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removes this phone's access %(time)@ unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse bu telefonun erişimi kesilecek: %(time)@"
           }
         }
       }
@@ -1606,6 +2404,12 @@
             "state": "translated",
             "value": "Removes its access %(time)@ unless cancelled"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse cihazın erişimi kesilecek: %(time)@"
+          }
         }
       }
     },
@@ -1617,6 +2421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removing it stops its access right away."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırırsanız erişimi hemen sona erer."
           }
         }
       }
@@ -1630,6 +2440,12 @@
             "state": "translated",
             "value": "Replace its access token now?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erişim tokeni şimdi değiştirilsin mi?"
+          }
         }
       }
     },
@@ -1641,6 +2457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replaces its access token %(time)@ at the earliest, unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse erişim tokeni değiştirilecek. En erken değişiklik zamanı: %(time)@"
           }
         }
       }
@@ -1654,6 +2476,12 @@
             "state": "translated",
             "value": "Replaces its access token soon unless cancelled. It was due %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse erişim tokeni yakında değiştirilecek. Planlanan zaman: %(time)@"
+          }
         }
       }
     },
@@ -1665,6 +2493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replaces its access token %(time)@ unless cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edilmezse erişim tokeni değiştirilecek. Değişiklik zamanı: %(time)@"
           }
         }
       }
@@ -1678,6 +2512,12 @@
             "state": "translated",
             "value": "Replacing its token makes it sign in again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tokeni değiştirirseniz cihaz yeniden oturum açmalı."
+          }
         }
       }
     },
@@ -1689,6 +2529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retype the code below for “%(name)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” için aşağıdaki kodu yazın."
           }
         }
       }
@@ -1702,6 +2548,12 @@
             "state": "translated",
             "value": "Security request"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenlik isteği"
+          }
         }
       }
     },
@@ -1713,6 +2565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign-in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum açma yöntemi"
           }
         }
       }
@@ -1726,6 +2584,12 @@
             "state": "translated",
             "value": "Email"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-posta"
+          }
         }
       }
     },
@@ -1737,6 +2601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Passkey"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçiş anahtarı"
           }
         }
       }
@@ -1750,6 +2620,12 @@
             "state": "translated",
             "value": "Not recorded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmemiş"
+          }
         }
       }
     },
@@ -1761,6 +2637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone is still waiting to be approved."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hâlâ onaylanmayı bekliyor."
           }
         }
       }
@@ -1774,6 +2656,12 @@
             "state": "translated",
             "value": "A computer's access token will be replaced"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bilgisayarın erişim tokeni değiştirilecek"
+          }
         }
       }
     },
@@ -1785,6 +2673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A device's access token will be replaced"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir cihazın erişim tokeni değiştirilecek"
           }
         }
       }
@@ -1798,6 +2692,12 @@
             "state": "translated",
             "value": "That took too long. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum açma çok uzun sürdü. Yeniden deneyin."
+          }
         }
       }
     },
@@ -1809,6 +2709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -1822,6 +2728,12 @@
             "state": "translated",
             "value": "Another device has to approve this phone. If you didn't ask for this, cancel it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu başka bir cihazın onaylaması gerekiyor. Bunu siz istemediyseniz iptal edin."
+          }
         }
       }
     },
@@ -1833,6 +2745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You approved it. It has joined your account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayladınız. Cihaz hesabınıza katıldı."
           }
         }
       }
@@ -1846,6 +2764,12 @@
             "state": "translated",
             "value": "You approved it. This computer is being added. That can take some minutes."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onayladınız. Bu bilgisayar ekleniyor. Bu birkaç dakika sürebilir."
+          }
         }
       }
     },
@@ -1857,6 +2781,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You cancelled the removal. It keeps its access."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldırmayı iptal ettiniz. Cihazın erişimi sürüyor."
           }
         }
       }
@@ -1870,6 +2800,12 @@
             "state": "translated",
             "value": "You cancelled it. Its access token stays the same."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal ettiniz. Cihazın erişim tokeni aynı kalıyor."
+          }
         }
       }
     },
@@ -1881,6 +2817,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You cancelled it. It won't join your account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal ettiniz. Hesabınıza katılmayacak."
           }
         }
       }
@@ -1894,6 +2836,12 @@
             "state": "translated",
             "value": "You removed it from your account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazı hesabınızdan kaldırdınız."
+          }
         }
       }
     },
@@ -1906,6 +2854,12 @@
             "state": "translated",
             "value": "You replaced its access token."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihazın erişim tokenini değiştirdiniz."
+          }
         }
       }
     },
@@ -1917,6 +2871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You stopped it. The accounts stay separate."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurdunuz. Hesaplar ayrı kalıyor."
           }
         }
       }

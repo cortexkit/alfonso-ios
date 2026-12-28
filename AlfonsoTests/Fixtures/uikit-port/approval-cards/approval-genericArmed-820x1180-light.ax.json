@@ -13,7 +13,7 @@
         19.5
       ]
     ],
-    "label" : "PLEX asks",
+    "label" : "PINE asks",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -67,7 +67,7 @@
         55
       ]
     ],
-    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "label" : "PINE wants to copy your github.com login from a browser on this computer",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -139,7 +139,7 @@
         14.5
       ]
     ],
-    "label" : "WHAT PLEX WILL DO",
+    "label" : "WHAT PINE WILL DO",
     "readingOrder" : 7,
     "traits" : 64
   },

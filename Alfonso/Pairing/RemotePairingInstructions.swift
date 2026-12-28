@@ -109,6 +109,6 @@ final class RemotePairingInstructions: MenuScrollPage {
     /// command itself says the names before it shows a code. Nil without a readable key.
     static func remoteCommand(computerKey: String, phone: String) -> String? {
         guard let key = HexEncoding.decode(computerKey), key.count == 32 else { return nil }
-        return "ck callosum remote-pair add \(FedManagementClient.localDiscoveryFingerprint(key)) \(phone)"
+        return "ck callosum remote-pair add \(ComputerFingerprint.of(key)) \(phone)"
     }
 }

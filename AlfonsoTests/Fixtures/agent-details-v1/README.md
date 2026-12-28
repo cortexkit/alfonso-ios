@@ -9,6 +9,7 @@ The real-handler fixture uses a fixed test clock (`1_700_000_100_000`) so curren
 
 - `runState?: {state: "running"|"waiting"|"paused", sinceMs, waitingOn?}`: what the worker is doing now. `running`: a model run is live. `waiting`: the execution is open but no run is live, for example between turns; `waitingOn` says why when core knows it: `answer` (its question to its head is unanswered) or `research` (a sidekick lookup it started is still running). `paused`: the owner or the runner paused the execution. For a runner's spending limit pause, `waitingOn` is `spend_limit` and `sinceMs` is when prefrontal first saw the pause. Draw `waiting` and `paused` as not running.
 - `spendLimit?`: the runner's shared `budget/v1` `{limit, card_id?}` detail. The limit reports `scope`, optional `id`, `period`, `limit_nanos`, `spent_nanos`, and `resets_at_ms`. `card_id` is present only while an approval card is open. See `spend-limit-with-card.json` and `spend-limit-no-card.json`. These pauses leave the execution open and do not move it to the owner-paused list.
+- `failure?`: why a failed worker failed. See the [v2 samples](../agent-details-v2/README.md).
 - `pausedTotalMs?`: the total time this execution has spent on recorded owner pauses, including a current one up to now. Subtract it from the time since start to show active time.
 
 `runState` is absent when core has no recorded run evidence, including legacy OpenCode and Pi workers without worker-turn records. Readers then retain their existing display. The state samples are `run-state-running.json`, `run-state-research.json`, `run-state-answer.json`, and `paused-work.json` (two pause episodes).
@@ -378,6 +379,11 @@ work without exposing a made-up `startedAtMs`.
   and retirement, item addition/removal, done, blocked with wait, reopened, and a
   `nextCursor`. A status post and a lane have equal timestamps.
 - `timeline-next.json`: follows that cursor to an older, pre-deploy status post.
+- `start-failed.json`: an agent whose hire was approved, but whose chat couldn't
+  start. `status` is `{state: "failed", code, text, detail?, retrying}`: show
+  `text`, which gives the reason and then what the person can do. `detail` is only
+  the reason, when it is known. `retrying` says whether Prefrontal tries the start
+  again by itself. A direct hire that failed carries the same object.
 - `refused-non-operator.json`: the same phone-like harness on a `Direct` carrier
   is refused by name before the builder reads the selected agent.
 - `refused-work-filter.json`: a cursor from a real `kinds:["mason"], limit:1`

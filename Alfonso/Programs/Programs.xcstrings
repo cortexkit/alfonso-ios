@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıldı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol ediliyor…"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Not now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for %(computer)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının yanıtı bekleniyor…"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Install"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ downloads what CortexKit adds. Only CortexKit uses it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, CortexKit için gereken ek dosyaları indirir. Bunları yalnızca CortexKit kullanır."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "%(computer)@ downloads what CortexKit adds, %(size)@ MB. Only CortexKit uses it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, CortexKit için gereken ek dosyaları (%(size)@ MB) indirir. Bunları yalnızca CortexKit kullanır."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install %(program)@ on %(computer)@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yüklensin mi?"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Install a %(program)@ that works on %(computer)@?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarına çalışan bir %(program)@ yüklensin mi?"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install an %(program)@ that works on %(computer)@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarına çalışan bir %(program)@ yüklensin mi?"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Set up your %(program)@ on %(computer)@ for CortexKit?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(program)@ kopyanızı CortexKit için ayarlayalım mı?"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ is waiting for your answer to an earlier question. Answer that first, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ önceki bir soruya cevap bekliyor. Önce o soruyu cevaplayın, sonra yeniden deneyin."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Can’t reach %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarına ulaşılamıyor"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The certificate on the connection has expired. Check the date and time of %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıda kullanılan sertifikanın süresi dolmuş. %(computer)@ bilgisayarındaki tarihi ve saati kontrol edin."
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "The connection of %(computer)@ isn’t trusted. A company network or an antivirus program may be inspecting it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının bağlantısına güvenilmiyor. Bağlantıyı bir şirket ağı veya virüsten koruma programı inceliyor olabilir."
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Something else answered in place of the download. Check the network of %(computer)@, for example for a sign-in page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme isteğine başka bir yanıt geldi. %(computer)@ bilgisayarının ağını kontrol edin: ağ bir oturum açma sayfası gösteriyor olabilir."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "The copy of %(program)@ on %(computer)@ doesn’t work"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(program)@ kopyası çalışmıyor"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CortexKit’s %(program)@ doesn’t work with CortexKit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit için yüklenen %(program)@, CortexKit ile çalışmıyor."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "CortexKit’s %(program)@ doesn’t work with CortexKit: %(reason)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit için yüklenen %(program)@, CortexKit ile çalışmıyor: %(reason)@."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ downloads a version that CortexKit has tested. Only CortexKit uses it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, CortexKit tarafından test edilmiş bir sürüm indirir. Bu kopyayı yalnızca CortexKit kullanır."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "%(computer)@ downloads a version that CortexKit has tested, %(size)@ MB. Only CortexKit uses it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, CortexKit tarafından test edilmiş bir sürüm (%(size)@ MB) indirir. Bu kopyayı yalnızca CortexKit kullanır."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@’s disk is full. Make some room, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının diski dolu. Yer açın, sonra yeniden deneyin."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "It was downloaded, but it doesn’t start on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Program indi ama %(computer)@ bilgisayarında açılmıyor."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The download didn’t finish. Check %(computer)@’s internet connection, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İndirme tamamlanmadı. %(computer)@ bilgisayarının internet bağlantısını kontrol edin, sonra yeniden deneyin."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "The copy of %(program)@ on %(computer)@ can’t be used."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(program)@ kopyası kullanılamıyor."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ didn’t answer in time on %(computer)@. Close other programs there, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında zamanında yanıt vermedi. O bilgisayardaki diğer programları kapatın ve yeniden deneyin."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "What arrived isn’t the version CortexKit tested, so it wasn’t installed. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit, inen dosyanın test edilen sürümle eşleşmediğini gördü ve yüklemedi. Yeniden deneyin."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It goes on when you close this."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfayı kapatsanız da yükleme sürer."
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "%(program)@ is in use right now. Try again in a moment."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ şu anda kullanılıyor. Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Install…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yükle…"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Install it in Alfonso on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında Alfonso ile yükleyin."
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installing %(program)@ on %(computer)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yükleniyor…"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Installing %(program)@…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ yükleniyor…"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installing %(program)@ on %(computer)@, %(amount)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yükleniyor, %(amount)@"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Installing %(program)@, %(amount)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ yükleniyor, %(amount)@"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Installing %(program)@ on %(computer)@, almost done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yükleniyor, neredeyse bitti"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Installing %(program)@, almost done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ yükleniyor, neredeyse bitti"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The copy of %(program)@ on %(computer)@ doesn’t work."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(program)@ kopyası çalışmıyor."
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Needs %(program)@, which isn’t on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ gerekiyor, ama %(computer)@ bilgisayarında yok."
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ couldn’t be installed on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yüklenemedi."
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "%(program)@ couldn’t be installed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ yüklenemedi."
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ couldn’t be set up on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında ayarlanamadı."
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "%(program)@ couldn’t be set up."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ ayarlanamadı."
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The %(program)@ named in the settings of %(computer)@ doesn’t work."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının ayarlarında belirtilen %(program)@ çalışmıyor."
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "%(program)@ is switched off on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında kapalı."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CortexKit doesn’t have its list of tested versions yet. Check %(computer)@’s internet connection, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit, test ettiği sürümlerin listesini henüz almadı. %(computer)@ bilgisayarının internet bağlantısını kontrol edin, sonra yeniden deneyin."
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "%(computer)@ didn’t answer, so %(program)@ may be installing already. Trying again doesn’t start it twice."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi, bu yüzden %(program)@ şu anda yükleniyor olabilir. Yeniden denerseniz yükleme ikinci kez başlamaz."
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ isn’t on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında yok"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "This needs a newer CortexKit. Open Updates in Alfonso on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunun için daha yeni bir CortexKit gerekiyor. %(computer)@ bilgisayarındaki Alfonso uygulamasında Güncellemeler sayfasını açın."
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ has no list of tested versions yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında henüz test edilmiş sürümlerin listesi yok."
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "There is no %(program)@ for this kind of computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tür bilgisayarlar için %(program)@ yok."
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ couldn’t be installed on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarına yüklenemedi"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Not installed. Couldn’t reach %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklenmedi. %(computer)@ bilgisayarına ulaşılamadı."
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ couldn’t be set up on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında ayarlanamadı"
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "It isn’t on %(computer)@ yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu program henüz %(computer)@ bilgisayarında yok."
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CortexKit can’t install it in this version yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki CortexKit sürümü bu programı henüz yükleyemiyor."
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Not installed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüklenmedi."
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ didn’t answer, and nothing was installed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi ve hiçbir şey yüklenmedi."
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "Chats can run in it now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık bu programla sohbet edebilirsiniz."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your Claude models can be used now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude modellerinizi artık kullanabilirsiniz."
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "Your Google models can be used now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google modellerinizi artık kullanabilirsiniz."
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your Claude subscription works only through Claude Code, Anthropic’s own program."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claude aboneliğiniz yalnızca Anthropic şirketinin kendi programı olan Claude Code ile çalışır."
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "Your Google sign-in works only through Antigravity, Google’s own program."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google oturumunuz yalnızca Google şirketinin kendi programı olan Antigravity ile çalışır."
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Some chats run only in OpenCode 2."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı sohbetler yalnızca OpenCode 2 ile çalışır."
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Some chats run only in Pi."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı sohbetler yalnızca Pi ile çalışır."
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open the settings in Alfonso on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki Alfonso uygulamasında ayarları açın."
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "CortexKit uses the Pi that you install on %(computer)@ yourself."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit, %(computer)@ bilgisayarına sizin yüklediğiniz Pi programını kullanır."
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(received)@ of %(total)@ MB"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(received)@ / %(total)@ MB"
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "The proxy of %(computer)@ doesn’t let it download this. Whoever runs that network can allow it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının kullandığı proxy bu indirmeye izin vermiyor. O ağı yöneten kişi izin verebilir."
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The proxy of %(computer)@ wants a sign-in. Add it to the proxy settings of that computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki proxy oturum açmanızı istiyor. O bilgisayarın proxy ayarlarına kullanıcı adı ve parola ekleyin."
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "The proxy of %(computer)@ doesn’t answer. Check its network or its proxy settings, then try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının kullandığı proxy yanıt vermiyor. Bilgisayarın ağını veya proxy ayarlarını kontrol edin, sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ is ready on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında hazır"
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "CortexKit can’t read its record of installed programs. Check CortexKit in Alfonso on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit, yüklü programların kaydını okuyamıyor. %(computer)@ bilgisayarındaki Alfonso uygulamasında CortexKit durumunu kontrol edin."
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarla"
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "Set up…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarla…"
+          }
         }
       }
     },
@@ -909,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Setting up %(program)@ on %(computer)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında ayarlanıyor…"
           }
         }
       }
@@ -922,6 +1378,12 @@
             "state": "translated",
             "value": "Setting up %(program)@…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ ayarlanıyor…"
+          }
         }
       }
     },
@@ -933,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Setting up %(program)@ on %(computer)@, %(amount)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında ayarlanıyor, %(amount)@"
           }
         }
       }
@@ -946,6 +1414,12 @@
             "state": "translated",
             "value": "Setting up %(program)@, %(amount)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ ayarlanıyor, %(amount)@"
+          }
         }
       }
     },
@@ -957,6 +1431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Setting up %(program)@ on %(computer)@, almost done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında ayarlanıyor, neredeyse bitti"
           }
         }
       }
@@ -970,6 +1450,12 @@
             "state": "translated",
             "value": "Setting up %(program)@, almost done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ ayarlanıyor, neredeyse bitti"
+          }
         }
       }
     },
@@ -981,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The %(program)@ named in the settings doesn’t work with CortexKit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlarda belirtilen %(program)@, CortexKit ile çalışmıyor."
           }
         }
       }
@@ -994,6 +1486,12 @@
             "state": "translated",
             "value": "The %(program)@ named in the settings doesn’t work with CortexKit: %(reason)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlarda belirtilen %(program)@, CortexKit ile çalışmıyor: %(reason)@."
+          }
         }
       }
     },
@@ -1005,6 +1503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starting…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlıyor…"
           }
         }
       }
@@ -1018,6 +1522,12 @@
             "state": "translated",
             "value": "Anthropic’s terms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic koşulları"
+          }
         }
       }
     },
@@ -1029,6 +1539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anthropic’s terms apply."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic koşulları geçerlidir."
           }
         }
       }
@@ -1042,6 +1558,12 @@
             "state": "translated",
             "value": "Google’s terms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google koşulları"
+          }
         }
       }
     },
@@ -1053,6 +1575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Google’s terms apply."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Google koşulları geçerlidir."
           }
         }
       }
@@ -1066,6 +1594,12 @@
             "state": "translated",
             "value": "Try again…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene…"
+          }
         }
       }
     },
@@ -1077,6 +1611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ is on %(computer)@, and CortexKit doesn’t use it yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında var, ama CortexKit onu henüz kullanmıyor."
           }
         }
       }
@@ -1090,6 +1630,12 @@
             "state": "translated",
             "value": "Update Pi on %(computer)@ first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce %(computer)@ bilgisayarındaki Pi programını güncelleyin."
+          }
         }
       }
     },
@@ -1101,6 +1647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında %(program)@"
           }
         }
       }
@@ -1114,6 +1666,12 @@
             "state": "translated",
             "value": "Something went wrong on %(computer)@. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında bir sorun oluştu. Yeniden deneyin."
+          }
         }
       }
     },
@@ -1125,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your %(program)@ doesn’t work with CortexKit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizin yüklediğiniz %(program)@, CortexKit ile çalışmıyor."
           }
         }
       }
@@ -1138,6 +1702,12 @@
             "state": "translated",
             "value": "Your %(program)@ doesn’t work with CortexKit: %(reason)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sizin yüklediğiniz %(program)@, CortexKit ile çalışmıyor: %(reason)@."
+          }
         }
       }
     },
@@ -1149,6 +1719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yours stays as it is."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyanız olduğu gibi kalır."
           }
         }
       }
@@ -1162,6 +1738,12 @@
             "state": "translated",
             "value": "Your %(program)@ stays as it is."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ kopyanız olduğu gibi kalır."
+          }
         }
       }
     },
@@ -1173,6 +1755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Needs %(name)@, and yours on %(computer)@ isn’t set up for CortexKit yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ gerekiyor, ama %(computer)@ bilgisayarındaki kopyanız henüz CortexKit için ayarlanmadı."
           }
         }
       }
@@ -1186,6 +1774,12 @@
             "state": "translated",
             "value": "Switch it on in Alfonso on %(computer)@, in the settings under Third-Party Harnesses."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Programı %(computer)@ bilgisayarındaki Alfonso ayarlarında, “Üçüncü Taraf Ajan Programları” bölümünden açın."
+          }
         }
       }
     },
@@ -1198,6 +1792,12 @@
             "state": "translated",
             "value": "%(program)@ is switched off on %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında kapalı"
+          }
         }
       }
     },
@@ -1206,6 +1806,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ MB"
@@ -1222,6 +1828,12 @@
             "state": "translated",
             "value": "Try again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
         }
       }
     },
@@ -1233,6 +1845,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }

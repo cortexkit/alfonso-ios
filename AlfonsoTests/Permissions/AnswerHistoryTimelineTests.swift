@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// Several computers' histories in one list. What stands in it never moves.
 struct AnswerHistoryTimelineTests {

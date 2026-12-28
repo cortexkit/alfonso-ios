@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "If it already arrived, sending it again gives the Fonso two copies."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj zaten ulaştıysa yeniden gönderdiğinizde Fonso mesajı ikinci kez alır."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@'s chat doesn't take photos or files."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ ile sohbete fotoğraf veya dosya eklenemiyor."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "%(computer)@ doesn't let this phone send photos or files."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu telefonun fotoğraf veya dosya göndermesine izin vermiyor."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer doesn't let this phone send photos or files."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu telefonun fotoğraf veya dosya göndermesine izin vermiyor."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "%(computer)@ can't tell yet whether %(name)@'s chat takes photos or files."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, %(name)@ ile sohbete fotoğraf veya dosya eklenip eklenemeyeceğini henüz bilmiyor."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer can't tell yet whether %(name)@'s chat takes photos or files."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, %(name)@ ile sohbete fotoğraf veya dosya eklenip eklenemeyeceğini henüz bilmiyor."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "A photo or file couldn't be kept. Attach it again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir fotoğraf veya dosya saklanamadı. Yeniden ekleyin."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't send from this phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefondan gönderilemiyor"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Checking latest messages"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni mesajlar kontrol ediliyor"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Delete"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Messages between you and %(name)@ appear here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ ile birbirinize gönderdiğiniz mesajlar burada görünür."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "One entry couldn't be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kayıt okunamadı."
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "%(file)@ could not be read."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(file)@ okunamadı."
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attachment could not be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek okunamadı."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Hold to stop"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurmak için basılı tutun"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Image attachment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekteki resim"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Image attachment, loading"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekteki resim okunuyor"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Image attachment %(number)lld of %(count)lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekteki resim %(number)lld, toplam %(count)lld"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Image attachment %(number)lld of %(count)lld, loading"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekteki resim %(number)lld, toplam %(count)lld, okunuyor"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Jump to newest message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni mesaja git"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Showing the last messages saved on this device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazda saklanan son mesajlar gösteriliyor."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading older messages"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki mesajlar okunuyor"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Opens full screen"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam ekran açar"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your message can go now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajınız artık gönderilebilir."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Your message stays here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajınız burada kalır."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading the models this Fonso can use…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsonun kullanabileceği modeller okunuyor…"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Couldn't read the models this Fonso can use. Open the list again to retry."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsonun kullanabileceği modeller okunamadı. Denemek için listeyi yeniden açın."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This chat can't be read from the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbet telefondan okunamıyor."
           }
         }
       }
@@ -382,6 +562,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bir bölüm okunamadı."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bölüm okunamadı."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -393,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "That image is too large to send, even after resizing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu resim, küçültüldükten sonra bile gönderilemeyecek kadar büyük."
           }
         }
       }
@@ -406,6 +610,12 @@
             "state": "translated",
             "value": "That photo could not finish preparing. Remove it and choose it again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğrafın hazırlanması tamamlanamadı. Fotoğrafı kaldırıp yeniden seçin."
+          }
         }
       }
     },
@@ -417,6 +627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "That photo could not be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu fotoğraf okunamadı."
           }
         }
       }
@@ -430,6 +646,12 @@
             "state": "translated",
             "value": "Shows the provider's message"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcının mesajını gösterir"
+          }
         }
       }
     },
@@ -441,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove from this device"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu cihazdan kaldır"
           }
         }
       }
@@ -454,6 +682,12 @@
             "state": "translated",
             "value": "dropped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bağlamdan çıktı"
+          }
         }
       }
     },
@@ -465,6 +699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "dropped · %(size)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bağlamdan çıktı · %(size)@"
           }
         }
       }
@@ -478,6 +718,12 @@
             "state": "translated",
             "value": "dropped · %(count)@ tok"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bağlamdan çıktı · %(count)@ tkn"
+          }
         }
       }
     },
@@ -489,6 +735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbette ara"
           }
         }
       }
@@ -502,6 +754,12 @@
             "state": "translated",
             "value": "%(computer)@ is not set up to receive messages from this device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu cihazdan mesaj alacak şekilde ayarlanmamış."
+          }
         }
       }
     },
@@ -513,6 +771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer is not set up to receive messages from this device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu cihazdan mesaj alacak şekilde ayarlanmamış."
           }
         }
       }
@@ -526,6 +790,12 @@
             "state": "translated",
             "value": "Sent %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderildi: %(time)@"
+          }
         }
       }
     },
@@ -537,6 +807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sent a file"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir dosya gönderdiniz"
           }
         }
       }
@@ -550,6 +826,12 @@
             "state": "translated",
             "value": "Nothing to show in the Simple view yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basit görünümde henüz gösterilecek bir şey yok"
+          }
         }
       }
     },
@@ -561,6 +843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Switch to Full to see everything %(name)@ did."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonsonun yaptığı her şeyi görmek için Tam görünüme geçin."
           }
         }
       }
@@ -574,6 +862,12 @@
             "state": "translated",
             "value": "Its chat didn't start"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet başlatılamadı"
+          }
         }
       }
     },
@@ -585,6 +879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It waits for a permission"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir izin bekliyor"
           }
         }
       }
@@ -598,6 +898,12 @@
             "state": "translated",
             "value": "Its chat is starting"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet başlatılıyor"
+          }
         }
       }
     },
@@ -609,6 +915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
           }
         }
       }
@@ -622,6 +934,12 @@
             "state": "translated",
             "value": "Stop the reply?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt durdurulsun mu?"
+          }
         }
       }
     },
@@ -633,6 +951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't take the message back. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj geri alınamadı. Yeniden deneyin."
           }
         }
       }
@@ -646,6 +970,12 @@
             "state": "translated",
             "value": "Thinking"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşünceleri"
+          }
         }
       }
     },
@@ -657,6 +987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Conversation unavailable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet görüntülenemiyor"
           }
         }
       }
@@ -670,6 +1006,12 @@
             "state": "translated",
             "value": "Shows the message about the wait"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcının beklemeyle ilgili mesajını gösterir"
+          }
         }
       }
     },
@@ -678,6 +1020,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Video"
@@ -694,6 +1042,12 @@
             "state": "translated",
             "value": "Audio"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses"
+          }
         }
       }
     },
@@ -705,6 +1059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf"
           }
         }
       }
@@ -718,6 +1078,12 @@
             "state": "translated",
             "value": "File"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya"
+          }
         }
       }
     },
@@ -729,6 +1095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden gönder"
           }
         }
       }
@@ -742,6 +1114,12 @@
             "state": "translated",
             "value": "The copy of %(program)@ on %(computer)@ doesn't work."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, %(computer)@ bilgisayarında çalışmıyor."
+          }
         }
       }
     },
@@ -753,6 +1131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The copy of %(program)@ on the computer doesn't work."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ bilgisayarda çalışmıyor."
           }
         }
       }
@@ -766,6 +1150,12 @@
             "state": "translated",
             "value": "This chat needs %(program)@, and %(computer)@ doesn't have it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbet için %(program)@ gerekiyor, ama %(computer)@ bilgisayarında yok."
+          }
         }
       }
     },
@@ -777,6 +1167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This chat needs %(program)@, and the computer doesn't have it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbet için %(program)@ gerekiyor, ama bilgisayarda yok."
           }
         }
       }
@@ -790,6 +1186,12 @@
             "state": "translated",
             "value": "%(program)@ is ready"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ hazır"
+          }
         }
       }
     },
@@ -801,6 +1203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This chat needs %(program)@, and yours on %(computer)@ isn't set up for CortexKit yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbet için %(program)@ gerekiyor, ama %(computer)@ bilgisayarındaki kopyanız henüz CortexKit için ayarlanmadı."
           }
         }
       }
@@ -814,6 +1222,12 @@
             "state": "translated",
             "value": "This chat needs %(program)@, and yours on the computer isn't set up for CortexKit yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbet için %(program)@ gerekiyor, ama bilgisayardaki kopyanız henüz CortexKit için ayarlanmadı."
+          }
         }
       }
     },
@@ -825,6 +1239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ isn't set up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ ayarlanmamış"
           }
         }
       }
@@ -838,6 +1258,12 @@
             "state": "translated",
             "value": "Show progress"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerlemeyi göster"
+          }
         }
       }
     },
@@ -849,6 +1275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
           }
         }
       }
@@ -862,6 +1294,12 @@
             "state": "translated",
             "value": "No messages yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz mesaj yok"
+          }
         }
       }
     },
@@ -873,6 +1311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi dene"
           }
         }
       }
@@ -886,6 +1330,12 @@
             "state": "translated",
             "value": "Message %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj yaz: %(name)@"
+          }
         }
       }
     },
@@ -898,6 +1348,12 @@
             "state": "translated",
             "value": "Message"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj"
+          }
         }
       }
     },
@@ -909,6 +1365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quote"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alıntıla"
           }
         }
       }

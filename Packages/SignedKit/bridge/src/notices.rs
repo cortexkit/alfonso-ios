@@ -17,7 +17,7 @@ use crate::{
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Asked {
-    /// `title`, `body` and `words` as they came.
+    /// `title`, `body`, `resolution` and `words` as they came.
     notice: Value,
     /// The id of the part of CortexKit that wrote it.
     module: String,
@@ -29,7 +29,7 @@ struct Asked {
 }
 
 /// Null for somebody's own words, which stay as they were filed.
-fn paragraphs(text: &Text) -> Value {
+pub(crate) fn paragraphs(text: &Text) -> Value {
     match text {
         Text::AsWritten => Value::Null,
         Text::Ours(paragraphs) => paragraphs.iter().map(|each| each.lines.say()).collect(),
@@ -52,6 +52,7 @@ fn read(request: &[u8]) -> Value {
             "language": words.language.tag(),
             "title": paragraphs(words.title()),
             "body": words.body().map_or(Value::Null, paragraphs),
+            "resolution": words.resolution().map_or(Value::Null, paragraphs),
         })
     });
     json!({"ok": {"words": words}})
@@ -59,9 +60,9 @@ fn read(request: &[u8]) -> Value {
 
 /// Says a notice of the bell in the app's language.
 ///
-/// `request` is `{notice: {title, body, words}, module, computer: {name, id}, languages, names}`, with `names` as in [`rules_causes`]. The reply is
-/// `{words}`, which is null when the notice should stay as it was filed, and else `{language, title, body}`. Both texts are lists of paragraphs, and a
-/// paragraph is a list of lines, each a sentence as in [`rules_causes`]. A text that is null stands as it was filed.
+/// `request` is `{notice: {title, body, resolution, words}, module, computer: {name, id}, languages, names}`, with `names` as in [`rules_causes`]. The reply is
+/// `{words}`, which is null when the notice should stay as it was filed, and else `{language, title, body, resolution}`. The three texts are lists of
+/// paragraphs, and a paragraph is a list of lines, each a sentence as in [`rules_causes`]. A text that is null stands as it was filed.
 ///
 /// [`rules_causes`]: crate::causes::rules_causes
 ///
@@ -171,6 +172,33 @@ mod tests {
         // One that can't be read costs the words of the whole notice, never the notice.
         question["words"]["title"]["values"] = json!({});
         assert_eq!(asked(question, "en"), json!({"ok": {"words": null}}));
+    }
+
+    #[test]
+    fn a_notice_that_is_over_says_how_in_the_language_of_the_app() {
+        let recorded = include_str!("../../../../AlfonsoTests/Fixtures/notice-words-v1/rooms.json");
+        fn resolved(from: &Value) -> Vec<Value> {
+            match from {
+                Value::Object(members)
+                    if members
+                        .get("words")
+                        .is_some_and(|words| words.get("resolution").is_some()) =>
+                {
+                    vec![from.clone()]
+                }
+                Value::Object(members) => members.values().flat_map(resolved).collect(),
+                Value::Array(all) => all.iter().flat_map(resolved).collect(),
+                _ => vec![],
+            }
+        }
+        let over = resolved(&serde_json::from_str(recorded).unwrap());
+        assert!(!over.is_empty());
+        for notice in over {
+            let filed = notice["resolution"].as_str().unwrap().to_owned();
+            let words = asked(notice, "tr")["ok"]["words"].clone();
+            let says = text(&words["resolution"]);
+            assert!(!says.is_empty() && says != filed, "{filed}: {says}");
+        }
     }
 
     #[test]

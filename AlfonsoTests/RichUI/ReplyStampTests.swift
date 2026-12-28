@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// The stamp on a stored assistant message: `richUi` with a dialect and a
 /// catalog digest, with the row's own `network` beside it. Occipital serves
@@ -136,7 +137,7 @@ struct ReplyStampTests {
     @Test func debugToggleIsCompiledOutOfRelease() throws {
         let root = EngineFixtures.repository
         let settings = try String(
-            contentsOf: root.appendingPathComponent("AlfonsoTests/SettingsPortReferenceTests.swift"),
+            contentsOf: root.appendingPathComponent("AlfonsoTests/Pages/SettingsPortReferenceTests.swift"),
             encoding: .utf8)
         let toggle = try #require(settings.range(of: "toggle(\"Treat unstamped replies as rich\""))
         let debugStart = settings[..<toggle.lowerBound].range(of: "#if DEBUG", options: .backwards)
@@ -148,7 +149,7 @@ struct ReplyStampTests {
             #expect(!between.contains("#endif"), "the toggle sits after its gate closed")
         }
         for path in ["Alfonso/Fed/ConnectionSettingsView.swift", "Alfonso/Settings/ExperimentsPage.swift"] {
-            let page = try UserFacingCopyTests.sourceWithCatalogCopy(at: root.appendingPathComponent(path))
+            let page = try UserFacingCopyTestsHelpers.sourceWithCatalogCopy(at: root.appendingPathComponent(path))
             #expect(!page.contains("Treat unstamped replies as rich"))
         }
         let flag = try String(

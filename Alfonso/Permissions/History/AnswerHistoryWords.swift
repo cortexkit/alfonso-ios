@@ -11,6 +11,8 @@ struct AnswerHistoryNames: Hashable, Sendable {
     var ownFingerprint: String?
     /// What this phone or tablet is called: the system's own word for it.
     var ownKind = ""
+    /// Labels for computers named by machine ID inside the stored words.
+    var computersByMachineID: [String: String] = [:]
 
     /// Nil for a computer without a name, which the sentences call "the computer".
     func computer(_ id: String) -> String? { computers[id] }
@@ -54,21 +56,21 @@ enum AnswerHistoryWords {
         var title: String { name ?? String(localized: .Permissions.aFonsoFirst) }
     }
 
-    static func fonso(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames) -> Fonso? {
+    static func fonso(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames, subjectLabel: String? = nil) -> Fonso? {
         guard let subject = entry.subject, !subject.quickSession, !subject.federated, let id = subject.fonsoID else { return nil }
         // For a tool's request the computer keeps the id where the name belongs.
         let label = subject.label.flatMap { [subject.agentID, subject.headAgentID].contains($0) ? nil : $0 }
-        return (names.agents[id] ?? label).map(Fonso.named) ?? .unnamed
+        return (names.agents[id] ?? subjectLabel ?? label).map(Fonso.named) ?? .unnamed
     }
 
     /// Who asked, and for whom when that's somebody else: "Cedar",
     /// "Cedar’s worker “Repair the import”" or "Credential Vault, for Cedar and Marble".
-    static func asker(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames, locale: Locale = .current) -> String? {
+    static func asker(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames, locale: Locale = .current, subjectLabel: String? = nil) -> String? {
         if entry.kind == "history_deleted" { return nil }
         // Neither a quick session nor a Fonso on another computer is one of our Fonsos;
         // its own served label names it.
-        if let subject = entry.subject, subject.quickSession || subject.federated { return subject.label }
-        let asker = whoAsked(entry, names: names)
+        if let subject = entry.subject, subject.quickSession || subject.federated { return subjectLabel ?? subject.label }
+        let asker = whoAsked(entry, names: names, subjectLabel: subjectLabel)
         guard !entry.about.isEmpty else { return asker }
         // A list for all Fonsos can have forty.
         let shown = entry.about.count > 3 ? 2 : entry.about.count
@@ -78,9 +80,9 @@ enum AnswerHistoryWords {
         return asker.map { String(localized: .Permissions.answersAskedFor(asker: $0, fonsos: whom)) } ?? String(localized: .Permissions.answersFor(fonsos: whom))
     }
 
-    private static func whoAsked(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames) -> String? {
+    private static func whoAsked(_ entry: AnswerHistoryEntry, names: AnswerHistoryNames, subjectLabel: String?) -> String? {
         guard let subject = entry.subject else { return nil }
-        guard let asker = fonso(entry, names: names) else { return subject.label }
+        guard let asker = fonso(entry, names: names, subjectLabel: subjectLabel) else { return subjectLabel ?? subject.label }
         guard subject.viaWorker else { return asker.title }
         return subject.workerTitle.map { String(localized: .Permissions.answersAskerWorkerTitled(fonso: asker.name, title: $0)) }
             ?? String(localized: .Permissions.answersAskerWorker(fonso: asker.name))

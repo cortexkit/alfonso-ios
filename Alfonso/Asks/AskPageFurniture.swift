@@ -362,8 +362,8 @@ final class AskPageButton: UIControl {
     }
 
     static func section(_ text: String) -> UILabel {
-        let label = Self.text(text.uppercased(), AskPageFonts.section, Palette.inkSoft)
-        label.attributedText = NSAttributedString(string: text.uppercased(), attributes: [.kern: 1.1])
+        let label = Self.text(text.inCapitals, AskPageFonts.section, Palette.inkSoft)
+        label.attributedText = NSAttributedString(string: text.inCapitals, attributes: [.kern: 1.1])
         return label
     }
 

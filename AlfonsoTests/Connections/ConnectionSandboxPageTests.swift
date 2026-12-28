@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 @MainActor @Suite(.serialized)
 struct ConnectionSandboxPageTests {
@@ -57,7 +58,7 @@ struct ConnectionSandboxPageTests {
 
     @Test(arguments: Recorded.allCases)
     func recordedSandboxStatesReadInOrderBetweenStateAndSettings(_ sample: Recorded) async throws {
-        let body = try ConnectionSandboxTests.sample(sample.file)
+        let body = try ConnectionSandboxTestsHelpers.sample(sample.file)
         let computer = SandboxComputer("Studio", reply: sample == .callerRefused ? .refusal(body) : .body(body),
                                        server: sample.server, state: "disabled")
         let model = makeModel(for: [computer])
@@ -75,7 +76,7 @@ struct ConnectionSandboxPageTests {
     }
 
     @Test func failedRefreshKeepsFactsWhileWaitingThenReplacesThemAndCanRetry() async throws {
-        let body = try ConnectionSandboxTests.sample("list.json")
+        let body = try ConnectionSandboxTestsHelpers.sample("list.json")
         let computer = SandboxComputer("Studio", reply: .body(body), offersWatch: true)
         let model = makeModel(for: [computer])
         let page = makePage(for: computer, in: model)
@@ -195,7 +196,7 @@ struct ConnectionSandboxPageTests {
     /// isn't told that it moved.
     @Test(arguments: [true, false])
     func aPageThatWasCoveredStopsItsWatchWhenItLeaves(drawsTheCover: Bool) async throws {
-        let studio = SandboxComputer("Studio", reply: .body(try ConnectionSandboxTests.sample("list.json")), offersWatch: true)
+        let studio = SandboxComputer("Studio", reply: .body(try ConnectionSandboxTestsHelpers.sample("list.json")), offersWatch: true)
         let model = makeModel(for: [studio])
         let navigation = UINavigationController(rootViewController: UIViewController())
         let host = try ConnectionsPageHost(navigation)
@@ -214,9 +215,9 @@ struct ConnectionSandboxPageTests {
     }
 
     @Test func poppingThePageStopsItsWatchAndDropsALateReplyForThePreviousSelection() async throws {
-        let notice = try ConnectionSandboxTests.sample("watch-notice.json")
-        let studio = SandboxComputer("Studio", reply: .body(try ConnectionSandboxTests.sample("list.json")), offersWatch: true)
-        let office = SandboxComputer("Office", reply: .body(try ConnectionSandboxTests.sample("list-windows.json")),
+        let notice = try ConnectionSandboxTestsHelpers.sample("watch-notice.json")
+        let studio = SandboxComputer("Studio", reply: .body(try ConnectionSandboxTestsHelpers.sample("list.json")), offersWatch: true)
+        let office = SandboxComputer("Office", reply: .body(try ConnectionSandboxTestsHelpers.sample("list-windows.json")),
                                      server: "issue-tracker")
         let model = makeModel(for: [studio, office])
         let navigation = UINavigationController(rootViewController: UIViewController())

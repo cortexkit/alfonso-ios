@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// The views of an agent's history on its details page. The flows that reach an agent are on the Flows tab
 /// of the page that shows what it is made of.
@@ -242,7 +243,33 @@ enum AgentHistoryPresentation {
 
     /// "running" reads "Running"; a status prefrontal adds later reads the same way.
     static func status(_ status: String) -> String {
-        status == "paused" ? String(localized: .Home.detailsPaused) : sentenceCase(status)
+        switch status {
+        case "running": String(localized: .Home.detailsRunning)
+        case "paused": String(localized: .Home.detailsPaused)
+        case "error", "errored": String(localized: .Home.workIsError)
+        case "cancelled", "canceled": String(localized: .Home.workIsCancelled)
+        case "interrupt", "interrupted": String(localized: .Home.workIsInterrupted)
+        case "done": String(localized: .Home.workIsDone)
+        case "completed": String(localized: .Home.workIsCompleted)
+        case "finished": String(localized: .Home.workIsFinished)
+        case "settled": String(localized: .Home.workIsSettled)
+        case "answered": String(localized: .Home.workIsAnswered)
+        case "delivered": String(localized: .Home.workIsDelivered)
+        case "accepted": String(localized: .Home.workIsAccepted)
+        case "merged": String(localized: .Home.workIsMerged)
+        case "failed": String(localized: .Home.workIsFailed)
+        case "rejected": String(localized: .Home.workIsRejected)
+        case "discarded": String(localized: .Home.workIsDiscarded)
+        case "stopped": String(localized: .Home.workIsStopped)
+        case "expired": String(localized: .Home.workIsExpired)
+        case "abandoned": String(localized: .Home.workIsAbandoned)
+        case "superseded": String(localized: .Home.workIsSuperseded)
+        case "pending": String(localized: .Home.workIsPending)
+        case "queued": String(localized: .Home.workIsQueued)
+        case "starting": String(localized: .Home.workIsStarting)
+        case "open": String(localized: .Home.workIsOpen)
+        default: sentenceCase(status)
+        }
     }
 
     static func pausedLine(_ entry: AgentWorkEntry, now: Date) -> String {
@@ -259,6 +286,14 @@ enum AgentHistoryPresentation {
         return reason
     }
 
+    /// Why it failed, for its card. Words that the app doesn't know leave the computer's own sentence.
+    static func failure(of entry: AgentWorkEntry, on computer: String?) -> TroubleNote? {
+        guard tone(of: entry) == .failed || entry.status.hasPrefix("interrupt"), entry.failure != nil || entry.causes != nil else { return nil }
+        let note = TroubleNote(entry.failure ?? "", entry.causes.map { .init(causes: $0, module: "prefrontal", computer: computer) })
+        guard let said = entry.failure, !said.isEmpty else { return note.trouble() == nil ? nil : note }
+        return note.trouble()?.first.isKnown == true ? note : TroubleNote(said)
+    }
+
     /// The state a work card names: open work whose run is paused reads
     /// Paused, not Running.
     static func status(of entry: AgentWorkEntry) -> String {
@@ -273,7 +308,14 @@ enum AgentHistoryPresentation {
     }
 
     /// "answered" reads "Answered", and so on.
-    static func outcome(_ outcome: String) -> String { sentenceCase(outcome) }
+    static func outcome(_ outcome: String) -> String {
+        switch outcome {
+        case "answered": String(localized: .Home.askWasAnswered)
+        case "dismissed": String(localized: .Home.askWasDismissed)
+        case "expired": String(localized: .Home.askWasExpired)
+        default: sentenceCase(outcome)
+        }
+    }
 
     static func outcomeSymbol(_ outcome: String) -> String {
         switch outcome {
@@ -323,7 +365,7 @@ enum AgentHistoryPresentation {
     }
 
     /// What happened to an item, as the first part of its line: "Done",
-    /// "Started", "Waiting on ALF", "Reopened", "Added" or "Removed". A done
+    /// "Started", "Waiting on ALE", "Reopened", "Added" or "Removed". A done
     /// item that moves to any other state reads "Reopened", whatever it moved
     /// to; a blocked item whose wait changed reads as its new wait.
     static func itemChange(_ item: AgentTimelineEntry.Item) -> String {

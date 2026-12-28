@@ -22,6 +22,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld gün önce"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld gün önce"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -33,6 +51,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(n)lld hr ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(n)lld sa önce"
           }
         }
       }
@@ -46,6 +70,12 @@
             "state": "translated",
             "value": "%(minutes)lld min ago"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk önce"
+          }
         }
       }
     },
@@ -57,6 +87,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Just now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Az önce"
           }
         }
       }
@@ -70,6 +106,12 @@
             "state": "translated",
             "value": "All"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü"
+          }
         }
       }
     },
@@ -81,6 +123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approvals"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylar"
           }
         }
       }
@@ -94,6 +142,12 @@
             "state": "translated",
             "value": "Asks"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorular"
+          }
         }
       }
     },
@@ -105,6 +159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
           }
         }
       }
@@ -118,6 +178,12 @@
             "state": "translated",
             "value": "For a day"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir günlüğüne"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until I turn it off"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ben duyuruları yeniden açana kadar"
           }
         }
       }
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "For a week"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir haftalığına"
+          }
         }
       }
     },
@@ -153,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attachment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek"
           }
         }
       }
@@ -166,6 +250,12 @@
             "state": "translated",
             "value": "The computer hasn’t confirmed the change. The notices have been refreshed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar değişikliği henüz doğrulamadı. Duyurular yenilendi."
+          }
         }
       }
     },
@@ -177,6 +267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(title)@ couldn't be opened. It may have moved, or the computer isn't answering."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ açılamadı. Dosya taşınmış olabilir ya da bilgisayar yanıt vermiyordur."
           }
         }
       }
@@ -190,6 +286,12 @@
             "state": "translated",
             "value": "The attachment couldn't be opened. It may have moved, or the computer isn't answering."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek açılamadı. Dosya taşınmış olabilir ya da bilgisayar yanıt vermiyordur."
+          }
         }
       }
     },
@@ -201,6 +303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(title)@ couldn't be opened."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ açılamadı."
           }
         }
       }
@@ -214,6 +322,12 @@
             "state": "translated",
             "value": "The attachment couldn't be opened."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ek açılamadı."
+          }
         }
       }
     },
@@ -225,6 +339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open notice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyuruyu aç"
           }
         }
       }
@@ -238,6 +358,12 @@
             "state": "translated",
             "value": "Notices about %(label)@ from %(sender)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(label)@ konulu duyurular, gönderen: %(sender)@"
+          }
         }
       }
     },
@@ -249,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "All notices from %(sender)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sender)@ kaynaklı tüm duyurular"
           }
         }
       }
@@ -262,6 +394,12 @@
             "state": "translated",
             "value": "Created %(created)@ · Updated %(updated)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluşturuldu: %(created)@ · Güncellendi: %(updated)@"
+          }
         }
       }
     },
@@ -273,6 +411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismiss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -286,6 +430,12 @@
             "state": "translated",
             "value": "This notice is no longer available."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu duyuru artık yok."
+          }
         }
       }
     },
@@ -297,6 +447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unread"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunmamış"
           }
         }
       }
@@ -310,6 +466,12 @@
             "state": "translated",
             "value": "Urgent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acil"
+          }
         }
       }
     },
@@ -321,6 +483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "From %(sender)@ about %(label)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderen: %(sender)@, konu: %(label)@"
           }
         }
       }
@@ -334,6 +502,12 @@
             "state": "translated",
             "value": "Mute"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessize al"
+          }
         }
       }
     },
@@ -345,6 +519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mute notices like this"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunun gibi duyuruları sessize al"
           }
         }
       }
@@ -358,6 +538,12 @@
             "state": "translated",
             "value": "Mute notices?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular sessize alınsın mı?"
+          }
         }
       }
     },
@@ -369,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "These notices can’t be muted with that choice."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu duyurular bu seçenekle sessize alınamıyor."
           }
         }
       }
@@ -382,6 +574,12 @@
             "state": "translated",
             "value": "Couldn't read notices from %(name)@. Trying again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular %(name)@ bilgisayarından okunamadı. Yeniden deneniyor."
+          }
         }
       }
     },
@@ -393,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read notices from the computer. Trying again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular bilgisayardan okunamadı. Yeniden deneniyor."
           }
         }
       }
@@ -406,6 +610,12 @@
             "state": "translated",
             "value": "✓ Resolved"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ Çözüldü"
+          }
         }
       }
     },
@@ -417,6 +627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "✓ Resolved · %(resolution)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "✓ Çözüldü · %(resolution)@"
           }
         }
       }
@@ -430,6 +646,12 @@
             "state": "translated",
             "value": "Some notices from %(sender)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sender)@ kaynaklı bazı duyurular"
+          }
         }
       }
     },
@@ -441,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notices"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular"
           }
         }
       }

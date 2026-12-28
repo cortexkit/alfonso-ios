@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "%(hours)@ h"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ sa"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(hours)@ h %(minutes)lld min"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ sa %(minutes)lld dk"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "%(count)lld min"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld dk"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)lld s"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld sn"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Stopped when its work ended"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ait olduğu iş sona erince durduruldu"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ended"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sona erdi"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "%(how)@ · exit %(code)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(how)@ · çıkış kodu: %(code)@"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Failed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Finished"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlandı"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopped when its folder access was withdrawn"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klasöre erişim izni geri alınınca durduruldu"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Stopped before it finished"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlanmadan durduruldu"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ended, but how it ended was lost"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sona erdi. Nasıl sona erdiği bilinmiyor."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Stopped by signal %(number)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ numaralı sinyalle durduruldu"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopped by a timeout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi dolunca durduruldu"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Earlier output isn't shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki çıktı gösterilmiyor."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "It had already ended."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut zaten sona ermişti."
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hold for a second and a half to stop the command."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutu durdurmak için bir buçuk saniye basılı tutun."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Hold to stop"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurmak için basılı tut"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This shell isn't listed any more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kabuk artık listede yok."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Older output was dropped to keep the phone's copy small."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefondaki kopya çok büyümesin diye en eski çıktı satırları bu kopyadan çıkarıldı."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Live output isn't available yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıyı komut çalışırken henüz göremezsiniz."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "This phone can look at shells on %(computer)@, but not stop them."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda %(computer)@ bilgisayarındaki kabukları görebilir ama durduramazsınız."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone can look at shells on the computer, but not stop them."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda bilgisayardaki kabukları görebilir ama durduramazsınız."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdur"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This ends the command on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurursanız %(computer)@ bilgisayarındaki komut sona erer."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "This ends the command on the computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durdurursanız bilgisayardaki komut sona erer."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stop the command?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut durdurulsun mu?"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "%(name)@ sees that you stopped it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ komutu durdurduğunuzu görür."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso sees that you stopped it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso komutu durdurduğunuzu görür."
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "%(computer)@ didn't answer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi."
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer didn't answer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt vermedi."
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "%(computer)@ couldn't confirm that it stopped."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ komutun durduğunu doğrulayamadı."
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't confirm that it stopped."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar komutun durduğunu doğrulayamadı."
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "%(computer)@ isn't answering, so this can't be stopped from here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor, bu yüzden komut buradan durdurulamıyor."
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer isn't answering, so this can't be stopped from here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt vermiyor, bu yüzden komut buradan durdurulamıyor."
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Stopping…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduruluyor…"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "With workers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanlar dahil"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Build server"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derleme sunucusu"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Exit %(code)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış kodu: %(code)@"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Lost"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç bilinmiyor"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(minutes)lld min %(seconds)lld s"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk %(seconds)lld sn"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Newest"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for output…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktı bekleniyor…"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Nothing printed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut bir şey yazmadı."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bitti"
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "queued"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sırada"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "Quiet for %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ süredir sessiz"
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çalışıyor"
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "Running · %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor · %(time)@"
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "sending"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gönderiliyor"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Signal %(signal)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sinyal %(signal)@"
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduruldu"
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "Stopped by you"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz durdurdunuz"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Timed out"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi doldu"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Waiting to start"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlamayı bekliyor"
+          }
         }
       }
     },
@@ -694,6 +1036,12 @@
             "state": "translated",
             "value": "waiting for a runner"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "boş bir makine bekleniyor"
+          }
         }
       }
     },
@@ -705,6 +1053,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Output withheld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç gizlendi"
           }
         }
       }

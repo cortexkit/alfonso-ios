@@ -68,6 +68,7 @@ final class SessionStop {
     /// Stop.
     private static let stoppablePauses: Set<String> = [
         "tool_held", "restart", "auth_required", "spend_limit", "account_limit", "concurrency_full",
+        SpendingCheck.unanswered.rawValue, SpendingCheck.unsettled.rawValue,
     ]
 
     static func canStop(_ run: TranscriptLastRun?) -> Bool {

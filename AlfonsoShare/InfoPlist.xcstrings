@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Alfonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso connects to the computer running the Fonso or room you pick, to send what you share."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, paylaştıklarınızı göndermek için seçtiğiniz Fonsoyu veya odayı barındıran bilgisayara bağlanır."
           }
         }
       }

@@ -113,13 +113,18 @@ case "${1:-}" in
     shift 2
     [ $# -gt 0 ] || { echo "error: no test named" >&2; exit 2; }
     simulator
-    run suites "$@"
+    # Every suite stands in the test bundle of its area.
+    filters=()
+    named="$(printf '%s\n' "$@" | python3 -B scripts/test_bundles.py resolve-stdin)" || exit 1
+    while IFS= read -r filter; do if [ -n "$filter" ]; then filters+=("$filter"); fi; done <<< "$named"
+    run suites "${filters[@]}"
     ;;
   keyboard)
     unpack "${2:?the file from the build}"
     simulator
     filters=()
-    while IFS= read -r filter; do filters+=("$filter"); done < <(grep '^-only-testing:' scripts/software-keyboard-tests.txt)
+    kb_filters="$(grep '^-only-testing:' scripts/software-keyboard-tests.txt | python3 -B scripts/test_bundles.py resolve-stdin)" || exit 1
+    while IFS= read -r filter; do if [ -n "$filter" ]; then filters+=("$filter"); fi; done <<< "$kb_filters"
     scripts/hardware-keyboard.sh "$SIM_UDID" disconnect
     export TEST_RUNNER_ALFONSO_SOFTWARE_KEYBOARD_TESTS=1
     run keyboard "${filters[@]}"

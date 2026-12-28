@@ -67,6 +67,11 @@ nonisolated extension LocalizedStringResource.Chat {
         return chatProgramOff(program: program)
     }
 
+    static func chatRefusesPhone(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return chatRefusesPhoneTheComputer }
+        return chatRefusesPhone(computer: computer)
+    }
+
     static func chatUnreachable(computer: String?) -> LocalizedStringResource {
         guard let computer else { return chatUnreachableTheComputer }
         return chatUnreachable(computer: computer)
@@ -110,6 +115,11 @@ nonisolated extension LocalizedStringResource.Chat {
     static func messageFrom(name: String?) -> LocalizedStringResource {
         guard let name else { return messageFromAnotherFonso }
         return messageFrom(name: name)
+    }
+
+    static func newsRefusesPhone(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return newsRefusesPhoneTheComputer }
+        return newsRefusesPhone(computer: computer)
     }
 
     static func postBusy(computer: String?) -> LocalizedStringResource {

@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import Synchronization
 
 /// A paired computer as the Sign-ins & keys pages name it.
 struct SignInsComputer: Equatable, Sendable {
@@ -15,7 +14,7 @@ struct SignInsComputer: Equatable, Sendable {
     init(key: String, name: String, memberID: String? = nil) {
         self.key = key
         self.name = name
-        self.memberID = memberID ?? SecretVaultMembers.memberID(computerID: key)
+        self.memberID = memberID ?? ComputerFingerprint.vaultMember(computerID: key)
     }
 }
 
@@ -47,7 +46,7 @@ struct SignInNote: Equatable, Sendable {
 /// and new plan prices supersede the ones a plan was chosen from.
 /// The transport reads this fence off the main actor, including on retry.
 final class SignInReadLease: Sendable {
-    private let live = Mutex(true)
+    private let live = LockedValue(true)
     var isLive: Bool { live.withLock { $0 } }
     func revoke() { live.withLock { $0 = false } }
 }

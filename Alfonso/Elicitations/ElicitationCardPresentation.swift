@@ -21,22 +21,6 @@ enum ElicitationCardPresentation {
         return RecordOpenProblem.name(record.computer, in: names)
     }
 
-    /// "If you don't answer: Don't allow" — the default option's label, never
-    /// the option id the asking module uses for it. A default naming no offered
-    /// option shows nothing rather than a raw id.
-    ///
-    /// A card that carries the asking module's own sentence (`noAnswer`, such
-    /// as "If you don't answer, Basal keeps checking in the background and
-    /// changes nothing.") shows that sentence as the whole line, as served:
-    /// it replaces the line, so the app adds no words of its own. A module
-    /// sends one where an unanswered card does something other than choose
-    /// the default option, so the default's label would say the wrong thing.
-    static func defaultLine(_ record: ElicitationRecord) -> String? {
-        if let noAnswer = record.noAnswer { return noAnswer }
-        guard let option = record.defaultOption else { return nil }
-        return "If you don't answer: \(record.shownLabel(option))"
-    }
-
     /// How the request ended, or nil while it is still open and untouched.
     static func outcomeLine(_ record: ElicitationRecord, local: ElicitationLocalState) -> String? {
         typealias K = ElicitationWireKeys
@@ -71,76 +55,11 @@ enum ElicitationCardPresentation {
         }
     }
 
-    /// The outcomes this build can name. Anything else the agent reports is
-    /// shown with `unrecognizedExecutionLine`.
-    ///
-    /// `approved_not_executed` means the approved action didn't run, and
-    /// won't. The requester, the program that asked for the approval (such as
-    /// Cerebellum), reports what became of an answered card once, when nothing
-    /// more will happen. Cingulate, the service on the computer that holds
-    /// approval cards, reports it itself, with the reason `session_ended`,
-    /// when the session that asked ended without a report; a late report from
-    /// the requester then replaces it. So this line claims no retry, the card
-    /// stops re-reading (`awaitsExecution`), and `notRunLine` adds the reason
-    /// when there is one.
     private static let knownExecutionLines: [String: String] = [
         ElicitationWireKeys.executionExecuted: String(localized: .Elicitations.outcomeDone),
         ElicitationWireKeys.executionApprovedNotExecuted: String(localized: .Elicitations.outcomeNotDone),
         ElicitationWireKeys.executionOutcomeUnknown: String(localized: .Elicitations.outcomeUnknown),
     ]
-
-    /// Shown for an outcome a newer daemon reports that this build cannot name,
-    /// such as an approval that was refused later and never ran. It must not
-    /// read as success, and must not read as still waiting either: the agent
-    /// has reported something, and claiming it has not would be the one wrong
-    /// answer a reader could act on.
-    static let unrecognizedExecutionLine = String(localized: .Elicitations.outcomeNewer)
-
-    /// What became of an approved request, once the agent reports it. Nil until
-    /// it reports anything.
-    static func executionLine(_ record: ElicitationRecord) -> String? {
-        guard record.state == ElicitationWireKeys.stateAnswered,
-              let execution = record.execution, !execution.isEmpty
-        else { return nil }
-        if execution == ElicitationWireKeys.executionApprovedNotExecuted,
-           let reason = record.executionReason {
-            return notRunLine(reason: reason)
-        }
-        return knownExecutionLines[execution] ?? unrecognizedExecutionLine
-    }
-
-    /// The line for an approved action that didn't run, when the requester
-    /// said why: the card's `executionReason`, a short code such as
-    /// `session_ended`. The set of codes is open, so a code this build doesn't
-    /// know reads as not run, without a cause.
-    static func notRunLine(reason: String) -> String {
-        switch reason {
-        case ElicitationWireKeys.executionReasonSessionEnded:
-            return String(localized: .Elicitations.outcomeSessionEnded)
-        case ElicitationWireKeys.executionReasonTargetGone:
-            return String(localized: .Elicitations.outcomeTargetGone)
-        case ElicitationWireKeys.executionReasonGrantStoreUnavailable:
-            return String(localized: .Elicitations.outcomeNotRecorded)
-        case ElicitationWireKeys.executionReasonRefusedAtDispatch:
-            return String(localized: .Elicitations.outcomeRefused)
-        default:
-            return String(localized: .Elicitations.outcomeNotDone)
-        }
-    }
-
-    /// The symbol beside the execution line. A checkmark only for an outcome
-    /// known to be done: on anything else it would claim a success nobody
-    /// reported.
-    static func executionSymbol(_ record: ElicitationRecord) -> String {
-        switch record.execution {
-        case ElicitationWireKeys.executionExecuted: return "checkmark.seal"
-        // An approved action that didn't run won't run later, whether or not
-        // a reason was given, so it gets a cross, not a circular retry arrow.
-        case ElicitationWireKeys.executionApprovedNotExecuted: return "xmark.circle"
-        case ElicitationWireKeys.executionOutcomeUnknown: return "questionmark.circle"
-        default: return "info.circle"
-        }
-    }
 
     /// Whether the card should keep re-reading after it was answered: until the
     /// agent reports a terminal outcome this build can name. An unrecognized

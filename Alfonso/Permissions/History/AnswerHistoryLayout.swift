@@ -101,8 +101,8 @@ struct AnswerHistoryLayout {
                                width: inside, height: max(text.size.height, Self.creatureSide + 1))
         }
         let content = ruled(body.inset(x: Self.inset, top: 12, bottom: 12, width: width), divider: divider)
-        guard row.opens else { return content.combined(row.spoken) }
-        return content.action(row.spoken, perform: open)
+        let box = row.opens ? content.action(row.spoken, perform: open) : content.combined(row.spoken)
+        return box.speaking(label: row.spokenParts)
     }
 
     private func ruled(_ box: MenuBox, divider: Bool) -> MenuBox {
@@ -114,41 +114,45 @@ struct AnswerHistoryLayout {
 
     /// A value that doesn't fit beside its label goes below it, whole. Every
     /// value can be selected.
-    func facts(_ facts: [AnswerHistoryEntry.Fact]) -> MenuBox {
+    func facts(_ facts: [AnswerHistoryText.Fact]) -> MenuBox {
         let rows = facts.enumerated().map { index, fact in
             ruled(self.fact(fact), divider: index < facts.count - 1)
         }
         return MenuBox.column(rows, gap: 0, width: width).card(.paper)
     }
 
-    private func fact(_ fact: AnswerHistoryEntry.Fact) -> MenuBox {
+    private func fact(_ fact: AnswerHistoryText.Fact) -> MenuBox {
         // Approval cards set commands in the monospaced system font at body (subheadline)
         // point size; here it scales with the page's text size like the plain values do.
         let labelFont = font(.subheadline)
         let valueFont = fact.code ? UIFont.monospacedSystemFont(ofSize: labelFont.pointSize, weight: .regular) : font(.subheadline, .medium)
         let gap: CGFloat = 16
-        let label = MenuBox.text(fact.label, labelFont, PaperPalette.inkSoft, width: inside)
-        let natural = fact.value.contains(where: \.isNewline) ? CGFloat.greatestFiniteMagnitude : SignInsLayout.natural(fact.value, valueFont)
+        let label = MenuBox.text(fact.label.text, labelFont, PaperPalette.inkSoft, width: inside).speaking(fact.label.language)
+        let natural = fact.value.text.contains(where: \.isNewline) ? CGFloat.greatestFiniteMagnitude : SignInsLayout.natural(fact.value.text, valueFont)
+        func valueBox(width: CGFloat) -> MenuBox {
+            let box = MenuBox.text(fact.value.text, valueFont, PaperPalette.ink, width: width, selectable: true)
+            return fact.picked.isEmpty ? box.speaking(fact.value.language) : box.speaking(label: fact.picked, separator: "\n")
+        }
         let content: MenuBox
-        if fact.value.isEmpty {
+        if fact.value.text.isEmpty {
             content = label
-        } else if !stacked, SignInsLayout.natural(fact.label, labelFont) + gap + natural + 1 <= inside {
-            let value = MenuBox.text(fact.value, valueFont, PaperPalette.ink, width: natural + 1, selectable: true)
+        } else if !stacked, SignInsLayout.natural(fact.label.text, labelFont) + gap + natural + 1 <= inside {
+            let value = valueBox(width: natural + 1)
             let height = max(label.size.height, value.size.height)
             content = .positioned([(label, CGPoint(x: 0, y: (height - label.size.height) / 2)),
                                    (value, CGPoint(x: inside - value.size.width, y: (height - value.size.height) / 2))],
                                   width: inside, height: height)
         } else {
-            content = .column([label, .text(fact.value, valueFont, PaperPalette.ink, width: inside, selectable: true)], gap: 3, width: inside)
+            content = .column([label, valueBox(width: inside)], gap: 3, width: inside)
         }
         return content.inset(x: Self.inset, top: 12, bottom: 12, width: width)
     }
 
-    func title(_ text: String, logo: MenuBox? = nil) -> MenuBox {
-        guard let logo else { return .text(text, font(.title3, .bold), PaperPalette.ink, width: width, header: true) }
+    func title(_ text: PermissionText, logo: MenuBox? = nil) -> MenuBox {
+        guard let logo else { return MenuBox.text(text.text, font(.title3, .bold), PaperPalette.ink, width: width, header: true).speaking(text.language) }
         let gap: CGFloat = 10
         let textWidth = max(1, width - logo.size.width - gap)
-        let words = MenuBox.text(text, font(.title3, .bold), PaperPalette.ink, width: textWidth, header: true)
+        let words = MenuBox.text(text.text, font(.title3, .bold), PaperPalette.ink, width: textWidth, header: true).speaking(text.language)
         let height = max(logo.size.height, words.size.height)
         return .positioned([(logo, CGPoint(x: 0, y: (height - logo.size.height) / 2)),
                             (words, CGPoint(x: logo.size.width + gap, y: 0))], width: width, height: height)
@@ -162,7 +166,7 @@ struct AnswerHistoryLayout {
         return stacked ? .column([picture, words], gap: 6, width: width) : .line([picture, words], gap: 8)
     }
 
-    func prompt(_ text: String) -> MenuBox {
-        .text(text, font(.subheadline), PaperPalette.ink, width: width, selectable: true)
+    func prompt(_ text: PermissionText) -> MenuBox {
+        MenuBox.text(text.text, font(.subheadline), PaperPalette.ink, width: width, selectable: true).speaking(text.language)
     }
 }

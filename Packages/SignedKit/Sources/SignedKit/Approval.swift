@@ -623,11 +623,17 @@ extension ApprovalMachine {
 
 extension ApprovalMachine {
     /// Words supplied on the card. Show them as plain text, never as links or markup.
-    public struct CardText: Decodable, ApprovalPayload {
+    public struct CardText: Decodable, Equatable, ApprovalPayload {
         public let text: String
+        public let at: At
 
-        public init(from decoder: Decoder) throws {
-            text = try decoder.singleValueContainer().decode(String.self)
+        /// Whether a translation can stand for it. `ApprovalWords.Page.card` has those of a `card` text under its path.
+        public enum At: Decodable, Equatable, ApprovalPayload {
+            case card(path: String)
+            /// An English sentence, or a part of one, without a place of its own on the card.
+            case piece
+            /// It's in no language, such as a command, a path or a name.
+            case asWritten
         }
     }
 

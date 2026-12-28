@@ -14,7 +14,7 @@ struct BudgetsLayout {
     }
 
     func section(_ title: String) -> MenuBox {
-        MenuBox.section(title.uppercased(), width: width - 4, category: category, scales: true, header: true)
+        MenuBox.section(title.inCapitals, width: width - 4, category: category, scales: true, header: true)
             .inset(x: 2, bottom: 10, width: width)
     }
 

@@ -36,7 +36,7 @@ final class FlowBrowserProbe: UIViewController {
             navigation.setNavigationBarHidden(true, animated: false)
             navigation.modalPresentationStyle = .fullScreen
             let names = FlowDateText(now: now, zoneID: FlowBrowserFixture.zone)
-            let firstName = "Remind MC at \(names.namePart(FlowBrowserFixture.ms(now) + 3_600_000))"
+            let firstName = "Remind MO at \(names.namePart(FlowBrowserFixture.ms(now) + 3_600_000))"
             var measurements = ["Fixture: \(client.activeCount) active flows; 41 Reminders; 369 removed"]
             measurements.append(try await measure("Flows", in: window,
                 label: "Reminders, Each wakes one Fonso once, at a time it chose., Template, 41") {
@@ -45,13 +45,13 @@ final class FlowBrowserProbe: UIViewController {
                 })
             let group = try find("Reminders,", in: window)
             measurements.append(try await measure("Group", in: window,
-                label: "\(firstName), Check the gate on release-12., Waiting · Reaches MC") {
+                label: "\(firstName), Check the gate on release-12., Waiting · Reaches MO") {
                     group.sendActions(for: .touchUpInside)
                 })
             try find("Back", in: window).sendActions(for: .touchUpInside)
             let removedButton = try await revealRemoved(page, in: window)
             measurements.append(try await measure("Removed", in: window,
-                label: "Docs proposals for MC's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago") {
+                label: "Docs proposals for MO's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago") {
                 removedButton.sendActions(for: .touchUpInside)
             })
             try measurements.joined(separator: "\n").write(to: file, atomically: true, encoding: .utf8)

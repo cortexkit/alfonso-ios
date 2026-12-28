@@ -43,35 +43,33 @@ final class AnsweredRequestPage: MenuScrollPage {
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = AnswerHistoryLayout(width: width, category: category)
         let entry = route.answer.entry, names = route.names
+        let text = AnswerHistoryText(route.answer, names: names)
         let logo = entry.catalogPackageID.flatMap { packageID in
             faces[packageID]?.logoHash.map { hash in
                 MenuBox.catalogLogo(hash, symbol: ElicitationCardPresentation.targetIcon(kind: entry.target?.kind ?? "app"),
                                     size: 24, color: PaperPalette.ink, store: logos)
             }
         }
-        var result = [layout.title(entry.title, logo: logo)]
+        var result = [layout.title(text.title, logo: logo)]
         let computer = names.computer(route.answer.computerID)
-        let asked = AnswerHistoryWords.asker(entry, names: names).map { String(localized: .Permissions.answersAskedOn(asker: $0, computer: computer)) }
+        let asked = text.asker(names: names).map { String(localized: .Permissions.answersAskedOn(asker: $0.text, computer: computer)) }
             ?? String(localized: .Permissions.approvalOn(computer: computer))
         result.append(layout.asked(asked, creature: entry.shownFonsoID.flatMap(creature)).inset(top: 6))
-        if let prompt = entry.prompt { result.append(layout.prompt(prompt).inset(top: 14)) }
-        var requestFacts = entry.facts
-        if !entry.picked.isEmpty {
-            requestFacts.append(.init(label: String(localized: .Permissions.answersPicked), value: entry.picked.joined(separator: "\n")))
-        }
+        if let prompt = text.prompt { result.append(layout.prompt(prompt).inset(top: 14)) }
+        let requestFacts = text.requestFacts, details = text.details, refused = text.refused
         if !requestFacts.isEmpty { result.append(layout.facts(requestFacts).inset(top: 14)) }
-        if !entry.details.isEmpty {
+        if !details.isEmpty {
             // Only a list of which a part was refused needs a word for the other part.
-            if !entry.refused.isEmpty { result.append(layout.heading(String(localized: .Permissions.answersAllowed)).inset(top: 22)) }
-            result.append(layout.facts(entry.details).inset(top: entry.refused.isEmpty ? 14 : 10))
+            if !refused.isEmpty { result.append(layout.heading(String(localized: .Permissions.answersAllowed)).inset(top: 22)) }
+            result.append(layout.facts(details).inset(top: refused.isEmpty ? 14 : 10))
         }
-        if !entry.refused.isEmpty {
+        if !refused.isEmpty {
             result.append(layout.heading(String(localized: .Permissions.answersNotAllowed)).inset(top: 22))
-            result.append(layout.facts(entry.refused).inset(top: 10))
+            result.append(layout.facts(refused).inset(top: 10))
         }
         if entry.shortened { result.append(layout.note(Self.shortened).inset(top: 10)) }
         result.append(layout.heading(answerHeading).inset(top: 22))
-        result.append(layout.facts(answerFacts).inset(top: 10))
+        result.append(layout.facts(answerFacts(text.answer)).inset(top: 10))
         if entry.choice?.standing == true, let (id, name) = holder {
             result.append(MenuBox.capsule(String(localized: .Permissions.answersPermissionsOf(fonso: name)), font: PaperText.font(.subheadline, category: category, weight: .semibold),
                                           width: width, fullWidth: true) { [navigator] in
@@ -96,17 +94,18 @@ final class AnsweredRequestPage: MenuScrollPage {
         AnswerHistoryWords.answeringFonso(route.answer.entry, names: route.names)?.heading ?? String(localized: .Permissions.askYourAnswer)
     }
 
-    private var answerFacts: [AnswerHistoryEntry.Fact] {
+    private func answerFacts(_ answer: PermissionText?) -> [AnswerHistoryText.Fact] {
         let entry = route.answer.entry
-        var facts: [AnswerHistoryEntry.Fact] = []
-        if let answer = AnswerHistoryWords.answer(entry) { facts.append(.init(label: String(localized: .Permissions.askAnswer), value: answer)) }
-        facts.append(.init(label: String(localized: .Permissions.answersWhen), value: AnswerHistoryWords.fullTime(entry.answeredAt)))
+        var facts: [AnswerHistoryText.Fact] = []
+        if let answer { facts.append(.init(label: PermissionText(String(localized: .Permissions.askAnswer)), value: answer)) }
+        facts.append(.init(label: PermissionText(String(localized: .Permissions.answersWhen)), value: PermissionText(AnswerHistoryWords.fullTime(entry.answeredAt))))
         if let device = AnswerHistoryWords.device(route.answer, names: route.names) {
-            facts.append(.init(label: String(localized: .Permissions.answersFrom), value: device))
+            facts.append(.init(label: PermissionText(String(localized: .Permissions.answersFrom)), value: PermissionText(device)))
         }
         // Nobody is asked to verify themselves for a Fonso's answer.
         if entry.answeredBy.kind != .fonso, let verified = entry.answeredBy.verified {
-            facts.append(.init(label: VerificationWords.title, value: verified ? String(localized: .Permissions.answersVerified) : String(localized: .Permissions.answersNotVerified)))
+            let value = verified ? String(localized: .Permissions.answersVerified) : String(localized: .Permissions.answersNotVerified)
+            facts.append(.init(label: PermissionText(VerificationWords.title), value: PermissionText(value)))
         }
         return facts
     }

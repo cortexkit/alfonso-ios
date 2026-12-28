@@ -83,6 +83,8 @@ final class AgentWorkCard: UIViewController {
 
     static let detailsRefresh: Duration = .seconds(30)
 
+    private var laidOutWidth: CGFloat = 0
+
     init(entryID: String, entryKind: String? = nil, model: AgentDetailsModel, tint: CreatureTint,
          loadSessionDetails: @escaping (AgentWorkEntry) -> WorkSessionDetailsLoader? = { _ in nil },
          openTranscript: @escaping (AgentWorkEntry) -> (() -> Void)? = { _ in nil },
@@ -141,6 +143,13 @@ final class AgentWorkCard: UIViewController {
             missing.centerYAnchor.constraint(equalTo: view.safeAreaLayoutGuide.centerYAnchor),
             missing.widthAnchor.constraint(lessThanOrEqualTo: view.safeAreaLayoutGuide.widthAnchor, constant: -52),
         ])
+        refresh()
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard view.bounds.width != laidOutWidth else { return }
+        laidOutWidth = view.bounds.width
         refresh()
     }
 
@@ -241,6 +250,9 @@ final class AgentWorkCard: UIViewController {
         let hasButtons: Bool
         let state: WorkerControlWords.State?
         let pausedReason: String?
+        let failure: TroubleNote?
+        /// How wide the failure is drawn. Without one the card follows its width by itself.
+        let failureWidth: CGFloat
         let expanded: Bool
         let times: [String]
     }
@@ -259,8 +271,10 @@ final class AgentWorkCard: UIViewController {
         buttons.show(choice, afresh: buttonsAfresh)
         showQuestion(control.question)
         speak(state?.word, notice: choice.notice)
+        let failure = entry.flatMap { AgentHistoryPresentation.failure(of: $0, on: names.computer) }
         let content = Content(entry: entry, details: details, detailsUnreadable: detailsUnreadable, hasButtons: !choice.isEmpty,
                               state: state, pausedReason: entry.flatMap { WorkerControlWords.pausedReason($0, control: control.state) },
+                              failure: failure, failureWidth: failure == nil ? 0 : max(0, view.bounds.width - 44),
                               expanded: expanded, times: times.flatMap { [$0.0, $0.1] })
         guard content != rendered else { return }
         rendered = content
@@ -271,6 +285,7 @@ final class AgentWorkCard: UIViewController {
         column.addArrangedSubview(header(entry, state: state))
         column.addArrangedSubview(selectable(AgentHistoryPresentation.title(of: entry),
                                              font: .systemFont(ofSize: 21, weight: .semibold)))
+        if let failure, content.failureWidth > 0 { column.addArrangedSubview(reason(failure, width: content.failureWidth)) }
         if content.hasButtons { column.addArrangedSubview(buttons) }
         if let brief = AgentHistoryPresentation.prompt(of: entry) { column.addArrangedSubview(prompt(brief)) }
         if let reason = content.pausedReason {
@@ -413,6 +428,18 @@ final class AgentWorkCard: UIViewController {
         return row
     }
 
+    /// Why the work failed, below its title.
+    private func reason(_ failure: TroubleNote, width: CGFloat) -> UIView {
+        let category = traitCollection.preferredContentSizeCategory, color = AgentPagePalette.UIColors.inkSoft
+        let box = failure.box(.subheadline, color, width: width, category: category) {
+            .text($0, PaperText.font(.subheadline, category: category), color, width: width)
+        }
+        let view = box.make()
+        view.heightAnchor.constraint(equalToConstant: box.size.height).isActive = true
+        view.widthAnchor.constraint(equalToConstant: box.size.width).isActive = true
+        return stack(.vertical, spacing: 0, alignment: .leading, [view])
+    }
+
     private func prompt(_ brief: String) -> UIView {
         let text = selectable(brief, font: .systemFont(ofSize: 15), lines: expanded ? 0 : AgentWorkPrompt.foldedLines)
         let box = stack(.vertical, spacing: 0, alignment: .fill, [text])
@@ -462,7 +489,7 @@ final class AgentWorkCard: UIViewController {
     }
 
     private func heading(_ title: String, color: UIColor = Palette.inkSoft) -> UILabel {
-        let title = title.uppercased()
+        let title = title.inCapitals
         let font = PaperText.font(12, weight: .bold, design: .rounded)
         let label = text(title, font: font, color: color)
         label.attributedText = NSAttributedString(string: title, attributes: PaperText.attributes(font: font, tracking: 1.1))

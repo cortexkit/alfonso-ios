@@ -1,6 +1,5 @@
 import CryptoKit
 import Foundation
-import Synchronization
 
 enum PhoneLogin {
     enum Failure: Error, Equatable {
@@ -48,7 +47,7 @@ enum PhoneLogin {
         let expiresIn: Int?
         fileprivate let binding: Binding
         private let verifier: String
-        private let redeemed = Mutex(false)
+        private let redeemed = LockedValue(false)
 
         fileprivate init(_ reply: GitHubReply, binding: Binding, verifier: String) {
             self.loginHandle = reply.loginHandle

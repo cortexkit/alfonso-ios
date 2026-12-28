@@ -2,12 +2,6 @@ import Foundation
 
 enum ConfigPlanCard {
     static let kind = "config_plan"
-    /// The card feature this build declares so Cingulate serves these cards.
-    static let feature = "config-plan"
-    /// The phone shows settings files, the safety level and unreadable
-    /// settings that a plan replaces. Without this feature Cingulate leaves
-    /// the three out of the card and takes only Decline for such a plan.
-    static let filesFeature = "config-plan-files"
     static let idLimit = 128
     /// Whether `text` can be shown exactly as it reads: at most `limit`
     /// Unicode scalars, in Normalization Form C (NFC), with no invisible or formatting characters.

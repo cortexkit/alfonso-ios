@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "%(count)@d"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ gün"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)lldh"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld sa"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "%(count)lldm"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld dk"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "şimdi"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "%(days)@d ago"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)@ gün önce"
+          }
         }
       }
     },
@@ -70,6 +100,12 @@
             "state": "translated",
             "value": "%(hours)lldh ago"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld sa önce"
+          }
         }
       }
     },
@@ -81,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(minutes)lldm ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk önce"
           }
         }
       }
@@ -106,6 +148,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uygulamanın bu sürümü %(count)lld işi okuyamadı."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Uygulamanın bu sürümü %(count)lld işi okuyamadı."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -117,6 +177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "due in %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ içinde bitmeli"
           }
         }
       }
@@ -130,6 +196,12 @@
             "state": "translated",
             "value": "due now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "şimdi bitmeli"
+          }
         }
       }
     },
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "overdue %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ gecikti"
+          }
         }
       }
     },
@@ -153,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "updated %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ güncellendi"
           }
         }
       }

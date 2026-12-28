@@ -26,52 +26,9 @@ enum ElicitationWireKeys {
     /// Cingulate's `docs/contracts/danger-option-group.md`.
     static let paramClientFeatures = "clientFeatures"
     static let featureOptionGroup = "option-group"
-    /// Declares that this app can show and answer `secret_use` cards: an
-    /// agent asking to use a secret held in the computer's vault, approved
-    /// with a signature from this phone's Secure Enclave. Cingulate shows those
-    /// cards only to a phone that declares it (its `consent-phone-v2.md`,
-    /// "Vault secret-use approvals").
-    static let featureSecretUseApproval = "secret-use-approval"
-    /// Declares that this app reads fleet-mode `secret_use` statements and
-    /// answers them with an envelope it signed itself (`envelope_b64url` and
-    /// `signature_b64url` on `consent.answer`). Without it Cingulate hides
-    /// fleet cards from the list and refuses an answer to one.
-    static let featureSecretUseEnvelope = "secret-use-envelope"
-    /// Declares that this app shows on the card of a saved secret that an
-    /// hour counts from the yes, and that a yes to a saved login also presses
-    /// the website's sign-in button. Without them Cingulate refuses the yes
-    /// to such a card (its `consent-phone-v2.md`).
-    static let savedSecretFeatures = ["secret-hour", "secret-sign-in"]
-    /// The signature over `envelope_b64url` a fleet `secret_use` allow carries.
-    static let paramSignature = "signature_b64url"
-    /// The signed approval envelope a `secret_use` allow carries, as the exact
-    /// unpadded base64url text sent to the vault.
-    static let paramEnvelope = "envelope_b64url"
-    /// Declares that this app can show a card's temporary preview: text the
-    /// card shows only while it is pending, which the computer never stores.
-    /// Cingulate lists, serves and accepts answers to such cards only for a
-    /// reader that declares it. Lists, opened cards and the watch declare it
-    /// on device builds (`CingulateClientFeatures.declared`), since the card
-    /// page shows the text; the computer refuses the open to a simulator, so
-    /// a simulator never asks for these cards. Answers send it only to a card
-    /// that carries a preview. The additional feature lets the computer mark
-    /// a complete preview and its one-time choice independently of the text.
-    static let featureTransientPreview = "transient-preview"
-    static let featureTransientPreviewOnce = "transient-preview-once"
-    /// One choice of a card can ask for the owner's check by itself. Without
-    /// this feature Cingulate leaves such a choice out of the card.
-    static let featureOptionPresence = "option-presence"
-    /// A choice and a section's ticks can have a permission behind them that
-    /// this phone signs and that counts on several computers. Without this
-    /// feature Cingulate serves such a choice as one for its computer alone.
-    static let featureOptionGrant = "option-grant"
     /// Asks for the computer's time on every card (`servedAtMs`). It changes
     /// nothing else about a reply, so every call that returns cards declares it.
     static let featureServedTime = "served-time"
-    /// The challenge `consent.preview_open` gave this device, sent with an
-    /// approving answer to a card with a temporary preview. Never sent with a
-    /// decline: Cingulate refuses that (`elicitation_invalid_answer`).
-    static let paramPreviewChallenge = "previewChallenge"
 
     /// Cingulate uses `records` on full list replies.
     static let listRows = "records"
@@ -215,13 +172,6 @@ enum ElicitationWireKeys {
     static let executionExecuted = "executed"
     static let executionApprovedNotExecuted = "approved_not_executed"
     static let executionOutcomeUnknown = "outcome_unknown"
-    // The reason codes Cingulate documents for `executionReason` (its consent
-    // requester contract, `consent.report_execution`). Requesters may send
-    // others: Cingulate stores any well-formed code.
-    static let executionReasonSessionEnded = "session_ended"
-    static let executionReasonTargetGone = "target_gone"
-    static let executionReasonGrantStoreUnavailable = "grant_store_unavailable"
-    static let executionReasonRefusedAtDispatch = "refused_at_dispatch"
 
     // The answer reply, mirroring `ask.persist_answer` with the elicitation noun:
     //   success   {ok: true, alreadyAnswered, elicitation}
@@ -236,9 +186,6 @@ enum ElicitationWireKeys {
     /// `config_plan` answer refusals that come back as a result, not an error.
     static let codeRoundChanged = "round_changed"
     static let codeStatementReused = "statement_reused"
-    /// The round a `config_plan` answer is for; Cingulate refuses it with
-    /// `round_changed` when the card is in another round.
-    static let paramExpectedRound = "expectedRound"
 }
 
 /// What choosing an option does, as the producer describes it.
@@ -1148,8 +1095,7 @@ enum ElicitationReplyParser {
     /// The reply is `{records: [...]}`. Any other shape throws: that is the
     /// operation being wrong, and reading it as "nothing pending" would hide a
     /// broken read.
-    static func page(from raw: Any, hidingKinds: Set<String> = [], vault: String? = nil,
-                     asked: ContinuousClock.Instant = .now) throws -> ElicitationListPage {
+    static func page(from raw: Any, vault: String? = nil, asked: ContinuousClock.Instant = .now) throws -> ElicitationListPage {
         guard let rows = (raw as? [String: Any])?[ElicitationWireKeys.listRows] as? [Any] else {
             throw ManagementCallError(message: "consent list reply had no records list")
         }
@@ -1157,11 +1103,6 @@ enum ElicitationReplyParser {
         var unreadable: [UnreadableElicitationRow] = []
         var all: [Data] = []
         for row in rows {
-            if let object = row as? [String: Any], let kind = object[ElicitationWireKeys.kind] as? String,
-               hidingKinds.contains(kind), !ElicitationRecord.hasGrantBatchMarker(object) {
-                if let served = ServedCard(row, asked: asked) { all.append(served.json) }
-                continue
-            }
             do {
                 let record = try ElicitationRecord(wire: row, vault: vault, asked: asked)
                 if let served = record.served { all.append(served.json) }

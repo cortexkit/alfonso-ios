@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Couldn't ask for the way to %(computer)@. Your account can't be reached right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda hesabınıza ulaşılamıyor. Bu yüzden %(computer)@ bilgisayarının adresi alınamadı."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Isn't in your account any more"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık hesabınızda değil"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Somebody may have removed this phone there."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri bu telefonu o bilgisayardan kaldırmış olabilir."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "If you don't use it any more, remove it below."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgisayarı artık kullanmıyorsanız aşağıdan kaldırın."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Couldn't check your account for other computers."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda başka bilgisayar olup olmadığına bakılamadı."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not online now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda çevrimdışı"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Online"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çevrimiçi"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add a computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar ekle"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "%(computer)@'s answer didn't arrive."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının yanıtı ulaşmadı."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its Fonsos show what it last sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsoları, bilgisayarın en son bildirdiği haliyle görünüyor."
           }
         }
       }
@@ -142,6 +202,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonso"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonso"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -153,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check again, %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kontrol et: %(computer)@"
           }
         }
       }
@@ -166,6 +250,12 @@
             "state": "translated",
             "value": "Alert me when it isn't answering"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt vermediğinde bana bildir"
+          }
         }
       }
     },
@@ -177,6 +267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "When this is off, the bell never lists %(name)@, even while it isn't answering."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayarı kapatırsanız %(name)@ yanıt vermediğinde bile zil simgesine dokununca açılan listede görünmez."
           }
         }
       }
@@ -190,6 +286,12 @@
             "state": "translated",
             "value": "When this is off, the bell never lists the computer, even while it isn't answering."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayarı kapatırsanız bilgisayar yanıt vermediğinde bile zil simgesine dokununca açılan listede görünmez."
+          }
         }
       }
     },
@@ -201,6 +303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alerts off"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler kapalı"
           }
         }
       }
@@ -214,6 +322,12 @@
             "state": "translated",
             "value": "Copies the command"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutu kopyalar"
+          }
         }
       }
     },
@@ -225,6 +339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kontrol et"
           }
         }
       }
@@ -238,6 +358,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıldı"
+          }
         }
       }
     },
@@ -249,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol ediliyor…"
           }
         }
       }
@@ -262,6 +394,12 @@
             "state": "translated",
             "value": "The identity of %(computer)@ has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının kimliği, siz eşleştirdikten sonra değişti. Bu yüzden bildirimleri bu telefonda açılmıyor. Bilgisayarı aşağıdan kaldırın, sonra yeniden eşleştirin."
+          }
         }
       }
     },
@@ -273,6 +411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The identity of the computer has changed since you paired it, so its alerts don't open on this phone. Remove it below, then pair it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın kimliği, siz eşleştirdikten sonra değişti. Bu yüzden bildirimleri bu telefonda açılmıyor. Bilgisayarı aşağıdan kaldırın, sonra yeniden eşleştirin."
           }
         }
       }
@@ -286,6 +430,12 @@
             "state": "translated",
             "value": "Remove"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkar"
+          }
         }
       }
     },
@@ -297,6 +447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No Alfonso app on %(computer)@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında Alfonso uygulaması yok mu?"
           }
         }
       }
@@ -310,6 +466,12 @@
             "state": "translated",
             "value": "No Alfonso app on the computer?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda Alfonso uygulaması yok mu?"
+          }
         }
       }
     },
@@ -321,6 +483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On your account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda"
           }
         }
       }
@@ -334,6 +502,12 @@
             "state": "translated",
             "value": "Computers on your account that this phone hasn't paired."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınızda olan, ama bu telefonla eşleştirilmemiş bilgisayarlar."
+          }
         }
       }
     },
@@ -345,6 +519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pair again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden eşleştir"
           }
         }
       }
@@ -358,6 +538,12 @@
             "state": "translated",
             "value": "PAIRED · %(count)lld"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "EŞLEŞTİRİLMİŞ · %(count)lld"
+          }
         }
       }
     },
@@ -369,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open Alfonso on %(computer)@ and choose Computers, then Check this phone again. Scan the code it shows."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında Alfonso uygulamasını açın, Bilgisayarlar sayfasına gidin ve “Bu telefonu yeniden kontrol et” düğmesine basın. Gösterdiği kodu tarayın."
           }
         }
       }
@@ -382,6 +574,12 @@
             "state": "translated",
             "value": "Open Alfonso on the computer and choose Computers, then Check this phone again. Scan the code it shows."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda Alfonso uygulamasını açın, Bilgisayarlar sayfasına gidin ve “Bu telefonu yeniden kontrol et” düğmesine basın. Gösterdiği kodu tarayın."
+          }
         }
       }
     },
@@ -393,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Until then, this phone gets nothing from it: no Fonsos, no chats, no questions."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O zamana kadar bu telefon o bilgisayardan hiçbir şey almaz: ne Fonsoları ne sohbetleri ne de soruları."
           }
         }
       }
@@ -406,6 +610,12 @@
             "state": "translated",
             "value": "Some approvals, such as running a command outside its sandbox, only count from a confirmed Alfonso app."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazı onaylar yalnızca doğrulanmış bir Alfonso uygulamasından verilirse geçerli olur. Korumalı alan dışında komut çalıştırma onayı bunlardan biri."
+          }
         }
       }
     },
@@ -417,6 +627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Without the Alfonso app, on a server for example, run this on %(computer)@ instead:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uygulaması yoksa, örneğin bir sunucuda, bunun yerine %(computer)@ bilgisayarında şunu çalıştırın:"
           }
         }
       }
@@ -430,6 +646,12 @@
             "state": "translated",
             "value": "Without the Alfonso app, on a server for example, run this on the computer instead:"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uygulaması yoksa, örneğin bir sunucuda, bunun yerine bilgisayarda şunu çalıştırın:"
+          }
         }
       }
     },
@@ -441,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its Fonsos, asks, approval cards and rooms leave this phone until you pair it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O bilgisayarın Fonsoları, soruları, onay kartları ve odaları yeniden eşleştirene kadar bu telefonda görünmez."
           }
         }
       }
@@ -454,6 +682,12 @@
             "state": "translated",
             "value": "Remove %(computer)@ from this phone?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu telefondan kaldırılsın mı?"
+          }
         }
       }
     },
@@ -465,6 +699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove the computer from this phone?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu telefondan kaldırılsın mı?"
           }
         }
       }
@@ -478,6 +718,12 @@
             "state": "translated",
             "value": "Remove from this phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefondan kaldır"
+          }
         }
       }
     },
@@ -489,6 +735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scan the code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kodu tara"
           }
         }
       }
@@ -502,6 +754,12 @@
             "state": "translated",
             "value": "Scan or paste a pairing code"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirme kodu tara veya yapıştır"
+          }
         }
       }
     },
@@ -513,6 +771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connected"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı"
           }
         }
       }
@@ -526,6 +790,12 @@
             "state": "translated",
             "value": "%(computer)@ still knows this phone and goes on sending it alerts. To stop that, unpair the phone on %(again)@, too."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu telefonu hâlâ tanıyor ve bildirim göndermeyi sürdürüyor. Bunu durdurmak için eşleştirmeyi %(again)@ bilgisayarında da kaldırın."
+          }
         }
       }
     },
@@ -537,6 +807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer still knows this phone and goes on sending it alerts. To stop that, unpair the phone on the computer, too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu telefonu hâlâ tanıyor ve bildirim göndermeyi sürdürüyor. Bunu durdurmak için eşleştirmeyi bilgisayarda da kaldırın."
           }
         }
       }
@@ -550,6 +826,12 @@
             "state": "translated",
             "value": "The computer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar"
+          }
         }
       }
     },
@@ -561,6 +843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }

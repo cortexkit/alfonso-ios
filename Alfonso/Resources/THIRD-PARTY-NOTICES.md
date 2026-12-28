@@ -4496,7 +4496,7 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 <a id="license-text-107"></a>
 
@@ -4535,7 +4535,7 @@ SOFTWARE.
 - [block2](https://github.com/madsmtm/objc2) 0.6.2
   This package has no license file. The standard text is shown.
   Copyright holders: Mads Marquart \<mads@marquart.dk\>.
-- [cingulate-grant](https://github.com/cortexkit/cingulate) 0.6.6
+- [cingulate-grant](https://github.com/cortexkit/cingulate) 0.6.8
   This package has no license file. The standard text is shown.
   Copyright holders: the authors of cingulate-grant, [repository](https://github.com/cortexkit/cingulate).
 - [cingulate-statements](https://github.com/cortexkit/cingulate) 0.3.0
@@ -6006,7 +6006,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -6621,7 +6621,7 @@ LICENSE\_CC0
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -6638,6 +6638,7 @@ Only the titles, on a phone, from Studio
 „Key Guard“ wurde von Studio entfernt
 Der Chat von Mara ist nicht gestartet
 Der Chat von Mara lehnt Nachrichten ab
+Eigene Dateien von Mara sind noch auf Studio
 Eigene Dateien von Mara sind auf Studio geblieben
 Mara wartet, bis du den Ordner genehmigst
 Mara bekommt keine Nachrichten
@@ -6651,6 +6652,8 @@ Mara wartet auf „Key Guard“: Du hast diesen Teil in den Chats des Fonsos noc
 Mara kann nicht laufen: Kein Konto für das Modell ist frei
 Mehrere Fonsos von Studio wurden gleichzeitig auf einem anderen Computer gemeldet
 Keiner der 3 Chats wurde übernommen
+Alle 3 Chats sind jetzt auf Studio
+Jetzt auf Studio: Gedächtnis und Notizen deiner Projekte
 1 von 3 Chats übernommen
 Gedächtnis und Notizen übernommen: 1 von 3 Projekten
 Der Chat ist jetzt auf Studio, aber nicht alles kam mit
@@ -6662,7 +6665,23 @@ Ausgabenlimit aufgebraucht: $5.00 pro Monat
 Ein Hilfsagent von Mara kommt nicht weiter
 Arbeit wartet auf ein freies Modell
 Arbeit wartet, bis Example Model wieder frei ist
+Mara steckt beim Wechsel zu Claude Code fest
+Claude Code ist noch nicht bereit für Mara
+Mara bleibt bei OpenCode 2
+Deine Nachricht hat Mara nicht erreicht
+Deine Nachricht an Mara ist doch angekommen
 Die Aufzeichnungen von CortexKit sind auf einem älteren Stand
+Raum „Design review“ gibt es jetzt nur noch auf Studio, mit dem ganzen Verlauf
+Die Kopie von Raum „Design review“ wurde auf Studio entfernt: Sie ließ sich nicht wiederherstellen
+Raum „Design review“ ist auf Studio immer noch beschädigt
+Raum „Design review“ ist auf Studio nur teilweise wiederhergestellt
+Raum „Design review“ ist auf Studio wiederhergestellt
+Gemeinsame Räume sind auf Studio pausiert
+Studio darf nicht in die gemeinsamen Räume
+Nachrichten in gemeinsamen Räumen verlassen Studio nicht
+Raum „Design review“ hält Nachrichten zurück
+Raum „Design review“ ist pausiert
+Raum „Design review“ bekommt auf Studio keine Nachrichten mehr von deinen anderen Computern
 Mara bleibt bei Claude Code
 Mara steckt beim Wechsel zu OpenCode fest
 OpenCode ist noch nicht bereit für Mara
@@ -6681,6 +6700,7 @@ Deine Nachricht an Mara ist doch angekommen
 Deine Nachricht hat Mara nicht erreicht
 Der Umzug von Mara auf Laptop ist noch nicht bestätigt
 Bei „Agentenprogramme von Drittanbietern“ kommen keine Nachrichten an
+Der Chat von Mara ist nicht in der Sicherung.
 Die Kopie von Raum „Garden plans“ wurde auf Studio entfernt: Sie ließ sich nicht wiederherstellen
 Raum „Garden plans“ bekommt auf Studio keine Nachrichten mehr von deinen anderen Computern
 Raum „Garden plans“ hält Nachrichten zurück
@@ -6735,6 +6755,19 @@ Der Chat von Mara ist nicht gestartet
 Der Chat von Mara lehnt Nachrichten ab
     Alle 2 wartenden Nachrichten bleiben gespeichert. Es wird noch einmal versucht, sie zuzustellen, wenn das Programm, in dem der Chat läuft, neu startet oder wenn du die Einstellungen von Mara änderst.
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Eigene Dateien von Mara sind noch auf diesem Computer
+    Mara ist im Ruhestand, aber die Dateien wurden nicht gelöscht. Sie liegen in /workspace/example. Kopiere, was du behalten willst. Danach kannst du den Ordner löschen.
+
+--- on a phone, from Studio
+Eigene Dateien von Mara sind noch auf Studio
+    Mara ist im Ruhestand, aber die Dateien wurden nicht gelöscht. Sie liegen in /workspace/example. Kopiere, was du behalten willst. Danach kannst du den Ordner löschen.
+
+--- on a phone, from a computer without a name
+Eigene Dateien von Mara sind noch auf einem Computer
+    Mara ist im Ruhestand, aber die Dateien wurden nicht gelöscht. Sie liegen in /workspace/example. Kopiere, was du behalten willst. Danach kannst du den Ordner löschen.
 
 === fonso-files-stayed
 --- on that computer
@@ -6827,6 +6860,32 @@ Mehrere Fonsos eines Computers wurden gleichzeitig auf einem anderen gemeldet
 Keiner der 3 Chats wurde übernommen
     Das Gedächtnis und die Notizen eines Projekts konnten nicht übernommen werden. Sieh im Import nach, woran es lag, und versuch es noch einmal.
 
+=== import-finished
+--- on that computer
+Alle 3 Chats sind jetzt hier
+    Bei einem langen Chat kann es ein paar Minuten dauern, bis alle Nachrichten zu sehen sind.
+
+--- on a phone, from Studio
+Alle 3 Chats sind jetzt auf Studio
+    Bei einem langen Chat kann es ein paar Minuten dauern, bis alle Nachrichten zu sehen sind.
+
+--- on a phone, from a computer without a name
+Alle 3 Chats wurden übernommen
+    Bei einem langen Chat kann es ein paar Minuten dauern, bis alle Nachrichten zu sehen sind.
+
+=== import-finished-projects-alone
+--- on that computer
+Jetzt hier: Gedächtnis und Notizen deiner Projekte
+    Alle Fonsos dieser Projekte können das Gedächtnis und die Notizen nutzen.
+
+--- on a phone, from Studio
+Jetzt auf Studio: Gedächtnis und Notizen deiner Projekte
+    Alle Fonsos dieser Projekte können das Gedächtnis und die Notizen nutzen.
+
+--- on a phone, from a computer without a name
+Übernommen: Gedächtnis und Notizen deiner Projekte
+    Alle Fonsos dieser Projekte können das Gedächtnis und die Notizen nutzen.
+
 === import-finished-in-part
 --- on that computer
 1 von 3 Chats übernommen
@@ -6899,11 +6958,212 @@ Arbeit wartet auf ein freies Modell
 Arbeit wartet, bis Example Model wieder frei ist
     2 Aufgaben warten seit 27 Dec, 09:50. Nächster Versuch: 27 Dec, 10:10. Die Arbeit geht von selbst weiter.
 
+=== change-stuck
+--- on that computer
+Mara steckt beim Wechsel zu Claude Code fest
+    Nachrichten warten, bis der Wechsel abgeschlossen ist. Öffne die Seite von Mara, um zu sehen, woran es liegt, und versuch es dort noch einmal.
+
+=== change-waits
+--- on that computer
+Claude Code ist noch nicht bereit für Mara
+    Der Chat ist gespeichert, und der Wechsel geht von selbst weiter, sobald Claude Code antwortet. Du musst nichts tun.
+
+=== change-stalled
+--- on that computer
+Mara bleibt bei OpenCode 2
+    Beim Speichern der älteren Nachrichten ging es eine Stunde lang nicht voran, deshalb wurde der Wechsel zu Claude Code abgebrochen. Versuch es später noch einmal.
+
+=== change-turn-paused
+--- on that computer
+Mara bleibt bei OpenCode 2
+    Eine angefangene Antwort wartet auf deine Entscheidung zu einem Ausgabenlimit, und ein Wechsel ist erst möglich, wenn diese Antwort beendet ist. Entscheide über das Limit oder stoppe diese Antwort. Versuch dann den Wechsel noch einmal.
+
+=== change-turn-too-long
+--- on that computer
+Mara bleibt bei OpenCode 2
+    Nach 15 Minuten lief noch eine Antwort, deshalb wurde der Wechsel zu Claude Code abgebrochen. Versuch es noch einmal, wenn die Antwort fertig ist.
+
+=== change-part-failed
+--- on that computer
+Mara bleibt bei OpenCode 2
+    „Key Guard“ hat zehn Minuten lang nicht geantwortet. Deshalb wurde der Wechsel zu Claude Code abgebrochen und nichts übertragen.
+
+=== change-not-possible
+--- on that computer
+Mara bleibt bei OpenCode 2
+    Der Wechsel von OpenCode 2 zu Claude Code wurde abgebrochen. Die Liste der älteren Nachrichten des Fonsos passt nicht zu der vom letzten Wechsel. Vor einem Update hilft kein neuer Versuch.
+
+=== message-not-delivered-offline
+--- on that computer
+Deine Nachricht hat Mara nicht erreicht
+    Mara läuft auf Laptop, und der andere Computer war 7 days lang nicht erreichbar. Sende deine Nachricht noch einmal, sobald Laptop eingeschaltet ist.
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+Deine Nachricht hat Mara nicht erreicht
+    Mara läuft auf einem anderen Computer, und eine Nachricht mit einer Datei lässt sich dorthin noch nicht weitergeben. Sende sie stattdessen in Alfonso im Chat von Mara.
+
+=== message-not-delivered-long
+--- on that computer
+Deine Nachricht hat Mara nicht erreicht
+    Mara läuft auf Laptop, und deine Nachricht ist zu lang, um dorthin weitergegeben zu werden. Teile sie auf oder sende sie in Alfonso im Chat von Mara.
+
+=== message-delivered-late
+--- on that computer
+Deine Nachricht an Mara ist doch angekommen
+    Der andere Computer hat sie rechtzeitig angenommen, aber dieser Computer hat das erst jetzt erfahren. Sende sie nicht noch einmal.
+
+--- on a phone, from Studio
+Deine Nachricht an Mara ist doch angekommen
+    Der andere Computer hat sie rechtzeitig angenommen, aber Studio hat das erst jetzt erfahren. Sende sie nicht noch einmal.
+
+--- on a phone, from a computer without a name
+Deine Nachricht an Mara ist doch angekommen
+    Der andere Computer hat sie rechtzeitig angenommen, aber der Computer, der sie weitergegeben hat, hat es erst jetzt erfahren. Sende sie nicht noch einmal.
+
 === alert-with-words
 --- on that computer
 Die Aufzeichnungen von CortexKit sind auf einem älteren Stand
     Was von 27 Dec, 09:50 bis 27 Dec, 10:10 passiert ist, fehlt: Nachrichten können verloren sein oder zweimal ankommen, fertige Arbeit kann offen aussehen, und Fragen, die du beantwortet hast, sind wieder offen.
     Mara, Sable, Wren und noch 4 können nicht antworten, weil sie erst danach dazugekommen sind. Schick sie in den Ruhestand und stell sie noch einmal ein.
+
+=== room-only-here
+--- on that computer
+Raum „Design review“ gibt es jetzt nur noch auf diesem Computer, mit dem ganzen Verlauf
+    Neue Nachrichten aus dem Raum kommen auf deinen anderen Computern nicht mehr an.
+
+--- on a phone, from Studio
+Raum „Design review“ gibt es jetzt nur noch auf Studio, mit dem ganzen Verlauf
+    Neue Nachrichten aus dem Raum kommen auf deinen anderen Computern nicht mehr an.
+
+--- on a phone, from a computer without a name
+Raum „Design review“ gibt es jetzt nur noch auf einem einzigen Computer, mit dem ganzen Verlauf
+    Neue Nachrichten aus dem Raum kommen auf deinen anderen Computern nicht mehr an.
+
+=== room-copy-removed
+--- on that computer
+Die Kopie von Raum „Design review“ wurde auf diesem Computer entfernt: Sie ließ sich nicht wiederherstellen
+    Die anderen Computer haben nicht mehr alle Nachrichten, die für die Wiederherstellung nötig sind.
+
+--- on a phone, from Studio
+Die Kopie von Raum „Design review“ wurde auf Studio entfernt: Sie ließ sich nicht wiederherstellen
+    Die anderen Computer haben nicht mehr alle Nachrichten, die für die Wiederherstellung nötig sind.
+
+--- on a phone, from a computer without a name
+Die Kopie von Raum „Design review“ wurde auf einem Computer entfernt: Sie ließ sich nicht wiederherstellen
+    Die anderen Computer haben nicht mehr alle Nachrichten, die für die Wiederherstellung nötig sind.
+
+=== room-still-damaged
+--- on that computer
+Raum „Design review“ ist auf diesem Computer immer noch beschädigt
+    Im gemeinsamen Verlauf ist eine Lücke, oder zwei Computer haben verschiedene Fassungen desselben Raums. Die Nachrichten hier sind unverändert.
+
+--- on a phone, from Studio
+Raum „Design review“ ist auf Studio immer noch beschädigt
+    Im gemeinsamen Verlauf ist eine Lücke, oder zwei Computer haben verschiedene Fassungen desselben Raums. Die Nachrichten auf Studio sind unverändert.
+
+--- on a phone, from a computer without a name
+Raum „Design review“ ist auf einem Computer immer noch beschädigt
+    Im gemeinsamen Verlauf ist eine Lücke, oder zwei Computer haben verschiedene Fassungen desselben Raums. Die Nachrichten dort sind unverändert.
+
+=== room-partly-rebuilt
+--- on that computer
+Raum „Design review“ ist auf diesem Computer nur teilweise wiederhergestellt
+    Die Nachrichten, die nur dieser Computer hatte, sind jetzt auch auf deinen anderen Computern. Eine Nachricht im gemeinsamen Verlauf ließ sich nicht öffnen oder speichern. Wieder da: 1,234 von 2,345 Nachrichten. Die übrigen sind auf diesem Computer nicht mehr lesbar.
+
+--- on a phone, from Studio
+Raum „Design review“ ist auf Studio nur teilweise wiederhergestellt
+    Die Nachrichten, die nur Studio hatte, sind jetzt auch auf deinen anderen Computern. Eine Nachricht im gemeinsamen Verlauf ließ sich nicht öffnen oder speichern. Wieder da: 1,234 von 2,345 Nachrichten. Die übrigen sind auf Studio nicht mehr lesbar.
+
+--- on a phone, from a computer without a name
+Raum „Design review“ ist auf einem Computer nur teilweise wiederhergestellt
+    Die Nachrichten, die nur der eine Computer hatte, sind jetzt auch auf deinen anderen Computern. Eine Nachricht im gemeinsamen Verlauf ließ sich nicht öffnen oder speichern. Wieder da: 1,234 von 2,345 Nachrichten. Die übrigen sind auf dem Computer nicht mehr lesbar.
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+Raum „Design review“ ist auf diesem Computer nur teilweise wiederhergestellt
+    Der gemeinsame Verlauf kam unvollständig oder unlesbar an. Anzahl der Nachrichten, die wieder da sind: 1. Die übrigen sind auf diesem Computer nicht mehr lesbar.
+
+--- on a phone, from Studio
+Raum „Design review“ ist auf Studio nur teilweise wiederhergestellt
+    Der gemeinsame Verlauf kam unvollständig oder unlesbar an. Anzahl der Nachrichten, die wieder da sind: 1. Die übrigen sind auf Studio nicht mehr lesbar.
+
+--- on a phone, from a computer without a name
+Raum „Design review“ ist auf einem Computer nur teilweise wiederhergestellt
+    Der gemeinsame Verlauf kam unvollständig oder unlesbar an. Anzahl der Nachrichten, die wieder da sind: 1. Die übrigen sind auf dem Computer nicht mehr lesbar.
+
+=== room-rebuilt
+--- on that computer
+Raum „Design review“ ist auf diesem Computer wiederhergestellt
+    Alle Nachrichten, die deine Computer teilen, sind da.
+
+--- on a phone, from Studio
+Raum „Design review“ ist auf Studio wiederhergestellt
+    Alle Nachrichten, die deine Computer teilen, sind da.
+
+--- on a phone, from a computer without a name
+Raum „Design review“ ist auf einem Computer wiederhergestellt
+    Alle Nachrichten, die deine Computer teilen, sind da.
+
+=== room-identity
+--- on that computer
+Gemeinsame Räume sind auf diesem Computer pausiert
+    Die Räume kennen diesen Computer unter einer anderen Identität.
+
+--- on a phone, from Studio
+Gemeinsame Räume sind auf Studio pausiert
+    Die Räume kennen Studio unter einer anderen Identität.
+
+--- on a phone, from a computer without a name
+Gemeinsame Räume sind auf einem Computer pausiert
+    Die Räume kennen den Computer unter einer anderen Identität.
+
+=== room-not-allowed
+--- on that computer
+Dieser Computer darf nicht in die gemeinsamen Räume
+    Die gemeinsamen Räume bekommen dort keine Nachrichten von den anderen Computern.
+
+--- on a phone, from Studio
+Studio darf nicht in die gemeinsamen Räume
+    Die gemeinsamen Räume bekommen dort keine Nachrichten von den anderen Computern.
+
+--- on a phone, from a computer without a name
+Einer deiner Computer darf nicht in die gemeinsamen Räume
+    Die gemeinsamen Räume bekommen dort keine Nachrichten von den anderen Computern.
+
+=== room-stuck
+--- on that computer
+Nachrichten in gemeinsamen Räumen verlassen diesen Computer nicht
+    Die nächste Nachricht, die hinausgehen soll, stammt von einem anderen Computer.
+
+--- on a phone, from Studio
+Nachrichten in gemeinsamen Räumen verlassen Studio nicht
+    Die nächste Nachricht, die hinausgehen soll, stammt von einem anderen Computer.
+
+--- on a phone, from a computer without a name
+Nachrichten in gemeinsamen Räumen verlassen einen deiner Computer nicht
+    Die nächste Nachricht, die hinausgehen soll, stammt von einem anderen Computer.
+
+=== room-holds-posts
+--- on that computer
+Raum „Design review“ hält Nachrichten zurück
+    Seit zehn Minuten ist nicht bekannt, auf welchem Computer einige der Mitglieder sind. Sobald das klar ist, werden die Nachrichten gesendet.
+
+=== room-damaged
+--- on that computer
+Raum „Design review“ ist pausiert
+    Eine Nachricht von einem anderen Computer ist beschädigt. Die nachfolgenden Nachrichten warten.
+
+=== room-gets-nothing
+--- on that computer
+Raum „Design review“ bekommt keine Nachrichten mehr von deinen anderen Computern
+
+--- on a phone, from Studio
+Raum „Design review“ bekommt auf Studio keine Nachrichten mehr von deinen anderen Computern
+
+--- on a phone, from a computer without a name
+Raum „Design review“ bekommt auf einem Computer keine Nachrichten mehr von den anderen
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -7228,6 +7488,11 @@ Der Umzug von Mara auf Laptop ist noch nicht bestätigt
 Bei „Agentenprogramme von Drittanbietern“ kommen keine Nachrichten an
     Mara hat 10 minutes lang keine bekommen. Die Nachrichten warten und kommen an, sobald es wieder geht.
 
+=== restored-without-its-chat
+--- on that computer
+Der Chat von Mara ist nicht in der Sicherung.
+    Board, Aufgaben und Nachrichten sind da, aber ohne den Chat ist keine Antwort möglich. Stelle eine andere Sicherung wieder her, die den Chat enthält, oder stell für die Arbeit einen neuen Fonso ein.
+
 === room-copy-removed
 --- on that computer
 Die Kopie von Raum „Garden plans“ wurde auf diesem Computer entfernt: Sie ließ sich nicht wiederherstellen
@@ -7436,6 +7701,7 @@ Key Guard was turned off on Studio.
 Key Guard was removed from Studio.
 Mara’s chat didn’t start.
 Mara’s chat refuses its messages.
+Mara’s own files are still on Studio.
 Mara’s own files stayed on Studio.
 Mara waits until you approve its folder.
 Mara isn’t receiving messages.
@@ -7449,6 +7715,8 @@ Mara waits for Key Guard, which you haven’t allowed in its chats.
 Mara can’t run, because no account for its model is free.
 Several Fonsos of Studio were reported on another computer at once.
 None of the 3 chats came over.
+All 3 chats are on Studio now.
+The memories and notes of your projects are on Studio now.
 1 of 3 chats came over.
 The memories and notes of 1 of 3 projects came over.
 The chat is on Studio now, but not everything came along.
@@ -7460,7 +7728,23 @@ Your spending limit of $5.00 a month is used up.
 A worker of Mara is stuck.
 Work waits for room on a model.
 Work waits for room on Example Model.
+Mara’s change to Claude Code stopped halfway.
+Claude Code isn’t ready for Mara yet.
+Mara stays on OpenCode 2.
+Your message didn’t reach Mara.
+Your message to Mara did arrive after all.
 CortexKit’s records are from an earlier time.
+Room “Design review” lives only on Studio now, with all its history.
+Studio’s copy of room “Design review” was removed, because it couldn’t be rebuilt.
+Studio’s copy of room “Design review” is still damaged.
+Studio’s copy of room “Design review” was only partly rebuilt.
+Studio’s copy of room “Design review” was rebuilt.
+Rooms that your computers share are paused on Studio.
+Studio isn’t allowed into the rooms that your computers share.
+Messages in shared rooms don’t leave Studio.
+Room “Design review” holds messages back.
+Room “Design review” is paused.
+Room “Design review” on Studio gets no messages from your other computers any more.
 Mara stays on Claude Code.
 Mara’s change to OpenCode stopped halfway.
 OpenCode isn’t ready for Mara yet.
@@ -7479,6 +7763,7 @@ Your message to Mara did arrive after all.
 Your message didn’t reach Mara.
 Mara’s move to Laptop hasn’t finished.
 Messages aren’t reaching Third-Party Harnesses.
+Mara’s chat isn’t in the backup.
 Studio’s copy of room “Garden plans” was removed, because it couldn’t be rebuilt.
 Room “Garden plans” on Studio gets no messages from your other computers any more.
 Room “Garden plans” holds messages back.
@@ -7533,6 +7818,19 @@ Mara’s chat didn’t start.
 Mara’s chat refuses its messages.
     All 2 waiting messages are kept. They’re tried again when the program that runs the chat restarts, or when you change Mara’s setup.
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Mara’s own files are still on this computer.
+    Mara is retired, but its files aren’t deleted. They are in /workspace/example. Copy what you want to keep. Then you can delete the folder.
+
+--- on a phone, from Studio
+Mara’s own files are still on Studio.
+    Mara is retired, but its files aren’t deleted. They are in /workspace/example. Copy what you want to keep. Then you can delete the folder.
+
+--- on a phone, from a computer without a name
+Mara’s own files are still on a computer.
+    Mara is retired, but its files aren’t deleted. They are in /workspace/example. Copy what you want to keep. Then you can delete the folder.
 
 === fonso-files-stayed
 --- on that computer
@@ -7625,6 +7923,32 @@ Several Fonsos of one computer were reported on another one at once.
 None of the 3 chats came over.
     The memories and notes of one project couldn’t be brought over. See in the import what stopped it, and try again.
 
+=== import-finished
+--- on that computer
+All 3 chats are here.
+    A long chat can take a few minutes to show all its messages.
+
+--- on a phone, from Studio
+All 3 chats are on Studio now.
+    A long chat can take a few minutes to show all its messages.
+
+--- on a phone, from a computer without a name
+All 3 chats were brought over.
+    A long chat can take a few minutes to show all its messages.
+
+=== import-finished-projects-alone
+--- on that computer
+The memories and notes of your projects are here.
+    Every Fonso of these projects can use these memories and notes.
+
+--- on a phone, from Studio
+The memories and notes of your projects are on Studio now.
+    Every Fonso of these projects can use these memories and notes.
+
+--- on a phone, from a computer without a name
+The memories and notes of your projects were brought over.
+    Every Fonso of these projects can use these memories and notes.
+
 === import-finished-in-part
 --- on that computer
 1 of 3 chats came over.
@@ -7697,11 +8021,212 @@ Work waits for room on a model.
 Work waits for room on Example Model.
     2 tasks have waited since 27 Dec, 09:50. The next try is at 27 Dec, 10:10, and the work goes on by itself.
 
+=== change-stuck
+--- on that computer
+Mara’s change to Claude Code stopped halfway.
+    Its messages wait until the change is finished. Open Mara’s page to see why it stopped, and try again there.
+
+=== change-waits
+--- on that computer
+Claude Code isn’t ready for Mara yet.
+    The chat is saved, and the change goes on by itself as soon as Claude Code answers. You don’t have to do anything.
+
+=== change-stalled
+--- on that computer
+Mara stays on OpenCode 2.
+    Saving its older messages made no progress for an hour, so the change to Claude Code was given up. Try again later.
+
+=== change-turn-paused
+--- on that computer
+Mara stays on OpenCode 2.
+    Its answer waits for your decision about a spending limit, and a change can only begin after an answer. Decide or stop the answer, then try again.
+
+=== change-turn-too-long
+--- on that computer
+Mara stays on OpenCode 2.
+    It was still answering after 15 minutes, so the change to Claude Code was given up. Try again when it has answered.
+
+=== change-part-failed
+--- on that computer
+Mara stays on OpenCode 2.
+    Key Guard gave no answer for ten minutes, so the change to Claude Code was given up and nothing moved.
+
+=== change-not-possible
+--- on that computer
+Mara stays on OpenCode 2.
+    The change from OpenCode 2 to Claude Code was given up. The list of the Fonso’s older messages doesn’t match the one from its last change. Trying again won’t help before an update.
+
+=== message-not-delivered-offline
+--- on that computer
+Your message didn’t reach Mara.
+    Mara lives on Laptop, and that computer hasn’t been reachable for 7 days. Send your message again once Laptop is on.
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+Your message didn’t reach Mara.
+    Mara lives on another computer, and a message with a file can’t be passed on there yet. Send it in Mara’s chat in Alfonso instead.
+
+=== message-not-delivered-long
+--- on that computer
+Your message didn’t reach Mara.
+    Mara lives on Laptop, and your message is too long to be passed on there. Split it, or send it in Mara’s chat in Alfonso instead.
+
+=== message-delivered-late
+--- on that computer
+Your message to Mara did arrive after all.
+    The other computer accepted it in time, and this computer only heard of it now. Don’t send it again.
+
+--- on a phone, from Studio
+Your message to Mara did arrive after all.
+    The other computer accepted it in time, and Studio only heard of it now. Don’t send it again.
+
+--- on a phone, from a computer without a name
+Your message to Mara did arrive after all.
+    The other computer accepted it in time, and the computer that passed it on only heard of it now. Don’t send it again.
+
 === alert-with-words
 --- on that computer
 CortexKit’s records are from an earlier time.
     What happened between 27 Dec, 09:50 and 27 Dec, 10:10 is missing: messages may be lost or arrive twice, finished work may look open, and questions that you answered are open again.
     Mara, Sable, Wren and 4 more can’t answer, because they joined after that time. Retire them and hire them again.
+
+=== room-only-here
+--- on that computer
+Room “Design review” lives only on this computer now, with all its history.
+    Your other computers don’t get its new posts any more.
+
+--- on a phone, from Studio
+Room “Design review” lives only on Studio now, with all its history.
+    Your other computers don’t get its new posts any more.
+
+--- on a phone, from a computer without a name
+Room “Design review” lives only on one computer now, with all its history.
+    Your other computers don’t get its new posts any more.
+
+=== room-copy-removed
+--- on that computer
+This computer’s copy of room “Design review” was removed, because it couldn’t be rebuilt.
+    The other computers no longer have all the messages that are needed for it.
+
+--- on a phone, from Studio
+Studio’s copy of room “Design review” was removed, because it couldn’t be rebuilt.
+    The other computers no longer have all the messages that are needed for it.
+
+--- on a phone, from a computer without a name
+A computer’s copy of room “Design review” was removed, because it couldn’t be rebuilt.
+    The other computers no longer have all the messages that are needed for it.
+
+=== room-still-damaged
+--- on that computer
+This computer’s copy of room “Design review” is still damaged.
+    The shared history has a gap, or two computers have different versions of the same room. Its messages here are unchanged.
+
+--- on a phone, from Studio
+Studio’s copy of room “Design review” is still damaged.
+    The shared history has a gap, or two computers have different versions of the same room. Its messages on Studio are unchanged.
+
+--- on a phone, from a computer without a name
+A computer’s copy of room “Design review” is still damaged.
+    The shared history has a gap, or two computers have different versions of the same room. Its messages there are unchanged.
+
+=== room-partly-rebuilt
+--- on that computer
+This computer’s copy of room “Design review” was only partly rebuilt.
+    The posts that only this computer had are with your other computers now. A message in the shared history couldn’t be opened or saved. Posts back here: 1,234 of 2,345. The others can’t be read on this computer any more.
+
+--- on a phone, from Studio
+Studio’s copy of room “Design review” was only partly rebuilt.
+    The posts that only Studio had are with your other computers now. A message in the shared history couldn’t be opened or saved. Posts back on Studio: 1,234 of 2,345. The others can’t be read on Studio any more.
+
+--- on a phone, from a computer without a name
+A computer’s copy of room “Design review” was only partly rebuilt.
+    The posts that only that computer had are with your other computers now. A message in the shared history couldn’t be opened or saved. Posts back there: 1,234 of 2,345. The others can’t be read on that computer any more.
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+This computer’s copy of room “Design review” was only partly rebuilt.
+    The shared history arrived incomplete or unreadable. Posts back here: 1. The others can’t be read on this computer any more.
+
+--- on a phone, from Studio
+Studio’s copy of room “Design review” was only partly rebuilt.
+    The shared history arrived incomplete or unreadable. Posts back on Studio: 1. The others can’t be read on Studio any more.
+
+--- on a phone, from a computer without a name
+A computer’s copy of room “Design review” was only partly rebuilt.
+    The shared history arrived incomplete or unreadable. Posts back there: 1. The others can’t be read on that computer any more.
+
+=== room-rebuilt
+--- on that computer
+This computer’s copy of room “Design review” was rebuilt.
+    It has all the posts that your computers share.
+
+--- on a phone, from Studio
+Studio’s copy of room “Design review” was rebuilt.
+    It has all the posts that your computers share.
+
+--- on a phone, from a computer without a name
+A computer’s copy of room “Design review” was rebuilt.
+    It has all the posts that your computers share.
+
+=== room-identity
+--- on that computer
+Rooms that your computers share are paused on this computer.
+    This computer’s identity isn’t the one that the rooms know.
+
+--- on a phone, from Studio
+Rooms that your computers share are paused on Studio.
+    Studio’s identity isn’t the one that the rooms know.
+
+--- on a phone, from a computer without a name
+Rooms that your computers share are paused on one computer.
+    That computer’s identity isn’t the one that the rooms know.
+
+=== room-not-allowed
+--- on that computer
+This computer isn’t allowed into the rooms that your computers share.
+    Its shared rooms get no messages from the others.
+
+--- on a phone, from Studio
+Studio isn’t allowed into the rooms that your computers share.
+    Its shared rooms get no messages from the others.
+
+--- on a phone, from a computer without a name
+One of your computers isn’t allowed into the rooms that they share.
+    Its shared rooms get no messages from the others.
+
+=== room-stuck
+--- on that computer
+Messages in shared rooms don’t leave this computer.
+    The next one to send was written by another computer.
+
+--- on a phone, from Studio
+Messages in shared rooms don’t leave Studio.
+    The next one to send was written by another computer.
+
+--- on a phone, from a computer without a name
+Messages in shared rooms don’t leave one of your computers.
+    The next one to send was written by another computer.
+
+=== room-holds-posts
+--- on that computer
+Room “Design review” holds messages back.
+    For ten minutes it couldn’t tell on which computer some of its members are. The messages go out as soon as it knows.
+
+=== room-damaged
+--- on that computer
+Room “Design review” is paused.
+    A message from another computer is damaged, and the ones after it wait.
+
+=== room-gets-nothing
+--- on that computer
+Room “Design review” gets no messages from your other computers any more.
+
+--- on a phone, from Studio
+Room “Design review” on Studio gets no messages from your other computers any more.
+
+--- on a phone, from a computer without a name
+Room “Design review” on one computer gets no messages from your other computers any more.
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -8026,6 +8551,11 @@ Mara’s move to Laptop hasn’t finished.
 Messages aren’t reaching Third-Party Harnesses.
     Mara got none for 10 minutes. They wait and arrive once it works again.
 
+=== restored-without-its-chat
+--- on that computer
+Mara’s chat isn’t in the backup.
+    Its board, tasks and messages are here, but it can’t answer without its chat. Bring back another backup that has the chat, or hire a new Fonso for its work.
+
 === room-copy-removed
 --- on that computer
 This computer’s copy of room “Garden plans” was removed, because it couldn’t be rebuilt.
@@ -8234,6 +8764,7 @@ Only the titles, on a phone, from Studio
 «Key Guard» se quitó de Studio
 El chat de Mara no se inició
 El chat de Mara rechaza los mensajes
+Los archivos propios de Mara siguen en Studio
 Los archivos propios de Mara se quedaron en Studio
 Mara espera a que apruebes su carpeta
 Mara no recibe mensajes
@@ -8247,6 +8778,8 @@ Mara espera a «Key Guard», que no has permitido en sus chats
 Mara no puede funcionar porque no hay ninguna cuenta libre para su modelo
 Varios Fonsos de Studio se detectaron a la vez en otro equipo
 No se trajo ninguno de los 3 chats
+Los 3 chats ya están en Studio
+Ya están en Studio los recuerdos y las notas de tus proyectos
 Chats importados: 1 de 3
 Proyectos con recuerdos y notas importados: 1 de 3
 El chat ya está en Studio, pero falta algo
@@ -8258,7 +8791,23 @@ Límite de gasto agotado: $5.00 al mes
 Un agente auxiliar de Mara no avanza
 Hay trabajo esperando un modelo libre
 Hay trabajo esperando a que Example Model quede libre
+El cambio de Mara a Claude Code se quedó a medias
+Claude Code aún no puede recibir a Mara
+Mara sigue en OpenCode 2
+Tu mensaje no llegó a Mara
+Tu mensaje a Mara al final sí llegó
 Los registros de CortexKit son de un momento anterior
+La sala «Design review» sigue activa solo en Studio, con todo su historial
+Se quitó de Studio la copia de la sala «Design review» porque no se pudo reconstruir
+La copia de la sala «Design review» sigue dañada en Studio
+La copia de la sala «Design review» solo se ha reconstruido en parte en Studio
+La copia de la sala «Design review» se ha reconstruido en Studio
+Las salas compartidas están en pausa en Studio
+Studio no tiene permiso para las salas compartidas
+Los mensajes de las salas compartidas no salen de Studio
+La sala «Design review» retiene mensajes
+La sala «Design review» está en pausa
+Sala «Design review»: a Studio ya no le llegan mensajes de tus otros equipos
 Mara sigue en Claude Code
 El cambio de Mara a OpenCode se quedó a medias
 OpenCode aún no puede recibir a Mara
@@ -8277,6 +8826,7 @@ Tu mensaje a Mara al final sí llegó
 Tu mensaje no llegó a Mara
 El traslado de Mara a Laptop no ha terminado
 A «Programas de agentes de terceros» no le llegan los mensajes
+El chat de Mara no está en la copia de seguridad.
 Se quitó de Studio la copia de la sala «Garden plans» porque no se pudo reconstruir
 Sala «Garden plans»: a Studio ya no le llegan mensajes de tus otros equipos
 La sala «Garden plans» retiene mensajes
@@ -8331,6 +8881,19 @@ El chat de Mara no se inició
 El chat de Mara rechaza los mensajes
     Se conservan todos los mensajes en espera (2). Se volverá a intentar enviarlos cuando se reinicie el programa con el que funciona el chat, o cuando cambies los ajustes de Mara.
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Los archivos propios de Mara siguen en este equipo
+    Mara se jubiló, pero sus archivos no se han eliminado. Están en /workspace/example. Copia lo que quieras conservar. Después puedes eliminar la carpeta.
+
+--- on a phone, from Studio
+Los archivos propios de Mara siguen en Studio
+    Mara se jubiló, pero sus archivos no se han eliminado. Están en /workspace/example. Copia lo que quieras conservar. Después puedes eliminar la carpeta.
+
+--- on a phone, from a computer without a name
+Los archivos propios de Mara siguen en un equipo
+    Mara se jubiló, pero sus archivos no se han eliminado. Están en /workspace/example. Copia lo que quieras conservar. Después puedes eliminar la carpeta.
 
 === fonso-files-stayed
 --- on that computer
@@ -8423,6 +8986,32 @@ Varios Fonsos de un equipo se detectaron a la vez en otro
 No se trajo ninguno de los 3 chats
     No se pudieron traer los recuerdos y las notas de un proyecto. Mira en la importación qué la detuvo y vuelve a intentarlo.
 
+=== import-finished
+--- on that computer
+Los 3 chats ya están aquí
+    Un chat largo puede tardar unos minutos en mostrar todos sus mensajes.
+
+--- on a phone, from Studio
+Los 3 chats ya están en Studio
+    Un chat largo puede tardar unos minutos en mostrar todos sus mensajes.
+
+--- on a phone, from a computer without a name
+Se han traído los 3 chats
+    Un chat largo puede tardar unos minutos en mostrar todos sus mensajes.
+
+=== import-finished-projects-alone
+--- on that computer
+Ya están aquí los recuerdos y las notas de tus proyectos
+    Todos los Fonsos de estos proyectos pueden usar esos recuerdos y notas.
+
+--- on a phone, from Studio
+Ya están en Studio los recuerdos y las notas de tus proyectos
+    Todos los Fonsos de estos proyectos pueden usar esos recuerdos y notas.
+
+--- on a phone, from a computer without a name
+Se han traído los recuerdos y las notas de tus proyectos
+    Todos los Fonsos de estos proyectos pueden usar esos recuerdos y notas.
+
 === import-finished-in-part
 --- on that computer
 Chats importados: 1 de 3
@@ -8495,11 +9084,212 @@ Hay trabajo esperando un modelo libre
 Hay trabajo esperando a que Example Model quede libre
     Hay 2 tareas en espera. Inicio de la espera: 27 Dec, 09:50. Próximo intento: 27 Dec, 10:10. El trabajo continuará por sí solo.
 
+=== change-stuck
+--- on that computer
+El cambio de Mara a Claude Code se quedó a medias
+    Los mensajes esperan hasta que termine el cambio. Abre la página de Mara para ver por qué se detuvo y vuelve a intentarlo allí.
+
+=== change-waits
+--- on that computer
+Claude Code aún no puede recibir a Mara
+    El chat está guardado y el cambio continuará por sí solo en cuanto Claude Code responda. No tienes que hacer nada.
+
+=== change-stalled
+--- on that computer
+Mara sigue en OpenCode 2
+    El guardado de los mensajes antiguos no avanzó en una hora, así que se abandonó el cambio a Claude Code. Vuelve a intentarlo más tarde.
+
+=== change-turn-paused
+--- on that computer
+Mara sigue en OpenCode 2
+    Hay una respuesta a medias que espera tu decisión sobre un límite de gasto, y el cambio solo puede empezar cuando termine la respuesta en curso. Decide o detén esa respuesta, y vuelve a intentarlo.
+
+=== change-turn-too-long
+--- on that computer
+Mara sigue en OpenCode 2
+    Después de 15 minutos aún había una respuesta en curso, así que se abandonó el cambio a Claude Code. Vuelve a intentarlo cuando haya terminado.
+
+=== change-part-failed
+--- on that computer
+Mara sigue en OpenCode 2
+    «Key Guard» no respondió durante diez minutos, así que se abandonó el cambio a Claude Code y no se trasladó nada.
+
+=== change-not-possible
+--- on that computer
+Mara sigue en OpenCode 2
+    Se abandonó el cambio de OpenCode 2 a Claude Code. La lista de mensajes antiguos del Fonso no coincide con la de su último cambio. Volver a intentarlo no servirá hasta que haya una actualización.
+
+=== message-not-delivered-offline
+--- on that computer
+Tu mensaje no llegó a Mara
+    Mara funciona en Laptop, y ese equipo lleva 7 days sin estar disponible. Vuelve a enviar tu mensaje cuando Laptop esté encendido.
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+Tu mensaje no llegó a Mara
+    Mara funciona en otro equipo, y un mensaje con un archivo todavía no se puede reenviar allí. Envíalo mejor en el chat de Mara en Alfonso.
+
+=== message-not-delivered-long
+--- on that computer
+Tu mensaje no llegó a Mara
+    Mara funciona en Laptop, y tu mensaje es demasiado largo para reenviarlo allí. Divídelo o envíalo en el chat de Mara en Alfonso.
+
+=== message-delivered-late
+--- on that computer
+Tu mensaje a Mara al final sí llegó
+    El otro equipo lo aceptó a tiempo, pero este equipo no se ha enterado hasta ahora. No lo envíes otra vez.
+
+--- on a phone, from Studio
+Tu mensaje a Mara al final sí llegó
+    El otro equipo lo aceptó a tiempo, pero Studio no se ha enterado hasta ahora. No lo envíes otra vez.
+
+--- on a phone, from a computer without a name
+Tu mensaje a Mara al final sí llegó
+    El otro equipo lo aceptó a tiempo, pero el equipo que lo reenvió no se ha enterado hasta ahora. No lo envíes otra vez.
+
 === alert-with-words
 --- on that computer
 Los registros de CortexKit son de un momento anterior
     Falta lo que pasó entre estos dos momentos: 27 Dec, 09:50 y 27 Dec, 10:10. Puede que se pierdan mensajes o lleguen dos veces y que trabajos terminados parezcan pendientes. Las preguntas que respondiste están abiertas de nuevo.
     Mara, Sable, Wren y 4 más no pueden responder porque se incorporaron después de ese momento. Jubílalos y vuelve a contratarlos.
+
+=== room-only-here
+--- on that computer
+La sala «Design review» sigue activa solo en este equipo, con todo su historial
+    Los mensajes nuevos de la sala ya no llegan a tus otros equipos.
+
+--- on a phone, from Studio
+La sala «Design review» sigue activa solo en Studio, con todo su historial
+    Los mensajes nuevos de la sala ya no llegan a tus otros equipos.
+
+--- on a phone, from a computer without a name
+La sala «Design review» sigue activa solo en un equipo, con todo su historial
+    Los mensajes nuevos de la sala ya no llegan a tus otros equipos.
+
+=== room-copy-removed
+--- on that computer
+Se quitó de este equipo la copia de la sala «Design review» porque no se pudo reconstruir
+    Los otros equipos ya no tienen todos los mensajes necesarios para reconstruirla.
+
+--- on a phone, from Studio
+Se quitó de Studio la copia de la sala «Design review» porque no se pudo reconstruir
+    Los otros equipos ya no tienen todos los mensajes necesarios para reconstruirla.
+
+--- on a phone, from a computer without a name
+Se quitó de un equipo la copia de la sala «Design review» porque no se pudo reconstruir
+    Los otros equipos ya no tienen todos los mensajes necesarios para reconstruirla.
+
+=== room-still-damaged
+--- on that computer
+La copia de la sala «Design review» sigue dañada en este equipo
+    En el historial compartido falta una parte, o dos equipos tienen versiones distintas de la misma sala. Los mensajes de aquí no han cambiado.
+
+--- on a phone, from Studio
+La copia de la sala «Design review» sigue dañada en Studio
+    En el historial compartido falta una parte, o dos equipos tienen versiones distintas de la misma sala. Los mensajes de Studio no han cambiado.
+
+--- on a phone, from a computer without a name
+La copia de la sala «Design review» sigue dañada en un equipo
+    En el historial compartido falta una parte, o dos equipos tienen versiones distintas de la misma sala. Los mensajes de allí no han cambiado.
+
+=== room-partly-rebuilt
+--- on that computer
+La copia de la sala «Design review» solo se ha reconstruido en parte en este equipo
+    Los mensajes que solo tenía este equipo ya están en tus otros equipos. Un mensaje del historial compartido no se pudo abrir o guardar. Mensajes recuperados: 1,234 de 2,345. Los demás ya no se pueden leer en este equipo.
+
+--- on a phone, from Studio
+La copia de la sala «Design review» solo se ha reconstruido en parte en Studio
+    Los mensajes que solo tenía Studio ya están en tus otros equipos. Un mensaje del historial compartido no se pudo abrir o guardar. Mensajes recuperados: 1,234 de 2,345. Los demás ya no se pueden leer en Studio.
+
+--- on a phone, from a computer without a name
+La copia de la sala «Design review» solo se ha reconstruido en parte en un equipo
+    Los mensajes que solo tenía ese equipo ya están en tus otros equipos. Un mensaje del historial compartido no se pudo abrir o guardar. Mensajes recuperados: 1,234 de 2,345. Los demás ya no se pueden leer en ese equipo.
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+La copia de la sala «Design review» solo se ha reconstruido en parte en este equipo
+    El historial compartido llegó incompleto o ilegible. Mensajes recuperados: 1. Los demás ya no se pueden leer en este equipo.
+
+--- on a phone, from Studio
+La copia de la sala «Design review» solo se ha reconstruido en parte en Studio
+    El historial compartido llegó incompleto o ilegible. Mensajes recuperados: 1. Los demás ya no se pueden leer en Studio.
+
+--- on a phone, from a computer without a name
+La copia de la sala «Design review» solo se ha reconstruido en parte en un equipo
+    El historial compartido llegó incompleto o ilegible. Mensajes recuperados: 1. Los demás ya no se pueden leer en ese equipo.
+
+=== room-rebuilt
+--- on that computer
+La copia de la sala «Design review» se ha reconstruido en este equipo
+    Contiene todos los mensajes que comparten tus equipos.
+
+--- on a phone, from Studio
+La copia de la sala «Design review» se ha reconstruido en Studio
+    Contiene todos los mensajes que comparten tus equipos.
+
+--- on a phone, from a computer without a name
+La copia de la sala «Design review» se ha reconstruido en un equipo
+    Contiene todos los mensajes que comparten tus equipos.
+
+=== room-identity
+--- on that computer
+Las salas compartidas están en pausa en este equipo
+    Las salas conocen este equipo con otra identidad.
+
+--- on a phone, from Studio
+Las salas compartidas están en pausa en Studio
+    Las salas conocen Studio con otra identidad.
+
+--- on a phone, from a computer without a name
+Las salas compartidas están en pausa en un equipo
+    Las salas conocen ese equipo con otra identidad.
+
+=== room-not-allowed
+--- on that computer
+Este equipo no tiene permiso para las salas compartidas
+    Sus salas compartidas no reciben mensajes de los otros equipos.
+
+--- on a phone, from Studio
+Studio no tiene permiso para las salas compartidas
+    Sus salas compartidas no reciben mensajes de los otros equipos.
+
+--- on a phone, from a computer without a name
+Uno de tus equipos no tiene permiso para las salas compartidas
+    Sus salas compartidas no reciben mensajes de los otros equipos.
+
+=== room-stuck
+--- on that computer
+Los mensajes de las salas compartidas no salen de este equipo
+    El próximo mensaje por enviar lo escribió otro equipo.
+
+--- on a phone, from Studio
+Los mensajes de las salas compartidas no salen de Studio
+    El próximo mensaje por enviar lo escribió otro equipo.
+
+--- on a phone, from a computer without a name
+Los mensajes de las salas compartidas no salen de uno de tus equipos
+    El próximo mensaje por enviar lo escribió otro equipo.
+
+=== room-holds-posts
+--- on that computer
+La sala «Design review» retiene mensajes
+    Desde hace diez minutos no se sabe en qué equipo están algunos de los miembros. Los mensajes se enviarán en cuanto se sepa.
+
+=== room-damaged
+--- on that computer
+La sala «Design review» está en pausa
+    Un mensaje de otro equipo está dañado, y los siguientes esperan.
+
+=== room-gets-nothing
+--- on that computer
+Sala «Design review»: ya no llegan mensajes de tus otros equipos
+
+--- on a phone, from Studio
+Sala «Design review»: a Studio ya no le llegan mensajes de tus otros equipos
+
+--- on a phone, from a computer without a name
+Sala «Design review»: a un equipo ya no le llegan mensajes de los otros
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -8824,6 +9614,11 @@ El traslado de Mara a Laptop no ha terminado
 A «Programas de agentes de terceros» no le llegan los mensajes
     Mara lleva 10 minutes sin recibir mensajes. Los mensajes esperan y llegarán cuando el programa vuelva a funcionar.
 
+=== restored-without-its-chat
+--- on that computer
+El chat de Mara no está en la copia de seguridad.
+    El tablero, las tareas y los mensajes están aquí, pero sin el chat no puede responder. Restaura otra copia de seguridad que tenga el chat o contrata a un nuevo Fonso para su trabajo.
+
 === room-copy-removed
 --- on that computer
 Se quitó de este equipo la copia de la sala «Garden plans» porque no se pudo reconstruir
@@ -9032,6 +9827,7 @@ La fonction « Key Guard » a été désactivée sur Studio
 La fonction « Key Guard » a été retirée de Studio
 La discussion de Mara n’a pas démarré
 La discussion de Mara refuse les messages
+Les fichiers propres à Mara sont encore sur Studio
 Les fichiers propres à Mara sont restés sur Studio
 Mara attend que vous approuviez son dossier
 Mara ne reçoit pas les messages
@@ -9045,6 +9841,8 @@ Mara attend « Key Guard », que vous n’avez pas autorisé dans ses discus
 Mara ne peut pas fonctionner, car aucun compte n’est libre pour son modèle
 Plusieurs Fonsos de Studio ont été signalés en même temps sur un autre ordinateur
 Aucune des 3 discussions n’a été reprise
+Les 3 discussions sont toutes sur Studio
+Maintenant sur Studio : souvenirs et notes de vos projets
 Discussions reprises : 1 sur 3
 Souvenirs et notes repris, par projet : 1 sur 3
 La discussion est maintenant sur Studio, mais tout n’a pas suivi
@@ -9056,7 +9854,23 @@ Limite de dépenses épuisée : $5.00 par mois
 Un agent auxiliaire de Mara n’avance plus
 Du travail attend qu’un modèle se libère
 Du travail attend, car Example Model n’est pas libre
+Le passage de Mara à Claude Code s’est arrêté à mi-chemin
+Claude Code n’est pas encore prêt pour Mara
+Mara reste sur OpenCode 2
+Votre message n’est pas arrivé à Mara
+Votre message à Mara est finalement arrivé
 Les données enregistrées de CortexKit datent d’un moment antérieur
+Le salon « Design review » n’existe plus que sur Studio, avec tout son historique
+Le salon « Design review » n’est plus sur Studio : sa copie n’a pas pu être reconstruite
+Le salon « Design review » est toujours endommagé sur Studio
+Le salon « Design review » n’est reconstruit qu’en partie sur Studio
+Le salon « Design review » est reconstruit sur Studio
+Les salons partagés sont en pause sur Studio
+Studio n’a pas l’autorisation d’accéder aux salons partagés
+Les messages des salons partagés ne quittent pas Studio
+Le salon « Design review » retient des messages
+Le salon « Design review » est en pause
+Salon « Design review » : sur Studio, plus aucun message n’arrive de vos autres ordinateurs
 Mara reste sur Claude Code
 Le passage de Mara à OpenCode s’est arrêté à mi-chemin
 OpenCode n’est pas encore prêt pour Mara
@@ -9075,6 +9889,7 @@ Votre message à Mara est finalement arrivé
 Votre message n’est pas arrivé à Mara
 Le déplacement de Mara vers Laptop n’est pas terminé
 Les messages n’arrivent pas à « Programmes d’agents tiers »
+La discussion de Mara n’est pas dans la sauvegarde.
 Le salon « Garden plans » n’est plus sur Studio : sa copie n’a pas pu être reconstruite
 Salon « Garden plans » : sur Studio, plus aucun message n’arrive de vos autres ordinateurs
 Le salon « Garden plans » retient des messages
@@ -9129,6 +9944,19 @@ La discussion de Mara n’a pas démarré
 La discussion de Mara refuse les messages
     Les 2 messages en attente sont tous conservés. Ils seront renvoyés quand le programme de la discussion redémarrera, ou quand vous changerez les réglages de Mara.
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Les fichiers propres à Mara sont encore sur cet ordinateur
+    Mara a pris sa retraite, mais ses fichiers n’ont pas été supprimés. Ils sont dans /workspace/example. Copiez ce que vous voulez garder. Vous pourrez ensuite supprimer le dossier.
+
+--- on a phone, from Studio
+Les fichiers propres à Mara sont encore sur Studio
+    Mara a pris sa retraite, mais ses fichiers n’ont pas été supprimés. Ils sont dans /workspace/example. Copiez ce que vous voulez garder. Vous pourrez ensuite supprimer le dossier.
+
+--- on a phone, from a computer without a name
+Les fichiers propres à Mara sont encore sur un ordinateur
+    Mara a pris sa retraite, mais ses fichiers n’ont pas été supprimés. Ils sont dans /workspace/example. Copiez ce que vous voulez garder. Vous pourrez ensuite supprimer le dossier.
 
 === fonso-files-stayed
 --- on that computer
@@ -9221,6 +10049,32 @@ Plusieurs Fonsos d’un ordinateur ont été signalés en même temps sur un aut
 Aucune des 3 discussions n’a été reprise
     Les souvenirs et les notes d’un projet n’ont pas pu être repris. Regardez dans l’importation ce qui l’a arrêtée, puis réessayez.
 
+=== import-finished
+--- on that computer
+Les 3 discussions sont toutes ici
+    Une longue discussion peut mettre quelques minutes à afficher tous ses messages.
+
+--- on a phone, from Studio
+Les 3 discussions sont toutes sur Studio
+    Une longue discussion peut mettre quelques minutes à afficher tous ses messages.
+
+--- on a phone, from a computer without a name
+Les 3 discussions ont toutes été reprises
+    Une longue discussion peut mettre quelques minutes à afficher tous ses messages.
+
+=== import-finished-projects-alone
+--- on that computer
+Maintenant ici : souvenirs et notes de vos projets
+    Tous les Fonsos de ces projets peuvent utiliser ces souvenirs et ces notes.
+
+--- on a phone, from Studio
+Maintenant sur Studio : souvenirs et notes de vos projets
+    Tous les Fonsos de ces projets peuvent utiliser ces souvenirs et ces notes.
+
+--- on a phone, from a computer without a name
+Repris : souvenirs et notes de vos projets
+    Tous les Fonsos de ces projets peuvent utiliser ces souvenirs et ces notes.
+
 === import-finished-in-part
 --- on that computer
 Discussions reprises : 1 sur 3
@@ -9293,11 +10147,212 @@ Du travail attend qu’un modèle se libère
 Du travail attend, car Example Model n’est pas libre
     2 tâches attendent. Début de l’attente : 27 Dec, 09:50. Prochain essai : 27 Dec, 10:10. Le travail continuera tout seul.
 
+=== change-stuck
+--- on that computer
+Le passage de Mara à Claude Code s’est arrêté à mi-chemin
+    Les messages attendent la fin du changement. Ouvrez la page de Mara pour voir pourquoi il s’est arrêté, et réessayez depuis cette page.
+
+=== change-waits
+--- on that computer
+Claude Code n’est pas encore prêt pour Mara
+    La discussion est enregistrée, et le changement continuera tout seul quand Claude Code répondra. Vous n’avez rien à faire.
+
+=== change-stalled
+--- on that computer
+Mara reste sur OpenCode 2
+    L’enregistrement des anciens messages n’a pas avancé pendant une heure, donc le passage à Claude Code a été abandonné. Réessayez plus tard.
+
+=== change-turn-paused
+--- on that computer
+Mara reste sur OpenCode 2
+    Une réponse inachevée attend votre décision sur une limite de dépenses, et un changement ne peut commencer qu’après une réponse. Décidez ou arrêtez cette réponse, puis réessayez.
+
+=== change-turn-too-long
+--- on that computer
+Mara reste sur OpenCode 2
+    Une réponse était encore en cours après 15 minutes, donc le passage à Claude Code a été abandonné. Réessayez quand la réponse sera terminée.
+
+=== change-part-failed
+--- on that computer
+Mara reste sur OpenCode 2
+    « Key Guard » n’a pas répondu pendant dix minutes, donc le passage à Claude Code a été abandonné et rien n’a été transféré.
+
+=== change-not-possible
+--- on that computer
+Mara reste sur OpenCode 2
+    OpenCode 2 reste en place, car le passage à Claude Code a été abandonné. La liste des anciens messages du Fonso ne correspond pas à celle de son dernier changement. Réessayer ne servira à rien avant une mise à jour.
+
+=== message-not-delivered-offline
+--- on that computer
+Votre message n’est pas arrivé à Mara
+    Mara vit sur Laptop, et cet autre ordinateur est injoignable depuis 7 days. Renvoyez votre message quand Laptop sera allumé.
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+Votre message n’est pas arrivé à Mara
+    Mara vit sur un autre ordinateur, et un message avec un fichier ne peut pas encore y être transmis. Envoyez-le plutôt dans la discussion de Mara dans Alfonso.
+
+=== message-not-delivered-long
+--- on that computer
+Votre message n’est pas arrivé à Mara
+    Mara vit sur Laptop, et votre message est trop long pour y être transmis. Divisez-le, ou envoyez-le dans la discussion de Mara dans Alfonso.
+
+=== message-delivered-late
+--- on that computer
+Votre message à Mara est finalement arrivé
+    L’autre ordinateur l’a accepté à temps, mais cet ordinateur vient seulement de l’apprendre. Ne le renvoyez pas.
+
+--- on a phone, from Studio
+Votre message à Mara est finalement arrivé
+    L’autre ordinateur l’a accepté à temps, mais Studio vient seulement de l’apprendre. Ne le renvoyez pas.
+
+--- on a phone, from a computer without a name
+Votre message à Mara est finalement arrivé
+    L’autre ordinateur l’a accepté à temps, mais l’ordinateur qui l’a transmis vient seulement de l’apprendre. Ne le renvoyez pas.
+
 === alert-with-words
 --- on that computer
 Les données enregistrées de CortexKit datent d’un moment antérieur
     Il manque ce qui s’est passé entre ces deux moments : 27 Dec, 09:50 et 27 Dec, 10:10. Des messages peuvent être perdus ou arriver deux fois, un travail terminé peut sembler encore ouvert, et les questions auxquelles vous avez répondu sont à nouveau ouvertes.
     Mara, Sable, Wren et 4 autres ne peuvent pas répondre, car ces Fonsos sont arrivés après ce moment. Mettez-les à la retraite, puis recrutez-les à nouveau.
+
+=== room-only-here
+--- on that computer
+Le salon « Design review » n’existe plus que sur cet ordinateur, avec tout son historique
+    Les nouveaux messages du salon n’arrivent plus sur vos autres ordinateurs.
+
+--- on a phone, from Studio
+Le salon « Design review » n’existe plus que sur Studio, avec tout son historique
+    Les nouveaux messages du salon n’arrivent plus sur vos autres ordinateurs.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » n’existe plus que sur un seul ordinateur, avec tout son historique
+    Les nouveaux messages du salon n’arrivent plus sur vos autres ordinateurs.
+
+=== room-copy-removed
+--- on that computer
+Le salon « Design review » n’est plus sur cet ordinateur : sa copie n’a pas pu être reconstruite
+    Les autres ordinateurs n’ont plus tous les messages nécessaires pour le reconstruire.
+
+--- on a phone, from Studio
+Le salon « Design review » n’est plus sur Studio : sa copie n’a pas pu être reconstruite
+    Les autres ordinateurs n’ont plus tous les messages nécessaires pour le reconstruire.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » n’est plus sur un ordinateur : sa copie n’a pas pu être reconstruite
+    Les autres ordinateurs n’ont plus tous les messages nécessaires pour le reconstruire.
+
+=== room-still-damaged
+--- on that computer
+Le salon « Design review » est toujours endommagé sur cet ordinateur
+    Il manque une partie de l’historique partagé, ou deux ordinateurs ont des versions différentes du même salon. Ici, les messages n’ont pas changé.
+
+--- on a phone, from Studio
+Le salon « Design review » est toujours endommagé sur Studio
+    Il manque une partie de l’historique partagé, ou deux ordinateurs ont des versions différentes du même salon. Les messages de Studio n’ont pas changé.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » est toujours endommagé sur un ordinateur
+    Il manque une partie de l’historique partagé, ou deux ordinateurs ont des versions différentes du même salon. Là-bas, les messages n’ont pas changé.
+
+=== room-partly-rebuilt
+--- on that computer
+Le salon « Design review » n’est reconstruit qu’en partie sur cet ordinateur
+    Les messages que seul cet ordinateur avait sont maintenant sur vos autres ordinateurs. Un message de l’historique partagé n’a pas pu être ouvert ou enregistré. Messages récupérés : 1,234 sur 2,345. Les autres ne sont plus lisibles sur cet ordinateur.
+
+--- on a phone, from Studio
+Le salon « Design review » n’est reconstruit qu’en partie sur Studio
+    Les messages que seul Studio avait sont maintenant sur vos autres ordinateurs. Un message de l’historique partagé n’a pas pu être ouvert ou enregistré. Messages récupérés : 1,234 sur 2,345. Les autres ne sont plus lisibles sur Studio.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » n’est reconstruit qu’en partie sur un ordinateur
+    Les messages que seul l’ordinateur concerné avait sont maintenant sur vos autres ordinateurs. Un message de l’historique partagé n’a pas pu être ouvert ou enregistré. Messages récupérés : 1,234 sur 2,345. Les autres ne sont plus lisibles sur l’ordinateur.
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+Le salon « Design review » n’est reconstruit qu’en partie sur cet ordinateur
+    L’historique partagé est arrivé incomplet ou illisible. Messages récupérés : 1. Les autres ne sont plus lisibles sur cet ordinateur.
+
+--- on a phone, from Studio
+Le salon « Design review » n’est reconstruit qu’en partie sur Studio
+    L’historique partagé est arrivé incomplet ou illisible. Messages récupérés : 1. Les autres ne sont plus lisibles sur Studio.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » n’est reconstruit qu’en partie sur un ordinateur
+    L’historique partagé est arrivé incomplet ou illisible. Messages récupérés : 1. Les autres ne sont plus lisibles sur l’ordinateur.
+
+=== room-rebuilt
+--- on that computer
+Le salon « Design review » est reconstruit sur cet ordinateur
+    Tous les messages que vos ordinateurs partagent y sont.
+
+--- on a phone, from Studio
+Le salon « Design review » est reconstruit sur Studio
+    Tous les messages que vos ordinateurs partagent y sont.
+
+--- on a phone, from a computer without a name
+Le salon « Design review » est reconstruit sur un ordinateur
+    Tous les messages que vos ordinateurs partagent y sont.
+
+=== room-identity
+--- on that computer
+Les salons partagés sont en pause sur cet ordinateur
+    Les salons connaissent cet ordinateur sous une autre identité.
+
+--- on a phone, from Studio
+Les salons partagés sont en pause sur Studio
+    Les salons connaissent Studio sous une autre identité.
+
+--- on a phone, from a computer without a name
+Les salons partagés sont en pause sur un ordinateur
+    Les salons connaissent l’ordinateur sous une autre identité.
+
+=== room-not-allowed
+--- on that computer
+Cet ordinateur n’a pas l’autorisation d’accéder aux salons partagés
+    Ses salons partagés ne reçoivent aucun message des autres ordinateurs.
+
+--- on a phone, from Studio
+Studio n’a pas l’autorisation d’accéder aux salons partagés
+    Ses salons partagés ne reçoivent aucun message des autres ordinateurs.
+
+--- on a phone, from a computer without a name
+L’un de vos ordinateurs n’a pas l’autorisation d’accéder aux salons partagés
+    Ses salons partagés ne reçoivent aucun message des autres ordinateurs.
+
+=== room-stuck
+--- on that computer
+Les messages des salons partagés ne quittent pas cet ordinateur
+    Le prochain message à envoyer a été écrit par un autre ordinateur.
+
+--- on a phone, from Studio
+Les messages des salons partagés ne quittent pas Studio
+    Le prochain message à envoyer a été écrit par un autre ordinateur.
+
+--- on a phone, from a computer without a name
+Les messages des salons partagés ne quittent pas l’un de vos ordinateurs
+    Le prochain message à envoyer a été écrit par un autre ordinateur.
+
+=== room-holds-posts
+--- on that computer
+Le salon « Design review » retient des messages
+    Depuis dix minutes, on ne sait pas sur quel ordinateur sont certains membres. Les messages partiront dès que ce sera connu.
+
+=== room-damaged
+--- on that computer
+Le salon « Design review » est en pause
+    Un message venu d’un autre ordinateur est endommagé, et les suivants attendent.
+
+=== room-gets-nothing
+--- on that computer
+Salon « Design review » : plus aucun message n’arrive de vos autres ordinateurs
+
+--- on a phone, from Studio
+Salon « Design review » : sur Studio, plus aucun message n’arrive de vos autres ordinateurs
+
+--- on a phone, from a computer without a name
+Salon « Design review » : sur un ordinateur, plus aucun message n’arrive des autres
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -9622,6 +10677,11 @@ Le déplacement de Mara vers Laptop n’est pas terminé
 Les messages n’arrivent pas à « Programmes d’agents tiers »
     Mara n’en a pas reçu depuis 10 minutes. Les messages attendent et arriveront quand tout fonctionnera à nouveau.
 
+=== restored-without-its-chat
+--- on that computer
+La discussion de Mara n’est pas dans la sauvegarde.
+    Le tableau, les tâches et les messages sont là, mais aucune réponse n’est possible sans la discussion. Restaurez une autre sauvegarde qui la contient, ou recrutez un nouveau Fonso pour ce travail.
+
 === room-copy-removed
 --- on that computer
 Le salon « Garden plans » n’est plus sur cet ordinateur : sa copie n’a pas pu être reconstruite
@@ -9830,6 +10890,7 @@ Key Guard, Studio bilgisayarında kapatıldı
 Key Guard, Studio bilgisayarından kaldırıldı
 Mara için sohbet başlamadı
 Mara için sohbet mesajları reddediyor
+Mara adlı Fonsonun kendi dosyaları hâlâ Studio bilgisayarında
 Mara taşındı, kendi dosyaları Studio bilgisayarında kaldı
 Mara, klasörünü onaylamanızı bekliyor
 Mara mesajları alamıyor
@@ -9843,6 +10904,8 @@ Mara, sohbetlerinde izin vermediğiniz Key Guard modülünü bekliyor
 Mara çalışamıyor, çünkü modeli için boş hesap yok
 Studio bilgisayarındaki birkaç Fonso aynı anda başka bir bilgisayarda göründü
 3 sohbetin hiçbiri aktarılamadı
+3 sohbetin hepsi artık Studio bilgisayarında
+Artık Studio bilgisayarında: projelerinizin bellek kayıtları ve notları
 3 sohbetten 1 tanesi aktarıldı
 Bellek kayıtları ve notları aktarılan projeler: 1 / 3
 Sohbet artık Studio bilgisayarında, ama eksik kalanlar var
@@ -9854,7 +10917,23 @@ Harcama sınırınız doldu: ayda $5.00
 Mara için çalışan bir yardımcı ajan takıldı
 İşler boş bir model bekliyor
 İşler Example Model modelinin boşalmasını bekliyor
+Mara, Claude Code programına geçerken yarı yolda kaldı
+Claude Code, Mara için henüz hazır değil
+Mara, OpenCode 2 programında kalıyor
+Mesajınız Mara adlı Fonsoya ulaşmadı
+Mara için yazdığınız mesaj aslında ulaşmış
 CortexKit kayıtları daha eski bir zamana ait
+“Design review” odası artık yalnızca Studio bilgisayarında, tüm geçmişiyle birlikte
+“Design review” odası artık Studio bilgisayarında yok: kopyası yeniden oluşturulamadı
+“Design review” odası Studio bilgisayarında hâlâ bozuk
+“Design review” odası Studio bilgisayarında yalnızca kısmen yeniden oluşturuldu
+“Design review” odası Studio bilgisayarında yeniden oluşturuldu
+Ortak odalar Studio bilgisayarında duraklatıldı
+Studio bilgisayarının ortak odalara girme izni yok
+Ortak odalardaki mesajlar Studio bilgisayarından çıkamıyor
+“Design review” odasındaki mesajlar bekletiliyor
+“Design review” odası duraklatıldı
+“Design review” odasına artık mesaj gelmiyor: Studio diğer bilgisayarlarınızdan mesaj alamıyor
 Mara, Claude Code programında kalıyor
 Mara, OpenCode programına geçerken yarı yolda kaldı
 OpenCode, Mara için henüz hazır değil
@@ -9873,6 +10952,7 @@ Mara için yazdığınız mesaj aslında ulaşmış
 Mesajınız Mara adlı Fonsoya ulaşmadı
 Mara için Laptop bilgisayarına taşınma tamamlanmadı
 Üçüncü Taraf Ajan Programları mesajları almıyor
+Mara için sohbet yedekte yok.
 “Garden plans” odası artık Studio bilgisayarında yok: kopyası yeniden oluşturulamadı
 “Garden plans” odasına artık mesaj gelmiyor: Studio diğer bilgisayarlarınızdan mesaj alamıyor
 “Garden plans” odasındaki mesajlar bekletiliyor
@@ -9927,6 +11007,19 @@ Mara için sohbet başlamadı
 Mara için sohbet mesajları reddediyor
     Bekleyen 2 mesajın hepsi saklanıyor. Sohbeti yürüten program yeniden başlayınca veya Mara için ayarları değiştirdiğinizde yeniden denenecek.
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Mara adlı Fonsonun kendi dosyaları hâlâ bu bilgisayarda
+    Mara emekli edildi, ama dosyaları silinmedi. Dosyaların bulunduğu klasör: /workspace/example. Saklamak istediklerinizi kopyalayın. Sonra klasörü silebilirsiniz.
+
+--- on a phone, from Studio
+Mara adlı Fonsonun kendi dosyaları hâlâ Studio bilgisayarında
+    Mara emekli edildi, ama dosyaları silinmedi. Dosyaların bulunduğu klasör: /workspace/example. Saklamak istediklerinizi kopyalayın. Sonra klasörü silebilirsiniz.
+
+--- on a phone, from a computer without a name
+Mara adlı Fonsonun kendi dosyaları hâlâ bir bilgisayarda
+    Mara emekli edildi, ama dosyaları silinmedi. Dosyaların bulunduğu klasör: /workspace/example. Saklamak istediklerinizi kopyalayın. Sonra klasörü silebilirsiniz.
 
 === fonso-files-stayed
 --- on that computer
@@ -10019,6 +11112,32 @@ Bir bilgisayardaki birkaç Fonso aynı anda başka bir bilgisayarda göründü
 3 sohbetin hiçbiri aktarılamadı
     Bir projenin bellek kayıtları ve notları aktarılamadı. Nedenini içe aktarma sayfasında görüp yeniden deneyin.
 
+=== import-finished
+--- on that computer
+3 sohbetin hepsi artık burada
+    Uzun bir sohbetin tüm mesajlarının görünmesi birkaç dakika sürebilir.
+
+--- on a phone, from Studio
+3 sohbetin hepsi artık Studio bilgisayarında
+    Uzun bir sohbetin tüm mesajlarının görünmesi birkaç dakika sürebilir.
+
+--- on a phone, from a computer without a name
+3 sohbetin hepsi aktarıldı
+    Uzun bir sohbetin tüm mesajlarının görünmesi birkaç dakika sürebilir.
+
+=== import-finished-projects-alone
+--- on that computer
+Artık burada: projelerinizin bellek kayıtları ve notları
+    Bu projelerdeki her Fonso bu bellek kayıtlarını ve notları kullanabilir.
+
+--- on a phone, from Studio
+Artık Studio bilgisayarında: projelerinizin bellek kayıtları ve notları
+    Bu projelerdeki her Fonso bu bellek kayıtlarını ve notları kullanabilir.
+
+--- on a phone, from a computer without a name
+Aktarıldı: projelerinizin bellek kayıtları ve notları
+    Bu projelerdeki her Fonso bu bellek kayıtlarını ve notları kullanabilir.
+
 === import-finished-in-part
 --- on that computer
 3 sohbetten 1 tanesi aktarıldı
@@ -10091,11 +11210,212 @@ Mara için çalışan bir yardımcı ajan takıldı
 İşler Example Model modelinin boşalmasını bekliyor
     2 görev bekliyor. Beklemenin başlangıcı: 27 Dec, 09:50. Sonraki deneme: 27 Dec, 10:10. İş kendiliğinden devam edecek.
 
+=== change-stuck
+--- on that computer
+Mara, Claude Code programına geçerken yarı yolda kaldı
+    Mesajlar, geçiş tamamlanana kadar bekliyor. Neden durduğunu görmek için Mara sayfasını açın ve orada yeniden deneyin.
+
+=== change-waits
+--- on that computer
+Claude Code, Mara için henüz hazır değil
+    Sohbet kaydedildi. Claude Code yanıt verir vermez geçiş kendiliğinden devam edecek. Bir şey yapmanız gerekmiyor.
+
+=== change-stalled
+--- on that computer
+Mara, OpenCode 2 programında kalıyor
+    Eski mesajların kaydedilmesi bir saat boyunca ilerlemedi, bu yüzden Claude Code programına geçişten vazgeçildi. Daha sonra yeniden deneyin.
+
+=== change-turn-paused
+--- on that computer
+Mara, OpenCode 2 programında kalıyor
+    Yarım kalan bir yanıt, bir harcama sınırıyla ilgili kararınızı bekliyor. Geçiş ancak bir yanıt bitince başlayabilir. Kararınızı verin veya o yanıtı durdurun, sonra yeniden deneyin.
+
+=== change-turn-too-long
+--- on that computer
+Mara, OpenCode 2 programında kalıyor
+    15 dakika sonra hâlâ yanıt yazılıyordu, bu yüzden Claude Code programına geçişten vazgeçildi. Yanıt bitince yeniden deneyin.
+
+=== change-part-failed
+--- on that computer
+Mara, OpenCode 2 programında kalıyor
+    Key Guard on dakika boyunca yanıt vermedi. Bu yüzden Claude Code programına geçişten vazgeçildi ve hiçbir şey aktarılmadı.
+
+=== change-not-possible
+--- on that computer
+Mara, OpenCode 2 programında kalıyor
+    OpenCode 2 programından Claude Code programına geçişten vazgeçildi. Eski mesajların listesi, son geçişteki listeyle uyuşmuyor. Bir güncelleme gelmeden yeniden denemek işe yaramaz.
+
+=== message-not-delivered-offline
+--- on that computer
+Mesajınız Mara adlı Fonsoya ulaşmadı
+    Mara, Laptop bilgisayarında çalışıyor ve o bilgisayara 7 days boyunca ulaşılamadı. Laptop bilgisayarı açılınca mesajınızı yeniden gönderin.
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+Mesajınız Mara adlı Fonsoya ulaşmadı
+    Mara başka bir bilgisayarda çalışıyor ve dosyalı bir mesaj oraya henüz iletilemiyor. Mesajı bunun yerine Alfonso uygulamasında, Mara ile olan sohbetinizde gönderin.
+
+=== message-not-delivered-long
+--- on that computer
+Mesajınız Mara adlı Fonsoya ulaşmadı
+    Mara, Laptop bilgisayarında çalışıyor ve mesajınız oraya iletilemeyecek kadar uzun. Mesajı bölün veya Alfonso uygulamasında, Mara ile olan sohbetinizde gönderin.
+
+=== message-delivered-late
+--- on that computer
+Mara için yazdığınız mesaj aslında ulaşmış
+    Diğer bilgisayar mesajı zamanında almış, bu bilgisayar bunu ancak şimdi öğrendi. Yeniden göndermeyin.
+
+--- on a phone, from Studio
+Mara için yazdığınız mesaj aslında ulaşmış
+    Diğer bilgisayar mesajı zamanında almış, Studio ise bunu ancak şimdi öğrendi. Yeniden göndermeyin.
+
+--- on a phone, from a computer without a name
+Mara için yazdığınız mesaj aslında ulaşmış
+    Diğer bilgisayar mesajı zamanında almış, mesajı ileten bilgisayar ise bunu ancak şimdi öğrendi. Yeniden göndermeyin.
+
 === alert-with-words
 --- on that computer
 CortexKit kayıtları daha eski bir zamana ait
     Şu iki zaman arasında olanlar eksik: 27 Dec, 09:50 ve 27 Dec, 10:10. Mesajlar kaybolmuş veya iki kez ulaşmış olabilir, bitmiş işler bitmemiş görünebilir ve cevapladığınız sorular yeniden açık.
     Mara, Sable, Wren ve 4 tane daha yanıt veremiyor, çünkü o zamandan sonra katıldılar. Onları emekli edip yeniden işe alın.
+
+=== room-only-here
+--- on that computer
+“Design review” odası artık yalnızca bu bilgisayarda, tüm geçmişiyle birlikte
+    Odadaki yeni mesajlar artık diğer bilgisayarlarınıza ulaşmıyor.
+
+--- on a phone, from Studio
+“Design review” odası artık yalnızca Studio bilgisayarında, tüm geçmişiyle birlikte
+    Odadaki yeni mesajlar artık diğer bilgisayarlarınıza ulaşmıyor.
+
+--- on a phone, from a computer without a name
+“Design review” odası artık yalnızca tek bir bilgisayarda, tüm geçmişiyle birlikte
+    Odadaki yeni mesajlar artık diğer bilgisayarlarınıza ulaşmıyor.
+
+=== room-copy-removed
+--- on that computer
+“Design review” odası artık bu bilgisayarda yok: kopyası yeniden oluşturulamadı
+    Yeniden oluşturmak için gereken mesajların bir kısmı artık diğer bilgisayarlarda yok.
+
+--- on a phone, from Studio
+“Design review” odası artık Studio bilgisayarında yok: kopyası yeniden oluşturulamadı
+    Yeniden oluşturmak için gereken mesajların bir kısmı artık diğer bilgisayarlarda yok.
+
+--- on a phone, from a computer without a name
+“Design review” odası artık bir bilgisayarda yok: kopyası yeniden oluşturulamadı
+    Yeniden oluşturmak için gereken mesajların bir kısmı artık diğer bilgisayarlarda yok.
+
+=== room-still-damaged
+--- on that computer
+“Design review” odası bu bilgisayarda hâlâ bozuk
+    Ortak geçmişte bir boşluk var veya aynı odanın iki bilgisayarda farklı sürümleri var. Buradaki mesajlar değişmedi.
+
+--- on a phone, from Studio
+“Design review” odası Studio bilgisayarında hâlâ bozuk
+    Ortak geçmişte bir boşluk var veya aynı odanın iki bilgisayarda farklı sürümleri var. Studio bilgisayarındaki mesajlar değişmedi.
+
+--- on a phone, from a computer without a name
+“Design review” odası bir bilgisayarda hâlâ bozuk
+    Ortak geçmişte bir boşluk var veya aynı odanın iki bilgisayarda farklı sürümleri var. Oradaki mesajlar değişmedi.
+
+=== room-partly-rebuilt
+--- on that computer
+“Design review” odası bu bilgisayarda yalnızca kısmen yeniden oluşturuldu
+    Yalnızca bu bilgisayarda olan mesajlar artık diğer bilgisayarlarınızda da var. Ortak geçmişteki bir mesaj açılamadı veya kaydedilemedi. Geri gelen mesaj sayısı: 2,345 mesajdan 1,234. Diğerleri bu bilgisayarda artık okunamıyor.
+
+--- on a phone, from Studio
+“Design review” odası Studio bilgisayarında yalnızca kısmen yeniden oluşturuldu
+    Yalnızca Studio bilgisayarında olan mesajlar artık diğer bilgisayarlarınızda da var. Ortak geçmişteki bir mesaj açılamadı veya kaydedilemedi. Geri gelen mesaj sayısı: 2,345 mesajdan 1,234. Diğerleri Studio bilgisayarında artık okunamıyor.
+
+--- on a phone, from a computer without a name
+“Design review” odası bir bilgisayarda yalnızca kısmen yeniden oluşturuldu
+    Yalnızca o bilgisayarda olan mesajlar artık diğer bilgisayarlarınızda da var. Ortak geçmişteki bir mesaj açılamadı veya kaydedilemedi. Geri gelen mesaj sayısı: 2,345 mesajdan 1,234. Diğerleri o bilgisayarda artık okunamıyor.
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+“Design review” odası bu bilgisayarda yalnızca kısmen yeniden oluşturuldu
+    Ortak geçmiş eksik veya okunamaz halde ulaştı. Geri gelen mesaj sayısı: 1. Diğerleri bu bilgisayarda artık okunamıyor.
+
+--- on a phone, from Studio
+“Design review” odası Studio bilgisayarında yalnızca kısmen yeniden oluşturuldu
+    Ortak geçmiş eksik veya okunamaz halde ulaştı. Geri gelen mesaj sayısı: 1. Diğerleri Studio bilgisayarında artık okunamıyor.
+
+--- on a phone, from a computer without a name
+“Design review” odası bir bilgisayarda yalnızca kısmen yeniden oluşturuldu
+    Ortak geçmiş eksik veya okunamaz halde ulaştı. Geri gelen mesaj sayısı: 1. Diğerleri o bilgisayarda artık okunamıyor.
+
+=== room-rebuilt
+--- on that computer
+“Design review” odası bu bilgisayarda yeniden oluşturuldu
+    Bilgisayarlarınızın paylaştığı tüm mesajlar içinde.
+
+--- on a phone, from Studio
+“Design review” odası Studio bilgisayarında yeniden oluşturuldu
+    Bilgisayarlarınızın paylaştığı tüm mesajlar içinde.
+
+--- on a phone, from a computer without a name
+“Design review” odası bir bilgisayarda yeniden oluşturuldu
+    Bilgisayarlarınızın paylaştığı tüm mesajlar içinde.
+
+=== room-identity
+--- on that computer
+Ortak odalar bu bilgisayarda duraklatıldı
+    Odalar bu bilgisayarı başka bir kimlikle tanıyor.
+
+--- on a phone, from Studio
+Ortak odalar Studio bilgisayarında duraklatıldı
+    Odalar Studio bilgisayarını başka bir kimlikle tanıyor.
+
+--- on a phone, from a computer without a name
+Ortak odalar bir bilgisayarda duraklatıldı
+    Odalar o bilgisayarı başka bir kimlikle tanıyor.
+
+=== room-not-allowed
+--- on that computer
+Bu bilgisayarın ortak odalara girme izni yok
+    Oradaki ortak odalara diğer bilgisayarlardan mesaj gelmiyor.
+
+--- on a phone, from Studio
+Studio bilgisayarının ortak odalara girme izni yok
+    Oradaki ortak odalara diğer bilgisayarlardan mesaj gelmiyor.
+
+--- on a phone, from a computer without a name
+Bir bilgisayarınızın ortak odalara girme izni yok
+    Oradaki ortak odalara diğer bilgisayarlardan mesaj gelmiyor.
+
+=== room-stuck
+--- on that computer
+Ortak odalardaki mesajlar bu bilgisayardan çıkamıyor
+    Sırada bekleyen ilk mesajı başka bir bilgisayar yazmış.
+
+--- on a phone, from Studio
+Ortak odalardaki mesajlar Studio bilgisayarından çıkamıyor
+    Sırada bekleyen ilk mesajı başka bir bilgisayar yazmış.
+
+--- on a phone, from a computer without a name
+Ortak odalardaki mesajlar bir bilgisayarınızdan çıkamıyor
+    Sırada bekleyen ilk mesajı başka bir bilgisayar yazmış.
+
+=== room-holds-posts
+--- on that computer
+“Design review” odasındaki mesajlar bekletiliyor
+    On dakikadır bazı üyelerin hangi bilgisayarda olduğu bilinmiyor. Bu belli olur olmaz mesajlar gönderilecek.
+
+=== room-damaged
+--- on that computer
+“Design review” odası duraklatıldı
+    Başka bir bilgisayardan gelen bir mesaj bozulmuş, ondan sonrakiler bekliyor.
+
+=== room-gets-nothing
+--- on that computer
+“Design review” odasına artık diğer bilgisayarlarınızdan mesaj gelmiyor
+
+--- on a phone, from Studio
+“Design review” odasına artık mesaj gelmiyor: Studio diğer bilgisayarlarınızdan mesaj alamıyor
+
+--- on a phone, from a computer without a name
+“Design review” odasına artık mesaj gelmiyor: bir bilgisayar diğerlerinden mesaj alamıyor
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -10420,6 +11740,11 @@ Mara için Laptop bilgisayarına taşınma tamamlanmadı
 Üçüncü Taraf Ajan Programları mesajları almıyor
     Mara için gelen mesajlar 10 minutes boyunca iletilemedi. Mesajlar bekliyor ve sorun düzelince ulaşacak.
 
+=== restored-without-its-chat
+--- on that computer
+Mara için sohbet yedekte yok.
+    Panosu, işleri ve mesajları burada, ama sohbeti olmadan yanıt veremez. Sohbetin içinde olduğu başka bir yedeği geri yükleyin veya işi için yeni bir Fonso işe alın.
+
 === room-copy-removed
 --- on that computer
 “Garden plans” odası artık bu bilgisayarda yok: kopyası yeniden oluşturulamadı
@@ -10628,6 +11953,7 @@ Only the titles, on a phone, from Studio
 “Key Guard”已从 Studio 上移除
 Mara 的聊天没有开始
 Mara 的聊天拒收消息
+Mara 自己的文件仍在 Studio 上
 Mara 自己的文件留在了 Studio 上
 Mara 正在等你批准它的文件夹
 Mara 收不到消息
@@ -10641,6 +11967,8 @@ Mara 正在等待“Key Guard”，而你没有允许它用于这些聊天
 Mara 无法运行，因为没有空闲的账户可用于它的模型
 Studio 上的多个 Fonso 同时被记录为在另一台电脑上运行
 3 个聊天都没有导入
+3 个聊天已全部在 Studio 上
+你的项目的记忆和笔记已在 Studio 上
 3 个聊天中，已导入 1 个
 3 个项目中，已导入 1 个项目的记忆和笔记
 聊天已在 Studio 上，但有些内容没有导入
@@ -10652,7 +11980,23 @@ CortexKit 的记录停留在较早的时间
 Mara 的一个辅助智能体卡住了
 工作正在等待空闲的模型
 工作正在等待 Example Model 空出来
+Mara 更换到 Claude Code 时中途停止了
+Claude Code 还没有为 Mara 准备好
+Mara 继续使用 OpenCode 2
+你的消息未能送达 Mara
+你发给 Mara 的消息其实已送达
 CortexKit 的记录停留在较早的时间
+聊天室“Design review”现在只在 Studio 上，历史记录完整保留
+聊天室“Design review”在 Studio 上的副本无法重建，已被移除
+聊天室“Design review”在 Studio 上的副本仍然损坏
+聊天室“Design review”在 Studio 上的副本只重建了一部分
+聊天室“Design review”在 Studio 上的副本已重建
+共享聊天室在 Studio 上已暂停
+Studio 没有进入共享聊天室的权限
+共享聊天室中的消息无法从 Studio 发出
+聊天室“Design review”有消息暂缓发送
+聊天室“Design review”已暂停
+Studio 上的聊天室“Design review”不再收到你其他电脑发来的消息
 Mara 继续使用 Claude Code
 Mara 更换到 OpenCode 时中途停止了
 OpenCode 还没有为 Mara 准备好
@@ -10671,6 +12015,7 @@ Mara 无法回复：最近 4 次回复都因出错而结束
 你的消息未能送达 Mara
 Mara 迁移到 Laptop 的过程尚未完成
 消息无法送达“第三方智能体程序”
+备份中没有 Mara 的聊天。
 聊天室“Garden plans”在 Studio 上的副本无法重建，已被移除
 Studio 上的聊天室“Garden plans”不再收到你其他电脑发来的消息
 聊天室“Garden plans”有消息暂缓发送
@@ -10725,6 +12070,19 @@ Mara 的聊天没有开始
 Mara 的聊天拒收消息
     等待中的 2 条消息都会保留。运行这个聊天的程序重新启动后，或你更改 Mara 的设置后，会再次尝试发送。
     | The runner is shutting down.
+
+=== fonso-files-kept
+--- on that computer
+Mara 自己的文件仍在这台电脑上
+    Mara 已退休，但它的文件没有删除。文件在 /workspace/example 中。请复制你想保留的内容，然后就可以删除这个文件夹。
+
+--- on a phone, from Studio
+Mara 自己的文件仍在 Studio 上
+    Mara 已退休，但它的文件没有删除。文件在 /workspace/example 中。请复制你想保留的内容，然后就可以删除这个文件夹。
+
+--- on a phone, from a computer without a name
+Mara 自己的文件仍在一台电脑上
+    Mara 已退休，但它的文件没有删除。文件在 /workspace/example 中。请复制你想保留的内容，然后就可以删除这个文件夹。
 
 === fonso-files-stayed
 --- on that computer
@@ -10817,6 +12175,32 @@ Studio 上的多个 Fonso 同时被记录为在另一台电脑上运行
 3 个聊天都没有导入
     有一个项目的记忆和笔记未能导入。请在导入页面查看停止的原因，然后重试。
 
+=== import-finished
+--- on that computer
+3 个聊天已全部在这里
+    较长的聊天可能需要几分钟才能显示全部消息。
+
+--- on a phone, from Studio
+3 个聊天已全部在 Studio 上
+    较长的聊天可能需要几分钟才能显示全部消息。
+
+--- on a phone, from a computer without a name
+3 个聊天已全部导入
+    较长的聊天可能需要几分钟才能显示全部消息。
+
+=== import-finished-projects-alone
+--- on that computer
+你的项目的记忆和笔记已在这里
+    这些项目中的每个 Fonso 都可以使用这些记忆和笔记。
+
+--- on a phone, from Studio
+你的项目的记忆和笔记已在 Studio 上
+    这些项目中的每个 Fonso 都可以使用这些记忆和笔记。
+
+--- on a phone, from a computer without a name
+你的项目的记忆和笔记已导入
+    这些项目中的每个 Fonso 都可以使用这些记忆和笔记。
+
 === import-finished-in-part
 --- on that computer
 3 个聊天中，已导入 1 个
@@ -10889,11 +12273,212 @@ Mara 的一个辅助智能体卡住了
 工作正在等待 Example Model 空出来
     有 2 个任务正在等待。开始等待的时间：27 Dec, 09:50。下次尝试：27 Dec, 10:10。工作会自动继续。
 
+=== change-stuck
+--- on that computer
+Mara 更换到 Claude Code 时中途停止了
+    在更换完成之前，消息会一直等待。请打开 Mara 的页面查看停止的原因，并在那里重试。
+
+=== change-waits
+--- on that computer
+Claude Code 还没有为 Mara 准备好
+    聊天已保存。Claude Code 一有回应，更换就会自动继续。你不需要做任何事。
+
+=== change-stalled
+--- on that computer
+Mara 继续使用 OpenCode 2
+    保存旧消息时，一小时没有进展，因此放弃了更换到 Claude Code。请过一段时间再试。
+
+=== change-turn-paused
+--- on that computer
+Mara 继续使用 OpenCode 2
+    有一条没写完的回复正在等待你对支出限额作出决定，而更换程序只能在回复结束后开始。请作出决定，或停止那条回复，然后重试。
+
+=== change-turn-too-long
+--- on that computer
+Mara 继续使用 OpenCode 2
+    15 分钟后仍在回复，因此放弃了更换到 Claude Code。请等回复结束后重试。
+
+=== change-part-failed
+--- on that computer
+Mara 继续使用 OpenCode 2
+    “Key Guard”十分钟没有回应，因此放弃了更换到 Claude Code，没有迁移任何内容。
+
+=== change-not-possible
+--- on that computer
+Mara 继续使用 OpenCode 2
+    已放弃从 OpenCode 2 更换到 Claude Code。这个 Fonso 的旧消息列表与上次更换时的不一致。在更新之前，重试没有用。
+
+=== message-not-delivered-offline
+--- on that computer
+你的消息未能送达 Mara
+    Mara 在 Laptop 上运行，而已有 7 days 无法连接到那台电脑。等 Laptop 开机后，请重新发送你的消息。
+    | Please look at the new plan.
+
+=== message-not-delivered-file
+--- on that computer
+你的消息未能送达 Mara
+    Mara 在另一台电脑上运行，而带文件的消息还无法转发到那里。请改为在 Alfonso 中打开与 Mara 的聊天，再发送。
+
+=== message-not-delivered-long
+--- on that computer
+你的消息未能送达 Mara
+    Mara 在 Laptop 上运行，而你的消息太长，无法转发到那里。请把它拆开，或在 Alfonso 中打开与 Mara 的聊天，再发送。
+
+=== message-delivered-late
+--- on that computer
+你发给 Mara 的消息其实已送达
+    另一台电脑及时收到了消息，但这台电脑现在才得知。请不要再次发送。
+
+--- on a phone, from Studio
+你发给 Mara 的消息其实已送达
+    另一台电脑及时收到了消息，但 Studio 现在才得知。请不要再次发送。
+
+--- on a phone, from a computer without a name
+你发给 Mara 的消息其实已送达
+    另一台电脑及时收到了消息，但转发消息的电脑现在才得知。请不要再次发送。
+
 === alert-with-words
 --- on that computer
 CortexKit 的记录停留在较早的时间
     27 Dec, 09:50 至 27 Dec, 10:10 之间的记录缺失：消息可能丢失或送达两次，已完成的工作可能显示为未完成，你回答过的问题也会重新打开。
     以下 Fonso 无法回复，因为它们是在那之后加入的：Mara、Sable、Wren以及另外 4 个。请让它们退休，然后重新聘用。
+
+=== room-only-here
+--- on that computer
+聊天室“Design review”现在只在这台电脑上，历史记录完整保留
+    聊天室中的新消息不再送达你的其他电脑。
+
+--- on a phone, from Studio
+聊天室“Design review”现在只在 Studio 上，历史记录完整保留
+    聊天室中的新消息不再送达你的其他电脑。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”现在只在一台电脑上，历史记录完整保留
+    聊天室中的新消息不再送达你的其他电脑。
+
+=== room-copy-removed
+--- on that computer
+聊天室“Design review”在这台电脑上的副本无法重建，已被移除
+    其他电脑上已没有重建所需的全部消息。
+
+--- on a phone, from Studio
+聊天室“Design review”在 Studio 上的副本无法重建，已被移除
+    其他电脑上已没有重建所需的全部消息。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”在那台电脑上的副本无法重建，已被移除
+    其他电脑上已没有重建所需的全部消息。
+
+=== room-still-damaged
+--- on that computer
+聊天室“Design review”在这台电脑上的副本仍然损坏
+    共享的历史记录有缺口，或两台电脑上同一个聊天室的版本不同。这里的消息没有变化。
+
+--- on a phone, from Studio
+聊天室“Design review”在 Studio 上的副本仍然损坏
+    共享的历史记录有缺口，或两台电脑上同一个聊天室的版本不同。Studio 上的消息没有变化。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”在一台电脑上的副本仍然损坏
+    共享的历史记录有缺口，或两台电脑上同一个聊天室的版本不同。那里的消息没有变化。
+
+=== room-partly-rebuilt
+--- on that computer
+聊天室“Design review”在这台电脑上的副本只重建了一部分
+    原本只在这台电脑上的消息，现在你的其他电脑上也有了。共享历史记录中的一条消息无法打开或保存。2,345 条消息中已恢复 1,234 条。其余消息在这台电脑上已无法读取。
+
+--- on a phone, from Studio
+聊天室“Design review”在 Studio 上的副本只重建了一部分
+    原本只在 Studio 上的消息，现在你的其他电脑上也有了。共享历史记录中的一条消息无法打开或保存。2,345 条消息中已恢复 1,234 条。其余消息在 Studio 上已无法读取。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”在一台电脑上的副本只重建了一部分
+    原本只在那台电脑上的消息，现在你的其他电脑上也有了。共享历史记录中的一条消息无法打开或保存。2,345 条消息中已恢复 1,234 条。其余消息在那台电脑上已无法读取。
+
+=== room-partly-rebuilt-before-unknown
+--- on that computer
+聊天室“Design review”在这台电脑上的副本只重建了一部分
+    收到的共享历史记录不完整或无法读取。已恢复 1 条消息。其余消息在这台电脑上已无法读取。
+
+--- on a phone, from Studio
+聊天室“Design review”在 Studio 上的副本只重建了一部分
+    收到的共享历史记录不完整或无法读取。已恢复 1 条消息。其余消息在 Studio 上已无法读取。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”在一台电脑上的副本只重建了一部分
+    收到的共享历史记录不完整或无法读取。已恢复 1 条消息。其余消息在那台电脑上已无法读取。
+
+=== room-rebuilt
+--- on that computer
+聊天室“Design review”在这台电脑上的副本已重建
+    你的电脑之间共享的消息都在其中。
+
+--- on a phone, from Studio
+聊天室“Design review”在 Studio 上的副本已重建
+    你的电脑之间共享的消息都在其中。
+
+--- on a phone, from a computer without a name
+聊天室“Design review”在那台电脑上的副本已重建
+    你的电脑之间共享的消息都在其中。
+
+=== room-identity
+--- on that computer
+共享聊天室在这台电脑上已暂停
+    聊天室记录的这台电脑的身份与它现在的不同。
+
+--- on a phone, from Studio
+共享聊天室在 Studio 上已暂停
+    聊天室记录的 Studio 的身份与它现在的不同。
+
+--- on a phone, from a computer without a name
+共享聊天室在一台电脑上已暂停
+    聊天室记录的那台电脑的身份与它现在的不同。
+
+=== room-not-allowed
+--- on that computer
+这台电脑没有进入共享聊天室的权限
+    它的共享聊天室收不到其他电脑发来的消息。
+
+--- on a phone, from Studio
+Studio 没有进入共享聊天室的权限
+    它的共享聊天室收不到其他电脑发来的消息。
+
+--- on a phone, from a computer without a name
+你的一台电脑没有进入共享聊天室的权限
+    它的共享聊天室收不到其他电脑发来的消息。
+
+=== room-stuck
+--- on that computer
+共享聊天室中的消息无法从这台电脑发出
+    下一条要发出的消息是由另一台电脑写的。
+
+--- on a phone, from Studio
+共享聊天室中的消息无法从 Studio 发出
+    下一条要发出的消息是由另一台电脑写的。
+
+--- on a phone, from a computer without a name
+共享聊天室中的消息无法从你的一台电脑发出
+    下一条要发出的消息是由另一台电脑写的。
+
+=== room-holds-posts
+--- on that computer
+聊天室“Design review”有消息暂缓发送
+    十分钟以来，一直无法确定部分成员在哪台电脑上。一旦确定，消息就会送出。
+
+=== room-damaged
+--- on that computer
+聊天室“Design review”已暂停
+    来自另一台电脑的一条消息已损坏，它之后的消息正在等待。
+
+=== room-gets-nothing
+--- on that computer
+聊天室“Design review”不再收到你其他电脑发来的消息
+
+--- on a phone, from Studio
+Studio 上的聊天室“Design review”不再收到你其他电脑发来的消息
+
+--- on a phone, from a computer without a name
+一台电脑上的聊天室“Design review”不再收到其他电脑发来的消息
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -11217,6 +12802,11 @@ Mara 迁移到 Laptop 的过程尚未完成
 --- on that computer
 消息无法送达“第三方智能体程序”
     以下 Fonso 已有 10 minutes 没有收到消息：Mara。这些消息正在等待，恢复正常后就会送达。
+
+=== restored-without-its-chat
+--- on that computer
+备份中没有 Mara 的聊天。
+    看板、任务和消息都在这里，但没有聊天就无法回复。请恢复另一个包含该聊天的备份，或者招募一个新的 Fonso 来接手工作。
 
 === room-copy-removed
 --- on that computer
@@ -12087,7 +13677,7 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 LICENSE-MPL-2.0
 
@@ -12095,7 +13685,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12103,7 +13693,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12111,7 +13701,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12491,7 +14081,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12499,7 +14089,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12507,7 +14097,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 
@@ -12533,7 +14123,7 @@ option.
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.30.0
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.35.0
 
 ../../LICENSE
 

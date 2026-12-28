@@ -66,7 +66,6 @@ struct CatalogReviewOffer: Equatable, Sendable {
     let support: Support
     private let baseline: Baseline
 
-    var prepareRequest: CatalogReviewRequest.Read { CatalogReviewRequest.prepare(target.change) }
     var canReadSource: Bool { support.canReadSource }
     var canCompare: Bool { target.change.isUpdate && support.canCompare }
 

@@ -43,15 +43,28 @@ final class ApprovalKeys {
     /// What decides it, without the parts that have to be looked up.
     private struct Standing: Equatable, Sendable {
         let first: ConfigConsentKeyRegistry.Registration?, second: TapKeyRegistry.Registration?, isStopped: Bool
+        /// What has to be added to this phone's steady clock to have the computer's time.
+        let clock: Int64?
+
+        /// Every reply moves the estimate of the computer's time a little, by how long it was on its way. Only a larger move means that
+        /// somebody has set a clock, or that the estimate was wrong.
+        func saysTheSame(as last: Self) -> Bool {
+            guard first == last.first, second == last.second, isStopped == last.isStopped else { return false }
+            guard let clock, let before = last.clock else { return clock == last.clock }
+            return abs(clock - before) < 2_000
+        }
     }
 
     func follow(_ about: Rules.SignsFor, couldTakeATap: Bool, tell: @escaping @MainActor (Rules.Signing) -> Void) async {
-        let registry = registry, computer = checker(of: about) ?? about.computer
-        let changes = Observations { @MainActor in
+        let registry = registry, checker = checker(of: about), computer = checker ?? about.computer
+        let changes = Observations { @MainActor [self] in
             Standing(first: registry.registration(computerID: computer), second: registry.tapKeys?.registration(computerID: computer),
-                     isStopped: registry.stopped.contains(computer))
+                     isStopped: registry.stopped.contains(computer), clock: ahead(of: checker))
         }
-        for await _ in changes {
+        var told: Standing?
+        for await standing in changes {
+            if let told, standing.saysTheSame(as: told) { continue }
+            told = standing
             while !Task.isCancelled {
                 let signing = await signing(about, couldTakeATap: couldTakeATap)
                 if Task.isCancelled { return }
@@ -63,9 +76,12 @@ final class ApprovalKeys {
         }
     }
 
+    private func ahead(of computer: String?) -> Int64? {
+        computer.flatMap(clock)?.nowMillis().map { $0 - now().steady }
+    }
+
     private func signing(_ about: Rules.SignsFor, couldTakeATap: Bool) async -> Rules.Signing {
-        let now = now(), checker = checker(of: about)
-        let clock = checker.flatMap(self.clock)?.nowMillis().map { $0 - now.steady }
+        let checker = checker(of: about), clock = ahead(of: checker)
         func says(_ here: Rules.SigningHere, second: Rules.SecondKey = .not) -> Rules.Signing { .init(about: about, here: here, clock: clock, second: second) }
         guard let checker else { return says(.not(why: .vaultIsElsewhere)) }
         guard hasPasscode() else { return says(.not(why: .noScreenLock)) }

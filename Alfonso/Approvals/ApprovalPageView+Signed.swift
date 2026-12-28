@@ -194,12 +194,12 @@ extension ApprovalPageView {
         guard let said = words.signed else { return [] }
         let reasons = said.noYes.map(plain), note = said.settings?.noNote.map(plain)
         let yes = signed.yes.flatMap { yes in said.yes.map { (yes, plain($0)) } }
-        let noes = zip(page.options, words.options).filter { !$0.0.allows }.map { ($0.0, $0.1.title.map(plain) ?? $0.0.label.text) }
+        let noes = zip(page.options, words.options).filter { !$0.0.allows }.map { ($0.0, optionTitle($0.0, $0.1)) }
         let settings = said.openSettings.map(plain), version = page.version, isOpen = page.state.isOpen
         let isWorking = signed.noYes?.isWorking == true
         guard yes != nil || !noes.isEmpty || !reasons.isEmpty else { return [] }
         let says = reasons + ["|", note ?? "", yes.map { "\($0.0.choice.id) \($0.0.things) \($0.0.isArmed) \($0.1)" } ?? "", settings ?? "", "\(version) \(isOpen) \(isWorking)"]
-            + noes.map { "\($0.0.id) \($0.1) \($0.0.isArmed) \($0.0.isReady)" }
+            + noes.map { "\($0.0.id) \($0.1.says) \($0.0.isArmed) \($0.0.isReady)" }
         return [Block(id: "answers", says: says) { [unowned self] in
             var rows: [UIView] = reasons.map {
                 isWorking ? ApprovalUI.padded(ApprovalUI.progress($0), horizontally: 4) : ApprovalUI.padded(ApprovalUI.text($0, AskPageFonts.body, Palette.inkSoft), horizontally: 4)
@@ -217,8 +217,9 @@ extension ApprovalPageView {
             }
             for (offer, title) in noes {
                 let tap = Rules.Tap(version: version, choices: page.choices, option: offer.id)
-                rows.append(ApprovalUI.capsule(title, symbol: "xmark.circle", traits: traitCollection, kind: yes == nil ? .primary : .secondary,
-                                               enabled: isOpen && offer.isReady, armed: offer.isArmed) { [weak self] in self?.actions.tell(.tap(tap)) })
+                let button = ApprovalUI.capsule(title.string, symbol: "xmark.circle", traits: traitCollection, kind: yes == nil ? .primary : .secondary,
+                                               enabled: isOpen && offer.isReady, armed: offer.isArmed) { [weak self] in self?.actions.tell(.tap(tap)) }
+                rows.append(title.speaking(button))
             }
             return ApprovalUI.column(rows)
         }]

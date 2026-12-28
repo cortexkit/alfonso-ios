@@ -22,10 +22,22 @@
 #   uses its own folder for this checkout (see below).
 #   ALFONSO_TEST_PARTS says on how many pool simulators the tests run at the
 #   same time: 4 for the full suite and 1 for named suites unless it is set.
+#   Filters may use a suite's bare name (or -only-testing:<Suite> or the legacy
+#   -only-testing:AlfonsoTests/<Suite>); they are resolved to the bundle that
+#   declares each suite, both before and after the test split.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+# Resolve bare suite names and legacy AlfonsoTests/<Suite> filters to the bundle
+# target that holds each suite, so callers never need to know the bundle name.
+rewritten_args="$(python3 -B scripts/test_bundles.py rewrite-run-args -- "$@")" || exit 1
+set --
+if [ -n "$rewritten_args" ]; then
+  while IFS= read -r line; do
+    set -- "$@" "$line"
+  done <<< "$rewritten_args"
+fi
 run_keyboard=0
 filtered=0
 test_args=()
@@ -235,6 +247,9 @@ run_tests() {
     set -- -resultBundlePath "$bundle" "$@"
   fi
   echo "==> running the $phase on simulator $SIM_UDID"
+  # Without filters every bundle runs, and only the last one's summary is the end.
+  export ALFONSO_TEST_BUNDLES
+  ALFONSO_TEST_BUNDLES="$(cd scripts && python3 -B -c 'import test_bundles; print(len(test_bundles.test_targets()))')" || return 1
   # Skip simulator diagnostics: on CI their collection can hang for ten
   # minutes even after all tests pass, and the log is all CI keeps.
   xcodebuild -project Alfonso.xcodeproj -scheme Alfonso \
@@ -256,14 +271,19 @@ run_tests() {
 # each part. Nearly every test runs on the main thread, so one simulator uses
 # little more than one core.
 run_tests_in_parts() {
-  local wanted="$1" log="$2" arg previous="" part udid owner count run failed=0
+  local wanted="$1" log="$2" arg entry previous="" part udid owner count run failed=0
   shift 2
   local suites=() build_args=() udids=("$SIM_UDID") logs=() bundles=()
   for arg in "$@"; do
     case "$arg" in
-      -only-testing:AlfonsoTests/*) suites+=("${arg#-only-testing:AlfonsoTests/}") ;;
-      # Every test, which is what a plan without suites covers.
+      # Every test of the legacy single test bundle (before the split).
       -only-testing:AlfonsoTests) ;;
+      -only-testing:*/*)
+        entry="${arg#-only-testing:}"
+        suites+=("${entry#*/}") ;;
+      # A whole area bundle: test-shards.py expands it to its suites.
+      -only-testing:*)
+        suites+=("${arg#-only-testing:}") ;;
       # Only a run of tests takes this one.
       -parallel-testing-enabled) ;;
       *) [ "$previous" = -parallel-testing-enabled ] || build_args+=("$arg") ;;
@@ -334,15 +354,16 @@ set_hardware_keyboard() {
 }
 
 run_software_keyboard() {
-  local filter result_dir
+  local filter result_dir kb_filter_lines
   local filters=()
+  kb_filter_lines="$(python3 -B scripts/test_bundles.py resolve-stdin < scripts/software-keyboard-tests.txt)" || return 1
   while IFS= read -r filter || [ -n "$filter" ]; do
     case "$filter" in
       ''|'#'*) ;;
       -only-testing:*/*/*\(*\)) filters+=("$filter") ;;
       *) echo "error: not a test identifier in scripts/software-keyboard-tests.txt: $filter" >&2; return 1 ;;
     esac
-  done < scripts/software-keyboard-tests.txt || return 1
+  done <<< "$kb_filter_lines"
   if [ "${#filters[@]}" -eq 0 ]; then
     echo "error: scripts/software-keyboard-tests.txt names no tests" >&2
     return 1

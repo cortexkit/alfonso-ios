@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Approval"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrived"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldi"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Arrived at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldi: %(time)@"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrived on %(day)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geldi: %(day)@"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Command"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut"
+          }
         }
       }
     },
@@ -70,6 +100,12 @@
             "state": "translated",
             "value": "Automation"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomasyon"
+          }
         }
       }
     },
@@ -81,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(from)@ to %(to)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderen: %(from)@, alıcı: %(to)@"
           }
         }
       }
@@ -106,6 +148,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld öğe"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld öğe"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -117,6 +177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj"
           }
         }
       }
@@ -130,6 +196,12 @@
             "state": "translated",
             "value": "Messages"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar"
+          }
         }
       }
     },
@@ -141,6 +213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyuru"
           }
         }
       }
@@ -176,6 +254,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "mesaj"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "mesaj"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -187,6 +293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Printed “%(text)@”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şunu yazdı: “%(text)@”"
           }
         }
       }
@@ -200,6 +312,12 @@
             "state": "translated",
             "value": "Reminder"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma"
+          }
         }
       }
     },
@@ -211,6 +329,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(time)@ so far"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "şu ana kadar %(time)@"
           }
         }
       }
@@ -224,6 +348,12 @@
             "state": "translated",
             "value": "Unknown"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinmiyor"
+          }
         }
       }
     },
@@ -235,6 +365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Urgent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acil"
           }
         }
       }
@@ -248,6 +384,12 @@
             "state": "translated",
             "value": "Arrived with a result"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonuçla birlikte geldi"
+          }
         }
       }
     },
@@ -259,6 +401,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Arrived at %(time)@ with a result"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonuçla birlikte geldi: %(time)@"
           }
         }
       }
@@ -272,6 +420,12 @@
             "state": "translated",
             "value": "Arrived on %(day)@ with a result"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonuçla birlikte geldi: %(day)@"
+          }
         }
       }
     },
@@ -283,6 +437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Woken"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyandırıldı"
           }
         }
       }
@@ -296,6 +456,12 @@
             "state": "translated",
             "value": "Woken at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyandırıldı: %(time)@"
+          }
         }
       }
     },
@@ -307,6 +473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Woken on %(day)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyandırıldı: %(day)@"
           }
         }
       }
@@ -320,6 +492,12 @@
             "state": "translated",
             "value": "Work delivered"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İş teslim edildi"
+          }
         }
       }
     },
@@ -331,6 +509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Worker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajan"
           }
         }
       }
@@ -344,6 +528,12 @@
             "state": "translated",
             "value": "Worker asks"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajan soruyor"
+          }
         }
       }
     },
@@ -355,6 +545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answer to an ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sorunun cevabı"
           }
         }
       }
@@ -368,6 +564,12 @@
             "state": "translated",
             "value": "Asked you: %(question)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size sordu: %(question)@"
+          }
         }
       }
     },
@@ -379,6 +581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "answered further down"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cevap aşağıda"
           }
         }
       }
@@ -392,6 +600,12 @@
             "state": "translated",
             "value": "Came with the result: %(notices)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuçla birlikte gelenler: %(notices)@"
+          }
         }
       }
     },
@@ -403,6 +617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "dropped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bağlamdan çıktı"
           }
         }
       }
@@ -416,6 +636,12 @@
             "state": "translated",
             "value": "Failed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız"
+          }
         }
       }
     },
@@ -427,6 +653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "not sent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gönderilmedi"
           }
         }
       }
@@ -440,6 +672,12 @@
             "state": "translated",
             "value": "Not sent to the model"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modele gönderilmedi"
+          }
         }
       }
     },
@@ -451,6 +689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stamped: to be dropped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşaretlendi: bağlamdan çıkacak"
           }
         }
       }
@@ -464,6 +708,12 @@
             "state": "translated",
             "value": "%(count)@ tok"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ tkn"
+          }
         }
       }
     },
@@ -475,6 +725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chat detail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet ayrıntısı"
           }
         }
       }
@@ -488,6 +744,12 @@
             "state": "translated",
             "value": "How much of %(agent)@'s work the chat shows."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ çalışırken sohbette ne kadar ayrıntı görünsün?"
+          }
         }
       }
     },
@@ -499,6 +761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A background command ended %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komut sona erdi %(name)@"
           }
         }
       }
@@ -512,6 +780,12 @@
             "state": "translated",
             "value": "A background command is still running %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komut hâlâ çalışıyor %(name)@"
+          }
         }
       }
     },
@@ -523,6 +797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ended"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sona erdi"
           }
         }
       }
@@ -536,6 +816,12 @@
             "state": "translated",
             "value": "Failed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız"
+          }
         }
       }
     },
@@ -547,6 +833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Killed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zorla durduruldu"
           }
         }
       }
@@ -560,6 +852,12 @@
             "state": "translated",
             "value": "Killed after %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ sonra zorla durduruldu"
+          }
         }
       }
     },
@@ -571,6 +869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The record holds only the end of the output."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtta çıktının yalnızca son bölümü var."
           }
         }
       }
@@ -584,6 +888,12 @@
             "state": "translated",
             "value": "Still running"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ çalışıyor"
+          }
         }
       }
     },
@@ -595,6 +905,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Still running, %(time)@ so far"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ çalışıyor, geçen süre: %(time)@"
           }
         }
       }
@@ -608,6 +924,12 @@
             "state": "translated",
             "value": "Timed out after %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süre doldu, durdu: %(time)@"
+          }
         }
       }
     },
@@ -619,6 +941,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "took %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ sürdü"
           }
         }
       }
@@ -632,6 +960,12 @@
             "state": "translated",
             "value": "Watch matched"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beklenen metin geldi"
+          }
         }
       }
     },
@@ -643,6 +977,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Advanced"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelişmiş"
           }
         }
       }
@@ -656,6 +996,12 @@
             "state": "translated",
             "value": "These change what %(level)@ shows, in every chat."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayarlar, %(level)@ düzeyinde görünenleri bütün sohbetlerde değiştirir."
+          }
         }
       }
     },
@@ -667,6 +1013,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Messages in bubbles"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar balon içinde"
           }
         }
       }
@@ -680,6 +1032,12 @@
             "state": "translated",
             "value": "changed by you."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "siz değiştirdiniz."
+          }
         }
       }
     },
@@ -691,6 +1049,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collapse"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daralt"
           }
         }
       }
@@ -704,6 +1068,12 @@
             "state": "translated",
             "value": "Collapse"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daralt"
+          }
         }
       }
     },
@@ -715,6 +1085,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collapsed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daraltılmış"
           }
         }
       }
@@ -728,6 +1104,12 @@
             "state": "translated",
             "value": "Expanded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişletilmiş"
+          }
         }
       }
     },
@@ -739,6 +1121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Group"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupla"
           }
         }
       }
@@ -752,6 +1140,12 @@
             "state": "translated",
             "value": "Group"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Grupla"
+          }
         }
       }
     },
@@ -763,6 +1157,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hidden"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizli"
           }
         }
       }
@@ -776,6 +1176,12 @@
             "state": "translated",
             "value": "Lines between calls"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç çağrıları arasında çizgi"
+          }
         }
       }
     },
@@ -787,6 +1193,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırla"
           }
         }
       }
@@ -800,6 +1212,12 @@
             "state": "translated",
             "value": "The mark of what is to be dropped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamdan çıkacakların işareti"
+          }
         }
       }
     },
@@ -811,6 +1229,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüyor"
           }
         }
       }
@@ -824,6 +1248,12 @@
             "state": "translated",
             "value": "Stretches of work"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar arası çalışma"
+          }
         }
       }
     },
@@ -835,6 +1265,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "How long each call took"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her araç çağrısının süresi"
           }
         }
       }
@@ -848,6 +1284,12 @@
             "state": "translated",
             "value": "What each result costs, in tokens"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sonucun token sayısı"
+          }
         }
       }
     },
@@ -860,6 +1302,12 @@
             "state": "translated",
             "value": "Width"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genişlik"
+          }
         }
       }
     },
@@ -868,6 +1316,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(points)@ pt"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(points)@ pt"
@@ -884,6 +1338,12 @@
             "state": "translated",
             "value": "Closing the ask"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu kapatıyor"
+          }
         }
       }
     },
@@ -895,6 +1355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asking the panel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışma kuruluna soruyor"
           }
         }
       }
@@ -908,6 +1374,12 @@
             "state": "translated",
             "value": "Reading an ask"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soruyu okuyor"
+          }
         }
       }
     },
@@ -919,6 +1391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asking sidekick"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidekick ajanına soruyor"
           }
         }
       }
@@ -932,6 +1410,12 @@
             "state": "translated",
             "value": "Updating the ask"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu güncelliyor"
+          }
         }
       }
     },
@@ -943,6 +1427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Writing on an ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soruya ekleme yapıyor"
           }
         }
       }
@@ -956,6 +1446,12 @@
             "state": "translated",
             "value": "Asking you"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size soruyor"
+          }
         }
       }
     },
@@ -967,6 +1463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listing asks"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruları listeliyor"
           }
         }
       }
@@ -980,6 +1482,12 @@
             "state": "translated",
             "value": "Calling %(tool)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç çağırıyor: %(tool)@"
+          }
         }
       }
     },
@@ -991,6 +1499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking a background command"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plan komutunu kontrol ediyor"
           }
         }
       }
@@ -1004,6 +1518,12 @@
             "state": "translated",
             "value": "Stopping a background command"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komutu durduruyor"
+          }
         }
       }
     },
@@ -1015,6 +1535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for a background command"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komutu bekliyor"
           }
         }
       }
@@ -1028,6 +1554,12 @@
             "state": "translated",
             "value": "Pausing a consult"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışmayı duraklatıyor"
+          }
         }
       }
     },
@@ -1039,6 +1571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading a consult"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışma kaydını okuyor"
           }
         }
       }
@@ -1052,6 +1590,12 @@
             "state": "translated",
             "value": "Resuming a consult"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışmaya devam ediyor"
+          }
         }
       }
     },
@@ -1063,6 +1607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopping a consult"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışmayı durduruyor"
           }
         }
       }
@@ -1076,6 +1626,12 @@
             "state": "translated",
             "value": "Listing consults"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışmaları listeliyor"
+          }
         }
       }
     },
@@ -1087,6 +1643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editing %(file)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenliyor: %(file)@"
           }
         }
       }
@@ -1112,6 +1674,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosyayı düzenliyor"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosyayı düzenliyor"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1123,6 +1703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Editing Patch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya değişikliği yazıyor"
           }
         }
       }
@@ -1136,6 +1722,12 @@
             "state": "translated",
             "value": "Managing automations"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomasyonları yönetiyor"
+          }
         }
       }
     },
@@ -1147,6 +1739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listing Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsoları listeliyor"
           }
         }
       }
@@ -1160,6 +1758,12 @@
             "state": "translated",
             "value": "Looking up a how-to"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kılavuza bakıyor"
+          }
         }
       }
     },
@@ -1171,6 +1775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accepting a proposed memory change"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen bellek kaydı değişikliğini kabul ediyor"
           }
         }
       }
@@ -1184,6 +1794,12 @@
             "state": "translated",
             "value": "Archiving a memory"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını arşivliyor"
+          }
         }
       }
     },
@@ -1195,6 +1811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Keeping a memory unchanged"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını olduğu gibi bırakıyor"
           }
         }
       }
@@ -1208,6 +1830,12 @@
             "state": "translated",
             "value": "Looking up memories"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarına bakıyor"
+          }
         }
       }
     },
@@ -1219,6 +1847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Managing memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını yönetiyor"
           }
         }
       }
@@ -1232,6 +1866,12 @@
             "state": "translated",
             "value": "Merging memories"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını birleştiriyor"
+          }
         }
       }
     },
@@ -1243,6 +1883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saving a memory"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydı ekliyor"
           }
         }
       }
@@ -1256,6 +1902,12 @@
             "state": "translated",
             "value": "Updating a memory"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını güncelliyor"
+          }
         }
       }
     },
@@ -1267,6 +1919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Discarding a message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir mesajı siliyor"
           }
         }
       }
@@ -1280,6 +1938,12 @@
             "state": "translated",
             "value": "Reading messages"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajları okuyor"
+          }
         }
       }
     },
@@ -1291,6 +1955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Updating a note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir notu güncelliyor"
           }
         }
       }
@@ -1304,6 +1974,12 @@
             "state": "translated",
             "value": "Writing a note"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yazıyor"
+          }
         }
       }
     },
@@ -1315,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismissing notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notları kaldırıyor"
           }
         }
       }
@@ -1328,6 +2010,12 @@
             "state": "translated",
             "value": "Reading notes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notları okuyor"
+          }
         }
       }
     },
@@ -1339,6 +2027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading %(file)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuyor: %(file)@"
           }
         }
       }
@@ -1352,6 +2046,12 @@
             "state": "translated",
             "value": "Reading app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir uygulamaya bakıyor"
+          }
         }
       }
     },
@@ -1363,6 +2063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading the board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu okuyor"
           }
         }
       }
@@ -1376,6 +2082,12 @@
             "state": "translated",
             "value": "Reading older history"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetin önceki bölümünü okuyor"
+          }
         }
       }
     },
@@ -1387,6 +2099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading a symbol"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kod sembolünü okuyor"
           }
         }
       }
@@ -1400,6 +2118,12 @@
             "state": "translated",
             "value": "Closing a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odayı kapatıyor"
+          }
         }
       }
     },
@@ -1411,6 +2135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inviting to a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odaya davet ediyor"
           }
         }
       }
@@ -1424,6 +2154,12 @@
             "state": "translated",
             "value": "Joining a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odaya katılıyor"
+          }
         }
       }
     },
@@ -1435,6 +2171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Muting a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odayı sessize alıyor"
           }
         }
       }
@@ -1448,6 +2190,12 @@
             "state": "translated",
             "value": "Opening a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bir oda açıyor"
+          }
         }
       }
     },
@@ -1459,6 +2207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Posting in a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odaya mesaj yazıyor"
           }
         }
       }
@@ -1472,6 +2226,12 @@
             "state": "translated",
             "value": "Reading a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda mesajlarını okuyor"
+          }
         }
       }
     },
@@ -1483,6 +2243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unmuting a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odayı sessizden çıkarıyor"
           }
         }
       }
@@ -1496,6 +2262,12 @@
             "state": "translated",
             "value": "Listing rooms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaları listeliyor"
+          }
         }
       }
     },
@@ -1507,6 +2279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Managing rooms"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaları yönetiyor"
           }
         }
       }
@@ -1520,6 +2298,12 @@
             "state": "translated",
             "value": "Running a program"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir program çalıştırıyor"
+          }
         }
       }
     },
@@ -1531,6 +2315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Searching %(what)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arıyor: %(what)@"
           }
         }
       }
@@ -1544,6 +2334,12 @@
             "state": "translated",
             "value": "Searching the web"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternette arama yapıyor"
+          }
         }
       }
     },
@@ -1555,6 +2351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sending a notice"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyuru gönderiyor"
           }
         }
       }
@@ -1568,6 +2370,12 @@
             "state": "translated",
             "value": "Setting a reminder"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma kuruyor"
+          }
         }
       }
     },
@@ -1579,6 +2387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stamping old outputs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski sonuçları işaretliyor"
           }
         }
       }
@@ -1592,6 +2406,12 @@
             "state": "translated",
             "value": "Thinking"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşünüyor"
+          }
         }
       }
     },
@@ -1603,6 +2423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Updating the board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu güncelliyor"
           }
         }
       }
@@ -1616,6 +2442,12 @@
             "state": "translated",
             "value": "Using the browser"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcıyı kullanıyor"
+          }
         }
       }
     },
@@ -1627,6 +2459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Using the computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarı kullanıyor"
           }
         }
       }
@@ -1640,6 +2478,12 @@
             "state": "translated",
             "value": "Accepting a worker's delivery"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi kabul ediyor"
+          }
         }
       }
     },
@@ -1651,6 +2495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answering a worker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajana cevap veriyor"
           }
         }
       }
@@ -1664,6 +2514,12 @@
             "state": "translated",
             "value": "Listing delegated work"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devrettiği işleri listeliyor"
+          }
         }
       }
     },
@@ -1675,6 +2531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Managing workers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanları yönetiyor"
           }
         }
       }
@@ -1688,6 +2550,12 @@
             "state": "translated",
             "value": "Reading a worker's delivery"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi okuyor"
+          }
         }
       }
     },
@@ -1699,6 +2567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rejecting a worker's delivery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi reddediyor"
           }
         }
       }
@@ -1712,6 +2586,12 @@
             "state": "translated",
             "value": "Starting a worker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajan başlatıyor"
+          }
         }
       }
     },
@@ -1723,6 +2603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stopping a worker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajanı durduruyor"
           }
         }
       }
@@ -1736,6 +2622,12 @@
             "state": "translated",
             "value": "Waiting for a worker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajanı bekliyor"
+          }
         }
       }
     },
@@ -1747,6 +2639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Writing %(file)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazıyor: %(file)@"
           }
         }
       }
@@ -1760,6 +2658,12 @@
             "state": "translated",
             "value": "Writing a command…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir komut yazıyor…"
+          }
         }
       }
     },
@@ -1772,6 +2676,12 @@
             "state": "translated",
             "value": "Rooms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odalar"
+          }
         }
       }
     },
@@ -1783,6 +2693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is the start of the notice; the chat holds no more of it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbette duyurunun yalnızca başı var."
           }
         }
       }
@@ -1808,6 +2724,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu, başka %(count)lld öğeyle birlikte geldi; ikisi de gösteriliyor."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bu, başka %(count)lld öğeyle birlikte geldi; hepsi gösteriliyor."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1820,6 +2754,12 @@
             "state": "translated",
             "value": "%(hours)@ h %(minutes)@ m"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)@ sa %(minutes)@ dk"
+          }
         }
       }
     },
@@ -1828,6 +2768,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ ms"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ ms"
@@ -1844,6 +2790,12 @@
             "state": "translated",
             "value": "%(minutes)@ m %(seconds)@ s"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)@ dk %(seconds)@ sn"
+          }
         }
       }
     },
@@ -1855,6 +2807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(seconds)@ s"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(seconds)@ sn"
           }
         }
       }
@@ -1868,6 +2826,12 @@
             "state": "translated",
             "value": "%(minutes)@ m"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)@ dk"
+          }
         }
       }
     },
@@ -1879,6 +2843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another chat"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir sohbet"
           }
         }
       }
@@ -1892,6 +2862,12 @@
             "state": "translated",
             "value": "Exit %(code)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış kodu: %(code)@"
+          }
         }
       }
     },
@@ -1904,6 +2880,12 @@
             "state": "translated",
             "value": "Timed out"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi doldu"
+          }
         }
       }
     },
@@ -1915,6 +2897,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Working"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor"
           }
         }
       }
@@ -1936,6 +2924,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Accepted %(count)lld memory changes"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydı değişikliğini kabul etti"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydı değişikliğini kabul etti"
                 }
               }
             }
@@ -1964,6 +2970,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ve %(count)lld tür iş daha"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "ve %(count)lld tür iş daha"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1984,6 +3008,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Archived %(count)lld memories"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını arşivledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını arşivledi"
                 }
               }
             }
@@ -2012,6 +3054,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld öğe geldi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld öğe geldi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2032,6 +3092,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Asked %(count)lld questions"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soru sordu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soru sordu"
                 }
               }
             }
@@ -2060,6 +3138,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sidekick ajanına sordu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sidekick ajanına %(count)lld kez sordu"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2080,6 +3176,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Called %(tool)@ %(count)lld times"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(tool)@ aracını çağırdı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(tool)@ aracını %(count)lld kez çağırdı"
                 }
               }
             }
@@ -2108,6 +3222,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosyayı düzenledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosyayı düzenledi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2132,6 +3264,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını olduğu gibi bıraktı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını olduğu gibi bıraktı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2143,6 +3293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Looked up memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarına baktı"
           }
         }
       }
@@ -2168,6 +3324,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld araç çağrısı yaptı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld araç çağrısı yaptı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2179,6 +3353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Managed memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını yönetti"
           }
         }
       }
@@ -2192,6 +3372,12 @@
             "state": "translated",
             "value": "Managed rooms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaları yönetti"
+          }
         }
       }
     },
@@ -2204,6 +3390,12 @@
             "state": "translated",
             "value": "Managed workers"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanları yönetti"
+          }
         }
       }
     },
@@ -2215,6 +3407,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merged memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını birleştirdi"
           }
         }
       }
@@ -2236,6 +3434,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(verb)@ %(count)lld times"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(verb)@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(verb)@ (%(count)lld kez)"
                 }
               }
             }
@@ -2264,6 +3480,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komut çalıştırdı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komut çalıştırdı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2284,6 +3518,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Ran %(count)lld programs"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld program çalıştırdı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld program çalıştırdı"
                 }
               }
             }
@@ -2312,6 +3564,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Panoyu okudu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Panoyu %(count)lld kez okudu"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2332,6 +3602,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Read %(count)lld rooms"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld odayı okudu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld odayı okudu"
                 }
               }
             }
@@ -2360,6 +3648,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya okudu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya okudu"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2380,6 +3686,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Saved %(count)lld memories"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydı ekledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydı ekledi"
                 }
               }
             }
@@ -2408,6 +3732,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld kez arama yaptı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld kez arama yaptı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2428,6 +3770,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Searched the web %(count)lld times"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "İnternette arama yaptı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "İnternette %(count)lld kez arama yaptı"
                 }
               }
             }
@@ -2456,6 +3816,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld özel mesaj gönderdi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld özel mesaj gönderdi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2476,6 +3854,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Sent %(count)lld notices"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld duyuru gönderdi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld duyuru gönderdi"
                 }
               }
             }
@@ -2504,6 +3900,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld zamanlayıcı kurdu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld zamanlayıcı kurdu"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2515,6 +3929,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stamped old outputs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski sonuçları işaretledi"
           }
         }
       }
@@ -2536,6 +3956,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Started %(count)lld workers"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld yardımcı ajan başlattı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld yardımcı ajan başlattı"
                 }
               }
             }
@@ -2564,6 +4002,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komutu durdurdu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komutu durdurdu"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2575,6 +4031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Thought"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşündü"
           }
         }
       }
@@ -2596,6 +4058,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Updated %(count)lld asks"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soruyu güncelledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soruyu güncelledi"
                 }
               }
             }
@@ -2624,6 +4104,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Panoyu güncelledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Panoyu %(count)lld kez güncelledi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2644,6 +4142,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Updated %(count)lld memories"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını güncelledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bellek kaydını güncelledi"
                 }
               }
             }
@@ -2672,6 +4188,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tarayıcıyı kullandı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Tarayıcıyı %(count)lld kez kullandı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2692,6 +4226,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Used the computer %(count)lld times"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bilgisayarı kullandı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Bilgisayarı %(count)lld kez kullandı"
                 }
               }
             }
@@ -2720,6 +4272,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komutu bekledi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld komutu bekledi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2740,6 +4310,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Wrote %(count)lld files"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya yazdı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya yazdı"
                 }
               }
             }
@@ -2768,6 +4356,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld odaya yazdı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld odaya yazdı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2779,6 +4385,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Drag"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürükleme"
           }
         }
       }
@@ -2792,6 +4404,12 @@
             "state": "translated",
             "value": "Press keys"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuşlara basma"
+          }
         }
       }
     },
@@ -2803,6 +4421,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama açma"
           }
         }
       }
@@ -2816,6 +4440,12 @@
             "state": "translated",
             "value": "Move pointer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İmleci taşıma"
+          }
         }
       }
     },
@@ -2827,6 +4457,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Press"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tıklama"
           }
         }
       }
@@ -2840,6 +4476,12 @@
             "state": "translated",
             "value": "Read app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamaya bakma"
+          }
         }
       }
     },
@@ -2851,6 +4493,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scroll"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydırma"
           }
         }
       }
@@ -2864,6 +4512,12 @@
             "state": "translated",
             "value": "Type"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin yazma"
+          }
         }
       }
     },
@@ -2875,6 +4529,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wait"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bekleme"
           }
         }
       }
@@ -2888,6 +4548,12 @@
             "state": "translated",
             "value": "List apps"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamaları listeleme"
+          }
         }
       }
     },
@@ -2899,6 +4565,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Closed the ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu kapatma"
           }
         }
       }
@@ -2912,6 +4584,12 @@
             "state": "translated",
             "value": "Ask the panel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışma kuruluna sorma"
+          }
         }
       }
     },
@@ -2923,6 +4601,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read an ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soruyu okuma"
           }
         }
       }
@@ -2936,6 +4620,12 @@
             "state": "translated",
             "value": "Updated the ask"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu güncelleme"
+          }
         }
       }
     },
@@ -2947,6 +4637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wrote on an ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soruya ekleme yapma"
           }
         }
       }
@@ -2960,6 +4656,12 @@
             "state": "translated",
             "value": "Asked you"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size sordu"
+          }
         }
       }
     },
@@ -2971,6 +4673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Listed asks"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruları listeleme"
           }
         }
       }
@@ -2996,6 +4704,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld değişiklik"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld değişiklik"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3007,6 +4733,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check a background command"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plan komutunu kontrol etme"
           }
         }
       }
@@ -3020,6 +4752,12 @@
             "state": "translated",
             "value": "Stop a background command"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komutu durdurma"
+          }
         }
       }
     },
@@ -3031,6 +4769,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wait for a background command"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka plandaki bir komutu bekleme"
           }
         }
       }
@@ -3044,6 +4788,12 @@
             "state": "translated",
             "value": "Pause a consult"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışmayı duraklatma"
+          }
         }
       }
     },
@@ -3055,6 +4805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read a consult"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışma kaydını okuma"
           }
         }
       }
@@ -3068,6 +4824,12 @@
             "state": "translated",
             "value": "Resume a consult"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışmaya devam etme"
+          }
         }
       }
     },
@@ -3080,6 +4842,12 @@
             "state": "translated",
             "value": "Stop a consult"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir danışmayı durdurma"
+          }
         }
       }
     },
@@ -3091,6 +4859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "List consults"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Danışmaları listeleme"
           }
         }
       }
@@ -3116,6 +4890,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3127,6 +4919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automation: %(action)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomasyon: %(action)@"
           }
         }
       }
@@ -3140,6 +4938,12 @@
             "state": "translated",
             "value": "lines %(first)@–%(last)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "satır %(first)@–%(last)@"
+          }
         }
       }
     },
@@ -3151,6 +4955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "lines %(first)@–"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "satır %(first)@–"
           }
         }
       }
@@ -3164,6 +4974,12 @@
             "state": "translated",
             "value": "List Fonsos"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsoları listeleme"
+          }
         }
       }
     },
@@ -3175,6 +4991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look up a how-to"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kılavuza bakma"
           }
         }
       }
@@ -3188,6 +5010,12 @@
             "state": "translated",
             "value": "Accept a proposed memory change"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önerilen bellek kaydı değişikliğini kabul etme"
+          }
         }
       }
     },
@@ -3199,6 +5027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Archive a memory"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını arşivleme"
           }
         }
       }
@@ -3212,6 +5046,12 @@
             "state": "translated",
             "value": "Keep a memory unchanged"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını olduğu gibi bırakma"
+          }
         }
       }
     },
@@ -3223,6 +5063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look up memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarına bakma"
           }
         }
       }
@@ -3236,6 +5082,12 @@
             "state": "translated",
             "value": "Manage memories"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını yönetme"
+          }
         }
       }
     },
@@ -3247,6 +5099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merge memories"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek kayıtlarını birleştirme"
           }
         }
       }
@@ -3260,6 +5118,12 @@
             "state": "translated",
             "value": "Save a memory"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydı ekleme"
+          }
         }
       }
     },
@@ -3271,6 +5135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update a memory"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bellek kaydını güncelleme"
           }
         }
       }
@@ -3284,6 +5154,12 @@
             "state": "translated",
             "value": "Discard a message"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir mesajı silme"
+          }
         }
       }
     },
@@ -3295,6 +5171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read messages"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajları okuma"
           }
         }
       }
@@ -3308,6 +5190,12 @@
             "state": "translated",
             "value": "Note"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not"
+          }
         }
       }
     },
@@ -3319,6 +5207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update a note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir notu güncelleme"
           }
         }
       }
@@ -3332,6 +5226,12 @@
             "state": "translated",
             "value": "Dismiss notes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notları kaldırma"
+          }
         }
       }
     },
@@ -3344,6 +5244,12 @@
             "state": "translated",
             "value": "Read notes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notları okuma"
+          }
         }
       }
     },
@@ -3355,6 +5261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notify"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyuru gönderme"
           }
         }
       }
@@ -3390,6 +5302,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "sonuç"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "sonuç"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3401,6 +5341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Patch"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya değişikliği"
           }
         }
       }
@@ -3414,6 +5360,12 @@
             "state": "translated",
             "value": "Read the board"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu okuma"
+          }
         }
       }
     },
@@ -3425,6 +5377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read older history"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetin önceki bölümünü okuma"
           }
         }
       }
@@ -3438,6 +5396,12 @@
             "state": "translated",
             "value": "Read a symbol"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir kod sembolünü okuma"
+          }
         }
       }
     },
@@ -3449,6 +5413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Research"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araştırma"
           }
         }
       }
@@ -3462,6 +5432,12 @@
             "state": "translated",
             "value": "Closed a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odayı kapatma"
+          }
         }
       }
     },
@@ -3473,6 +5449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invited to a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odaya davet etme"
           }
         }
       }
@@ -3486,6 +5468,12 @@
             "state": "translated",
             "value": "Joined a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odaya katılma"
+          }
         }
       }
     },
@@ -3497,6 +5485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Left a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odadan ayrılma"
           }
         }
       }
@@ -3510,6 +5504,12 @@
             "state": "translated",
             "value": "Muted a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir odayı sessize alma"
+          }
         }
       }
     },
@@ -3521,6 +5521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opened a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bir oda açma"
           }
         }
       }
@@ -3534,6 +5540,12 @@
             "state": "translated",
             "value": "Room post"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda mesajı"
+          }
         }
       }
     },
@@ -3545,6 +5557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Room post · urgent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda mesajı · acil"
           }
         }
       }
@@ -3558,6 +5576,12 @@
             "state": "translated",
             "value": "Read a room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda mesajlarını okuma"
+          }
         }
       }
     },
@@ -3569,6 +5593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unmuted a room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odayı sessizden çıkarma"
           }
         }
       }
@@ -3582,6 +5612,12 @@
             "state": "translated",
             "value": "Listed rooms"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaları listeleme"
+          }
         }
       }
     },
@@ -3593,6 +5629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Run a program"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir program çalıştırma"
           }
         }
       }
@@ -3606,6 +5648,12 @@
             "state": "translated",
             "value": "Set a reminder"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hatırlatma kurma"
+          }
         }
       }
     },
@@ -3617,6 +5665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stamp old outputs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski sonuçları işaretleme"
           }
         }
       }
@@ -3642,6 +5696,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld görev"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld görev"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3653,6 +5725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Update the board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panoyu güncelleme"
           }
         }
       }
@@ -3666,6 +5744,12 @@
             "state": "translated",
             "value": "Web search"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternette arama"
+          }
         }
       }
     },
@@ -3677,6 +5761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accept a worker's delivery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi kabul etme"
           }
         }
       }
@@ -3690,6 +5780,12 @@
             "state": "translated",
             "value": "Answer a worker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajana cevap verme"
+          }
         }
       }
     },
@@ -3701,6 +5797,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "List delegated work"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devrettiği işleri listeleme"
           }
         }
       }
@@ -3714,6 +5816,12 @@
             "state": "translated",
             "value": "Work: %(action)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verilen iş: %(action)@"
+          }
         }
       }
     },
@@ -3725,6 +5833,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read a worker's delivery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi okuma"
           }
         }
       }
@@ -3738,6 +5852,12 @@
             "state": "translated",
             "value": "Reject a worker's delivery"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanın teslim ettiği işi reddetme"
+          }
         }
       }
     },
@@ -3749,6 +5869,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start a worker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajan başlatma"
           }
         }
       }
@@ -3762,6 +5888,12 @@
             "state": "translated",
             "value": "Stop a worker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajanı durdurma"
+          }
         }
       }
     },
@@ -3774,6 +5906,12 @@
             "state": "translated",
             "value": "Wait for a worker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajanı bekleme"
+          }
         }
       }
     },
@@ -3782,6 +5920,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sidekick"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sidekick"

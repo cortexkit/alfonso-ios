@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// The part of a Save that turns plugins on for a Fonso.
 ///
@@ -293,7 +292,7 @@ struct SignedPlugin {
 /// Says on any thread whether plugin rows are still as they were. Once they aren't, or the page is gone, that stays so.
 final class PluginRowWatch: Sendable {
     private let rows: [ConfigurationWire.Plugin]
-    private let same = Mutex(true)
+    private let same = LockedValue(true)
 
     init(_ rows: [ConfigurationWire.Plugin]) { self.rows = rows }
 

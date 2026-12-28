@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Storage"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depolama"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear all saved data?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı tüm veriler temizlensin mi?"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Everything here except Waiting to send is removed from this phone. Chats, rooms and pictures load again from paired computers."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Gönderilmeyi bekleyenler” dışında buradaki her şey bu telefondan kaldırılır. Sohbetler, odalar ve resimler eşleştirilmiş bilgisayarlardan yeniden alınır."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Saved chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı sohbetler"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Chats load again from paired computers when opened"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetler açılınca eşleştirilmiş bilgisayarlardan yeniden okunur"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear Saved chats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı sohbetleri temizle"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Copies of your chats, so they open instantly"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetlerinizin anında açılmasını sağlayan kopyalar"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clear"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temizle"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Clear all"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü temizle"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Counting…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaplanıyor…"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Creatures"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figürler"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loaded again from paired computers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirilmiş bilgisayarlardan yeniden alınır"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Clear Creatures"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Figürleri temizle"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What draws each Fonso's creature"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her Fonsonun figürünü çizmek için gerekenler"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Kept on this phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda saklananlar"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Logs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlükler"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Clear Logs"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlükleri temizle"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The connection log and similar records"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı günlüğü ve benzeri kayıtlar"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Picture previews"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim önizlemeleri"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "They load again when shown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizlemeler görüntülenirken yeniden okunur"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Clear Picture previews"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim önizlemelerini temizle"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Small previews of pictures in chats (up to 64 MB in all)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbetlerdeki resimlerin küçük önizlemeleri (toplam en fazla 64 MB)"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Rooms and boards"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odalar ve panolar"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "They load again when opened"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açınca yeniden okunur"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Clear Rooms and boards"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaları ve panoları temizle"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The last copy of each room and board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her odanın ve panonun son kopyası"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Photos you sent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderdiğiniz fotoğraflar"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The chat shows the computer's copy instead"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbette fotoğrafların bilgisayardaki kopyaları görünür"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Clear Photos you sent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderdiğiniz fotoğrafları temizle"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Full-size copies of photos you sent (up to 300 MB in all)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderdiğiniz fotoğrafların tam boyutlu kopyaları (toplam en fazla 300 MB)"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Waiting to send"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilmeyi bekleyenler"
+          }
         }
       }
     },
@@ -382,6 +568,12 @@
             "state": "translated",
             "value": "Never cleared here: they stay until they are sent or you delete them in their chat"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekrandan silinmez. Gönderilene veya siz ilgili sohbette silene kadar kalır"
+          }
         }
       }
     },
@@ -393,6 +585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Messages, photos, files, voice messages and shares not yet sent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz gönderilmemiş mesajlar, fotoğraflar, dosyalar, sesli mesajlar ve paylaşımlar"
           }
         }
       }

@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "This Fonso has begun a new chat, so the model wasn't changed. Open the list again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso yeni bir sohbete başladı, bu yüzden model değiştirilmedi. Listeyi yeniden açın."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only the person who runs %(computer)@ can change a Fonso's model."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonsonun modelini yalnızca %(computer)@ bilgisayarını yöneten kişi değiştirebilir."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Only the person who runs the computer can change a Fonso's model."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonsonun modelini yalnızca bilgisayarı yöneten kişi değiştirebilir."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The model wasn't changed. Pick it again to retry."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model değişmedi. İstediğiniz modeli yeniden seçerek tekrar deneyin."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "The computer didn't change the model."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar modeli değiştirmedi."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso can't switch models from the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsonun modeli telefondan değiştirilemiyor."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "It's not known yet whether the model changed. Open the panel again to check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelin değişip değişmediği henüz bilinmiyor. Kontrol etmek için paneli yeniden açın."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The phone couldn't reach the computer, so the model wasn't changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon bilgisayara ulaşamadı, bu yüzden model değiştirilmedi."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "This Fonso can't run that model, so it keeps its current one."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso o modeli çalıştıramıyor, bu yüzden şu anki modeliyle devam ediyor."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso's runner can't switch models yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsoyu çalıştıran program henüz model değiştiremiyor."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "That speed isn't available for this model, so the Fonso keeps its current one."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu model seçtiğiniz hızı desteklemiyor. Fonso şu anki hızıyla devam ediyor."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The connection dropped, so it's not known whether the model changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı koptu, bu yüzden modelin değişip değişmediği bilinmiyor."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "The model settings on %(computer)@ leave no model for %(program)@. Change them there."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında %(program)@ için tüm modeller kapalı. Ayarları orada değiştirin."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The model settings on the computer leave no model for %(program)@. Change them there."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda %(program)@ için tüm modeller kapalı. Ayarları bilgisayarda değiştirin."
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "No sign-in or key on %(computer)@ works with %(program)@. Add one there, or sign in again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında %(program)@ ile uyumlu oturum veya anahtar yok. Orada birini ekleyin ya da yeniden oturum açın."
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No sign-in or key on the computer works with %(program)@. Add one there, or sign in again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda %(program)@ ile uyumlu oturum veya anahtar yok. Orada birini ekleyin ya da yeniden oturum açın."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "%(program)@ is still starting. Its models show in a few minutes."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ hâlâ başlatılıyor. Modelleri birkaç dakika içinde görünecek."
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Camera"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Changing the model…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model değiştiriliyor…"
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking whether the model changed…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelin değişip değişmediği kontrol ediliyor…"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(effort)@, default"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(effort)@, varsayılan"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Draw"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çiz"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fast"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hızlı"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "File"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Applies from the next message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki mesajdan itibaren geçerli"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "No models to choose from."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçilebilecek model yok."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No models match “%(query)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(query)@” ile eşleşen model yok."
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Opens the list of models."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model listesini açar."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pay per token"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Token başına ödeme"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Search models"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modellerde ara"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "default"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "varsayılan"
+          }
         }
       }
     },
@@ -402,6 +600,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Model"
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Standard"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standart"
+          }
         }
       }
     },
@@ -430,6 +640,12 @@
             "state": "translated",
             "value": "Ultrafast"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ultra hızlı"
+          }
         }
       }
     },
@@ -441,6 +657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf"
           }
         }
       }

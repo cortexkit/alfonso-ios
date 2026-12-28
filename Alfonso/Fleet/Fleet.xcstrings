@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "%(name)@ is moving to %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(computer)@ bilgisayarına taşınıyor."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ is moving to another computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ başka bir bilgisayara taşınıyor."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "%(name)@ is moving to %(computer)@, which hasn't taken over yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(computer)@ bilgisayarına taşınıyor. O bilgisayar Fonsoyu henüz devralmadı."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ is moving to another computer, which hasn't taken over yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ başka bir bilgisayara taşınıyor. O bilgisayar Fonsoyu henüz devralmadı."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "%(name)@ has moved to another computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ başka bir bilgisayara taşındı."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso has moved to another computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso başka bir bilgisayara taşındı."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "%(name)@ is moving to another computer. Try again once the move is done."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ başka bir bilgisayara taşınıyor. Taşınma bitince yeniden deneyin."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso is moving to another computer. Try again once the move is done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso başka bir bilgisayara taşınıyor. Taşınma bitince yeniden deneyin."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Moving to %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarına taşınıyor"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moving to another computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir bilgisayara taşınıyor"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Waiting for %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarını bekliyor"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for the other computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer bilgisayarı bekliyor"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Do not disturb"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rahatsız Etme"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sleep"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyku"
           }
         }
       }

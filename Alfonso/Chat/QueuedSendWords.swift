@@ -10,7 +10,7 @@ extension TranscriptQueuedSend.Wait {
         case .vault: return String(localized: .Chat.queuedVaultAway(computer: computerName))
         case .asleep: return String(localized: .Chat.queuedAsleep(name: agentName))
         // A paused reply says the same: the runner is the one that waits.
-        case .accountLimit, .signIn:
+        case .accountLimit, .signIn, .spendCheck, .spendingUnsettled:
             return awaits.flatMap { TranscriptLastRun(state: "paused", awaits: $0).waitingText($0, now: now, computerName: computerName) }
         case .restoring:
             return "\(ChatRestoring(reason: cause, path: path).sentence(computerName: computerName)) \(String(localized: .Chat.queuedUntilChat))"
@@ -28,6 +28,7 @@ extension TranscriptQueuedSend {
         // The runner's code is a general one here; only the cause says it.
         if cause == SendProblem.switchedOffCause { return SendProblem.programOff(nil, computerName: computerName) }
         if SpendingChanged.isTheReason(runnerCode: runnerCode, cause: cause) { return SpendingChanged.unsent }
+        if let check = SpendingCheck(code: runnerCode) { return check.unsent }
         return switch runnerCode {
         case MessageNotChecked.runnerCode: MessageNotChecked.unsent
         case ModelListProblem.code: ModelListProblem(cause: cause)?.unsent(computerName: computerName)

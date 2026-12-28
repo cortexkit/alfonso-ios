@@ -105,7 +105,7 @@ extension SignedCard {
         /// An hour from the request on.
         case hour(endsAtMs: Int64)
         case until(endsAtMs: Int64)
-        /// An hour from the signature on, only at the vault.
+        /// An hour from the signature on.
         case hourFromNow
         case untilRevoked, whileInstalled
     }

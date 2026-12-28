@@ -103,9 +103,6 @@ struct PermissionCard: Sendable, Equatable {
     /// The vaults that "Once" and "For a day" would be signed for, by their member ids.
     var vaults: [String] { says.compactMap(\.request?.vault) }
 
-    /// Whether an approval is one signature over a list. Then the card's computer has to say that it accepts one.
-    var signsList: Bool { card.contents.signsAList }
-
     /// The first moment at which this choice can't be signed any more. The end of a delivery still counts, any other end
     /// doesn't.
     func cutoffMs(_ choice: String) -> Int64 {

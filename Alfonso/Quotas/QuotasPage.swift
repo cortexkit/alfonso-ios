@@ -2,6 +2,7 @@ import UIKit
 
 /// One reading per account across the paired computers.
 final class QuotasPage: MenuScrollPage {
+    override var reusesTextMeasurements: Bool { true }
     private let model: QuotasModel
     private var active: Bool
     private var visible = false

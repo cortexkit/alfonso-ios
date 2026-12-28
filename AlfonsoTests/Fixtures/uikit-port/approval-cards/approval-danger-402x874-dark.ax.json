@@ -5,15 +5,15 @@
     ],
     "frame" : [
       [
-        62,
+        61.99999999999999,
         77.33333333333333
       ],
       [
-        67,
+        67.33333333333331,
         19.33333333333333
       ]
     ],
-    "label" : "ALF asks",
+    "label" : "ALE asks",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -63,11 +63,11 @@
         184.33333333333334
       ],
       [
-        282,
+        283.3333333333333,
         27.666666666666657
       ]
     ],
-    "label" : "ALF wants to use TextEdit.",
+    "label" : "ALE wants to use TextEdit.",
     "readingOrder" : 3,
     "traits" : 64
   },

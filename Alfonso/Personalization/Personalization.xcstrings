@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Saving…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydediliyor…"
+          }
         }
       }
     },
@@ -34,6 +40,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld satır"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld satır"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -45,6 +69,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What you know in each workspace or project, so explanations fit it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her çalışma alanında veya projede neler bildiğinizi yazın. Fonsolar açıklamalarını buna göre yapar."
           }
         }
       }
@@ -58,6 +88,12 @@
             "state": "translated",
             "value": "Balanced"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dengeli"
+          }
         }
       }
     },
@@ -69,6 +105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What Fonsos call you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsoların size hitap şekli"
           }
         }
       }
@@ -82,6 +124,12 @@
             "state": "translated",
             "value": "The name they use when they speak to you."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolar sizinle konuşurken bu adı kullanır."
+          }
         }
       }
     },
@@ -93,6 +141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Concise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kısa"
           }
         }
       }
@@ -106,6 +160,12 @@
             "state": "translated",
             "value": "Detailed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılı"
+          }
         }
       }
     },
@@ -117,6 +177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everyday"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük kullanıcı"
           }
         }
       }
@@ -130,6 +196,12 @@
             "state": "translated",
             "value": "Hacker"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İleri düzey kullanıcı"
+          }
         }
       }
     },
@@ -141,6 +213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What you know"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildikleriniz"
           }
         }
       }
@@ -154,6 +232,12 @@
             "state": "translated",
             "value": "A project's line is used instead of its workspace's."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projeye yazdıklarınız çalışma alanına yazdıklarınızın yerine geçer."
+          }
         }
       }
     },
@@ -165,6 +249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reply length"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt uzunluğu"
           }
         }
       }
@@ -178,6 +268,12 @@
             "state": "translated",
             "value": "How long your Fonsos' replies are."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolarınızın yanıtlarının uzunluğunu belirler."
+          }
         }
       }
     },
@@ -189,6 +285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can change these when a paired computer answers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirilmiş bir bilgisayar yanıt verince bunları değiştirebilirsiniz."
           }
         }
       }
@@ -202,6 +304,12 @@
             "state": "translated",
             "value": "Your name"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adınız"
+          }
         }
       }
     },
@@ -213,6 +321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your full name, as your Fonsos write it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolarınızın kullanacağı tam adınız."
           }
         }
       }
@@ -226,6 +340,12 @@
             "state": "translated",
             "value": "Choose a known time zone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerli bir saat dilimi seçin."
+          }
         }
       }
     },
@@ -237,6 +357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This change couldn’t be confirmed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu değişiklik doğrulanamadı."
           }
         }
       }
@@ -250,6 +376,12 @@
             "state": "translated",
             "value": "This change couldn’t be saved."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu değişiklik kaydedilemedi."
+          }
         }
       }
     },
@@ -261,6 +393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your Fonsos pick up changes within six hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolarınız değişiklikleri altı saat içinde öğrenir."
           }
         }
       }
@@ -274,6 +412,12 @@
             "state": "translated",
             "value": "Use one line."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek satır yazın."
+          }
         }
       }
     },
@@ -285,6 +429,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This workspace or project is no longer available."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu çalışma alanı veya proje artık yok."
           }
         }
       }
@@ -298,6 +448,12 @@
             "state": "translated",
             "value": "Pronouns"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zamirler"
+          }
         }
       }
     },
@@ -309,6 +465,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Used when a Fonso writes about you."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolar sizden söz ederken bunları kullanır."
           }
         }
       }
@@ -322,6 +484,12 @@
             "state": "translated",
             "value": "Computer-savvy"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneyimli kullanıcı"
+          }
         }
       }
     },
@@ -333,6 +501,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "How technical you are"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teknik bilginiz"
           }
         }
       }
@@ -346,6 +520,12 @@
             "state": "translated",
             "value": "How much detail your Fonsos and the apps show you."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolarınızın ve uygulamaların size ne kadar ayrıntı göstereceğini belirler."
+          }
         }
       }
     },
@@ -357,6 +537,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use this phone's time zone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun saat dilimini kullan"
           }
         }
       }
@@ -370,6 +556,12 @@
             "state": "translated",
             "value": "Personalization"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişiselleştirme"
+          }
         }
       }
     },
@@ -381,6 +573,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use at most %(limit)lld characters."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En fazla %(limit)lld karakter kullanın."
           }
         }
       }
@@ -394,6 +592,12 @@
             "state": "translated",
             "value": "Time zone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat dilimi"
+          }
         }
       }
     },
@@ -405,6 +609,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The zone your Fonsos use for your times and dates."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolarınız saat ve tarihleri bu dilime göre belirtir."
           }
         }
       }
@@ -418,6 +628,12 @@
             "state": "translated",
             "value": "Not set"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlanmamış"
+          }
         }
       }
     },
@@ -430,6 +646,12 @@
             "state": "translated",
             "value": "Save"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydet"
+          }
         }
       }
     },
@@ -441,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }

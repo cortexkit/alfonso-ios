@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Couldn't show this badge"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu rozet gösterilemedi"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't show this callout"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgi kutusu gösterilemedi"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Couldn't show this chart"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu grafik gösterilemedi"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't show this citation"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kaynak numarası gösterilemedi"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Couldn't show this image"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu resim gösterilemedi"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't show this image group"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu resim grubu gösterilemedi"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Couldn't show this link card"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bağlantı kartı gösterilemedi"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't show this map"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu harita gösterilemedi"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Couldn't show this %(part)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bölüm gösterilemedi: %(part)@"
+          }
         }
       }
     },
@@ -118,6 +172,12 @@
             "state": "translated",
             "value": "Couldn't show this reference chip"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu referans düğmesi gösterilemedi"
+          }
         }
       }
     },
@@ -129,6 +189,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Error output"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hata çıktısı"
           }
         }
       }
@@ -164,6 +230,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(omitted)@ satır daha %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "gösterilmiyor"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "gösterilmiyor"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -175,6 +269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Moved from %(old)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki yeri: %(old)@"
           }
         }
       }
@@ -188,6 +288,12 @@
             "state": "translated",
             "value": "No lines to show."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilecek satır yok."
+          }
         }
       }
     },
@@ -199,6 +305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No output is held for this call."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu araç çağrısı için saklanan sonuç yok."
           }
         }
       }
@@ -212,6 +324,12 @@
             "state": "translated",
             "value": "No picture is available for this call."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu araç çağrısı için resim yok."
+          }
         }
       }
     },
@@ -223,6 +341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ omitted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ atlandı"
           }
         }
       }
@@ -236,6 +360,12 @@
             "state": "translated",
             "value": "Output omitted"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktının bir bölümü gösterilmiyor"
+          }
         }
       }
     },
@@ -247,6 +377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Showing %(shown)@ of %(total)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilen: %(shown)@ / %(total)@"
           }
         }
       }
@@ -260,6 +396,12 @@
             "state": "translated",
             "value": "Unavailable"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilemiyor"
+          }
         }
       }
     },
@@ -271,6 +413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copied"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyalandı"
           }
         }
       }
@@ -284,6 +432,12 @@
             "state": "translated",
             "value": "Copy output"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıyı kopyala"
+          }
         }
       }
     },
@@ -295,6 +449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copy %(part)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala: %(part)@"
           }
         }
       }
@@ -308,6 +468,12 @@
             "state": "translated",
             "value": "After"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni hâli"
+          }
         }
       }
     },
@@ -319,6 +485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Before"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki hâli"
           }
         }
       }
@@ -332,6 +504,12 @@
             "state": "translated",
             "value": "Source"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak"
+          }
         }
       }
     },
@@ -343,6 +521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Formatted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biçimli"
           }
         }
       }
@@ -356,6 +540,12 @@
             "state": "translated",
             "value": "Line %(line)@ of %(total)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır %(line)@, toplam %(total)@"
+          }
         }
       }
     },
@@ -367,6 +557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lines %(first)@–%(last)@ of %(total)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır %(first)@–%(last)@, toplam %(total)@"
           }
         }
       }
@@ -402,6 +598,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ satır %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "daha"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "daha"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -413,6 +637,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for the tool"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç bekleniyor"
           }
         }
       }
@@ -426,6 +656,12 @@
             "state": "translated",
             "value": "Loading…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunuyor…"
+          }
         }
       }
     },
@@ -437,6 +673,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not shown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilmiyor"
           }
         }
       }
@@ -450,6 +692,12 @@
             "state": "translated",
             "value": "Too much data to show here"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada gösterilemeyecek kadar çok veri var"
+          }
         }
       }
     },
@@ -461,6 +709,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The tool's output couldn't be read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aracın sonucu okunamadı"
           }
         }
       }
@@ -474,6 +728,12 @@
             "state": "translated",
             "value": "Picture"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim"
+          }
         }
       }
     },
@@ -485,6 +745,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Picture unavailable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim gösterilemiyor"
           }
         }
       }
@@ -510,6 +776,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld resim gösterilmiyor."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld resim gösterilmiyor."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -521,6 +805,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "(reply shortened)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(yanıt kısaltıldı)"
           }
         }
       }
@@ -534,6 +824,12 @@
             "state": "translated",
             "value": "Exit %(code)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkış kodu: %(code)@"
+          }
         }
       }
     },
@@ -546,6 +842,12 @@
             "state": "translated",
             "value": "Show all"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü göster"
+          }
         }
       }
     },
@@ -557,6 +859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show less"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha az göster"
           }
         }
       }
@@ -586,6 +894,34 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "bytes"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@amount@"
+          },
+          "substitutions": {
+            "amount": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "bayt"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "bayt"
                     }
                   }
                 }
@@ -626,6 +962,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ %#@amount@"
+          },
+          "substitutions": {
+            "amount": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "satır"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "satır"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -637,6 +1001,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Output"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç"
           }
         }
       }
@@ -650,6 +1020,12 @@
             "state": "translated",
             "value": "Line %(line)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır %(line)@"
+          }
         }
       }
     },
@@ -662,6 +1038,12 @@
             "state": "translated",
             "value": "Lines %(first)@–%(last)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satır %(first)@–%(last)@"
+          }
         }
       }
     },
@@ -673,6 +1055,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüyor"
           }
         }
       }
@@ -708,6 +1096,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[grafik: %(kind)@, %(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "değer]"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "değer]"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -720,6 +1136,12 @@
             "state": "translated",
             "value": "[chart: %(kind)@, points not loaded]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[grafik: %(kind)@, değerler okunamadı]"
+          }
         }
       }
     },
@@ -731,6 +1153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[image: %(alt)@]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[resim: %(alt)@]"
           }
         }
       }
@@ -756,6 +1184,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "[%(count)lld resim: %(caption)@]"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "[%(count)lld resim: %(caption)@]"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -767,6 +1213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[badge couldn't be shown]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[rozet gösterilemedi]"
           }
         }
       }
@@ -780,6 +1232,12 @@
             "state": "translated",
             "value": "[callout couldn't be shown]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[bilgi kutusu gösterilemedi]"
+          }
         }
       }
     },
@@ -791,6 +1249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[chart couldn't be shown]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[grafik gösterilemedi]"
           }
         }
       }
@@ -804,6 +1268,12 @@
             "state": "translated",
             "value": "[citation couldn't be shown]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[kaynak numarası gösterilemedi]"
+          }
         }
       }
     },
@@ -815,6 +1285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[image couldn't be shown]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[resim gösterilemedi]"
           }
         }
       }
@@ -828,6 +1304,12 @@
             "state": "translated",
             "value": "[image group couldn't be shown]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[resim grubu gösterilemedi]"
+          }
         }
       }
     },
@@ -839,6 +1321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[link card couldn't be shown]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[bağlantı kartı gösterilemedi]"
           }
         }
       }
@@ -852,6 +1340,12 @@
             "state": "translated",
             "value": "[map couldn't be shown]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[harita gösterilemedi]"
+          }
         }
       }
     },
@@ -863,6 +1357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[%(part)@ couldn't be shown]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[gösterilemedi: %(part)@]"
           }
         }
       }
@@ -876,6 +1376,12 @@
             "state": "translated",
             "value": "[reference chip couldn't be shown]"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[referans düğmesi gösterilemedi]"
+          }
         }
       }
     },
@@ -887,6 +1393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "[map: places not loaded]"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "[harita: yerler okunamadı]"
           }
         }
       }

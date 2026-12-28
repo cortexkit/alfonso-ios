@@ -697,6 +697,74 @@ fn a_page_is_in_one_language() {
     assert_eq!(languages(json!(["xx", "de-AT", "en"])), ["de"]);
 }
 
+#[test]
+fn a_cards_words_follow_the_page_language_without_replacing_filed_text() {
+    let card: Value =
+        serde_json::from_str(include_str!("../../../fixtures/approval/command.json")).unwrap();
+    let mut walk = Walk::new(starts_at(&card));
+    let opened = walk.open(&card, None);
+    let page = &opened["page"]["what"];
+    assert_eq!(
+        page["title"],
+        json!({"text": "Fonso permission", "at": {"card": {"path": "title"}}})
+    );
+    assert_eq!(
+        page["tool"]["command"],
+        json!({"text": "ls", "at": {"as_written": {}}})
+    );
+    assert_eq!(page["tool"]["paths"][0]["text"], "/example/orchard");
+    // The rules use the filed English rather than rebuilding the same text from phrases.
+    assert_eq!(opened["words"].get("card"), Some(&Value::Null));
+    assert_eq!(opened["words"]["head"]["place"]["language"], "en");
+
+    let sentence =
+        |language, text| json!([[{"language": language, "pieces": [{"words": {"text": text}}]}]]);
+    walk.read_card(&opened, &card);
+    let turkish = walk.wire.know(&app_in_turkish());
+    assert_eq!(
+        turkish["ok"]["card"]["title"],
+        sentence("tr", "Fonso için izin")
+    );
+    assert_eq!(
+        turkish["ok"]["card"]["facts/0/value"],
+        sentence("tr", "Bir komut çalıştırmak")
+    );
+    assert!(
+        !turkish["ok"]["card"]
+            .as_object()
+            .unwrap()
+            .contains_key("facts/1/value")
+    );
+}
+
+#[test]
+fn missing_or_unreadable_words_leave_the_whole_card_as_filed() {
+    let card: Value =
+        serde_json::from_str(include_str!("../../../fixtures/approval/command.json")).unwrap();
+    let mut missing = card.clone();
+    missing.as_object_mut().unwrap().remove("words");
+    let mut unreadable = card;
+    unreadable["words"]["facts"][0]["label"]["code"] = json!("no_such_phrase");
+    for card in [&missing, &unreadable] {
+        let mut walk = Walk::new(starts_at(card));
+        let opened = walk.open(card, None);
+        let what = &opened["page"]["what"];
+        assert_eq!(what["title"]["text"], card["title"]);
+        assert_eq!(what["facts"][0]["label"]["text"], "Action");
+        assert_eq!(what["facts"][0]["value"]["text"], "Runs a command");
+        assert_eq!(opened["words"].get("card"), Some(&Value::Null));
+        walk.read_card(&opened, card);
+        let turkish = walk.wire.know(&app_in_turkish());
+        assert_eq!(turkish["ok"].get("card"), Some(&Value::Null));
+        assert_eq!(turkish["ok"]["head"]["place"]["language"], "tr");
+    }
+}
+
+fn app_in_turkish() -> Value {
+    json!({"languages": ["tr"], "device": "iphone", "check": "face_id", "computers": {}, "fonsos": {}, "projects": {},
+           "workspaces": {}, "providers": {}, "saved": {}})
+}
+
 /// Every member with this name, however deep it is.
 fn each(value: &Value, name: &str, see: &mut impl FnMut(&Value)) {
     match value {

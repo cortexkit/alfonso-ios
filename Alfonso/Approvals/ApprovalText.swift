@@ -16,7 +16,7 @@ struct ApprovalText {
     static func prompt(_ words: ApprovalWords.Prompt, now: ApprovalMachine.Now) -> String {
         let text = ApprovalText(now: now)
         let title = switch words.title {
-        case let .card(own): own
+        case let .card(own): own.text
         case let .app(sentence): text.plain(sentence)
         }
         return [title, text.plain(words.line)].filter { !$0.isEmpty }.joined(separator: "\n")

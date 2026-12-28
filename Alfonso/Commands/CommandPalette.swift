@@ -522,10 +522,11 @@ final class CommandPalette {
         guard picked == command else { return }
         phase = .idle
         switch outcome {
-        case .reply(let reply) where reply.outcome == "preview_stale" || reply.outcome == "not_ready":
-            // Nothing ran. The fresh preview replaces the old one and the
-            // person presses again; no confirmation carries over. A module
-            // that wasn't ready yet is tried again the same way.
+        case .reply(let reply) where ["preview_stale", "not_ready", "stop_all_turn_not_ended"].contains(reply.outcome):
+            // Nothing ran, or a stopped reply hasn't ended yet. The fresh
+            // preview replaces the old one and the person presses again; no
+            // confirmation carries over. A module that wasn't ready yet is
+            // tried again the same way.
             notice = CommandWording.outcome(reply.outcome)
             loadPreview()
         case .reply(let reply) where reply.outcome == "scheduled"

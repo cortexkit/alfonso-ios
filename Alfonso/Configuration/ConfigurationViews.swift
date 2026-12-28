@@ -90,7 +90,7 @@ enum ConfigurationViews {
     }
 
     static func section(_ title: String, count: String? = nil, explanation: String? = nil, rows: [UIView]) -> UIView {
-        let heading = label(title.uppercased(), style: .caption1, weight: .semibold, color: PaperPalette.inkSoft)
+        let heading = label(title.inCapitals, style: .caption1, weight: .semibold, color: PaperPalette.inkSoft)
         heading.accessibilityLabel = title
         heading.accessibilityTraits.insert(.header)
         let header = stack([heading, UIView(), count.map { label($0, style: .caption1, color: PaperPalette.inkSoft) } ?? UIView()],
@@ -108,7 +108,7 @@ enum ConfigurationViews {
     static func group(_ title: String, count: String? = nil, accessory: UIView? = nil, hint: String? = nil,
                       below: [UIView] = [], rows: [UIView]) -> UIView {
         let large = UITraitCollection.current.preferredContentSizeCategory.isAccessibilityCategory
-        let text = [large ? title : title.uppercased(), count].compactMap { $0 }.joined(separator: "  ")
+        let text = [large ? title : title.inCapitals, count].compactMap { $0 }.joined(separator: "  ")
         let heading = label(text, style: .caption1, weight: .semibold, color: PaperPalette.inkSoft)
         heading.accessibilityLabel = [title, count].compactMap { $0 }.joined(separator: ", ")
         heading.accessibilityTraits.insert(.header)

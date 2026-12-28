@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// What the app says about moving a Fonso to another computer, in the desktop app's sentences. That app says "this
 /// computer" for the one it runs on. A phone isn't one of them, so the name of the computer the Fonso leaves stands there.
@@ -260,9 +261,16 @@ enum ComputerMoveWords {
         } else if move.refusalDetail?.code == "not_exportable" {
             String(localized: .Home.journeyServiceNotPrepared(service: service, name: name))
         } else {
-            refusedBy(service, to: to)
+            knownReason(move.refusalDetail, on: to) ?? refusedBy(service, to: to)
         }
         return (String(localized: .Home.journeyStaysOnly(name: name, source: place)), why)
+    }
+
+    /// Why the module refused and what helps, in the app's language. Nil where its reason isn't known to this app.
+    private static func knownReason(_ detail: ComputerMoveRecord.Detail?, on computer: String?) -> String? {
+        guard let module = detail?.moduleId, let causes = detail?.causes,
+              let said = Trouble(causes, module: module, on: computer)?.first, said.isKnown else { return nil }
+        return [said.says, said.help].compactMap { $0.map { CauseText().string($0) } }.joined(separator: " ")
     }
 
     private static func newerThere(_ service: String?, name: String, to: String?) -> String {

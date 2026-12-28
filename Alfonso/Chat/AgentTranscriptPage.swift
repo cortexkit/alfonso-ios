@@ -681,7 +681,7 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         }
         if state == "active" { return reason == "compaction_wait" || reason == "context_ceiling_wait" }
         if state == "paused" {
-            return ["auth_required", "restart", "account_limit", "spend_limit"].contains(reason ?? "")
+            return ["auth_required", "restart", "account_limit", "spend_limit"].contains(reason ?? "") || SpendingCheck(code: reason) != nil
         }
         return !Self.quietStates.contains(state)
     }

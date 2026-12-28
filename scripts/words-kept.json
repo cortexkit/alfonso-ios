@@ -695,7 +695,7 @@
     },
     {
       "file": "Alfonso/Boards/BoardsFixtureClient.swift",
-      "literal": "\"ALF\"",
+      "literal": "\"ALE\"",
       "reason": "Fixed sample content or diagnostics of a client that stands in for a computer."
     },
     {
@@ -748,7 +748,7 @@
     },
     {
       "file": "Alfonso/Boards/BoardsFixtureClient.swift",
-      "literal": "\"MC\"",
+      "literal": "\"MO\"",
       "reason": "Fixed sample content or diagnostics of a client that stands in for a computer."
     },
     {
@@ -758,7 +758,7 @@
     },
     {
       "file": "Alfonso/Boards/BoardsFixtureClient.swift",
-      "literal": "\"SUBC\"",
+      "literal": "\"SUKI\"",
       "reason": "Fixed sample content or diagnostics of a client that stands in for a computer."
     },
     {
@@ -1043,7 +1043,7 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Rooms/RoomVerifiedWords.swift",
+      "file": "Alfonso/Base/Rooms/RoomVerifiedWords.swift",
       "literal": "\"Unknown verified words kind\"",
       "reason": "Decoding error for developers."
     },
@@ -1251,13 +1251,13 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"AFT\"",
+      "literal": "\"ACE\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 3
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"ALF\"",
+      "literal": "\"ALE\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 3
     },
@@ -1268,7 +1268,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"CALLO\"",
+      "literal": "\"CEDAR\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 2
     },
@@ -1279,7 +1279,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"CKDESK\"",
+      "literal": "\"CLOVER\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 5
     },
@@ -1326,7 +1326,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"FUSI\"",
+      "literal": "\"FLAX\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 2
     },
@@ -1367,7 +1367,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"MC\"",
+      "literal": "\"MO\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
       "count": 4
     },
@@ -1446,12 +1446,12 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"Wakes AFT when a run on the release branch fails.\"",
+      "literal": "\"Wakes ACE when a run on the release branch fails.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
-      "literal": "\"Wakes MC on a new comment.\"",
+      "literal": "\"Wakes MO on a new comment.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -1501,7 +1501,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"Docs proposals for MC's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago\"",
+      "literal": "\"Docs proposals for MO's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -1527,7 +1527,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"Remind MC at \\(names.namePart(FlowBrowserFixture.ms(now) + 3_600_000))\"",
+      "literal": "\"Remind MO at \\(names.namePart(FlowBrowserFixture.ms(now) + 3_600_000))\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -1553,7 +1553,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"\\(firstName), Check the gate on release-12., Waiting · Reaches MC\"",
+      "literal": "\"\\(firstName), Check the gate on release-12., Waiting · Reaches MO\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -1768,12 +1768,12 @@
       "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Programs/HarnessInstallWire.swift",
+      "file": "Alfonso/Base/Programs/HarnessInstallWire.swift",
       "literal": "\"The computer's answer about the program could not be read.\"",
       "reason": "Describes a broken reply for the log; no page shows it."
     },
     {
-      "file": "Alfonso/Programs/HarnessInstallWire.swift",
+      "file": "Alfonso/Base/Programs/HarnessInstallWire.swift",
       "literal": "\"The computer's list of programs could not be read.\"",
       "reason": "Describes a broken reply for the log; no page shows it."
     },
@@ -2078,7 +2078,7 @@
     },
     {
       "file": "Alfonso/Pairing/RemotePairingInstructions.swift",
-      "literal": "\"ck callosum remote-pair add \\(FedManagementClient.localDiscoveryFingerprint(key)) \\(phone)\"",
+      "literal": "\"ck callosum remote-pair add \\(ComputerFingerprint.of(key)) \\(phone)\"",
       "reason": "A command that a person types; it isn’t translated."
     },
     {
@@ -2652,17 +2652,17 @@
       "count": 3
     },
     {
-      "file": "Alfonso/Live/WatchLoop.swift",
+      "file": "Alfonso/Base/Live/WatchLoop.swift",
       "literal": "\" after %.1f s\"",
       "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Live/WatchLoop.swift",
+      "file": "Alfonso/Base/Live/WatchLoop.swift",
       "literal": "\"watch \\(method) \\(outcome): \\(end.reason)\"",
       "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Live/WatchLoop.swift",
+      "file": "Alfonso/Base/Live/WatchLoop.swift",
       "literal": "\"watch catalog\"",
       "reason": "Written to the log."
     },
@@ -2749,7 +2749,7 @@
       "reason": "Read out of the label that the computer sends, to find a step’s earlier try."
     },
     {
-      "file": "Alfonso/Shells/ShellsWire.swift",
+      "file": "Alfonso/Base/Shells/ShellsWire.swift",
       "literal": "\"[output withheld: masking context unavailable]\"",
       "reason": "The computer sends exactly this text in place of output that it couldn't mask."
     },
@@ -3803,7 +3803,7 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/SessionDiagnostics/MagicContextReads.swift",
+      "file": "Alfonso/Base/SessionDiagnostics/MagicContextReads.swift",
       "literal": "\"A cache reason read needs 1–100 distinct views\"",
       "reason": "A request’s own words, or a technical message for the log; the pages show a sentence of their own instead."
     },
@@ -3988,7 +3988,7 @@
       "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Calls/Events/CallPayloadBudget.swift",
+      "file": "Alfonso/Base/Calls/Events/CallPayloadBudget.swift",
       "literal": "\"A reservation cannot be negative\"",
       "reason": "A message for programmers when the code itself is wrong.",
       "count": 2
@@ -4349,22 +4349,22 @@
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"ALF\"",
+      "literal": "\"ALE\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"CEREB\"",
+      "literal": "\"CHIVE\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"MC\"",
+      "literal": "\"MO\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"CKDESK\"",
+      "literal": "\"CLOVER\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4374,22 +4374,22 @@
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"AFT\"",
+      "literal": "\"ACE\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"CALLO\"",
+      "literal": "\"CEDAR\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"CKIOS\"",
+      "literal": "\"CORAL\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"FUSI\"",
+      "literal": "\"FLAX\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4399,7 +4399,7 @@
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"OCCI\"",
+      "literal": "\"OPAL\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4409,7 +4409,7 @@
     },
     {
       "file": "Alfonso/Navigation/BudgetsLaunchFixture.swift",
-      "literal": "\"SUBC\"",
+      "literal": "\"SUKI\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4969,7 +4969,7 @@
     },
     {
       "file": "Alfonso/Navigation/RouteWalkLaunchFixture.swift",
-      "literal": "\"PLEX ‹agt_plex› asks, Copy a login\"",
+      "literal": "\"PINE ‹agt_pine› asks, Copy a login\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -5024,7 +5024,7 @@
     },
     {
       "file": "Alfonso/Navigation/RouteWalkLaunchFixture.swift",
-      "literal": "\"PLEX wants to copy\"",
+      "literal": "\"PINE wants to copy\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -5262,7 +5262,7 @@
       "reason": "A message for programmers when the code itself is wrong, or a line of the log."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"VoiceRecordings\"",
       "reason": "Names of folders and files."
     },
@@ -5272,42 +5272,42 @@
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"SubcFed\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"AvatarGenomes\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"CatalogLogos\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"SiteIcons\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppPlaces.swift",
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"Permissions\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppStores.swift",
+      "file": "Alfonso/Base/Storage/AppStores.swift",
       "literal": "\"Group\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppStores.swift",
+      "file": "Alfonso/Base/Storage/AppStores.swift",
       "literal": "\"Application Support\"",
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/AppStores.swift",
+      "file": "Alfonso/Base/Storage/AppStores.swift",
       "literal": "\"Caches\"",
       "reason": "Names of folders and files."
     },
@@ -5317,7 +5317,7 @@
       "reason": "Names of folders and files."
     },
     {
-      "file": "Alfonso/Storage/BackupExclusion.swift",
+      "file": "Alfonso/Base/Storage/BackupExclusion.swift",
       "literal": "\"Library\"",
       "reason": "Names of folders and files."
     },
@@ -5443,42 +5443,42 @@
       "reason": "Name of the background task, for the system’s logs."
     },
     {
-      "file": "Alfonso/Share/ShareDeliveredPhotos.swift",
+      "file": "Alfonso/Base/Share/ShareDeliveredPhotos.swift",
       "literal": "\"DeliveredPhotos\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/ShareExchange.swift",
+      "file": "Alfonso/Base/Share/ShareExchange.swift",
       "literal": "\"Share\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/ShareExchange.swift",
+      "file": "Alfonso/Base/Share/ShareExchange.swift",
       "literal": "\"Inbox\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/ShareExchange.swift",
+      "file": "Alfonso/Base/Share/ShareExchange.swift",
       "literal": "\"Photos\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/ShareFile.swift",
+      "file": "Alfonso/Base/Share/ShareFile.swift",
       "literal": "\"Files\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/ShareSending.swift",
+      "file": "Alfonso/Base/Share/ShareSending.swift",
       "literal": "\"Pending\"",
       "reason": "Name of a folder."
     },
     {
-      "file": "Alfonso/Share/SharePhotoUpload.swift",
+      "file": "Alfonso/Base/Share/SharePhotoUpload.swift",
       "literal": "\"Shared photo \\(tail)-\\(index + 1).jpg\"",
       "reason": "The name of the file, and of the phone, that a computer gets. Both stay the same in every language."
     },
     {
-      "file": "Alfonso/Share/SharePhotoUpload.swift",
+      "file": "Alfonso/Base/Share/SharePhotoUpload.swift",
       "literal": "\"Phone\"",
       "reason": "The name of the file, and of the phone, that a computer gets. Both stay the same in every language."
     },
@@ -5534,7 +5534,7 @@
       "reason": "A report for developers; no page shows it."
     },
     {
-      "file": "Alfonso/Push/NotificationPicture.swift",
+      "file": "Alfonso/Base/Push/NotificationPicture.swift",
       "literal": "\"NotificationPictures\"",
       "reason": "Name of a folder."
     },
@@ -5670,7 +5670,7 @@
       "reason": "A key inside the app, not shown."
     },
     {
-      "file": "Alfonso/Push/PushSealingKey.swift",
+      "file": "Alfonso/Base/Push/PushSealingKey.swift",
       "literal": "\"PSKE\"",
       "reason": "A mark at the beginning of stored data."
     },
@@ -5781,93 +5781,93 @@
       "reason": "A summary for developers; no page shows it."
     },
     {
-      "file": "Alfonso/Push/PushSenderKeys.swift",
+      "file": "Alfonso/Base/Push/PushSenderKeys.swift",
       "literal": "\"not \\(Self.byteCount) bytes\"",
       "reason": "Describes a broken entry for the log; no page shows it."
     },
     {
-      "file": "Alfonso/Shared/AppearancePreference.swift",
+      "file": "Alfonso/Base/Shared/AppearancePreference.swift",
       "literal": "\"System\"",
       "reason": "The choice as it is saved; the page Look & Feel has words of its own."
     },
     {
-      "file": "Alfonso/Shared/AppearancePreference.swift",
+      "file": "Alfonso/Base/Shared/AppearancePreference.swift",
       "literal": "\"Light\"",
       "reason": "The choice as it is saved; the page Look & Feel has words of its own."
     },
     {
-      "file": "Alfonso/Shared/AppearancePreference.swift",
+      "file": "Alfonso/Base/Shared/AppearancePreference.swift",
       "literal": "\"Dark\"",
       "reason": "The choice as it is saved; the page Look & Feel has words of its own."
     },
     {
-      "file": "Alfonso/Shared/DeviceOwnerCheck.swift",
+      "file": "Alfonso/Base/Shared/DeviceOwnerCheck.swift",
       "literal": "\"Face ID\"",
       "reason": "Apple's names, and a stand-in for one that no page shows."
     },
     {
-      "file": "Alfonso/Shared/DeviceOwnerCheck.swift",
+      "file": "Alfonso/Base/Shared/DeviceOwnerCheck.swift",
       "literal": "\"Touch ID\"",
       "reason": "Apple's names, and a stand-in for one that no page shows."
     },
     {
-      "file": "Alfonso/Shared/DeviceOwnerCheck.swift",
+      "file": "Alfonso/Base/Shared/DeviceOwnerCheck.swift",
       "literal": "\"your passcode\"",
       "reason": "Apple's names, and a stand-in for one that no page shows."
     },
     {
-      "file": "Alfonso/Shared/AppTooOld.swift",
+      "file": "Alfonso/Base/Shared/AppTooOld.swift",
       "literal": "\"GET\"",
       "reason": "The parts of a web request, or a line of the log."
     },
     {
-      "file": "Alfonso/Shared/AppTooOld.swift",
+      "file": "Alfonso/Base/Shared/AppTooOld.swift",
       "literal": "\"Accept\"",
       "reason": "The parts of a web request, or a line of the log."
     },
     {
-      "file": "Alfonso/Shared/AppTooOld.swift",
+      "file": "Alfonso/Base/Shared/AppTooOld.swift",
       "literal": "\"\"\"\n            \\(request.url?.host() ?? \"\", privacy: .public) answered 426: \\\n            \\(String(decoding: data.prefix(200), as: UTF8.self), privacy: .private)\n            \"\"\"",
       "reason": "The parts of a web request, or a line of the log."
     },
     {
-      "file": "Alfonso/Shared/PhoneClockCheck.swift",
+      "file": "Alfonso/Base/Shared/PhoneClockCheck.swift",
       "literal": "\"Date\"",
       "reason": "The parts of a web request and the pattern of its date."
     },
     {
-      "file": "Alfonso/Shared/PhoneClockCheck.swift",
+      "file": "Alfonso/Base/Shared/PhoneClockCheck.swift",
       "literal": "\"EEE, dd MMM yyyy HH:mm:ss 'GMT'\"",
       "reason": "The parts of a web request and the pattern of its date."
     },
     {
-      "file": "Alfonso/Shared/SharedPreferences.swift",
+      "file": "Alfonso/Base/Shared/SharedPreferences.swift",
       "literal": "\"App Group unavailable; keeping pairing and connection preferences in the app's defaults\"",
       "reason": "Written to the log."
     },
     {
-      "file": "Alfonso/Shared/SiteIcons/SiteIconFetcher.swift",
+      "file": "Alfonso/Base/Shared/SiteIcons/SiteIconFetcher.swift",
       "literal": "\"GET\"",
       "reason": "The parts of a web request."
     },
     {
-      "file": "Alfonso/Shared/SiteIcons/SiteIconFetcher.swift",
+      "file": "Alfonso/Base/Shared/SiteIcons/SiteIconFetcher.swift",
       "literal": "\"Location\"",
       "reason": "The parts of a web request."
     },
     {
-      "file": "Alfonso/Shared/SiteIcons/SiteIconStore.swift",
+      "file": "Alfonso/Base/Shared/SiteIcons/SiteIconStore.swift",
       "literal": "\"XCTestConfigurationFilePath\"",
       "reason": "Name of a variable that the test runner sets."
     },
     {
-      "file": "Alfonso/Shared/UIKit/AppTooOldViews.swift",
+      "file": "Alfonso/Base/Shared/UIKit/AppTooOldViews.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 2
     },
     {
-      "file": "Alfonso/Shared/UIKit/CreatureImageView.swift",
+      "file": "Alfonso/Base/Shared/UIKit/CreatureImageView.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
@@ -5883,55 +5883,55 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperBadge.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperBadge.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 3
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperButton.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperButton.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperHoldButton.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperHoldButton.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperPageTopBar.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperPageTopBar.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperScrollFade.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperScrollFade.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperSecretField.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperSecretField.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperSheet.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperSheet.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 4
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperSurface.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperSurface.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Shared/UIKit/PaperText.swift",
+      "file": "Alfonso/Base/Shared/UIKit/PaperText.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 2
     },
     {
-      "file": "Alfonso/Shared/UIKit/WholeTextView.swift",
+      "file": "Alfonso/Base/Shared/UIKit/WholeTextView.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
@@ -5947,7 +5947,7 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Mentions/MentionChip.swift",
+      "file": "Alfonso/Base/Mentions/MentionChip.swift",
       "literal": "\"in-memory draft only\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
@@ -7089,7 +7089,7 @@
       "count": 3
     },
     {
-      "file": "Alfonso/Chat/ShareUploadText.swift",
+      "file": "Alfonso/Base/Chat/ShareUploadText.swift",
       "literal": "\"Uploaded file: \\($0)\"",
       "reason": "Part of a message’s text that a Fonso reads, not the person."
     },
@@ -7680,12 +7680,12 @@
       "count": 2
     },
     {
-      "file": "Alfonso/Chat/ChatSideLayout.swift",
+      "file": "Alfonso/Base/Chat/ChatSideLayout.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Chat/MarkdownSourceMap.swift",
+      "file": "Alfonso/Base/Chat/MarkdownSourceMap.swift",
       "literal": "\"List emission requires list text\"",
       "reason": "A message for programmers when the code itself is wrong."
     },
@@ -7728,47 +7728,47 @@
       "reason": "Name of a background task in developers’ tools."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"refused \\(code)\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"refused unknown\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"missing \\(path(context, key))\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"null \\(path(context))\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"type \\(path(context))\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"corrupt \\(path(context))\"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"CFBundleShortVersionString\"",
       "reason": "A key of the app’s own list of facts, such as its version."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"CFBundleVersion\"",
       "reason": "A key of the app’s own list of facts, such as its version."
     },
     {
-      "file": "Alfonso/Fed/ConnectionLog.swift",
+      "file": "Alfonso/Base/Fed/ConnectionLog.swift",
       "literal": "\"Logs\"",
       "reason": "Names of folders and files."
     },
@@ -7783,47 +7783,47 @@
       "reason": "A code for the way of a connection, for the log. The pages choose their own words by it."
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"Computer \\(labels.count + 1)\"",
       "reason": "Stands for a computer’s name in the log file that a person can send to developers. The file is in English."
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused fed_target_unavailable\"",
       "reason": "A code in the connection log.",
       "count": 2
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused fed_busy\"",
       "reason": "A code in the connection log.",
       "count": 2
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused fed_unknown_module\"",
       "reason": "A code in the connection log.",
       "count": 2
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused fed_not_exposed\"",
       "reason": "A code in the connection log.",
       "count": 2
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused fed_unknown_operation\"",
       "reason": "A code in the connection log.",
       "count": 2
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"refused \"",
       "reason": "A code in the connection log."
     },
     {
-      "file": "Alfonso/Fed/ConnectionReport.swift",
+      "file": "Alfonso/Base/Fed/ConnectionReport.swift",
       "literal": "\"AlfonsoConnectionReports\"",
       "reason": "Names of folders and files."
     },
@@ -7843,47 +7843,47 @@
       "reason": "The app’s name with its version and build number."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"no dial recorded yet\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"\\(seconds)  \\(phase.name) — FAILED: \\(failure)\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"%.2fs  TOTAL — %@\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"NOT A VALID MEASUREMENT — the app was sent to the background\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\" during this connection, so these durations include time the system\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\" had it suspended. Reconnect without leaving the app to measure it.\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"attempted: \\(described)\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"won: \\(winningCandidate)\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/DialTrace.swift",
+      "file": "Alfonso/Base/Fed/DialTrace.swift",
       "literal": "\"relay path: \"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
@@ -8361,82 +8361,82 @@
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
     {
-      "file": "Alfonso/Fed/HandshakePacing.swift",
+      "file": "Alfonso/Base/Fed/HandshakePacing.swift",
       "literal": "\"\\(remaining) of \\(HandshakeTokenBucket.capacity) handshake tokens left\"",
       "reason": "Written to the record of a connection attempt. The pages make their own words from what happened."
     },
     {
-      "file": "Alfonso/Fed/HandshakePacing.swift",
+      "file": "Alfonso/Base/Fed/HandshakePacing.swift",
       "literal": "\"handshake pacing: \\(left)\"",
       "reason": "Written to the record of a connection attempt. The pages make their own words from what happened."
     },
     {
-      "file": "Alfonso/Fed/HandshakePacing.swift",
+      "file": "Alfonso/Base/Fed/HandshakePacing.swift",
       "literal": "\"handshake pacing: direct dial skipped, \\(left), next in \\(seconds)s\"",
       "reason": "Written to the record of a connection attempt. The pages make their own words from what happened."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"\\(port) is not a valid port\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"REACHED — the computer accepted a connection on this port\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"BLOCKED — \\(Self.describe(error))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"REFUSED — \\(Self.describe(error))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"NO ANSWER — nothing replied within \\(timeout). The packets are not\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\" completing the trip: this is a network or permission fact between\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\" the two devices, not something either end can fix in code.\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"connection refused — the packet ARRIVED and nothing is listening\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\" on that port\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"no route to that address from this network\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"timed out — nothing answered\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"this device has no route to that network\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/LANReachabilityProbe.swift",
+      "file": "Alfonso/Base/Fed/LANReachabilityProbe.swift",
       "literal": "\"name lookup failed (\\(code))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
@@ -8481,102 +8481,102 @@
       "reason": "Written to the record of a connection attempt. The pages make their own words from what happened."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Connection state saved on this phone: \\(TransportStateFile.size(total))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Connection state saved on this phone: unknown\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"No call took a second or more on this launch.\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Calls that took a second or more:\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"  \\($0.method) \\($0.milliseconds) ms at \\(time.string(from: $0.finishedAt))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"body omitted\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"reply \\(facts.kind)\\(code), \\(body)\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"\\(name): none yet on this connection\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"\\(name) (\\(t.method)): \\(t.totalMs) ms total = admit \\(t.admitMs), round trip \\(t.roundTripMs), \"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"waiting \\(t.queuedMs), handling \\(t.terminalMs); \\(reply(t.reply))\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Last change sent\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Last read\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"\\(bytes) bytes\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Connection features: not connected\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"Connection features: \"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"protected while locked\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"protected unless open\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"protected until first unlock\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"not protected\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
     {
-      "file": "Alfonso/Fed/SlowCall.swift",
+      "file": "Alfonso/Base/Fed/SlowCall.swift",
       "literal": "\"protection unknown\"",
       "reason": "A report for developers that no page shows; Diagnostics has words of its own."
     },
@@ -8802,38 +8802,38 @@
       "reason": "Fixed sample content or diagnostics of a client that stands in for a computer."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Base/Wire/ManagementClient.swift",
       "literal": "\"Project uploads are unavailable.\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own.",
       "count": 2
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Base/Wire/ManagementClient.swift",
       "literal": "\"\\(method): raw bytes are unavailable.\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Asks/AskClient.swift",
       "literal": "\"ask list reply was not an array\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Asks/AskClient.swift",
       "literal": "\"dismissed from the phone\"",
       "reason": "Sent to the computer, which keeps it with the question."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Asks/AskClient.swift",
       "literal": "\"Ask parking reply named another ask\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Asks/AskClient.swift",
       "literal": "\"The Fonso wasn't retired.\"",
       "reason": "A technical message for the log. The page reads the error’s code and has a sentence of its own."
     },
     {
-      "file": "Alfonso/Wire/ManagementClient.swift",
+      "file": "Alfonso/Base/Wire/ManagementClient.swift",
       "literal": "\"reply was not decodable JSON\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
@@ -9177,23 +9177,18 @@
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Elicitations/ElicitationCardPresentation.swift",
-      "literal": "\"If you don't answer: \\(record.shownLabel(option))\"",
-      "reason": "Only tests still use this; no page shows it."
-    },
-    {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
       "literal": "\"Copy a login\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
-      "literal": "\"PLEX wants to copy your github.com login from a browser on this computer\"",
+      "literal": "\"PINE wants to copy your github.com login from a browser on this computer\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
-      "literal": "\"PLEX\"",
+      "literal": "\"PINE\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
@@ -9238,7 +9233,7 @@
     },
     {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
-      "literal": "\"What PLEX will do\"",
+      "literal": "\"What PINE will do\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
@@ -9349,12 +9344,12 @@
     },
     {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
-      "literal": "\"ALF wants to use TextEdit.\"",
+      "literal": "\"ALE wants to use TextEdit.\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
       "file": "Alfonso/Elicitations/ElicitationFixtureClient.swift",
-      "literal": "\"ALF\"",
+      "literal": "\"ALE\"",
       "reason": "Fixed sample content of a client that stands in for a computer."
     },
     {
@@ -11074,7 +11069,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/RoomDesign.swift",
+      "file": "Alfonso/Base/Rooms/RoomDesign.swift",
       "literal": "\"Someone\"",
       "reason": "The sentence about somebody unknown is now written as a whole for each event.",
       "forms": {
@@ -11084,7 +11079,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Rooms/RoomDesign.swift",
+      "file": "Alfonso/Base/Rooms/RoomDesign.swift",
       "literal": "\"\\(unique[0]), \\(unique[1]) and \\(unique.count - 2) others\"",
       "reason": "Swift joins the first two names with a comma, and both fill one place.",
       "forms": {
@@ -11099,7 +11094,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/RoomDesign.swift",
+      "file": "Alfonso/Base/Rooms/RoomDesign.swift",
       "literal": "\"\\(who) gave the floor to \\(names(targets))\"",
       "reason": "The names are joined before the sentence is chosen.",
       "forms": {
@@ -11126,7 +11121,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/RoomDesign.swift",
+      "file": "Alfonso/Base/Rooms/RoomDesign.swift",
       "literal": "\"\\(who) invited \\(names(targets))\"",
       "reason": "The names are joined before the sentence is chosen.",
       "forms": {
@@ -11502,7 +11497,7 @@
       "suffix": "\n"
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"Repaired. This room now lives only on \\(computer).\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -11515,7 +11510,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"Repairing. \\(sentenceComputer(computer)) is copying the room again.\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -11528,7 +11523,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"The computer\"",
       "reason": "The stand-in for the name is now part of its own whole sentence.",
       "forms": {
@@ -11538,7 +11533,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"\\(sentenceComputer(computer)) can't reach the hub. Shared rooms wait until it can.\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -11551,7 +11546,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"\\(sentenceComputer(computer)) chooses how. It can keep the room on \\(computer) only, for good, or copy the room again.\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -11566,7 +11561,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"\\(sentenceComputer(computer)) didn't accept it.\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -11579,7 +11574,7 @@
       }
     },
     {
-      "file": "Alfonso/Rooms/SharedRoomModels.swift",
+      "file": "Alfonso/Base/Rooms/SharedRoomModels.swift",
       "literal": "\"\\(sentenceComputer(computer)) has no hub set up yet. Shared rooms wait for one.\"",
       "reason": "A missing name takes a sentence of its own instead of filling the place with the app's words.",
       "forms": {
@@ -17204,7 +17199,7 @@
       }
     },
     {
-      "file": "Alfonso/Computers/ComputerDisplayNames.swift",
+      "file": "Alfonso/Base/Computers/ComputerDisplayNames.swift",
       "literal": "\"Key \"",
       "reason": "A part of the whole sentence now.",
       "forms": {
@@ -19404,7 +19399,7 @@
       }
     },
     {
-      "file": "Alfonso/Secrets/SecretFault.swift",
+      "file": "Alfonso/Base/Secrets/SecretFault.swift",
       "literal": "\"The host must be a plain lowercase host name, such as api.example.com.\"",
       "reason": "The example goes into a place, as on Android.",
       "forms": {
@@ -19415,7 +19410,7 @@
       }
     },
     {
-      "file": "Alfonso/Secrets/SecretFault.swift",
+      "file": "Alfonso/Base/Secrets/SecretFault.swift",
       "literal": "\"Nothing changed. \\(VerificationWords.incomplete)\"",
       "reason": "Swift joins the two sentences with a space.",
       "forms": {
@@ -22184,7 +22179,7 @@
       "suffix": " "
     },
     {
-      "file": "Alfonso/Share/AttachmentRefusal.swift",
+      "file": "Alfonso/Base/Share/AttachmentRefusal.swift",
       "literal": "\"\\(bytes / 1_000_000) MB\"",
       "reason": "The size has an entry of its own.",
       "forms": {
@@ -22194,7 +22189,7 @@
       }
     },
     {
-      "file": "Alfonso/Share/AttachmentRefusal.swift",
+      "file": "Alfonso/Base/Share/AttachmentRefusal.swift",
       "literal": "\"\\(max(1, bytes / 1_000)) KB\"",
       "reason": "The size has an entry of its own.",
       "forms": {
@@ -22204,7 +22199,7 @@
       }
     },
     {
-      "file": "Alfonso/Share/AttachmentRefusal.swift",
+      "file": "Alfonso/Base/Share/AttachmentRefusal.swift",
       "literal": "\"That file is too large to send. The limit is about \"",
       "reason": "The sentence was split over two lines of code.",
       "forms": {
@@ -22213,7 +22208,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Share/AttachmentRefusal.swift",
+      "file": "Alfonso/Base/Share/AttachmentRefusal.swift",
       "literal": "\"\\(Self.describe(bytes: limit)) once encoded.\"",
       "reason": "The sentence was split over two lines of code.",
       "forms": {
@@ -22224,7 +22219,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Share/AttachmentRefusal.swift",
+      "file": "Alfonso/Base/Share/AttachmentRefusal.swift",
       "literal": "\"A message can carry \\(limit) files. Remove one to add another.\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22234,7 +22229,7 @@
       }
     },
     {
-      "file": "Alfonso/Share/ShareSending.swift",
+      "file": "Alfonso/Base/Share/ShareSending.swift",
       "literal": "\"Couldn't be sent. \\(reason)\"",
       "reason": "The reason is a sentence of its own.",
       "forms": {
@@ -22245,7 +22240,7 @@
       "suffix": " "
     },
     {
-      "file": "Alfonso/Push/PushNotice.swift",
+      "file": "Alfonso/Base/Push/PushNotice.swift",
       "literal": "\"\\(notices) from \\(names[0]).\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22260,7 +22255,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushNotice.swift",
+      "file": "Alfonso/Base/Push/PushNotice.swift",
       "literal": "\"\\(notices) from \\(names[0]) and \\(names[1]).\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22277,7 +22272,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushNotice.swift",
+      "file": "Alfonso/Base/Push/PushNotice.swift",
       "literal": "\"\\(notices) from \\(names[0]), \\(names[1]) and others.\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22294,7 +22289,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushNotice.swift",
+      "file": "Alfonso/Base/Push/PushNotice.swift",
       "literal": "\"1 notice\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22306,7 +22301,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Push/PushNotice.swift",
+      "file": "Alfonso/Base/Push/PushNotice.swift",
       "literal": "\"\\(count) notices\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22317,7 +22312,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"\\(questionCount) new \\(questions)\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22332,7 +22327,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"Replied to your note on \\(name)\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22342,7 +22337,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"Replied to \\(repliedNotes) notes on \\(name)\"",
       "reason": "The count chooses the whole sentence.",
       "forms": {
@@ -22353,7 +22348,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"\\(requester) asks to run a command outside its sandbox\"",
       "reason": "Each kind of asker has a whole sentence of its own.",
       "forms": {
@@ -22372,7 +22367,7 @@
       }
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"A worker of \\($0)\"",
       "reason": "Each kind of asker has a whole sentence of its own.",
       "forms": {
@@ -22383,7 +22378,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"A worker\"",
       "reason": "Each kind of asker has a whole sentence of its own.",
       "forms": {
@@ -22392,7 +22387,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Push/PushPayloadKeys.swift",
+      "file": "Alfonso/Base/Push/PushPayloadKeys.swift",
       "literal": "\"A Fonso\"",
       "reason": "Each kind of asker has a whole sentence of its own.",
       "forms": {

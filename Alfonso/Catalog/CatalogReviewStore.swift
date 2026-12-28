@@ -1,10 +1,9 @@
 import Foundation
 import Observation
-import Synchronization
 
 /// A revoked binding stays revoked even if the same account or client returns.
 final class CatalogReviewLifetime: Sendable {
-    private let live = Mutex(true)
+    private let live = LockedValue(true)
     private let gate: AccountDeletionGate?
     private let generation: UUID?
 
@@ -49,7 +48,7 @@ final class CatalogReviewLifetime: Sendable {
         let baseline: CatalogReviewOffer.BaselineLease
         let reviewIdentity: CatalogReview.Identity?
         fileprivate let keySlots: Set<CatalogKeyBinding.Slot>
-        private let state = Mutex(State())
+        private let state = LockedValue(State())
 
         fileprivate init(offer: CatalogReviewOffer, binding: Binding, reviewIdentity: CatalogReview.Identity?,
                          keySlots: Set<CatalogKeyBinding.Slot>) {

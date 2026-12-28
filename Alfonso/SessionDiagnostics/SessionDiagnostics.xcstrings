@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Waiting for an account's limit to reset."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap sınırı doldu. Sıfırlanması bekleniyor."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for the account until %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap için bekleniyor · şu zamana kadar: %(time)@"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Summarizing goes on then by itself."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O zaman özetleme kendiliğinden devam edecek."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Closing this doesn't stop it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ekranı kapatsanız da özetleme sürer."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Context and Memory Manager is already summarizing this chat"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi bu sohbeti zaten özetliyor"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A run you start now joins the one in progress."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi başlatacağınız tur, süren tura katılır."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Waiting for a model to be free."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir modelin boşa çıkması bekleniyor."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing is paused."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme durakladı."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Context and Memory Manager tries again at %(time)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi yeniden deneyecek. Zaman: %(time)@."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A summary run failed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir özetleme turu başarısız oldu"
           }
         }
       }
@@ -142,6 +202,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld tur"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld tur"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -153,6 +231,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for an account to be signed in again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir hesapta yeniden oturum açılması bekleniyor."
+          }
+        }
+      }
+    },
+    "command_spend_check": {
+      "comment": "Title: summarizing waits because nobody could say how much has been spent. It doesn’t say that a limit is reached. When it is tried again stands below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting to check your spending limits."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama sınırlarınızın kontrol edilmesi bekleniyor."
+          }
+        }
+      }
+    },
+    "command_spend_limit": {
+      "comment": "Title: summarizing waits because a spending limit that the person has set is reached. When it is tried again stands below.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for your spending limit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama sınırınız bekleniyor."
           }
         }
       }
@@ -166,6 +286,12 @@
             "state": "translated",
             "value": "Summarizing stopped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme durdu"
+          }
         }
       }
     },
@@ -178,6 +304,12 @@
             "state": "translated",
             "value": "Summarizing stopped at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme durdu: %(time)@"
+          }
         }
       }
     },
@@ -189,6 +321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "History summarized: %(messages)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetlendi: %(messages)@"
           }
         }
       }
@@ -214,6 +352,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj özetleniyor"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj özetleniyor"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -226,6 +382,12 @@
             "state": "translated",
             "value": "%(start)@ to %(end)@. %(text)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(start)@ – %(end)@. %(text)@"
+          }
         }
       }
     },
@@ -237,6 +399,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager writes the summaries over several model runs, a few minutes in all."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi özetleri yazmak için modeli birden çok kez çalıştırır. Bu, toplam birkaç dakika sürer."
           }
         }
       }
@@ -262,6 +430,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -273,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The summaries replace those messages at the Fonso's next request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun modele göndereceği bir sonraki istekten itibaren özetler bu mesajların yerini alır."
           }
         }
       }
@@ -286,6 +478,12 @@
             "state": "translated",
             "value": "Run %(number)@. %(guidance)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme turu %(number)@. %(guidance)@"
+          }
         }
       }
     },
@@ -298,6 +496,12 @@
             "state": "translated",
             "value": "As of %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ölçüm zamanı: %(time)@"
+          }
         }
       }
     },
@@ -306,6 +510,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sentence)@."
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(sentence)@."
@@ -322,6 +532,12 @@
             "state": "translated",
             "value": "Context and Memory Manager built the history because the prompt cache was lost"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, istem önbelleği kaybolduğu için geçmişi yeniden oluşturdu"
+          }
         }
       }
     },
@@ -333,6 +549,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager built the history because the conversation history changed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, önceki mesajlar değiştiği için geçmişi yeniden oluşturdu"
           }
         }
       }
@@ -346,6 +568,12 @@
             "state": "translated",
             "value": "%(sentence)@, in an emergency pass."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(sentence)@ (acil işlem)."
+          }
         }
       }
     },
@@ -357,6 +585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager built the history because a flush was requested"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, bekleyen değişiklikleri bir kerede uygulama isteği üzerine geçmişi yeniden oluşturdu"
           }
         }
       }
@@ -370,6 +604,12 @@
             "state": "translated",
             "value": "Context and Memory Manager built the history because the context was full"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, bağlam dolduğu için geçmişi yeniden oluşturdu"
+          }
         }
       }
     },
@@ -381,6 +621,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager built the history for another reason"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, geçmişi başka bir nedenle yeniden oluşturdu"
           }
         }
       }
@@ -394,6 +640,12 @@
             "state": "translated",
             "value": "Context and Memory Manager built the history to apply its changes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, kendi değişikliklerini uygulamak için geçmişi yeniden oluşturdu"
+          }
         }
       }
     },
@@ -406,6 +658,12 @@
             "state": "translated",
             "value": "Context and Memory Manager built the history to refresh it"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, geçmişi yenilemek için yeniden oluşturdu"
+          }
         }
       }
     },
@@ -417,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bust"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önbellek kaybı"
           }
         }
       }
@@ -452,6 +716,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önbellek %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "kaybı"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "kaybı"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -463,6 +755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cache"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önbellek"
           }
         }
       }
@@ -488,6 +786,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "son %(count)lld adımda"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "son %(count)lld adımda"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -499,6 +815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager can't break this chat's context down here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi, bu bilgisayarda sohbet bağlamının dağılımını gösteremiyor."
           }
         }
       }
@@ -512,6 +834,12 @@
             "state": "translated",
             "value": "%(computer)@ can't read one chat's steps on its own yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ henüz adımları tek bir sohbetle sınırlayıp gönderemiyor."
+          }
         }
       }
     },
@@ -524,6 +852,12 @@
             "state": "translated",
             "value": "Changed: %(list)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişen: %(list)@."
+          }
         }
       }
     },
@@ -532,6 +866,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "model"
@@ -548,6 +888,12 @@
             "state": "translated",
             "value": "model %(before)@ → %(after)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model %(before)@ → %(after)@"
+          }
         }
       }
     },
@@ -556,6 +902,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "model → %(after)@"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "model → %(after)@"
@@ -572,6 +924,12 @@
             "state": "translated",
             "value": "system prompt"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sistem istemi"
+          }
         }
       }
     },
@@ -584,6 +942,12 @@
             "state": "translated",
             "value": "tools"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "araçlar"
+          }
         }
       }
     },
@@ -595,6 +959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cold start"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soğuk başlangıç"
           }
         }
       }
@@ -624,6 +994,34 @@
                     "stringUnit": {
                       "state": "translated",
                       "value": "messages"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ mesaj bağlamdan %#@messages@"
+          },
+          "substitutions": {
+            "messages": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "çıkarıldı."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "çıkarıldı."
                     }
                   }
                 }
@@ -664,6 +1062,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ mesaj (%(tokens)@ token) bağlamdan %#@messages@"
+          },
+          "substitutions": {
+            "messages": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "çıkarıldı."
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "çıkarıldı."
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -675,6 +1101,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read earlier steps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki adımlar okunamadı."
           }
         }
       }
@@ -688,6 +1120,12 @@
             "state": "translated",
             "value": "Reading earlier steps…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki adımlar okunuyor…"
+          }
         }
       }
     },
@@ -699,6 +1137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "≈ marks Context and Memory Manager's estimates"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "≈ işareti Bağlam ve Bellek Yöneticisi tahminlerini gösterir"
           }
         }
       }
@@ -712,6 +1156,12 @@
             "state": "translated",
             "value": "Estimated from what streamed before the reply stopped."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt durana kadar gelen bölüme göre tahmin edildi."
+          }
         }
       }
     },
@@ -723,6 +1173,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Estimated from the request that was sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilen isteğe göre tahmin edildi."
           }
         }
       }
@@ -736,6 +1192,12 @@
             "state": "translated",
             "value": "Full bust"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam önbellek kaybı"
+          }
         }
       }
     },
@@ -747,6 +1209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam"
           }
         }
       }
@@ -760,6 +1228,12 @@
             "state": "translated",
             "value": "tokens in context"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "token bağlamda"
+          }
         }
       }
     },
@@ -771,6 +1245,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "tokens in the last prompt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "token son istemde"
           }
         }
       }
@@ -784,6 +1264,12 @@
             "state": "translated",
             "value": "Your last message"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son mesajınız"
+          }
         }
       }
     },
@@ -795,6 +1281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Memory"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek"
           }
         }
       }
@@ -808,6 +1300,12 @@
             "state": "translated",
             "value": "New %(count)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni: %(count)@"
+          }
         }
       }
     },
@@ -819,6 +1317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New about %(count)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni: yaklaşık %(count)@"
           }
         }
       }
@@ -832,6 +1336,12 @@
             "state": "translated",
             "value": "not counted"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayılmadı"
+          }
         }
       }
     },
@@ -843,6 +1353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't keep cache steps."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ önbellek adımlarını saklamıyor."
           }
         }
       }
@@ -856,6 +1372,12 @@
             "state": "translated",
             "value": "Context and Memory Manager doesn't manage this chat."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti Bağlam ve Bellek Yöneticisi yönetmiyor."
+          }
         }
       }
     },
@@ -867,6 +1389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ isn't paired with this phone any more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ artık bu telefonla eşleştirilmiş değil."
           }
         }
       }
@@ -880,6 +1408,12 @@
             "state": "translated",
             "value": "Couldn't read what fills the context. It's read again with the next step."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamı nelerin doldurduğu okunamadı. Bir sonraki adımda otomatik olarak yeniden denenecek."
+          }
         }
       }
     },
@@ -891,6 +1425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't share cache steps with this phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ önbellek adımlarını bu telefonla paylaşmıyor."
           }
         }
       }
@@ -904,6 +1444,12 @@
             "state": "translated",
             "value": "Notices"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duyurular"
+          }
         }
       }
     },
@@ -915,6 +1461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "of %(window)@ usable tokens"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "/ %(window)@ kullanılabilir token"
           }
         }
       }
@@ -928,6 +1480,12 @@
             "state": "translated",
             "value": "Opens Details."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar sayfasını açar."
+          }
         }
       }
     },
@@ -939,6 +1497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Out %(count)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktı: %(count)@"
           }
         }
       }
@@ -952,6 +1516,12 @@
             "state": "translated",
             "value": "Out about %(count)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktı: yaklaşık %(count)@"
+          }
         }
       }
     },
@@ -963,6 +1533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Past the usable window, so the next reply may be cut short."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam, modelin kullanabileceği sınırı aştı. Bir sonraki yanıt yarıda kesilebilir."
           }
         }
       }
@@ -976,6 +1552,12 @@
             "state": "translated",
             "value": "Project docs"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje belgeleri"
+          }
         }
       }
     },
@@ -987,6 +1569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager doesn't manage this chat, so this is the provider's total alone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti Bağlam ve Bellek Yöneticisi yönetmiyor. Burada yalnızca sağlayıcının bildirdiği toplam var."
           }
         }
       }
@@ -1000,6 +1588,12 @@
             "state": "translated",
             "value": "Read %(count)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunan: %(count)@"
+          }
         }
       }
     },
@@ -1011,6 +1605,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read about %(count)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunan: yaklaşık %(count)@"
           }
         }
       }
@@ -1024,6 +1624,12 @@
             "state": "translated",
             "value": "Read from cache"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önbellekten okunan"
+          }
         }
       }
     },
@@ -1035,6 +1641,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading what fills the context…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamın içeriği okunuyor…"
           }
         }
       }
@@ -1048,6 +1660,12 @@
             "state": "translated",
             "value": "Reasoning"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşünceler"
+          }
         }
       }
     },
@@ -1059,6 +1677,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The rebuilt history was refused."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden oluşturulan geçmiş reddedildi."
           }
         }
       }
@@ -1072,6 +1696,12 @@
             "state": "translated",
             "value": "The rebuilt history wasn’t delivered."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden oluşturulan geçmiş modele iletilmedi."
+          }
         }
       }
     },
@@ -1083,6 +1713,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recent messages"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni mesajlar"
           }
         }
       }
@@ -1096,6 +1732,12 @@
             "state": "translated",
             "value": "Runner notes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsoyu çalıştıran programın notları"
+          }
         }
       }
     },
@@ -1108,6 +1750,12 @@
             "state": "translated",
             "value": "Prompt got smaller"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstem küçüldü"
+          }
         }
       }
     },
@@ -1119,6 +1767,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kararlı"
           }
         }
       }
@@ -1154,6 +1808,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Adım"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Adım"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1165,6 +1847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Steps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım"
           }
         }
       }
@@ -1178,6 +1866,12 @@
             "state": "translated",
             "value": "Couldn't read this chat's steps."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbetin adımları okunamadı."
+          }
         }
       }
     },
@@ -1189,6 +1883,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reading this chat's steps…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbetin adımları okunuyor…"
           }
         }
       }
@@ -1202,6 +1902,12 @@
             "state": "translated",
             "value": "History summaries"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski mesajların özetleri"
+          }
         }
       }
     },
@@ -1213,6 +1919,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "History summarized"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetlendi"
           }
         }
       }
@@ -1226,6 +1938,12 @@
             "state": "translated",
             "value": "History summarized at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetlendi: %(time)@"
+          }
         }
       }
     },
@@ -1237,6 +1955,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The summaries replace them at the next request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonraki istekte özetler eski mesajların yerini alır."
           }
         }
       }
@@ -1250,6 +1974,12 @@
             "state": "translated",
             "value": "Summarizing history"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetleniyor"
+          }
         }
       }
     },
@@ -1261,6 +1991,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history · waits for an account's limit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetleniyor · hesap sınırının sıfırlanması bekleniyor"
           }
         }
       }
@@ -1274,6 +2010,12 @@
             "state": "translated",
             "value": "Tries again at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik olarak yeniden denenecek: %(time)@"
+          }
         }
       }
     },
@@ -1285,6 +2027,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Started %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç: %(time)@"
           }
         }
       }
@@ -1298,6 +2046,12 @@
             "state": "translated",
             "value": "The chat's history changed while it ran."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme sürerken sohbetin geçmişi değişti."
+          }
         }
       }
     },
@@ -1309,6 +2063,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history paused after a failed run"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme, başarısız bir turun ardından durakladı"
           }
         }
       }
@@ -1322,6 +2082,12 @@
             "state": "translated",
             "value": "It goes on after %(time)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme şu zamandan sonra kendiliğinden devam edecek: %(time)@."
+          }
         }
       }
     },
@@ -1333,6 +2099,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history · waits for a model to be free"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetlemek için bir modelin boşalması bekleniyor"
           }
         }
       }
@@ -1346,6 +2118,12 @@
             "state": "translated",
             "value": "It carries on with the next message."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Özetleme bir sonraki mesajla devam edecek."
+          }
         }
       }
     },
@@ -1357,6 +2135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose a model for summaries in the settings of AI Model Routing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay Zekâ Modeli Yönlendirme ayarlarında özetler için bir model seçin."
           }
         }
       }
@@ -1370,6 +2154,12 @@
             "state": "translated",
             "value": "Summarizing history is paused."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme durakladı."
+          }
         }
       }
     },
@@ -1381,6 +2171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(done)lld of %(total)lld"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(done)lld / %(total)lld"
           }
         }
       }
@@ -1394,6 +2190,12 @@
             "state": "translated",
             "value": "run %(number)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tur %(number)@"
+          }
         }
       }
     },
@@ -1405,6 +2207,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history · waits for an account sign-in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetlemek için hesapta oturum açılması bekleniyor"
+          }
+        }
+      }
+    },
+    "context_summary_spend_check": {
+      "comment": "Title: what goes on, and after the middle dot why it waits: nobody could say how much has been spent. It doesn’t say that a limit is reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waits to check your spending limits"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetleniyor · harcama sınırlarınızın kontrol edilmesi bekleniyor"
+          }
+        }
+      }
+    },
+    "context_summary_spend_limit": {
+      "comment": "Title: what goes on, and after the middle dot why it waits: a spending limit that the person has set is reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Summarizing history · waits for your spending limit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmiş özetleniyor · harcama sınırınız bekleniyor"
           }
         }
       }
@@ -1418,6 +2262,12 @@
             "state": "translated",
             "value": "The spending approval no longer covers this summary. The next one asks for the current cost."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama onayı artık bu özeti kapsamıyor. Bir sonraki özet için güncel tutarı gösterip yeniden onay isteyeceğiz."
+          }
         }
       }
     },
@@ -1429,6 +2279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history stopped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme durdu"
           }
         }
       }
@@ -1442,6 +2298,12 @@
             "state": "translated",
             "value": "Summarizing history stopped at %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme durdu: %(time)@"
+          }
         }
       }
     },
@@ -1453,6 +2315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history waits until %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme şu zamana kadar bekliyor: %(time)@"
           }
         }
       }
@@ -1478,6 +2346,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj bekliyor"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld mesaj bekliyor"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1489,6 +2375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Summarizing history · waiting"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçmişi özetleme beklemede"
           }
         }
       }
@@ -1502,6 +2394,12 @@
             "state": "translated",
             "value": "System prompt"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem istemi"
+          }
         }
       }
     },
@@ -1513,6 +2411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tool calls and results"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç çağrıları ve sonuçları"
           }
         }
       }
@@ -1526,6 +2430,12 @@
             "state": "translated",
             "value": "Tool definitions"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç tanımları"
+          }
         }
       }
     },
@@ -1537,6 +2447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unattributed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıflandırılmayan"
           }
         }
       }
@@ -1550,6 +2466,12 @@
             "state": "translated",
             "value": "Unknown"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinmiyor"
+          }
         }
       }
     },
@@ -1561,6 +2483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "User profile"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanıcı profili"
           }
         }
       }
@@ -1574,6 +2502,12 @@
             "state": "translated",
             "value": "Warning"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı"
+          }
         }
       }
     },
@@ -1585,6 +2519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The cache expired after a pause."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir aradan sonra önbelleğin süresi doldu."
           }
         }
       }
@@ -1598,6 +2538,12 @@
             "state": "translated",
             "value": "The account or model changed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap veya model değişti."
+          }
         }
       }
     },
@@ -1609,6 +2555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other reason."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir neden."
           }
         }
       }
@@ -1622,6 +2574,12 @@
             "state": "translated",
             "value": "The model’s saved reasoning from earlier turns had to be rebuilt."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelin önceki mesaj ve yanıtlara ait kayıtlı düşüncelerini yeniden oluşturmak gerekti."
+          }
         }
       }
     },
@@ -1633,6 +2591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager rebuilt the history."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi geçmişi yeniden oluşturdu."
           }
         }
       }
@@ -1646,6 +2610,12 @@
             "state": "translated",
             "value": "The tools or system prompt changed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araçlar veya sistem istemi değişti."
+          }
         }
       }
     },
@@ -1657,6 +2627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The reason isn’t known."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nedeni bilinmiyor."
           }
         }
       }
@@ -1670,6 +2646,12 @@
             "state": "translated",
             "value": "Window: %(source)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pencere: %(source)@"
+          }
         }
       }
     },
@@ -1681,6 +2663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "a smaller size learned from a refused request"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fazla uzun bir istek reddedilince anlaşılan daha düşük sınır"
           }
         }
       }
@@ -1694,6 +2682,12 @@
             "state": "translated",
             "value": "reported as %(source)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(source)@” olarak bildirildi"
+          }
         }
       }
     },
@@ -1705,6 +2699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager takes over with your next message."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi bir sonraki mesajınızla devreye girer."
           }
         }
       }
@@ -1718,6 +2718,12 @@
             "state": "translated",
             "value": "Wrote %(count)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazılan: %(count)@"
+          }
         }
       }
     },
@@ -1729,6 +2735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wrote about %(count)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazılan: yaklaşık %(count)@"
           }
         }
       }
@@ -1742,6 +2754,12 @@
             "state": "translated",
             "value": "Your messages"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlarınız"
+          }
         }
       }
     },
@@ -1753,6 +2771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
           }
         }
       }
@@ -1766,6 +2790,12 @@
             "state": "translated",
             "value": "Made of"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelerden oluşuyor"
+          }
         }
       }
     },
@@ -1774,6 +2804,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Persona"
@@ -1790,6 +2826,12 @@
             "state": "translated",
             "value": "Runs on"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştıran program"
+          }
         }
       }
     },
@@ -1801,6 +2843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(percent)@%%"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%%%(percent)@"
           }
         }
       }
@@ -1814,6 +2862,12 @@
             "state": "translated",
             "value": "Harness"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan programı"
+          }
         }
       }
     },
@@ -1822,6 +2876,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Model"
@@ -1838,6 +2898,12 @@
             "state": "translated",
             "value": "Change it on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu %(computer)@ bilgisayarında değiştirin."
+          }
         }
       }
     },
@@ -1849,6 +2915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Change it on its computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu Fonsonun bilgisayarında değiştirin."
           }
         }
       }
@@ -1862,6 +2934,12 @@
             "state": "translated",
             "value": "%(computer)@ isn't answering."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor."
+          }
         }
       }
     },
@@ -1873,6 +2951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer isn't answering."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt vermiyor."
           }
         }
       }
@@ -1886,6 +2970,12 @@
             "state": "translated",
             "value": "Fonsos in this project"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu projedeki Fonsolar"
+          }
         }
       }
     },
@@ -1897,6 +2987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(counts)@, its memory profile"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(counts)@, bellek profili"
           }
         }
       }
@@ -1910,6 +3006,12 @@
             "state": "translated",
             "value": "Memory"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bellek"
+          }
         }
       }
     },
@@ -1921,6 +3023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Project"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje"
           }
         }
       }
@@ -1934,6 +3042,12 @@
             "state": "translated",
             "value": "Purpose"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amacı"
+          }
         }
       }
     },
@@ -1945,6 +3059,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ refused this read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu bilgileri okumamıza izin vermedi."
           }
         }
       }
@@ -1958,6 +3078,12 @@
             "state": "translated",
             "value": "The computer refused this read."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu bilgileri okumamıza izin vermedi."
+          }
         }
       }
     },
@@ -1969,6 +3095,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer's reply couldn't be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın yanıtı okunamadı."
           }
         }
       }
@@ -1982,6 +3114,12 @@
             "state": "translated",
             "value": "Reports"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı Fonsolar"
+          }
         }
       }
     },
@@ -1993,6 +3131,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workspace head of the %(workspace)@ workspace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(workspace)@ çalışma alanının sorumlusu"
           }
         }
       }
@@ -2006,6 +3150,12 @@
             "state": "translated",
             "value": "Workspace memory"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanı belleği"
+          }
         }
       }
     },
@@ -2017,6 +3167,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Context and Memory Manager keeps it for the %(workspace)@ workspace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam ve Bellek Yöneticisi bu belleği %(workspace)@ çalışma alanı için saklar"
           }
         }
       }
@@ -2030,6 +3186,12 @@
             "state": "translated",
             "value": "Context"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlam"
+          }
         }
       }
     },
@@ -2041,6 +3203,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Setup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurulum"
           }
         }
       }
@@ -2054,6 +3222,12 @@
             "state": "translated",
             "value": "Team"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekip"
+          }
         }
       }
     },
@@ -2065,6 +3239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Head"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorumlu Fonso"
           }
         }
       }
@@ -2078,6 +3258,12 @@
             "state": "translated",
             "value": "Head of %(project)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(project)@ projesinin sorumlusu"
+          }
         }
       }
     },
@@ -2089,6 +3275,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reports to"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı olduğu"
           }
         }
       }
@@ -2102,6 +3294,12 @@
             "state": "translated",
             "value": "You"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz"
+          }
         }
       }
     },
@@ -2113,6 +3311,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Workspace head"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanı sorumlusu"
           }
         }
       }
@@ -2126,6 +3330,12 @@
             "state": "translated",
             "value": "%(count)@M"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ Mn"
+          }
         }
       }
     },
@@ -2138,6 +3348,12 @@
             "state": "translated",
             "value": "%(count)@k"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ B"
+          }
         }
       }
     },
@@ -2149,6 +3365,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }

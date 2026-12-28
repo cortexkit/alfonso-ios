@@ -9,7 +9,6 @@ class ApprovalCardBody: UIScrollView {
     private let column = AskPageColumn(padding: .init(top: 6, left: ApprovalCardBody.sideInset, bottom: 48,
                                                      right: ApprovalCardBody.sideInset))
     private var observing = false
-    var isPresentingCard: Bool { observing }
     private var revision = 0
     private(set) var viewsReconfigured = 0
 
@@ -177,14 +176,20 @@ final class ApprovalPrompt: UIView {
         self.init(ApprovalQuestion(record), traits: traits, showsTitleAsSection: showsTitleAsSection)
     }
 
-    init(_ question: ApprovalQuestion, traits: UITraitCollection, showsTitleAsSection: Bool = false) {
+    init(_ question: ApprovalQuestion, traits: UITraitCollection, showsTitleAsSection: Bool = false,
+         spokenTitle: NSAttributedString? = nil, spokenPrompt: NSAttributedString? = nil) {
+        @MainActor func speaking(_ label: UILabel, _ spoken: NSAttributedString?) -> UILabel {
+            if let spoken { label.accessibilityAttributedLabel = spoken }
+            return label
+        }
         let headlineFont = ApprovalQuestion.font(traits)
-        let headline = ApprovalUI.text(question.prompt, headlineFont)
+        let headline = speaking(ApprovalUI.text(question.prompt, headlineFont), spokenPrompt)
         self.headline = headline
         if let title = question.title {
             let bodyFont = UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.body, compatibleWith: traits)
-            titleThenPrompt = ApprovalUI.column([ApprovalUI.text(title, headlineFont), ApprovalUI.text(question.prompt, bodyFont)], gap: 12)
-            promptAsHeadline = ApprovalUI.column(showsTitleAsSection ? [AskPageUI.section(title), headline] : [headline], gap: 12)
+            titleThenPrompt = ApprovalUI.column([speaking(ApprovalUI.text(title, headlineFont), spokenTitle),
+                                                 speaking(ApprovalUI.text(question.prompt, bodyFont), spokenPrompt)], gap: 12)
+            promptAsHeadline = ApprovalUI.column(showsTitleAsSection ? [speaking(AskPageUI.section(title), spokenTitle), headline] : [headline], gap: 12)
             if question.alwaysShowsTitle {
                 twoLineHeadline = nil
             } else {
@@ -259,10 +264,12 @@ final class ApprovalPrompt: UIView {
 
     static let headerInset: CGFloat = 18
 
-    static func block(_ title: String?, _ views: [UIView], gap: CGFloat = 10) -> UIView {
+    static func block(_ title: String?, _ views: [UIView], gap: CGFloat = 10, spokenTitle: NSAttributedString? = nil) -> UIView {
         let card = AskPageCard(column(views, gap: gap), radius: 18)
         return AskPageColumn(title.map {
-            [.init(view: AskPageUI.section($0), inset: 2, fillsWidth: false), .init(view: card, before: 8)]
+            let heading = AskPageUI.section($0)
+            if let spokenTitle { heading.accessibilityAttributedLabel = spokenTitle }
+            return [.init(view: heading, inset: 2, fillsWidth: false), .init(view: card, before: 8)]
         } ?? [.init(view: card)])
     }
 
@@ -272,9 +279,10 @@ final class ApprovalPrompt: UIView {
 
     static func target(_ target: ElicitationRecord.Target) -> UIView { Self.target(kind: target.kind, label: target.label) }
 
-    static func target(kind: String, label: String) -> UIView {
+    static func target(kind: String, label: String, spoken: NSAttributedString? = nil) -> UIView {
         let icon = ElicitationCardPresentation.targetIcon(kind: kind)
         let caption = AskPageUI.caption(label, symbol: icon, font: AskPageFonts.body, color: Palette.inkSoft)
+        if let spoken { caption.accessibilityAttributedLabel = spoken }
         return kind == "site" ? caption : ApprovalOffsetRow(caption, top: 1, bottom: 0.28)
     }
 

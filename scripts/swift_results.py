@@ -9,11 +9,12 @@ from pathlib import Path
 
 # Swift Testing can prefix a result with several zero-width spaces. Count each
 # parameterized function once, not its individual cases or the run summary.
-PASSED = re.compile(r"^\u200b*✔ Test (?!run with )(.+?)(?: with \d+ test cases?)? passed after ", re.M)
+# With "━" a test or a run passed that has a known issue, declared in the test with `withKnownIssue`.
+PASSED = re.compile(r"^\u200b*[✔━] Test (?!run with )(.+?)(?: with \d+ test cases?)? passed after ", re.M)
 SKIPPED = re.compile(r"^\u200b*[➜↷] Test (.+?) skipped\b", re.M)
 PART = re.compile(r"^==> test part (\d+) of (\d+)\n", re.M)
 COUNTS = re.compile(r"(\d+) tests? in (\d+) suites? \((\d+) passed, (\d+) skipped\)")
-SUMMARY = re.compile(r"✔ Test run with ((\d+) tests? in \d+ suites?) passed\b")
+SUMMARY = re.compile(r"[✔━] Test run with (\d+) tests? in (\d+) suites? passed\b")
 # The app's diagnostics can be written into the middle of a result line. Then the results stand after this line once more, from
 # Xcode's own record.
 FROM_XCODE = "\n==> the same results as Xcode recorded them\n"
@@ -24,17 +25,26 @@ def readable(text):
     return text.rpartition(FROM_XCODE)[2]
 
 
+def total(text):
+    """How many tests ran, and in how many suites: one summary stands in a log for every test bundle that ran."""
+    summaries = SUMMARY.findall(readable(text))
+    if not summaries:
+        raise ValueError("found no passing Swift Testing summary")
+    # A run that was stopped early still has the summaries of the bundles before.
+    if FROM_XCODE not in text and text.count("◇ Test run started.") > len(summaries):
+        raise ValueError("a test bundle started and never printed its summary")
+    tests, suites = (sum(int(number) for number in column) for column in zip(*summaries))
+    return tests, f"{tests} test{'' if tests == 1 else 's'} in {suites} suite{'' if suites == 1 else 's'}"
+
+
 def counts(text):
     if "✘ Test " in text:
         raise ValueError("a test reported a failure before the passing summary")
+    tests, label = total(text)
     text = readable(text)
-    summaries = SUMMARY.findall(text)
-    if len(summaries) != 1:
-        raise ValueError(f"expected one passing Swift Testing summary, found {len(summaries)}")
-    label, total = summaries[0]
     passed = len(PASSED.findall(text))
     skipped = len(SKIPPED.findall(text))
-    if not passed or passed + skipped != int(total):
+    if not passed or passed + skipped != tests:
         raise ValueError(f"cannot verify {label}: found {passed} passes and {skipped} skips")
     return f"{label} ({passed} passed, {skipped} skipped)"
 
@@ -42,30 +52,32 @@ def counts(text):
 def from_xcode(text, tree):
     """The result lines of a run by Xcode's record, if every test in it passed or was skipped and none is missing."""
     plans = tree['testNodes']
-    if len(plans) != 1 or plans[0]['nodeType'] != 'Test Plan' or plans[0]['result'] != 'Passed':
+    # Xcode's words for a pass with an issue that the test declares with `withKnownIssue`.
+    passed = ('Passed', 'Expected Failure')
+    if len(plans) != 1 or plans[0]['nodeType'] != 'Test Plan' or plans[0]['result'] not in passed:
         raise ValueError('Xcode did not report one passing plan')
-    summaries = SUMMARY.findall(text)
-    if len(summaries) != 1 or "✘ Test " in text:
-        raise ValueError('the log itself has no single passing summary, or it has a failure')
+    if "✘ Test " in text:
+        raise ValueError('the log itself has a failure')
+    tests, label = total(text)
     pending = plans.copy()
     lines = {}
     while pending:
         node = pending.pop()
         result = node.get('result')
-        # Under a skipped test stands only why it was skipped, and Xcode calls that a failure message too.
-        if node['nodeType'] != 'Test Case' or result != 'Skipped':
+        # Under a skipped test stands only why it was skipped, and under one with a known issue only that issue. Xcode calls both a
+        # failure message.
+        if node['nodeType'] != 'Test Case' or result not in ('Skipped', 'Expected Failure'):
             pending.extend(node.get('children', []))
-        if node['nodeType'] == 'Failure Message' or result not in (None, 'Passed', 'Skipped'):
+        if node['nodeType'] == 'Failure Message' or result not in (None, *passed, 'Skipped'):
             raise ValueError(f"Xcode recorded a failure or an unexpected result: {node['nodeType']} "
                              f"{node.get('name', '')!r}, {result}")
         if node['nodeType'] == 'Test Case':
             identifier = node['nodeIdentifier']
             if not identifier or identifier in lines or not result:
                 raise ValueError('missing or repeated Xcode test result')
-            lines[identifier] = (f"✔ Test {node['name']} passed after unknown seconds." if result == 'Passed'
+            lines[identifier] = (f"✔ Test {node['name']} passed after unknown seconds." if result in passed
                                  else f"➜ Test {node['name']} skipped.")
-    label, total = summaries[0]
-    if len(lines) != int(total):
+    if len(lines) != tests:
         raise ValueError(f'Xcode recorded {len(lines)} tests, and the log says {label}')
     return FROM_XCODE + "\n".join([*lines.values(), f"✔ Test run with {label} passed.", ""])
 

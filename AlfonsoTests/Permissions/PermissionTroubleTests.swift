@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// Reasons on the pages of permissions, from the recorded answers of Approvals (`causes-cingulate-v1`).
 @MainActor @Suite(.serialized)
@@ -43,7 +44,7 @@ struct PermissionTroubleTests {
     @Test func aListThatCouldNotBeReadSaysWhy() async throws {
         let list = try Self.unreadList()
         let now = await Self.moduleNotes(try ReasonsComputer.result(list))
-        let before = await Self.moduleNotes(try ReasonsComputer.result(CausesBesideTests.withoutCauses(list)))
+        let before = await Self.moduleNotes(try ReasonsComputer.result(CausesBesideTestsHelpers.withoutCauses(list)))
         #expect(before == ["Couldn't reach Browser and Computer Use."])
         #expect(now.map(\.text) == before.map(\.text))
         #expect(now.map(\.short) == [Self.unreadable])
@@ -74,7 +75,7 @@ struct PermissionTroubleTests {
     func aRefusedListSaysWhy(_ file: String) async throws {
         let refusal = try Self.recorded(file)
         let now = await Self.computerNotes(try ReasonsComputer.refusal(refusal))
-        let before = await Self.computerNotes(try ReasonsComputer.refusal(CausesBesideTests.withoutCauses(refusal)))
+        let before = await Self.computerNotes(try ReasonsComputer.refusal(CausesBesideTestsHelpers.withoutCauses(refusal)))
         #expect(before.count == 1 && before.allSatisfy { $0.reason == nil })
         #expect(now.map(\.text) == before.map(\.text))
         #expect(now.map(\.reasonSaid) == ["Nothing can be approved on Studio at the moment. Your permissions stay as they are."])
@@ -85,7 +86,7 @@ struct PermissionTroubleTests {
     private static func removal(_ name: String, known: Bool = true, causes: Bool = true, named: String? = "Studio") throws -> TroubleNote? {
         let cases = try #require(try recorded("module-removals", known: known) as? [[String: Any]])
         let recorded = try #require(cases.first { $0["case"] as? String == name }), reply = try #require(recorded["reply"])
-        let body = try FedManagementClient.decodeReply(body: CausesBesideTests.data(causes ? reply : CausesBesideTests.withoutCauses(reply)),
+        let body = try FedManagementClient.decodeReply(body: CausesBesideTestsHelpers.data(causes ? reply : CausesBesideTestsHelpers.withoutCauses(reply)),
                                                        method: FedOperation.permissionsRevoke.rawValue)
         return PermissionNotes.removal(try PermissionsReplyParser.revokeOutcome(from: body), PermissionsReplyParser.revokeCauses(from: body),
                                        module: "cerebellum", named: named, on: "Studio")
@@ -126,7 +127,7 @@ struct PermissionTroubleTests {
 
     @Test func aHistoryThatCouldNotBeReadSaysWhy() async throws {
         let refusal = try Self.recorded("database_damaged"), refused = try ReasonsComputer.refusal(refusal)
-        let older = try ReasonsComputer.refusal(CausesBesideTests.withoutCauses(refusal))
+        let older = try ReasonsComputer.refusal(CausesBesideTestsHelpers.withoutCauses(refusal))
         func alone(_ body: Data) async throws -> TroubleNote {
             let model = Self.history([("Studio", ReasonsComputer([.consentHistory: body]))])
             await model.refresh()
@@ -143,7 +144,7 @@ struct PermissionTroubleTests {
 
     @Test func aRefusedDeletionOfTheHistoryKeepsItsReason() async throws {
         let refusal = try Self.recorded("not_verified")
-        for (body, hasReason) in [(refusal, true), (CausesBesideTests.withoutCauses(refusal), false)] {
+        for (body, hasReason) in [(refusal, true), (CausesBesideTestsHelpers.withoutCauses(refusal), false)] {
             let computer = ReasonsComputer([.consentHistory: try Self.served(), .consentHistoryDelete: try ReasonsComputer.refusal(body)])
             let model = Self.history([("Studio", computer)])
             await model.refresh()

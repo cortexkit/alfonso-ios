@@ -170,7 +170,7 @@ def check_bundled_names(root):
     """Refuse two files of one name in a target's resources: Xcode copies them into one flat folder and stops.
 
     A new sample folder usually brings a README.md or SHA256SUMS. Tests read samples from their source
-    folder, so the folder only needs its line among the excludes of the AlfonsoTests target.
+    folder, and the test bundles have no resources.
     """
     project = (root / "Alfonso.xcodeproj/project.pbxproj").read_text()
     phases = re.findall(r"isa = PBXResourcesBuildPhase;.*?files = \((.*?)\);", project, re.S)
@@ -181,7 +181,7 @@ def check_bundled_names(root):
         repeated = sorted({name for name in names if names.count(name) > 1})
         if repeated:
             raise ValueError("more than one bundled file is named " + ", ".join(repeated)
-                             + "; exclude the new sample folder from AlfonsoTests in project.yml and run xcodegen")
+                             + "; leave the sample folder out of every target in project.yml and run xcodegen")
 
 
 def main(argv=None):

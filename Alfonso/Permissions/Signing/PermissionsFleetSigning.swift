@@ -115,8 +115,12 @@ extension PermissionsFleetViewModel {
         case .needsCheck: return PermissionSigningWords.needsConfirmation(on: row.computerName)
         case .unknown: return PermissionSigningWords.doesntCount(on: row.computerName)
         case .stopped:
-            guard let stopping = stoppingRow(of: row)?.grant else { return PermissionSigningWords.stopped(on: row.computerName) }
-            return PermissionSigningWords.stopped(by: stopping.line ?? [stopping.permissionTitle, stopping.scopeLabel]
+            guard let refusal = stoppingRow(of: row) else { return PermissionSigningWords.stopped(on: row.computerName) }
+            let stopping = refusal.grant, text = recordText(for: refusal)
+            let line = text?.text(at: "line", filed: stopping.line)?.text ?? stopping.line
+            let subject = text?.text(at: "subject_label", filed: stopping.subjectLabel)?.text ?? stopping.permissionTitle
+            let scope = text?.text(at: "scope_label", filed: stopping.scopeLabel)?.text ?? stopping.scopeLabel
+            return PermissionSigningWords.stopped(by: line ?? [subject, scope]
                 .filter { !$0.isEmpty }.joined(separator: ", "))
         }
     }

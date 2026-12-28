@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Diff"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diff"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done · %(notes)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamamlandı · %(notes)@"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "File"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Image"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resim"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Link"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı"
+          }
         }
       }
     },
@@ -66,6 +96,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Markdown"
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Artifacts"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktılar"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Board"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "The file changed on the way to the phone. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya telefona gelirken değişti. Yeniden deneyin."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't share it with the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu dosyayı bu telefonla paylaşmıyor."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "The computer doesn't share it with the phone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu dosyayı bu telefonla paylaşmıyor."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ refused to send this file."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu dosyayı göndermeyi reddetti."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "The computer refused to send this file."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu dosyayı göndermeyi reddetti."
+          }
         }
       }
     },
@@ -166,6 +244,12 @@
             "state": "translated",
             "value": "Text"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metin"
+          }
         }
       }
     },
@@ -174,6 +258,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Video"
@@ -190,6 +280,12 @@
             "state": "translated",
             "value": "The video stopped loading."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video aktarımı durdu."
+          }
         }
       }
     },
@@ -201,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't have it anymore."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya artık %(computer)@ bilgisayarında yok."
           }
         }
       }
@@ -214,6 +316,12 @@
             "state": "translated",
             "value": "The computer doesn't have it anymore."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya artık bilgisayarda yok."
+          }
         }
       }
     },
@@ -225,6 +333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It's a link, with no file to show."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir bağlantı, gösterilecek bir dosya yok."
           }
         }
       }
@@ -238,6 +352,12 @@
             "state": "translated",
             "value": "The file didn't finish loading. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyanın tamamı okunamadı. Yeniden deneyin."
+          }
         }
       }
     },
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "This file is still being written. Try again once it has finished."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya hâlâ hazırlanıyor. Hazır olunca yeniden deneyin."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This attachment is too large to open on the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ek telefonda açılamayacak kadar büyük."
           }
         }
       }
@@ -286,6 +418,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld not"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -297,6 +447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not yok"
           }
         }
       }
@@ -318,6 +474,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(count)lld open notes"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld açık not"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld açık not"
                 }
               }
             }
@@ -346,6 +520,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bayt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bayt"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -354,6 +546,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ GB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ GB"
@@ -370,6 +568,12 @@
             "state": "translated",
             "value": "%(count)lld KB"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)lld KB"
+          }
         }
       }
     },
@@ -378,6 +582,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ MB"
@@ -394,6 +604,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dur"
+          }
         }
       }
     },
@@ -405,6 +621,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not finished"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz bitmedi"
           }
         }
       }
@@ -418,6 +640,12 @@
             "state": "translated",
             "value": "Warning"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı"
+          }
         }
       }
     },
@@ -429,6 +657,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This video can't be played here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu video burada oynatılamıyor."
           }
         }
       }
@@ -442,6 +676,12 @@
             "state": "translated",
             "value": "Couldn't play this video."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu video oynatılamadı."
+          }
         }
       }
     },
@@ -453,6 +693,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fetching from %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarından alınıyor"
           }
         }
       }
@@ -466,6 +712,12 @@
             "state": "translated",
             "value": "Fetching from the computer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardan alınıyor"
+          }
         }
       }
     },
@@ -477,6 +729,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The video didn't load."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video okunamadı."
           }
         }
       }
@@ -490,6 +748,12 @@
             "state": "translated",
             "value": "%(computer)@ can't stream video to the phone yet. Updating it adds this."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ henüz telefona video aktaramıyor. Bilgisayar güncellenince aktarabilir."
+          }
         }
       }
     },
@@ -501,6 +765,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer can't stream video to the phone yet. Updating it adds this."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar henüz telefona video aktaramıyor. Güncellenince aktarabilir."
           }
         }
       }
@@ -514,6 +784,12 @@
             "state": "translated",
             "value": "It plays once your Fonso has finished it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonuz videoyu bitirince oynatılabilir."
+          }
         }
       }
     },
@@ -525,6 +801,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This video is still being written."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu video hâlâ hazırlanıyor."
           }
         }
       }

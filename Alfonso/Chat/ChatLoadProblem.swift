@@ -9,6 +9,8 @@ enum ChatLoadProblem: Equatable, Sendable {
     case chatNotReadable
     case unlockingAfterRestart
     case notReachable
+    /// The computer has ended the pairing with this phone, so waiting doesn't help.
+    case pairingEnded
     /// The module in which the chat runs is stopped or still starting. The
     /// computer itself answers.
     case programAway(runner: String?)
@@ -79,6 +81,12 @@ enum ChatLoadProblem: Equatable, Sendable {
         }
     }
 
+    /// A computer that has ended the pairing closes every connection without a word, just as one out of reach never answers.
+    func onceKnown(computerID: String?, ended: @autoclosure () -> Set<String>) -> Self {
+        guard self == .notReachable, let computerID, ended().contains(computerID) else { return self }
+        return .pairingEnded
+    }
+
     /// The code of a chat that neither a computer nor its backup holds, for a read and for a message.
     static let notBackedUpCode = "session_not_backed_up"
 
@@ -104,6 +112,8 @@ enum ChatLoadProblem: Equatable, Sendable {
             return String(localized: .Chat.chatUnlocking)
         case .notReachable:
             return String(localized: hasMessages ? .Chat.chatUnreachableKept(computer: computerName) : .Chat.chatUnreachable(computer: computerName))
+        case .pairingEnded:
+            return String(localized: hasMessages ? .Chat.newsRefusesPhone(computer: computerName) : .Chat.chatRefusesPhone(computer: computerName))
         case .programAway(let runner):
             return String(localized: .Chat.chatProgramOff(program: runner.flatMap(ModuleNames.knownName)))
         case .restoring(let restoring):

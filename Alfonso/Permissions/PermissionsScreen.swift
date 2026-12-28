@@ -5,6 +5,7 @@ import UIKit
 /// The holders' page has a second part, the history of answers, once a paired
 /// computer keeps one.
 final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
+    override var reusesTextMeasurements: Bool { true }
     enum Part: CaseIterable {
         case allowedNow, history
 
@@ -256,11 +257,8 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
                     }
                 }
                 if !filter.isEmpty {
-                    entry.rows = section.grants.filter { row in
-                        let grant = row.grant
-                        return filter.matches(([grant.permissionTitle, grant.scopeLabel] + [grant.installedModuleTitle].compactMap { $0 }
-                            + (model.emailDetails(for: row) ?? [])).joined(separator: " "))
-                    }.map { model.rowPresentation($0, now: now, namesHolder: true) }
+                    entry.rows = section.grants.map { model.rowPresentation($0, now: now, namesHolder: true) }
+                        .filter { $0.matches(filter) }
                     let heading = [entry.title, entry.projectDetail].compactMap { $0 }.joined(separator: " ")
                     if !filter.matches(heading), entry.rows.isEmpty { return nil }
                 }
@@ -423,7 +421,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         func links(_ entries: [Entry], agents: Bool) -> [MenuBox] {
             entries.enumerated().map { index, entry in
                 let count = "\(entry.count)"
-                let detail = agents ? "\(count) \(entry.count == 1 ? "permission" : "permissions")" : entry.projectDetail
+                let detail = agents ? String(localized: .Elicitations.permCount(count: entry.count)) : entry.projectDetail
                 return layout.link(entry.title, detail: detail,
                                     count: agents ? nil : count, creature: entry.creature, divider: index < entries.count - 1) {
                     [weak self] in self?.open(.holder(entry.id))

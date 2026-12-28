@@ -336,7 +336,7 @@ enum QuotasPresentation {
         return String(localized: .Quotas.ageDAgo(days: hours / 24))
     }
 
-    /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most, grouped.
+    /// "$192.19", "55,598.24 credits", "1,200 tokens": two decimals at most, grouped. A unit that this app doesn't know stands as it was served.
     static func amount(_ amount: QuotaAmount, locale: Locale = .current) -> String {
         let value = amount.value
         switch amount.unit.uppercased() {
@@ -346,8 +346,13 @@ enum QuotasPresentation {
             return value.formatted(.currency(code: amount.unit.uppercased()).locale(SentenceValues(locale: locale).numbers))
         default:
             let number = SentenceValues(locale: locale).number(NSDecimalNumber(decimal: value).doubleValue, decimals: 0...2)
-            let unit = amount.unit.lowercased()
-            return value == 1 ? "\(number) \(unit)" : "\(number) \(unit.hasSuffix("s") ? unit : unit + "s")"
+            // A fraction takes the form of several: "0.5 credits".
+            let count = value == 1 ? 1 : 2
+            return switch amount.unit.lowercased() {
+            case "credit", "credits": String(localized: .Quotas.quotaAmountCredits(amount: number, count: count))
+            case "token", "tokens": String(localized: .Quotas.quotaAmountTokens(amount: number, count: count))
+            default: "\(number) \(amount.unit)"
+            }
         }
     }
 

@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// The history that Approvals recorded, read and worded as the page does it.
 @MainActor
@@ -43,6 +44,41 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
                                   ownKind: "iPhone", sleep: { _ in try await Task.sleep(for: .seconds(60)) }, readFingerprint: { "own" })
     }
 
+    private static func historyWithWords(newerPhrase: Bool = false) async throws -> AnswerHistoryModel {
+        var steps = try AnswerHistorySamples.steps("saved-answers", set: "answer-history-words-v1")
+        if newerPhrase {
+            steps = steps.map { step in
+                let body = String(decoding: step.body, as: UTF8.self).replacingOccurrences(of: "history_change_settings_of_several", with: "history_of_a_later_day")
+                return .init(story: step.story, route: step.route, method: step.method, paramsData: step.paramsData, clockMs: step.clockMs, body: Data(body.utf8))
+            }
+        }
+        let history = model(RecordedHistoryPages(steps))
+        await history.refresh()
+        return history
+    }
+
+    @Test func aRecordedEntrySpeaksTurkishInTheListAndOnItsPage() async throws {
+        let history = try await Self.historyWithWords()
+        let list = AnswerHistoryList(history, now: .distantPast, languages: ["tr-TR"], creature: { _ in nil })
+        let row = try #require(list.days.flatMap(\.rows).first { $0.located.entry.id == "el_orchard_11" })
+        #expect(row.title == "2 kayıtlı gizli bilgiyi kullanmak" && row.answer == "Kısmen izin verildi")
+        #expect(row.titleLanguage == "tr" && row.answerLanguage == "tr" && row.tone == .grant)
+        #expect(row.located.entry.summary == "Use 2 saved secrets")
+        let page = AnswerHistoryText(row.located, names: history.names, languages: ["tr"])
+        #expect(page.title.text == row.title && page.prompt == nil)
+        #expect(page.details.first?.label.text == "orchard" && page.details.first?.label.language == nil)
+        #expect(page.details.first?.value.text == "Yalnızca şuraya gönderilir: example.com")
+        #expect(page.refused.first?.value.text == "Yalnızca şuraya gönderilir: garden.example.com")
+    }
+
+    @Test func anEntryWithANewerPhraseKeepsAllItsEnglish() async throws {
+        let history = try await Self.historyWithWords(newerPhrase: true)
+        let list = AnswerHistoryList(history, now: .distantPast, languages: ["tr"], creature: { _ in nil })
+        let row = try #require(list.days.flatMap(\.rows).first { $0.located.entry.id == "el_orchard_14" })
+        #expect(row.title == "Change settings of Orchard, Garden" && row.answer == "Allowed")
+        #expect(row.titleLanguage == "en" && row.answerLanguage == "en")
+    }
+
     // MARK: Story inventory
 
     /// Every story of all six files, from the sample set's README.
@@ -68,10 +104,10 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
             .first { $0.method == "consent.history" })
         let page = try await Self.page(step)
         #expect(Self.rows(page) == [
-            "For Cedar | Took back: \"Cedar may not read messages with Garden Mail.\" | Allowed again | Zoe's phone",
+            "– | Took back a \"Don't allow\" on all computers · Every Fonso · Garden Mail | Allowed again | Zoe's phone",
             "For Marble | Gmail: read. For Marble, on Studio. | Always allowed | Zoe's phone",
-            "For Cedar | Took back: \"Cedar may not read contacts with Gmail.\" and 1 more | Allowed again | Zoe's phone",
-            "For Cedar | Took back: \"Cedar may not read messages with Gmail.\" | Allowed again | Zoe's phone",
+            "For Cedar | Took back 2 \"Don't allow\" rules on all computers · Cedar · Gmail | Allowed again | Zoe's phone",
+            "For Cedar | Took back a \"Don't allow\" on all computers · Cedar · Gmail | Allowed again | Zoe's phone",
             "For Marble | mail-1: read. For Marble, on Studio. | Always allowed | Zoe's phone",
             "For Cedar and Marble | 2 permissions for 2 Fonsos, on Studio. | Always allowed | –",
             "For Cedar | Gmail: read. For Cedar, on Studio. | Always allowed | Alfonso on Studio",
@@ -84,11 +120,11 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
     /// Switching a plugin off, removing a tool server or keeping fewer choices of an ability takes permissions away, each press as one entry
     /// however many they were.
     @Test(arguments: [
-        ("plugin-off", "Cedar | Revoked: Cedar may use Mail | Revoked | –", 4),
-        ("ability-reduced", "Alder | Revoked: Calendar: Work and Home | Revoked | Another device", 4),
-        ("denial-removed", "Cedar | Removed a \"Don't allow\": Mail to example.test | Removed | –", 4),
-        ("without-by", "Birch | Revoked: Birch may use Maps | Revoked | –", 4),
-        ("server-removed", "For Cedar, Birch, and Alder | Revoked: Cedar may use Map tool 1, and 69 more | Revoked | –", 68),
+        ("plugin-off", "Cedar | Revoked · Cedar may use Mail | Revoked | –", 4),
+        ("ability-reduced", "Alder | Revoked · Calendar: Work and Home | Revoked | Another device", 4),
+        ("denial-removed", "Cedar | Removed a \"Don't allow\" · Mail to example.test | Removed | –", 4),
+        ("without-by", "Birch | Revoked · Birch may use Maps | Revoked | –", 4),
+        ("server-removed", "For Cedar, Birch, and Alder | Revoked · Cedar may use Map tool 1 · and 69 more | Revoked | –", 68),
     ])
     func removalsBySomethingElseAreWorded(file: String, row: String, facts: Int) throws {
         let url = SignedSample.fixtures.appendingPathComponent("history-removals-v1/\(file).json")
@@ -108,9 +144,9 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         let step = try #require(try AnswerHistorySamples.steps("removed", set: "answer-history-v1")
             .first { $0.story == "the removals" })
         #expect(try await Self.rows(Self.page(step)).map { $0.components(separatedBy: " | ").dropFirst().prefix(2).joined(separator: " | ") } == [
-            "Removed a \"Don't allow\": Sending email to example.test | Removed",
-            "Revoked: use weather-key on api.weather.example/v1 | Revoked",
-            "Revoked: Send email from this account | Revoked",
+            "Removed a \"Don't allow\" · Sending email to example.test | Removed",
+            "Revoked · use weather-key on api.weather.example/v1 | Revoked",
+            "Revoked · Send email from this account | Revoked",
         ])
     }
 
@@ -341,9 +377,9 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         let page = try await Self.page(removals)
         #expect(page.entries.map(\.kind) == ["permission_removed", "permission_removed", "permission_removed"])
         #expect(page.entries.map(\.summary) == [
-            "Removed a \"Don't allow\": Sending email to example.test",
-            "Revoked: use weather-key on api.weather.example/v1",
-            "Revoked: Send email from this account",
+            "Removed a \"Don't allow\" · Sending email to example.test",
+            "Revoked · use weather-key on api.weather.example/v1",
+            "Revoked · Send email from this account",
         ])
         // Three successful revokes left three entries; the declined one left none.
         #expect(page.entries.map(\.answeredAtMs) == [steps[3].clockMs, steps[2].clockMs, steps[1].clockMs])
@@ -355,9 +391,9 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
             #expect(AnswerHistoryWords.answer(entry) == answer && AnswerHistoryWords.tone(entry) == .neutral && !AnswerHistoryWords.isRefusal(entry))
         }
         #expect(Self.rows(page) == [
-            "Laptop · Marble | Removed a \"Don't allow\": Sending email to example.test | Removed | Zoe's phone",
-            "Cedar | Revoked: use weather-key on api.weather.example/v1 | Revoked | Zoe's phone",
-            "Cedar | Revoked: Send email from this account | Revoked | Zoe's phone",
+            "Laptop · Marble | Removed a \"Don't allow\" · Sending email to example.test | Removed | Zoe's phone",
+            "Cedar | Revoked · use weather-key on api.weather.example/v1 | Revoked | Zoe's phone",
+            "Cedar | Revoked · Send email from this account | Revoked | Zoe's phone",
         ])
     }
 

@@ -118,6 +118,10 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
     /// The spending limit the runner paused this work at, while it is paused there.
     var spendLimit: SpendLimit? = nil
     var pausedTotalMs: Int64? = nil
+    /// Why it failed: prefrontal's English sentence, and the same as causes, which the app says in its own language. Only on failed work,
+    /// and an older computer sends no causes.
+    var failure: String? = nil
+    var causes: Trouble.Causes? = nil
     /// Prefrontal's recorded quality score for the delivery.
     let score: Double?
     /// The session the work ran in, when one was registered.

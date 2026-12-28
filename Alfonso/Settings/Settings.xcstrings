@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Allow"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin ver"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "APP ICON"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "UYGULAMA SİMGESİ"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "App Permissions"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama İzinleri"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "APPEARANCE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GÖRÜNÜM"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Check with Apple"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile kontrol et"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t check with Apple."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile kontrol edilemedi."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "This code stays on this phone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kod yalnızca bu telefonda kalır."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Apple account check"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple hesabı kontrolü"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "3D avatars"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3B avatarlar"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Animate avatars on Board and Details pages."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pano ve Ayrıntılar sayfalarında avatarları hareketlendirir."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Camera"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %(version)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm %(version)@"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Comparison code:"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karşılaştırma kodu:"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allowed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Not allowed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verilmedi"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Confirm it's you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz olduğunuzu doğrulayın"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Hold to delete account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı silmek için basılı tut"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Deletion starts 48 hours from now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme işlemi 48 saat sonra başlayacak."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Nothing is deleted on the account's computers or on this phone. They are signed out and keep their data."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesaba bağlı bilgisayarlarda ve bu telefonda oturum kapanır ama veriler silinmez."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "You're the only admin of an organization that has other members. Dissolve the organization or remove its other members first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka üyeleri de olan bir kuruluşun tek yöneticisisiniz. Önce kuruluşu kapatın veya diğer üyeleri çıkarın."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What stays: usage and billing records, for 13 months. Packages you published in the catalog stay, and nothing new can be published under your name."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım ve fatura kayıtları 13 ay saklanır. Katalogda yayımladığınız paketler kalır, ama adınıza yeni bir şey yayımlanamaz."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Delete your CortexKit account?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit hesabınız silinsin mi?"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This deletes your account and everything CortexKit keeps for it online: sign-ins, devices, notifications, GitHub connections, the computers CortexKit lends you for builds, and cloud backups."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabınız silinir. CortexKit hizmetinin hesabınız için çevrimiçi sakladığı her şey de silinir: oturumlar, cihazlar, bildirimler, GitHub bağlantıları, hizmetin derleme için size ödünç verdiği bilgisayarlar ve bulut yedekleri."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme, onayınızdan 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan veya size gelen e-postadan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir. Hesabınız silinince size e-posta göndeririz."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "We sent a code to %(address)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(address)@ adresine bir kod gönderdik."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Continue"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devam et"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This account has no email address, so we can't send a code. Sign in the way you always do."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesabın e-posta adresi yok, bu yüzden kod gönderemiyoruz. Her zamanki yönteminizle oturum açın."
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Silme, onayınızdan 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Experiments"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneyler"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Automatic"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Black"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siyah"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Butter"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tereyağı"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Coral"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mercan"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Cream"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Krem"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dawn"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şafak"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Grey"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gri"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lagoon"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lagün"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Lilac"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leylak"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lime"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limon yeşili"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Mint"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nane"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Night"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gece"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Peach"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şeftali"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pink"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pembe"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Plum"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mürdüm"
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sand"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kum"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Sky"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gökyüzü"
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sunrise"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün doğumu"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "Yellow"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sarı"
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its own license"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kendi lisansı"
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "Privacy policy"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terms"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koşullar"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Couldn't load the licenses."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisanslar okunamadı."
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso contains open-source software from these projects."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, şu projelerin açık kaynaklı yazılımlarını içerir."
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "Loading licenses"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisanslar okunuyor"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dark"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Koyu"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Haptics"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titreşim"
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Taps when you send, confirm or hold."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderirken, onaylarken veya basılı tutarken telefon hafifçe titrer."
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "The icon couldn’t be changed. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Simge değiştirilemedi. Yeniden deneyin."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Light"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "System"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem"
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "Open iOS Settings"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Ayarlarını aç"
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Opens the website"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Web sitesini açar"
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Scanning a computer's pairing code"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın eşleştirme kodunu taramak için"
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limited"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırlı"
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "Local network"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ağ"
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Finding paired computers on Wi-Fi"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirilmiş bilgisayarları Wi-Fi ağında bulmak için"
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "Microphone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon"
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice messages and calls"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesajlar ve aramalar için"
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "Not asked yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz izin istenmedi"
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Asks, approvals and replies while the app is closed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama kapalıyken gelen sorular, onay istekleri ve yanıtlar için"
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "Photos"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraflar"
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sending photos from your library"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf arşivinizden fotoğraf göndermek için"
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "Delivered quietly"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessizce iletiliyor"
+          }
         }
       }
     },
@@ -910,6 +1360,12 @@
             "state": "translated",
             "value": "Speech recognition"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma tanıma"
+          }
         }
       }
     },
@@ -921,6 +1377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turning voice messages into text on this phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesajları bu telefonda metne dönüştürmek için"
           }
         }
       }
@@ -946,6 +1408,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "İzin verilmeyen: %(count)lld"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "İzin verilmeyen: %(count)lld"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -957,6 +1437,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Personalization"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişiselleştirme"
           }
         }
       }
@@ -970,6 +1456,12 @@
             "state": "translated",
             "value": "Public domain"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamu malı"
+          }
         }
       }
     },
@@ -981,6 +1473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3D robots"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3B robotlar"
           }
         }
       }
@@ -994,6 +1492,12 @@
             "state": "translated",
             "value": "%(number)@ s"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ sn"
+          }
         }
       }
     },
@@ -1005,6 +1509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(number)@ seconds"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ saniye"
           }
         }
       }
@@ -1018,6 +1528,12 @@
             "state": "translated",
             "value": "Delete account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı sil"
+          }
         }
       }
     },
@@ -1029,6 +1545,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostics"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanılama"
           }
         }
       }
@@ -1042,6 +1564,12 @@
             "state": "translated",
             "value": "Licenses"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lisanslar"
+          }
         }
       }
     },
@@ -1053,6 +1581,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Look & Feel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm ve titreşim"
           }
         }
       }
@@ -1066,6 +1600,12 @@
             "state": "translated",
             "value": "Notifications"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler"
+          }
         }
       }
     },
@@ -1077,6 +1617,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your name, how technical you are, reply length and more"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adınız, teknik bilginiz, yanıt uzunluğu ve daha fazlası"
           }
         }
       }
@@ -1090,6 +1636,12 @@
             "state": "translated",
             "value": "Signed in"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum açık"
+          }
         }
       }
     },
@@ -1101,6 +1653,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Storage"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Depolama"
           }
         }
       }
@@ -1114,6 +1672,12 @@
             "state": "translated",
             "value": "Several licenses"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birden çok lisans"
+          }
         }
       }
     },
@@ -1125,6 +1689,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vault recovery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasayı kurtarma"
           }
         }
       }
@@ -1138,6 +1708,12 @@
             "state": "translated",
             "value": "Direct over the internet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet üzerinden doğrudan"
+          }
         }
       }
     },
@@ -1149,6 +1725,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Local network"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ağ"
           }
         }
       }
@@ -1162,6 +1744,12 @@
             "state": "translated",
             "value": "Through the relay"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktarma sunucusu üzerinden"
+          }
         }
       }
     },
@@ -1173,6 +1761,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Through the relay · local network didn't answer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktarma sunucusu üzerinden · yerel ağdan yanıt gelmedi"
           }
         }
       }

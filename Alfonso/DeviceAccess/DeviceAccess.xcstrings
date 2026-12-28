@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Hasn't confirmed this app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamayı henüz doğrulamadı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ isn't answering"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermiyor"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "The computer isn't answering"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt vermiyor"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ hasn't confirmed this app yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu uygulamayı henüz doğrulamadı"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "The computer hasn't confirmed this app yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu uygulamayı henüz doğrulamadı"
+          }
         }
       }
     },
@@ -70,6 +100,12 @@
             "state": "translated",
             "value": "%(computer)@ hasn't confirmed this app yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu uygulamayı henüz doğrulamadı."
+          }
         }
       }
     },
@@ -81,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer hasn't confirmed this app yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu uygulamayı henüz doğrulamadı."
           }
         }
       }
@@ -102,6 +144,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(count)lld computers haven't confirmed this app yet"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bilgisayar bu uygulamayı henüz doğrulamadı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bilgisayar bu uygulamayı henüz doğrulamadı"
                 }
               }
             }
@@ -140,6 +200,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@ doğrulayınca Fonsolarınız burada görünür."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayar"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayarlar"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -151,6 +239,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not checked since %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol: %(time)@"
           }
         }
       }
@@ -164,6 +258,12 @@
             "state": "translated",
             "value": "All on"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümü açık"
+          }
         }
       }
     },
@@ -176,6 +276,12 @@
             "state": "translated",
             "value": "To change what this phone may use, open Computers on the desktop app."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun neleri kullanabileceğini değiştirmek için masaüstü uygulamasında Bilgisayarlar sayfasını açın."
+          }
         }
       }
     },
@@ -187,6 +293,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not available: needs %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılamıyor: %(name)@ gerekiyor"
           }
         }
       }
@@ -212,6 +324,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kullanılamıyor: %(name)@ ve %(count)lld öğe daha gerekiyor"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Kullanılamıyor: %(name)@ ve %(count)lld öğe daha gerekiyor"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -223,6 +353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not available: %(name)@ isn't running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılamıyor: %(name)@ çalışmıyor"
           }
         }
       }
@@ -248,6 +384,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bölüm"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld bölüm"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -259,6 +413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not available"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılamıyor"
           }
         }
       }
@@ -272,6 +432,12 @@
             "state": "translated",
             "value": "Off"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
         }
       }
     },
@@ -283,6 +449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }
@@ -296,6 +468,12 @@
             "state": "translated",
             "value": "Only in the release version of the app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca uygulamanın genel kullanıma sunulan sürümünde"
+          }
         }
       }
     },
@@ -307,6 +485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Some on"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bazıları açık"
           }
         }
       }
@@ -320,6 +504,12 @@
             "state": "translated",
             "value": "What this phone may use"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun izinleri"
+          }
         }
       }
     },
@@ -331,6 +521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What this phone may use on %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun %(computer)@ bilgisayarındaki izinleri"
           }
         }
       }
@@ -344,6 +540,12 @@
             "state": "translated",
             "value": "What this phone may use on the computer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun bilgisayardaki izinleri"
+          }
         }
       }
     },
@@ -355,6 +557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "View only"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca görüntüleme"
           }
         }
       }

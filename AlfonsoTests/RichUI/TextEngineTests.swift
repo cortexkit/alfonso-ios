@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 extension EngineTests {
     @Suite("Rich text metrics through the engine")

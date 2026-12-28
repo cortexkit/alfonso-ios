@@ -3,6 +3,7 @@ import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// What happens to a signed permission between the sheet and the computer: when it goes out, what stops it, and what the page says. The page
 /// and the model are the real ones, and the computer notes every request.
@@ -352,7 +353,7 @@ struct PluginSavingTests {
 
     /// A sheet's own delegate still hears everything while the page asks.
     @Test func aSwipeIsAskedAboutAndTheSheetsOwnerStillHears() async throws {
-        let host = try PermissionSigningPageTests.Host(UIViewController())
+        let host = try PermissionSigningPageTestsHelpers.Host(UIViewController())
         defer { host.close() }
         let page = UIViewController(), sheet = UINavigationController(rootViewController: page), owner = Owner()
         sheet.presentationController?.delegate = owner

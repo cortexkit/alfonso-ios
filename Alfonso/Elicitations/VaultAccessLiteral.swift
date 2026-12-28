@@ -3,8 +3,6 @@ import Foundation
 /// A presentation-only spelling. The decoder and signer keep the original bytes.
 struct VaultAccessLiteral: Hashable {
     static let previewLimit = 120
-    static let isolate = "\u{2068}"
-    static let endIsolate = "\u{2069}"
 
     let value: String
     var monospaced = true

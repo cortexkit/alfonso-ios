@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Mixed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karışık"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plaza"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meydan"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Stage"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sahne"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yabani"
           }
         }
       }
@@ -70,6 +94,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld figür"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld figür"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -81,6 +123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The 3D stage couldn't start on this device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3B sahne bu cihazda başlatılamadı."
           }
         }
       }
@@ -94,6 +142,12 @@
             "state": "translated",
             "value": "%(count)lld fps cap"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en fazla %(count)lld fps"
+          }
         }
       }
     },
@@ -105,6 +159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)lld fps cap (%(reasons)@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "en fazla %(count)lld fps (%(reasons)@)"
           }
         }
       }
@@ -118,6 +178,12 @@
             "state": "translated",
             "value": "heat"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ısınma"
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Low Power"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşük Güç Modu"
           }
         }
       }
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "No Fonsos loaded yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso listesi henüz okunmadı."
+          }
         }
       }
     },
@@ -153,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test robots: no Fonsos have robot creatures yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deneme robotları: henüz hiçbir Fonsonun robot figürü yok."
           }
         }
       }
@@ -166,6 +250,12 @@
             "state": "translated",
             "value": "CPU %(cpu)@ · GPU %(gpu)@\nDropped %(dropped)@ · GPU memory %(memory)@\n%(limit)@ · %(creatures)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CPU %(cpu)@ · GPU %(gpu)@\nAtlanan kare %(dropped)@ · GPU belleği %(memory)@\n%(limit)@ · %(creatures)@"
+          }
         }
       }
     },
@@ -177,6 +267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
           }
         }
       }
@@ -190,6 +286,12 @@
             "state": "translated",
             "value": "Paused (heat)"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı (ısınma)"
+          }
         }
       }
     },
@@ -201,6 +303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soru"
           }
         }
       }
@@ -214,6 +322,12 @@
             "state": "translated",
             "value": "Blocked"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerleyemiyor"
+          }
         }
       }
     },
@@ -225,6 +339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
           }
         }
       }
@@ -238,6 +358,12 @@
             "state": "translated",
             "value": "Hello"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merhaba"
+          }
         }
       }
     },
@@ -249,6 +375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Poke"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dürt"
           }
         }
       }
@@ -274,6 +406,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld robot"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld robot"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -285,6 +435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share stats"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstatistikleri paylaş"
           }
         }
       }
@@ -310,6 +466,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(creatures)@ · %(count)lld çizilemedi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(creatures)@ · %(count)lld çizilemedi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -321,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "3D robots"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3B robotlar"
           }
         }
       }

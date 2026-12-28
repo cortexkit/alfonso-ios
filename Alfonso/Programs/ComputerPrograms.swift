@@ -38,7 +38,7 @@ final class ComputerPrograms {
     /// Why a press on Install started nothing, as far as the phone knows.
     enum Trouble: Equatable {
         /// The computer refused, by its code and its own words.
-        case refused(code: String, message: String?)
+        case refused(code: String, message: String?, causes: FedJSONValue? = nil)
         /// The person said no when they were asked to verify it's them, or nobody could be asked. That isn't a
         /// failure: the question stands as before.
         case notVerified
@@ -235,7 +235,7 @@ final class ComputerPrograms {
         case .stopped(let trouble):
             answers += 1
             troubles[program] = trouble
-            if case .refused(Self.forbiddenCode, _) = trouble { withdraw(startedReads) }
+            if case .refused(Self.forbiddenCode, _, _) = trouble { withdraw(startedReads) }
         case .lost(let isFinal):
             await settleLostAnswer(program, from: before, isFinal: isFinal)
         }
@@ -271,7 +271,7 @@ final class ComputerPrograms {
         case "operator_declined"?, "operator_presence_unavailable"?, "operator_confirmation_busy"?: return .stopped(.notVerified)
         // The computer still shows an earlier question, about this install or about others.
         case "busy"? where ["already_asking", "too_many_questions"].contains(error.managementRefusalReason ?? ""): return .stopped(.asksAlready)
-        case let code?: return .stopped(.refused(code: code, message: error.managementRefusalMessage))
+        case let code?: return .stopped(.refused(code: code, message: error.managementRefusalMessage, causes: error.managementRefusalCauses))
         }
     }
 
@@ -323,7 +323,7 @@ final class ComputerPrograms {
 extension ProgramRow {
     fileprivate var withoutReceivedBytes: ProgramRow {
         ProgramRow(program: program, state: state, canInstall: canInstall, signIns: signIns, version: version, source: source, label: label,
-                   reason: reason, failure: failure, connection: connection, isSwitchedOff: isSwitchedOff, downloadBytes: downloadBytes, receivedBytes: nil, totalBytes: totalBytes)
+                   reason: reason, causes: causes, failure: failure, connection: connection, isSwitchedOff: isSwitchedOff, downloadBytes: downloadBytes, receivedBytes: nil, totalBytes: totalBytes)
     }
 }
 
@@ -332,6 +332,12 @@ extension Error {
     fileprivate var managementRefusalReason: String? {
         guard case let .object(fields)? = managementDetail, case let .string(reason)? = fields["reason"] else { return nil }
         return reason
+    }
+
+    /// Why the computer refused, as causes beside its own words.
+    fileprivate var managementRefusalCauses: FedJSONValue? {
+        guard case let .object(fields)? = managementDetail else { return nil }
+        return fields["causes"]
     }
 
     /// The computer's own words for a refusal, for quiet type under the app's sentence.

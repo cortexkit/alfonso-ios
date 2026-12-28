@@ -2,7 +2,6 @@ import AvatarStage
 import Foundation
 import OSLog
 import QuartzCore
-import Synchronization
 
 final class AvatarStageStatsSession: Sendable {
     struct Frame {
@@ -58,7 +57,7 @@ final class AvatarStageStatsSession: Sendable {
     }
 
     private static let logger = Logger(subsystem: "io.cortexkit.alfonso", category: "AvatarStageStats")
-    private let buffer = Mutex(Buffer())
+    private let buffer = LockedValue(Buffer())
     private let openedAt: TimeInterval
     private let capacity: Int
     private let writeNotice: @Sendable (String) -> Void

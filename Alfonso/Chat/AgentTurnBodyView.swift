@@ -643,6 +643,13 @@ final class SelectableMarkdownTextView: QuoteTextView, UITextViewDelegate {
         return UIAction { _ in links.open(target, words: words, scope: scope, source: source) }
     }
 
+    /// Whether a tap at `point` belongs to a link, with a little room around its words.
+    func hasLink(at point: CGPoint) -> Bool {
+        guard let range = characterRange(at: point), firstRect(for: range).insetBy(dx: -8, dy: -4).contains(point) else { return false }
+        let index = offset(from: beginningOfDocument, to: range.start)
+        return index < textStorage.length && textStorage.attribute(.link, at: index, effectiveRange: nil) != nil
+    }
+
     func toolItemPrimaryAction(at range: NSRange) -> (() -> Void)? {
         guard range.location >= 0, range.location < textStorage.length,
               let id = textStorage.attribute(.toolOpenItem, at: range.location, effectiveRange: nil) as? String else { return nil }

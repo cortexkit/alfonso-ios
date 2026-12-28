@@ -10,7 +10,7 @@ That UIKit controller owns the composer and embeds `RoomTranscriptController`.
 `RoomsViewModel`
 (`Alfonso/Rooms/RoomsViewModel.swift`) drives both, and
 `Alfonso/Rooms/ManagementClient+Rooms.swift` holds the typed calls. The wire
-shapes live in `Alfonso/Rooms/RoomModels.swift`.
+shapes live in `Alfonso/Base/Rooms/RoomModels.swift`.
 
 ## The list and its counts
 

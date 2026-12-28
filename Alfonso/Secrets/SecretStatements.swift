@@ -624,14 +624,6 @@ struct SecretVaultMembers: Equatable, Sendable {
     /// computers, or nil for a computer whose key isn't known.
     let memberIDs: [String?]
 
-    /// The member id of the computer whose pinned static public key is
-    /// `computerID` (`PairedComputer.id`, the key in hex), or nil when that
-    /// isn't a whole 32-byte key.
-    static func memberID(computerID: String?) -> String? {
-        guard let computerID, let key = HexEncoding.decode(computerID), key.count == 32 else { return nil }
-        return "fed-computer:" + FedManagementClient.localDiscoveryFingerprint(key)
-    }
-
     /// The one paired computer named `memberID`, or nil when none is, or when
     /// more than one is and so the id can't say which.
     func computer(named memberID: String) -> Int? {

@@ -179,7 +179,7 @@ impl Ids {
     }
 
     /// `page` is the page after this turn. A check says for what it asks, and that stands on the page.
-    pub fn say(&mut self, action: &Action, page: Option<&Page>, app: &AppSays) -> Value {
+    pub fn say(&mut self, action: &Action, page: Option<&PageReading<'_>>, app: &AppSays) -> Value {
         macro_rules! action {
             ($tag:literal: $($field:ident),* $(,)?) => { object(&[($tag, &members!($($field),*))]) };
         }
@@ -213,9 +213,7 @@ impl Ids {
             }
             Action::Check(check) => {
                 let number = &name(&mut self.last, &mut self.checks, check.number);
-                let words = &app.with(|app| {
-                    approval_words::check(check, page.and_then(|page| page.what.as_deref()), app)
-                });
+                let words = &app.with(|app| approval_words::check(check, page, app));
                 action!("check": number, words)
             }
             Action::EndCheck(id) => {

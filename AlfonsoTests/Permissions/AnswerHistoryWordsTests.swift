@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// The history's words for who asked, what was answered, from where and when.
 struct AnswerHistoryWordsTests {

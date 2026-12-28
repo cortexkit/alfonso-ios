@@ -1,5 +1,4 @@
 #if DEBUG
-import Synchronization
 import UIKit
 
 /// Synthetic data shared by the Settings launch fixture and hosted layout tests.
@@ -11,13 +10,13 @@ final class SettingsDiagnosticsFixture {
     }
 
     final class Calls: Sendable {
-        private let storage = Mutex<[Action]>([])
+        private let storage = LockedValue<[Action]>([])
         var actions: [Action] { storage.withLock { $0 } }
         func record(_ action: Action) { storage.withLock { $0.append(action) } }
     }
 
     private final class Path: Sendable {
-        private let storage = Mutex(false)
+        private let storage = LockedValue(false)
         var isRelay: Bool { storage.withLock { $0 } }
         func useRelay() { storage.withLock { $0 = true } }
     }

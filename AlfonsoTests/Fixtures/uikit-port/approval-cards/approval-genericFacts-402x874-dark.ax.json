@@ -5,15 +5,15 @@
     ],
     "frame" : [
       [
-        61.99999999999999,
+        62.00000000000001,
         77.33333333333333
       ],
       [
-        77.33333333333331,
+        73.66666666666669,
         19.33333333333333
       ]
     ],
-    "label" : "PLEX asks",
+    "label" : "PINE asks",
     "readingOrder" : 0,
     "traits" : 64
   },
@@ -81,11 +81,11 @@
         224
       ],
       [
-        328,
+        324.3333333333333,
         36
       ]
     ],
-    "label" : "PLEX wants to copy your github.com login from a browser on this computer",
+    "label" : "PINE wants to copy your github.com login from a browser on this computer",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -153,11 +153,11 @@
         384
       ],
       [
-        144,
+        141,
         14.333333333333314
       ]
     ],
-    "label" : "WHAT PLEX WILL DO",
+    "label" : "What PINE will do",
     "readingOrder" : 8,
     "traits" : 64
   },

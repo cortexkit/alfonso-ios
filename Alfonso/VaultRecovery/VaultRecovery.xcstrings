@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıldı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This file doesn't open with your passkeys."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya geçiş anahtarlarınızla açılmıyor."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "This isn't a recovery file."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir kurtarma dosyası değil."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open a recovery file"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma dosyası aç"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Your recovery file holds your recovery key, not your vault. Open it here to see your 24 recovery words. If you lose every computer, you'll also need a vault backup."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma dosyanızda kasanız değil, kurtarma anahtarınız bulunur. 24 kurtarma kelimenizi görmek için dosyayı burada açın. Tüm bilgisayarlarınızı kaybederseniz bir kasa yedeğine de ihtiyacınız olur."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recovery key %(key)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma anahtarı: %(key)@"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "A screenshot now holds your recovery words. Delete it from Photos."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekran görüntüsü kurtarma kelimelerinizi içeriyor. Görüntüyü Fotoğraflar uygulamasından silin."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vault recovery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasayı kurtarma"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Hidden while the screen is recorded or shared."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma kelimeleri ekran kaydı veya paylaşımı sırasında görünmez."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "To restore your vault on a new computer, you need these words and a vault backup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kasanızı yeni bir bilgisayara geri yüklemek için bu kelimelere ve bir kasa yedeğine ihtiyacınız var."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Anyone with these words can open your vault. Don't take a screenshot."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kelimeleri bilen herkes kasanızı açabilir. Ekran görüntüsü almayın."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your recovery words"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurtarma kelimeleriniz"
           }
         }
       }

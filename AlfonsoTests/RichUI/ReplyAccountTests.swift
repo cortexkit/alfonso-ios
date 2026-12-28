@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// The library counts the work done for a chat and never gives any of it back.
 /// Once a chat's account is used up, the library refuses every further reply,
@@ -55,7 +56,7 @@ extension EngineTests {
             let stream = RichReplyStream()
             try await withoutDeadlines {
                 for (index, text) in Self.reply(components: 40).enumerated() {
-                    let display = ReplyStreamingTests.display(try ReplyPreparationTests.message(text))
+                    let display = ReplyStreamingTestsHelpers.display(try ReplyPreparationTestsHelpers.message(text))
                     await stream.prepare(display, width: Self.width)
                     let prepared = try #require(stream.prepared(for: display, width: Self.width), "component \(index + 1)")
                     #expect(!prepared.plainTextOnly)
@@ -67,12 +68,12 @@ extension EngineTests {
             let stream = RichReplyStream()
             let text = try #require(Self.reply(components: 1).last)
             try await withoutDeadlines {
-                let first = ReplyStreamingTests.display(try ReplyPreparationTests.message(text, id: "first"))
+                let first = ReplyStreamingTestsHelpers.display(try ReplyPreparationTestsHelpers.message(text, id: "first"))
                 await stream.prepare(first, width: Self.width)
                 try #require(stream.prepared(for: first, width: Self.width) != nil)
                 try await useUp(#require(stream.scopeForTesting))
 
-                let second = ReplyStreamingTests.display(try ReplyPreparationTests.message(text, id: "second"))
+                let second = ReplyStreamingTestsHelpers.display(try ReplyPreparationTestsHelpers.message(text, id: "second"))
                 await stream.prepare(second, width: Self.width)
                 let prepared = try #require(stream.prepared(for: second, width: Self.width))
                 #expect(!prepared.plainTextOnly)
@@ -83,12 +84,12 @@ extension EngineTests {
             let store = RichReplyStore()
             let text = try #require(Self.reply(components: 1).last)
             try await withoutDeadlines {
-                let first = try ReplyPreparationTests.message(text, id: "first")
+                let first = try ReplyPreparationTestsHelpers.message(text, id: "first")
                 _ = await store.prepare([.turn(first)], width: Self.width)
                 try #require(store.prepared(for: first, entryID: AlfonChatEntry.turn(first).id, width: Self.width) != nil)
                 try await useUp(#require(store.scope))
 
-                let second = try ReplyPreparationTests.message(text, id: "second")
+                let second = try ReplyPreparationTestsHelpers.message(text, id: "second")
                 let entry = AlfonChatEntry.turn(second)
                 _ = await store.prepare([entry], width: Self.width)
                 #expect(store.prepared(for: second, entryID: entry.id, width: Self.width) != nil)

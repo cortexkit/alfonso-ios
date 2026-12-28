@@ -65,6 +65,7 @@ mod causes;
 mod fonsos;
 mod links;
 mod notices;
+mod permission_words;
 mod records;
 mod review;
 mod say;

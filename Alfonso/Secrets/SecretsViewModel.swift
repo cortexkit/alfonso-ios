@@ -536,6 +536,6 @@ final class SecretsViewModel {
 
     /// `the computer` as the first words of a sentence.
     static func capitalized(_ computer: String) -> String {
-        computer.prefix(1).uppercased() + computer.dropFirst()
+        computer.asSentenceStart
     }
 }

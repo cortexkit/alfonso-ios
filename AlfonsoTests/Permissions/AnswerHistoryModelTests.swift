@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// What is asked of which computer, and what the list says about those that
 /// don't answer.

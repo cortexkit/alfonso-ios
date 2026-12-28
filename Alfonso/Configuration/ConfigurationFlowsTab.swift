@@ -241,7 +241,7 @@ extension ConfigurationViews {
     /// A Flows tab heading in the page's group style, with its count, that opens and closes what is under it.
     static func flowSectionHeader(_ title: String, count: String?, open: Bool, action: @escaping () -> Void) -> UIControl {
         let large = UITraitCollection.current.preferredContentSizeCategory.isAccessibilityCategory
-        let text = [large ? title : title.uppercased(), count].compactMap { $0 }.joined(separator: "  ")
+        let text = [large ? title : title.inCapitals, count].compactMap { $0 }.joined(separator: "  ")
         let heading = label(text, style: .caption1, weight: .semibold, color: PaperPalette.inkSoft)
         heading.setContentHuggingPriority(.defaultLow, for: .horizontal)
         let line = stack([heading, foldChevron(open: open, large: large)], axis: .horizontal, gap: 8)

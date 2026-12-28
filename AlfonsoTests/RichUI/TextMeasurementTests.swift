@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 enum TextSamples {
     static let widths: [CGFloat] = [320, 375, 393, 430, 744, 1024]

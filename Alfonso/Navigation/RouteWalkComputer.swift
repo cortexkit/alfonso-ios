@@ -3,7 +3,6 @@ import Foundation
 import Network
 import Security
 import SubcFed
-import Synchronization
 
 /// A paired computer whose byte transport stays in the app process. The live
 /// management client still selects modules, checks their catalogue and decodes replies.
@@ -46,7 +45,7 @@ enum RouteWalkComputer {
     }
 
     private final class MemoryKeys: SecretKeychain {
-        private let values = Mutex<[String: Data]>([:])
+        private let values = LockedValue<[String: Data]>([:])
 
         func read(service: String, account: String) throws(SecretFault) -> Data? {
             values.withLock { $0[service + "/" + account] }
@@ -223,7 +222,7 @@ enum RouteWalkComputer {
             case .usageGet:
                 return Data(#"[{"provider":"codex","account":"reports@example.com","usage":{"primary":{"usedPercent":37.5,"windowKind":"five_hour"}}}]"#.utf8)
             case .secretHome:
-                let member = SecretVaultMembers.memberID(computerID: RouteWalkComputer.key)
+                let member = ComputerFingerprint.vaultMember(computerID: RouteWalkComputer.key)
                 return try JSONSerialization.data(withJSONObject: ["home": true, "home_member_id": member as Any])
             case .secretPhoneKeysRegister:
                 return Data(#"{"status":"stored"}"#.utf8)

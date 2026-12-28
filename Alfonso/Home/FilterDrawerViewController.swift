@@ -189,7 +189,7 @@ private extension FilterDrawerViewController {
 
     func sectionCard(_ section: FilterDrawerPresentation.Section, width: CGFloat) -> MenuBox {
         let inside = width - 32
-        let heading = MenuBox.section(section.axis.title.uppercased(), width: inside, header: true)
+        let heading = MenuBox.section(section.axis.title.inCapitals, width: inside, header: true)
         let actionFont = Layout.rounded(13, .semibold)
         let header: MenuBox
         if section.selectedCount > 0 {

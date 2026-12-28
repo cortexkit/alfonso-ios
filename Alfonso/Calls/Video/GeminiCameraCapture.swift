@@ -1,7 +1,6 @@
 import AVFoundation
 import CoreImage
 import Foundation
-import Synchronization
 import UIKit
 import WebRTC
 
@@ -154,7 +153,7 @@ final class CallFramePacer: Sendable {
     }
 
     private let now: @Sendable () -> ContinuousClock.Instant
-    private let state = Mutex(State())
+    private let state = LockedValue(State())
 
     init(now: @escaping @Sendable () -> ContinuousClock.Instant = { ContinuousClock.now }) {
         self.now = now
@@ -185,7 +184,7 @@ final class CallFramePacer: Sendable {
 /// Every stop, switch or new start moves it on, so a frame or callback from
 /// before is recognised and dropped.
 final class CallCaptureGeneration: Sendable {
-    private let value = Mutex<UInt64>(0)
+    private let value = LockedValue<UInt64>(0)
 
     func advance() -> UInt64 {
         value.withLock {
@@ -732,7 +731,7 @@ final class WebRTCCallCamera: CallCameraDevice {
 /// current capture's path. WebRTC holds its delegate weakly, so the camera
 /// keeps this object alive.
 final class CallCameraFrameRelay: NSObject, RTCVideoCapturerDelegate, Sendable {
-    private let handler = Mutex<(@Sendable (RTCVideoFrame) -> Void)?>(nil)
+    private let handler = LockedValue<(@Sendable (RTCVideoFrame) -> Void)?>(nil)
 
     func setHandler(_ handler: (@Sendable (RTCVideoFrame) -> Void)?) {
         self.handler.withLock { $0 = handler }

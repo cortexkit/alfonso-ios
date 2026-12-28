@@ -12,6 +12,7 @@ enum SettingsNavigationTesting {
 
 @MainActor
 final class SettingsPage: SettingsPermissionsReaderPage {
+    override var reusesTextMeasurements: Bool { true }
     static let privacyPolicy = URL(string: "https://cortexkit.io/privacy")!
     static let terms = URL(string: "https://cortexkit.io/terms")!
 
@@ -165,11 +166,12 @@ final class SettingsPage: SettingsPermissionsReaderPage {
 
     private func observeDeletion() {
         guard let accountDeletion else { return }
+        let again: @MainActor @Sendable () -> Void = { [weak self] in self?.observeDeletion() }
         withObservationTracking {
             _ = accountDeletion.presentation
             refresh()
-        } onChange: { [weak self] in
-            Task { @MainActor in self?.observeDeletion() }
+        } onChange: {
+            Task { @MainActor in again() }
         }
     }
 

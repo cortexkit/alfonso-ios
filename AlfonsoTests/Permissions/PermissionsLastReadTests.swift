@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// A module that is off: Approvals serves the permissions it read last and
 /// accepts their removal now. Replayed from its own recorded answers.

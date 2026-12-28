@@ -305,8 +305,8 @@ enum PermissionRuleRemovalCopy {
     static let unverifiable = String(localized: .Permissions.permRuleUnverifiable)
     static let changed = String(localized: .Permissions.permRuleChanged)
 
-    static func title(for grant: PermissionGrant) -> String {
-        grant.effect == "deny" ? String(localized: .Permissions.permRefusalRemoveTitle) : String(localized: .Permissions.permRevokeTitle(permission: grant.subjectLabel))
+    static func title(for grant: PermissionGrant, subject: String? = nil) -> String {
+        grant.effect == "deny" ? String(localized: .Permissions.permRefusalRemoveTitle) : String(localized: .Permissions.permRevokeTitle(permission: subject ?? grant.subjectLabel))
     }
 
     static func message(for grant: PermissionGrant, computerName: String) -> String {

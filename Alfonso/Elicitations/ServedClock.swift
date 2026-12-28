@@ -1,5 +1,5 @@
 import Foundation
-import Synchronization
+import Observation
 
 /// The time on one paired computer, as far as this phone knows it.
 ///
@@ -16,7 +16,10 @@ import Synchronization
 ///
 /// Holds the time in memory only. Safe to use from any thread, because replies
 /// are read away from the main actor.
-final class ServedClock: Sendable {
+///
+/// Observable, because a permission that begins with the yes is signed with this
+/// time: when a reply moves it, the open request's page has to hear of it.
+final class ServedClock: Sendable, Observable {
     typealias Moment = ContinuousClock.Instant
 
     private struct Reading {
@@ -24,8 +27,9 @@ final class ServedClock: Sendable {
         let moment: Moment
     }
 
-    private let reading = Mutex<Reading?>(nil)
+    private let reading = LockedValue<Reading?>(nil)
     private let steadyNow: @Sendable () -> Moment
+    private let observers = ObservationRegistrar()
 
     init(steadyNow: @escaping @Sendable () -> Moment = { ContinuousClock.now }) {
         self.steadyNow = steadyNow
@@ -42,18 +46,25 @@ final class ServedClock: Sendable {
     /// reply came first.
     func set(from cards: [Any], at moment: Moment) {
         guard let served = cards.compactMap(Self.servedAtMs).max() else { return }
-        reading.withLock { current in
-            if let current, moment < current.moment { return }
-            current = Reading(servedAtMs: served, moment: moment)
+        observers.withMutation(of: self, keyPath: \.latest) {
+            reading.withLock { current in
+                if let current, moment < current.moment { return }
+                current = Reading(servedAtMs: served, moment: moment)
+            }
         }
     }
 
     /// The computer's time now in milliseconds since 1970, or nil while no
     /// card from it has carried its time, as from an older Approvals.
     func nowMillis() -> Int64? {
-        guard let reading = reading.withLock({ $0 }) else { return nil }
+        guard let reading = latest else { return nil }
         let passed = (steadyNow() - reading.moment).components
         return reading.servedAtMs + passed.seconds * 1_000 + passed.attoseconds / 1_000_000_000_000_000
+    }
+
+    private var latest: Reading? {
+        observers.access(self, keyPath: \.latest)
+        return reading.withLock { $0 }
     }
 
     /// A time that isn't a positive whole number counts as missing, and the

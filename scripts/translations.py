@@ -3,6 +3,7 @@
 
   translations.py export <folder>              writes <folder>/en/iphone-<area>.json, one for each string catalog
   translations.py import <folder> <language>   puts the translations of a language into the catalogs
+  translations.py return <folder> <language>   gives the folder what only the catalogs have, such as a translation corrected here
 
 The folder is shared with the Android app. A file has {key: {"en": text, "note": what it is and where}}, and a translation has
 {key: {"en": the English that was translated, "is": text}}. A text is a string, or {"one": …, "other": …} where a number decides, and a
@@ -97,14 +98,31 @@ def translation(key, item, text, language):
                                      "variations": {"plural": {form: words.unit(middle.replace("%", "%%")) for form, middle in middles.items()}}}}}
 
 
+def handed(key, item, language):
+    """The way back from `translation`: the text as a translator would have written it, or None."""
+    entry = item["localizations"].get(language)
+    if entry is None:
+        return None
+    if "substitutions" in entry:
+        name, marker, _ = words.hidden_plural(key, item["localizations"]["en"])
+        forms = entry["substitutions"][name]["variations"]["plural"]
+        return {form: readable(entry["stringUnit"]["value"].replace(marker, unit["stringUnit"]["value"])) for form, unit in forms.items()}
+    if "variations" in entry:
+        return {form: readable(unit["stringUnit"]["value"]) for form, unit in entry["variations"]["plural"].items()}
+    return readable(entry["stringUnit"]["value"])
+
+
 def catalogs():
     """The catalogs of the pages, and those of the texts that iOS itself shows."""
     return words.catalog_files() + [path for name in words.INFO_PLISTS.values() if (path := words.ROOT / name).exists()]
 
 
 def area(path):
-    # Both of the InfoPlist catalogs have the same file name.
-    return "iphone-" + (path.stem if path.stem != "InfoPlist" else ("system" if path.parent.name == "Resources" else "system-share")).lower()
+    # Both of the InfoPlist catalogs have the same file name, and a catalog in Alfonso/Base can have that of one in Alfonso.
+    if path.stem == "InfoPlist":
+        return "iphone-system" if path.parent.name == "Resources" else "iphone-system-share"
+    has_twin = sum(other.stem == path.stem for other in words.catalog_files()) > 1
+    return "iphone-" + path.stem.lower() + ("-base" if has_twin and "Base" in path.relative_to(words.ROOT).parts else "")
 
 
 def read_all(folder, language):
@@ -160,11 +178,32 @@ def take(folder, language):
     return bool(problems)
 
 
+def give_back(folder, language):
+    memory, sources = read_all(folder, language), read_all(folder, "en")
+    given = {}
+    for path in catalogs():
+        for key, item in words.load(path)["strings"].items():
+            source, text = english(key, item), handed(key, item, language)
+            if text is None or any(entry.get("en") == source and entry.get("is") for _, entry in memory.get(key, [])):
+                continue
+            # A translation stands in the file that its English is in.
+            name = next((name for name, entry in sources.get(key, []) if entry["en"] == source), None)
+            if name:
+                given.setdefault(name, {})[key] = {"en": source, "is": text}
+    for name, texts in given.items():
+        target = folder / language / f"{name}.json"
+        held = words.load(target) if target.exists() else {}
+        words.save(target, dict(sorted({**held, **texts}.items())))
+    print(f"{language}: {sum(map(len, given.values()))} given back")
+
+
 def main(arguments):
     if len(arguments) == 2 and arguments[0] == "export":
         return export(Path(arguments[1]))
     if len(arguments) == 3 and arguments[0] == "import" and arguments[2] in LANGUAGES:
         return take(Path(arguments[1]), arguments[2])
+    if len(arguments) == 3 and arguments[0] == "return" and arguments[2] in LANGUAGES:
+        return give_back(Path(arguments[1]), arguments[2])
     print(__doc__, file=sys.stderr)
     return 2
 

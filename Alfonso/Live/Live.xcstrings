@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Answered elsewhere"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir cihazda cevaplandı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This ask was answered elsewhere."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru başka bir cihazda cevaplandı."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "This ask proceeded without an answer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso bu soruya cevap almadan devam etti."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This ask was withdrawn."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru geri çekildi."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "New follow-up on an ask."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soruyla ilgili yeni açıklama var."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "An ask is no longer open."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soru artık açık değil."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "An ask proceeded without an answer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso, sorusuna cevap almadan devam etti."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New ask waiting."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınızı bekleyen yeni bir soru var."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "An ask was withdrawn."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir soru geri çekildi."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your unsent note was kept."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göndermediğiniz notu sakladık."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "New follow-up"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni açıklama"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni soru"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "No longer open"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık açık değil"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Went ahead without an answer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevap almadan devam etti"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Withdrawn"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri çekildi"
+          }
         }
       }
     },
@@ -190,6 +280,12 @@
             "state": "translated",
             "value": "This ask is no longer open."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru artık açık değil."
+          }
         }
       }
     },
@@ -201,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismiss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }

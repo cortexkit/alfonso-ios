@@ -10,10 +10,11 @@ final class AgentBoardCell: AgentPageCell<AgentBoardRow.Action> {
             showNote(note, before: row.before, width: row.width, height: row.bodyHeight, open: openNote)
             return
         }
-        let hint: String?
-        if case let .lane(_, opens)? = row.action {
-            hint = opens ? String(localized: .Home.boardLaneOpens) : String(localized: .Home.boardLaneFolds)
-        } else { hint = nil }
+        let hint: String? = switch row.action {
+        case .lane(_, let opens): opens ? String(localized: .Home.boardLaneOpens) : String(localized: .Home.boardLaneFolds)
+        case .item(_, let opens): opens ? String(localized: .Home.boardNoteOpens) : String(localized: .Home.boardNoteFolds)
+        default: nil
+        }
         draw(width: row.width, height: row.bodyHeight, before: row.before, pieces: row.pieces,
              card: row.card, radius: row.radius, tabs: row.id == .tabs, action: row.action,
              accessibility: row.accessibility, hint: hint, tint: tint, scope: scope, face: face,
@@ -151,7 +152,7 @@ class AgentPageCell<Action: Equatable>: UICollectionViewCell {
         if let action {
             rowAction.frame = canvas.bounds
             rowAction.press = { perform(action) }
-            rowAction.accessibilityLabel = accessibility ?? pieces.compactMap { piece in
+            rowAction.accessibilityLabel = accessibility ?? pieces.filter { !$0.isDecorative }.compactMap { piece in
                 if case let .text(text, _, _, _, _, _) = piece.content { return text }
                 if case let .label(text, _, _, _, _, _) = piece.content { return text }
                 if case let .prose(prose) = piece.content { return prose.string }
@@ -165,6 +166,13 @@ class AgentPageCell<Action: Equatable>: UICollectionViewCell {
             for (_, view) in parts where view.isUserInteractionEnabled { canvas.bringSubviewToFront(view) }
         }
         rowAction.accessibilityHint = hint
+        for case let (_, text as SelectableMarkdownTextView) in parts {
+            let taps = text.gestureRecognizers?.lazy.compactMap { $0 as? TapBesideLinks }.first
+            guard let action else { taps.map(text.removeGestureRecognizer); continue }
+            let recognizer = taps ?? TapBesideLinks()
+            if taps == nil { text.addGestureRecognizer(recognizer) }
+            recognizer.press = { perform(action) }
+        }
         for (index, piece) in pieces.enumerated() {
             let view = parts[index].1
             if !(view is CreatureAnchor) { view.alpha = 1 }
@@ -187,7 +195,7 @@ class AgentPageCell<Action: Equatable>: UICollectionViewCell {
 
     private func updateRowAccessibility() {
         guard rowAction.superview != nil else { return }
-        rowAction.accessibilityLabel = parts.compactMap { (_, view) in
+        rowAction.accessibilityLabel = parts.filter { !$0.0.isDecorative }.compactMap { (_, view) in
             if let mark = view as? AgentPageShellMark { return mark.mark?.text }
             return (view as? UILabel)?.text ?? (view as? SelectableMarkdownTextView)?.text
         }.joined(separator: ", ")
@@ -516,6 +524,26 @@ private final class BoardRowButton: UIButton {
     required init?(coder: NSCoder) { fatalError("not used") }
 
     @objc private func tapped() { press?() }
+}
+
+/// A text with links lies above its row's button, so that a link can be tapped. This gives the row every tap that isn't on a link.
+private final class TapBesideLinks: UITapGestureRecognizer, UIGestureRecognizerDelegate {
+    var press: (() -> Void)?
+
+    init() {
+        super.init(target: nil, action: nil)
+        addTarget(self, action: #selector(tapped))
+        delegate = self
+    }
+
+    @objc private func tapped() { press?() }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+        guard let text = view as? SelectableMarkdownTextView else { return false }
+        return !text.hasLink(at: touch.location(in: text))
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool { true }
 }
 
 private final class BoardRowFill: UIView {}

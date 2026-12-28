@@ -35,7 +35,7 @@ final class AgentBoardPreparation {
 
 extension AgentPageSource {
     func boardInput(width: CGFloat, category: UIContentSizeCategory, defaults: UserDefaults,
-                    later: Bool = false, finished: Set<String> = [], allNotes: Bool = false,
+                    later: Bool = false, finished: Set<String> = [], openItems: Set<AgentBoardRow.ID> = [], allNotes: Bool = false,
                     artifactProblem: String? = nil, agentName: (String) -> String? = { _ in nil }) -> AgentBoardInput {
         let snapshot = board?.board
         // Copy only the names this board needs; the background worker never
@@ -65,7 +65,7 @@ extension AgentPageSource {
             needsYou: needsYou, tint: tint, holder: holderName,
             computer: linkScope.computerName ?? computerName, linkScopeID: ObjectIdentifier(linkScope),
             reach: reach, lanes: laneOverrides,
-            later: later, finished: finished, allNotes: allNotes,
+            later: later, finished: finished, openItems: openItems, allNotes: allNotes,
             chosenTab: defaults.string(forKey: AgentPageTab.storageKey).flatMap(AgentPageTab.init(rawValue:)) ?? .board,
             artifactPhase: artifacts.phase, newReplies: artifacts.newReplies, recent: artifacts.recent,
             artifactCount: artifacts.phase == .read && !artifacts.rows.isEmpty ? artifacts.count.label : "",
@@ -101,6 +101,7 @@ final class AgentBoardPageController: UIViewController, HomeBoardPage, UICollect
     private var rows: [AgentBoardRow.ID: AgentBoardRow] = [:]
     private var later = false
     private var finished: Set<String> = []
+    private var openItems: Set<AgentBoardRow.ID> = []
     private var allNotes = false
     private var artifactProblem: String?
     private var lastWidth: CGFloat = 0
@@ -277,7 +278,7 @@ final class AgentBoardPageController: UIViewController, HomeBoardPage, UICollect
         guard isViewLoaded, width > 1 else { return }
         let (next, creature) = withObservationTracking {
             let rows = source.boardInput(width: width, category: traitCollection.preferredContentSizeCategory,
-                                         defaults: defaults, later: later, finished: finished, allNotes: allNotes,
+                                         defaults: defaults, later: later, finished: finished, openItems: openItems, allNotes: allNotes,
                                          artifactProblem: artifactProblem, agentName: agentName)
             return (rows, source.boardCreature)
         } onChange: { [weak self] in
@@ -400,6 +401,9 @@ final class AgentBoardPageController: UIViewController, HomeBoardPage, UICollect
         case .lane(let id, let open):
             animatesNextUpdate = true
             source.laneOverrides[id] = open
+        case .item(let id, let open):
+            animatesNextUpdate = true
+            if open { openItems.insert(id) } else { openItems.remove(id) }
         case .later:
             animatesNextUpdate = true
             later.toggle()

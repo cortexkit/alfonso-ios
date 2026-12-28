@@ -80,11 +80,15 @@ struct PermissionGrant: Codable, Equatable, Sendable, Identifiable {
     /// Validated sending or reply-only account details, never encoded to disk.
     var emailScope: PermissionEmailScope? = nil
 
+    /// The labels and matching `words` sent by the provider, with their original JSON keys, for display only.
+    var displayRecord: Data? = nil
+
     private enum CodingKeys: String, CodingKey {
         case id, module, agentID, holderKind, holderAgentID, holderScopeRef, holderFlowID
         case subjectLabel, scope, scopeLabel, group, grantedAtMs, expiresAtMs, cardRef, methods
         case holderModuleID, holderName, holderLabel, holderProjectRoot, holderWorkers, effect, source, grantedAtBound
         case endsWithHolder, revokePending, keptRemoval, fleetIdentity, hold, shared, line, problem, removalNote
+        case displayRecord
     }
 
     var grantsAccess: Bool { !keptRemoval.isKept && effect == nil }
@@ -329,15 +333,6 @@ extension ManagementClient {
         return try PermissionsReplyParser.listReply(from: data, sinceVersion: sinceVersion)
     }
 
-    /// Asks the module that holds a grant to revoke it.
-    ///
-    /// Whole-request refusals (`permissions_unavailable`,
-    /// `permissions_operator_required`) arrive as thrown errors carrying their
-    /// code, not as outcomes.
-    func revokePermission(module: String, id: String) async throws -> PermissionRevokeOutcome {
-        try await sendPermissionRevoke(module: module, id: id).result.get()
-    }
-
     /// Sends one tracked `permissions.revoke` with exactly `{module, id}`, the id passed through as given, or in the form for a permission
     /// that counts on several computers if `scope` says how far it reaches.
     /// The answer is parsed by `PermissionsReplyParser.revokeOutcome`; an error and an unreadable reply keep
@@ -456,6 +451,13 @@ enum PermissionsReplyParser {
 
     static func grant(_ value: Any, in outerModule: String) -> PermissionGrant? {
         guard var raw = value as? [String: Any] else { return nil }
+        // Keep only what the words describe; the inventory does not need extra provider metadata on disk.
+        let displayRecord = raw["words"].flatMap { _ -> Data? in
+            let members = ["subject_label", "subjectLabel", "scope_label", "scopeLabel", "removal_note", "removalNote", "line", "problem", "words"]
+            let served = raw.filter { members.contains($0.key) }
+            guard let data = try? JSONSerialization.data(withJSONObject: served, options: .sortedKeys), data.count <= 1_048_576 else { return nil }
+            return data
+        }
         // Take out the closed subtree before normalizing the open grant row. A remaining alias makes the
         // email metadata ambiguous even if the exact wire key was also present.
         let rawEmailScope = raw.removeValue(forKey: "email_scope")
@@ -530,7 +532,8 @@ enum PermissionsReplyParser {
             problem: effect == nil ? ServiceNotice.read((row["problem"] as? [String: Any])?["text"], maximumLength: 2_000) : nil,
             removalNote: ServiceNotice.read(row["removalNote"], maximumLength: 200),
             emailScope: row["emailScope"] == nil
-                ? PermissionEmailScope(rawEmailScope, module: module, scope: scope, effect: effect) : nil)
+                ? PermissionEmailScope(rawEmailScope, module: module, scope: scope, effect: effect) : nil,
+            displayRecord: displayRecord)
     }
 
     /// Reject malformed rule metadata instead of silently treating the value as absent.

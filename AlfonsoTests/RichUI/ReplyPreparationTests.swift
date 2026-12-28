@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 extension EngineTests {
     /// Nested in the serialized engine suite because preparation measures
@@ -37,10 +38,10 @@ extension EngineTests {
         /// bold labels, and a closing paragraph. Shaped like the chat
         /// replies whose list items carry inline content directly.
         static let plainReport = """
-I recorded THALAMUS's full set on the paired simulator: 50 files with checksums. One of its two fixes holds, and one doesn't show yet:
+I recorded TAMARISK's full set on the paired simulator: 50 files with checksums. One of its two fixes holds, and one doesn't show yet:
 
 - **Live text works.** I sent a message to the Thalamus-hosted test head while a live watch was open. The watch carried the reply's reasoning and text as it was written, then a clean end, and stayed open until my recorder closed it.
-- **The message id isn't echoed yet.** The send's receipt returned the id the phone minted. But the stored message on the newest page doesn't carry it, and neither does the refresh notice. Without it, the phone can't match its sent bubble to the stored message on these heads. I've sent THALAMUS the exact message and fields so it can check.
+- **The message id isn't echoed yet.** The send's receipt returned the id the phone minted. But the stored message on the newest page doesn't carry it, and neither does the refresh notice. Without it, the phone can't match its sent bubble to the stored message on these heads. I've sent TAMARISK the exact message and fields so it can check.
 
 Claims and session details answered as expected. The switch build still needs that echo before it relies on Thalamus for these heads.
 """
@@ -204,7 +205,7 @@ Clearing the caches is safe.
         /// A measuring error in the engine path falls back to Markdown for
         /// that turn, and the shared engine keeps its fixed metrics after.
         @Test func measureErrorFallsBackToMarkdown() async throws {
-            let entry = try Self.entry()
+            let entry = try ReplyPreparationTestsHelpers.entry()
             let engine = OccipitalEngine.shared
             await engine.setMetricsProvider { NaNMetrics() }
             let store = RichReplyStore()
@@ -227,7 +228,7 @@ Clearing the caches is safe.
         /// preparing again after the workers recover does not revive it.
         @Test func budgetMissFallsBackAndStaysDown() async throws {
             let store = RichReplyStore()
-            let first = try Self.entry(id: "msg-rich-budget-1")
+            let first = try ReplyPreparationTestsHelpers.entry(id: "msg-rich-budget-1")
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([first], width: 393)
             }
@@ -242,7 +243,7 @@ Clearing the caches is safe.
                 try await Task.sleep(for: .milliseconds(5))
             }
             #expect(occupancy.snapshot() == 2)
-            let late = try Self.entry(id: "msg-rich-budget-2")
+            let late = try ReplyPreparationTestsHelpers.entry(id: "msg-rich-budget-2")
             _ = await store.prepare([late], width: 393)
             _ = await one.value
             _ = await two.value
@@ -290,8 +291,8 @@ Clearing the caches is safe.
         /// height.
         @Test func heightIsPreparedBeforeTheSnapshotApplies() async throws {
             let width: CGFloat = 393
-            let (controller, collection, layout) = Self.controller(width: width)
-            let entry = try Self.entry()
+            let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await controller.richReplies.prepare([entry], width: width)
             }
@@ -312,8 +313,8 @@ Clearing the caches is safe.
         /// and its height comes from that preparation: the one its row draws.
         @Test func aBubbledReplyIsMeasuredFromThePreparationItDraws() async throws {
             let width: CGFloat = 402
-            let (controller, _, _) = Self.controller(width: width)
-            guard case .turn(var message) = try Self.entry() else { Issue.record("expected a turn"); return }
+            let (controller, _, _) = ReplyPreparationTestsHelpers.controller(width: width)
+            guard case .turn(var message) = try ReplyPreparationTestsHelpers.entry() else { Issue.record("expected a turn"); return }
             message.drawsReplyBubble = true
             let entry = AlfonChatEntry.turn(message)
             try await ComponentSamples.withRichMetrics {
@@ -333,8 +334,8 @@ Clearing the caches is safe.
         /// ran past the bubble's bottom.
         @Test func aTurnThatStaysMarkdownIgnoresAnotherWidthsPreparation() async throws {
             let width: CGFloat = 402
-            let (controller, _, _) = Self.controller(width: width)
-            let stamped = try Self.entry()
+            let (controller, _, _) = ReplyPreparationTestsHelpers.controller(width: width)
+            let stamped = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await controller.richReplies.prepare([stamped], width: width)
             }
@@ -356,12 +357,12 @@ Clearing the caches is safe.
         /// answering an ask and moving to another agent).
         @Test func aSettledReplyWhoseRowIsGoneIsNotReconfigured() async throws {
             let width: CGFloat = 393
-            let (controller, collection, _) = Self.controller(width: width)
-            let gone = try Self.entry()
+            let (controller, collection, _) = ReplyPreparationTestsHelpers.controller(width: width)
+            let gone = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await controller.richReplies.prepare([gone], width: width)
             }
-            let remaining = try Self.entry("Another reply.", id: "msg-rich-2")
+            let remaining = try ReplyPreparationTestsHelpers.entry("Another reply.", id: "msg-rich-2")
             controller.update(
                 entries: [remaining], version: Self.version(),
                 topInset: 0, bottomInset: 0,
@@ -373,8 +374,8 @@ Clearing the caches is safe.
         /// the same snapshot again changes nothing.
         @Test func laidOutHeightEqualsTheCommittedOne() async throws {
             let width: CGFloat = 393
-            let (controller, collection, layout) = Self.controller(width: width)
-            let entry = try Self.entry()
+            let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await controller.richReplies.prepare([entry], width: width)
             }
@@ -408,12 +409,12 @@ Clearing the caches is safe.
         /// the key names the catalog the row was measured under.
         @Test func cacheKeyCarriesTheCatalogKeyAndTheWidth() async throws {
             let store = RichReplyStore()
-            let entry = try Self.entry()
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([entry], width: 393)
                 _ = await store.prepare([entry], width: 320)
             }
-            let digest = try Self.digest()
+            let digest = try ReplyPreparationTestsHelpers.digest()
             let wide = try #require(store.prepared(
                 for: Self.firstTurn(entry), entryID: entry.id, width: 393))
             let narrow = try #require(store.prepared(
@@ -443,7 +444,7 @@ Clearing the caches is safe.
         @Test func realWorldProsePreparesAsRich() async throws {
             for (index, text) in [Self.plainReport, Self.taggedReport].enumerated() {
                 let store = RichReplyStore()
-                let entry = try Self.entry(text, id: "msg-rich-real-\(index)")
+                let entry = try ReplyPreparationTestsHelpers.entry(text, id: "msg-rich-real-\(index)")
                 try await ComponentSamples.withRichMetrics {
                     _ = await store.prepare([entry], width: 393)
                 }
@@ -466,7 +467,7 @@ Clearing the caches is safe.
         @Test func corpusOfOrdinaryMarkdownPreparesAsRich() async throws {
             for (name, text) in Self.corpus {
                 let store = RichReplyStore()
-                let entry = try Self.entry(text, id: "msg-rich-corpus-" + name)
+                let entry = try ReplyPreparationTestsHelpers.entry(text, id: "msg-rich-corpus-" + name)
                 try await ComponentSamples.withRichMetrics {
                     _ = await store.prepare([entry], width: 393)
                 }
@@ -480,10 +481,10 @@ Clearing the caches is safe.
         /// without the computer, it draws them with their components at once:
         /// Markdown first would have another height, and the chat would jump.
         @Test func aReopenedChatDrawsItsRichRepliesAtOnce() async throws {
-            let digest = try Self.digest()
+            let digest = try ReplyPreparationTestsHelpers.digest()
             let conversation: [ChatListSample] = [
                 .person("What did the nightly run find?", message: 1),
-                .passage(Self.source, message: 2, richUi: ["dialect": "1.0", "catalogDigest": digest]),
+                .passage(ReplyPreparationTestsHelpers.source, message: 2, richUi: ["dialect": "1.0", "catalogDigest": digest]),
                 .chat(isWorking: false),
             ]
             let copies = ChatListCopies.scratch
@@ -533,7 +534,7 @@ Clearing the caches is safe.
         /// while the first preparation is still running.
         @Test func concurrentPreparesShareOneEnginePreparation() async throws {
             let store = RichReplyStore()
-            let entry = try Self.entry(Self.source, id: "msg-rich-shared")
+            let entry = try ReplyPreparationTestsHelpers.entry(ReplyPreparationTestsHelpers.source, id: "msg-rich-shared")
             try await ComponentSamples.withRichMetrics {
                 async let first = store.prepare([entry], width: 393)
                 async let second = store.prepare([entry], width: 393)
@@ -556,7 +557,7 @@ Clearing the caches is safe.
             RichReplyTripwire.onTrip = { trips.append($0) }
             defer { RichReplyTripwire.onTrip = nil }
             let width: CGFloat = 393
-            let (controller, collection, layout) = Self.controller(width: width)
+            let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
             guard let scene = await UIApplication.shared.connectedScenes.first as? UIWindowScene else {
                 Issue.record("no window scene to mount in")
                 return
@@ -573,7 +574,7 @@ Clearing the caches is safe.
             var entries: [AlfonChatEntry] = []
             for index in 0..<4 {
                 entries.append(plain(tall, id: "msg-plain-tall-\(index)", at: 1_790_000_000_000 + Int64(index)))
-                entries.append(try Self.entry(Self.source, id: "msg-rich-reuse-\(index)"))
+                entries.append(try ReplyPreparationTestsHelpers.entry(ReplyPreparationTestsHelpers.source, id: "msg-rich-reuse-\(index)"))
                 entries.append(plain("Short. \(index)", id: "msg-plain-short-\(index)", at: 1_790_000_100_000 + Int64(index)))
             }
             _ = await controller.richReplies.prepare(entries, width: width)
@@ -603,7 +604,7 @@ Clearing the caches is safe.
             defer { RichReplyTripwire.onTrip = nil }
             let width: CGFloat = 393
             let store = RichReplyStore()
-            let entry = try Self.entry()
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([entry], width: width)
             }
@@ -633,13 +634,13 @@ Clearing the caches is safe.
         }
 
         @Test func servedCurrentCatalogReplyDrawsAllFourComponentsAtTheMeasuredHeight() async throws {
-            let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-                .appendingPathComponent("Fixtures/phone-reader-head-rich-v3/01-newest-page.json")
+            let url = TestFolders.fixtures
+                .appendingPathComponent("phone-reader-head-rich-v3/01-newest-page.json")
             let object = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
             let result = try #require(object["result"] as? [String: Any])
             let page = AgentTranscriptDecoder.decode(result)
             let message = try #require(page.messages.first { $0.role == "assistant" })
-            #expect(message.richUi?.catalogDigest == (try Self.digest()))
+            #expect(message.richUi?.catalogDigest == (try ReplyPreparationTestsHelpers.digest()))
 
             let width: CGFloat = 402
             let entry = AlfonChatEntry.turn(message)
@@ -653,7 +654,7 @@ Clearing the caches is safe.
             let row = TranscriptRowView(frame: CGRect(x: 0, y: 0, width: width, height: measured))
             row.render(entry: entry, rich: prepared) { _ in }
             row.layoutIfNeeded()
-            let descendants = MentionRenderTests.descendants(row)
+            let descendants = MentionRenderTestsHelpers.descendants(row)
             let body = try #require(descendants.compactMap { $0 as? RichReplyBodyView }.first)
             let textViews = descendants.compactMap { $0 as? SelectableMarkdownTextView }
             let badgeLine = try #require(textViews.first { $0.textStorage.string.contains("The nightly backup finished.") })
@@ -683,8 +684,8 @@ Clearing the caches is safe.
         }
 
         @Test func servedUnknownCatalogReplyUsesMeasuredMarkdownAndCopiesItsWords() async throws {
-            let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-                .appendingPathComponent("Fixtures/phone-reader-head-rich-v4/01-newest-page.json")
+            let url = TestFolders.fixtures
+                .appendingPathComponent("phone-reader-head-rich-v4/01-newest-page.json")
             let object = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
             let result = try #require(object["result"] as? [String: Any])
             let rows = try #require(result["messages"] as? [[String: Any]])
@@ -692,12 +693,12 @@ Clearing the caches is safe.
             let message = try #require(AgentTranscriptDecoder.message(from: served))
             let stamp = try #require(message.richUi)
             #expect(stamp.catalogDigest == "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
-            #expect(stamp.catalogDigest != (try Self.digest()))
+            #expect(stamp.catalogDigest != (try ReplyPreparationTestsHelpers.digest()))
             #expect(message.text.contains("<Badge"))
 
             let width: CGFloat = 402
             let entry = AlfonChatEntry.turn(message)
-            let (controller, collection, layout) = Self.controller(width: width)
+            let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
             try await ComponentSamples.withRichMetrics {
                 _ = await controller.richReplies.prepare([entry], width: width)
             }
@@ -714,7 +715,7 @@ Clearing the caches is safe.
             let row = TranscriptRowView(frame: CGRect(x: 0, y: 0, width: width, height: promised))
             row.render(entry: entry, rich: prepared) { _ in }
             row.layoutIfNeeded()
-            let descendants = MentionRenderTests.descendants(row)
+            let descendants = MentionRenderTestsHelpers.descendants(row)
             let rich = try #require(descendants.compactMap { $0 as? RichReplyBodyView }.first)
             #expect(abs(rich.laidOutContentHeight - prepared.height) < 0.5)
             let drawn = row.systemLayoutSizeFitting(CGSize(width: width, height: 0),
@@ -722,7 +723,7 @@ Clearing the caches is safe.
             #expect(abs(drawn - promised) < 0.5)
 
             let markdown = try #require(descendants.compactMap { $0 as? AgentTurnBodyView }.first)
-            let textViews = MentionRenderTests.descendants(markdown).compactMap { $0 as? SelectableMarkdownTextView }
+            let textViews = MentionRenderTestsHelpers.descendants(markdown).compactMap { $0 as? SelectableMarkdownTextView }
             let text = try #require(textViews.first?.attributedText)
             func range(_ phrase: String, in text: NSAttributedString) throws -> NSRange {
                 let result = (text.string as NSString).range(of: phrase)
@@ -743,7 +744,7 @@ Clearing the caches is safe.
             let inlineFont = try #require(text.attribute(.font, at: inline.location, effectiveRange: nil) as? UIFont)
             #expect(MarkdownInlineCodeStyle.isMonospaced(inlineFont))
             let table = try #require(descendants.compactMap { $0 as? AgentTableBlockScrollView }.first)
-            let cells = MentionRenderTests.descendants(table).compactMap { $0 as? UILabel }
+            let cells = MentionRenderTestsHelpers.descendants(table).compactMap { $0 as? UILabel }
             #expect(cells.compactMap(\.text) == ["Folder", "Time", "Photos", "14 min", "Mail", "2 min"])
             let cellY = cells.map { $0.convert($0.bounds, to: table).midY }
             try #require(cellY.count == 6)
@@ -755,7 +756,7 @@ Clearing the caches is safe.
                 == URL(string: "https://example.com/backups/nightly"))
 
             let code = try #require(descendants.compactMap { $0 as? AgentCodeBlockScrollView }.first)
-            let codeLines = MentionRenderTests.descendants(code).compactMap { ($0 as? UILabel)?.text }
+            let codeLines = MentionRenderTestsHelpers.descendants(code).compactMap { ($0 as? UILabel)?.text }
             #expect(codeLines == ["folder\tminutes\nphotos\t14"])
 
             let pasteboard = UIPasteboard.withUniqueName()
@@ -790,7 +791,7 @@ Clearing the caches is safe.
         @Test func richRowExposesItsWordsToAccessibility() async throws {
             let width: CGFloat = 393
             let store = RichReplyStore()
-            let entry = try Self.entry()
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([entry], width: width)
             }
@@ -834,7 +835,7 @@ Clearing the caches is safe.
         @Test func writesChatStretchRenders() async throws {
             let width: CGFloat = 393
             let store = RichReplyStore()
-            let entry = try Self.entry()
+            let entry = try ReplyPreparationTestsHelpers.entry()
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([entry], width: width)
             }

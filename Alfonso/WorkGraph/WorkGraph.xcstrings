@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Warning"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Running"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüyor"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Failed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "cancelled after %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ sonra iptal edildi"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(done)@ of %(steps)@ done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(steps)@ adımdan %(done)@ tanesi bitti"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "failed after %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ sonra başarısız oldu"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What's running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışan adıma git"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "finished in %(time)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ sonra tamamlandı"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ has no record of this run any more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında artık bu çalışmanın kaydı yok."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "The computer has no record of this run any more."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda artık bu çalışmanın kaydı yok."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iptal edildi"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "waiting for review"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "inceleme bekliyor"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "failed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "başarısız"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "finished"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tamamlandı"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "duraklatıldı"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "waiting to start"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "başlamayı bekliyor"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "skipped"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "atlandı"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "This run can't be shown from this phone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu çalışma bu telefonda gösterilemiyor."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't show how runs went yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ çalışmaların nasıl gittiğini henüz göstermiyor."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "The computer doesn't show how runs went yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar çalışmaların nasıl gittiğini henüz göstermiyor."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't read how this ran. Trying again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu çalışmanın ayrıntıları okunamadı. Yeniden deneniyor."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "%(computer)@ shows how this ran only to a phone it has paired with, and it didn't recognise this connection as one."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu çalışmanın ayrıntılarını yalnızca eşleştirdiği telefonlara gösterir. Bu bağlantıda eşleştirilmiş bir telefon tanıyamadı."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer shows how this ran only to a phone it has paired with, and it didn't recognise this connection as one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu çalışmanın ayrıntılarını yalnızca eşleştirdiği telefonlara gösterir. Bu bağlantıda eşleştirilmiş bir telefon tanıyamadı."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "%(computer)@ couldn't understand the request for this run. Updating the app may help."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu çalışmanın ayrıntıları için gelen isteği anlayamadı. Uygulamayı güncellemek işe yarayabilir."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't understand the request for this run. Updating the app may help."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu çalışmanın ayrıntıları için gelen isteği anlayamadı. Uygulamayı güncellemek işe yarayabilir."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Couldn't refresh. This shows how the run looked when last read."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenilenemedi. Burada çalışmanın en son okunduğu andaki hâli görünüyor."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(paused)@ paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(paused)@ adım duraklatıldı"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Reading how it ran"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışmanın kaydı okunuyor"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "running %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(time)@ süredir çalışıyor"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Showing %(here)@ of %(total)@ steps"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(total)@ adımdan %(here)@ tanesi gösteriliyor"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Showing the first %(here)@ steps"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk %(here)@ adım gösteriliyor"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Cancelled"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İptal edildi"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Waiting for review"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnceleme bekliyor"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Done"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not started"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlamadı"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Skipped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atlandı"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinmiyor"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Opens its transcript"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbet kaydını açar"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replaced"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerine yenisi geçti"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "This attempt hit its time limit and was stopped, so it was replaced."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu deneme süre sınırına ulaşınca durduruldu. Bu yüzden yerini yeni bir deneme aldı."
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model Runner had no record of this attempt's run, so it was replaced."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Çalıştırıcı bu denemenin kaydını bulamadı. Bu yüzden yerine yeni bir deneme geçti."
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "This attempt ended without a usable result, so it was replaced."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu deneme kullanılabilir bir sonuç vermeden sona erdi. Bu yüzden yerini yeni bir deneme aldı."
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agent Coordination couldn't reach Model Runner to check on this attempt, so it was replaced."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajan Koordinasyonu bu denemenin durumunu sormak için Model Çalıştırıcı bölümüne ulaşamadı, bu yüzden yerine yeni bir deneme geçti."
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Model Runner restarted during this attempt, so it was replaced."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model Çalıştırıcı yeniden başlayınca bu denemenin yerini bir yenisi aldı."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This attempt was still running when its time ran out, so it was replaced."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi dolduğunda bu deneme hâlâ sürüyordu. Bu yüzden yerini yeni bir deneme aldı."
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "Replaced by a new attempt."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerine yeni bir deneme geçti."
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "running"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çalışıyor"
           }
         }
       }

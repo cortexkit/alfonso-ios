@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 extension EngineTests {
     @Suite("Occipital boundary and models")
@@ -82,7 +83,7 @@ extension EngineTests {
         }
 
         @Test func libraryImportsAndStartupStayInsideTheFence() throws {
-            let files = try swiftFiles(in: ["Alfonso", "AlfonsoNotificationService", "AlfonsoShare", "AlfonsoTests"])
+            let files = try swiftFiles(in: ["Alfonso", "AlfonsoNotificationService", "AlfonsoShare", "AlfonsoTests", "AlfonsoTestSupport"])
             #expect(files.count > 100)
             let importPattern = #"(?m)^\s*(?:(?:@\w+|internal|public|private|fileprivate|package)\s+)*import\s+(?:(?:class|enum|struct|func|var|let|typealias|protocol)\s+)?Occipital(?:Kit|Core)\b"#
             #expect("@preconcurrency import OccipitalKit".range(of: importPattern, options: .regularExpression) != nil)
@@ -109,7 +110,7 @@ extension EngineTests {
             #expect(startup.contains("_ = Self.richUIVersion"))
         }
 
-        @Test func richUIHasNoNetworkClientsOrBundledVectors() throws {
+        @Test func richUIHasNoNetworkClients() throws {
             let files = try swiftFiles(in: ["Alfonso/RichUI"])
             #expect(!files.isEmpty)
             for (path, text) in files {
@@ -118,7 +119,6 @@ extension EngineTests {
                 }
             }
             let project = try String(contentsOf: EngineFixtures.repository.appendingPathComponent("project.yml"), encoding: .utf8)
-            #expect(project.contains("- Fixtures/\(EngineFixtures.root.lastPathComponent)/**"))
             let targets = project.components(separatedBy: "\n  AlfonsoNotificationService:")
             #expect(targets.count == 2)
             #expect(targets[0].contains("- package: OccipitalKit"))

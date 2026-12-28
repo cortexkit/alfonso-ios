@@ -203,7 +203,7 @@ struct SecretEntryLayout {
     }
 
     private func section(_ title: String) -> Piece {
-        Piece(fieldCopy(style.text(title.uppercased(), .section, Palette.inkSoft, width: nameWidth, tracking: 1.1)))
+        Piece(fieldCopy(style.text(title.inCapitals, .section, Palette.inkSoft, width: nameWidth, tracking: 1.1)))
             .inset(x: 2, width: width)
     }
 

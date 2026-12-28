@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// Reasons on the pages of connections, from the recorded answers of Service Connections.
 @MainActor @Suite(.serialized)
@@ -10,17 +11,17 @@ struct ConnectionTroubleTests {
     private static let mail = "Sending email can’t be allowed here."
 
     private static func broken() throws -> [[String: Any]] {
-        let overview = try CausesBesideTests.object("connections-app-v1/overview-problems.json")
+        let overview = try CausesBesideTestsHelpers.object("connections-app-v1/overview-problems.json")
         return try #require(overview["connections"] as? [[String: Any]]).filter { $0["causes"] != nil }
     }
 
     private static func connections(_ rows: Any) throws -> [ConnectionsWire.Connection] {
-        try JSONDecoder().decode(ConnectionsWire.Overview.self, from: CausesBesideTests.data(["connections": rows])).connections
+        try JSONDecoder().decode(ConnectionsWire.Overview.self, from: CausesBesideTestsHelpers.data(["connections": rows])).connections
     }
 
     @Test func aBrokenConnectionSaysWhy() throws {
         let rows = try Self.broken()
-        let now = try Self.connections(rows), before = try Self.connections(CausesBesideTests.withoutCauses(rows))
+        let now = try Self.connections(rows), before = try Self.connections(CausesBesideTestsHelpers.withoutCauses(rows))
         #expect(now.map { $0.problemNote(on: "Studio")?.reasonSaid }
             == [Self.proxy, "The certificate of this service isn’t trusted, so there’s no connection."])
         #expect(before.count == 2 && before.allSatisfy { $0.problem != nil && $0.problemNote(on: "Studio")?.reason == nil })
@@ -40,13 +41,13 @@ struct ConnectionTroubleTests {
 
     /// The recorded refusal of a setting that allows an email.
     private static func refusal(_ name: String) throws -> Any {
-        let cases = try #require(try CausesBesideTests.object("email-send-v1/calls.json")["refusals"] as? [String: Any])
+        let cases = try #require(try CausesBesideTestsHelpers.object("email-send-v1/calls.json")["refusals"] as? [String: Any])
         return try #require((cases[name] as? [String: Any])?["reply"])
     }
 
     private static func refused(_ body: Any) async throws -> ConnectionsModel {
         let client = ConnectionsFixtureClient()
-        await client.respond(.policiesSet, .refusal(try CausesBesideTests.data(body)))
+        await client.respond(.policiesSet, .refusal(try CausesBesideTestsHelpers.data(body)))
         let model = try await ConnectionsFixture.open(client)
         let page = try #require(model.presentation)
         let allow = try #require(model.policyDecision("send", effect: .allow, in: page))
@@ -64,7 +65,7 @@ struct ConnectionTroubleTests {
             let words = ConnectionPageCopy.feedback(try #require(model.feedback), operation: model.feedbackOperation, computer: "Home")
             return (code, field, try #require(words).note)
         }
-        let now = try await result(recorded), before = try await result(CausesBesideTests.withoutCauses(recorded))
+        let now = try await result(recorded), before = try await result(CausesBesideTestsHelpers.withoutCauses(recorded))
         #expect(now.code == "email_rule_required" && now.code == before.code && now.field == before.field)
         #expect(now.note.short == "Not changed. \(Self.mail)")
         #expect(before.note.reason == nil && now.note.text == before.note.text)
@@ -87,7 +88,7 @@ struct ConnectionTroubleTests {
         ("rules-add-disk-full", "store_failure", nil),
     ] as [(String, String, String?)])
     func aRecordedRefusalSaysWhy(_ file: String, code: String, sentence: String?) throws {
-        let body = try #require((try CausesBesideTests.object("reasons-v1.1/\(file).json")["reply"] as? [String: Any])?["body"] as? [String: Any])
+        let body = try #require((try CausesBesideTestsHelpers.object("reasons-v1.3/\(file).json")["reply"] as? [String: Any])?["body"] as? [String: Any])
         let refusal = body["error"] as? [String: Any] ?? body
         #expect(refusal["code"] as? String == code)
         let causes = try #require(Trouble.Causes(in: refusal["detail"] as? [String: Any]))
@@ -97,7 +98,7 @@ struct ConnectionTroubleTests {
     }
 
     @Test func aConnectionWithoutATrustedCertificateSaysSo() throws {
-        let rows = try #require(try CausesBesideTests.object("reasons-v1.1/overview-certificate.json")["connections"] as? [[String: Any]])
+        let rows = try #require(try CausesBesideTestsHelpers.object("reasons-v1.3/overview-certificate.json")["connections"] as? [[String: Any]])
         let broken = try Self.connections(rows).filter { $0.problem != nil }
         #expect(broken.map { $0.problemNote(on: "Home")?.reasonSaid }
             == [Self.proxy, "The certificate of this service isn’t trusted, so there’s no connection."])
@@ -105,7 +106,7 @@ struct ConnectionTroubleTests {
 
     /// Beside the button that approves new tools the page says only what the app knows itself.
     @Test func noReasonStandsBesideTheApprovalOfTools() throws {
-        let sample = try CausesBesideTests.object("connections-app-v1/phone-tools-stale-revision.json")
+        let sample = try CausesBesideTestsHelpers.object("connections-app-v1/phone-tools-stale-revision.json")
         let body = try #require(((sample["reply"] as? [String: Any])?["body"] as? [String: Any]))
         let causes = try #require(Trouble.Causes(in: body["detail"] as? [String: Any]))
         for code in ["tool_revision_changed", "caller_not_allowed", nil] {
@@ -137,7 +138,7 @@ struct ConnectionTroubleTests {
                 row["connection_id"] = ConnectionsFixture.key.connectionID
                 if state == .unknownCode { row["causes"] = try RefusedReasons.detail(RefusedReasons.unknown)["causes"] }
                 let client = ConnectionsFixtureClient()
-                await client.respond(.connectionsOverview, .body(try CausesBesideTests.data(["connections": [row]])))
+                await client.respond(.connectionsOverview, .body(try CausesBesideTestsHelpers.data(["connections": [row]])))
                 model = try await ConnectionsFixture.open(client)
             }
             opened.append(model)

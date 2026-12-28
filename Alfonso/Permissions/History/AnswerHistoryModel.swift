@@ -157,7 +157,7 @@ final class AnswerHistoryModel {
         let named = Dictionary(computers.map { ($0.id, labels.label(for: $0.id) ?? $0.name) }, uniquingKeysWith: { first, _ in first })
         return AnswerHistoryNames(
             computers: named, agents: servedNames.merging(fleet.agents.mapValues(\.name)) { _, current in current },
-            ownFingerprint: ownFingerprint, ownKind: ownKind)
+            ownFingerprint: ownFingerprint, ownKind: ownKind, computersByMachineID: labels.labelsByMachineID)
     }
 
     // MARK: Asking

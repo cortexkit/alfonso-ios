@@ -21,6 +21,7 @@ SIMPLE_EXPRESSION = re.compile(r"(?:\$\d+|[A-Za-z_]\w*)(?:\.[A-Za-z_]\w*)*\Z")
 LITERAL_START = re.compile(r'#+"|"')
 # The catalog of the lowest part of the app, whose files import no page.
 SHARED = "Shared"
+LOWEST = ROOT / "Alfonso" / "Base"
 # The folders of the app and of its two extensions.
 TARGETS = ("Alfonso", "AlfonsoShare", "AlfonsoNotificationService")
 # The catalogs of the texts in an Info.plist, which iOS reads by itself.
@@ -496,6 +497,12 @@ def repo_swift_files():
     return [path for folder in TARGETS for path in swift_files(ROOT / folder)]
 
 
+def same_part(one, other):
+    """Whether two files belong to the same part of the app. Code reaches only its own part's catalogs, and two parts may each
+    have one of the same name."""
+    return (LOWEST in one.parents) == (LOWEST in other.parents)
+
+
 def area(path):
     """The folder a file belongs to: one of Alfonso, Alfonso itself, or an extension."""
     parts = path.relative_to(ROOT).parts
@@ -692,7 +699,7 @@ def check(catalogs, base, rules_path, unchecked=None):
         pattern = re.compile(r"(?:(?<!\w)|(?<=\bLocalizedStringResource))\.\s*" + re.escape(catalog.stem) + r"\s*\.\s*(\w+)")
         uses = defaultdict(list)
         for path, source in sources.items():
-            if path == generated or catalog.stem not in source:
+            if path == generated or catalog.stem not in source or not same_part(path, catalog):
                 continue
             if path not in codes:
                 codes[path] = swift_code(source)
@@ -722,7 +729,7 @@ def check(catalogs, base, rules_path, unchecked=None):
             errors.append(f"{catalog.relative_to(ROOT)}: unused key {key}")
         checked.append((catalog, entries, uses))
         if catalog.stem == SHARED:
-            shared = (entries, uses)
+            shared = ({**shared[0], **entries}, {key: shared[1].get(key, []) + uses[key] for key in {**shared[0], **entries}})
     for catalog, entries, uses in checked:
         old = {name for name in files_at(catalog.parent, base) if name.endswith(".swift")} if base else set()
         paths = set(swift_files(catalog.parent)) | {ROOT / name for name in old}

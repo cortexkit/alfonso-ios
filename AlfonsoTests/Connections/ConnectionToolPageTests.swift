@@ -1,6 +1,7 @@
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 @MainActor @Suite(.serialized)
 struct ConnectionToolPageTests {

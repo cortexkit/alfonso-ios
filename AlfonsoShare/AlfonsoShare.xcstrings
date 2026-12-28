@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıldı"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Channel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanal"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A shared file couldn't be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşılan bir dosya okunamadı."
           }
         }
       }
@@ -70,6 +94,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld dosya"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -81,6 +123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "FONSOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FONSOLAR"
           }
         }
       }
@@ -94,6 +142,12 @@
             "state": "translated",
             "value": "ROOMS"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ODALAR"
+          }
         }
       }
     },
@@ -105,6 +159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sends when you open Alfonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uygulamasını açınca gönderilecek"
           }
         }
       }
@@ -118,6 +178,12 @@
             "state": "translated",
             "value": "No Fonsos to share with yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz alıcı olarak seçebileceğiniz bir Fonso yok."
+          }
         }
       }
     },
@@ -129,6 +195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing matches “%(query)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(query)@” ile eşleşen bir şey yok."
           }
         }
       }
@@ -142,6 +214,12 @@
             "state": "translated",
             "value": "Alfonso couldn't save this share on the phone. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso bu paylaşımı telefona kaydedemedi. Yeniden deneyin."
+          }
         }
       }
     },
@@ -153,6 +231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
           }
         }
       }
@@ -166,6 +250,12 @@
             "state": "translated",
             "value": "Couldn't send"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi"
+          }
         }
       }
     },
@@ -177,6 +267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add a note"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not ekle"
           }
         }
       }
@@ -190,6 +286,12 @@
             "state": "translated",
             "value": "Open Alfonso once"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso uygulamasını bir kez açın"
+          }
         }
       }
     },
@@ -202,6 +304,12 @@
             "state": "translated",
             "value": "Alfonso lists your Fonsos and rooms here after it connects to the computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, bilgisayara bağlandıktan sonra Fonsolarınızı ve odalarınızı burada listeler."
+          }
         }
       }
     },
@@ -213,6 +321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A shared photo couldn't be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşılan bir fotoğraf okunamadı."
           }
         }
       }
@@ -238,6 +352,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld fotoğraf"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld fotoğraf"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -249,6 +381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(photos)@ and %(files)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(photos)@ ve %(files)@"
           }
         }
       }
@@ -270,6 +408,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Sent or saved for %(count)lld destinations"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcı: gönderildi veya sonra gönderilmek üzere kaydedildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcı: gönderildi veya sonra gönderilmek üzere kaydedildi"
                 }
               }
             }
@@ -298,6 +454,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alıcı: %(count)lld Fonso. Gönderildi veya sonra gönderilmek üzere kaydedildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alıcı: %(count)lld Fonso. Gönderildi veya sonra gönderilmek üzere kaydedildi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -309,6 +483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
           }
         }
       }
@@ -322,6 +502,12 @@
             "state": "translated",
             "value": "Search"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
+          }
         }
       }
     },
@@ -333,6 +519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selected"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili"
           }
         }
       }
@@ -346,6 +538,12 @@
             "state": "translated",
             "value": "Send"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
         }
       }
     },
@@ -357,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sending to %(name)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor, alıcı: %(name)@…"
           }
         }
       }
@@ -382,6 +586,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcıya gönderiliyor…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcıya gönderiliyor…"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -393,6 +615,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sending %(what)@ to %(name)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(what)@ gönderiliyor, alıcı: %(name)@…"
           }
         }
       }
@@ -418,6 +646,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(what)@, %(count)lld alıcıya gönderiliyor…"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(what)@, %(count)lld alıcıya gönderiliyor…"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -429,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sent to %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderildi. Alıcı: %(name)@"
           }
         }
       }
@@ -450,6 +702,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Sent to %(count)lld destinations"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcıya gönderildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld alıcıya gönderildi"
                 }
               }
             }
@@ -478,6 +748,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonsoya gönderildi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld Fonsoya gönderildi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -489,6 +777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A share goes to at most %(count)lld at once."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir seferde en fazla %(count)lld alıcı seçebilirsiniz."
           }
         }
       }
@@ -502,6 +796,12 @@
             "state": "translated",
             "value": "Share text"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşım metni"
+          }
         }
       }
     },
@@ -513,6 +813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Send to"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alıcı seçin"
           }
         }
       }
@@ -526,6 +832,12 @@
             "state": "translated",
             "value": "This is too long to send. Shorten the note, or share less text."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilecek metin çok uzun. Notu kısaltın veya daha az metin paylaşın."
+          }
         }
       }
     },
@@ -537,6 +849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A share can carry up to four items."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir seferde en fazla dört öğe paylaşabilirsiniz."
           }
         }
       }
@@ -550,6 +868,12 @@
             "state": "translated",
             "value": "A share can carry up to four photos."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir seferde en fazla dört fotoğraf paylaşabilirsiniz."
+          }
         }
       }
     },
@@ -561,6 +885,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso will send it to %(name)@ when you open it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, uygulamayı açtığınızda gönderecek. Alıcı: %(name)@"
           }
         }
       }
@@ -586,6 +916,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso, uygulamayı açtığınızda %(count)lld alıcıya gönderecek"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso, uygulamayı açtığınızda %(count)lld alıcıya gönderecek"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -606,6 +954,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Alfonso will send it to %(count)lld Fonsos when you open it"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso, uygulamayı açtığınızda %(count)lld Fonsoya gönderecek"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alfonso, uygulamayı açtığınızda %(count)lld Fonsoya gönderecek"
                 }
               }
             }

@@ -9,6 +9,7 @@ struct FlowsAgentChoice: Identifiable, Equatable {
 
 /// Every flow on the paired computers, filtered at the existing model.
 final class FlowsPage: MenuScrollPage {
+    override var reusesTextMeasurements: Bool { true }
     private enum Placeholder: Equatable {
         case reading
         case failed

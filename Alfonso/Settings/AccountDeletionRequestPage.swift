@@ -47,13 +47,14 @@ final class AccountDeletionRequestPage: SettingsMenuSurfacePage {
     }
 
     private func observe() {
+        let again: @MainActor @Sendable () -> Void = { [weak self] in
+            self?.observe()
+            self?.refresh()
+        }
         withObservationTracking {
             _ = renderToken()
-        } onChange: { [weak self] in
-            Task { @MainActor in
-                self?.observe()
-                self?.refresh()
-            }
+        } onChange: {
+            Task { @MainActor in again() }
         }
     }
 

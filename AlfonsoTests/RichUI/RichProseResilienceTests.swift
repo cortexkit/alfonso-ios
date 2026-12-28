@@ -3,6 +3,7 @@ import MermaidKit
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 extension EngineTests {
     @Suite("Rich prose resilience")
@@ -34,7 +35,7 @@ extension EngineTests {
 
         static func prepare(_ source: String, width: CGFloat = 393) async throws -> RichReplyPrepared {
             let store = RichReplyStore()
-            let message = try ReplyPreparationTests.message(source, id: UUID().uuidString)
+            let message = try ReplyPreparationTestsHelpers.message(source, id: UUID().uuidString)
             let entry = AlfonChatEntry.turn(message)
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([entry], width: width)
@@ -44,7 +45,7 @@ extension EngineTests {
         }
 
         @Test func onlyTheTaggedFenceSelectsMermaidEvenWithIdenticalCode() async throws {
-            let prepared = try await Self.prepare("""
+            let prepared = try await RichProseResilienceTestsHelpers.prepare("""
                 ```mermaid title
                 flowchart LR
                 A --> B
@@ -69,7 +70,7 @@ extension EngineTests {
         }
 
         @Test func threeInlineBadgesPrepareThroughTheEngine() async throws {
-            let prepared = try await Self.prepare(Self.threeBadges)
+            let prepared = try await RichProseResilienceTestsHelpers.prepare(Self.threeBadges)
             guard case let .prose(section) = try #require(prepared.segments.first),
                   case let .text(text) = try #require(section.parts.first)
             else { Issue.record("Expected measured inline prose"); return }
@@ -84,7 +85,7 @@ extension EngineTests {
             for style in [UIUserInterfaceStyle.light, .dark] {
                 UITraitCollection.current = UITraitCollection(userInterfaceStyle: style)
                 for width: CGFloat in [393, 320] {
-                    let prepared = try await Self.prepare(Self.mixedReply, width: width)
+                    let prepared = try await RichProseResilienceTestsHelpers.prepare(Self.mixedReply, width: width)
                     #expect(prepared.segments.count == 6)
                     #expect(prepared.height > 0 && prepared.height.isFinite)
                     let body = RichReplyBodyView(prepared: prepared, width: width - 2 * TranscriptRowView.horizontalPadding)
@@ -110,7 +111,7 @@ extension EngineTests {
 extension EngineTests.RichProseResilienceTests {
     @Test func attachmentIndicesNeverBecomeStyledMarkers() async throws {
         let badges = (1...24).map { "<Badge>item \($0)</Badge>" }.joined(separator: " ")
-        let prepared = try await Self.prepare("<Styled tone=\"success\">Ready</Styled> " + badges)
+        let prepared = try await RichProseResilienceTestsHelpers.prepare("<Styled tone=\"success\">Ready</Styled> " + badges)
         guard case let .prose(section) = try #require(prepared.segments.first),
               case let .text(text) = try #require(section.parts.first)
         else { Issue.record("Expected measured inline prose"); return }
@@ -136,7 +137,7 @@ extension EngineTests.RichProseResilienceTests {
 
             After <Badge tone="info">complete</Badge>.
             """
-        let prepared = try await Self.prepare(source)
+        let prepared = try await RichProseResilienceTestsHelpers.prepare(source)
         guard case let .prose(section) = try #require(prepared.segments.first)
         else { Issue.record("Expected measured prose"); return }
         let texts = section.parts.compactMap { part -> RichProseSection.RichProseText? in
@@ -163,8 +164,8 @@ extension EngineTests.RichProseResilienceTests {
     }
 
     @Test func aGrowingFenceStaysCodeUntilTheReplyIsFinished() async throws {
-        let message = try EngineTests.ReplyPreparationTests.message(Self.diagramFence)
-        let display = EngineTests.ReplyStreamingTests.display(message)
+        let message = try ReplyPreparationTestsHelpers.message(Self.diagramFence)
+        let display = ReplyStreamingTestsHelpers.display(message)
         let stream = RichReplyStream()
         let store = RichReplyStore()
         let entry = AlfonChatEntry.turn(message)
@@ -195,7 +196,7 @@ extension EngineTests.RichProseResilienceTests {
 
     @Test func anUnfinishedRepeatCannotBorrowTheFirstDiagram() async throws {
         let source = Self.diagramFence + "\n\n```mermaid\n" + Self.diagramSource
-        let prepared = try await Self.prepare(source)
+        let prepared = try await RichProseResilienceTestsHelpers.prepare(source)
         let body = RichReplyBodyView(prepared: prepared, width: 393 - 2 * TranscriptRowView.horizontalPadding)
         let diagrams = Self.descendants(ChatDiagramView.self, in: body)
         let code = Self.descendants(AgentCodeBlockScrollView.self, in: body)
@@ -205,7 +206,7 @@ extension EngineTests.RichProseResilienceTests {
 
     @Test func unsupportedAndOversizedFencesStayCopyableCode() async throws {
         let source = "```mermaid\nunsupportedDiagram\n A --> B\n```\n" + Self.diagramFence
-        let prepared = try await Self.prepare(source)
+        let prepared = try await RichProseResilienceTestsHelpers.prepare(source)
         let body = RichReplyBodyView(prepared: prepared, width: 393 - 2 * TranscriptRowView.horizontalPadding)
         #expect(Self.descendants(AgentCodeBlockScrollView.self, in: body).count == 1)
         #expect(Self.descendants(ChatDiagramView.self, in: body).map(\.diagram.source) == [Self.diagramSource])
@@ -220,12 +221,12 @@ extension EngineTests.RichProseResilienceTests {
     @Test func wideOriginalsReserveTheirScaledHeightInMarkdownAndRichRows() async throws {
         let column: CGFloat = 362
         let width = column + 2 * TranscriptRowView.horizontalPadding
-        let sources = [AskAttachmentMarkdownDiagramTests.rolloutFlow, AskAttachmentMarkdownDiagramTests.rolloutSequence]
+        let sources = [AskAttachmentMarkdownDiagramTestsHelpers.rolloutFlow, AskAttachmentMarkdownDiagramTestsHelpers.rolloutSequence]
         for source in sources {
             let text = "```mermaid\n\(source)\n```"
             let markdown = AlfonChatEntry.turn(AgentTranscriptMessage(
                 ordinal: 1, role: "assistant", messageID: UUID().uuidString, text: text, blockSummaries: []))
-            let rich = try EngineTests.ReplyPreparationTests.entry(text, id: UUID().uuidString)
+            let rich = try ReplyPreparationTestsHelpers.entry(text, id: UUID().uuidString)
             let store = RichReplyStore()
             try await ComponentSamples.withRichMetrics {
                 _ = await store.prepare([markdown, rich], width: width)

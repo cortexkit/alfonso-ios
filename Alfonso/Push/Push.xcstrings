@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Approval needed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay gerekiyor"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(agent)@ in %(room)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@, %(room)@ odasında"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "On “%(question)@”: %(excerpt)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(question)@” hakkında: %(excerpt)@"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It came again, or after a newer one about the same thing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden geldi veya aynı konudaki daha yeni bir bildirimden sonra geldi."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "A confirmation is waiting"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir istek onayınızı bekliyor"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approve on this phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda onaylayın"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Opening it ended early."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim açılırken işlem yarıda kaldı."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approve an automation install"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir otomasyonun yüklenmesini onaylayın"
           }
         }
       }
@@ -114,6 +162,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(count)lld new questions"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld yeni soru"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld yeni soru"
                 }
               }
             }
@@ -142,6 +208,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soru"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld soru"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -153,6 +237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its contents weren’t complete, or didn’t match what the computer sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimin içeriği eksikti veya bilgisayarın gönderdiği içerikle eşleşmiyordu."
           }
         }
       }
@@ -166,6 +256,12 @@
             "state": "translated",
             "value": "It needs a newer version of the app."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamanın daha yeni bir sürümü gerekiyor."
+          }
         }
       }
     },
@@ -177,6 +273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone didn’t have the computer’s key for it yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın bu bildirim için kullandığı anahtar bu telefonda henüz yoktu."
           }
         }
       }
@@ -190,6 +292,12 @@
             "state": "translated",
             "value": "Your message to %(name)@ couldn't be sent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ için yazdığınız mesaj gönderilemedi"
+          }
         }
       }
     },
@@ -202,6 +310,12 @@
             "state": "translated",
             "value": "Your message couldn't be sent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajınız gönderilemedi"
+          }
         }
       }
     },
@@ -213,6 +327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replied to your note on %(file)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(file)@ dosyasındaki notunuza yanıt verdi"
           }
         }
       }
@@ -234,6 +354,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Replied to %(count)lld notes on %(file)@"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(file)@ dosyasındaki %(count)lld notunuza yanıt verdi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(file)@ dosyasındaki %(count)lld notunuza yanıt verdi"
                 }
               }
             }
@@ -262,6 +400,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld duyuru."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld duyuru."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -282,6 +438,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(count)lld notices from %(name)@."
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(name)@: %(count)lld duyuru."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(name)@: %(count)lld duyuru."
                 }
               }
             }
@@ -310,6 +484,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(first)@, %(second)@ ve diğerleri: %(count)lld duyuru."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(first)@, %(second)@ ve diğerleri: %(count)lld duyuru."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -334,6 +526,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(first)@ ve %(second)@: %(count)lld duyuru."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(first)@ ve %(second)@: %(count)lld duyuru."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -345,6 +555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It named another computer than the one that sent it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimde gönderen bilgisayar yerine başka bir bilgisayarın adı vardı."
           }
         }
       }
@@ -358,6 +574,12 @@
             "state": "translated",
             "value": "It was locked for another key, or this phone hadn’t been unlocked since its restart."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim ya başka bir anahtarla şifrelenmişti ya da telefon yeniden başladıktan sonra kilidi henüz açılmamıştı."
+          }
         }
       }
     },
@@ -369,6 +591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone couldn’t check whether it was a repeat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon, bildirimin daha önce gelip gelmediğini kontrol edemedi."
           }
         }
       }
@@ -382,6 +610,12 @@
             "state": "translated",
             "value": "%(name)@ asks to run a command outside its sandbox"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ korumalı alanının dışında komut çalıştırmak için izin istiyor"
+          }
         }
       }
     },
@@ -393,6 +627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A Fonso asks to run a command outside its sandbox"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso korumalı alanının dışında komut çalıştırmak için izin istiyor"
           }
         }
       }
@@ -406,6 +646,12 @@
             "state": "translated",
             "value": "A worker asks to run a command outside its sandbox"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir yardımcı ajan korumalı alanının dışında komut çalıştırmak için izin istiyor"
+          }
         }
       }
     },
@@ -417,6 +663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A worker of %(name)@ asks to run a command outside its sandbox"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ için çalışan bir yardımcı ajan korumalı alanının dışında komut çalıştırmak için izin istiyor"
           }
         }
       }
@@ -430,6 +682,12 @@
             "state": "translated",
             "value": "Approve secret use"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizli bilgi kullanımını onaylayın"
+          }
         }
       }
     },
@@ -441,6 +699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approve a settings change"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir ayar değişikliğini onaylayın"
           }
         }
       }
@@ -454,6 +718,12 @@
             "state": "translated",
             "value": "Opening it took too long."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açılması çok uzun sürdü."
+          }
         }
       }
     },
@@ -465,6 +735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It came from a computer that this phone didn’t know yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun henüz tanımadığı bir bilgisayardan geldi."
           }
         }
       }
@@ -478,6 +754,12 @@
             "state": "translated",
             "value": "It didn’t prove which computer sent it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi bilgisayardan geldiği kanıtlanamadı."
+          }
         }
       }
     },
@@ -489,6 +771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approve a view"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sayfanın gösterilmesini onaylayın"
           }
         }
       }

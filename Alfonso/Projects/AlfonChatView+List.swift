@@ -342,7 +342,7 @@ extension AlfonChatViewController {
         }
         rows = rowsUnderTheCloud(rows)
         version.approvals = ChatApprovalSection.take(chatApprovals, from: &rows)
-        if start == 0, list.drawing.missesAbove, !rows.isEmpty { rows.insert(.loadingOlder, at: 0) }
+        if start == 0, list.drawing.awaitsOlder, !rows.isEmpty { rows.insert(.loadingOlder, at: 0) }
         version.renderWindow = renderWindow
         version.textSize = traitCollection.preferredContentSizeCategory.rawValue
         if rowsChangedFrom == 0, !drawnRows.isEmpty { version.epoch += 1 }
@@ -574,7 +574,7 @@ extension AlfonChatViewController {
         if routeIsRetrying { return .failed(SessionRoutePending().localizedDescription) }
         if routeIsUnavailable { return .failed(Self.unavailableChatBody) }
         if let problem = readProblem { return .failed(problem) }
-        return list.hasAnswered && !list.drawing.missesAbove ? .empty : .opening
+        return list.hasAnswered && !list.drawing.awaitsOlder ? .empty : .opening
     }
 
     /// Why the chat can't be read, in words, or nil.
@@ -582,7 +582,7 @@ extension AlfonChatViewController {
         if readsHaveMoved { return SendProblem.moved(agentName: agentLabel, to: movedReadDestination) }
         let problem = (list.drawing.refused ?? list.drawing.trouble).map { ChatLoadProblem($0) }
             ?? (troubleLasts.isVisible ? seenState?.trouble : nil)
-        return problem?.sentence(computerName: computerName, hasMessages: !list.drawing.entries.isEmpty)
+        return problem?.onceKnown(computerID: client.computerID, ended: EndedPairings.computers()).sentence(computerName: computerName, hasMessages: !list.drawing.entries.isEmpty)
     }
 
     /// The computer's own reason for ``readProblem``, or nil where the app's sentence stands.

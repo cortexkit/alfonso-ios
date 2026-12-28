@@ -154,7 +154,7 @@ enum ConfigurationWords {
     }
 
     /// Starts a sentence with a capital, also when a name written in small letters comes first.
-    static func sentence(_ text: String) -> String { text.prefix(1).uppercased() + text.dropFirst() }
+    static func sentence(_ text: String) -> String { text.asSentenceStart }
 
     static func counts(_ snapshot: ConfigurationWire.Snapshot) -> String {
         var counts = [String(localized: .Configuration.makeupCapabilities(count: snapshot.capabilities.count)),

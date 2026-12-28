@@ -76,6 +76,22 @@ class Translations(unittest.TestCase):
         with self.assertRaises(ValueError):
             tr.translation("added", ITEMS["added"], {"one": "{number} satır eklendi", "other": "eklenen satır: {number}"}, "tr")
 
+    def test_a_translation_goes_back_as_it_was_written(self):
+        for key, text in {"waits_for": "Warten auf {computer}", "full": "{share}% voll", "files": {"one": "{count} Datei", "other": "{count} Dateien"},
+                          "pair_again": {"one": "Kopple ihn wieder.", "other": "Kopple sie wieder."}}.items():
+            item = json.loads(json.dumps(ITEMS[key]))
+            self.assertIsNone(tr.handed(key, item, "de"))
+            item["localizations"]["de"] = tr.translation(key, item, text, "de")
+            self.assertEqual(tr.handed(key, item, "de"), text)
+
+    def test_two_catalogs_of_one_name_have_a_file_each(self):
+        with tempfile.TemporaryDirectory() as name:
+            root = Path(name)
+            files = [root / "Alfonso" / "Shared" / "Shared.xcstrings", root / "Alfonso" / "Base" / "Shared" / "Shared.xcstrings",
+                     root / "Alfonso" / "Base" / "Mentions" / "Mentions.xcstrings"]
+            with mock.patch.object(tr.words, "ROOT", root), mock.patch.object(tr.words, "catalog_files", return_value=files):
+                self.assertEqual([tr.area(path) for path in files], ["iphone-shared", "iphone-shared-base", "iphone-mentions"])
+
     def test_the_way_out_and_back(self):
         with tempfile.TemporaryDirectory() as name:
             root = Path(name)
@@ -98,6 +114,15 @@ class Translations(unittest.TestCase):
             self.assertEqual(taken["waits_for"], words.unit("Warten auf %(computer)@"))
             self.assertIsNone(taken["sure"])
             self.assertIsNone(taken["full"], "its English has changed since")
+            # What was translated only here goes back to the others, and nothing that they already have.
+            item = json.loads(catalog.read_text())
+            item["strings"]["added"]["localizations"]["de"] = tr.translation("added", ITEMS["added"], {"one": "{number} Zeile dazu", "other": "{number} Zeilen dazu"}, "de")
+            words.save(catalog, item)
+            with mock.patch.object(tr.words, "ROOT", root), mock.patch("builtins.print"):
+                tr.give_back(shared, "de")
+            held = json.loads((shared / "de" / "iphone-home.json").read_text())
+            self.assertEqual(sorted(held), ["added", "full"])
+            self.assertEqual(held["added"]["is"], {"one": "{number} Zeile dazu", "other": "{number} Zeilen dazu"})
 
 
 if __name__ == "__main__":

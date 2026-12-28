@@ -85,6 +85,7 @@ extension PermissionGrant {
     /// can do about that, changes by itself and isn't part of it.
     var terms: Self {
         var terms = self
+        terms.displayRecord = nil
         terms.shared?.computers = []
         terms.shared?.revokesEverywhere = false
         return terms

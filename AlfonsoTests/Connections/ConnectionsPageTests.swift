@@ -1,13 +1,14 @@
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 @MainActor @Suite(.serialized)
 struct ConnectionsPageTests {
     @Test func anInheritedAllowDoesNotOfferToSendMailWithoutAsking() async throws {
         typealias Object = [String: Any]
-        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/email-send-v1/calls.json")
+        let file = TestFolders.fixtures
+            .appendingPathComponent("email-send-v1/calls.json")
         let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Object])
         let reply = try #require(cases["policies_list_inherited_allow"]?["reply"] as? Object)
         let client = ConnectionsFixtureClient()
@@ -65,8 +66,8 @@ struct ConnectionsPageTests {
 
     @Test func aGenericRuleCannotRetryAnActionThatRequiresASendingAccount() async throws {
         typealias Object = [String: Any]
-        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/email-send-v1/calls.json")
+        let file = TestFolders.fixtures
+            .appendingPathComponent("email-send-v1/calls.json")
         let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? Object)
         let refusals = try #require(cases["refusals"] as? [String: Object])
         let sample = try #require(refusals["email_rule_required"])
@@ -184,8 +185,8 @@ struct ConnectionsPageTests {
     /// Service Connections says what to do about a service it can't reach. A connection that fails for another reason, or works
     /// again, has no such sentence.
     @Test func aServiceThatCantBeReachedSaysWhatToDo() async throws {
-        let sample = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/connections-app-v1/overview-problems.json")
+        let sample = TestFolders.fixtures
+            .appendingPathComponent("connections-app-v1/overview-problems.json")
         let served = try Data(contentsOf: sample)
         let client = ConnectionsFixtureClient()
         await client.respond(.connectionsOverview, .body(served))
@@ -212,8 +213,8 @@ struct ConnectionsPageTests {
 
     @Test func aLocalServerNobodyAddedDoesNotMakeTheOverviewLookUnreadable() async throws {
         let home = ConnectionsFixtureClient()
-        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/connections-local-mcp-v1/overview.json")
+        let file = TestFolders.fixtures
+            .appendingPathComponent("connections-local-mcp-v1/overview.json")
         await home.respond(.connectionsOverview, .body(try Data(contentsOf: file)))
         let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
         model.updateComputers([home.source], accountID: "signed-in")
@@ -336,8 +337,8 @@ struct ConnectionsPageTests {
 
     @Test(arguments: ["navigate", "send"])
     func onlyMatchingInheritedSettingSaysSameAsOtherActions(action: String) async throws {
-        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
-            .appendingPathComponent("Fixtures/person-action-rules-v1/app-ops.json")
+        let file = TestFolders.fixtures
+            .appendingPathComponent("person-action-rules-v1/app-ops.json")
         let samples = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: [String: Any]])
         let sample = try #require(samples["policies_list"])
         let request = try #require(sample["request"] as? [String: Any])
@@ -632,7 +633,18 @@ struct ConnectionsPageTests {
         try await readTestProgress("scrolling to the end did not reach the failed next-page read") { model.history.problem == .failed }
         #expect(host.texts().contains("Couldn't load more entries."))
         try host.tap("connection-history-retry")
-        try await readTestProgress("retrying did not load the last page") { model.history.finished && model.history.entries.count == 51 }
+        do {
+            try await readTestProgress("retrying did not load the last page") { model.history.finished && model.history.entries.count == 51 }
+        } catch {
+            // Fails now and then on GitHub's machines only, so it says there what the page was waiting for.
+            let reads = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }.map { "\($0.params)" }
+            let history = model.history
+            Issue.record("""
+                \(history.entries.count) entries, loading \(history.isLoading), problem \(String(describing: history.problem)), \
+                next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), reads \(reads)
+                """)
+            throw error
+        }
         #expect(host.texts().contains("Some entries couldn't be read."))
         try host.tap("connection-history-50")
         #expect(selectedEntry?.id == 51)

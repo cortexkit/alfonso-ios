@@ -440,6 +440,8 @@ if [[ ! -e "$RECEIPT" ]]; then
     exit 1
   fi
   echo "==> archive carries build $ARCHIVED_VERSION"
+  python3 -B scripts/check-app-libraries.py "$ARCHIVE/Products/Applications/Alfonso.app" \
+    || fail "the archive would end at once on a phone"
   ARCHIVED_MARKETING=$("$PLISTBUDDY" -c "Print :CFBundleShortVersionString" \
     "$ARCHIVE/Products/Applications/Alfonso.app/Info.plist") \
     || fail "could not read the marketing version from the archive"

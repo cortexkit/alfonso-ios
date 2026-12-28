@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "This Fonso cannot receive files right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso şu anda dosya alamıyor."
+          }
         }
       }
     },
@@ -22,6 +28,12 @@
             "state": "translated",
             "value": "That file is too large to send. Packed for sending, a file may have about %(limit)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya gönderilemeyecek kadar büyük. Yaklaşık %(limit)@ olan sınır, dosyanın gönderime hazırlanmış boyutu için geçerli."
+          }
         }
       }
     },
@@ -33,6 +45,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso cannot read %(type)@ files."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso %(type)@ türündeki dosyaları okuyamıyor."
           }
         }
       }
@@ -58,6 +76,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mesaj başına en fazla %(count)lld dosya ekleyebilirsiniz. Yeni dosya için mevcut eki kaldırın."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mesaj başına en fazla %(count)lld dosya ekleyebilirsiniz. Yeni dosya için bir eki kaldırın."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -69,6 +105,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso will send it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso gönderecek"
           }
         }
       }
@@ -82,6 +124,12 @@
             "state": "translated",
             "value": "Couldn't send"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi"
+          }
         }
       }
     },
@@ -93,6 +141,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A shared file couldn't be read. Open the share again to send it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşılan bir dosya okunamadı. Göndermek için dosyayı yeniden paylaşın."
           }
         }
       }
@@ -106,6 +160,12 @@
             "state": "translated",
             "value": "Sent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderildi"
+          }
         }
       }
     },
@@ -117,6 +177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "May have arrived; check in Alfonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşmış olabilir. Alfonso uygulamasında kontrol edin"
           }
         }
       }
@@ -130,6 +196,12 @@
             "state": "translated",
             "value": "Couldn't be sent."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi."
+          }
         }
       }
     },
@@ -141,6 +213,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A shared photo couldn't be read. Open the share again to send it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşılan bir fotoğraf okunamadı. Göndermek için fotoğrafı yeniden paylaşın."
           }
         }
       }
@@ -154,6 +232,12 @@
             "state": "translated",
             "value": "The computer couldn't use the details of this share."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu paylaşımın bilgilerini kullanamadı."
+          }
         }
       }
     },
@@ -165,6 +249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The destination is no longer available."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göndermek istediğiniz Fonso veya oda artık yok."
           }
         }
       }
@@ -178,6 +268,12 @@
             "state": "translated",
             "value": "This phone isn't allowed to share with that destination."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun seçtiğiniz Fonsoya veya odaya gönderme izni yok."
+          }
         }
       }
     },
@@ -189,6 +285,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer didn't accept this share."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu paylaşımı kabul etmedi."
           }
         }
       }
@@ -202,6 +304,12 @@
             "state": "translated",
             "value": "The message is too long."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj çok uzun."
+          }
         }
       }
     },
@@ -213,6 +321,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A share couldn't be posted in the room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir paylaşım odaya gönderilemedi."
           }
         }
       }
@@ -226,6 +340,12 @@
             "state": "translated",
             "value": "A share couldn't be posted: its computer is no longer paired."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaya gönderilemedi. Odanın bulunduğu bilgisayar artık bu telefonla eşleştirilmiş değil."
+          }
         }
       }
     },
@@ -237,6 +357,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Files can be shared to Fonsos. Rooms accept text only."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaları Fonsolara gönderebilirsiniz. Odalara yalnızca metin gönderebilirsiniz."
           }
         }
       }
@@ -250,6 +376,12 @@
             "state": "translated",
             "value": "Photos can be shared to Fonsos. Rooms accept text only."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğrafları Fonsolara gönderebilirsiniz. Odalara yalnızca metin gönderebilirsiniz."
+          }
         }
       }
     },
@@ -261,6 +393,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photos and files can be shared to Fonsos. Rooms accept text only."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf ve dosyaları Fonsolara gönderebilirsiniz. Odalara yalnızca metin gönderebilirsiniz."
           }
         }
       }
@@ -274,6 +412,12 @@
             "state": "translated",
             "value": "A share couldn't be sent: its computer is no longer paired."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi. Alıcının bulunduğu bilgisayar artık bu telefonla eşleştirilmiş değil."
+          }
         }
       }
     },
@@ -286,6 +430,12 @@
             "state": "translated",
             "value": "%(count)@ KB"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ KB"
+          }
         }
       }
     },
@@ -294,6 +444,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ MB"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ MB"

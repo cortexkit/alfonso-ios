@@ -90,6 +90,8 @@ struct AnswerHistoryEntry: Hashable, Sendable {
     var target: Target? = nil
     /// The names ticked in the request's lists, in the order they were served.
     var picked: [String] = []
+    /// The original objects and array positions for reading `words` for display.
+    var displayRecord: Data? = nil
 
     /// The Fonso a row shows: the one that asked, else the first it was about.
     /// A quick session, a Fonso on another computer and a history deletion stand without a Fonso's picture.
@@ -175,18 +177,21 @@ enum AnswerHistoryReader {
             about: (row["about"] as? [Any] ?? []).compactMap(text),
             facts: facts(row["facts"]), details: facts(row["details"]), refused: facts(row["refused"]),
             choice: choice(row["choice"]), answeredBy: answerer(row["answeredBy"]), shortened: row["shortened"] as? Bool ?? false,
-            target: target(row["target"]), picked: (row["picked"] as? [Any] ?? []).compactMap(text))
+            target: target(row["target"]), picked: (row["picked"] as? [Any] ?? []).compactMap(text),
+            displayRecord: row["words"].flatMap { _ in try? JSONSerialization.data(withJSONObject: row, options: .sortedKeys) })
     }
 
-    private static func text(_ value: Any?) -> String? {
+    static func text(_ value: Any?) -> String? {
         (value as? String).flatMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? nil : $0 }
     }
 
     private static func facts(_ value: Any?) -> [AnswerHistoryEntry.Fact] {
-        (value as? [Any] ?? []).compactMap { value in
-            guard let row = value as? [String: Any], let label = text(row["label"]) else { return nil }
-            return .init(label: label, value: row["value"] as? String ?? "", code: row["code"] as? Bool ?? false)
-        }
+        (value as? [Any] ?? []).compactMap(fact)
+    }
+
+    static func fact(_ value: Any) -> AnswerHistoryEntry.Fact? {
+        guard let row = value as? [String: Any], let label = text(row["label"]) else { return nil }
+        return .init(label: label, value: row["value"] as? String ?? "", code: row["code"] as? Bool ?? false)
     }
 
     private static func choice(_ value: Any?) -> AnswerHistoryEntry.Choice? {

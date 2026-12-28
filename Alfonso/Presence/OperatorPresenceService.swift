@@ -1,7 +1,6 @@
 import Foundation
 import LocalAuthentication
 import Observation
-import Synchronization
 
 enum OperatorPresenceWatchAvailability { case offered, notOffered, retry }
 
@@ -36,8 +35,8 @@ final class OperatorPresencePrompt {
     /// A repeated request can shorten its deadline but must not refresh it. The
     /// transport checks the same bound even after waiting for admission to send.
     final class Lifetime: Sendable {
-        private let storage: Mutex<OperatorPresenceDeadline>
-        init(_ deadline: OperatorPresenceDeadline) { storage = Mutex(deadline) }
+        private let storage: LockedValue<OperatorPresenceDeadline>
+        init(_ deadline: OperatorPresenceDeadline) { storage = LockedValue(deadline) }
         var deadline: OperatorPresenceDeadline { storage.withLock { $0 } }
         func tighten(_ deadline: OperatorPresenceDeadline) { storage.withLock { $0 = $0.tightened(to: deadline) } }
     }
@@ -196,7 +195,7 @@ final class OperatorPresenceService {
         private let isOpen: @Sendable () -> Bool
         private let liveSession: @Sendable () -> UInt64?
         private let session: UInt64
-        private let open = Mutex(true)
+        private let open = LockedValue(true)
 
         init(isOpen: @escaping @Sendable () -> Bool,
              liveSession: @escaping @Sendable () -> UInt64?, session: UInt64) {

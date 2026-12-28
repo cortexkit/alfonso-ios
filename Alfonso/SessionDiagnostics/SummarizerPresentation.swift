@@ -144,6 +144,14 @@ struct SummarizerPresentation {
         case (.details, "person"): title = String(localized: .SessionDiagnostics.contextSummarySignIn)
         case (.card, "capacity"): title = String(localized: .SessionDiagnostics.commandModel)
         case (.details, "capacity"): title = String(localized: .SessionDiagnostics.contextSummaryModel)
+        case (_, "spend_limit"):
+            // Without the other computers' spending nobody knows whether the limit is reached.
+            let isUnchecked = value.cause?.code == "totals_unsynced"
+            title = switch place {
+            case .card: String(localized: isUnchecked ? .SessionDiagnostics.commandSpendCheck : .SessionDiagnostics.commandSpendLimit)
+            case .details: String(localized: isUnchecked ? .SessionDiagnostics.contextSummarySpendCheck : .SessionDiagnostics.contextSummarySpendLimit)
+            }
+            detail = until.map { String(localized: .SessionDiagnostics.contextSummaryAgain(time: $0)) }
         default: title = String(localized: .SessionDiagnostics.contextSummaryWaits)
         }
         let shownCount = place == .card ? count.text : detailsCount

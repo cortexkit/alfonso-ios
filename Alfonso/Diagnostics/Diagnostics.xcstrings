@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "This account is inactive"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesap etkin değil"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not paired"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleştirilmemiş"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesap"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow notifications"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimlere izin ver"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "This measures how soon the message appeared on this phone, not when it arrived on the computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu süre, mesajın bilgisayara ne zaman ulaştığını değil, bu telefonda ne kadar sürede göründüğünü gösterir."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check Apple sign-in with CortexKit…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile açılan oturumu CortexKit ile kontrol et…"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Apple sign-in returned a different account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile açılan oturum farklı bir hesaba ait."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t verify Apple sign-in."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile açılan oturum doğrulanamadı."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Apple sign-in matched this phone’s account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile açılan oturum bu telefonun hesabına ait."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check Apple sign-in?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple ile açılan oturum kontrol edilsin mi?"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Run check"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol et"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CortexKit will count a sign-in. If it doesn’t recognize your Apple account, it may create an account. It may also update your email. This phone will stay signed in as it is."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit bu denemeyi bir oturum açma olarak sayar. Apple hesabınızı tanımazsa yeni bir hesap oluşturabilir. E-posta adresinizi de güncelleyebilir. Bu telefondaki oturum değişmez."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Approval readiness"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay verme durumu"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Approvals"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylar"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Another device needs to approve"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir cihazın bu telefonu onaylaması gerekiyor"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not set up yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz ayarlanmadı"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Ready"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hazır"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Attachments"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekler"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Only the reasons and file types are shown. File names and contents stay private."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca nedenler ve dosya türleri gösterilir. Dosya adları ve içerikleri gizli kalır."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Interrupted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yarıda kaldı"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Started"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başlangıç"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio limit exceeded"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyası sınırı aşıldı"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Audio not supported"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyası desteklenmiyor"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other audio failure"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer ses dosyası hataları"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Unsupported audio type"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenmeyen ses dosyası türü"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avatar couldn’t be shown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar gösterilemedi"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Avatars"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatarlar"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso (build unknown)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso (sürümü bilinmiyor)"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabı kontrol et"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Check connection"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıyı kontrol et"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answered"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt verdi"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Not answering"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt vermiyor"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Computers"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarlar"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connection attempt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı denemesi"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Connection setup"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı kurma adımları"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connection timing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı süreleri"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Lasting connection"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalıcı bağlantı"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delivered"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İletildi"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Recently delivered"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son iletilenler"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delivery"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İletim"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Delivery history stays on this phone. It isn’t part of the connection log."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İletim geçmişi bu telefonda kalır. Bağlantı günlüğüne dahil değildir."
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Check again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden kontrol et"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "Connection attempts"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı denemeleri"
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Computers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarlar"
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "No connections logged in the last 30 minutes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 30 dakikada kaydedilen bağlantı yok"
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t prepare the connection log"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı günlüğü hazırlanamadı"
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "What’s included"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyanın içeriği"
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last 30 minutes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son 30 dakika"
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "Connection log"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı günlüğü"
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Names hidden"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adlar gizli"
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "Network types and timings"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ağ türleri ve süreler"
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No messages, file contents, account details, keys or network addresses."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyada mesaj, dosya içeriği, hesap bilgisi, anahtar veya ağ adresi bulunmaz."
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "Includes this app and the share sheet. Nothing is sent until you choose where to share it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük, bu uygulamadaki ve paylaşım ekranındaki bağlantıları içerir. Nereye göndereceğinizi seçene kadar hiçbir şey gönderilmez."
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preview file"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyayı önizle"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Request types and error codes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstek türleri ve hata kodları"
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share connection log"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı günlüğünü paylaş"
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "Couldn’t prepare the file for sharing."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya paylaşım için hazırlanamadı."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitti"
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "Direct connection check"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan bağlantı kontrolü"
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Past direct check"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski doğrudan bağlantı kontrolü"
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "File limit exceeded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya sınırı aşıldı"
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "File not supported"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya desteklenmiyor"
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Other file failure"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer dosya hataları"
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unsupported file type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenmeyen dosya türü"
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "Internet access"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet erişimi"
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Internet test"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet testi"
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "The internet test checks whether this phone can reach CortexKit. It doesn’t test the computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet testi, bu telefonun CortexKit hizmetine ulaşıp ulaşamadığını kontrol eder. Bilgisayarı test etmez."
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last connection attempt"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son bağlantı denemesi"
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "Last change"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son değişiklik"
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last check"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol"
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "Last checked"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol zamanı"
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last checked: %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son kontrol: %(time)@."
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "Last message"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son mesaj"
+          }
         }
       }
     },
@@ -909,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Last read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son okuma"
           }
         }
       }
@@ -922,6 +1378,12 @@
             "state": "translated",
             "value": "Last renewal"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son yenileme"
+          }
         }
       }
     },
@@ -934,6 +1396,12 @@
             "state": "translated",
             "value": "Last tested"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son test zamanı"
+          }
         }
       }
     },
@@ -945,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The local network is unavailable."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ağ kullanılamıyor."
           }
         }
       }
@@ -970,6 +1444,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld kayıt dahil edilmedi"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld kayıt dahil edilmedi"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -981,6 +1473,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Review the last 30 minutes before sharing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşmadan önce son 30 dakikayı gözden geçirin."
           }
         }
       }
@@ -994,6 +1492,12 @@
             "state": "translated",
             "value": "No recognizable entries"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir kayıt okunamadı"
+          }
         }
       }
     },
@@ -1005,6 +1509,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Make sure %(computer)@ is awake and connected to the internet. Then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarının uyku modunda olmadığını ve internete bağlı olduğunu kontrol edin. Sonra yeniden deneyin."
           }
         }
       }
@@ -1018,6 +1528,12 @@
             "state": "translated",
             "value": "Make sure the computer is awake and connected to the internet. Then try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın uyku modunda olmadığını ve internete bağlı olduğunu kontrol edin. Sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -1030,6 +1546,12 @@
             "state": "translated",
             "value": "Messages and files"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar ve dosyalar"
+          }
         }
       }
     },
@@ -1038,6 +1560,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(value)@ ms"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "%(value)@ ms"
@@ -1054,6 +1582,12 @@
             "state": "translated",
             "value": "More checks"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer kontroller"
+          }
         }
       }
     },
@@ -1065,6 +1599,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next expiry"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geçerlilik sonu"
           }
         }
       }
@@ -1078,6 +1618,12 @@
             "state": "translated",
             "value": "No failures recorded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıtlı hata yok"
+          }
         }
       }
     },
@@ -1089,6 +1635,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No notifications currently listed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda listede bildirim yok"
           }
         }
       }
@@ -1102,6 +1654,12 @@
             "state": "translated",
             "value": "No withdrawals recorded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri çekilen bildirim kaydı yok"
+          }
         }
       }
     },
@@ -1113,6 +1671,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only notifications still listed in Notification Center are shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Bildirim Merkezi’nde hâlâ listelenen bildirimler gösterilir."
           }
         }
       }
@@ -1126,6 +1690,12 @@
             "state": "translated",
             "value": "Allow notifications to get alerts while Alfonso is closed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso kapalıyken bildirim almak için bildirimlere izin verin."
+          }
         }
       }
     },
@@ -1137,6 +1707,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notification setup finished."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim kurulumu tamamlandı."
           }
         }
       }
@@ -1150,6 +1726,12 @@
             "state": "translated",
             "value": "Off"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
         }
       }
     },
@@ -1161,6 +1743,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow notifications in iOS Settings to get alerts while Alfonso is closed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso kapalıyken bildirim almak için iOS Ayarlarında bildirimlere izin verin."
           }
         }
       }
@@ -1174,6 +1762,12 @@
             "state": "translated",
             "value": "Notifications are off"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler kapalı"
+          }
         }
       }
     },
@@ -1185,6 +1779,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t finish notification setup."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim kurulumu tamamlanamadı."
           }
         }
       }
@@ -1198,6 +1798,12 @@
             "state": "translated",
             "value": "This phone is on your account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon hesabınızda"
+          }
         }
       }
     },
@@ -1209,6 +1815,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On this phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda"
           }
         }
       }
@@ -1222,6 +1834,12 @@
             "state": "translated",
             "value": "Open iOS Settings"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Ayarlarını aç"
+          }
         }
       }
     },
@@ -1233,6 +1851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open approval request"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay isteğini aç"
           }
         }
       }
@@ -1246,6 +1870,12 @@
             "state": "translated",
             "value": "You can use a different account the next time you sign in."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir sonraki oturumda farklı bir hesap kullanabilirsiniz."
+          }
         }
       }
     },
@@ -1257,6 +1887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn’t change the account setting on this phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefondaki hesap ayarı değiştirilemedi."
           }
         }
       }
@@ -1270,6 +1906,12 @@
             "state": "translated",
             "value": "Permission doesn’t show whether notifications have been delivered."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin durumu, bildirimlerin iletilip iletilmediğini göstermez."
+          }
         }
       }
     },
@@ -1281,6 +1923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Failed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarısız"
           }
         }
       }
@@ -1294,6 +1942,12 @@
             "state": "translated",
             "value": "Photo limit exceeded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf sınırı aşıldı"
+          }
         }
       }
     },
@@ -1305,6 +1959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo not supported"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf desteklenmiyor"
           }
         }
       }
@@ -1318,6 +1978,12 @@
             "state": "translated",
             "value": "Other photo failure"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer fotoğraf hataları"
+          }
         }
       }
     },
@@ -1329,6 +1995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unsupported photo type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenmeyen fotoğraf türü"
           }
         }
       }
@@ -1342,6 +2014,12 @@
             "state": "translated",
             "value": "Reached CortexKit"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit hizmetine ulaşıldı"
+          }
         }
       }
     },
@@ -1353,6 +2031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refresh interval"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenileme aralığı"
           }
         }
       }
@@ -1366,6 +2050,12 @@
             "state": "translated",
             "value": "Refresh"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenile"
+          }
         }
       }
     },
@@ -1377,6 +2067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registered with iOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS sistemine kayıtlı"
           }
         }
       }
@@ -1390,6 +2086,12 @@
             "state": "translated",
             "value": "Registration"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt"
+          }
         }
       }
     },
@@ -1401,6 +2103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Registration time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt zamanı"
           }
         }
       }
@@ -1414,6 +2122,12 @@
             "state": "translated",
             "value": "Recent rendering failures"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son görüntüleme hataları"
+          }
         }
       }
     },
@@ -1425,6 +2139,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso renews your sign-in automatically."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso oturumunuzu otomatik olarak yeniler."
           }
         }
       }
@@ -1438,6 +2158,12 @@
             "state": "translated",
             "value": "If a computer is offline, signing in again won’t bring it back online. Check the connection first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir bilgisayar çevrimdışıysa yeniden oturum açmak onu çevrimiçi yapmaz. Önce bağlantıyı kontrol edin."
+          }
         }
       }
     },
@@ -1449,6 +2175,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Before you make changes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik yapmadan önce"
           }
         }
       }
@@ -1462,6 +2194,12 @@
             "state": "translated",
             "value": "Try to finish setting up notifications on this phone. This won’t ask for notification permission."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonda bildirim kurulumunu tamamlamayı yeniden deneyin. Bu işlem bildirim izni istemez."
+          }
         }
       }
     },
@@ -1473,6 +2211,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retry notification setup"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim kurulumunu yeniden dene"
           }
         }
       }
@@ -1486,6 +2230,12 @@
             "state": "translated",
             "value": "Retry notification setup"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirim kurulumunu yeniden dene"
+          }
         }
       }
     },
@@ -1497,6 +2247,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repair options"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarım seçenekleri"
           }
         }
       }
@@ -1510,6 +2266,12 @@
             "state": "translated",
             "value": "Only for a phone added to the wrong account. This allows a different account at the next sign-in. It doesn’t delete the account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca yanlış hesaba eklenen telefonlar için kullanın. Bir sonraki oturumu farklı bir hesapla açabilirsiniz. Bu işlem hesabı silmez."
+          }
         }
       }
     },
@@ -1521,6 +2283,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Allow a different account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farklı bir hesaba izin ver"
           }
         }
       }
@@ -1534,6 +2302,12 @@
             "state": "translated",
             "value": "Allow a different account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farklı bir hesaba izin ver"
+          }
         }
       }
     },
@@ -1545,6 +2319,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reconfirm this phone with the same account and replace its notification key. Another device may need to approve."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonu aynı hesapla yeniden doğrulayın ve bildirim anahtarını yenileyin. Başka bir cihazın onay vermesi gerekebilir."
           }
         }
       }
@@ -1558,6 +2338,12 @@
             "state": "translated",
             "value": "Sign in again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden oturum aç"
+          }
         }
       }
     },
@@ -1569,6 +2355,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue to sign in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum açmaya geç"
           }
         }
       }
@@ -1582,6 +2374,12 @@
             "state": "translated",
             "value": "Send history size"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderim geçmişinin boyutu"
+          }
         }
       }
     },
@@ -1593,6 +2391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Diagnostics"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tanılama"
           }
         }
       }
@@ -1606,6 +2410,12 @@
             "state": "translated",
             "value": "Notifications"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler"
+          }
         }
       }
     },
@@ -1617,6 +2427,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntıları göster"
           }
         }
       }
@@ -1630,6 +2446,12 @@
             "state": "translated",
             "value": "Show progress"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlerlemeyi göster"
+          }
         }
       }
     },
@@ -1641,6 +2463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign-in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum"
           }
         }
       }
@@ -1654,6 +2482,12 @@
             "state": "translated",
             "value": "Sign in again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden oturum açın"
+          }
         }
       }
     },
@@ -1665,6 +2499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sign-in renewal needed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturumun yenilenmesi gerekiyor"
           }
         }
       }
@@ -1678,6 +2518,12 @@
             "state": "translated",
             "value": "Sign-in is unavailable."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda oturum açılamıyor."
+          }
         }
       }
     },
@@ -1689,6 +2535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slow requests"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yavaş istekler"
           }
         }
       }
@@ -1702,6 +2554,12 @@
             "state": "translated",
             "value": "Started check"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrolün başlangıcı"
+          }
         }
       }
     },
@@ -1713,6 +2571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol ediliyor"
           }
         }
       }
@@ -1726,6 +2590,12 @@
             "state": "translated",
             "value": "Couldn't check"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol edilemedi"
+          }
         }
       }
     },
@@ -1737,6 +2607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not checked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol edilmedi"
           }
         }
       }
@@ -1750,6 +2626,12 @@
             "state": "translated",
             "value": "Not recorded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydedilmemiş"
+          }
         }
       }
     },
@@ -1761,6 +2643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddedildi"
           }
         }
       }
@@ -1774,6 +2662,12 @@
             "state": "translated",
             "value": "Connect securely"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güvenli bağlantı kurma"
+          }
         }
       }
     },
@@ -1785,6 +2679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Device identity"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cihaz kimliği"
           }
         }
       }
@@ -1798,6 +2698,12 @@
             "state": "translated",
             "value": "Direct internet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan internet bağlantısı"
+          }
         }
       }
     },
@@ -1809,6 +2715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Discovered local routes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bulunan yerel yollar"
           }
         }
       }
@@ -1822,6 +2734,12 @@
             "state": "translated",
             "value": "Local discovery"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ağda arama"
+          }
         }
       }
     },
@@ -1833,6 +2751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Find direct routes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan yol arama"
           }
         }
       }
@@ -1846,6 +2770,12 @@
             "state": "translated",
             "value": "Known local routes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilinen yerel yollar"
+          }
         }
       }
     },
@@ -1857,6 +2787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Other connection step"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer bağlantı adımı"
           }
         }
       }
@@ -1870,6 +2806,12 @@
             "state": "translated",
             "value": "Relay access"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktarma sunucusuna erişim"
+          }
         }
       }
     },
@@ -1881,6 +2823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connection service"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı hizmeti"
           }
         }
       }
@@ -1894,6 +2842,12 @@
             "state": "translated",
             "value": "Support"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destek"
+          }
         }
       }
     },
@@ -1905,6 +2859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Test current direct connection"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anki doğrudan bağlantıyı test et"
           }
         }
       }
@@ -1918,6 +2878,12 @@
             "state": "translated",
             "value": "Test internet access"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnternet erişimini test et"
+          }
         }
       }
     },
@@ -1929,6 +2895,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time to appear"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünme süresi"
           }
         }
       }
@@ -1942,6 +2914,12 @@
             "state": "translated",
             "value": "Handling"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşleme"
+          }
         }
       }
     },
@@ -1953,6 +2931,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Queued"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sırada bekleme"
           }
         }
       }
@@ -1966,6 +2950,12 @@
             "state": "translated",
             "value": "Connection ready"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı hazır"
+          }
         }
       }
     },
@@ -1977,6 +2967,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Received available actions"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılabilen işlemler alındı"
           }
         }
       }
@@ -1990,6 +2986,12 @@
             "state": "translated",
             "value": "Computer replied"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar yanıt verdi"
+          }
         }
       }
     },
@@ -2001,6 +3003,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Round trip"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gidiş dönüş"
           }
         }
       }
@@ -2014,6 +3022,12 @@
             "state": "translated",
             "value": "Sent available actions"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılabilen işlemler gönderildi"
+          }
         }
       }
     },
@@ -2025,6 +3039,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Total time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplam süre"
           }
         }
       }
@@ -2038,6 +3058,12 @@
             "state": "translated",
             "value": "App verification"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama doğrulaması"
+          }
         }
       }
     },
@@ -2049,6 +3075,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wait before sending"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Göndermeden önce bekleme"
           }
         }
       }
@@ -2062,6 +3094,12 @@
             "state": "translated",
             "value": "Unreadable notifications"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamayan bildirimler"
+          }
         }
       }
     },
@@ -2073,6 +3111,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audio too large"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses dosyası çok büyük"
           }
         }
       }
@@ -2086,6 +3130,12 @@
             "state": "translated",
             "value": "File too large"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya çok büyük"
+          }
         }
       }
     },
@@ -2097,6 +3147,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Photo too large"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf çok büyük"
           }
         }
       }
@@ -2110,6 +3166,12 @@
             "state": "translated",
             "value": "Video too large"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video çok büyük"
+          }
         }
       }
     },
@@ -2121,6 +3183,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checks for news"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bilgi kontrolü"
           }
         }
       }
@@ -2134,6 +3202,12 @@
             "state": "translated",
             "value": "Succeeded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başarılı"
+          }
         }
       }
     },
@@ -2145,6 +3219,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Direct internet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doğrudan internet bağlantısı"
           }
         }
       }
@@ -2158,6 +3238,12 @@
             "state": "translated",
             "value": "Local network"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yerel ağ"
+          }
         }
       }
     },
@@ -2169,6 +3255,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relay"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktarma sunucusu"
           }
         }
       }
@@ -2182,6 +3274,12 @@
             "state": "translated",
             "value": "Video limit exceeded"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video sınırı aşıldı"
+          }
         }
       }
     },
@@ -2193,6 +3291,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Video not supported"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video desteklenmiyor"
           }
         }
       }
@@ -2206,6 +3310,12 @@
             "state": "translated",
             "value": "Other video failure"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer video hataları"
+          }
         }
       }
     },
@@ -2217,6 +3327,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unsupported video type"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desteklenmeyen video türü"
           }
         }
       }
@@ -2230,6 +3346,12 @@
             "state": "translated",
             "value": "Another device needs to approve this phone. Open the request to check its status."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir cihazın bu telefonu onaylaması gerekiyor. Durumu görmek için onay isteğini açın."
+          }
         }
       }
     },
@@ -2242,6 +3364,12 @@
             "state": "translated",
             "value": "Waiting for approval"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay bekleniyor"
+          }
         }
       }
     },
@@ -2253,6 +3381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Withdrawn notifications"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri çekilen bildirimler"
           }
         }
       }

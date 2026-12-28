@@ -43,6 +43,7 @@ extension TranscriptLastRun {
         case "max_steps": return String(localized: .Chat.replyStepLimit)
         case "context_ceiling": return String(localized: .Chat.replyContextFull)
         case "paused":
+            if let check = SpendingCheck(code: reason) { return check.waiting }
             if reason == "spend_limit" { return spendLimitText(now: now, calendar: calendar, locale: locale) }
             if reason == "account_limit" {
                 guard let resumeNotBeforeMs else { return String(localized: .Chat.waitAccount) }
@@ -60,6 +61,7 @@ extension TranscriptLastRun {
                 ? String(localized: .Chat.waitMakingRoom)
                 : String(localized: .Chat.waitForRoom)
         case "error", "failed":
+            if let check = SpendingCheck(code: error?.providerCode) { return check.stoppedReply }
             switch error?.providerCode {
             case "output_limit": return String(localized: .Chat.replyOutputLimits)
             case "tool_loop": return String(localized: .Chat.replyLoop)
@@ -145,7 +147,7 @@ extension TranscriptLastRun {
     /// countdown name no such end.
     private func givingUp(_ awaits: Awaits, now: Date, calendar: Calendar, locale: Locale) -> String {
         let searches = ["account_free", "quota_reading", "routing_hold", "account_selection_unavailable"]
-        guard awaits.party == "runner", !searches.contains(awaits.reason ?? ""),
+        guard awaits.party == "runner", !searches.contains(awaits.reason ?? ""), SpendingCheck(code: awaits.reason) == nil,
               let deadline = awaits.deadlineMs.map({ Date(timeIntervalSince1970: Double($0) / 1000) }), deadline > now
         else { return "" }
         let time = SendProblem.accountTime(deadline, now: now, calendar: calendar, locale: locale)
@@ -176,6 +178,7 @@ extension TranscriptLastRun {
             default: return String(localized: .Chat.waitYou)
             }
         }
+        if let check = SpendingCheck(code: awaits.reason) { return check.waiting }
         switch awaits.reason {
         case "account_limit":
             return tryingAgain(String(localized: .Chat.waitAccount), at: time)

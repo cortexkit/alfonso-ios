@@ -932,7 +932,7 @@ enum AgentPagePresentation {
         default:
             let label = waitedAgent(wait, agentName: agentName).label
             // A part that its owner took off the board was never finished.
-            let name: String? = label == waitingOnNameless ? nil : label.prefix(1).uppercased() + label.dropFirst()
+            let name: String? = label == waitingOnNameless ? nil : label.asSentenceStart
             return wait.refEnd == "removed" ? String(localized: .Home.endedFonsoRemoved(name: name)) : String(localized: .Home.endedFonso(name: name))
         }
     }

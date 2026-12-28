@@ -95,7 +95,7 @@ struct AgentDetailsRow: Equatable, @unchecked Sendable {
             case let .live(entry, owner): AgentHistoryPresentation.liveLine(entry, ownerName: owner, now: now)
             case let .duration(entry): AgentHistoryPresentation.duration(of: entry, now: now) ?? ""
             case let .closed(ask): "\(AgentHistoryPresentation.outcome(ask.outcome)) · \(BoardTime.relative(ask.closedAtMs, now: now))"
-            case let .day(ms): AgentHistoryPresentation.dayHeading(ms, now: now).uppercased()
+            case let .day(ms): AgentHistoryPresentation.dayHeading(ms, now: now).inCapitals
             case let .shell(row): ShellsWording.mark(row, now: now).text
             }
         }
@@ -370,7 +370,7 @@ extension AgentDetailsRowPreparer {
 
     func heading(_ id: Row.ID, _ title: String, width: CGFloat, before: CGFloat = 0, count: Int? = nil,
                  x: CGFloat = 2, day: Int64? = nil) -> Row {
-        let text = title.uppercased()
+        let text = title.inCapitals
         let height = lineHeight(.section)
         let titleWidth = count == nil ? width - x : natural(text, .section) + CGFloat(text.count) * 1.1 + 1
         var pieces = [Piece(frame: box(x, 0, titleWidth, height), content: .text(text, .section, .soft, lines: 1, spacing: 0))]
@@ -559,7 +559,7 @@ extension AgentDetailsRowPreparer {
             let rows = day.entries.flatMap { entry in (branches[entry.key] ?? []).enumerated().map { ($0.element, $0.offset == 0) } }
             for (index, entry) in rows.enumerated() {
                 let dividesNextBranch = index + 1 < rows.count && rows[index + 1].1
-                result.append(finishedWork(entry.0, width: w, now: now, position: position(index, rows.count),
+                result.append(finishedWork(entry.0, on: input.scopeComputer ?? input.computer, width: w, now: now, position: position(index, rows.count),
                                             divider: dividesNextBranch, before: index == 0 ? 10 : 0))
             }
         }
@@ -653,7 +653,7 @@ extension AgentDetailsRowPreparer {
                    clock: [clockIndex + 1: clock], action: .work(entry), accessibilityHint: String(localized: .Home.workShowDetails))
     }
 
-    private func finishedWork(_ work: AgentWorkTree.Row, width w: CGFloat, now: Date, position: AgentBoardRow.Position,
+    private func finishedWork(_ work: AgentWorkTree.Row, on computer: String?, width w: CGFloat, now: Date, position: AgentBoardRow.Position,
                               divider: Bool, before: CGFloat) -> Row {
         let entry = work.entry
         let x = CGFloat(work.indent) * 16
@@ -664,7 +664,11 @@ extension AgentDetailsRowPreparer {
         let title = label(History.title(of: entry), .medium, .normal, textX, 12, textWidth, lines: 2)
         let meta = lineHeight(.meta)
         let statusY = title.frame.maxY + 5
-        let height = statusY + meta + 12
+        // Only what happened. The work's card has the reason behind it as well.
+        let failure = History.failure(of: entry, on: computer).map {
+            label($0.short, .meta, .soft, textX, statusY + meta + 4, textWidth, lines: 2)
+        }
+        let height = (failure?.frame.maxY ?? statusY + meta) + 12
         let tone = History.tone(of: entry)
         let color: Ink = switch tone {
         case .running: .accent
@@ -683,6 +687,7 @@ extension AgentDetailsRowPreparer {
             if entry.endedAtMs == nil { clocks[pieces.count] = .duration(entry) }
             pieces.append(label(time, .meta, .faint, start, statusY, w - start - 26))
         }
+        if let failure { pieces.append(failure) }
         if let score {
             let h = lineHeight(.tabCount) + 6
             let x = w - 35 - scoreWidth

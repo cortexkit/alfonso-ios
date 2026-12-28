@@ -18,7 +18,8 @@ struct ChatListState: Equatable, Sendable {
     /// plain text is then a part of its work.
     let messageTool: String?
     let harness: String?
-    /// The chat's history is still being taken in.
+    /// The computer is still taking in the chat's older messages, for example after the Fonso changed its harness. Until that's done, the
+    /// chat stays as it is, and only new messages come.
     let takesInHistory: Bool
     /// Nobody can tell whether the chat's program still runs.
     let hostIsUnknown: Bool

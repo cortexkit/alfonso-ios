@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Hire a Fonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso işe al"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Also on %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bilgisayarında da var"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Also on %(name)@ (away)"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bilgisayarında da var (ulaşılamıyor)"
+          }
         }
       }
     },
@@ -66,6 +96,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avatar"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Avatar"
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Another"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başkasını çiz"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yabani"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hire %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe al: %(name)@"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "Hire"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe al"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Closing this doesn't stop the hire."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfayı kapatsanız da işe alım sürer."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "%(name)@ was created."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonso oluşturuldu."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ exists, and its chat has started."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ oluşturuldu ve sohbeti başladı."
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "%(name)@ exists, with no chat yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ oluşturuldu, ama henüz sohbeti yok."
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Works in"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışacağı yer"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "The hire form couldn't open. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım formu açılamadı. Yeniden deneyin."
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "From %(publisher)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yayıncı: %(publisher)@."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "This persona asks you to choose options when it's installed. Install it from the Catalog first, then hire it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu personayı yüklerken bazı seçimler yapmanız gerekiyor. Fonsoyu işe almadan önce personayı Katalog bölümünden yükleyin."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "In charge of"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorumluluk alanı"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "The phone lost the answer. Try again; it won't hire twice."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarın yanıtı ulaşmadı. Yeniden deneyebilirsiniz; aynı Fonso iki kez işe alınmaz."
+          }
         }
       }
     },
@@ -262,6 +388,12 @@
             "state": "translated",
             "value": "Made of"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nelerden oluşuyor"
+          }
         }
       }
     },
@@ -270,6 +402,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Model"
@@ -286,6 +424,12 @@
             "state": "translated",
             "value": "Only models %(runner)@ can run are listed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca %(runner)@ programının çalıştırabildiği modeller listeleniyor."
+          }
         }
       }
     },
@@ -297,6 +441,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ad"
           }
         }
       }
@@ -310,6 +460,12 @@
             "state": "translated",
             "value": "This app isn't allowed to hire on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu uygulamanın %(computer)@ bilgisayarında işe alma izni yok."
+          }
         }
       }
     },
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "On the %(name)@ workspace"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ çalışma alanında"
+          }
         }
       }
     },
@@ -330,6 +492,12 @@
       "extractionState": "manual",
       "localizations": {
         "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Persona"
+          }
+        },
+        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Persona"
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Built in."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit ile gelir."
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Into %(project)@ · reports to %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(project)@ projesine · bağlı olduğu Fonso: %(name)@"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "The project’s folders. It changes code through workers, as %(name)@ does."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projenin klasörleri. %(name)@ gibi yeni Fonso da kod değişikliklerini yardımcı ajanlarla yapar."
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A workspace head for the %(name)@ workspace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ çalışma alanına sorumlu Fonso"
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "Reports to"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlı olduğu"
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "Runner"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştıran program"
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Runs on"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştıran program"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Make %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonsoyu oluşturma"
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Give it its persona and purpose"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personasını ve görevini belirleme"
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Start its first chat on %(harness)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk sohbetini %(harness)@ programında başlatma"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tell it who hired it and who it reports to"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onu kimin işe aldığını ve kime bağlı olduğunu bildirme"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Hiring %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ işe alınıyor"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unnamed computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız bilgisayar"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "This hire was stopped, so it won't carry on."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işe alım durduruldu, bu yüzden devam etmeyecek."
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This hire can't be sent as it is. Close this and start the hire again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım isteği bu hâliyle gönderilemiyor. Sayfayı kapatıp baştan başlayın."
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "%(program)@ can't run %(model)@ for this account right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ şu anda bu hesapla %(model)@ modelini çalıştıramıyor."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its first chat didn't start."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İlk sohbeti başlamadı."
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "This hire clashes with an earlier one. Close this and start the hire again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işe alım önceki bir işe alımla çakışıyor. Sayfayı kapatıp işe alıma yeniden başlayın."
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The project folder isn’t on %(computer)@. Choose a computer that has the folder."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje klasörü %(computer)@ bilgisayarında yok. Klasörün bulunduğu bir bilgisayar seçin."
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "The project's folder can't be found on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projenin klasörü %(computer)@ bilgisayarında bulunamıyor."
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The project's folder isn't approved yet. Approve it in Projects first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projenin klasörü henüz onaylanmamış. Önce Projeler sayfasında onaylayın."
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "The project's folders changed during the hire. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım sırasında projenin klasörleri değişti. Yeniden deneyin."
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(program)@ can't run a hired Fonso. Pick another."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@, işe alınan bir Fonsoyu çalıştıramıyor. Başka bir program seçin."
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "A workspace head can't report to another workspace head yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir çalışma alanı sorumlusu henüz başka bir çalışma alanı sorumlusuna bağlı olamıyor."
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It can't report to that Fonso: that would make a loop in who reports to whom."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonso bu Fonsoya bağlanamaz. Sorumlular birbirine döngü oluşturacak şekilde bağlanmış olur."
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "%(program)@ doesn't offer %(model)@ right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(program)@ programında şu anda %(model)@ modeli yok."
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@'s name isn't confirmed yet. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adı henüz doğrulanmadı. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "%(name)@ couldn't be made under that name."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adıyla bir Fonso oluşturulamadı."
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another Fonso in this workspace already has that name."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu çalışma alanında başka bir Fonso zaten bu adı kullanıyor."
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "The project has no head for it to report to. Hire the head first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Projede yeni Fonsonun bağlı olacağı bir sorumlu Fonso yok. Önce sorumlu Fonsoyu işe alın."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The proposal is no longer open, so nobody was hired for it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım önerisi artık açık değil. Bu öneriyle kimse işe alınmadı."
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "Its first note didn't arrive."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonsoya ilk not ulaşmadı."
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ wasn't told."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonsoya haber verilmedi."
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "Its head wasn't told."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorumlu Fonsoya haber verilmedi."
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The hire couldn't be made."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso işe alınamadı."
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Another installation on %(computer)@ hasn't finished yet. Try again once it has."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında başka bir yükleme henüz bitmedi. Bitince yeniden deneyin."
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its own working folder couldn't be made on %(computer)@, so its first chat didn't start. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonso için %(computer)@ bilgisayarında çalışma klasörü oluşturulamadı. Bu yüzden ilk sohbeti başlamadı. Yeniden deneyin."
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "Its persona couldn't be set."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonsonun personası ayarlanamadı."
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its persona isn't active on %(computer)@ yet. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonsonun personası %(computer)@ bilgisayarında henüz etkin değil. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "That persona can’t be used for a Fonso. Pick another persona."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu persona bir Fonso için kullanılamıyor. Başka bir persona seçin."
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Say what it is in charge of."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hangi işlerden sorumlu olacağını yazın."
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "Who it reports to can't be set on %(computer)@ yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonsonun kime bağlı olacağı %(computer)@ bilgisayarında henüz ayarlanamıyor."
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The hire couldn't be saved. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım kaydedilemedi. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "It can't report to that Fonso: a workspace head reports only to a head in its own workspace."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonso o Fonsoya bağlı olamaz: bir çalışma alanı sorumlusu yalnızca kendi çalışma alanındaki bir sorumluya bağlı olabilir."
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "That place already has a Fonso in it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O yerde zaten bir Fonso var."
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "This hire couldn't be read. Close this and start the hire again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İşe alım isteği okunamadı. Sayfayı kapatıp baştan başlayın."
+          }
         }
       }
     },
@@ -909,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The workspace's folder is on another computer. Hire its workspace head there."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanının klasörü başka bir bilgisayarda. Çalışma alanı sorumlusunu orada işe alın."
           }
         }
       }
@@ -922,6 +1378,12 @@
             "state": "translated",
             "value": "The workspace's folder isn't approved yet. Approve it in Projects first."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanının klasörü henüz onaylanmamış. Önce Projeler sayfasında onaylayın."
+          }
         }
       }
     },
@@ -933,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set this workspace's folder on its computer first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce bu çalışma alanının klasörünü, bulunduğu bilgisayarda ayarlayın."
           }
         }
       }
@@ -946,6 +1414,12 @@
             "state": "translated",
             "value": "The workspace's folder. It can start and read this workspace's project heads and message anyone here. It starts no workers."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanının klasörü. Yeni Fonso bu çalışma alanındaki proje sorumlularını başlatabilir, yazdıklarını okuyabilir ve buradaki herkese mesaj gönderebilir. Yardımcı ajan başlatmaz."
+          }
         }
       }
     },
@@ -957,6 +1431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hire a workspace head"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanı sorumlusu olarak Fonso işe al"
           }
         }
       }
@@ -970,6 +1450,12 @@
             "state": "translated",
             "value": "Try again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
         }
       }
     },
@@ -981,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }

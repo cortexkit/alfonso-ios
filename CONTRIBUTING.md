@@ -49,10 +49,12 @@ A merge is landed the same way: the gate runs on the merge commit itself, and `m
 
 ## Where code goes
 
-- **A new daemon operation** starts as a case in `FedOperation` (`Alfonso/Fed/FedOperations.swift`); callers pass `.rawValue`, never a literal. Its typed call is a `ManagementClient` extension beside the feature that uses it. If a module other than the executive module serves it, add it to `FedManagementClient.moduleOverrides`. See [Transport](docs/transport.md).
+- **A new daemon operation** starts as a case in `FedOperation` (`Alfonso/Base/Fed/FedOperations.swift`); callers pass `.rawValue`, never a literal. Its typed call is a `ManagementClient` extension beside the feature that uses it. If a module other than the executive module serves it, add it to `FedManagementClient.moduleOverrides`. See [Transport](docs/transport.md).
 - **Decoding** is tolerant of absent optional fields and decodes list rows one at a time, so one unreadable row costs only itself. Absent and unknown values stay absent; never decode a missing value as zero.
 - **Navigation** uses typed routes in `Alfonso/Navigation/`; never register a bare `String` destination.
-- **Push payload keys** live only in `Alfonso/Push/PushPayloadKeys.swift`, which both the app and the extension compile. See the [push payload contract](docs/push-payload-contract.md).
+- **Push payload keys** live only in `Alfonso/Base/Push/PushPayloadKeys.swift`, which both the app and the extension compile. See the [push payload contract](docs/push-payload-contract.md).
 - **Producer fixtures** go in `AlfonsoTests/Fixtures/<tag>/`, copied byte-exact from the producer's tag, with a pin in `project.yml` under `samplePins`. `scripts/check-sample-pins.py` compares them with their source. Names, ids and paths of real people never go into a sample.
 - **Transport code** belongs in the SDK in cortexkit/subconscious, not here; `TransportOwnershipTests` refuses transport types declared in the app.
+- **A test** goes into the folder of its area under `AlfonsoTests/`; what several areas need goes into `AlfonsoTestSupport/`. See [Where a test goes](docs/testing.md#where-a-test-goes).
+- **What every area needs** goes into `Alfonso/Base/`, marked `package`; it can't name an area. See [How the parts are compiled](docs/architecture.md#how-the-parts-are-compiled).
 - **Documentation** goes in `docs/`, one topic per file, named for its subject, describing the code as it is now. Start from the [architecture](docs/architecture.md).

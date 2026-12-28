@@ -1,6 +1,5 @@
 import Foundation
 import Observation
-import Synchronization
 
 struct ReviewLocation: Codable, Hashable, Sendable {
     let computer: String
@@ -68,7 +67,7 @@ private final class ReviewDraftWriter: Sendable {
     /// has already started to save.
     private static let queue = DispatchQueue(label: "review-draft-writes", qos: .userInitiated)
     private let url: URL
-    private let state = Mutex(State())
+    private let state = LockedValue(State())
 
     init(url: URL) { self.url = url }
 

@@ -82,8 +82,10 @@ if len(matches) != 1 or not matches[0][1]:
 print(matches[0][1])
 PY
 )"
-  SUITE_ARGS=("-only-testing:AlfonsoTests/$SUITE")
-  echo "==> limiting the mutation run to AlfonsoTests/$SUITE"
+  SUITE_SHORT="${SUITE##*/}"
+  TEST_BUNDLE="$(python3 -B scripts/test_bundles.py target-for-suite "$SUITE_SHORT")"
+  SUITE_ARGS=("-only-testing:$TEST_BUNDLE/$SUITE")
+  echo "==> limiting the mutation run to $TEST_BUNDLE/$SUITE"
 fi
 
 # Set here rather than assumed from the caller's environment: with the Command

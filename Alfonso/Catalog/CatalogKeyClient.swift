@@ -58,7 +58,7 @@ struct CatalogKeyClient: Sendable {
     /// for any answer that doesn't name this computer's key.
     func depositTarget(computerID: String) async throws -> SecretDepositTarget {
         guard management.computerID == computerID,
-              let memberID = SecretVaultMembers.memberID(computerID: computerID) else { throw SetupRequired() }
+              let memberID = ComputerFingerprint.vaultMember(computerID: computerID) else { throw SetupRequired() }
         let keys: SecretReply.DepositKeys
         do { keys = try await management.secretDepositKeys() }
         catch {

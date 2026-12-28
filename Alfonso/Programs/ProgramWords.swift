@@ -1,4 +1,6 @@
 import Foundation
+import SignedKit
+import SubcFed
 
 /// What is said about a program that a sign-in or a chat works only through. The words are the desktop's
 /// dialog, with the computer's name in place of "this computer". What the desktop offers a button for and the
@@ -106,9 +108,29 @@ enum ProgramWords {
         return row.state == .needsUpdate ? String(localized: .Programs.programUpdatePi(computer: computer)) : String(localized: .Programs.programOwnPi(computer: computer))
     }
 
-    /// "Your Claude Code 2.1.9 doesn’t work with CortexKit: ‹reason›."
-    static func doesntWork(_ row: ProgramRow) -> String {
+    /// A reason in the app's words: what happened, and what the person can do. Nil without causes, or with one that this app doesn't know.
+    struct Cause: Equatable {
+        let says: String
+        let help: String?
+
+        init?(_ causes: FedJSONValue?, on computer: String) {
+            guard let causes, let kept = Trouble.Causes(detail: .object(.init(["causes": causes])), message: nil),
+                  let first = Trouble(kept, module: HarnessInstallWire.moduleID, on: computer)?.first, first.isKnown else { return nil }
+            says = CauseText().string(first.says)
+            help = first.help.map { CauseText().string($0) }
+        }
+
+        var sentences: [String] { [says, help].compactMap(\.self) }
+    }
+
+    /// "Your Claude Code 2.1.9 doesn’t work with CortexKit: ‹reason›." With a known cause, that is a sentence of its own.
+    static func doesntWork(_ row: ProgramRow, on computer: String) -> String {
         let program = nameWithVersion(row)
+        if let cause = Cause(row.causes, on: computer) {
+            let fails = row.source == "thalamus" ? String(localized: .Programs.programCortexkitCopyFails(program: program))
+                : String(localized: .Programs.programYourCopyFails(program: program))
+            return "\(fails) \(cause.says)"
+        }
         return switch (row.source == "thalamus", inSentence(row.reason)) {
         case let (true, reason?): String(localized: .Programs.programCortexkitCopyFailsWhy(program: program, reason: reason))
         case (true, nil): String(localized: .Programs.programCortexkitCopyFails(program: program))
@@ -117,8 +139,10 @@ enum ProgramWords {
         }
     }
 
-    static func settingsCopyFails(_ program: HarnessProgram, reason: String?, on computer: String) -> String {
-        let fails = if let reason = inSentence(reason) {
+    static func settingsCopyFails(_ program: HarnessProgram, reason: String?, causes: FedJSONValue?, on computer: String) -> String {
+        let fails = if let cause = Cause(causes, on: computer) {
+            "\(String(localized: .Programs.programSettingsCopyFails(program: name(program)))) \(cause.says)"
+        } else if let reason = inSentence(reason) {
             String(localized: .Programs.programSettingsCopyFailsWhy(program: name(program), reason: reason))
         } else { String(localized: .Programs.programSettingsCopyFails(program: name(program))) }
         return "\(fails) \(String(localized: .Programs.programOpenSettings(computer: computer)))"
@@ -292,8 +316,8 @@ extension ProgramPage {
             return
         }
         switch facts.trouble {
-        case .refused(let code, let message)?:
-            self = Self.refused(program, computer, code: code, message: message)
+        case .refused(let code, let message, let causes)?:
+            self = Self.refused(program, computer, code: code, message: message, causes: causes)
             return
         case .asksAlready?:
             self = Self.stopped(program, computer, String(localized: .Programs.programAsksAlready(computer: computer)))
@@ -334,7 +358,7 @@ extension ProgramPage {
         }
         if row.settingsCopyFails {
             self = ProgramPage(kind: .cantStart, title: ProgramWords.couldnt(program, on: computer),
-                               paragraphs: [ProgramWords.settingsCopyFails(program, reason: row.reason, on: computer)],
+                               paragraphs: [ProgramWords.settingsCopyFails(program, reason: row.reason, causes: row.causes, on: computer)],
                                buttons: [Self.close])
             return
         }
@@ -372,7 +396,7 @@ extension ProgramPage {
                           Button(title: ProgramWords.notNow, action: .close)])
         }
         let isBroken = row.state == .needsUpdate
-        let why = isBroken ? ProgramWords.doesntWork(row) : ProgramWords.why(program, on: computer)
+        let why = isBroken ? ProgramWords.doesntWork(row, on: computer) : ProgramWords.why(program, on: computer)
         guard row.canInstall else {
             return ProgramPage(
                 kind: .cantStart,
@@ -391,16 +415,31 @@ extension ProgramPage {
     }
 
     private static func failed(_ row: ProgramRow, _ computer: String) -> ProgramPage {
-        let canHelp = row.canInstall && row.failure != .unsafePath
+        let canHelp = row.canInstall && row.failure != .unsafePath, cause = ProgramWords.Cause(row.causes, on: computer)
+        var why = [ProgramWords.failure(row, on: computer)]
+        if let cause {
+            switch row.failure {
+            // The sentence about the person's own copy leaves what is wrong with it to the reason below it.
+            case .doesntStart where row.source == "person", .unnamed where row.source == "person": why.append(cause.says)
+            case .other, .unnamed: why = cause.sentences
+            // The app's own sentence says the same as the cause.
+            default: break
+            }
+        }
         return ProgramPage(
             kind: .failed, title: ProgramWords.couldnt(row.program, on: computer),
-            paragraphs: [ProgramWords.failure(row, on: computer)] + (row.canInstall ? [] : [ProgramWords.cantInstall(row, on: computer)]),
-            served: ProgramWords.served(row.reason, limit: 300), buttons: canHelp ? [again, close] : [close])
+            paragraphs: why + (row.canInstall ? [] : [ProgramWords.cantInstall(row, on: computer)]),
+            served: cause == nil ? ProgramWords.served(row.reason, limit: 300) : nil, buttons: canHelp ? [again, close] : [close])
     }
 
-    private static func stopped(_ program: HarnessProgram, _ computer: String, _ sentence: String, served: String? = nil,
+    private static func stopped(_ program: HarnessProgram, _ computer: String, _ sentences: String..., served: String? = nil,
                                 canHelp: Bool = true) -> ProgramPage {
-        ProgramPage(kind: .cantStart, title: ProgramWords.couldnt(program, on: computer), paragraphs: [sentence],
+        stopped(program, computer, sentences, served: served, canHelp: canHelp)
+    }
+
+    private static func stopped(_ program: HarnessProgram, _ computer: String, _ sentences: [String], served: String? = nil,
+                                canHelp: Bool = true) -> ProgramPage {
+        ProgramPage(kind: .cantStart, title: ProgramWords.couldnt(program, on: computer), paragraphs: sentences,
                     served: served, buttons: canHelp ? [again, close] : [close])
     }
 
@@ -410,14 +449,15 @@ extension ProgramPage {
     }
 
     /// The computer's refusal, told apart by its code alone.
-    private static func refused(_ program: HarnessProgram, _ computer: String, code: String, message: String?) -> ProgramPage {
-        let name = ProgramWords.name(program)
+    private static func refused(_ program: HarnessProgram, _ computer: String, code: String, message: String?,
+                                causes: FedJSONValue?) -> ProgramPage {
+        let name = ProgramWords.name(program), cause = ProgramWords.Cause(causes, on: computer)
         return switch code {
         case "no_list", "not_listed":
             stopped(program, computer, String(localized: .Programs.programListMissing(computer: computer)))
-        // Why the list is no good is in the computer's own sentence, with the date.
+        // Why the list is no good, with the date, is in the cause, or in the computer's own sentence.
         case "list_expired", "clock_wrong":
-            stopped(program, computer, ProgramWords.served(message, limit: 300) ?? ProgramWords.wentWrong(computer))
+            stopped(program, computer, cause?.sentences ?? [ProgramWords.served(message, limit: 300) ?? ProgramWords.wentWrong(computer)])
         case "busy":
             stopped(program, computer, String(localized: .Programs.programInUse(program: name)))
         case "update_required":
@@ -427,13 +467,14 @@ extension ProgramPage {
         case "unsupported_harness":
             stopped(program, computer, String(localized: .Programs.programNotYet), canHelp: false)
         case "harness_broken":
-            stopped(program, computer, ProgramWords.settingsCopyFails(program, reason: message, on: computer), canHelp: false)
+            stopped(program, computer, ProgramWords.settingsCopyFails(program, reason: message, causes: causes, on: computer), canHelp: false)
         case "list_damaged", "install_state_damaged", "unsafe_path":
             stopped(program, computer, ProgramWords.recordDamaged(computer), canHelp: false)
         case "caller_forbidden":
             elsewhere(program, computer)
         default:
-            stopped(program, computer, ProgramWords.wentWrong(computer), served: ProgramWords.served(message, limit: 300))
+            stopped(program, computer, cause?.sentences ?? [ProgramWords.wentWrong(computer)],
+                    served: cause == nil ? ProgramWords.served(message, limit: 300) : nil)
         }
     }
 }

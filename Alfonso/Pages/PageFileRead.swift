@@ -51,7 +51,7 @@ final class PageReadBudget: Sendable {
 
     let maximumReads: Int
     let maximumBytes: Int
-    private let state = Mutex(State())
+    private let state = LockedValue(State())
 
     init(maximumReads: Int = standardReads, maximumBytes: Int = standardBytes) {
         self.maximumReads = maximumReads
@@ -140,7 +140,7 @@ enum PageDeadline {
             var decided = false
         }
 
-        private let state = Mutex(State())
+        private let state = LockedValue(State())
 
         func install(_ continuation: CheckedContinuation<T, any Error>) {
             let early: Result<T, any Error>? = state.withLock { state in

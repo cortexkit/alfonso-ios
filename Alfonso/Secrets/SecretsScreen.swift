@@ -4,6 +4,7 @@ import UIKit
 /// The list uses only the resolved vault session. Until the home is known,
 /// it shows the computers' answers but does not offer changes.
 final class SecretsScreen: MenuScrollPage {
+    override var reusesTextMeasurements: Bool { true }
     private typealias Palette = AgentPagePalette.UIColors
     private let model: SecretsViewModel
     private let flows: FlowsModel?

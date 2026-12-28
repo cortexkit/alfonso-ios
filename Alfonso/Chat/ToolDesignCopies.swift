@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// How tools want their calls and notices drawn, kept on the phone for all
 /// chats. A chat opens with its kept messages before the computer answers, and
@@ -22,10 +21,10 @@ final class ToolDesignCopies: Sendable {
     static let mostViews = 400
 
     private let file: URL
-    private let state = Mutex(State())
+    private let state = LockedValue(State())
     /// Held while the file is written or deleted, so that a write that has
     /// begun can't bring back what is just being deleted.
-    private let fileInUse = Mutex(())
+    private let fileInUse = LockedValue(())
 
     private let mayKeep: @Sendable () -> Bool
 

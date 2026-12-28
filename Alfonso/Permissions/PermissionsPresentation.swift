@@ -224,12 +224,15 @@ struct PermissionRowPresentation: Equatable {
     var warnings: [String] = []
     /// Why the permission is in force and still doesn't work.
     var problem: Problem? = nil
+    var subjectText: PermissionText? = nil
+    var detailLanguages: [Int: String] = [:]
 
     /// A computer's own sentence, shown word for word below the row.
     struct Problem: Equatable {
         /// Which computer says it, if the phone has several.
         let computer: String?
         let text: String
+        var language: String? = nil
 
         var spoken: String { (computer.map { "\($0): " } ?? "") + text }
     }
@@ -237,35 +240,71 @@ struct PermissionRowPresentation: Equatable {
     /// Drawn in place of Revoke, which `canRevoke` withholds for such a row.
     var revokePending: Bool { located.grant.revokePending }
 
-    var subject: String { located.grant.permissionTitle }
+    var subject: String { subjectText?.text ?? located.grant.permissionTitle }
     var broad: Bool { located.grant.isBroad }
+
+    var spokenDetails: [PermissionText] {
+        details.enumerated().map { PermissionText($0.element, language: detailLanguages[$0.offset]) }
+    }
+
+    func matches(_ search: PermissionSearch) -> Bool {
+        let lines = [subject] + details + warnings + [problem?.spoken, hold, sent, stale, rulePendingLine?.short].compactMap { $0 }
+        return search.matches(lines.joined(separator: " "))
+    }
 }
 
 extension PermissionsFleetViewModel {
+    func recordText(for row: LocatedPermissionGrant, languages: [String] = Bundle.main.preferredLocalizations) -> PermissionRecordText? {
+        guard !row.grant.isEmailRule, let record = row.grant.displayRecord else { return nil }
+        let names = computerDisplayNames
+        // A shared row describes the grant on all its places, not just the computer that listed this copy.
+        let shared = row.grant.shared
+        let hasOtherPlaces = shared?.computers.contains { !$0.isThis } == true
+            || (row.grant.isSharedRefusal && shared?.record?.computers == nil)
+        return PermissionWords.read(record, kind: .row, module: row.grant.module,
+                                    computer: hasOtherPlaces ? nil : names.label(for: row.computerID), languages: languages,
+                                    names: .init(computers: names.labelsByMachineID)).map { PermissionRecordText(words: $0) }
+    }
+
     /// `namesHolder` is for a row that stands apart from its holder's heading,
     /// such as a search result. A module the person installed is then named on
     /// the row itself, so nobody takes its permission for an own module's.
-    func rowPresentation(_ row: LocatedPermissionGrant, now: Date, namesHolder: Bool = false) -> PermissionRowPresentation {
+    func rowPresentation(_ row: LocatedPermissionGrant, now: Date, namesHolder: Bool = false,
+                         languages: [String] = Bundle.main.preferredLocalizations) -> PermissionRowPresentation {
         let grant = row.grant
-        let installedModule = namesHolder ? grant.installedModuleTitle : nil
+        let record = recordText(for: row, languages: languages)
+        func filed(_ path: String, _ text: String?) -> PermissionText? {
+            record?.text(at: path, filed: text) ?? text.map { PermissionText($0, language: "en") }
+        }
+        let subject = grant.isEmailRule ? PermissionText(grant.permissionTitle) : filed("subject_label", grant.subjectLabel)
+        let scope = grant.scopeLabel.isEmpty || grant.scopeLabel == grant.subjectLabel ? nil : filed("scope_label", grant.scopeLabel)
+        let installedModule = (namesHolder ? grant.installedModuleTitle : nil).map { PermissionText($0) }
+        func languagesOf(_ lines: [PermissionText]) -> [Int: String] {
+            Dictionary(uniqueKeysWithValues: lines.enumerated().compactMap { index, line in line.language.map { (index, $0) } })
+        }
         if grant.keptRemoval.isKept {
-            let scope = [installedModule, grant.scopeLabel.isEmpty || grant.scopeLabel == grant.subjectLabel ? nil : grant.scopeLabel]
-                .compactMap { $0 }
+            let lines = [installedModule, scope].compactMap { $0 }
             let removal = keptRemoval(for: row)
-            return PermissionRowPresentation(located: row, details: scope + removal.details,
+            return PermissionRowPresentation(located: row, details: lines.map(\.text) + removal.details,
                 stale: notCheckedSince(row).map { PermissionsPresentation.notChecked($0, now: now) }, canRevoke: false,
-                revoking: false, revokeTitle: revokeConfirmButtonTitle(for: row), warnings: removal.warnings)
+                revoking: false, revokeTitle: revokeConfirmButtonTitle(for: row), warnings: removal.warnings,
+                subjectText: subject, detailLanguages: languagesOf(lines))
         }
         let ends = PermissionsPresentation.ends(grant, now: now)
         let places = placeLines(for: row)
         // What stands there about each computer says which one it is.
         let location = places == nil && (showsComputerNames || grant.isEmailRule) ? row.computerName : nil
         let metadata = [location, ends].compactMap { $0 }.joined(separator: " · ")
-        let scope = grant.scopeLabel.isEmpty || grant.scopeLabel == grant.subjectLabel ? nil : grant.scopeLabel
         // "Not allowed" is only said of the computers that have said it.
-        var details = [grant.isSharedRefusal ? nil : grant.effectStatusLine, grant.holderKind == "federated" ? grant.holderLabel : installedModule].compactMap { $0 }
-        details += grant.isSharedRefusal && grant.line != nil ? [grant.line].compactMap { $0 }
-            : emailDetails(for: row) ?? [scope].compactMap { $0 }
+        let status = grant.isSharedRefusal ? nil : grant.effectStatusLine.map { PermissionText($0) }
+        let holder = grant.holderKind == "federated" ? grant.holderLabel.map { PermissionText($0) } : installedModule
+        var lines = [status, holder].compactMap { $0 }
+        if grant.isSharedRefusal, let line = grant.line {
+            lines += [filed("line", line)].compactMap { $0 }
+        } else {
+            lines += emailDetails(for: row)?.map { PermissionText($0) } ?? [scope].compactMap { $0 }
+        }
+        var details = lines.map(\.text)
         details += [places?.counts].compactMap { $0 } + (places?.others ?? [])
         details += [metadata.isEmpty ? nil : metadata, leftoverLine(for: row)].compactMap { $0 }
         if grant.isInForce, let methods = grant.methods, !methods.isEmpty {
@@ -283,7 +322,9 @@ extension PermissionsFleetViewModel {
             stale: notCheckedSince(row).map { PermissionsPresentation.notChecked($0, now: now) }, canRevoke: canRevoke,
              revoking: isRevoking(row), revokeTitle: revokeConfirmButtonTitle(for: row), rulePendingLine: rulePendingLine,
              hold: holdLine(for: row), stoppedBy: stoppingRow(of: row), signing: signing, sent: sent,
-             problem: grant.problem.map { .init(computer: showsComputerNames ? row.computerName : nil, text: $0) })
+             problem: grant.problem.flatMap { filed("problem", $0) }.map {
+                 .init(computer: showsComputerNames ? row.computerName : nil, text: $0.text, language: $0.language)
+             }, subjectText: subject, detailLanguages: languagesOf(lines))
     }
 
     private func keptRemoval(for row: LocatedPermissionGrant) -> (details: [String], warnings: [String]) {

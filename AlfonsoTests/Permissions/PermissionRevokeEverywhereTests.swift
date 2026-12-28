@@ -2,6 +2,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 /// "Revoke this permission?" for one that counts on several computers, through the recorded `permissions-fleet-v1.6` calls and the
 /// app's own page and client.
@@ -99,6 +100,32 @@ struct PermissionRevokeEverywhereTests {
         #expect(!row.canRevoke && phone.page.revokeNotices.isEmpty)
         // Home hasn't said anything, so its own row stands as it was.
         #expect(try phone.page.canRevoke(phone.row(on: "home")))
+    }
+
+    @Test func displayWordsDoNotChangeTheRevocationRequest() async throws {
+        let recorded = try Self.frame("revoke-all-computers")
+        var requests: [Data] = []
+        for worded in [false, true] {
+            let phone = Phone()
+            try await phone.open { row in
+                if worded {
+                    row["words"] = ["subject_label": "as_written", "scope_label": ["module": "prefrontal", "code": "rooms_stuck"]]
+                }
+            }
+            let row = try phone.row()
+            let display = phone.page.rowPresentation(row, now: .distantPast, languages: ["tr"])
+            #expect(display.details.contains { $0.contains("mesaj") } == worded)
+            if worded { #expect(display.details.contains("Ortak odalardaki mesajlar bir bilgisayarınızdan çıkamıyor")) }
+            let question = try #require(phone.page.revokeQuestion(for: row))
+            await phone.studio.script(.permissionsRevoke, .body(ConfigConsentSamples.envelope(try Self.object(recorded["reply"]))))
+            try await phone.list(Self.frame("list-kept-awaiting-removal-record")["reply"], on: phone.studio)
+            await phone.page.revoke(question.choices[0])
+            let sent = await phone.revokes(phone.studio)
+            try #require(sent.count == 1)
+            requests.append(try JSONSerialization.data(withJSONObject: sent[0], options: .sortedKeys))
+        }
+        #expect(requests[0] == requests[1])
+        #expect(requests[0] == (try JSONSerialization.data(withJSONObject: Self.object(recorded["request"]), options: .sortedKeys)))
     }
 
     /// "Only on Home" asks Home, for its own row.
@@ -210,7 +237,7 @@ struct PermissionRevokeEverywhereTests {
         try await phone.open()
         let question = try #require(phone.page.revokeQuestion(for: phone.row()))
         var chosen: [PermissionRevokeQuestion.Choice] = []
-        let host = try PermissionSigningPageTests.Host(PermissionRevokeSheet(question) { chosen.append($0) })
+        let host = try PermissionSigningPageTestsHelpers.Host(PermissionRevokeSheet(question) { chosen.append($0) })
         defer { host.close() }
         let offline = "An offline computer may still have access until it reconnects. It’s revoked there then, however long that takes."
         #expect(host.texts.contains("Revoke this permission?") && host.texts.contains(offline))
@@ -232,7 +259,7 @@ struct PermissionRevokeEverywhereTests {
                                     ("largest", .light, .accessibilityExtraExtraExtraLarge)] {
             let folder = try #require(try TestRenders.folder(look))
             for only in [nil, "Only on Studio"] {
-                let host = try PermissionSigningPageTests.Host(PermissionRevokeSheet(question) { _ in }, style: style, size: size,
+                let host = try PermissionSigningPageTestsHelpers.Host(PermissionRevokeSheet(question) { _ in }, style: style, size: size,
                                                                height: look == "largest" ? 2_400 : 874)
                 defer { host.close() }
                 if let only { try host.tap(only) }

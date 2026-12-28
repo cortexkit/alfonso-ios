@@ -141,7 +141,7 @@ struct DetailsTabRows {
     }
 
     private func section(_ title: String, _ box: MenuBox, top: CGFloat) -> MenuBox {
-        let text = ChatSideText(text: title.uppercased(), font: PaperText.font(12, weight: .bold, design: .rounded),
+        let text = ChatSideText(text: title.inCapitals, font: PaperText.font(12, weight: .bold, design: .rounded),
                                 color: AgentPagePalette.UIColors.inkSoft, tracking: 1.1)
         let size = text.size(width - 4, scale: scale)
         let heading = MenuBox(size: CGSize(width: width, height: size.height)) {

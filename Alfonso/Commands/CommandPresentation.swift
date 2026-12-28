@@ -64,6 +64,11 @@ enum CommandWording {
             return String(localized: .Commands.commandNoFlushRecent)
         case "thinking_hold": return String(localized: .Commands.commandThinking)
         case "summary_running": return String(localized: .Commands.commandSummaryRunning)
+        case "nothing_running": return String(localized: .Commands.commandNothingRunning)
+        case "program_not_answering": return String(localized: .Commands.commandProgramSilent)
+        case "not_supported_here": return String(localized: .Commands.commandProgramCant)
+        case "already_on": return String(localized: .Commands.commandAlreadyOn)
+        case "already_off": return String(localized: .Commands.commandAlreadyOff)
         case "not_managed": return String(localized: .Commands.commandNotManaged(module: ModuleNames.name(for: module)))
         case "not_bound" where module == "aft": return String(localized: .Commands.commandNotWorkingHere(module: ModuleNames.name(for: module)))
         default: return String(localized: .Commands.commandCantRun)
@@ -90,6 +95,11 @@ enum CommandWording {
         // Nothing started: the module hasn't read the chat yet, or the chat
         // must run once more first. Trying again later works.
         case "not_ready": return String(localized: .Commands.commandNotReady)
+        case "not_applied": return String(localized: .Commands.commandNothingChanged)
+        // The facts beside it say how much was stopped and how much may still run.
+        case "stop_incomplete": return String(localized: .Commands.commandStopIncomplete)
+        case "stop_all_turn_not_ended": return String(localized: .Commands.commandReplyNotEnded)
+        case "outcome_unknown": return uncertain
         // A module may answer with an outcome of its own, and the shared list
         // grows. An outcome this app doesn't know may mean nothing ran, so its
         // line says neither that the command ran nor that it worked.

@@ -29,11 +29,11 @@ actor ElicitationFixtureClient: ManagementClient {
             K.blockUntilMs: now + 40_000,
             K.kind: "consent",
             K.title: "Copy a login",
-            K.prompt: "PLEX wants to copy your github.com login from a browser on this computer",
+            K.prompt: "PINE wants to copy your github.com login from a browser on this computer",
             K.subject: [
-                K.subjectAgentID: "agt_plex",
-                K.subjectHeadAgentID: "agt_plex",
-                K.subjectLabel: "PLEX",
+                K.subjectAgentID: "agt_pine",
+                K.subjectHeadAgentID: "agt_pine",
+                K.subjectLabel: "PINE",
             ],
             K.target: [K.targetKind: "site", K.targetLabel: "github.com, api.github.com"],
             K.facts: [
@@ -43,7 +43,7 @@ actor ElicitationFixtureClient: ManagementClient {
                 [K.factLabel: "Kept", K.factValue: "For this session only"],
             ],
             K.preview: [
-                K.previewLabel: "What PLEX will do",
+                K.previewLabel: "What PINE will do",
                 K.previewText: "Copy the github.com session cookie from Chrome into the Fonso's own browser, then open the pull request it was asked to review.",
             ],
             K.options: [
@@ -117,8 +117,8 @@ actor ElicitationFixtureClient: ManagementClient {
             K.expiresAtMs: now + 5 * 60_000,
             K.kind: "consent",
             K.title: "Allow TextEdit",
-            K.prompt: "ALF wants to use TextEdit.",
-            K.subject: [K.subjectAgentID: "agt_alf", K.subjectHeadAgentID: "agt_alf", K.subjectLabel: "ALF"],
+            K.prompt: "ALE wants to use TextEdit.",
+            K.subject: [K.subjectAgentID: "agt_ale", K.subjectHeadAgentID: "agt_ale", K.subjectLabel: "ALE"],
             K.requesterName: "Cerebellum",
             K.target: [K.targetKind: "app", K.targetLabel: "TextEdit"],
             K.options: [

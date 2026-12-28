@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This document can't be opened here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu belge burada açılamıyor."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "This image document could not be decoded."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu resim okunamadı."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't fetch this document."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu belge alınamadı."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Page"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "View"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Source"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaynak"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This text document could not be decoded."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu metin belgesi okunamadı."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "This file can't be opened here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya burada açılamıyor."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This image file could not be decoded."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu resim dosyası okunamadı."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "This kind of file can't be shown here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tür dosyalar burada gösterilemiyor."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't fetch this file."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya alınamadı."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "This text file could not be decoded."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu metin dosyası okunamadı."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the Fonso isn't allowed to read it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun bu dosyayı okuma izni yok"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "not found"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bulunamadı"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "not attached to this question"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu soruya eklenmemiş"
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "not a file in the page's folder"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayfanın klasöründeki bir dosya değil"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "reason unknown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nedeni bilinmiyor"
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "%(count)@ files were left out: %(files)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ dosya dahil edilmedi: %(files)@."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(count)@ files were left out: %(files)@, and %(more)@ more."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(count)@ dosya dahil edilmedi: %(files)@ ve %(more)@ dosya daha."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "the page was already too large"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayfa zaten çok büyüktü"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "on the web, which this page can't reach"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dosya internette ve bu sayfa dosyaya erişemiyor"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "the page's original file has changed since it was saved"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayfa kaydedildikten sonra asıl dosyası değişmiş"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the page's original file can't be found"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayfanın asıl dosyası bulunamıyor"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "the Fonso's files can't be read right now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun dosyaları şu anda okunamıyor"
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "linked too deeply"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bağlantı zinciri çok uzun"
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "too large"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "çok büyük"
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "took too long to read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "okunması çok uzun sürdü"
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "the page already had too many files"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sayfada zaten çok fazla dosya vardı"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open this address in your browser?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adres tarayıcınızda açılsın mı?"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "The page asked to open it. Your browser opens it with your usual sign-ins."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adresi sayfa açmak istedi. Tarayıcınız adresi açarken mevcut oturumlarınızı kullanır."
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This page can't be shown."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfa gösterilemiyor."
           }
         }
       }
@@ -394,6 +586,12 @@
             "state": "translated",
             "value": "%(file)@ was left out: %(why)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(file)@ dahil edilmedi: %(why)@."
+          }
         }
       }
     },
@@ -405,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open this link?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bağlantı açılsın mı?"
           }
         }
       }
@@ -418,6 +622,12 @@
             "state": "translated",
             "value": "This link says %(says)@, but it leads to %(leads)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantıda %(says)@ yazıyor ama açılan adres %(leads)@."
+          }
         }
       }
     },
@@ -429,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lockdown Mode · 3D and WebAssembly off"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilit Modu · 3B ve WebAssembly kapalı"
           }
         }
       }
@@ -442,6 +658,12 @@
             "state": "translated",
             "value": "Your phone is in Lockdown Mode, so 3D graphics and WebAssembly are off."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonunuzda Kilit Modu açık. Bu yüzden 3B grafikler ve WebAssembly kapalı."
+          }
         }
       }
     },
@@ -453,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't prepare this page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfa hazırlanamadı."
           }
         }
       }
@@ -466,6 +694,12 @@
             "state": "translated",
             "value": "Open"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aç"
+          }
         }
       }
     },
@@ -477,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open %(site)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(site)@ adresini aç"
           }
         }
       }
@@ -490,6 +730,12 @@
             "state": "translated",
             "value": "Preparing the page on %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa %(computer)@ bilgisayarında hazırlanıyor"
+          }
         }
       }
     },
@@ -501,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preparing the page on the computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa bilgisayarda hazırlanıyor"
           }
         }
       }
@@ -514,6 +766,12 @@
             "state": "translated",
             "value": "Run this page fully?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfa tam çalıştırılsın mı?"
+          }
         }
       }
     },
@@ -525,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Run fully"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tam çalıştır"
           }
         }
       }
@@ -538,6 +802,12 @@
             "state": "translated",
             "value": "The phone remembers this for this page. If the page changes, it asks again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefon seçiminizi bu sayfa için hatırlar. Sayfa değişirse yeniden izin ister."
+          }
         }
       }
     },
@@ -549,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This turns on 3D graphics, WebAssembly and faster scripts. These are the parts of the browser most often used to attack phones, so run fully only pages you trust."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu seçenek 3B grafikleri, WebAssembly teknolojisini ve daha hızlı betikleri açar. Telefonlara saldırmak için en sık tarayıcının bu özellikleri kullanılır. Yalnızca güvendiğiniz sayfaları tam çalıştırın."
           }
         }
       }
@@ -562,6 +838,12 @@
             "state": "translated",
             "value": "%(computer)@ couldn't tell which of this Fonso's chats should read the page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, bu Fonsonun hangi sohbetinin sayfayı okuması gerektiğini belirleyemedi."
+          }
         }
       }
     },
@@ -573,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't tell which of this Fonso's chats should read the page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, bu Fonsonun hangi sohbetinin sayfayı okuması gerektiğini belirleyemedi."
           }
         }
       }
@@ -586,6 +874,12 @@
             "state": "translated",
             "value": "%(computer)@ doesn't know this Fonso's chat anymore."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu Fonsonun sohbetini artık tanımıyor."
+          }
         }
       }
     },
@@ -597,6 +891,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer doesn't know this Fonso's chat anymore."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu Fonsonun sohbetini artık tanımıyor."
           }
         }
       }
@@ -610,6 +910,12 @@
             "state": "translated",
             "value": "The page stopped."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa durdu."
+          }
         }
       }
     },
@@ -621,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again to show it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfayı görmek için yeniden deneyin."
           }
         }
       }
@@ -634,6 +946,12 @@
             "state": "translated",
             "value": "This PDF needs a password."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu PDF için parola gerekiyor."
+          }
         }
       }
     },
@@ -645,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This PDF couldn't be opened."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu PDF açılamadı."
           }
         }
       }
@@ -658,6 +982,12 @@
             "state": "translated",
             "value": "Document"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belge"
+          }
         }
       }
     },
@@ -669,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locked"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitli"
           }
         }
       }
@@ -682,6 +1018,12 @@
             "state": "translated",
             "value": "Stop"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dur"
+          }
         }
       }
     },
@@ -693,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Warning"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uyarı"
           }
         }
       }
@@ -706,6 +1054,12 @@
             "state": "translated",
             "value": "%(computer)@ doesn't have this file anymore."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya artık %(computer)@ bilgisayarında yok."
+          }
         }
       }
     },
@@ -717,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer doesn't have this file anymore."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya artık bilgisayarda yok."
           }
         }
       }
@@ -730,6 +1090,12 @@
             "state": "translated",
             "value": "%(computer)@ is busy preparing other pages."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ şu anda başka sayfalar hazırlamakla meşgul."
+          }
         }
       }
     },
@@ -741,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer is busy preparing other pages."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar şu anda başka sayfalar hazırlamakla meşgul."
           }
         }
       }
@@ -754,6 +1126,12 @@
             "state": "translated",
             "value": "%(computer)@ couldn't prepare this page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu sayfayı hazırlayamadı."
+          }
         }
       }
     },
@@ -765,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't prepare this page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu sayfayı hazırlayamadı."
           }
         }
       }
@@ -778,6 +1162,12 @@
             "state": "translated",
             "value": "Some of the page's files couldn't be read while it was being prepared."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sayfa hazırlanırken bazı dosyaları okunamadı."
+          }
         }
       }
     },
@@ -789,6 +1179,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This is a link, with no page to show."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir bağlantı. Gösterilecek sayfa yok."
           }
         }
       }
@@ -802,6 +1198,12 @@
             "state": "translated",
             "value": "This attachment is a link, with no page to show."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ek bir bağlantı. Gösterilecek sayfa yok."
+          }
         }
       }
     },
@@ -813,6 +1215,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ couldn't keep a copy of this page to prepare it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, bu sayfayı hazırlamak için gereken kopyayı saklayamadı."
           }
         }
       }
@@ -826,6 +1234,12 @@
             "state": "translated",
             "value": "The computer couldn't keep a copy of this page to prepare it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, bu sayfayı hazırlamak için gereken kopyayı saklayamadı."
+          }
         }
       }
     },
@@ -837,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This file isn't a web page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya bir web sayfası değil."
           }
         }
       }
@@ -850,6 +1270,12 @@
             "state": "translated",
             "value": "The page %(computer)@ sent didn't pass the phone's checks."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarından gelen sayfa telefonun kontrollerinden geçmedi."
+          }
         }
       }
     },
@@ -861,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The page the computer sent didn't pass the phone's checks."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardan gelen sayfa telefonun kontrollerinden geçmedi."
           }
         }
       }
@@ -874,6 +1306,12 @@
             "state": "translated",
             "value": "This Fonso isn't connected right now, so its page can't be read."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso şu anda bağlı değil, bu yüzden sayfası okunamıyor."
+          }
         }
       }
     },
@@ -885,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This Fonso can't share its pages with the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso, sayfalarını telefonla paylaşamıyor."
           }
         }
       }
@@ -898,6 +1342,12 @@
             "state": "translated",
             "value": "This attachment isn't part of this question."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ek bu soruya ait değil."
+          }
         }
       }
     },
@@ -909,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ only prepares pages for the phone paired with it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, sayfaları yalnızca kendisiyle eşleştirilmiş telefon için hazırlar."
           }
         }
       }
@@ -922,6 +1378,12 @@
             "state": "translated",
             "value": "The computer only prepares pages for the phone paired with it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, sayfaları yalnızca kendisiyle eşleştirilmiş telefon için hazırlar."
+          }
         }
       }
     },
@@ -933,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso can't read this page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso bu sayfayı okuyamıyor."
           }
         }
       }
@@ -946,6 +1414,12 @@
             "state": "translated",
             "value": "%(computer)@ didn't understand the phone's request for this page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@, telefonun bu sayfa için gönderdiği isteği anlamadı."
+          }
         }
       }
     },
@@ -957,6 +1431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer didn't understand the phone's request for this page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, telefonun bu sayfa için gönderdiği isteği anlamadı."
           }
         }
       }
@@ -970,6 +1450,12 @@
             "state": "translated",
             "value": "This question isn't available anymore."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru artık bulunamıyor."
+          }
         }
       }
     },
@@ -981,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso's file reader refused %(computer)@'s request for this page."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun dosya okuyucusu, %(computer)@ bilgisayarının bu sayfa için gönderdiği isteği reddetti."
           }
         }
       }
@@ -994,6 +1486,12 @@
             "state": "translated",
             "value": "The Fonso's file reader refused the computer's request for this page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun dosya okuyucusu, bilgisayarın bu sayfa için gönderdiği isteği reddetti."
+          }
         }
       }
     },
@@ -1005,6 +1503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This page is too large to open on the phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sayfa telefonda açılamayacak kadar büyük."
           }
         }
       }

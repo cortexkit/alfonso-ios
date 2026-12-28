@@ -25,6 +25,16 @@ The app is Swift 6 with a deployment target of iOS 26.0. The app and share exten
 | Enrollment, pairing and push | `Alfonso/Enrollment/`, `Alfonso/Pairing/`, `Alfonso/Push/`, `AlfonsoNotificationService/` | Account enrollment, device token renewal, the pairing gate, push sealing keys, route registration, the notification extension and deep links. See [Enrollment, pairing and push](push-and-enrollment.md) and the [push payload contract](push-payload-contract.md). |
 | Share extension | `AlfonsoShare/` | `ShareViewController` hosts the UIKit share flow; `SharePickerController` draws the destination picker. |
 
+### How the parts are compiled
+
+The app is built from two frameworks, so that a change compiles only what stands above it:
+
+- **`AlfonsoBase`** (`Alfonso/Base/`) is what everything else stands on: the calls to a computer, the stores, the colors, the words that several areas share. It names nothing of the areas. What an area uses from it is marked `package`, which shows it to the other parts of the app and to nobody else. The areas see it without an import. A file belongs here only if it needs no area; one that does won't compile.
+- **`AlfonsoCode`** (the rest of `Alfonso/`) holds the areas. Its module is still called `Alfonso`.
+- **The app itself** (`AlfonsoApp/`) only starts the code and carries the resources.
+
+Each part has string catalogs of its own, because Xcode writes the Swift names of the sentences into the part that holds them. Code reaches only the catalogs of its own part.
+
 ## How data flows
 
 **Reads use watches when offered and poll when needed.** Each surface owns its projections; the shared `PollCadence` slows polling when the reader is idle. Independent reads in one refresh are issued together, because over a relay the round trips cost more than the calls. A view model folds the replies into display state, and a refresh superseded by a newer one applies nothing. See [Watches](transport.md#watches) for which projections follow notices.

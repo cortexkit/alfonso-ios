@@ -1,9 +1,7 @@
 import Foundation
 import SignedCore
 
-/// The app's own words on an approval page, the same in all Alfonso apps. The request's words (its title, its question, the labels of its
-/// answers) stand in `ApprovalMachine.Page` and are never mixed into these.
-/// All of a page is in one language.
+/// The shared words on an approval page. The request's filed texts stay in `ApprovalMachine.Page` even when their translations are available.
 public enum ApprovalWords {
     public struct Heading: Decodable, Equatable, ApprovalPayload {
         public let title: SharedSentence
@@ -42,6 +40,8 @@ public enum ApprovalWords {
         public let tryAgain: SharedSentence?
         public let sendAgain: SharedSentence?
         public let openPermissions: SharedSentence?
+        /// Translated card text by path, in paragraphs of sentence lines. Nil when the card's words cannot be used as a whole.
+        public let card: [String: [[SharedSentence]]]?
     }
 
     public struct Head: Decodable, Equatable, ApprovalPayload {
@@ -146,8 +146,9 @@ public enum ApprovalWords {
     }
 
     public enum PromptTitle: Decodable, Equatable, ApprovalPayload {
-        /// The request's own question.
-        case card(text: String)
+        /// The request's own question as it came, in English.
+        case card(text: ApprovalMachine.CardText)
+        /// The app's explanation, or the request's question in the person's language.
         case app(text: SharedSentence)
     }
 }

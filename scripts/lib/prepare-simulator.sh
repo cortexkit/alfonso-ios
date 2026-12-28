@@ -15,6 +15,11 @@ prepare_simulator() {
   xcrun simctl spawn "$u" defaults write com.apple.Accessibility ApplicationAccessibilityEnabled -bool true || failed=1
   xcrun simctl spawn "$u" defaults write com.apple.Accessibility AccessibilityEnabled -bool true || failed=1
   xcrun simctl spawn "$u" defaults write -g AppleLocale -string en_US@rg=eszzzz || failed=1
+  # Draws the pages in another language, to see whether longer words still fit. The tests themselves expect English.
+  if [ -n "${ALFONSO_SIM_LANGUAGE:-}" ]; then
+    xcrun simctl spawn "$u" defaults write -g AppleLanguages -array "$ALFONSO_SIM_LANGUAGE" || failed=1
+    xcrun simctl spawn "$u" defaults write -g AppleLocale -string "${ALFONSO_SIM_LANGUAGE%%-*}@rg=eszzzz" || failed=1
+  fi
   if [ "$failed" = 1 ]; then
     echo "warning: couldn't set up $u for the tests; its accessibility reads can come back empty" >&2
   fi

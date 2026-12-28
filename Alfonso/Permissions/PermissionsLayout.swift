@@ -131,7 +131,9 @@ struct PermissionsLayout {
         let button = signing.flatMap { signing in removal.map { below(signing, $0) } } ?? signing ?? removal
         let sideBySide = button != nil && !stacked
         let labelsWidth = max(1, inside - (sideBySide ? (button?.size.width ?? 0) + 10 : 0))
+        let subject = row.subjectText ?? PermissionText(row.subject)
         var title = words(row.subject, width: labelsWidth, search: search, weight: search == nil ? .semibold : .regular)
+            .speaking(subject.language)
         if row.broad, search == nil {
             let badge = MenuBox.text(String(localized: .Permissions.permBroad), PaperText.font(.caption1, category: category, weight: .semibold),
                                      PaperPalette.warning, width: max(1, labelsWidth - 12)).inset(x: 6, top: 1, bottom: 1)
@@ -141,8 +143,9 @@ struct PermissionsLayout {
                 ? .line([title, outlined], gap: 8) : .column([title, outlined], gap: 4)
         }
         var facts = [title]
-        for line in row.details {
-            facts.append(words(line, width: labelsWidth, search: search, weight: .regular, style: .caption1, color: PaperPalette.inkSoft))
+        for line in row.spokenDetails {
+            facts.append(words(line.text, width: labelsWidth, search: search, weight: .regular, style: .caption1, color: PaperPalette.inkSoft)
+                .speaking(line.language))
         }
         facts += row.warnings.map { note($0, width: labelsWidth, color: PaperPalette.amber) }
         if let hold = row.hold {
@@ -177,9 +180,12 @@ struct PermissionsLayout {
         let whole = row.problem.map { MenuBox.column([content, line, problem($0)], gap: 12, width: inside) } ?? content
         let padded = whole.inset(x: 16, top: padding, bottom: padding, width: width)
         if let open {
-            let states = row.warnings + [row.problem?.spoken, row.hold, row.sent, row.stale, pending?.short].compactMap { $0 }
-            return ruled(padded, divider: divider).action(row.subject, value: (row.details + states)
-                .joined(separator: ", "), perform: open)
+            let problem = row.problem.map { PermissionText($0.spoken, language: $0.language) }
+            let states = row.warnings.map { PermissionText($0) } + [problem].compactMap { $0 }
+                + [row.hold, row.sent, row.stale, pending?.short].compactMap { $0 }.map { PermissionText($0) }
+            let spoken = row.spokenDetails + states
+            return ruled(padded, divider: divider).action(row.subject, value: spoken.map(\.text).joined(separator: ", "), perform: open)
+                .speaking(label: [subject], value: spoken)
         }
         return padded.card(.paper)
     }
@@ -251,7 +257,7 @@ struct PermissionsLayout {
         }
         // The triangle stands beside the first line.
         let below = max(0, (font.lineHeight - icon.size.height) / 2)
-        return .positioned([(icon, CGPoint(x: 0, y: below)), (text, CGPoint(x: icon.size.width + 8, y: 0))],
+        return .positioned([(icon, CGPoint(x: 0, y: below)), (text.speaking(problem.language), CGPoint(x: icon.size.width + 8, y: 0))],
                            width: inside, height: max(text.size.height, below + icon.size.height))
     }
 }

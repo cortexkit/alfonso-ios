@@ -71,6 +71,17 @@ is_test_run() {
   return 1
 }
 
+# How many test bundles this run has: those that its filters name. Without
+# filters it's all of them, and the caller says how many there are.
+test_bundle_count() {
+  local arg names=""
+  for arg in "${args[@]+"${args[@]}"}"; do
+    case "$arg" in -only-testing:*) arg="${arg#-only-testing:}"; names="$names${arg%%/*}"$'\n' ;; esac
+  done
+  if [ -z "$names" ]; then echo "${ALFONSO_TEST_BUNDLES:-1}"; return; fi
+  printf '%s' "$names" | sort -u | grep -c .
+}
+
 # Runs a test run, passing its output through, and stops it once it has
 # printed swift-testing's summary and then printed no more lines on standard
 # output for a minute (standard error isn't watched).
@@ -82,6 +93,9 @@ is_test_run() {
 # from the summary, because xcodebuild re-runs tests after a failure and
 # prints another summary afterwards. A run stopped this way exits with the
 # verdict of its last summary; this script removes its own slot on exit.
+#
+# Every test bundle prints a summary of its own. So only the last bundle's
+# one can be the end, and the run fails if any bundle failed or is missing.
 #
 # A filter that names no test (a misspelled suite, or a nested suite named
 # without its parent) fails instead of passing or hanging. Swift Testing then
@@ -100,7 +114,8 @@ is_test_run() {
 # sample_stuck_app): a hang that doesn't come back on a rerun otherwise leaves
 # no evidence of what its main thread was waiting for.
 run_test_watched() {
-  local slot="$1" fifo beat alive last stall status summary="" xb watcher line swift_seen="" quiet
+  local slot="$1" fifo beat alive last stall status summary="" xb watcher line swift_seen="" quiet bundles summaries=0 failed=""
+  bundles="$(test_bundle_count)"
   fifo="$root/.out.$$"; beat="$root/.beat.$$"
   alive="$root/.alive.$$"; last="$root/.last.$$"; stall="$root/.stall.$$"
   rm -f "$fifo" "$alive" "$last" "$stall"; mkfifo "$fifo"; : > "$beat"
@@ -136,8 +151,10 @@ run_test_watched() {
     printf '%s\n' "$line"
     case "$line" in
       *"Test run with 0 tests "*) summary=nomatch ;;
-      *"Test run with "*" passed"*) summary=passed ;;
-      *"Test run with "*" failed"*) summary=failed ;;
+      *"Test run with "*" passed"*|*"Test run with "*" failed"*)
+        summaries=$((summaries + 1))
+        case "$line" in *" failed"*) failed=1 ;; esac
+        if [ "$summaries" -ge "$bundles" ]; then summary="${failed:+failed}"; summary="${summary:-passed}"; fi ;;
       # Swift Testing's own lines start with ◇ (XCTest's "Test Suite ... started" doesn't).
       *"◇ Test"*)
         swift_seen=1
@@ -159,6 +176,10 @@ run_test_watched() {
   if [ -n "$slot" ]; then release_slot "$slot"; fi
   if [ -e "$stall" ]; then
     rm -f "$stall"
+    return 1
+  fi
+  if [ "$summaries" -gt 0 ] && [ "$summaries" -lt "$bundles" ]; then
+    echo "==> only $summaries of $bundles test bundles printed a summary; failing the run" >&2
     return 1
   fi
   if [ "$summary" = nomatch ] || [ "$summary" = xctest-empty ]; then

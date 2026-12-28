@@ -85,10 +85,12 @@ extension ApprovalPageView {
     /// It's no reason for a yes, so it stands after all that is signed.
     func ownWordsBlocks(_ itself: Rules.SaysItself, _ words: ApprovalWords.Install, isOver: Bool) -> [Block] {
         var blocks: [Block] = []
-        let title = itself.title?.text ?? "", warnings = itself.warnings.map(\.text), facts = itself.facts.map { ($0.label.text, $0.value.text) }
-        if !title.isEmpty || !warnings.isEmpty || !facts.isEmpty {
-            blocks.append(Block(id: "itself", says: [title, "|"] + warnings + ["|"] + facts.flatMap { [$0, $1] }) { [unowned self] in
-                ApprovalUI.block(nil, (title.isEmpty ? [] : [ApprovalUI.selectable(title)]) + warnings.map(ApprovalUI.warning) + facts.map(factRow))
+        let title = itself.title.map(draw), warnings = itself.warnings.map(draw), facts = itself.facts.map { (draw($0.label), draw($0.value)) }
+        if title?.string.isEmpty == false || !warnings.isEmpty || !facts.isEmpty {
+            blocks.append(Block(id: "itself", says: [title?.says ?? "", "|"] + warnings.map(\.says) + ["|"] + facts.flatMap { [$0.says, $1.says] }) { [unowned self] in
+                let heading = title.flatMap { $0.string.isEmpty ? nil : $0.speaking(ApprovalUI.selectable($0.string)) }
+                return ApprovalUI.block(nil, (heading.map { [$0 as UIView] } ?? [])
+                    + warnings.map { $0.speaking(ApprovalUI.warning($0.string)) } + facts.map(factRow))
             })
         }
         blocks += [("explanation", itself.explanation), ("changes", itself.changes), ("preview", itself.preview)].compactMap { id, one in one.map { labeledBlock("itself-\(id)", $0) } }

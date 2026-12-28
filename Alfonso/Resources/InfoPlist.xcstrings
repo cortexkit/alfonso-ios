@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Alfonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso uses the camera to scan pairing codes, take photos for messages and share video when you turn on the camera during a call."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso kamerayı eşleştirme kodlarını taramak, mesajlar için fotoğraf çekmek ve arama sırasında kamerayı açtığınızda görüntünüzü paylaşmak için kullanır."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Alfonso uses Face ID to confirm approvals and other sensitive actions you take."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, verdiğiniz onayları ve yaptığınız diğer hassas işlemleri doğrulamak için Face ID kullanır."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso connects directly to paired computers on the local network to reach your Fonsos."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, Fonsolarınıza ulaşmak için yerel ağdaki eşleştirilmiş bilgisayarlara doğrudan bağlanır."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Alfonso uses the microphone for voice messages and calls with your Fonsos."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso mikrofonu sesli mesajlar ve Fonsolarınızla yaptığınız aramalar için kullanır."
+          }
         }
       }
     },
@@ -70,6 +100,12 @@
             "state": "translated",
             "value": "Alfonso shows your recent photos so you can attach them to a message."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, bir mesaja ekleyebilmeniz için son fotoğraflarınızı gösterir."
+          }
         }
       }
     },
@@ -81,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso turns your voice recordings into text on this phone, so you can check the message before you send it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso, mesajı göndermeden önce kontrol edebilmeniz için ses kayıtlarınızı bu telefonda metne dönüştürür."
           }
         }
       }

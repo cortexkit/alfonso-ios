@@ -29,11 +29,12 @@ struct TranscriptQueuedSend: Decodable, Equatable, Sendable {
             case restoring = "session_restoring", paused = "run_paused", locked = "key_unavailable"
             /// The runner keeps the message until the Fonso's account has room, or until the person has signed in.
             case accountLimit = "account_limit", signIn = "auth_required"
+            case spendCheck = "spend_check", spendingUnsettled = "spending_unsettled"
 
             /// Who can end the wait: the runner, the person, or either by its cause.
             fileprivate var parties: Set<String> {
                 switch self {
-                case .restart, .vault, .accountLimit: ["runner"]
+                case .restart, .vault, .accountLimit, .spendCheck, .spendingUnsettled: ["runner"]
                 case .asleep, .locked, .signIn: ["person"]
                 case .restoring, .paused: ["person", "runner"]
                 }

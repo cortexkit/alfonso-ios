@@ -1,5 +1,4 @@
 import Foundation
-import Synchronization
 
 /// Whether this phone can store and approve secrets on one computer.
 enum SecretPhoneReadiness: Equatable, Sendable {
@@ -134,7 +133,7 @@ actor SecretVaultSession {
     /// vault refuses one whose fingerprint isn't the route's.
     private let deviceFingerprint: @Sendable () async -> String?
     private let phoneClock: @Sendable () -> Date
-    private let servedClock = Mutex<ServedClock?>(nil)
+    private let servedClock = LockedValue<ServedClock?>(nil)
     private let mintID: @Sendable () -> String
 
     private var keys: SecretPhoneKeys?
@@ -196,7 +195,7 @@ actor SecretVaultSession {
         guard let hex = try? await DeviceIdentity.staticPublicKeyHex(in: keychain),
               let key = HexEncoding.decode(hex), key.count == 32
         else { return nil }
-        return FedManagementClient.localDiscoveryFingerprint(key)
+        return ComputerFingerprint.of(key)
     }
 
     // MARK: Keys and registration

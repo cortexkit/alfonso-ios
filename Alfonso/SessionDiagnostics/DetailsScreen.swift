@@ -666,7 +666,7 @@ final class DetailsScreen: ChatSidePage {
             }
         }
         func section(_ title: String) {
-            let text = ChatSideText(text: title.uppercased(), font: PaperText.font(12, weight: .bold, design: .rounded),
+            let text = ChatSideText(text: title.inCapitals, font: PaperText.font(12, weight: .bold, design: .rounded),
                                     color: AgentPagePalette.UIColors.inkSoft, tracking: 1.1)
             insert(title, height: text.size(inner - 4).height) {
                 let view = UIView()

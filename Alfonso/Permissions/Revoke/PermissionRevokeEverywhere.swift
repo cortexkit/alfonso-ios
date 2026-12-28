@@ -104,10 +104,15 @@ extension PermissionsFleetViewModel {
                                  title: PermissionRevokeWords.only(place.name), detail: PermissionRevokeWords.keeps(others),
                                  button: PermissionRevokeWords.button(place.name)))
         }
-        let note = [row.grant.removalNote].compactMap(\.self)
-        if let line = row.grant.line { return .init(sentence: line, details: note, choices: choices) }
-        let scope = row.grant.scopeLabel == row.grant.subjectLabel || row.grant.scopeLabel.isEmpty ? [] : [row.grant.scopeLabel]
-        return .init(sentence: "\(holderPhrase(for: row)): \(row.grant.permissionTitle)", details: (emailDetails(for: row) ?? scope) + note, choices: choices)
+        let text = recordText(for: row)
+        let note = [text?.text(at: "removal_note", filed: row.grant.removalNote)?.text ?? row.grant.removalNote].compactMap(\.self)
+        if let line = row.grant.line {
+            return .init(sentence: text?.text(at: "line", filed: line)?.text ?? line, details: note, choices: choices)
+        }
+        let scope = row.grant.scopeLabel == row.grant.subjectLabel || row.grant.scopeLabel.isEmpty ? []
+            : [text?.text(at: "scope_label", filed: row.grant.scopeLabel)?.text ?? row.grant.scopeLabel]
+        let subject = text?.text(at: "subject_label", filed: row.grant.subjectLabel)?.text ?? row.grant.permissionTitle
+        return .init(sentence: "\(holderPhrase(for: row)): \(subject)", details: (emailDetails(for: row) ?? scope) + note, choices: choices)
     }
 
     /// The same permission as another paired computer lists it itself. Nil if this phone hasn't read that row, or can't remove it.

@@ -3,8 +3,8 @@ import Foundation
 /// The words a room uses for its own events and for reactions, kept apart
 /// from the views so they can be tested.
 enum RoomWording {
-    /// Names joined the way a sentence lists them: "ALF", "ALF and SUBC",
-    /// "ALF, SUBC and BROCA", and past three, "ALF, SUBC and 6 others".
+    /// Names joined the way a sentence lists them: "ALE", "ALE and SUKI",
+    /// "ALE, SUKI and BROOK", and past three, "ALE, SUKI and 6 others".
     /// Nil when there is no name, so that a sentence about "someone" can be written as a whole.
     static func names(_ names: [String]) -> String? {
         var unique: [String] = []
@@ -79,7 +79,7 @@ enum RoomWording {
         }
     }
 
-    /// The sentence for a reaction, as in "ALF agreed". `byReader` says that
+    /// The sentence for a reaction, as in "ALE agreed". `byReader` says that
     /// nobody but the reader reacted this way. A kind the app doesn't know is
     /// shown as the computer spells it.
     static func reaction(_ kind: String, by who: String, byReader: Bool) -> String {

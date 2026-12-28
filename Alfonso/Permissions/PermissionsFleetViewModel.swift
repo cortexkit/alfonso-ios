@@ -357,7 +357,8 @@ final class PermissionsFleetViewModel {
             // An earlier yes that this refusal held back is valid again at once, so nothing here may promise a question.
             return [String(localized: .Permissions.permRefusalRemoveOn(computer: row.computerName)), holder.canAgain].joined(separator: " ")
         }
-        return [String(localized: .Permissions.permRevokeOn(computer: row.computerName)), holder.willAskAgain, row.grant.removalNote].compactMap(\.self).joined(separator: " ")
+        let note = recordText(for: row)?.text(at: "removal_note", filed: row.grant.removalNote)?.text ?? row.grant.removalNote
+        return [String(localized: .Permissions.permRevokeOn(computer: row.computerName)), holder.willAskAgain, note].compactMap(\.self).joined(separator: " ")
     }
 
     func revokeConfirmationTitle(for row: LocatedPermissionGrant) -> String {
@@ -365,7 +366,8 @@ final class PermissionsFleetViewModel {
             let method = row.grant.module == "plexus" ? "Gmail" : "Apple Mail"
             return row.grant.effect == "deny" ? String(localized: .Permissions.permMailRefusalTitle(service: method)) : String(localized: .Permissions.permMailRuleTitle(service: method))
         }
-        return PermissionRuleRemovalCopy.title(for: row.grant)
+        let subject = recordText(for: row)?.text(at: "subject_label", filed: row.grant.subjectLabel)?.text
+        return PermissionRuleRemovalCopy.title(for: row.grant, subject: subject)
     }
 
     func revokeConfirmButtonTitle(for row: LocatedPermissionGrant) -> String {

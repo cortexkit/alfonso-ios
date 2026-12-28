@@ -12,7 +12,7 @@ actor FlowBrowserFixture: ManagementClient {
     }
 
     static let now = Date(timeIntervalSince1970: 1_796_313_600)
-    static let agentIDs = ["MC", "CKDESK", "ALF", "AFT", "FUSI", "CALLO"]
+    static let agentIDs = ["MO", "CLOVER", "ALE", "ACE", "FLAX", "CEDAR"]
     static let zone = "Europe/Berlin"
     private(set) var availability: Catalog
     let activeCount: Int
@@ -123,14 +123,14 @@ actor FlowBrowserFixture: ManagementClient {
         let standaloneCount = productionSize ? 180 - flows.count : 1
         flows += (0..<standaloneCount).map { index -> [String: Any] in
             ["flow_id": "ci-\(index)", "title": index == 0 ? "release-ci-watch" : "CI check \(index)",
-             "purpose": "Wakes AFT when a run on the release branch fails.", "owner": "AFT", "state": "enabled",
+             "purpose": "Wakes ACE when a run on the release branch fails.", "owner": "ACE", "state": "enabled",
              "last_run": ["at_ms": ms(now) - 3_600_000, "outcome": "succeeded"]]
         }
         return flows
     }
 
     private static func reminder(_ index: Int) -> [String: Any] {
-        let agent = ["MC", "CKDESK", "ALF"][index % 3]
+        let agent = ["MO", "CLOVER", "ALE"][index % 3]
         let offsetHours = index < 3 ? [1, 4, 12][index] : 15 + index
         let time = ms(now) + Int64(offsetHours) * 3_600_000
         let note = index == 0 ? "Check the gate on release-12." : index == 1 ? "Read Maple's draft of the menu." :
@@ -146,7 +146,7 @@ actor FlowBrowserFixture: ManagementClient {
     }
 
     private static func persona(_ index: Int, docs: Bool) -> [String: Any] {
-        let agent = index < agentIDs.count ? ["MC", "AFT", "CKDESK", "ALF", "FUSI", "CALLO"][index] : "Agent \(index + 1)"
+        let agent = index < agentIDs.count ? ["MO", "ACE", "CLOVER", "ALE", "FLAX", "CEDAR"][index] : "Agent \(index + 1)"
         let package = docs ? "docs-proposals" : "board-tidy"
         let name = docs ? "Docs proposals for \(agent)'s project" : "Tidy \(agent)'s board"
         let purpose = if index == 0 {
@@ -164,10 +164,10 @@ actor FlowBrowserFixture: ManagementClient {
 
     private static func watch(_ index: Int, github: Bool) -> [String: Any] {
         let id = github ? "github-watch" : "file-watch"
-        let note = github ? "Wakes MC on a new comment." : "Check the rc-13 gate."
+        let note = github ? "Wakes MO on a new comment." : "Check the rc-13 gate."
         let name = github ? "cortexkit/magic-context issue #\(212 + index)" : "release-13"
         var entry: [String: Any] = ["flow_id": "\(id)_\(index)", "title": name, "state": "enabled", "template": id,
-            "purpose": !github && index != 0 ? "Watches a file." : note, "name": ["text": name], "owner": github ? "MC" : "CKDESK"]
+            "purpose": !github && index != 0 ? "Watches a file." : note, "name": ["text": name], "owner": github ? "MO" : "CLOVER"]
         if github && index == 0 { entry["last_run"] = ["at_ms": ms(now) - 7_200_000, "outcome": "failed"] }
         return entry
     }
@@ -180,7 +180,7 @@ actor FlowBrowserFixture: ManagementClient {
         if index == 1 {
             row["purpose"] = "Replaced by version 2."
         } else {
-            let agent = index == 0 ? "CKDESK" : agentIDs[(index - 2) % 4]
+            let agent = index == 0 ? "CLOVER" : agentIDs[(index - 2) % 4]
             let time = ms(now) - (index == 0 ? 10_800_000 : 82_800_000 + Int64(index - 2) * 900_000)
             let parts: [[String: Any]] = [["text": "Remind \(agent) at "], ["time_ms": time]]
             row["owner"] = agent

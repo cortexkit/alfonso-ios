@@ -194,7 +194,7 @@ final class VoiceTranscriber: @unchecked Sendable {
         var livePrivacy: (@MainActor @Sendable () -> VoicePrivacy)? = nil
         /// Observed remote progress belongs to the recording, not to one press
         /// of Try again. A failed read does not authorize another submission.
-        fileprivate let recovery = Mutex<Recovery>(.ready())
+        fileprivate let recovery = LockedValue<Recovery>(.ready())
     }
 
     /// How long a lost reply is waited for before the call is treated as unknown.

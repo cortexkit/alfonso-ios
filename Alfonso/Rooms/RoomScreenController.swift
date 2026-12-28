@@ -1046,6 +1046,10 @@ final class RoomShareCard: UIView {
         if title.height > PaperText.lineHeight(actionFont) {
             let drawn = RoomRowTextMeter().size(NSAttributedString(string: heading, attributes: [.font: actionFont]), width: titleWidth, rounds: false)
             title.width = min(titleWidth, max(1, drawn.width))
+            // As in `multilineSize`: a label draws its lines farther apart than they measure, and without the room it cuts the last one.
+            if !category.isAccessibilityCategory {
+                title.height += ((title.height / PaperText.lineHeight(actionFont)).rounded() - 1) * 2.67
+            }
         }
         let headingY = inset
         let wordsY = headingY + max(18, title.height) + 8

@@ -40,6 +40,9 @@ struct CommandRunner {
     static let approvalWindow: Duration = .seconds(5 * 60 + 30)
     /// The quiet waits before each repeat of a run the module couldn't take.
     static let backoff: [Duration] = [.seconds(1), .seconds(2), .seconds(4)]
+    /// Answers that the same request can still change: a stop whose own answer got lost on the computer, and a stopped reply that hasn't
+    /// ended yet.
+    static let unfinished: Set<String> = ["outcome_unknown", "stop_all_turn_not_ended"]
 
     func run(params: [String: any Sendable]) async -> CommandRunResult {
         let method = FedOperation.commandsRun.rawValue
@@ -47,12 +50,24 @@ struct CommandRunner {
         var repeats = 0
         var lostEffect: String?
 
+        /// Whether to send the same request once more after this answer.
+        func repeatsAfter(_ result: CommandRunResult) async -> Bool {
+            guard case let .reply(reply) = result, Self.unfinished.contains(reply.outcome), repeats < Self.backoff.count, now() < deadline,
+                  !Task.isCancelled else { return false }
+            try? await sleep(Self.backoff[repeats])
+            repeats += 1
+            return true
+        }
+
         while true {
             let failure: any Error
             if let effect = lostEffect {
                 switch await client.settledMutation(effect: effect, method: method, timeout: lookupTimeout) {
                 case .reply(let data):
-                    return Self.decode(data)
+                    lostEffect = nil
+                    let result = Self.decode(data)
+                    if await repeatsAfter(result) { continue }
+                    return result
                 case .refused(let error):
                     lostEffect = nil
                     failure = error
@@ -72,7 +87,9 @@ struct CommandRunner {
             } else {
                 do {
                     let reply = try await client.callTracked(method: method, params: params)
-                    return Self.decode(reply.body)
+                    let result = Self.decode(reply.body)
+                    if await repeatsAfter(result) { continue }
+                    return result
                 } catch let tracked as ManagementTrackedCallError {
                     if let effect = tracked.lostReplyEffect {
                         // The call may be waiting for the module's approval

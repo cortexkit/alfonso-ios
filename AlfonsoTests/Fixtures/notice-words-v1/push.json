@@ -1,0 +1,86 @@
+[
+  {
+    "case": "with-words",
+    "plaintext": {
+      "body": "What happened between 27 Dec, 09:50 and 27 Dec, 10:10 is missing: messages may be lost or arrive twice, finished work may look open, and questions that you answered are open again.\n\nMara, Sable, Wren and 4 more can’t answer, because they joined after that time. Retire them and hire them again.",
+      "eventAtMs": 1798365600000,
+      "kind": "notice",
+      "noticeId": 1,
+      "sender": {
+        "id": "system",
+        "kind": "system",
+        "name": "Alfonso"
+      },
+      "severity": "urgent",
+      "title": "CortexKit’s records are from an earlier time.",
+      "words": {
+        "body": {
+          "join": "paragraphs",
+          "of": [
+            {
+              "code": "records_set_back_more",
+              "values": {
+                "from": 1798365000000,
+                "to": 1798366200000
+              }
+            },
+            {
+              "code": "fonsos_without_chat",
+              "values": {
+                "fonsos": {
+                  "names": [
+                    "Mara",
+                    "Sable",
+                    "Wren"
+                  ],
+                  "total": 7
+                }
+              }
+            }
+          ]
+        },
+        "title": {
+          "code": "records_set_back"
+        }
+      }
+    },
+    "submit": {
+      "method": "callosum.push_submit",
+      "params": {
+        "collapse_id": "notice-1",
+        "environment": "sandbox",
+        "interruption_level": "time-sensitive",
+        "kind": "notice",
+        "sealed_payload_base64": "AtGb8/CCeCyHzWK8cW/C23eq+200rDXsdRbtjfm9Z9b0Gbqpw4brOA3a110y6exovskHAtXzasf9Oxhpi0UwkXWBzm8KQwA6ecF+KJRq/yO3Sc4HoAWLMsglfY2qhH/fkDuZnFHFVXCw7LqH4C4Ad2EN63wwOkcQ3sXwGu53Vga+XRQXg/4xkQFKbWnzmyvrznMafgdv0NpirP6fXk0SSvU/l/czicI1W8OqO0NDuBEJnGlrtDm3Zw9h2ebC6/Ni55ORwZzcrm79ZaHdBRjtHleAs2P3rATxBnWsiE0LclF/pmjHB+STJWjx97DQ92cIduYO3ksaLr9A/i5JCyYC7QnCZ56pFP/JMyDWcw2o//o20GsEiVatPUF/+yoCXgBc74yDpbeLTb3OXRe2XS0TLgxsfyGOEtL7zEPhBSSXpYqj2prGosmUWty+sKPjZ+FrRv51msNE3MSCfbmReqmXj5ZwhMQuQ7z32Kx7lbFH37imZ844+mHmcu+erPhjctlp5EQerdBfKLxf8i6dADzWTygAacELX4j2CuRoBZK6Ay/1OLmfyV8hMrfHyZZU0nGtVl6tK6zN12o6aehi/cmnRcblP7cYVOpN/pBYenXhoSMdiAouyol3C3mNyMspofjEbjyLvgOp13JgX6VE3hpNIG8UkQJL1HR334vJdXquspvfG6LCHwMquj+GBgJg21eE7YXo5cgOwSUwiez5LkrfhPInRCGCcEnt/LbQK+u6EZQqkfiITp7bv6P1L5Sks9nUyexExZM2z5hDyqGPKqW3+dUN8RI2NqnuXZhCnkeYyqe0c1kON6I3iQar5g/J7HilyDdMuHfChznpwVsuG7hLkfvboR1rHn02fO9B5XT3XPWuI1UA7+5MARwpcKp2MZs5FU7UnwT7UdxvLgrSAdXCuns+vVUwbsyMfxbyiXqekkRDoimQts9Z0WQb3861uUCmK8WHDV9dTUdx4j4+fSe9KuEE4caw/tCMqdtRq5LhrWnV97IKaHZRZYXdFB0TEgfX6+B9A/WbGaKGHtETV7UZ7N7hsS2xIp6GtvrnDXUZuXy4BjrTLlIRunvjbh6qZOvntqg=",
+        "target_x25519_pubkey_hex": "0000000000000000000000000000000000000000000000000070686f6e652d61"
+      }
+    }
+  },
+  {
+    "case": "without-words-at-limit",
+    "plaintext": {
+      "body": "What happened between 27 Dec, 09:50 and 27 Dec, 10:10 is missing: messages may be lost or arrive twice, finished work may look open, and questions that you answered are open again.\n\nMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMaraMara, SableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSableSable and WrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWrenWren can’t answer, because they joined after that time. Retire them and hire them again.",
+      "eventAtMs": 1798365600001,
+      "kind": "notice",
+      "noticeId": 2,
+      "sender": {
+        "id": "system",
+        "kind": "system",
+        "name": "Alfonso"
+      },
+      "severity": "urgent",
+      "title": "CortexKit’s records are from an earlier time."
+    },
+    "submit": {
+      "method": "callosum.push_submit",
+      "params": {
+        "collapse_id": "notice-2",
+        "environment": "sandbox",
+        "interruption_level": "time-sensitive",
+        "kind": "notice",
+        "sealed_payload_base64": "AtGb8/CCeCyHRxgEzX6saAai5Ug2fDAMHy6njNYs22AqFrDHo/kq0FxOBulGoSY57s5BAAcn31r9+PK6qSCvTRmCyo0aekttz2GMhHt0nX8EgUFYdw2nPYLLh6JRrvHnYsLrdJyqHqztvRjG2+D1tGdrWSWLKqDDuxVq+2gMVdX0+T3f0fTXLf0tJ+6pPjNpaCbOcbcG9zdnbLFXSqNrNDnJ/xRuH1YrR5U2EfXs2R9PkZSRqBp7HD6A5u0227QxoQmtPlVsFYjTCF1Cq64RT/NbdccXde54RQQiFXR5laSvCMtXY28J2HpsJ1heRUc5DG4zj309FpO0Jr0WdIlWTzw/7cJrEjF9cgQoxjFqMnJohmKFi6OpssdL30U+1DPUsx8UV9aC5pytxK/xeIDJHg5VG3ac02rlqaQM9zMOeHoEK+RH+rzlF2BeVMmnep781BC0Az+NuNAsnnyk0QPIa2wzGZyW3afdvR198kkHVzTx1tJ5d+Pomg04jKgwSbV7nd/5Ud9mq8BU/Rde4s/Xj5wMd67YCfyHlGk1cksuwx59Q9RZynlnixtBV7iEfiwE70iB45flMy2HIotYdz0WrBNR4fNEf2N3BeymZ+9yVocyK3H/2ZT7vp1wp0uf4hX0ebQ80R45+9HKpIbL0gGIHNcJB2ZubxXp0OdwBxRsw0WUqtTbfTl5CnRuVszqp6dghVN1hj+7UcA39OQZbWGZQVx1qhDeigyxSLZyTWFktizG351H5jNylP3rQfnJlJDocY0r27bXaCRId2BbMTq3mTGlmCgV7xZPnX/Zcrc93wqx/UQl/L10s5RprtE3XhaStmmQiVNG9yGmpj98ymeb55JqGc28DLV56CLlEMsoH4LcZOK1ubhqQjwZW+gUiz9Bvfy+sTm3y+g8idzx0/20cseR/rmQQyUWu4VrupdwJm4NrUwc0lLPh5lm6AzKykNy+2viV50EOBUItiE3+yBs8y7U0331NUVSl9hxdfpgJFWeESJndYV3CNvfm3cbtifsKCukqJpB/il7RDTXOHtFkgaT8LzILb8n9agsqWKF5cmJEKauSHI8N9qt6ohEX+sBPZn4ZJCwj3c4ELZ0zqpO4jL3KkHeln1qOym6GaigUIhgqfXS01XPvq15JSAcIGXm//ocLWevmPz3YEIwDo2i4AGNjfl689eeq7T8ZmUuQVo2Z8amDu9tp9Cqm9S6INouowKbQjNg+cMhH+s8ts7bdzyzN3MCJHp0O3cYx878KoV81hajOE5YypibccZetxg9+pWOdBB1j6PtN2I6+krviAmUuwsSnSYVi4YGX4uIhiYjHzbL18Sqzd0d3x5PLC7ulELc2v3B2PFrNMBL/a34ru2zBH2PPlHvAypLeMwKEWU4AZzAqgZ9vecTxtYNe7NiDzgSR3/IG5e2Dw6LYMI68YfEdUqq2mGelMH+xaUQrSQzusLUv7j9xrqHruB4+01kj0QmREQOmcuv4pfN8f8t6/ZD+wiHmrpH+GtCILC9JbjmJFqDn4QRJXJex4+sNRzK9OaSCQzoBstW3BPH+pmZj3IwNJQfC6dFKGWf0pKJYn+B4/GY0v+4A5gT3xM8x7LYOpqTryj/4QKWKMtANGk3FyfGrxwt6C4TP4YY5CYK2jHZ1L7IOzY9MIMORHOD0xGFYU9Y7IV9/7MdxgYlD6/cKv/Ol7KlLybQ3u56zRlQzCN0A+P6LDKzHVIJXbubi8m06RiEkqpcSlG5psJGM6i+9ASpPY2j0bXX+xnK1xxyKznfMh5TTw4uYZfa7t547pbCE+QuUiyGvehhAH5w6ecdZS/6ETu5pVah3AAcdMZm8L+LlP8Mi1IdSKnDf79DvSgb0L5SHvU1IoKYcv6WyiAdDYGJuW4oGrMs2HmzYA==",
+        "target_x25519_pubkey_hex": "0000000000000000000000000000000000000000000000000070686f6e652d61"
+      }
+    }
+  }
+]

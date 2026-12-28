@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "%(days)lld d ago"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)lld gün önce"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(hours)lld h ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld sa önce"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "just now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "az önce"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(minutes)lld min ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk önce"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "in %(days)lldd"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)lld gün sonra"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "in %(days)lldd %(hours)lldh"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(days)lld gün %(hours)lld sa sonra"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "in %(hours)lldh"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld sa sonra"
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "in %(hours)lldh %(minutes)lldm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld sa %(minutes)lld dk sonra"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "in %(minutes)lldm"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk sonra"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "in under a minute"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bir dakika içinde"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "On %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shows everything known about this account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesapla ilgili bilinen her şeyi gösterir"
           }
         }
       }
@@ -166,6 +238,148 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 hesap"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld hesap"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_amount_credits": {
+      "comment": "How many credits an account has, beside its name. amount: the number as it’s shown, such as 55,598.24. The same number chooses the form of the word and isn’t printed a second time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "credit"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "credits"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "kredi"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "kredi"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_amount_tokens": {
+      "comment": "How many tokens an account has, beside its name. amount: the number as it’s shown, such as 55,598.24. The same number chooses the form of the word and isn’t printed a second time.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "token"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "tokens"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "token"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "token"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -178,6 +392,12 @@
             "state": "translated",
             "value": "back %(countdown)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(countdown)@ sıfırlanacak"
+          }
         }
       }
     },
@@ -189,6 +409,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Checking the last reset…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son sıfırlama kontrol ediliyor…"
           }
         }
       }
@@ -224,6 +450,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayar"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayarlar"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -235,6 +489,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Credit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kredi"
           }
         }
       }
@@ -248,6 +508,12 @@
             "state": "translated",
             "value": "%(amount)@ left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(amount)@ kaldı"
+          }
         }
       }
     },
@@ -260,6 +526,12 @@
             "state": "translated",
             "value": "%(left)@ of %(total)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(left)@ / %(total)@"
+          }
         }
       }
     },
@@ -271,6 +543,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Day"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gün"
           }
         }
       }
@@ -296,6 +574,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld gün"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld gün"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -307,6 +603,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "expires %(day)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son gün: %(day)@"
           }
         }
       }
@@ -320,6 +622,12 @@
             "state": "translated",
             "value": "Expires %(day)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son gün: %(day)@"
+          }
         }
       }
     },
@@ -331,6 +639,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "failing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "başarısız"
           }
         }
       }
@@ -344,6 +658,12 @@
             "state": "translated",
             "value": "failing since %(age)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "başarısız · ilk hata: %(age)@"
+          }
         }
       }
     },
@@ -355,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "5 hours"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 saat"
           }
         }
       }
@@ -368,6 +694,12 @@
             "state": "translated",
             "value": "Bought"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satın alındı"
+          }
         }
       }
     },
@@ -379,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Granted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcı verdi"
           }
         }
       }
@@ -392,6 +730,12 @@
             "state": "translated",
             "value": "Included in the plan"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aboneliğe dahil"
+          }
         }
       }
     },
@@ -403,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "CREDIT"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KREDİ"
           }
         }
       }
@@ -416,6 +766,12 @@
             "state": "translated",
             "value": "LIMITS"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SINIRLAR"
+          }
         }
       }
     },
@@ -427,6 +783,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "POOLS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ORTAK KOTALAR"
           }
         }
       }
@@ -440,6 +802,12 @@
             "state": "translated",
             "value": "READING"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OKUMA"
+          }
         }
       }
     },
@@ -451,6 +819,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "SAVED RESETS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SIFIRLAMA HAKLARI"
           }
         }
       }
@@ -464,6 +838,12 @@
             "state": "translated",
             "value": "Hold to reset now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi sıfırlamak için basılı tut"
+          }
         }
       }
     },
@@ -475,6 +855,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hold for a second and a half. Uses one saved reset, and can't be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir buçuk saniye basılı tutun. Bu, bir sıfırlama hakkı kullanır ve geri alınamaz."
           }
         }
       }
@@ -496,6 +882,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(hours)lld hours"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saat"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saat"
                 }
               }
             }
@@ -524,6 +928,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 anahtar"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld anahtar"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -536,6 +958,12 @@
             "state": "translated",
             "value": "Last reading %(age)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son okuma: %(age)@"
+          }
         }
       }
     },
@@ -547,6 +975,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily limit left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük sınırdan kalan"
           }
         }
       }
@@ -568,6 +1002,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(days)lld-day limit left"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld günlük sınırdan kalan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld günlük sınırdan kalan"
                 }
               }
             }
@@ -596,6 +1048,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saatlik sınırdan kalan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saatlik sınırdan kalan"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -620,6 +1090,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakikalık sınırdan kalan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakikalık sınırdan kalan"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -631,6 +1119,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monthly limit left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık sınırdan kalan"
           }
         }
       }
@@ -644,6 +1138,12 @@
             "state": "translated",
             "value": "“%(name)@” left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” sınırından kalan"
+          }
         }
       }
     },
@@ -655,6 +1155,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limit left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırdan kalan"
           }
         }
       }
@@ -668,6 +1174,12 @@
             "state": "translated",
             "value": "Weekly limit left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık sınırdan kalan"
+          }
         }
       }
     },
@@ -679,6 +1191,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Limit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınır"
           }
         }
       }
@@ -704,6 +1222,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakika"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakika"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -715,6 +1251,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Month"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ay"
           }
         }
       }
@@ -728,6 +1270,12 @@
             "state": "translated",
             "value": "Usage Limits has a fault."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım Sınırları bölümünde bir hata var."
+          }
         }
       }
     },
@@ -739,6 +1287,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The program on the computer that it comes from can't be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda oturumu saklayan programdan bilgi alınamıyor."
           }
         }
       }
@@ -752,6 +1306,12 @@
             "state": "translated",
             "value": "The provider refused the sign-in or key."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcı oturumu veya anahtarı reddetti."
+          }
         }
       }
     },
@@ -763,6 +1323,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The provider answered in a way that Usage Limits doesn't understand."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcı, Kullanım Sınırları bölümünün anlamadığı bir yanıt verdi."
           }
         }
       }
@@ -776,6 +1342,12 @@
             "state": "translated",
             "value": "The provider or the Credential Vault can't be reached right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcıya veya Kimlik Bilgileri Kasası bölümüne şu anda ulaşılamıyor."
+          }
         }
       }
     },
@@ -787,6 +1359,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The sign-in or key can't be used."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oturum veya anahtar kullanılamıyor."
           }
         }
       }
@@ -800,6 +1378,12 @@
             "state": "translated",
             "value": "No reading yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz okunmadı"
+          }
         }
       }
     },
@@ -811,6 +1395,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(left)@ of %(accounts)lld left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalan: %(left)@ / %(accounts)lld"
           }
         }
       }
@@ -824,6 +1414,12 @@
             "state": "translated",
             "value": "Pay as you go"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullandıkça öde"
+          }
         }
       }
     },
@@ -835,6 +1431,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Person ID: %(id)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi kimliği: %(id)@"
           }
         }
       }
@@ -848,6 +1450,12 @@
             "state": "translated",
             "value": "Person not known yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kişi henüz bilinmiyor"
+          }
         }
       }
     },
@@ -859,6 +1467,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No reading."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okunamadı."
           }
         }
       }
@@ -872,6 +1486,12 @@
             "state": "translated",
             "value": "Refresh failing"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotalar yeniden okunamıyor"
+          }
         }
       }
     },
@@ -883,6 +1503,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anthropic didn't allow this reset."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic bu sıfırlamaya izin vermedi."
           }
         }
       }
@@ -896,6 +1522,12 @@
             "state": "translated",
             "value": "Anthropic refused the reset."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic sıfırlamayı reddetti."
+          }
         }
       }
     },
@@ -907,6 +1539,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only a Codex account's saved resets can be used."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca Codex hesaplarının sıfırlama hakları kullanılabilir."
           }
         }
       }
@@ -920,6 +1558,12 @@
             "state": "translated",
             "value": "Saved resets for this account are cooling down until %(time)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesabın sıfırlama hakları şu zamana kadar kullanılamaz: %(time)@."
+          }
         }
       }
     },
@@ -931,6 +1575,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset. This account's usage starts over now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlandı. Bu hesabın kullanımı şimdi baştan başlıyor."
           }
         }
       }
@@ -944,6 +1594,12 @@
             "state": "translated",
             "value": "An earlier reset from %(time)@ finished. No saved reset was used now. Hold again to use one."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki sıfırlama tamamlandı. Başlangıç: %(time)@. Bu kez sıfırlama hakkı kullanılmadı. Bir hak kullanmak için yeniden basılı tutun."
+          }
         }
       }
     },
@@ -955,6 +1611,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only a paired phone can use saved resets."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlama hakkı yalnızca eşleştirilmiş bir telefondan kullanılabilir."
           }
         }
       }
@@ -968,6 +1630,12 @@
             "state": "translated",
             "value": "5-hour and weekly reset"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 saatlik ve haftalık sıfırlama"
+          }
         }
       }
     },
@@ -979,6 +1647,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ no longer has a %(login)@ login for this account."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında artık bu hesabın %(login)@ oturumu yok."
           }
         }
       }
@@ -992,6 +1666,12 @@
             "state": "translated",
             "value": "The computer no longer has a %(login)@ login for this account."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarda artık bu hesabın %(login)@ oturumu yok."
+          }
         }
       }
     },
@@ -1003,6 +1683,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Model weekly reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modelin haftalık sınırını sıfırlama"
           }
         }
       }
@@ -1016,6 +1702,12 @@
             "state": "translated",
             "value": "Resets one model's own weekly limit."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek bir modelin haftalık sınırını sıfırlar."
+          }
         }
       }
     },
@@ -1027,6 +1719,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This account had no saved reset left, so nothing was used."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesabın sıfırlama hakkı kalmamıştı. Bu yüzden sıfırlama hakkı kullanılmadı."
           }
         }
       }
@@ -1040,6 +1738,12 @@
             "state": "translated",
             "value": "Anthropic didn't allow this reset for this account's plan."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anthropic, bu hesabın aboneliğinde sıfırlamaya izin vermedi."
+          }
         }
       }
     },
@@ -1051,6 +1755,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This account's saved resets can't be used here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesabın sıfırlama hakları burada kullanılamıyor."
           }
         }
       }
@@ -1064,6 +1774,12 @@
             "state": "translated",
             "value": "Couldn't reach %(computer)@. No saved reset was used."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarına ulaşılamadı. Hiçbir sıfırlama hakkı kullanılmadı."
+          }
         }
       }
     },
@@ -1075,6 +1791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't reach the computer. No saved reset was used."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayara ulaşılamadı. Hiçbir sıfırlama hakkı kullanılmadı."
           }
         }
       }
@@ -1088,6 +1810,12 @@
             "state": "translated",
             "value": "%(computer)@ answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bir sonuç bildirdi ama Alfonso uygulamasının bu sürümü sonucu tanımıyor. Bu hesabın sıfırlama haklarına bakın."
+          }
         }
       }
     },
@@ -1099,6 +1827,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer answered with a result this version of Alfonso doesn't know. Check this account's saved resets."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bir sonuç bildirdi ama Alfonso uygulamasının bu sürümü sonucu tanımıyor. Bu hesabın sıfırlama haklarına bakın."
           }
         }
       }
@@ -1112,6 +1846,12 @@
             "state": "translated",
             "value": "Nothing to reset: no limit was reached, so no saved reset was used."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlanacak bir şey yok: hiçbir sınıra ulaşılmadı, bu yüzden sıfırlama hakkı kullanılmadı."
+          }
         }
       }
     },
@@ -1123,6 +1863,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenAI refused the reset: “%(reason)@”"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OpenAI sıfırlamayı reddetti: “%(reason)@”"
           }
         }
       }
@@ -1136,6 +1882,12 @@
             "state": "translated",
             "value": "Another saved reset"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir sıfırlama hakkı"
+          }
         }
       }
     },
@@ -1147,6 +1899,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This account was reset less than 30 minutes ago. Try again later."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu hesap 30 dakikadan kısa bir süre önce sıfırlandı. Daha sonra yeniden deneyin."
           }
         }
       }
@@ -1160,6 +1918,12 @@
             "state": "translated",
             "value": "This account was reset at %(time)@. Try again after %(again)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hesabın sıfırlandığı zaman: %(time)@. Şu zamandan sonra yeniden deneyin: %(again)@."
+          }
         }
       }
     },
@@ -1171,6 +1935,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(company)@ refused the reset."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(company)@ sıfırlamayı reddetti."
           }
         }
       }
@@ -1184,6 +1954,12 @@
             "state": "translated",
             "value": "The computer refused the reset."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar sıfırlamayı reddetti."
+          }
         }
       }
     },
@@ -1195,6 +1971,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "5-hour reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "5 saatlik sıfırlama"
           }
         }
       }
@@ -1208,6 +1990,12 @@
             "state": "translated",
             "value": "%(company)@ isn't answering right now. Hold again to retry: a repeat can't use a second reset."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(company)@ şu anda yanıt vermiyor. Yeniden denemek için tekrar basılı tutun. Bu, ikinci bir sıfırlama hakkı kullanmaz."
+          }
         }
       }
     },
@@ -1220,6 +2008,12 @@
             "state": "translated",
             "value": "The reply was lost, so the reset may have gone through. Hold again to find out: a repeat can't use a second reset."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt gelmedi. Sıfırlama gerçekleşmiş olabilir. Öğrenmek için tekrar basılı tutun. Bu, ikinci bir sıfırlama hakkı kullanmaz."
+          }
         }
       }
     },
@@ -1231,6 +2025,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Weekly reset"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık sıfırlama"
           }
         }
       }
@@ -1252,6 +2052,24 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%(count)lld resets to use"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 sıfırlama hakkınız var"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld sıfırlama hakkınız var"
                 }
               }
             }
@@ -1280,6 +2098,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+1 sıfırlama hakkı"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld sıfırlama hakkı"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1304,6 +2140,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 oturum"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld oturum"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1315,6 +2169,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Starts over %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlanma: %(time)@"
           }
         }
       }
@@ -1328,6 +2188,12 @@
             "state": "translated",
             "value": "%(provider)@, credit"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, kredi"
+          }
         }
       }
     },
@@ -1339,6 +2205,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(provider)@, %(percent)lld percent, %(limit)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@, yüzde %(percent)lld, %(limit)@"
           }
         }
       }
@@ -1352,6 +2224,12 @@
             "state": "translated",
             "value": "tops up %(countdown)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(countdown)@ yeniden dolacak"
+          }
         }
       }
     },
@@ -1363,6 +2241,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quota unknown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kota bilinmiyor"
           }
         }
       }
@@ -1376,6 +2260,12 @@
             "state": "translated",
             "value": "Use saved reset for this Claude account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında sıfırlama hakkını kullan"
+          }
         }
       }
     },
@@ -1387,6 +2277,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reset this Codex account's usage limit now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Codex hesabının kullanım sınırını şimdi sıfırla"
           }
         }
       }
@@ -1400,6 +2296,12 @@
             "state": "translated",
             "value": "Use 5-hour and weekly reset for this Claude account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında hem 5 saatlik hem haftalık sınır için sıfırlama hakkını kullan"
+          }
         }
       }
     },
@@ -1411,6 +2313,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use the model's weekly reset for this Claude account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında modelin haftalık sınırı için sıfırlama hakkını kullan"
           }
         }
       }
@@ -1424,6 +2332,12 @@
             "state": "translated",
             "value": "Use another saved reset for this Claude account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında başka bir sıfırlama hakkını kullan"
+          }
         }
       }
     },
@@ -1435,6 +2349,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use 5-hour reset for this Claude account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında 5 saatlik sınır için sıfırlama hakkını kullan"
           }
         }
       }
@@ -1448,6 +2368,12 @@
             "state": "translated",
             "value": "Use weekly reset for this Claude account"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Claude hesabında haftalık sınır için sıfırlama hakkını kullan"
+          }
         }
       }
     },
@@ -1460,6 +2386,12 @@
             "state": "translated",
             "value": "%(percent)@ used"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(percent)@ kullanıldı"
+          }
         }
       }
     },
@@ -1471,6 +2403,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Used up"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tükendi"
           }
         }
       }
@@ -1496,6 +2434,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Son sıfırlama hakkınızı kullanarak bu Codex hesabının kullanım sınırını şimdi sıfırlar. Bu geri alınamaz."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld sıfırlama hakkınızdan birini kullanarak bu Codex hesabının kullanım sınırını şimdi sıfırlar. Bu geri alınamaz."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1507,6 +2463,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Each hold uses one saved reset of that kind. This can't be undone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düğmeyi her basılı tuttuğunuzda o türden bir sıfırlama hakkı gider. Bu geri alınamaz."
           }
         }
       }
@@ -1520,6 +2482,12 @@
             "state": "translated",
             "value": "Week"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hafta"
+          }
         }
       }
     },
@@ -1531,6 +2499,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Usage Limits has a fault"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanım Sınırları bölümünde bir hata var"
           }
         }
       }
@@ -1544,6 +2518,12 @@
             "state": "translated",
             "value": "the provider is limiting reads"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sağlayıcı okuma sayısını sınırlıyor"
+          }
         }
       }
     },
@@ -1555,6 +2535,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the program it comes from can't be read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oturumu saklayan programdan bilgi alınamıyor"
           }
         }
       }
@@ -1568,6 +2554,12 @@
             "state": "translated",
             "value": "the sign-in was refused"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oturum reddedildi"
+          }
         }
       }
     },
@@ -1579,6 +2571,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the provider isn't answering"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sağlayıcı yanıt vermiyor"
           }
         }
       }
@@ -1592,6 +2590,12 @@
             "state": "translated",
             "value": "the provider's answer can't be read"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sağlayıcının yanıtı okunamıyor"
+          }
         }
       }
     },
@@ -1603,6 +2607,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the sign-in or key can't be used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "oturum veya anahtar kullanılamıyor"
           }
         }
       }
@@ -1616,6 +2626,12 @@
             "state": "translated",
             "value": "Resetting…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sıfırlanıyor…"
+          }
         }
       }
     },
@@ -1627,6 +2643,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ doesn't share quota readings yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ kota bilgilerini henüz paylaşmıyor."
           }
         }
       }
@@ -1640,6 +2662,12 @@
             "state": "translated",
             "value": "The computer doesn't share quota readings yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar kota bilgilerini henüz paylaşmıyor."
+          }
         }
       }
     },
@@ -1651,6 +2679,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "These computers don't share quota readings yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgisayarlar kota bilgilerini henüz paylaşmıyor."
           }
         }
       }
@@ -1664,6 +2698,12 @@
             "state": "translated",
             "value": "Plan"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abonelik"
+          }
         }
       }
     },
@@ -1675,6 +2715,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okundu"
           }
         }
       }
@@ -1688,6 +2734,12 @@
             "state": "translated",
             "value": "Reading quotas…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotalar okunuyor…"
+          }
         }
       }
     },
@@ -1699,6 +2751,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refresh"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yenileme"
           }
         }
       }
@@ -1712,6 +2770,12 @@
             "state": "translated",
             "value": "For paid usage, see the Budgets page."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli kullanım için Bütçeler sayfasına bakın."
+          }
         }
       }
     },
@@ -1723,6 +2787,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ didn't answer. This shows its last reading."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi. Son okunan değerler gösteriliyor."
           }
         }
       }
@@ -1736,6 +2806,12 @@
             "state": "translated",
             "value": "%(computer)@ didn't answer. Accounts that only it knows aren't shown."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi. Yalnızca o bilgisayarın bildiği hesaplar burada görünmüyor."
+          }
         }
       }
     },
@@ -1747,6 +2823,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The quotas could not be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kotalar okunamadı."
           }
         }
       }
@@ -1760,6 +2842,12 @@
             "state": "translated",
             "value": "Why"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neden"
+          }
         }
       }
     },
@@ -1771,6 +2859,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }

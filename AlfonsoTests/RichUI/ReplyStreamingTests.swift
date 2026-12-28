@@ -2,15 +2,15 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 extension EngineTests {
     /// A reply written with components, while its words are still coming.
     @Suite("Rich streaming replies")
     @MainActor
     struct ReplyStreamingTests {
-        private static func recordedMessage() throws -> AgentTranscriptMessage {
-            let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
-                .deletingLastPathComponent().appendingPathComponent("Fixtures/phone-reader-head-rich-v1/64-exact-read.json")
+        static func recordedMessage() throws -> AgentTranscriptMessage {
+            let url = TestFolders.fixtures.appendingPathComponent("phone-reader-head-rich-v1/64-exact-read.json")
             let digest = try #require(PushAppDelegate.richUIVersion?.catalog.digest)
             // Catalog 1.0's old digest is retired in this library. These tests
             // are about words that grow under the current catalog, not about a
@@ -100,7 +100,7 @@ extension EngineTests {
         /// A chat whose records don't name a catalog the way they should still
         /// shows the words.
         @Test func aPassageCarriesItsStampAndAPartialOneLosesNoWords() throws {
-            let stamp = try #require(Self.message().richUi)
+            let stamp = try #require(ReplyStreamingTestsHelpers.message().richUi)
             let passage = ChatListSample.passage("hello", message: 1, richUi: Self.wire(stamp))
             #expect(ChatListEntry(passage.raw)?.message.richUi == stamp)
             let partial: [Any] = [NSNull(), [String: Any](), ["dialect": "1.0"], ["catalogDigest": "digest"], 42]
@@ -122,7 +122,7 @@ extension EngineTests {
         func eachComponentOfARecordedReplyIsDrawnAsSoonAsItsWhole(_ name: String, components: Int) async throws {
             let width: CGFloat = 393
             let text = try Self.recordedText(name)
-            let message = try EngineTests.ReplyPreparationTests.message(text, id: name)
+            let message = try ReplyPreparationTestsHelpers.message(text, id: name)
             let ends = LiveRevealMarkdown.componentSpans(in: text).filter(\.complete).map(\.range.upperBound)
             #expect(ends.count == components)
             let stream = RichReplyStream()
@@ -130,7 +130,7 @@ extension EngineTests {
             try await ComponentSamples.withRichMetrics {
                 var height: CGFloat = 0
                 for end in ends + [text.count] {
-                    let display = Self.display(message, text: String(text.prefix(end)))
+                    let display = ReplyStreamingTestsHelpers.display(message, text: String(text.prefix(end)))
                     await stream.prepare(display, width: width)
                     let prepared = try #require(stream.prepared(for: display, width: width), "\(name) up to \(end)")
                     #expect(!prepared.plainTextOnly, "\(name) up to \(end)")
@@ -148,7 +148,7 @@ extension EngineTests {
         @Test func aComponentAppearsWholeAndNothingAboveTheNewWordsMoves() async throws {
             let text = try Self.recordedText("reply-open-callout-streamed.json")
                 + " The release goes out tonight, and nobody has to wait for the harbour preview any longer than that."
-            let message = try EngineTests.ReplyPreparationTests.message(text)
+            let message = try ReplyPreparationTestsHelpers.message(text)
             let steps = try Self.shownWords(of: text, stamp: #require(message.richUi))
             #expect(steps.count >= 3 && steps.last == text)
             let width: CGFloat = 393
@@ -159,7 +159,7 @@ extension EngineTests {
                 var height: CGFloat = 0
                 var calloutFrame: CGRect?
                 for shown in steps {
-                    let display = Self.display(message, text: shown)
+                    let display = ReplyStreamingTestsHelpers.display(message, text: shown)
                     if !stream.grow(display, width: width) { await stream.prepare(display, width: width) }
                     let prepared = try #require(stream.prepared(for: display, width: width), "after \(shown.suffix(20))")
                     row.frame = CGRect(x: 0, y: 0, width: width,
@@ -187,7 +187,7 @@ extension EngineTests {
         }
 
         @Test func grownProseHasTheExactHeightAndLinePositionsOfTheEvaluatedReply() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             let badge = try #require(message.text.range(of: "</Badge>"))
             let anchor = String(message.text[..<badge.upperBound])
             let tails = [
@@ -205,12 +205,12 @@ extension EngineTests {
             try await ComponentSamples.withRichMetrics {
                 for tail in tails {
                     let stream = RichReplyStream()
-                    let start = Self.display(message, text: anchor)
+                    let start = ReplyStreamingTestsHelpers.display(message, text: anchor)
                     await stream.prepare(start, width: 393)
                     let row = TranscriptInFlightRowView()
                     row.render(start, rich: stream.prepared(for: start, width: 393))
                     let body = try Self.body(in: row)
-                    let display = Self.display(message, text: anchor + tail)
+                    let display = ReplyStreamingTestsHelpers.display(message, text: anchor + tail)
                     try #require(stream.grow(display, width: 393) { segment, part in
                         body.proseTextView(segment: segment, part: part, width: 361)
                     })
@@ -224,7 +224,7 @@ extension EngineTests {
                 }
                 let stream = RichReplyStream()
                 let prefix = String(message.text[..<message.text.range(of: "<Badge")!.lowerBound])
-                let display = Self.display(message, text: prefix)
+                let display = ReplyStreamingTestsHelpers.display(message, text: prefix)
                 try #require(stream.grow(display, width: 393))
                 #expect(stream.evaluationsForTesting == 0)
                 try assertProseGeometry(#require(stream.prepared(for: display, width: 393)), equals: await evaluated(display))
@@ -267,11 +267,11 @@ extension EngineTests {
         /// A word more is drawn in the views that are there, and every line
         /// that stood keeps its place.
         @Test func newWordsKeepTheTextViewAndEveryLineAboveThem() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             let stream = RichReplyStream()
             let row = TranscriptInFlightRowView()
             func draw(_ text: String) throws -> RichReplyPrepared {
-                let display = Self.display(message, text: text)
+                let display = ReplyStreamingTestsHelpers.display(message, text: text)
                 try #require(stream.grow(display, width: 393))
                 let prepared = try #require(stream.prepared(for: display, width: 393))
                 row.render(display, rich: prepared)
@@ -310,7 +310,7 @@ extension EngineTests {
         }
 
         @Test func aNewComponentKeepsTheViewsOfTheOnesThatDidNotChange() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             let card = try #require(message.text.range(of: "<LinkCard"))
             let prefix = String(message.text[..<card.lowerBound])
             try await ComponentSamples.withRichMetrics {
@@ -323,16 +323,16 @@ extension EngineTests {
                     row.render(display, rich: prepared)
                     return (prepared, try Self.body(in: row))
                 }
-                let before = try await draw(Self.display(message, text: prefix))
+                let before = try await draw(ReplyStreamingTestsHelpers.display(message, text: prefix))
                 let oldViews = before.body.renderedSegmentViews
-                let after = try await draw(Self.display(message))
+                let after = try await draw(ReplyStreamingTestsHelpers.display(message))
                 #expect(after.prepared.segments.count > before.prepared.segments.count)
                 #expect(zip(oldViews, after.body.renderedSegmentViews).allSatisfy { $0 === $1 })
                 #expect(after.body.laidOutContentHeight == after.prepared.height)
                 let newViews = after.body.renderedSegmentViews
                 var changed = message
                 changed.text = message.text.replacingOccurrences(of: "Session summary", with: "Updated summary")
-                let changedBody = try await draw(Self.display(changed)).body
+                let changedBody = try await draw(ReplyStreamingTestsHelpers.display(changed)).body
                 #expect(changedBody.renderedSegmentViews[0] === newViews[0])
                 #expect(changedBody.renderedSegmentViews[1] !== newViews[1], "a callout with another title must be drawn again")
                 #expect(changedBody.accessibilityLabel?.contains("Updated summary") == true)
@@ -343,11 +343,11 @@ extension EngineTests {
         /// another catalog is readable text, and one without a stamp or in an
         /// unknown dialect is Markdown.
         @Test func aCatalogThisAppLacksIsReadableTextAndAnUnknownDialectIsMarkdown() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             try await ComponentSamples.withRichMetrics {
                 for kind in 0..<4 {
                     let stream = RichReplyStream()
-                    var display = Self.display(message)
+                    var display = ReplyStreamingTestsHelpers.display(message)
                     switch kind {
                     case 1: display.richUi = nil
                     case 2: display.richUi?.catalogDigest = "not-the-built-in-catalog"
@@ -372,7 +372,7 @@ extension EngineTests {
                             #expect(body.accessibilityLabel?.contains("<Badge") == false)
                         } else {
                             #expect(!body.isAccessibilityElement)
-                            let text = MentionRenderTests.descendants(body).compactMap { $0 as? SelectableMarkdownTextView }
+                            let text = MentionRenderTestsHelpers.descendants(body).compactMap { $0 as? SelectableMarkdownTextView }
                             #expect(text.contains { !$0.accessibilityElementsHidden && $0.text.contains("probes answered") })
                             #expect(!text.contains { $0.text.contains("<Badge") })
                         }
@@ -382,7 +382,7 @@ extension EngineTests {
         }
 
         @Test func byteSplitsInsideTagsAndUnicodeMatchTheOneShotLayout() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             // The recorded passage is ASCII. This tail also exercises a chunk ending
             // inside a UTF-8 scalar, which must be retained by the library session.
             let source = message.text + "\n\nThe café is open ☕️."
@@ -453,10 +453,10 @@ extension EngineTests {
         /// A component that can't be measured, or not in time, leaves the reply
         /// as Markdown, also when the next words come.
         @Test func aFailedComponentLeavesTheReplyAsMarkdown() async throws {
-            let message = try Self.message()
+            let message = try ReplyStreamingTestsHelpers.message()
             for slow in [false, true] {
                 let stream = RichReplyStream()
-                let display = Self.display(message)
+                let display = ReplyStreamingTestsHelpers.display(message)
                 await OccipitalEngine.shared.setMetricsProvider { FailingMetrics(slow: slow) }
                 await stream.prepare(display, width: 393)
                 await OccipitalEngine.shared.setMetricsProvider { OccipitalFixedMetrics() }
@@ -469,7 +469,7 @@ extension EngineTests {
                 // A late answer of the library neither replaces the Markdown
                 // nor brings the components back.
                 try await Task.sleep(for: .milliseconds(400))
-                let longer = Self.display(message, text: message.text + "\nDone.")
+                let longer = ReplyStreamingTestsHelpers.display(message, text: message.text + "\nDone.")
                 #expect(!stream.grow(longer, width: 393))
                 await stream.prepare(longer, width: 393)
                 #expect(stream.prepared(for: longer, width: 393) == nil)
@@ -480,13 +480,13 @@ extension EngineTests {
         /// links load. When the finished reply says it doesn't, its link is
         /// text, with that text's height, and not the card that stood there.
         @Test func aFinishedReplyWithoutNetworkIsMeasuredAnew() async throws {
-            var message = try Self.message()
+            var message = try ReplyStreamingTestsHelpers.message()
             message.text = #"<LinkCard href="https://example.com/menu" title="The café menu" "#
                 + #"description="Breakfast, coffee and the terrace." />"#
             message.reasoning = []
             message.network = "no"
             let entry = AlfonChatEntry.turn(message)
-            let display = Self.display(message)
+            let display = ReplyStreamingTestsHelpers.display(message)
             let stream = RichReplyStream()
             let store = RichReplyStore()
             try await ComponentSamples.withRichMetrics {
@@ -533,7 +533,7 @@ extension EngineTests.ReplyStreamingTests {
     }
 
     @Test func aGrowingRichReplyKeepsItsRowAndHeightWhenItsFinished() async throws {
-        let message = try Self.message()
+        let message = try ReplyStreamingTestsHelpers.message()
         let stamp = Self.wire(try #require(message.richUi))
         let computer = ChatListComputer([.person("How did the probes go?", message: 1), .chat(isWorking: true)])
         try await ComponentSamples.withRichMetrics {
@@ -568,7 +568,7 @@ extension EngineTests.ReplyStreamingTests {
     @Test func aHalfComponentNeverShowsItsSource() async throws {
         let text = try Self.recordedText("reply-open-callout-streamed.json")
         let half = try #require(text.range(of: "\nThen tag it."))
-        let stamp = Self.wire(try #require(Self.message().richUi))
+        let stamp = Self.wire(try #require(ReplyStreamingTestsHelpers.message().richUi))
         let computer = ChatListComputer([
             .person("May I merge?", message: 1), .chat(isWorking: true),
             .passage(String(text[..<half.lowerBound]), message: 2, writing: true, richUi: stamp),
@@ -594,7 +594,7 @@ extension EngineTests.ReplyStreamingTests {
         let prefix = "The tide gauge is steady and the harbour chart is ready for the morning crew."
         let tail = "Before leaving, confirm that the outer channel is clear. The last reading goes in the harbour log."
         let reply = prefix + "\n\n" + tail
-        let stamp = stamped ? Self.wire(try #require(Self.message().richUi)) : nil
+        let stamp = stamped ? Self.wire(try #require(ReplyStreamingTestsHelpers.message().richUi)) : nil
         let computer = ChatListComputer([.person("How is the harbour?", message: 1), .chat(isWorking: true)])
         try await ComponentSamples.withRichMetrics {
             let screen = try ChatScreenSupport.makeScreen(client: computer, paced: true, values: ChatTranscriptFixture.everything)
@@ -660,7 +660,7 @@ extension EngineTests.ReplyStreamingTests {
 
 extension EngineTests.ReplyStreamingTests {
     @Test func storedRecordedDarkBadgeUsesTheComponentSnapshotPath() async throws {
-        var message = try Self.message()
+        var message = try ReplyStreamingTestsHelpers.message()
         message.reasoning = []
         let entry = AlfonChatEntry.turn(message)
         let store = RichReplyStore()

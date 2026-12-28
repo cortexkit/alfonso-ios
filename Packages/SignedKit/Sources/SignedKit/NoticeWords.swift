@@ -12,6 +12,8 @@ public struct NoticeWords: Decodable, Equatable, Sendable {
     /// Nil where somebody's own words stand, which stay as they were filed.
     public let title: [Paragraph]?
     public let body: [Paragraph]?
+    /// How it ended, once it's over.
+    public let resolution: [Paragraph]?
 
     private struct Asked: Encodable {
         struct Computer: Encodable { let name: String, id: String? }
@@ -23,7 +25,7 @@ public struct NoticeWords: Decodable, Equatable, Sendable {
 
     /// Nil when the notice has no words, or some that can't all be read: then all of it stays as it was filed.
     /// - Parameters:
-    ///   - notice: The JSON with `title`, `body` and `words` as they came.
+    ///   - notice: The JSON with `title`, `body`, `resolution` and `words` as they came.
     ///   - module: The id of the part of CortexKit that wrote it.
     ///   - computer: What the person calls the computer that sent it, or nil without a name.
     ///   - languages: The app's languages, the wanted one first.

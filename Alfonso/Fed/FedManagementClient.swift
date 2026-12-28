@@ -3,7 +3,6 @@ import Foundation
 import Network
 import SubcChatAskSupport
 import SubcFed
-import Synchronization
 
 /// The live ManagementClient. It sends management calls to the daemon on one
 /// paired computer over SubcFed, the encrypted transport library the computer
@@ -54,7 +53,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         fileprivate(set) var absence: ComputerAbsence = .silent
     }
 
-    private let reachability = Mutex(Reachability())
+    private let reachability = LockedValue(Reachability())
     private var absenceEvidence = ComputerAbsenceEvidence()
     private var reachabilityState: Reachability.State = .unknown
     private var reachabilityObservers: [UUID: AsyncStream<Void>.Continuation] = [:]
@@ -166,7 +165,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     private var installedSessions: UInt64 = 0
     private let presenceOpener = PresenceWatchOpener()
     /// Nil between live sessions, even when the SDK keeps the client.
-    private let sessionSnapshot = Mutex<UInt64?>(nil)
+    private let sessionSnapshot = LockedValue<UInt64?>(nil)
     private var liveSession: UInt64? {
         get { presenceSessionSerial() }
         set { sessionSnapshot.withLock { $0 = newValue } }
@@ -279,7 +278,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     private var proofRedialMarkedSinceProven = false
     private var ownProofCheckTask: Task<Void, Never>?
     private(set) var ownProofReadsCompletedForTesting = 0
-    private let latestOwnProofReading = Mutex<OwnProofAnswer.Reading?>(nil)
+    private let latestOwnProofReading = LockedValue<OwnProofAnswer.Reading?>(nil)
     nonisolated var ownProofReading: OwnProofAnswer.Reading? { latestOwnProofReading.withLock { $0 } }
 
     /// Calls on this launch that took a second or more, newest last.
@@ -1606,7 +1605,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         /// handshake would begin.
         var connect: @Sendable (FedPeerProfile, DialCallbacks) async throws -> SubcFedClient
         /// The Bonjour browse for the computer's local-network advertisement, in place
-        /// of a real browse. Given the computer's `localDiscoveryFingerprint`, returns
+        /// of a real browse. Given the computer's `ComputerFingerprint`, returns
         /// the host:port addresses of advertisements carrying it.
         var browseLocalNetwork: (@Sendable (String) async -> [String])? = nil
         /// The current network path's identity (`ObservedNetwork.pathIdentity`),
@@ -2282,31 +2281,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         dialSeams?.provenPublicAddressNow?() ?? Date()
     }
 
-    /// How an advertisement on the local network names WHICH peer it belongs to.
-    ///
-    /// A truncated digest of the peer's transport key rather than the key itself:
-    /// this device holds the pinned key and can compute the same value to match,
-    /// while anything else listening learns that a host is present without
-    /// gaining identity material. Eight bytes is the shape the push envelope
-    /// already uses to name a sender's key.
-    ///
-    /// It identifies; it does not authenticate. Any machine can advertise any
-    /// digest. What it cannot do is complete a Noise handshake as a key it does
-    /// not hold, and that is what decides who this device ends up talking to.
-    /// Sixteen bytes, the same fingerprint the federation layer already uses for
-    /// a transport key — the value the daemon's own audit rows carry. Not the
-    /// push envelope's eight-byte key id, which names a key in the SEALING domain;
-    /// borrowing that truncation here would be a second scheme for one identity,
-    /// wearing reuse as its justification.
-    ///
-    /// A wrong length does not fail loudly. It matches nothing, and a browse that
-    /// recognises nothing looks exactly like a network with nothing on it.
-    static func localDiscoveryFingerprint(_ peerPublicKey: Data) -> String {
-        SHA256.hash(data: peerPublicKey).prefix(16)
-            .map { String(format: "%02x", $0) }
-            .joined()
-    }
-
     private struct LocalDialAddress {
         let candidateID: String
         let host: String
@@ -2472,7 +2446,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             browse = { fingerprint in await LocalPeerBrowser().addresses(matching: fingerprint) }
         }
         let discovered = await trace.time("local discovery") {
-            await browse(Self.localDiscoveryFingerprint(peerKey))
+            await browse(ComputerFingerprint.of(peerKey))
         }
         try Task.checkCancellation()
         let discoveredDialable = PeerAddressSelection.dialable(
@@ -2927,10 +2901,10 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             var prepared: (token: UInt64, plan: Plan)?
         }
 
-        private let state: Mutex<State>
+        private let state: LockedValue<State>
 
         init(local: LocalAddressPlan, candidates: [FedPeerCandidate]) {
-            state = Mutex(State(initial: Plan(local: local, initialCandidates: candidates)))
+            state = LockedValue(State(initial: Plan(local: local, initialCandidates: candidates)))
         }
 
         func begin() -> (UInt64, Plan?)? {

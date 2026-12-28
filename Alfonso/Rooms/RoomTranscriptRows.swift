@@ -56,7 +56,7 @@ struct RoomRowInput: Equatable, @unchecked Sendable {
 
     struct Reaction: Equatable {
         let names: String
-        /// The whole sentence VoiceOver reads, such as "ALF agreed".
+        /// The whole sentence VoiceOver reads, such as "ALE agreed".
         let spoken: String
         let symbol: String
     }

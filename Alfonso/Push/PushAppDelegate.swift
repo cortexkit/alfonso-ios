@@ -7,8 +7,12 @@ import UIKit
 #endif
 
 #if canImport(UIKit)
+/// Runs the app until the system ends it. Only `AlfonsoApp/main.swift` calls it.
+@MainActor public func startAlfonso() -> Never {
+    exit(UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(PushAppDelegate.self)))
+}
+
 /// Owns process-wide dependencies and receives push callbacks from UIKit.
-@main
 final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterDelegate {
     let environment: AppEnvironment
     let activity: UserActivityMonitor

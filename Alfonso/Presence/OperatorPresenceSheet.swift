@@ -176,7 +176,8 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         let inset: CGFloat = roomy ? 14 : 12
         let heading = label(VerificationWords.title, titleFont, width: width, header: true)
         let requester = label(String(localized: .Presence.verifyAsks(service: VisibleCodes.display(request.askedBy), computer: computer)), body, width: width)
-        let summaryBox = label(VisibleCodes.display(request.summary), supporting, width: max(1, width - 2 * inset))
+        let question = request.question(on: prompt.computerName)
+        let summaryBox = label(VisibleCodes.display(question.text), supporting, width: max(1, width - 2 * inset)).speaking(question.language)
             .inset(x: inset, top: roomy ? 14 : 9, bottom: roomy ? 14 : 9, width: width).card(.paper)
         let time = countdownText(seconds)
         let expires = label(time, foot, width: width, color: PaperPalette.inkSoft) { [weak self] in

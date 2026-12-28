@@ -1,6 +1,42 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "command_already_off": {
+      "comment": "Why a command can’t run now, in its card above the message field. The command switches something off, such as Do not disturb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is already off."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu zaten kapalı."
+          }
+        }
+      }
+    },
+    "command_already_on": {
+      "comment": "Why a command can’t run now, in its card above the message field. The command switches something on, such as Do not disturb.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is already on."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu zaten açık."
+          }
+        }
+      }
+    },
     "command_approval_busy": {
       "comment": "Result of a command that needs an approval on the computer. Only one question at a time can be open there.",
       "extractionState": "manual",
@@ -9,6 +45,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Another approval is waiting, or one was just declined. Nothing ran. Try again in a minute."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir onay isteği bekliyor veya az önce bir istek reddedildi. Komut çalışmadı. Bir dakika sonra yeniden deneyin."
           }
         }
       }
@@ -22,6 +64,12 @@
             "state": "translated",
             "value": "The approval wasn't given in time, so nothing ran."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay zamanında verilmedi, bu yüzden komut çalışmadı."
+          }
         }
       }
     },
@@ -33,6 +81,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't ask, or nobody answered. Nothing ran."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar onayınızı isteyemedi veya kimse cevap vermedi. Komut çalışmadı."
           }
         }
       }
@@ -46,6 +100,12 @@
             "state": "translated",
             "value": "This command can't run right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu komut şu anda çalıştırılamıyor."
+          }
         }
       }
     },
@@ -57,6 +117,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Things changed since the preview. Check it and run again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizlemeden sonra bir şeyler değişti. Kontrol edip yeniden çalıştırın."
           }
         }
       }
@@ -70,6 +136,12 @@
             "state": "translated",
             "value": "Command: %(title)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut: %(title)@"
+          }
         }
       }
     },
@@ -81,6 +153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Run %(title)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştır: %(title)@"
           }
         }
       }
@@ -94,6 +172,12 @@
             "state": "translated",
             "value": "The approval was declined, so nothing ran."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay isteği reddedildi, bu yüzden komut çalışmadı."
+          }
         }
       }
     },
@@ -105,6 +189,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismiss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -118,6 +208,12 @@
             "state": "translated",
             "value": "Done."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapıldı."
+          }
         }
       }
     },
@@ -129,6 +225,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hide details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntıları gizle"
           }
         }
       }
@@ -142,6 +244,12 @@
             "state": "translated",
             "value": "Hold Run for a second and a half to run it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutu çalıştırmak için “Çalıştır” düğmesini bir buçuk saniye basılı tutun."
+          }
         }
       }
     },
@@ -153,6 +261,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hold for a second and a half to run."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştırmak için bir buçuk saniye basılı tutun."
           }
         }
       }
@@ -166,6 +280,12 @@
             "state": "translated",
             "value": "This command needs approval this phone can't give yet, so nothing ran."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon, komutun gerektirdiği onayı henüz veremiyor. Komut çalışmadı."
+          }
         }
       }
     },
@@ -177,6 +297,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Takes effect on the Fonso's next request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun modele göndereceği bir sonraki istekte geçerli olur."
           }
         }
       }
@@ -190,6 +316,12 @@
             "state": "translated",
             "value": "Everything marked to be dropped is from the Fonso's latest work, so nothing can be taken out yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlamdan çıkarılmak üzere işaretlenen her şey Fonsonun en son yaptığı işe ait. Bu yüzden henüz hiçbiri çıkarılamıyor."
+          }
         }
       }
     },
@@ -201,6 +333,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No change is waiting to take effect."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulanmayı bekleyen bir değişiklik yok."
           }
         }
       }
@@ -214,6 +352,12 @@
             "state": "translated",
             "value": "This phone isn't allowed to run commands on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun %(computer)@ bilgisayarında komut çalıştırma izni yok."
+          }
         }
       }
     },
@@ -225,6 +369,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone isn't allowed to run commands on the computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefonun bilgisayarda komut çalıştırma izni yok."
           }
         }
       }
@@ -238,6 +388,12 @@
             "state": "translated",
             "value": "%(module)@ doesn't manage this chat."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ bu sohbeti yönetmiyor."
+          }
         }
       }
     },
@@ -249,6 +405,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not ready yet. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz hazır değil. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -262,6 +424,12 @@
             "state": "translated",
             "value": "The command didn’t run."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut çalışmadı."
+          }
         }
       }
     },
@@ -273,6 +441,48 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(module)@ isn't working in this chat yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(module)@ bu sohbette henüz çalışmıyor."
+          }
+        }
+      }
+    },
+    "command_nothing_changed": {
+      "comment": "Result of a command that did nothing: it was refused, a newer one took its place, or the chat had changed meanwhile. For one that stops things, something may still be running, so don’t say that all is well.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing was changed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey değiştirilmedi."
+          }
+        }
+      }
+    },
+    "command_nothing_running": {
+      "comment": "Why a command can’t run now, in its card above the message field. The command stops everything that runs in a chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing is running in this chat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbette çalışan bir şey yok."
           }
         }
       }
@@ -286,6 +496,12 @@
             "state": "translated",
             "value": "Open the artifact"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıyı aç"
+          }
         }
       }
     },
@@ -297,6 +513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open the ask"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu aç"
           }
         }
       }
@@ -310,6 +532,48 @@
             "state": "translated",
             "value": "Couldn't load the preview."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme alınamadı."
+          }
+        }
+      }
+    },
+    "command_program_cant": {
+      "comment": "Why a command can’t run now, in its card above the message field. The program: the one on the computer that hosts the chat, such as OpenCode 2 or Claude Code. A later version can do it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The program that runs this chat can't do this yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti çalıştıran program bunu henüz yapamıyor."
+          }
+        }
+      }
+    },
+    "command_program_silent": {
+      "comment": "Why a command can’t run now, in its card above the message field. The program: the one on the computer that hosts the chat, such as OpenCode 2 or Claude Code. It gives no answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The program that runs this chat isn't answering. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti çalıştıran program yanıt vermiyor. Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -321,6 +585,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Loading the preview…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önizleme okunuyor…"
           }
         }
       }
@@ -334,6 +604,12 @@
             "state": "translated",
             "value": "The command was refused."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut reddedildi."
+          }
         }
       }
     },
@@ -345,6 +621,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove command"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutu kaldır"
+          }
+        }
+      }
+    },
+    "command_reply_not_ended": {
+      "comment": "Result of the command that stops everything in a chat: the Fonso’s reply is still going. Run it: the command. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reply hasn't ended yet. Run it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt henüz sona ermedi. Komutu yeniden çalıştırın."
           }
         }
       }
@@ -358,6 +658,12 @@
             "state": "translated",
             "value": "Run %(title)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalıştır: %(title)@"
+          }
         }
       }
     },
@@ -369,6 +675,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nothing ran: the computer has seen this request before, with other settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut çalışmadı. Bilgisayar bu isteği daha önce farklı ayarlarla almıştı."
           }
         }
       }
@@ -382,6 +694,12 @@
             "state": "translated",
             "value": "Couldn't confirm whether the command ran. Check the Fonso before running it again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutun çalışıp çalışmadığı doğrulanamadı. Yeniden çalıştırmadan önce Fonsoyu kontrol edin."
+          }
         }
       }
     },
@@ -393,6 +711,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Running…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışıyor…"
           }
         }
       }
@@ -406,6 +730,12 @@
             "state": "translated",
             "value": "This isn't a value it takes"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ayar bu değeri kabul etmiyor"
+          }
         }
       }
     },
@@ -417,6 +747,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(label)@ can't be set from this app yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(label)@ henüz bu uygulamadan ayarlanamıyor"
           }
         }
       }
@@ -430,6 +766,12 @@
             "state": "translated",
             "value": "Show details"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntıları göster"
+          }
         }
       }
     },
@@ -441,6 +783,30 @@
           "stringUnit": {
             "state": "translated",
             "value": "Started."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başladı."
+          }
+        }
+      }
+    },
+    "command_stop_incomplete": {
+      "comment": "Result of the command that stops everything in a chat. Lines below it say how much was stopped and how much may still run.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped, but something may still be running."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durduruldu ancak hâlâ çalışan bir şey olabilir."
           }
         }
       }
@@ -454,6 +820,12 @@
             "state": "translated",
             "value": "A summary is being written. Try again when it's done."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şu anda bir özet yazılıyor. Özet bitince yeniden deneyin."
+          }
         }
       }
     },
@@ -465,6 +837,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso is in the middle of a thinking step. Try again when it finishes."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsonun düşünme adımı henüz bitmedi. Adım bitince yeniden deneyin."
           }
         }
       }
@@ -478,6 +856,12 @@
             "state": "translated",
             "value": "It ended with an answer this app doesn't know."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komut sona erdi. Bilgisayarın verdiği yanıtı bu uygulama tanımıyor."
+          }
         }
       }
     },
@@ -489,6 +873,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't reach %(module)@ on %(computer)@. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(module)@ bölümüne ulaşılamadı. Yeniden deneyin."
           }
         }
       }
@@ -502,6 +892,12 @@
             "state": "translated",
             "value": "Couldn't reach %(module)@ on the computer. Try again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki %(module)@ bölümüne ulaşılamadı. Yeniden deneyin."
+          }
         }
       }
     },
@@ -514,6 +910,12 @@
             "state": "translated",
             "value": "Waiting for approval"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay bekleniyor"
+          }
         }
       }
     },
@@ -525,6 +927,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(now)@ (was %(was)@)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(now)@ (önceden %(was)@)"
           }
         }
       }

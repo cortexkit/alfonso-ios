@@ -77,7 +77,7 @@ struct UserNotice: Codable, Equatable, Sendable, Identifiable {
     let severity: String
     let rateLimited: String
     var state: String
-    let resolution: String?
+    var resolution: String?
     let muted: Bool
     let createdAt: Int64
     let updatedAt: Int64
@@ -140,12 +140,13 @@ extension UserNotice {
 extension UserNotice {
     /// The notice in the app's language, with this phone's name for the computer that sent it (``NoticeText``).
     func said(by computer: String?, languages: [String] = Bundle.main.preferredLocalizations) -> UserNotice {
-        struct Filed: Encodable { let title: String, body: String?, words: FedJSONValue }
-        guard let words, let filed = try? JSONEncoder().encode(Filed(title: title, body: body, words: words)),
+        struct Filed: Encodable { let title: String, body: String?, resolution: String?, words: FedJSONValue }
+        guard let words, let filed = try? JSONEncoder().encode(Filed(title: title, body: body, resolution: resolution, words: words)),
               let text = NoticeText(filed, senderKind: senderKind, senderID: senderId, computer: computer, languages: languages) else { return self }
         var copy = self
         copy.title = text.title ?? title
         copy.body = text.body ?? body
+        copy.resolution = text.resolution ?? resolution
         return copy
     }
 }

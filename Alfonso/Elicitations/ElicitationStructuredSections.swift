@@ -1,33 +1,5 @@
 import UIKit
 
-/// Producer text stays literal. The change token controls styling, never the
-/// authority or meaning of the words supplied on the card.
-@MainActor enum ElicitationStructuredSections {
-    static func warningsSection(_ record: ElicitationRecord) -> [UIView] {
-        (record.warnings ?? []).map { ApprovalUI.text($0, AskPageFonts.body, ApprovalUI.Palette.amber) }
-    }
-
-    static func comparisonSection(_ record: ElicitationRecord) -> UIView? {
-        guard let comparison = record.comparison else { return nil }
-        var rows: [UIView] = comparison.note.map { [ApprovalUI.selectable($0)] } ?? []
-        rows += comparison.rows.map(ElicitationComparisonRow.view)
-        rows.append(ApprovalUI.selectable(String(localized: .Elicitations.approvalComparedWith(name: comparison.against))))
-        return ApprovalUI.block(String(localized: .Elicitations.approvalChangedTitle), rows)
-    }
-
-    static func capabilitiesSection(_ record: ElicitationRecord) -> UIView? {
-        record.capabilities.map { ApprovalUI.block(String(localized: .Elicitations.approvalCapabilities), $0.rows.map(factRow)) }
-    }
-
-    private static func rowLabel(_ label: String) -> UIView {
-        ApprovalUI.text(label, AskPageFonts.meta, ApprovalUI.Palette.inkSoft)
-    }
-
-    static func factRow(_ fact: ElicitationRecord.Fact) -> UIView {
-        ApprovalUI.column([rowLabel(fact.label), ApprovalUI.selectable(fact.value)], gap: 2)
-    }
-}
-
 struct ElicitationComparisonRow {
     let row: ElicitationComparison.Row
 

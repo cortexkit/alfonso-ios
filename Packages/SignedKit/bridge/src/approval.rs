@@ -7,7 +7,7 @@ use std::{
     sync::Once,
 };
 
-use phone_approval::{Approval, Event, Page, TextIs};
+use phone_approval::{Approval, Event, Page, PageReading, TextIs};
 use serde_json::{Value, json};
 
 use crate::{Reply, input, say::Say};
@@ -64,27 +64,29 @@ impl Live {
         // The machine may replace the card on the same computer. Only a new Open can change the computer.
         let end = self.ids.end(&event);
         let actions = self.machine.handle(event, now);
-        let page = self.machine.page();
+        let reading = self.machine.reading();
+        let page = reading.as_ref().map(PageReading::page);
         let actions = actions
             .iter()
-            .map(|action| self.ids.say(action, page.as_ref(), &self.app))
+            .map(|action| self.ids.say(action, reading.as_ref(), &self.app))
             .collect::<Vec<_>>();
         self.ids.finish(end);
         if !matches!(
-            page.as_ref()
-                .and_then(|page| page.text.as_ref())
-                .map(|text| text.is),
+            page.and_then(|page| page.text.as_ref()).map(|text| text.is),
             Some(TextIs::Opening)
         ) {
             self.ids.no_text_opening();
         }
-        let is_same_page = page.is_some() && page == self.last_page;
+        let is_same_page = page.is_some() && page == self.last_page.as_ref();
         let (says, words) = if is_same_page {
             (Value::Null, Value::Null)
         } else {
-            (page.say(), self.words(page.as_ref()))
+            (
+                page.map_or(Value::Null, Say::say),
+                self.words(reading.as_ref()),
+            )
         };
-        self.last_page = page;
+        self.last_page = page.cloned();
         let open = self.machine.open_card().map(|(id, round)| {
             json!({"computer": self.computer.as_deref().expect("an open card has a computer"), "id": id, "round": round})
         });
@@ -104,13 +106,13 @@ impl Live {
 }
 
 impl Live {
-    fn words(&self, page: Option<&Page>) -> Value {
-        page.map_or(Value::Null, |page| self.app.page(page))
+    fn words(&self, reading: Option<&PageReading<'_>>) -> Value {
+        reading.map_or(Value::Null, |reading| self.app.page(reading))
     }
 
     fn know(&mut self, app: &[u8]) -> Result<Value> {
         self.app = serde_json::from_slice(app).map_err(|_| Refusal::BadRequest("app"))?;
-        Ok(self.words(self.last_page.as_ref()))
+        Ok(self.words(self.machine.reading().as_ref()))
     }
 }
 

@@ -396,21 +396,7 @@ actor ChatAttachmentLimitsStore {
     }
 }
 
-/// The server's count refusal describes the allowance the model actually enforced.
-struct AttachmentCountRefusal: Equatable, Sendable {
-    let maxImages: Int
-    let maxFiles: Int
-    let images: Int
-    let files: Int
-
-    static func decode(_ raw: Any?) -> AttachmentCountRefusal? {
-        guard let object = raw as? [String: Any],
-              let limits = ChatAttachmentLimits.decode(object),
-              let images = object["images"] as? Int, let files = object["files"] as? Int else { return nil }
-        return AttachmentCountRefusal(maxImages: limits.maxImages, maxFiles: limits.maxFiles,
-                                      images: images, files: files)
-    }
-
+extension AttachmentCountRefusal {
     var message: String {
         var sentences: [String] = []
         if images > maxImages {

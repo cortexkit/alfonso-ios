@@ -32,7 +32,7 @@
         64.5
       ]
     ],
-    "label" : "How much of CKIOS's work the chat shows.",
+    "label" : "How much of CORAL's work the chat shows.",
     "readingOrder" : 1,
     "traits" : 64
   },
@@ -126,7 +126,7 @@
         97
       ]
     ],
-    "label" : "Conversation: Messages only. While CKIOS works, one line says what it is doing.",
+    "label" : "Conversation: Messages only. While CORAL works, one line says what it is doing.",
     "readingOrder" : 6,
     "traits" : 64
   },

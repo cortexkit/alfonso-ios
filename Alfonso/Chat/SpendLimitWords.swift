@@ -21,6 +21,43 @@ enum MessageNotChecked {
     static let unsent = String(localized: .Chat.stopNotChecked)
 }
 
+/// CortexKit asks before each request to a model whether the person's spending limits still allow it. This is what is said while there's no
+/// answer yet, and when none came in time. Neither means that a limit was reached.
+enum SpendingCheck: String {
+    /// The part that keeps the limits doesn't answer.
+    case unanswered = "spend_check"
+    /// It answers, but what was spent before isn't added up yet.
+    case unsettled = "spending_unsettled"
+
+    /// `code` is the reason of a wait, or the code of the error that ends one.
+    init?(code: String?) {
+        guard let code, let check = code == "spend_check_unavailable" ? .unanswered : Self(rawValue: code) else { return nil }
+        self = check
+    }
+
+    /// It's over within a minute, so no time is named.
+    var waiting: String {
+        switch self {
+        case .unanswered: String(localized: .Chat.waitSpendCheck)
+        case .unsettled: String(localized: .Chat.waitSpendUnsettled)
+        }
+    }
+
+    var unsent: String {
+        switch self {
+        case .unanswered: String(localized: .Chat.stopSpendCheck)
+        case .unsettled: String(localized: .Chat.stopSpendUnsettled)
+        }
+    }
+
+    var stoppedReply: String {
+        switch self {
+        case .unanswered: String(localized: .Chat.replySpendCheck)
+        case .unsettled: String(localized: .Chat.replySpendUnsettled)
+        }
+    }
+}
+
 /// The words for work paused at a spending limit the person set. The line
 /// under a reply and a worker's card both use them, so they read the same.
 struct SpendLimitWords: Equatable, Sendable {

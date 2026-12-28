@@ -103,8 +103,10 @@ struct ComputerMoveRecord: Decodable, Equatable, Sendable {
         let moduleId: String?
         let code: String?
         let state: String?
+        /// The module's own reasons, as they stood in the detail of its refusal. Nil when it gave none, as older modules do.
+        let causes: Trouble.Causes?
 
-        private enum CodingKeys: String, CodingKey { case moduleId = "module_id", code, state }
+        private enum CodingKeys: String, CodingKey { case moduleId = "module_id", code, state, detail }
 
         init(from decoder: any Decoder) throws {
             let fields = try decoder.container(keyedBy: CodingKeys.self)
@@ -116,6 +118,7 @@ struct ComputerMoveRecord: Decodable, Equatable, Sendable {
             moduleId = text(.moduleId)
             code = text(.code)
             state = text(.state)
+            causes = Trouble.Causes(detail: (try? fields.decodeIfPresent(FedJSONValue.self, forKey: .detail)) ?? nil, message: nil)
         }
     }
 

@@ -1,12 +1,12 @@
 //! The sentences on an approval page, as JSON. A name of one of the person's Fonsos, computers, projects or workspaces comes from the app,
 //! which knows them; the rest is in the shared crate.
 //!
-//! All of a page is in one language, which each of its sentences names.
+//! The app's sentences and the readable words of the card share one language. Filed text still stands on the page.
 
 use std::collections::BTreeMap;
 
 use approval_words::*;
-use phone_approval::Page;
+use phone_approval::PageReading;
 use sentences::Language;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -85,7 +85,7 @@ impl AppSays {
         })
     }
 
-    pub fn page(&self, shown: &Page) -> Value {
+    pub fn page(&self, shown: &PageReading<'_>) -> Value {
         self.with(|app| page(shown, app)).say()
     }
 }
@@ -97,9 +97,28 @@ impl<A: Say, B: Say> Say for (A, B) {
     }
 }
 
+impl Say for CardSays {
+    fn say(&self) -> Value {
+        self.all()
+            .filter_map(|(path, wording)| match wording {
+                CardWording::Ours(paragraphs) => Some((path.to_owned(), paragraphs.say())),
+                CardWording::AsWritten => None,
+            })
+            .collect::<serde_json::Map<_, _>>()
+            .into()
+    }
+}
+
+impl Say for CardParagraph {
+    fn say(&self) -> Value {
+        let Self { lines } = self;
+        lines.say()
+    }
+}
+
 structs! {
     Shown { head, state, settled, line, question, end, continue_until, silence, details, media, spends_for, lookalikes, field, sections, ticks,
-            to_read, programs, options, only_decline, danger, signed, try_again, send_again, open_permissions }
+            to_read, programs, options, only_decline, danger, signed, try_again, send_again, open_permissions, card }
     Heading { title, line, spoken }
     Head { title, work, place, asked_on, calls_itself, filed_by }
     SettledWords { at, always_allowed, replaced, open_newer }

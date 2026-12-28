@@ -3,7 +3,7 @@ import Foundation
 import SubcFed
 
 /// Upload recovery and wording use the refusal code and structured cause, never the reply's prose.
-struct ChatUploadRefusal: Error, Equatable, LocalizedError, Sendable {
+struct ChatUploadRefusal: CodedRefusal, Equatable, LocalizedError, Sendable {
     static let retryableCodes: Set<String> = [
         "upload_expired", "upload_unknown", "checksum_mismatch", "chunk_mismatch", "offset_gap",
     ]

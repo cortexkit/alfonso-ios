@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 @testable import Alfonso
+@testable import AlfonsoTestSupport
 
 @Suite("Shared fact formatting")
 struct FactFormattingTests {

@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Decline"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddet"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Set up approvals"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onay vermek için ayarla"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Unnamed computer"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız bilgisayar"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This request is no longer waiting."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek artık cevap beklemiyor."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Couldn't check whether this request still waits."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu onay isteğinin hâlâ açık olup olmadığı kontrol edilemedi."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Declining ends the request on all devices. Closing it here leaves it open on the others."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reddederseniz istek tüm cihazlarda sona erer. Sayfayı burada kapatırsanız istek diğer cihazlarda açık kalır."
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "This request was already answered or withdrawn."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek zaten cevaplanmış veya geri çekilmiş."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Answered on another device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir cihazda cevaplandı."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Approving…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylanıyor…"
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(service)@ on %(computer)@ asks:"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki %(service)@ şunu istiyor:"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "%(computer)@ couldn't check this phone's answer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu telefondan gelen cevabı doğrulayamadı."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone can't show this request. Approve it on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon bu isteği gösteremiyor. İsteği %(computer)@ bilgisayarında onaylayın."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Close without answering"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevaplamadan kapat"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Check code %(code)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontrol kodu: %(code)@"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The request expired."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteğin süresi doldu."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "The request expired before your answer arrived."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız ulaşmadan önce isteğin süresi doldu."
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Expires in %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süresi %(time)@ sonra doluyor."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Your answer may have arrived. Closing won’t cancel it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız ulaşmış olabilir. Sayfayı kapatmak cevabı iptal etmez."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No answer was sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevap gönderilmedi."
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "This request is no longer open."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu istek artık açık değil."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This phone couldn't verify the request. No answer was sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon isteği doğrulayamadı. Cevap gönderilmedi."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Nothing was approved."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hiçbir şey onaylanmadı."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only this phone can answer this request."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu isteği yalnızca bu telefon cevaplayabilir."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Couldn't send your answer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız gönderilemedi."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scroll to the end to approve."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onaylamak için sonuna kadar kaydırın."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "This phone couldn't confirm approval setup on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonunuz, %(computer)@ bilgisayarında onay vermek üzere ayarlandığını doğrulayamadı."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The request was withdrawn."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstek geri çekildi."
           }
         }
       }

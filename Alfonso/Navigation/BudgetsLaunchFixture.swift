@@ -411,11 +411,11 @@ private struct BudgetPicture {
         }
         let renderer = AvatarRenderer()
         await renderer.prepare(requests)
-        for (id, name, index) in [("alfa", "ALF", 0), ("cereb", "CEREB", 1), ("mc", "MC", 2), ("ckdesk", "CKDESK", 1)]
+        for (id, name, index) in [("alfa", "ALE", 0), ("cereb", "CHIVE", 1), ("mc", "MO", 2), ("ckdesk", "CLOVER", 1)]
             + (media ? [("cmo", "CMO", 2)] : []) {
             names.agents[id] = .init(name: name, creature: renderer.image(requests[index]))
         }
-        let inactive = ["AFT", "CALLO", "CKIOS", "FUSI", "Hazel", "OCCI", "Scout", "SUBC"]
+        let inactive = ["ACE", "CEDAR", "CORAL", "FLAX", "Hazel", "OPAL", "Scout", "SUKI"]
             + (1...6).map { String(format: "Agent %02d", $0) }
         for (index, name) in inactive.enumerated() {
             names.agents["inactive-\(index)"] = .init(name: name, creature: nil)

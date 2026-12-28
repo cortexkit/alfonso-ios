@@ -17,6 +17,8 @@ struct AgentBoardInput: Equatable, @unchecked Sendable {
     let lanes: [String: Bool]
     let later: Bool
     let finished: Set<String>
+    /// The items whose note shows.
+    let openItems: Set<AgentBoardRow.ID>
     let allNotes: Bool
     let chosenTab: AgentPageTab
     let artifactPhase: AgentArtifactsModel.Phase
@@ -45,7 +47,7 @@ struct AgentBoardRow: Equatable, @unchecked Sendable {
     }
 
     enum Action: Equatable {
-        case ask(String), consent(String), lane(String, Bool), finished(String), later, notes
+        case ask(String), consent(String), lane(String, Bool), item(ID, Bool), finished(String), later, notes
         case tab(AgentPageTab), artifact(AgentArtifact), olderArtifacts
         case endQuiet(AgentQuiet.Kind)
     }
@@ -706,6 +708,8 @@ private extension AgentBoardRowPreparer {
                               in: input, x: 42, y: 0, width: w - 58)
         var pieces = [text]
         var y = text.frame.maxY
+        let id = Row.ID.item(lane: lane, item: item.id)
+        var action: Row.Action?
         if !finished {
             let meta = AgentPagePresentation.meta(for: item, now: now, parked: input.parkedWaitAsks,
                                                   agentName: { input.names[$0] })
@@ -720,16 +724,20 @@ private extension AgentBoardRowPreparer {
                 pieces += line
                 y = line.map(\.frame.maxY).max() ?? y
             }
+            // The note is the Fonso's own reminder, so it shows only once someone asks for it.
             if let followUp = item.followUp, !followUp.isEmpty {
-                let note = prosePiece(followUp, font: .note, ink: .soft, in: input, x: 42, y: y + 4, width: w - 58)
-                pieces.append(note)
-                y = note.frame.maxY
+                let isOpen = input.openItems.contains(id)
+                action = .item(id, !isOpen)
+                if isOpen {
+                    let note = prosePiece(followUp, font: .note, ink: .soft, in: input, x: 42, y: y + 4, width: w - 58)
+                    pieces.append(note)
+                    y = note.frame.maxY
+                }
             }
         }
         y = max(y, 16) + (finished ? 10 : last ? 0 : 12)
         let bead = finished ? .done : AgentPagePresentation.bead(for: item, now: now, parked: input.parkedAskIDs)
-        return Row(id: .item(lane: lane, item: item.id), width: w, bodyHeight: y,
-                   pieces: threadBead(bead, last: last, height: y) + pieces, card: .middle)
+        return Row(id: id, width: w, bodyHeight: y, pieces: threadBead(bead, last: last, height: y) + pieces, card: .middle, action: action)
     }
 
     func threadBead(_ bead: AgentPagePresentation.Bead, last: Bool, height: CGFloat) -> [Piece] {

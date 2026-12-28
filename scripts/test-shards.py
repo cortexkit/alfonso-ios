@@ -3,27 +3,47 @@
 
     test-shards.py plan <shards> <folder> [suite...]
         Writes one file of xcodebuild filters for each simulator, 0.args and so on.
-        Without suites it covers every test: the last file runs whatever the
-        others don't name, so a suite that nobody listed can't be left out.
+        Suites may be bare names (`MentionRenderTests`); each filter is prefixed
+        with the bundle target that declares that suite. Without suites it covers
+        every test: the last file runs whatever the others don't name, so a suite
+        that nobody listed can't be left out.
     test-shards.py learn <tests.json> <suite log>
         Rewrites scripts/suite-seconds.json from a full run: the output of
         `xcresulttool get test-results tests`, and the run's log. Old numbers
         only make the parts uneven, so it's enough to do this now and then.
 """
 
+import importlib.util
 import json
-import re
-import subprocess
-import sys
 from pathlib import Path
+import re
+import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 SECONDS = ROOT / "scripts/suite-seconds.json"
 TARGET = "AlfonsoTests"
+sys.dont_write_bytecode = True
 # Faster suites aren't worth a filter of their own: together they take about a minute.
 WORTH_NAMING = 0.5
 TOOK = re.compile(r"[✔✘] Suite (.+?) (?:passed|failed) after ([\d.]+) seconds")
-SUITE = re.compile(r"^(?:@\w+(?:\([^)]*\))? *)*(?:private |fileprivate |final |public )*(?:struct|class|enum|actor) (\w+)", re.M)
+
+
+def _load_test_bundles():
+    spec = importlib.util.spec_from_file_location("test_bundles", Path(__file__).resolve().parent / "test_bundles.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+test_bundles = _load_test_bundles()
+
+
+def test_targets():
+    return test_bundles.test_targets(ROOT)
+
+
+def default_target():
+    return test_bundles.default_target(test_targets())
 
 
 def spread(weights, shards):
@@ -36,26 +56,60 @@ def spread(weights, shards):
     return parts
 
 
-def plan(seconds, known, shards, asked=()):
-    """The filters of each part."""
+def plan(seconds, known, shards, asked=(), suite_targets=None):
+    """The filters of each part. Each suite's filter names its own bundle target."""
+    if suite_targets is None:
+        suite_targets = {name: target for name, target in _suite_target_map().items()}
+
+    def bundle_of(suite):
+        return suite_targets.get(suite, default_target())
+
     if asked:
         unknown = [suite for suite in asked if suite not in known]
         if unknown:
-            sys.exit("error: no suite in AlfonsoTests is named " + ", ".join(unknown))
+            sys.exit("error: no test suite is named " + ", ".join(unknown))
         parts = spread({suite: seconds.get(suite, 1.0) for suite in asked}, min(shards, len(asked)))
-        return [[f"-only-testing:{TARGET}/{suite}" for suite in suites] for _, suites in parts]
+        return [[f"-only-testing:{bundle_of(suite)}/{suite}" for suite in suites] for _, suites in parts]
     # A suite that was renamed or removed since the times were taken would be a filter that matches nothing.
     parts = spread({suite: time for suite, time in seconds.items() if suite in known and time >= WORTH_NAMING}, shards)
     named = [suite for _, suites in parts[:-1] for suite in suites]
-    filters = [[f"-only-testing:{TARGET}/{suite}" for suite in suites] for _, suites in parts[:-1]]
+    filters = [[f"-only-testing:{bundle_of(suite)}/{suite}" for suite in suites] for _, suites in parts[:-1]]
     # A part without a filter would run everything.
     filters = [part for part in filters if part]
-    return filters + [[f"-only-testing:{TARGET}"] + [f"-skip-testing:{TARGET}/{suite}" for suite in named]]
+    # The last part runs every bundle's remaining tests, skipping the suites named above.
+    all_target_filters = [f"-only-testing:{t}" for t in sorted(test_targets())]
+    skip_filters = [f"-skip-testing:{bundle_of(suite)}/{suite}" for suite in named]
+    return filters + [all_target_filters + skip_filters]
+
+
+def _suite_target_map():
+    targets = test_bundles.test_targets(ROOT)
+    index = test_bundles.suite_index(ROOT, targets)
+    default = test_bundles.default_target(targets)
+    return {name: (ts[0] if ts else default) for name, ts in index.items()}
 
 
 def known_suites():
-    files = subprocess.check_output(["git", "-C", str(ROOT), "ls-files", f"{TARGET}/*.swift"], text=True).split("\n")
-    return {name for path in files if path and (ROOT / path).is_file() for name in SUITE.findall((ROOT / path).read_text())}
+    return set(_suite_target_map().keys())
+
+
+def expand_target_arguments(asked, known, suite_targets):
+    """Allow asked items to name a whole test target as well as a bare suite."""
+    targets = test_targets()
+    expanded = []
+    for item in asked:
+        if item in targets:
+            names = sorted(s for s, t in suite_targets.items() if t == item)
+            expanded.extend(names)
+        else:
+            # Accept `AlfonsoTests/Suite` or `-only-testing:Target/Suite` and reduce to the suite part.
+            s = item[len("-only-testing:"):] if item.startswith("-only-testing:") else item
+            if "/" in s:
+                head, tail = s.split("/", 1)
+                s = tail if head in targets or head == TARGET else s
+                s = s.split("/", 1)[0]
+            expanded.append(s)
+    return expanded
 
 
 def learn(tree, log):
@@ -68,10 +122,14 @@ def learn(tree, log):
         node, parent = pending.pop()
         pending.extend((child, node) for child in node.get("children", []))
         if node.get("nodeType") == "Test Case" and "/" in node.get("nodeIdentifier", ""):
-            suite, _, rest = node["nodeIdentifier"].partition("/")
+            ident_parts = node["nodeIdentifier"].split("/")
+            # nodeIdentifier is `Suite/test()` or, with multiple bundles, `Bundle/Suite/test()`.
+            suite = ident_parts[-2]
+            parent_name = parent["name"] if parent else suite
+            test_name = node.get("name", "")
             seconds[suite] = seconds.get(suite, 0) + node.get("durationInSeconds", 0)
-            if "/" not in rest.partition("(")[0] and parent:
-                names[suite] = parent["name"]
+            if "/" not in test_name.partition("(")[0] and parent:
+                names[suite] = parent_name
     seconds = {suite: max(time, printed.get(names.get(suite, suite), 0)) for suite, time in seconds.items()}
     return {suite: round(time, 1) for suite, time in sorted(seconds.items()) if time >= WORTH_NAMING}
 
@@ -84,7 +142,10 @@ def main(arguments):
     elif arguments[:1] == ["plan"] and len(arguments) > 2:
         folder = Path(arguments[2])
         folder.mkdir(parents=True, exist_ok=True)
-        parts = plan(json.loads(SECONDS.read_text()), known_suites(), int(arguments[1]), arguments[3:])
+        suite_targets = _suite_target_map()
+        known = set(suite_targets.keys())
+        asked = expand_target_arguments(arguments[3:], known, suite_targets)
+        parts = plan(json.loads(SECONDS.read_text()), known, int(arguments[1]), asked, suite_targets=suite_targets)
         for index, filters in enumerate(parts):
             (folder / f"{index}.args").write_text("\n".join(filters) + "\n")
         print(len(parts))

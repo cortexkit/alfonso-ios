@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Discard"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Couldn't turn the recording into text."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüştürülemedi."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The speech model doesn't know %(language)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma modeli bu dili desteklemiyor: %(language)@."
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "The speech model doesn't know this language."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma modeli bu dili desteklemiyor."
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "Microphone access is off for Alfonso. You can turn it on in Settings."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso için mikrofon erişimi kapalı. Ayarlar uygulamasında izin verebilirsiniz."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't check the AI model list."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ modellerinin listesi kontrol edilemedi."
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "AI model list no longer trusted."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ modellerinin listesine artık güvenilmiyor."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No transcription engine can handle this recording."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu kaydı metne dönüştürebilecek bir program yok."
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Microphone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon"
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "Hold to record a voice message."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli mesaj kaydetmek için basılı tutun."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The recording stopped."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt durdu."
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Release to cancel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeçmek için bırakın"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speech recognition is off for Alfonso. You can turn it on in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso için konuşma tanıma kapalı. Ayarlar uygulamasında izin verebilirsiniz."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Spending limit reached."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Harcama sınırına ulaşıldı."
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not turned into text: the speech model doesn't know %(language)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüşmedi. Konuşma modeli bu dili desteklemiyor: %(language)@."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "Not turned into text: the speech model doesn't know this language."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüşmedi. Konuşma modeli bu dili desteklemiyor."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recording, %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses kaydı sürüyor, %(time)@"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Not turned into text: a spending limit was reached."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüştürülemedi: bir harcama sınırına ulaşıldı."
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not turned into text: a spending limit was reached. Approve the card, then try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüştürülemedi: bir harcama sınırına ulaşıldı. Karttaki isteği onaylayın, sonra yeniden deneyin."
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Not turned into text: a setting keeps your voice on your devices."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüşmedi. Bir ayar, ses kaydınızı yalnızca cihazlarınızda tutuyor."
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not turned into text: CortexKit can't check its list of AI models right now. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüşmedi. CortexKit şu anda yapay zekâ modellerinin listesini kontrol edemiyor. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Not turned into text: CortexKit no longer trusts its list of AI models."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kayıt metne dönüştürülemedi. CortexKit, elindeki model listesine artık güvenmiyor."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Your voice stays on your devices."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ses kaydınız cihazlarınızda kalır."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Try again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
         }
       }
     },
@@ -334,6 +496,12 @@
             "state": "translated",
             "value": "Use it"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaydı kullan"
+          }
         }
       }
     },
@@ -345,6 +513,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Turning it into text…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Metne dönüştürülüyor…"
           }
         }
       }

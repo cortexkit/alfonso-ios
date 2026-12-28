@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "Camera"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera"
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Back"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arka"
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "To use the camera, allow access in Settings."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayarlar uygulamasında kamera erişimine izin verin."
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Front"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ön"
           }
         }
       }
@@ -58,6 +82,12 @@
             "state": "translated",
             "value": "Off"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapalı"
+          }
         }
       }
     },
@@ -69,6 +99,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "On"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }
@@ -82,6 +118,12 @@
             "state": "translated",
             "value": "%(agent)@ can't take calls yet."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ henüz arama kabul edemiyor."
+          }
         }
       }
     },
@@ -93,6 +135,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't start the call"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama başlatılamadı"
           }
         }
       }
@@ -106,6 +154,12 @@
             "state": "translated",
             "value": "Couldn't start the call: CortexKit can't check its list of AI models right now. Try again in a moment."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama başlatılamadı: CortexKit şu anda yapay zekâ modeli listesini kontrol edemiyor. Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -117,6 +171,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "End call"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramayı bitir"
           }
         }
       }
@@ -130,6 +190,12 @@
             "state": "translated",
             "value": "The call ended: CortexKit no longer trusts its list of AI models."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sona erdi: CortexKit, elindeki model listesine artık güvenmiyor."
+          }
         }
       }
     },
@@ -141,6 +207,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The call ended: a spending limit was reached."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sona erdi: bir harcama sınırına ulaşıldı."
           }
         }
       }
@@ -154,6 +226,12 @@
             "state": "translated",
             "value": "The call ended: a setting keeps your voice on your devices."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sona erdi. Bir ayar, sesinizin cihazlarınızdan çıkmasını engelliyor."
+          }
         }
       }
     },
@@ -165,6 +243,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Call ended"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sona erdi"
           }
         }
       }
@@ -178,6 +262,12 @@
             "state": "translated",
             "value": "Looking it up"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araştırıyor"
+          }
         }
       }
     },
@@ -189,6 +279,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso needs the microphone for calls. Turn it on in Settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama yapmak için Ayarlar uygulamasında Alfonso uygulamasına mikrofon izni verin."
           }
         }
       }
@@ -202,6 +298,12 @@
             "state": "translated",
             "value": "Mute"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessize al"
+          }
         }
       }
     },
@@ -213,6 +315,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(agent)@ can't take calls right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ şu anda arama kabul edemiyor."
           }
         }
       }
@@ -226,6 +334,12 @@
             "state": "translated",
             "value": "%(agent)@ can't take calls right now. Try again in a moment."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ şu anda arama kabul edemiyor. Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -237,6 +351,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecting…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlanıyor…"
           }
         }
       }
@@ -250,6 +370,12 @@
             "state": "translated",
             "value": "Passed to %(agent)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(agent)@ adlı Fonsoya iletildi"
+          }
         }
       }
     },
@@ -261,6 +387,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice call · %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli arama · %(time)@"
           }
         }
       }
@@ -274,6 +406,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
         }
       }
     },
@@ -285,6 +423,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Speaker"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hoparlör"
           }
         }
       }
@@ -298,6 +442,12 @@
             "state": "translated",
             "value": "Couldn't start the call: CortexKit no longer trusts its list of AI models."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama başlatılamadı: CortexKit, elindeki model listesine artık güvenmiyor."
+          }
         }
       }
     },
@@ -309,6 +459,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't start the call: a spending limit was reached."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama başlatılamadı: bir harcama sınırına ulaşıldı."
           }
         }
       }
@@ -322,6 +478,12 @@
             "state": "translated",
             "value": "Couldn't start the call: a spending limit was reached. Approve the card, then call again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama başlatılamadı: bir harcama sınırına ulaşıldı. Karttaki isteği onaylayın, sonra yeniden arayın."
+          }
         }
       }
     },
@@ -333,6 +495,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calls are off here: a setting keeps your voice on your devices."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada arama yapamazsınız. Bir ayar, sesinizin cihazlarınızdan çıkmasını engelliyor."
           }
         }
       }
@@ -346,6 +514,12 @@
             "state": "translated",
             "value": "Switch camera"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamerayı değiştir"
+          }
         }
       }
     },
@@ -357,6 +531,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
           }
         }
       }
@@ -370,6 +550,12 @@
             "state": "translated",
             "value": "Unmute"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesi aç"
+          }
         }
       }
     },
@@ -381,6 +567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Voice call"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesli arama"
           }
         }
       }

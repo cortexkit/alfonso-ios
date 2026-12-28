@@ -29,9 +29,219 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9D597BB6BA73404C600C0F4F"
-               BuildableName = "AlfonsoTests.xctest"
-               BlueprintName = "AlfonsoTests"
+               BlueprintIdentifier = "A25C339E7B113D2C31CFEB94"
+               BuildableName = "AlfonsoApprovalsATests.xctest"
+               BlueprintName = "AlfonsoApprovalsATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D69019C22205AA455E3F97F4"
+               BuildableName = "AlfonsoApprovalsBTests.xctest"
+               BlueprintName = "AlfonsoApprovalsBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "2144E6B0CA653A965F6D001F"
+               BuildableName = "AlfonsoCallsTests.xctest"
+               BlueprintName = "AlfonsoCallsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8DDBFE39368FD40304613A93"
+               BuildableName = "AlfonsoCatalogTests.xctest"
+               BlueprintName = "AlfonsoCatalogTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0CE8FA00C9C7CCD663DA394C"
+               BuildableName = "AlfonsoChatATests.xctest"
+               BlueprintName = "AlfonsoChatATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8EE1C752729EFF1744B2A60A"
+               BuildableName = "AlfonsoChatBTests.xctest"
+               BlueprintName = "AlfonsoChatBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "131BDFDBE097BD05FDE92D98"
+               BuildableName = "AlfonsoConnectionsTests.xctest"
+               BlueprintName = "AlfonsoConnectionsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "05779CFCA3CE88C1DD995D95"
+               BuildableName = "AlfonsoHomeATests.xctest"
+               BlueprintName = "AlfonsoHomeATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A0FB1B497B29DC6250669C92"
+               BuildableName = "AlfonsoHomeBTests.xctest"
+               BlueprintName = "AlfonsoHomeBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "38E7AB2F8E8D1AB5077BAC30"
+               BuildableName = "AlfonsoPagesTests.xctest"
+               BlueprintName = "AlfonsoPagesTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3959E591B2C8D3E2A3255BED"
+               BuildableName = "AlfonsoPermissionsTests.xctest"
+               BlueprintName = "AlfonsoPermissionsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7334A053DCE7823B01BB9F13"
+               BuildableName = "AlfonsoRichUITests.xctest"
+               BlueprintName = "AlfonsoRichUITests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "01FA5027AC5D7468F0E16B8E"
+               BuildableName = "AlfonsoRoomsTests.xctest"
+               BlueprintName = "AlfonsoRoomsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3D542B33A6C48BFFA4978746"
+               BuildableName = "AlfonsoSecretsTests.xctest"
+               BlueprintName = "AlfonsoSecretsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "ED520DF488642A2E82E648CE"
+               BuildableName = "AlfonsoTestSupport.framework"
+               BlueprintName = "AlfonsoTestSupport"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DC00D041E7A62F1EC78344AF"
+               BuildableName = "AlfonsoTransportTests.xctest"
+               BlueprintName = "AlfonsoTransportTests"
                ReferencedContainer = "container:Alfonso.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -58,9 +268,163 @@
             parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "9D597BB6BA73404C600C0F4F"
-               BuildableName = "AlfonsoTests.xctest"
-               BlueprintName = "AlfonsoTests"
+               BlueprintIdentifier = "A25C339E7B113D2C31CFEB94"
+               BuildableName = "AlfonsoApprovalsATests.xctest"
+               BlueprintName = "AlfonsoApprovalsATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "D69019C22205AA455E3F97F4"
+               BuildableName = "AlfonsoApprovalsBTests.xctest"
+               BlueprintName = "AlfonsoApprovalsBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "2144E6B0CA653A965F6D001F"
+               BuildableName = "AlfonsoCallsTests.xctest"
+               BlueprintName = "AlfonsoCallsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8DDBFE39368FD40304613A93"
+               BuildableName = "AlfonsoCatalogTests.xctest"
+               BlueprintName = "AlfonsoCatalogTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "0CE8FA00C9C7CCD663DA394C"
+               BuildableName = "AlfonsoChatATests.xctest"
+               BlueprintName = "AlfonsoChatATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "8EE1C752729EFF1744B2A60A"
+               BuildableName = "AlfonsoChatBTests.xctest"
+               BlueprintName = "AlfonsoChatBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "131BDFDBE097BD05FDE92D98"
+               BuildableName = "AlfonsoConnectionsTests.xctest"
+               BlueprintName = "AlfonsoConnectionsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "05779CFCA3CE88C1DD995D95"
+               BuildableName = "AlfonsoHomeATests.xctest"
+               BlueprintName = "AlfonsoHomeATests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "A0FB1B497B29DC6250669C92"
+               BuildableName = "AlfonsoHomeBTests.xctest"
+               BlueprintName = "AlfonsoHomeBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "38E7AB2F8E8D1AB5077BAC30"
+               BuildableName = "AlfonsoPagesTests.xctest"
+               BlueprintName = "AlfonsoPagesTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3959E591B2C8D3E2A3255BED"
+               BuildableName = "AlfonsoPermissionsTests.xctest"
+               BlueprintName = "AlfonsoPermissionsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "7334A053DCE7823B01BB9F13"
+               BuildableName = "AlfonsoRichUITests.xctest"
+               BlueprintName = "AlfonsoRichUITests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "01FA5027AC5D7468F0E16B8E"
+               BuildableName = "AlfonsoRoomsTests.xctest"
+               BlueprintName = "AlfonsoRoomsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "3D542B33A6C48BFFA4978746"
+               BuildableName = "AlfonsoSecretsTests.xctest"
+               BlueprintName = "AlfonsoSecretsTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "DC00D041E7A62F1EC78344AF"
+               BuildableName = "AlfonsoTransportTests.xctest"
+               BlueprintName = "AlfonsoTransportTests"
                ReferencedContainer = "container:Alfonso.xcodeproj">
             </BuildableReference>
          </TestableReference>

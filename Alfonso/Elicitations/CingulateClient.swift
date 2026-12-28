@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 enum CingulateWire {
     // The computer identifies the phone from its authenticated connection.
@@ -31,8 +32,7 @@ struct CingulateListReply: Sendable {
     let continuation: [String: any Sendable]?
 
     /// `vault` is as in `ElicitationRecord.init(wire:vault:)`.
-    init(raw: Any, hidingKinds: Set<String> = CingulateClientFeatures.hiddenKinds, vault: String? = nil,
-         asked: ContinuousClock.Instant = .now) throws {
+    init(raw: Any, vault: String? = nil, asked: ContinuousClock.Instant = .now) throws {
         guard let object = raw as? [String: Any], let revision = object["revision"] as? String else {
             throw ManagementCallError(message: "consent list reply had no revision")
         }
@@ -44,7 +44,7 @@ struct CingulateListReply: Sendable {
             page = nil
             continuation = nil
         } else {
-            page = try ElicitationReplyParser.page(from: raw, hidingKinds: hidingKinds, vault: vault, asked: asked)
+            page = try ElicitationReplyParser.page(from: raw, vault: vault, asked: asked)
             if let cursor = object["continuation"] {
                 guard let cursor = cursor as? [String: Any] else {
                     throw ManagementCallError(message: "consent continuation was not an object")
@@ -68,24 +68,11 @@ struct CingulateListReply: Sendable {
     }
 }
 
-/// Lists, opened cards and the watch declare the same features. Only a device
-/// can sign with the Secure Enclave, so a simulator requests ordinary cards only.
+/// What this app can show, for the list, its watch, an opened card and an answer alike: the shared rules draw the pages, so the list is
+/// theirs. A module files a newer kind of card only when every app of the person names it. So a simulator names all of them, too: it can
+/// show such a card, although it has no Secure Enclave to sign the yes with.
 enum CingulateClientFeatures {
-    private static let ordinary = [ElicitationWireKeys.featureOptionGroup, ElicitationWireKeys.featureServedTime]
-    private static let grants = ["grant-card", "grant-card-groups", "grant-card-secrets", "grant-card-batch",
-                                 "grant-card-alternatives"] + ElicitationWireKeys.savedSecretFeatures
-    private static let deviceAnswer = ordinary + [ElicitationWireKeys.featureSecretUseApproval,
-        ConfigPlanCard.feature, ConfigPlanCard.filesFeature,
-        FlowSecretsCard.grantsFeature]
-    static let device = deviceAnswer + [ElicitationWireKeys.featureSecretUseEnvelope, SandboxEscapeCard.feature,
-        SandboxEscapeCard.alwaysProgramsFeature, SandboxEscapeCard.alwaysLabelFeature, VaultAccessCard.feature, RecoveryPasskeyPhoneCard.feature,
-        FlowSecretsCard.entryStatementsFeature, FlowSecretsCard.fleetStatementsFeature]
-        + grants + [ElicitationWireKeys.featureOptionPresence, ElicitationWireKeys.featureOptionGrant]
-    /// The computer refuses `consent.preview_open` from a simulator, so only
-    /// device builds ask for cards with a temporary preview. Answers declare
-    /// it only for a card that carries a preview.
-    static let preview = [ElicitationWireKeys.featureTransientPreview, ElicitationWireKeys.featureTransientPreviewOnce]
-    static let declared = ConfigConsentBuild.canSign ? device + preview : ordinary
+    static let declared = (try? ApprovalMachine.clientFeatures) ?? [ElicitationWireKeys.featureOptionGroup, ElicitationWireKeys.featureServedTime]
 
     /// A card visible to this reader must remain answerable with the same
     /// features. Preserve any extra features required by the answer path.
@@ -93,11 +80,6 @@ enum CingulateClientFeatures {
         var seen = Set(declared)
         return declared + features.filter { seen.insert($0).inserted }
     }
-
-    static let hiddenKinds: Set<String> = {
-        let gated = [VaultAccessCard.kind: VaultAccessCard.feature, RecoveryPasskeyPhoneCard.kind: RecoveryPasskeyPhoneCard.feature]
-        return Set(gated.compactMap { declared.contains($0.value) ? nil : $0.key })
-    }()
 }
 
 /// A session snapshot that can be checked just before a queued write.
@@ -154,9 +136,6 @@ extension ManagementClient {
             ])
             let raw = try JSONSerialization.jsonObject(with: data)
             if let clock, let sent { clock.set(from: [raw], at: sent) }
-            if let object = raw as? [String: Any], !ElicitationRecord.hasGrantBatchMarker(object),
-               object[ElicitationWireKeys.kind] as? String == RecoveryPasskeyPhoneCard.kind,
-               CingulateClientFeatures.hiddenKinds.contains(RecoveryPasskeyPhoneCard.kind) { return nil }
             return try ElicitationRecord(wire: raw, vault: vaultMemberID, asked: asked)
         } catch where error.managementCode == "elicitation_not_found" {
             return nil

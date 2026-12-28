@@ -8,15 +8,21 @@ final class ApprovalExplanation: UIView {
     private let disclosure: UIView
     private var displayed: UIView?
 
-    init(_ text: String, expanded: Bool, didToggle: @escaping (Bool) -> Void, relayout: @escaping (AskPageDisclosure) -> Void) {
-        full = ApprovalUI.selectable(text)
+    init(_ text: String, spoken: NSAttributedString?, expanded: Bool, didToggle: @escaping (Bool) -> Void, relayout: @escaping (AskPageDisclosure) -> Void) {
+        @MainActor func selectable() -> ApprovalLiteralText {
+            let view = ApprovalUI.selectable(text)
+            if let spoken { view.accessibilityAttributedLabel = spoken }
+            return view
+        }
+        full = selectable()
         unbounded = ApprovalUI.text(text)
         let excerpt = ApprovalUI.text(text)
+        if let spoken { excerpt.accessibilityAttributedLabel = spoken }
         excerpt.numberOfLines = 4
         excerpt.lineBreakMode = .byTruncatingTail
         self.excerpt = excerpt
         disclosure = ApprovalUI.textDisclosure(expanded: expanded,
-            makeBody: { $0 ? ApprovalUI.selectable(text) : excerpt }, didToggle: didToggle, relayout: relayout)
+            makeBody: { $0 ? selectable() : excerpt }, didToggle: didToggle, relayout: relayout)
         super.init(frame: .zero)
     }
 

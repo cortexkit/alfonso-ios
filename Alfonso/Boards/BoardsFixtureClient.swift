@@ -23,23 +23,23 @@ actor BoardsFixtureClient: ManagementClient {
         projectionRows = [
             // Richest board, most recent overall -> its project sorts first.
             Self.projectionRow(
-                harness: "opencode", session: "sess_rich", displayName: "ALF",
+                harness: "opencode", session: "sess_rich", displayName: "ALE",
                 projectRoot: alfonsoRoot, updatedAt: now - 2 * minute,
                 statusText: "Auditing the ingestion path", statusState: "working",
                 headSeq: 12),
             // Stale board in the same project: last updated days ago.
             Self.projectionRow(
-                harness: "opencode", session: "sess_stale", displayName: "MC",
+                harness: "opencode", session: "sess_stale", displayName: "MO",
                 projectRoot: alfonsoRoot, updatedAt: now - 3 * day,
                 statusText: "Idle", statusState: "done", headSeq: 1),
             // board.state fails for this one; the projection still lists it.
             Self.projectionRow(
-                harness: "opencode", session: "sess_failing", displayName: "SUBC",
+                harness: "opencode", session: "sess_failing", displayName: "SUKI",
                 projectRoot: subcRoot, updatedAt: now - 10 * minute,
                 statusText: "Connecting…", statusState: "working", headSeq: 0),
             // Ordinary board in the second project.
             Self.projectionRow(
-                harness: "claude", session: "sess_subc", displayName: "ATH",
+                harness: "claude", session: "sess_suki", displayName: "ATH",
                 projectRoot: subcRoot, updatedAt: now - 30 * minute,
                 statusText: "Drafting spec", statusState: "working", headSeq: 3),
         ]
@@ -47,7 +47,7 @@ actor BoardsFixtureClient: ManagementClient {
         states = [
             "agent_sess_rich": Self.richState(nowMs: now),
             "agent_sess_stale": Self.staleState(),
-            "agent_sess_subc": Self.subcState(),
+            "agent_sess_suki": Self.subcState(),
         ]
     }
 
@@ -144,7 +144,7 @@ actor BoardsFixtureClient: ManagementClient {
 
     private static func subcState() -> [String: Any] {
         [
-            "roomId": "room_subc", "sessionId": "sess_subc",
+            "roomId": "room_suki", "sessionId": "sess_suki",
             "vocabulary": "board.v1", "servedSeq": 9,
             "lanes": ["status", "artifacts"],
             "blocks": [

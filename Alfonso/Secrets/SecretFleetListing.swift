@@ -51,7 +51,7 @@ struct SecretFleetListing: Equatable, Sendable {
 /// serve there.
 struct SecretOtherComputer: Equatable, Sendable {
     /// `fed-computer:` and 32 lowercase hex characters, naming the computer by
-    /// its static key (`SecretVaultMembers.memberID(computerID:)`).
+    /// its static key (`ComputerFingerprint.vaultMember(computerID:)`).
     let memberID: String
     let secrets: [SecretFleetCopies]
 

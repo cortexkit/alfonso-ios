@@ -1,0 +1,2850 @@
+{
+  "schema": "cortexkit.causes/v1",
+  "owner": "plexus",
+  "causes": [
+    {
+      "code": "add_local_servers",
+      "group": "settings",
+      "about": "After a restore onto another computer: these programs of the person are connected, but their commands aren't in this computer's settings. Add each under the same name in Settings, MCP servers.",
+      "values": [
+        {
+          "name": "servers",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "answer_not_passed_on",
+      "group": "connection",
+      "about": "Connected Devices hasn't passed on which shared permissions count here yet."
+    },
+    {
+      "code": "asks_each_time",
+      "group": "permission",
+      "about": "A destructive tool always asks before it runs; it can't be allowed in advance.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "bot_app_inactive",
+      "group": "not_found",
+      "about": "Credential Vault doesn't list this bot's GitHub app as active.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "bot_has_several_apps",
+      "group": "settings",
+      "about": "Several GitHub apps are stored for this Fonso's bot.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "bot_has_several_owners",
+      "group": "settings",
+      "about": "Several GitHub owners are configured for this Fonso's bot.",
+      "values": [
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        },
+        {
+          "name": "owners",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "bot_home_unknown",
+      "group": "connection",
+      "about": "At least one GitHub bot can't write now, because Agents and Projects doesn't say on which computer its Fonso lives.",
+      "values": [
+        {
+          "name": "for",
+          "type": "duration"
+        }
+      ]
+    },
+    {
+      "code": "bot_identity_taken",
+      "group": "settings",
+      "about": "This GitHub bot identity is already in use.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "bot_is_second",
+      "group": "settings",
+      "about": "This Fonso already has a GitHub bot. Each Fonso can have one.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        },
+        {
+          "name": "other",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "bot_permissions_waiting",
+      "group": "other",
+      "about": "New permissions for GitHub bots don't count on this computer yet."
+    },
+    {
+      "code": "bus_unreachable",
+      "group": "connection",
+      "about": "The shared bus can't be reached.",
+      "values": [
+        {
+          "name": "for",
+          "type": "duration"
+        }
+      ]
+    },
+    {
+      "code": "busy",
+      "group": "wait",
+      "about": "There was no work slot before the operation expired. Try again."
+    },
+    {
+      "code": "catalog_unreadable",
+      "group": "disk",
+      "about": "Service Connections can't read its catalog. Run ck setup plexus to put the files back."
+    },
+    {
+      "code": "catching_up",
+      "group": "wait",
+      "about": "This computer is still receiving permissions from the others."
+    },
+    {
+      "code": "certificate_expired",
+      "group": "connection",
+      "about": "The certificate expired or isn't valid yet. Check the computer's date and time.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "certificate_untrusted",
+      "group": "connection",
+      "about": "The certificate isn't trusted. If the connection is inspected, add the inspecting program's certificate to the computer's trusted list.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "certificate_wrong_host",
+      "group": "connection",
+      "about": "The certificate is for another server. Check the address.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "changed_meanwhile",
+      "group": "other",
+      "about": "What the person read has changed. Open it again."
+    },
+    {
+      "code": "check_not_completed",
+      "group": "permission",
+      "about": "Verify it's you didn't complete."
+    },
+    {
+      "code": "connection_gone",
+      "group": "not_found",
+      "about": "This connection is no longer available."
+    },
+    {
+      "code": "damaged_backup",
+      "group": "disk",
+      "about": "A file of the backup is damaged, so nothing was brought back."
+    },
+    {
+      "code": "denial_not_passed_on",
+      "group": "connection",
+      "about": "Connected Devices hasn't passed on a Don't allow yet."
+    },
+    {
+      "code": "destination_unusable",
+      "group": "input",
+      "about": "The text can't be used as this kind of destination.",
+      "values": [
+        {
+          "name": "kind",
+          "type": "choice",
+          "options": [
+            "email",
+            "web_host"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "device_unknown",
+      "group": "wait",
+      "about": "This computer doesn't know the device that signed yet."
+    },
+    {
+      "code": "email_allowed_on_card",
+      "group": "input",
+      "about": "Allow sending on the card of an email, or block the tool here.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "fault_recovered",
+      "group": "defect",
+      "about": "Service Connections recovered a connection after an internal fault.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "fonso_gone",
+      "group": "not_found",
+      "about": "That Fonso is no longer available.",
+      "values": [
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "fonsos_unavailable",
+      "group": "connection",
+      "about": "Agents and Projects didn't answer."
+    },
+    {
+      "code": "forbidden_everywhere",
+      "group": "permission",
+      "about": "A Don't allow on all computers covers it. Take it back on the Permissions page first.",
+      "values": [
+        {
+          "name": "target",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "forbidden_here",
+      "group": "permission",
+      "about": "A Don't allow on this computer covers it. Remove that rule first.",
+      "values": [
+        {
+          "name": "target",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "github_app_sign_in",
+      "group": "sign_in",
+      "about": "Connect CortexKit's GitHub app again to resume watching."
+    },
+    {
+      "code": "github_key_sign_in",
+      "group": "sign_in",
+      "about": "The GitHub key needs a new sign-in. Anything that relies on the key alone can't arrive.",
+      "values": [
+        {
+          "name": "repositories",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "hub_unreachable",
+      "group": "connection",
+      "about": "The GitHub event hub can't be reached.",
+      "values": [
+        {
+          "name": "for",
+          "type": "duration"
+        }
+      ]
+    },
+    {
+      "code": "key_gone",
+      "group": "not_found",
+      "about": "The chosen key is no longer available."
+    },
+    {
+      "code": "keys_not_allowed",
+      "group": "permission",
+      "about": "Credential Vault doesn't let Service Connections see the keys. Look at its permissions."
+    },
+    {
+      "code": "keys_unavailable",
+      "group": "connection",
+      "about": "Credential Vault didn't answer."
+    },
+    {
+      "code": "list_damaged",
+      "group": "disk",
+      "about": "The listed permission journals are damaged. Move them out of the named folder only if you haven't restored an older database.",
+      "values": [
+        {
+          "name": "files",
+          "type": "names"
+        },
+        {
+          "name": "folder",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "local_program_changed",
+      "group": "settings",
+      "about": "The local program's settings differ from the entry shown. Open it again."
+    },
+    {
+      "code": "local_program_gone",
+      "group": "not_found",
+      "about": "The local program is no longer in this computer's settings."
+    },
+    {
+      "code": "local_programs_failed",
+      "group": "defect",
+      "about": "The reply from the part that starts local programs couldn't be read."
+    },
+    {
+      "code": "local_programs_unavailable",
+      "group": "connection",
+      "about": "The part that starts local programs can't be reached."
+    },
+    {
+      "code": "newer_version_for_denial",
+      "group": "update",
+      "about": "Update Service Connections to read a Don't allow from another computer."
+    },
+    {
+      "code": "newer_version_for_device",
+      "group": "update",
+      "about": "Update Service Connections so it can check a paired device or computer."
+    },
+    {
+      "code": "not_watching",
+      "group": "other",
+      "about": "No computer is watching GitHub."
+    },
+    {
+      "code": "notices_failing",
+      "group": "connection",
+      "about": "Service Connections can't publish notices."
+    },
+    {
+      "code": "notices_skipped",
+      "group": "defect",
+      "about": "Service Connections skipped notices it couldn't publish.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "notices_stopped",
+      "group": "defect",
+      "about": "The task that publishes notices has stopped."
+    },
+    {
+      "code": "only_on_this_computer",
+      "group": "permission",
+      "about": "This works only in Alfonso on this computer."
+    },
+    {
+      "code": "permission_outdated",
+      "group": "other",
+      "about": "The permission that was signed doesn't fit now. Read it again and sign again."
+    },
+    {
+      "code": "plugin_conflicts",
+      "group": "input",
+      "about": "Another plugin uses the same key, tool name, or tag.",
+      "values": [
+        {
+          "name": "name",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "other",
+          "type": "thing",
+          "of": "plugin",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "plugin_damaged",
+      "group": "other",
+      "about": "The plugin's files aren't what the publisher signed."
+    },
+    {
+      "code": "plugin_gone",
+      "group": "not_found",
+      "about": "The reviewed plugin is no longer installed.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "plugin_invalid",
+      "group": "provider",
+      "about": "The package itself is wrong. Only its publisher can repair it."
+    },
+    {
+      "code": "plugin_review_slow",
+      "group": "wait",
+      "about": "The package couldn't be reviewed before the deadline. Try again."
+    },
+    {
+      "code": "plugin_unreadable",
+      "group": "connection",
+      "about": "The plugin's files didn't arrive. Try again."
+    },
+    {
+      "code": "proxy_refused",
+      "group": "connection",
+      "about": "The proxy refused this address. Ask whoever runs the network to allow it.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "proxy_sign_in",
+      "group": "connection",
+      "about": "The proxy wants a sign-in. Ask whoever runs the network.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "proxy_unreachable",
+      "group": "connection",
+      "about": "The computer's proxy doesn't answer. Check its address.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "public_mail_domain",
+      "group": "input",
+      "about": "A public mail domain can't be allowed as a whole. Choose a specific address.",
+      "values": [
+        {
+          "name": "domain",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "reading_fails",
+      "group": "provider",
+      "about": "Reading this part of these repositories keeps failing. Check the GitHub key's permissions if the problem persists.",
+      "values": [
+        {
+          "name": "repositories",
+          "type": "names"
+        },
+        {
+          "name": "subject",
+          "type": "choice",
+          "options": [
+            "issues",
+            "pull_requests",
+            "builds",
+            "releases",
+            "something"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "relay_not_for_account",
+      "group": "sign_in",
+      "about": "The GitHub relay doesn't serve this account."
+    },
+    {
+      "code": "relay_replaced",
+      "group": "other",
+      "about": "Another computer took over the connection that receives GitHub notices."
+    },
+    {
+      "code": "relay_sign_in",
+      "group": "sign_in",
+      "about": "The GitHub relay refused the sign-in. Use Connect GitHub again."
+    },
+    {
+      "code": "relay_silent",
+      "group": "connection",
+      "about": "The GitHub relay isn't delivering notices. Polling still works."
+    },
+    {
+      "code": "relay_unreachable",
+      "group": "connection",
+      "about": "GitHub notices can't arrive through the CortexKit relay."
+    },
+    {
+      "code": "removal_not_passed_on",
+      "group": "connection",
+      "about": "Connected Devices hasn't passed on a permission removal for over an hour."
+    },
+    {
+      "code": "repositories_unknown",
+      "group": "settings",
+      "about": "The GitHub Actions connection was removed. Remove and add the GitHub key again to watch new repositories.",
+      "values": [
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "repositories_unreadable",
+      "group": "permission",
+      "about": "The GitHub key can't read these repositories.",
+      "values": [
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "server_already_added",
+      "group": "input",
+      "about": "This server has already been added."
+    },
+    {
+      "code": "server_name_taken",
+      "group": "input",
+      "about": "Another added server uses this name. Choose a different name."
+    },
+    {
+      "code": "service_changed_tools",
+      "group": "update",
+      "about": "A service changed tools Service Connections needs. Update Service Connections to use them again.",
+      "values": [
+        {
+          "name": "affects",
+          "type": "choice",
+          "options": [
+            "notices",
+            "code_search",
+            "web_search"
+          ]
+        },
+        {
+          "name": "service",
+          "type": "name"
+        },
+        {
+          "name": "tools",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "service_lost_tools",
+      "group": "provider",
+      "about": "A service stopped listing tools Service Connections needs.",
+      "values": [
+        {
+          "name": "affects",
+          "type": "choice",
+          "options": [
+            "notices",
+            "code_search",
+            "web_search"
+          ]
+        },
+        {
+          "name": "service",
+          "type": "name"
+        },
+        {
+          "name": "tools",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "shared_permissions_full",
+      "group": "limit",
+      "about": "There is no room for another shared permission."
+    },
+    {
+      "code": "sign_in_broken",
+      "group": "sign_in",
+      "about": "These services need a new sign-in.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "sign_in_elsewhere",
+      "group": "connection",
+      "about": "The sign-in is kept on another computer that can't be reached. Turn that computer on.",
+      "values": [
+        {
+          "name": "services",
+          "type": "names",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "sign_in_only_cortexkit",
+      "group": "permission",
+      "about": "Only plugins from CortexKit can use this kind of stored sign-in."
+    },
+    {
+      "code": "starting",
+      "group": "wait",
+      "about": "Service Connections is starting."
+    },
+    {
+      "code": "too_many_fonsos",
+      "group": "limit",
+      "about": "There are more Fonsos than one install card can ask about."
+    },
+    {
+      "code": "too_many_plugins",
+      "group": "limit",
+      "about": "Too many plugins were chosen. Choose fewer at once."
+    },
+    {
+      "code": "too_many_rules",
+      "group": "limit",
+      "about": "The rules don't fit into one reply."
+    },
+    {
+      "code": "tool_changed",
+      "group": "other",
+      "about": "The tool differs from the one shown. Review the current definition.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tool_gone",
+      "group": "not_found",
+      "about": "The service no longer lists this tool.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tool_off",
+      "group": "settings",
+      "about": "The tool is switched off here. Switch it on before allowing it.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "tool_returns_secrets",
+      "group": "permission",
+      "about": "A tool that returns credentials can't be approved.",
+      "values": [
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "vault_too_old",
+      "group": "update",
+      "about": "Update Credential Vault to use GitHub bots."
+    },
+    {
+      "code": "watched_elsewhere",
+      "group": "other",
+      "about": "Another computer is watching GitHub.",
+      "values": [
+        {
+          "name": "watcher",
+          "type": "thing",
+          "of": "computer",
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "watching_not_allowed",
+      "group": "permission",
+      "about": "Agents and Projects hasn't allowed this computer to watch GitHub yet."
+    },
+    {
+      "code": "watching_stalled",
+      "group": "connection",
+      "about": "The watcher has active work but hasn't completed a poll for this long.",
+      "values": [
+        {
+          "name": "for",
+          "type": "duration"
+        }
+      ]
+    },
+    {
+      "code": "watching_stopped",
+      "group": "defect",
+      "about": "The task that watches subscriptions has stopped."
+    },
+    {
+      "code": "watching_through_app",
+      "group": "other",
+      "about": "CortexKit's GitHub app is watching repositories without a key.",
+      "values": [
+        {
+          "name": "repositories",
+          "type": "count",
+          "optional": true
+        },
+        {
+          "name": "watched",
+          "type": "count",
+          "optional": true
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "code": "a_fonso_wants_plugin",
+      "as": "sentence",
+      "about": "Only the plugin is known for this request for more access.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "a_fonso_wants_tool",
+      "as": "sentence",
+      "about": "Name the tool and plugin when the Fonso's name isn't known.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "action",
+      "as": "label",
+      "about": "The heading of the fact about which action will run."
+    },
+    {
+      "code": "add_access",
+      "as": "button",
+      "about": "Open the service's sign-in page to add access."
+    },
+    {
+      "code": "add_permission",
+      "as": "button",
+      "about": "Open the hosted sign-in page to add a permission."
+    },
+    {
+      "code": "after_do_not_ask",
+      "as": "sentence",
+      "about": "Explain what happens if the person turns off requests for this access."
+    },
+    {
+      "code": "allow_once",
+      "as": "button",
+      "about": "Allow this call to run once."
+    },
+    {
+      "code": "allow_tool_once",
+      "as": "sentence",
+      "about": "Ask to run a tool once and send what the card shows.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "allow_tool_once_cut",
+      "as": "sentence",
+      "about": "Ask to run a tool once when not all arguments fit.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "already_installed",
+      "as": "sentence",
+      "about": "This existing plugin won't be changed by this installation.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "also_waiting",
+      "as": "label",
+      "about": "Heading above the other Fonsos waiting for the same permission."
+    },
+    {
+      "code": "always_allow_emails",
+      "as": "button",
+      "about": "Let the named Fonso email this address without asking.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        },
+        {
+          "name": "where",
+          "type": "choice",
+          "options": [
+            "this_computer"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "always_allow_this",
+      "as": "button",
+      "about": "Let the named Fonso use this tool without asking, whatever it sends.",
+      "values": [
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        },
+        {
+          "name": "where",
+          "type": "choice",
+          "options": [
+            "this_computer"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "always_allow_this_fonso",
+      "as": "button",
+      "about": "Let the Fonso shown with the question use this tool without asking, whatever it sends.",
+      "values": [
+        {
+          "name": "where",
+          "type": "choice",
+          "options": [
+            "this_computer"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "always_allow_this_fonsos_emails",
+      "as": "button",
+      "about": "Let the Fonso shown with the question email this address without asking.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "where",
+          "type": "choice",
+          "options": [
+            "this_computer"
+          ],
+          "optional": true
+        }
+      ]
+    },
+    {
+      "code": "and_more",
+      "as": "value",
+      "about": "Count missing permissions or tools not named in the preceding lines.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "calls_service",
+      "as": "label",
+      "about": "Name the remote service host used by the plugin.",
+      "values": [
+        {
+          "name": "host",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "can_delete_data",
+      "as": "sentence",
+      "about": "The effect of a tool that can delete data.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "changes_data",
+      "as": "sentence",
+      "about": "The effect of a tool that changes data.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "choose_allow",
+      "as": "value",
+      "about": "Ask the reader to confirm the permissions on the sign-in page."
+    },
+    {
+      "code": "counts_for",
+      "as": "label",
+      "about": "Heading above who gets the new access."
+    },
+    {
+      "code": "do_not_allow",
+      "as": "button",
+      "about": "Decline the request to run a tool."
+    },
+    {
+      "code": "do_not_ask_again",
+      "as": "button",
+      "about": "Decline adding access and stop asking for it."
+    },
+    {
+      "code": "do_not_send",
+      "as": "button",
+      "about": "Decline to send the displayed email."
+    },
+    {
+      "code": "effect",
+      "as": "label",
+      "about": "The heading of the fact about the effect of this action."
+    },
+    {
+      "code": "effect_changes",
+      "as": "value",
+      "about": "The action can make changes."
+    },
+    {
+      "code": "effect_deletes",
+      "as": "value",
+      "about": "The action can delete data."
+    },
+    {
+      "code": "effect_reads",
+      "as": "value",
+      "about": "The action reads but does not change anything."
+    },
+    {
+      "code": "email",
+      "as": "label",
+      "about": "Heading above the email that will be sent."
+    },
+    {
+      "code": "every_fonso_with",
+      "as": "value",
+      "about": "The access counts for every Fonso that can use this plugin.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "keep_their_access",
+      "as": "sentence",
+      "about": "Reassure the person that the update keeps existing grants."
+    },
+    {
+      "code": "missing",
+      "as": "label",
+      "about": "Heading above the list of missing permissions or tools."
+    },
+    {
+      "code": "missing_permissions",
+      "as": "value",
+      "about": "List the missing permissions in the person's language.",
+      "values": [
+        {
+          "name": "permissions",
+          "type": "choices",
+          "options": [
+            "gmail_compose",
+            "gmail_modify",
+            "gmail_readonly",
+            "gmail_settings_basic",
+            "drive_file",
+            "drive_readonly",
+            "documents",
+            "documents_readonly",
+            "spreadsheets",
+            "spreadsheets_readonly",
+            "presentations",
+            "presentations_readonly",
+            "calendar_calendarlist_readonly",
+            "calendar_events_freebusy",
+            "calendar_events_readonly",
+            "calendar_events",
+            "chat_memberships",
+            "chat_memberships_readonly",
+            "chat_messages_create",
+            "chat_messages_readonly",
+            "chat_spaces",
+            "chat_spaces_readonly",
+            "chat_users_readstate",
+            "chat_users_spacesettings",
+            "tasks",
+            "tasks_readonly",
+            "contacts_readonly",
+            "directory_readonly",
+            "userinfo_profile",
+            "canvases_read",
+            "canvases_write",
+            "channels_history",
+            "channels_read",
+            "channels_write",
+            "chat_write",
+            "emoji_read",
+            "files_read",
+            "files_write",
+            "groups_history",
+            "groups_read",
+            "groups_write",
+            "im_history",
+            "im_read",
+            "im_write",
+            "lists_read",
+            "lists_write",
+            "mpim_history",
+            "mpim_read",
+            "mpim_write",
+            "pins_read",
+            "pins_write",
+            "reactions_read",
+            "reactions_write",
+            "search_read_files",
+            "search_read_im",
+            "search_read_mpim",
+            "search_read_private",
+            "search_read_public",
+            "search_read_users",
+            "todos_read",
+            "todos_write",
+            "users_read",
+            "users_read_email"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "more_fonsos_may_use",
+      "as": "label",
+      "about": "Ask whether to grant access to more Fonsos without ending current access.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "needs_another_permission",
+      "as": "title",
+      "about": "This plugin needs another permission at the same service.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "needs_more_access",
+      "as": "title",
+      "about": "This plugin needs a sign-in with more access.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "needs_permission_at",
+      "as": "title",
+      "about": "This plugin needs permission on another service's sign-in page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "no_service_connection",
+      "as": "sentence",
+      "about": "The plugin you're installing doesn't connect to a service."
+    },
+    {
+      "code": "none_added",
+      "as": "value",
+      "about": "No signature will be added to the email."
+    },
+    {
+      "code": "not_now",
+      "as": "button",
+      "about": "Decline adding access for now."
+    },
+    {
+      "code": "on_that_page",
+      "as": "label",
+      "about": "Heading above instructions for the sign-in page."
+    },
+    {
+      "code": "preview_is_cut",
+      "as": "sentence",
+      "about": "Say that the preview is cut, and that the rest is sent, too.",
+      "values": [
+        {
+          "name": "shown",
+          "type": "size"
+        },
+        {
+          "name": "total",
+          "type": "size"
+        }
+      ]
+    },
+    {
+      "code": "reads_only",
+      "as": "sentence",
+      "about": "The effect of a read-only tool.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_all_tools",
+      "as": "label",
+      "about": "The heading of a permission row.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_default",
+      "as": "sentence",
+      "about": "The line for the bot that reads and reacts for Automations.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_issues",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_issues_heading",
+      "as": "label",
+      "about": "The heading of a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_issues_on",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_pull_requests",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_pull_requests_heading",
+      "as": "label",
+      "about": "The heading of a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_pull_requests_on",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_speak",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_speak_heading",
+      "as": "label",
+      "about": "The heading of a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_speak_on",
+      "as": "sentence",
+      "about": "The line below a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "row_bot_speak_on_heading",
+      "as": "label",
+      "about": "The heading of a GitHub bot permission.",
+      "values": [
+        {
+          "name": "bot",
+          "type": "name"
+        },
+        {
+          "name": "repositories",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "row_can_search_code",
+      "as": "sentence",
+      "about": "The line of a search permission."
+    },
+    {
+      "code": "row_can_search_web",
+      "as": "sentence",
+      "about": "The line of a search permission."
+    },
+    {
+      "code": "row_can_use_plugin",
+      "as": "sentence",
+      "about": "The line below the name of a plugin the Fonso can use.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_catching_up",
+      "as": "sentence",
+      "about": "Why a shared permission does not count yet."
+    },
+    {
+      "code": "row_code_search",
+      "as": "label",
+      "about": "The heading of a search permission."
+    },
+    {
+      "code": "row_connections",
+      "as": "label",
+      "about": "The heading of a grant across connections with the same label.",
+      "values": [
+        {
+          "name": "label",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_label_check",
+      "as": "sentence",
+      "about": "The line below a label grant that allows checking for changes.",
+      "values": [
+        {
+          "name": "connections",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "row_label_events",
+      "as": "sentence",
+      "about": "The line below a label grant that allows reading events.",
+      "values": [
+        {
+          "name": "connections",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "row_label_use",
+      "as": "sentence",
+      "about": "The line below a label grant that allows calls.",
+      "values": [
+        {
+          "name": "actions",
+          "type": "count"
+        },
+        {
+          "name": "connections",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "row_may_do",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_do_any",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_do_no_fonso",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_email",
+      "as": "sentence",
+      "about": "The line below a mail permission. The address, domain, or any recipient is the destination.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "from",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "everyone_at",
+            "anyone"
+          ]
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_do",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_do_any",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_do_no_fonso",
+      "as": "sentence",
+      "about": "The line below an action with wording from its reviewed plugin manifest.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ],
+          "optional": true
+        },
+        {
+          "name": "what",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_email",
+      "as": "sentence",
+      "about": "The line below a mail permission. The address, domain, or any recipient is the destination.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name",
+          "optional": true
+        },
+        {
+          "name": "from",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "everyone_at",
+            "anyone"
+          ]
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all_for",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all_for_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all_for_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_all_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool_for",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool_for_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool_for_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_not_use_tool_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all_for",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all_for_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all_for_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_all_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool_for",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        },
+        {
+          "name": "who",
+          "type": "thing",
+          "of": "fonso"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool_for_any",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool_for_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "address",
+          "type": "name"
+        },
+        {
+          "name": "place",
+          "type": "choice",
+          "options": [
+            "exact",
+            "subdomains",
+            "everyone_at"
+          ]
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_may_use_tool_no_fonso",
+      "as": "sentence",
+      "about": "The line below a tool on the Permissions page.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_paired_change",
+      "as": "sentence",
+      "about": "The line under the plugin name, saying what a Fonso on another of the person's computers may do.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_paired_never_change",
+      "as": "sentence",
+      "about": "The line under the plugin name, saying what a Fonso on another of the person's computers may never do.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_paired_never_read",
+      "as": "sentence",
+      "about": "The line under the plugin name, saying what a Fonso on another of the person's computers may never do.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_paired_never_search_code",
+      "as": "sentence",
+      "about": "The line under the search name, saying what a Fonso on another of the person's computers may never do."
+    },
+    {
+      "code": "row_paired_never_search_web",
+      "as": "sentence",
+      "about": "The line under the search name, saying what a Fonso on another of the person's computers may never do."
+    },
+    {
+      "code": "row_paired_read",
+      "as": "sentence",
+      "about": "The line under the plugin name, saying what a Fonso on another of the person's computers may do.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "row_paired_search_code",
+      "as": "sentence",
+      "about": "The line under the search name, saying what a Fonso on another of the person's computers may do."
+    },
+    {
+      "code": "row_paired_search_web",
+      "as": "sentence",
+      "about": "The line under the search name, saying what a Fonso on another of the person's computers may do."
+    },
+    {
+      "code": "row_tool",
+      "as": "label",
+      "about": "The heading of a permission row.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "row_web_search",
+      "as": "label",
+      "about": "The heading of a search permission."
+    },
+    {
+      "code": "secret_is_hidden",
+      "as": "sentence",
+      "about": "A secret is hidden from the preview but will be sent."
+    },
+    {
+      "code": "send",
+      "as": "button",
+      "about": "Send the displayed email once."
+    },
+    {
+      "code": "send_email_with",
+      "as": "title",
+      "about": "The plugin used to send the email.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "send_this_email_with",
+      "as": "sentence",
+      "about": "Ask the person to approve sending the displayed email.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "sends_nothing",
+      "as": "sentence",
+      "about": "The tool sends no arguments."
+    },
+    {
+      "code": "server_tools_ask_first",
+      "as": "sentence",
+      "about": "After connecting, the service lists its tools; read-only tools don't ask first."
+    },
+    {
+      "code": "server_tools_with_exceptions",
+      "as": "sentence",
+      "about": "The listed tools can make ordinary changes without asking first.",
+      "values": [
+        {
+          "name": "tools",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "service_asks_too",
+      "as": "sentence",
+      "about": "The service itself asked the person for confirmation.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        }
+      ]
+    },
+    {
+      "code": "sign_in_access",
+      "as": "label",
+      "about": "Permissions requested at sign-in when we have words for them.",
+      "values": [
+        {
+          "name": "permissions",
+          "type": "choices",
+          "options": [
+            "gmail_compose",
+            "gmail_modify",
+            "gmail_readonly",
+            "gmail_settings_basic",
+            "drive_file",
+            "drive_readonly",
+            "documents",
+            "documents_readonly",
+            "spreadsheets",
+            "spreadsheets_readonly",
+            "presentations",
+            "presentations_readonly",
+            "calendar_calendarlist_readonly",
+            "calendar_events_freebusy",
+            "calendar_events_readonly",
+            "calendar_events",
+            "chat_memberships",
+            "chat_memberships_readonly",
+            "chat_messages_create",
+            "chat_messages_readonly",
+            "chat_spaces",
+            "chat_spaces_readonly",
+            "chat_users_readstate",
+            "chat_users_spacesettings",
+            "tasks",
+            "tasks_readonly",
+            "contacts_readonly",
+            "directory_readonly",
+            "userinfo_profile",
+            "canvases_read",
+            "canvases_write",
+            "channels_history",
+            "channels_read",
+            "channels_write",
+            "chat_write",
+            "emoji_read",
+            "files_read",
+            "files_write",
+            "groups_history",
+            "groups_read",
+            "groups_write",
+            "im_history",
+            "im_read",
+            "im_write",
+            "lists_read",
+            "lists_write",
+            "mpim_history",
+            "mpim_read",
+            "mpim_write",
+            "pins_read",
+            "pins_write",
+            "reactions_read",
+            "reactions_write",
+            "search_read_files",
+            "search_read_im",
+            "search_read_mpim",
+            "search_read_private",
+            "search_read_public",
+            "search_read_users",
+            "todos_read",
+            "todos_write",
+            "users_read",
+            "users_read_email"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "sign_in_access_names",
+      "as": "label",
+      "about": "Permissions requested at sign-in, using the service's own names.",
+      "values": [
+        {
+          "name": "names",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "sign_in_lacks_it",
+      "as": "sentence",
+      "about": "The plugin's current sign-in doesn't give the requested access."
+    },
+    {
+      "code": "sign_in_with",
+      "as": "sentence",
+      "about": "How the person connects the plugin to its service: by signing in on the service's page, with an API key, or not at all.",
+      "values": [
+        {
+          "name": "how",
+          "type": "choice",
+          "options": [
+            "oauth",
+            "api_key",
+            "none"
+          ]
+        }
+      ]
+    },
+    {
+      "code": "signature",
+      "as": "label",
+      "about": "The heading of the fact about the email signature."
+    },
+    {
+      "code": "signed_in_without",
+      "as": "sentence",
+      "about": "List the access a sign-in didn't grant, by name.",
+      "values": [
+        {
+          "name": "missing",
+          "type": "names"
+        },
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "signed_in_without_permissions",
+      "as": "sentence",
+      "about": "List the permissions still ungranted at Google or Slack.",
+      "values": [
+        {
+          "name": "how",
+          "type": "choice",
+          "options": [
+            "tick",
+            "allow"
+          ]
+        },
+        {
+          "name": "permissions",
+          "type": "choices",
+          "options": [
+            "gmail_compose",
+            "gmail_modify",
+            "gmail_readonly",
+            "gmail_settings_basic",
+            "drive_file",
+            "drive_readonly",
+            "documents",
+            "documents_readonly",
+            "spreadsheets",
+            "spreadsheets_readonly",
+            "presentations",
+            "presentations_readonly",
+            "calendar_calendarlist_readonly",
+            "calendar_events_freebusy",
+            "calendar_events_readonly",
+            "calendar_events",
+            "chat_memberships",
+            "chat_memberships_readonly",
+            "chat_messages_create",
+            "chat_messages_readonly",
+            "chat_spaces",
+            "chat_spaces_readonly",
+            "chat_users_readstate",
+            "chat_users_spacesettings",
+            "tasks",
+            "tasks_readonly",
+            "contacts_readonly",
+            "directory_readonly",
+            "userinfo_profile",
+            "canvases_read",
+            "canvases_write",
+            "channels_history",
+            "channels_read",
+            "channels_write",
+            "chat_write",
+            "emoji_read",
+            "files_read",
+            "files_write",
+            "groups_history",
+            "groups_read",
+            "groups_write",
+            "im_history",
+            "im_read",
+            "im_write",
+            "lists_read",
+            "lists_write",
+            "mpim_history",
+            "mpim_read",
+            "mpim_write",
+            "pins_read",
+            "pins_write",
+            "reactions_read",
+            "reactions_write",
+            "search_read_files",
+            "search_read_im",
+            "search_read_mpim",
+            "search_read_private",
+            "search_read_public",
+            "search_read_users",
+            "todos_read",
+            "todos_write",
+            "users_read",
+            "users_read_email"
+          ]
+        },
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "skill_has_scripts",
+      "as": "sentence",
+      "about": "One skill contains script files. A Fonso with the skill can run them.",
+      "values": [
+        {
+          "name": "skill",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "skills_have_scripts",
+      "as": "sentence",
+      "about": "Several skills contain script files. A Fonso with the skills can run them.",
+      "values": [
+        {
+          "name": "skills",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "tick_again",
+      "as": "value",
+      "about": "Tick one new item and all previously granted items again.",
+      "values": [
+        {
+          "name": "missing",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tick_all_again",
+      "as": "value",
+      "about": "Tick all missing items and all previously granted items again."
+    },
+    {
+      "code": "tick_each_box",
+      "as": "value",
+      "about": "Explain how to grant the permissions on the sign-in page.",
+      "values": [
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tick_the_missing",
+      "as": "value",
+      "about": "Explain how to grant the missing permissions on the service's sign-in page.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        },
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tool_in_plugin",
+      "as": "label",
+      "about": "Heading above the arguments for a tool listed by its server.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "tool_on_plugin",
+      "as": "title",
+      "about": "The tool and the plugin it runs on.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "unseen_characters",
+      "as": "sentence",
+      "about": "Explain why the preview shows codes rather than invisible characters."
+    },
+    {
+      "code": "use_plugin_for",
+      "as": "value",
+      "about": "Name the action and its connection in the action fact.",
+      "values": [
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "waiting_count",
+      "as": "value",
+      "about": "Count the other Fonsos when none of their names are known.",
+      "values": [
+        {
+          "name": "count",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "code": "waiting_fonsos",
+      "as": "value",
+      "about": "List other Fonsos and count those that were not named.",
+      "values": [
+        {
+          "name": "fonsos",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "wants_to_use_tool",
+      "as": "sentence",
+      "about": "Name the Fonso, tool and plugin asking for more access.",
+      "values": [
+        {
+          "name": "fonso",
+          "type": "thing",
+          "of": "fonso"
+        },
+        {
+          "name": "plugin",
+          "type": "thing",
+          "of": "plugin"
+        },
+        {
+          "name": "tool",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "what_it_sends",
+      "as": "label",
+      "about": "Heading on an older call's arguments preview."
+    },
+    {
+      "code": "which_fonsos_after_update",
+      "as": "label",
+      "about": "Ask who may use the updated plugins; anyone not picked loses access.",
+      "values": [
+        {
+          "name": "plugins",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "which_fonsos_may_use",
+      "as": "label",
+      "about": "Ask which Fonsos may use the new plugins.",
+      "values": [
+        {
+          "name": "plugins",
+          "type": "names"
+        }
+      ]
+    },
+    {
+      "code": "will_send",
+      "as": "label",
+      "about": "Heading above the tool arguments that will be sent."
+    },
+    {
+      "code": "you_decide_there",
+      "as": "sentence",
+      "about": "Explain where the person can grant permission.",
+      "values": [
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    },
+    {
+      "code": "your_sign_in_lacks_it",
+      "as": "sentence",
+      "about": "The current sign-in at the named service lacks the permission.",
+      "values": [
+        {
+          "name": "service",
+          "type": "name"
+        }
+      ]
+    }
+  ]
+}

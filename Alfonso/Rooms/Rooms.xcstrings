@@ -10,6 +10,12 @@
             "state": "translated",
             "value": "The computer is busy. This isn't done yet. Try again to continue the same action."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar meşgul. İşlem henüz tamamlanmadı. Kaldığı yerden sürdürmek için yeniden deneyin."
+          }
         }
       }
     },
@@ -21,6 +27,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The result hasn't been confirmed. Try again to check the same action."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuç henüz doğrulanmadı. Aynı işlemin sonucunu kontrol etmek için yeniden deneyin."
           }
         }
       }
@@ -34,6 +46,12 @@
             "state": "translated",
             "value": "Waiting for the computer…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bekleniyor…"
+          }
         }
       }
     },
@@ -45,6 +63,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjourning this room isn't confirmed yet. Tap Adjourn room again to check."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odanın kapatıldığı henüz doğrulanmadı. Kontrol etmek için “Odayı kapat” düğmesine yeniden dokunun."
           }
         }
       }
@@ -70,6 +94,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld gün önce"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(n)lld gün önce"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -81,6 +123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(hours)lld h ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(hours)lld sa önce"
           }
         }
       }
@@ -94,6 +142,12 @@
             "state": "translated",
             "value": "just now"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "az önce"
+          }
         }
       }
     },
@@ -106,6 +160,12 @@
             "state": "translated",
             "value": "last week"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "geçen hafta"
+          }
         }
       }
     },
@@ -117,6 +177,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(minutes)lld min ago"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(minutes)lld dk önce"
           }
         }
       }
@@ -142,6 +208,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld hafta önce"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld hafta önce"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -153,6 +237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "yesterday"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dün"
           }
         }
       }
@@ -166,6 +256,12 @@
             "state": "translated",
             "value": "Can't reach %(computer)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ulaşılamıyor: %(computer)@"
+          }
         }
       }
     },
@@ -177,6 +273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Can't reach the computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayara ulaşılamıyor"
           }
         }
       }
@@ -190,6 +292,12 @@
             "state": "translated",
             "value": "Not selected"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili değil"
+          }
         }
       }
     },
@@ -201,6 +309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selected"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçili"
           }
         }
       }
@@ -214,6 +328,12 @@
             "state": "translated",
             "value": "Computer %(number)lld"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar %(number)lld"
+          }
         }
       }
     },
@@ -225,6 +345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Creating “%(title)@” isn't confirmed yet. Tap Try again in New room to check."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(title)@” odasının oluşturulduğu henüz doğrulanmadı. Kontrol etmek için “Yeni oda” sayfasında “Yeniden dene” düğmesine dokunun."
           }
         }
       }
@@ -238,6 +364,12 @@
             "state": "translated",
             "value": "The new room isn't confirmed yet. Tap Try again in New room to check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni odanın oluşturulduğu henüz doğrulanmadı. Kontrol etmek için “Yeni oda” sayfasında “Yeniden dene” düğmesine dokunun."
+          }
         }
       }
     },
@@ -249,6 +381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Today"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugün"
           }
         }
       }
@@ -262,6 +400,12 @@
             "state": "translated",
             "value": "Yesterday"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dün"
+          }
         }
       }
     },
@@ -273,6 +417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso ara"
           }
         }
       }
@@ -286,6 +436,12 @@
             "state": "translated",
             "value": "%(computer)@ doesn't know that Fonso."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bu Fonsoyu tanımıyor."
+          }
         }
       }
     },
@@ -297,6 +453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unnamed computer doesn't know that Fonso."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız bilgisayar bu Fonsoyu tanımıyor."
           }
         }
       }
@@ -310,6 +472,12 @@
             "state": "translated",
             "value": "Clear search"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aramayı temizle"
+          }
         }
       }
     },
@@ -321,6 +489,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
           }
         }
       }
@@ -334,6 +508,12 @@
             "state": "translated",
             "value": "Another Fonso may have this name by now. Choose the Fonso again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu ad artık başka bir Fonsoya ait olabilir. Fonsoyu yeniden seçin."
+          }
         }
       }
     },
@@ -345,6 +525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ can't be invited right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ şu anda davet edilemiyor."
           }
         }
       }
@@ -358,6 +544,12 @@
             "state": "translated",
             "value": "%(name)@ isn't a registered Fonso on this room's computer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, bu odanın bilgisayarında kayıtlı bir Fonso değil."
+          }
         }
       }
     },
@@ -369,6 +561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invite Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso davet et"
           }
         }
       }
@@ -382,6 +580,12 @@
             "state": "translated",
             "value": "%(name)@ can't be added to this room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bu odaya eklenemiyor."
+          }
         }
       }
     },
@@ -393,6 +597,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add %(name)@ to %(room)@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(room)@ odasına eklensin mi?"
           }
         }
       }
@@ -406,6 +616,12 @@
             "state": "translated",
             "value": "Add %(name)@ to this room?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bu odaya eklensin mi?"
+          }
         }
       }
     },
@@ -417,6 +633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inviting %(name)@ isn't confirmed yet. Tap Try again in Invite Fonsos to check."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonsonun davet edildiği henüz doğrulanmadı. Kontrol etmek için “Fonso davet et” sayfasında “Yeniden dene” düğmesine dokunun."
           }
         }
       }
@@ -430,6 +652,12 @@
             "state": "translated",
             "value": "Inviting this Fonso isn't confirmed yet. Tap Try again in Invite Fonsos to check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsonun davet edildiği henüz doğrulanmadı. Kontrol etmek için “Fonso davet et” sayfasında “Yeniden dene” düğmesine dokunun."
+          }
         }
       }
     },
@@ -441,6 +669,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Add %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ekle: %(name)@"
           }
         }
       }
@@ -454,6 +688,12 @@
             "state": "translated",
             "value": "Join this room before changing its members."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üyeleri değiştirmek için önce bu odaya katılın."
+          }
         }
       }
     },
@@ -465,6 +705,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leaving this room isn't confirmed yet. Tap Leave room again to check."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrıldığınız henüz doğrulanmadı. Kontrol etmek için “Odadan ayrıl” düğmesine yeniden dokunun."
           }
         }
       }
@@ -478,6 +724,12 @@
             "state": "translated",
             "value": "%(first)@, %(second)@ and %(third)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@, %(second)@ ve %(third)@"
+          }
         }
       }
     },
@@ -489,6 +741,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(first)@ and %(second)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(first)@ ve %(second)@"
           }
         }
       }
@@ -502,6 +760,12 @@
             "state": "translated",
             "value": "Invite"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet et"
+          }
         }
       }
     },
@@ -513,6 +777,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjourn room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odayı kapat"
           }
         }
       }
@@ -526,6 +796,12 @@
             "state": "translated",
             "value": "This ends the room for everyone. It can't be undone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odayı herkes için kapatırsınız. Bu işlemi geri alamazsınız."
+          }
         }
       }
     },
@@ -537,6 +813,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adjourn %(title)@?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ odası kapatılsın mı?"
           }
         }
       }
@@ -550,6 +832,12 @@
             "state": "translated",
             "value": "Adjourn this room?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda kapatılsın mı?"
+          }
         }
       }
     },
@@ -561,6 +849,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Inviting %(name)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ davet ediliyor…"
           }
         }
       }
@@ -574,6 +868,12 @@
             "state": "translated",
             "value": "Inviting %(name)@ · Waiting for the hub"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ davet ediliyor · Merkez bekleniyor"
+          }
         }
       }
     },
@@ -586,6 +886,12 @@
             "state": "translated",
             "value": "Removing %(name)@…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ odadan çıkarılıyor…"
+          }
         }
       }
     },
@@ -597,6 +903,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chair"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başkan"
           }
         }
       }
@@ -622,6 +934,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 üye"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld üye"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -633,6 +963,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Declined"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daveti reddetti"
           }
         }
       }
@@ -646,6 +982,12 @@
             "state": "translated",
             "value": "This room has already ended."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda zaten sona ermiş."
+          }
         }
       }
     },
@@ -657,6 +999,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer couldn't complete this room action."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu oda işlemini tamamlayamadı."
           }
         }
       }
@@ -670,6 +1018,12 @@
             "state": "translated",
             "value": "The room has ended."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda sona erdi."
+          }
         }
       }
     },
@@ -681,6 +1035,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invited"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet edildi"
           }
         }
       }
@@ -694,6 +1054,12 @@
             "state": "translated",
             "value": "%(name)@ is already a member."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ zaten üye."
+          }
         }
       }
     },
@@ -705,6 +1071,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ isn't in this room anymore."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ artık bu odada değil."
           }
         }
       }
@@ -718,6 +1090,12 @@
             "state": "translated",
             "value": "The Fonso isn't in this room anymore."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso artık bu odada değil."
+          }
         }
       }
     },
@@ -729,6 +1107,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Leave room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrıl"
           }
         }
       }
@@ -742,6 +1126,12 @@
             "state": "translated",
             "value": "Couldn't leave the room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrılamadınız."
+          }
         }
       }
     },
@@ -753,6 +1143,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You stop taking part in this room. Its conversation stays available to read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrılırsınız ama konuşmayı okumaya devam edebilirsiniz."
           }
         }
       }
@@ -766,6 +1162,12 @@
             "state": "translated",
             "value": "Leave %(title)@?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(title)@ odasından ayrılmak istiyor musunuz?"
+          }
         }
       }
     },
@@ -778,6 +1180,12 @@
             "state": "translated",
             "value": "Leave this room?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odadan ayrılmak istiyor musunuz?"
+          }
         }
       }
     },
@@ -788,7 +1196,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "You can only invite Fonsos from other computers to a shared room."
+            "value": "Fonsos from other computers can only be invited to a shared room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer bilgisayarlardaki Fonsoları davet etmek için odanın ortak olması gerekir."
           }
         }
       }
@@ -802,6 +1216,12 @@
             "state": "translated",
             "value": "This room doesn't need a repair."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odanın onarılması gerekmiyor."
+          }
         }
       }
     },
@@ -813,6 +1233,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ couldn't be added."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ eklenemedi."
           }
         }
       }
@@ -826,6 +1252,12 @@
             "state": "translated",
             "value": "The Fonso couldn't be added."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso eklenemedi."
+          }
         }
       }
     },
@@ -837,6 +1269,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ couldn't be removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ odadan çıkarılamadı."
           }
         }
       }
@@ -850,6 +1288,12 @@
             "state": "translated",
             "value": "The Fonso couldn't be removed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso odadan çıkarılamadı."
+          }
         }
       }
     },
@@ -861,6 +1305,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adding %(name)@…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ ekleniyor…"
           }
         }
       }
@@ -874,6 +1324,12 @@
             "state": "translated",
             "value": "Adding %(name)@ · Waiting for the hub"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ ekleniyor · Merkez bekleniyor"
+          }
         }
       }
     },
@@ -885,6 +1341,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkar"
           }
         }
       }
@@ -898,6 +1360,12 @@
             "state": "translated",
             "value": "%(name)@ can't be removed from this room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bu odadan çıkarılamıyor."
+          }
         }
       }
     },
@@ -909,6 +1377,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso can't be removed from this room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso bu odadan çıkarılamıyor."
           }
         }
       }
@@ -922,6 +1396,12 @@
             "state": "translated",
             "value": "%(name)@ stops hearing this room. Its next wake tells it it was removed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonso artık bu odadan mesaj almaz. Bir sonraki uyanışında odadan çıkarıldığını öğrenir."
+          }
         }
       }
     },
@@ -933,6 +1413,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "It stops hearing this room. Its next wake tells it it was removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odadaki mesajlar artık Fonsoya ulaşmaz. Fonso, bir sonraki uyanışında odadan çıkarıldığını öğrenir."
           }
         }
       }
@@ -946,6 +1432,12 @@
             "state": "translated",
             "value": "Remove %(name)@ from %(room)@?"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@, %(room)@ odasından çıkarılsın mı?"
+          }
         }
       }
     },
@@ -957,6 +1449,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove %(name)@ from this room?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bu odadan çıkarılsın mı?"
           }
         }
       }
@@ -970,6 +1468,12 @@
             "state": "translated",
             "value": "Remove %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkar: %(name)@"
+          }
         }
       }
     },
@@ -981,6 +1485,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repair"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onar"
           }
         }
       }
@@ -994,6 +1504,12 @@
             "state": "translated",
             "value": "A repair is already running."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda zaten onarılıyor."
+          }
         }
       }
     },
@@ -1005,6 +1521,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ chooses how. It can keep the room on %(computer_there)@ only, for good, or copy the room again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl onarılacağına %(computer)@ karar verir. Odayı kalıcı olarak yalnızca %(computer_there)@ bilgisayarında tutabilir veya yeniden kopyalayabilir."
           }
         }
       }
@@ -1018,6 +1540,12 @@
             "state": "translated",
             "value": "The computer chooses how. It can keep the room on the computer only, for good, or copy the room again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nasıl onarılacağına bilgisayar karar verir. Odayı yeniden kopyalayabilir ya da bundan sonra yalnızca bu bilgisayarda tutabilir."
+          }
         }
       }
     },
@@ -1029,6 +1557,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repair this room?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda onarılsın mı?"
           }
         }
       }
@@ -1042,6 +1576,12 @@
             "state": "translated",
             "value": "Repaired. This room now lives only on %(computer)@."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarıldı. Bu oda artık yalnızca %(computer)@ bilgisayarında bulunuyor."
+          }
         }
       }
     },
@@ -1053,6 +1593,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repaired. This room now lives only on the computer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarıldı. Bu oda artık yalnızca bilgisayarda bulunuyor."
           }
         }
       }
@@ -1066,6 +1612,12 @@
             "state": "translated",
             "value": "Repairing. %(computer)@ is copying the room again."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda onarılıyor. %(computer)@ bilgisayarı odayı yeniden kopyalıyor."
+          }
         }
       }
     },
@@ -1077,6 +1629,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repairing. The computer is copying the room again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onarılıyor. Bilgisayar odayı yeniden kopyalıyor."
           }
         }
       }
@@ -1090,6 +1648,12 @@
             "state": "translated",
             "value": "%(name)@ was added."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ eklendi."
+          }
         }
       }
     },
@@ -1101,6 +1665,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ was invited."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ davet edildi."
           }
         }
       }
@@ -1114,6 +1684,12 @@
             "state": "translated",
             "value": "%(name)@ was removed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ odadan çıkarıldı."
+          }
         }
       }
     },
@@ -1125,6 +1701,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The Fonso was removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso odadan çıkarıldı."
           }
         }
       }
@@ -1138,6 +1720,12 @@
             "state": "translated",
             "value": "You left the room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrıldınız."
+          }
         }
       }
     },
@@ -1149,6 +1737,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Everybody is in this room already."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkes zaten bu odada."
           }
         }
       }
@@ -1162,6 +1756,12 @@
             "state": "translated",
             "value": "ROOM ACTIONS"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ODA İŞLEMLERİ"
+          }
         }
       }
     },
@@ -1174,6 +1774,12 @@
             "state": "translated",
             "value": "No members yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üyeler henüz görünmüyor"
+          }
         }
       }
     },
@@ -1185,6 +1791,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This room's members show here once it has been read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama odayı okuyunca üyeler burada görünür."
           }
         }
       }
@@ -1210,6 +1822,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sizden bahseden %(count)lld mesaj"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sizden bahseden %(count)lld mesaj"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1221,6 +1851,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "New room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni oda"
           }
         }
       }
@@ -1234,6 +1870,12 @@
             "state": "translated",
             "value": "COMPUTER"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BİLGİSAYAR"
+          }
         }
       }
     },
@@ -1245,6 +1887,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "INVITE FONSOS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "FONSO DAVET ET"
           }
         }
       }
@@ -1258,6 +1906,12 @@
             "state": "translated",
             "value": "WHO CAN JOIN"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KİMLER KATILABİLİR"
+          }
         }
       }
     },
@@ -1269,6 +1923,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "TITLE"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ODA ADI"
           }
         }
       }
@@ -1282,6 +1942,12 @@
             "state": "translated",
             "value": "Create room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda oluştur"
+          }
         }
       }
     },
@@ -1293,6 +1959,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Invite only"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca davetliler"
           }
         }
       }
@@ -1306,6 +1978,12 @@
             "state": "translated",
             "value": "Only invited members can join."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca davetli üyeler katılabilir."
+          }
         }
       }
     },
@@ -1317,6 +1995,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No Fonsos to invite."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet edilecek Fonso yok."
           }
         }
       }
@@ -1330,6 +2014,12 @@
             "state": "translated",
             "value": "No matching Fonsos."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eşleşen Fonso yok."
+          }
         }
       }
     },
@@ -1341,6 +2031,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shared rooms aren't ready on %(computer)@ yet. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında ortak odalar henüz hazır değil. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -1354,6 +2050,12 @@
             "state": "translated",
             "value": "Shared rooms aren't ready on Unnamed computer yet. Try again in a moment."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız bilgisayarda ortak odalar henüz hazır değil. Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -1365,6 +2067,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }
@@ -1378,6 +2086,12 @@
             "state": "translated",
             "value": "Any of your Fonsos can join."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm Fonsolarınız katılabilir."
+          }
         }
       }
     },
@@ -1389,6 +2103,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fonso name"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso adı"
           }
         }
       }
@@ -1414,6 +2134,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld seçili"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld seçili"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1425,6 +2163,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Give the room a title."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaya bir ad verin."
           }
         }
       }
@@ -1438,6 +2182,12 @@
             "state": "translated",
             "value": "Room title"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda adı"
+          }
         }
       }
     },
@@ -1449,6 +2199,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "What brings everyone together?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkes ne için bir araya geliyor?"
           }
         }
       }
@@ -1462,6 +2218,12 @@
             "state": "translated",
             "value": "Keep the title to 120 characters or fewer."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda adı en fazla 120 karakter olabilir."
+          }
         }
       }
     },
@@ -1473,6 +2235,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Only your own Fonsos can be invited."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca kendi Fonsolarınızı davet edebilirsiniz."
           }
         }
       }
@@ -1486,6 +2254,12 @@
             "state": "translated",
             "value": "Copy"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
         }
       }
     },
@@ -1497,6 +2271,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Delete"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
           }
         }
       }
@@ -1510,6 +2290,12 @@
             "state": "translated",
             "value": "Connection dropped"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı koptu"
+          }
         }
       }
     },
@@ -1521,6 +2307,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The connection dropped while this post was sending. Your phone keeps trying, and the post won't appear twice."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu mesaj gönderilirken bağlantı koptu. Telefonunuz göndermeyi yeniden deniyor. Mesaj odada iki kez görünmez."
           }
         }
       }
@@ -1534,6 +2326,12 @@
             "state": "translated",
             "value": "Edit"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
+          }
         }
       }
     },
@@ -1545,6 +2343,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show less"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha az göster"
           }
         }
       }
@@ -1558,6 +2362,12 @@
             "state": "translated",
             "value": "Waiting for the hub"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkez bilgisayar bekleniyor"
+          }
         }
       }
     },
@@ -1569,6 +2379,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agree"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı fikirdeyim"
           }
         }
       }
@@ -1582,6 +2398,12 @@
             "state": "translated",
             "value": "Copy"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopyala"
+          }
         }
       }
     },
@@ -1593,6 +2415,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sending…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor…"
           }
         }
       }
@@ -1606,6 +2434,12 @@
             "state": "translated",
             "value": "Show more"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha fazla göster"
+          }
         }
       }
     },
@@ -1617,6 +2451,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(who)@ abstained"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ çekimser kaldı"
           }
         }
       }
@@ -1630,6 +2470,12 @@
             "state": "translated",
             "value": "%(who)@ acknowledged"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ okuduğunu bildirdi"
+          }
         }
       }
     },
@@ -1641,6 +2487,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(who)@ agreed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ aynı fikirde"
           }
         }
       }
@@ -1654,6 +2506,12 @@
             "state": "translated",
             "value": "%(who)@ disagreed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ aynı fikirde değil"
+          }
         }
       }
     },
@@ -1665,6 +2523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You abstained"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çekimser kaldınız"
           }
         }
       }
@@ -1678,6 +2542,12 @@
             "state": "translated",
             "value": "You acknowledged"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuduğunuzu bildirdiniz"
+          }
         }
       }
     },
@@ -1689,6 +2559,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You agreed"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı fikirde olduğunuzu bildirdiniz"
           }
         }
       }
@@ -1702,6 +2578,12 @@
             "state": "translated",
             "value": "You disagreed"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aynı fikirde olmadığınızı bildirdiniz"
+          }
         }
       }
     },
@@ -1713,6 +2595,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't be removed."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj kaldırılamadı."
           }
         }
       }
@@ -1726,6 +2614,12 @@
             "state": "translated",
             "value": "Removing %(name)@ isn't confirmed yet. Tap Remove again to check."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı Fonsonun odadan çıkarıldığı henüz doğrulanmadı. Kontrol etmek için “Çıkar” düğmesine yeniden dokunun."
+          }
         }
       }
     },
@@ -1737,6 +2631,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Removing this Fonso isn't confirmed yet. Tap Remove again to check."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonsonun odadan çıkarıldığı henüz doğrulanmadı. Kontrol etmek için “Çıkar” düğmesine yeniden dokunun."
           }
         }
       }
@@ -1750,6 +2650,12 @@
             "state": "translated",
             "value": "Reply to %(name)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ adlı üyenin mesajına yanıt"
+          }
         }
       }
     },
@@ -1761,6 +2667,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reply to your message"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajınıza yanıt"
           }
         }
       }
@@ -1774,6 +2686,12 @@
             "state": "translated",
             "value": "The computer couldn't match this retry to the original action."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bu yeniden denemeyi ilk işlemle eşleştiremedi."
+          }
         }
       }
     },
@@ -1785,6 +2703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(who)@ accepted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ daveti kabul etti"
           }
         }
       }
@@ -1798,6 +2722,12 @@
             "state": "translated",
             "value": "Someone accepted"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri daveti kabul etti"
+          }
         }
       }
     },
@@ -1809,6 +2739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This action isn't available in this room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem bu odada yapılamıyor."
           }
         }
       }
@@ -1822,6 +2758,12 @@
             "state": "translated",
             "value": "%(who)@ adjourned the room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ odayı kapattı"
+          }
         }
       }
     },
@@ -1833,6 +2775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You aren't a member of this room, so your agreement wasn't recorded."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odanın üyesi değilsiniz. Bu yüzden “Aynı fikirdeyim” tepkiniz kaydedilmedi."
           }
         }
       }
@@ -1858,6 +2806,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(list)@ ve %(count)lld üye daha"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(list)@ ve %(count)lld üye daha"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -1869,6 +2835,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Reply to an earlier post"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki bir mesaja yanıt"
           }
         }
       }
@@ -1882,6 +2854,12 @@
             "state": "translated",
             "value": "The post it replies to is gone."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıtladığı mesaj artık yok."
+          }
         }
       }
     },
@@ -1893,6 +2871,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda"
           }
         }
       }
@@ -1906,6 +2890,12 @@
             "state": "translated",
             "value": "Member"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üye"
+          }
         }
       }
     },
@@ -1917,6 +2907,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The meeting started"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı başladı"
           }
         }
       }
@@ -1930,6 +2926,12 @@
             "state": "translated",
             "value": "The meeting was cancelled"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı iptal edildi"
+          }
         }
       }
     },
@@ -1941,6 +2943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The meeting was cancelled: not enough members came"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı iptal edildi: yeterli sayıda üye gelmedi"
           }
         }
       }
@@ -1954,6 +2962,12 @@
             "state": "translated",
             "value": "You can't use Agree in this room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odada “Aynı fikirdeyim” seçeneğini kullanamazsınız."
+          }
         }
       }
     },
@@ -1965,6 +2979,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can't post in this room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odaya mesaj yazamazsınız."
           }
         }
       }
@@ -1978,6 +2998,12 @@
             "state": "translated",
             "value": "Channel"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kanal"
+          }
         }
       }
     },
@@ -1989,6 +3015,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Creating…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluşturuluyor…"
           }
         }
       }
@@ -2002,6 +3034,12 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tamam"
+          }
         }
       }
     },
@@ -2013,6 +3051,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The room is still being created. Try again in a moment."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda hâlâ oluşturuluyor. Biraz sonra yeniden deneyin."
           }
         }
       }
@@ -2026,6 +3070,12 @@
             "state": "translated",
             "value": "Creating the room…"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda oluşturuluyor…"
+          }
         }
       }
     },
@@ -2037,6 +3087,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(who)@ declined"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ daveti reddetti"
           }
         }
       }
@@ -2050,6 +3106,12 @@
             "state": "translated",
             "value": "Someone declined"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri daveti reddetti"
+          }
         }
       }
     },
@@ -2061,6 +3123,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show earlier posts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki mesajları göster"
           }
         }
       }
@@ -2074,6 +3142,12 @@
             "state": "translated",
             "value": "No activity yet"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz etkinlik yok"
+          }
         }
       }
     },
@@ -2085,6 +3159,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nobody has posted in this room yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odaya henüz kimse yazmadı."
           }
         }
       }
@@ -2098,6 +3178,12 @@
             "state": "translated",
             "value": "It already exists with different settings."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda zaten var, ama ayarları farklı."
+          }
         }
       }
     },
@@ -2109,6 +3195,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The floor moved to someone else first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söz hakkı sizden önce başka birine geçti."
           }
         }
       }
@@ -2122,6 +3214,12 @@
             "state": "translated",
             "value": "%(who)@ gave the floor"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ bir üyeye söz hakkı verdi"
+          }
         }
       }
     },
@@ -2133,6 +3231,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone gave the floor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri bir üyeye söz hakkı verdi"
           }
         }
       }
@@ -2146,6 +3250,12 @@
             "state": "translated",
             "value": "%(who)@ gave the floor to %(whom)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ söz hakkı verdi: %(whom)@"
+          }
         }
       }
     },
@@ -2157,6 +3267,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone gave the floor to %(whom)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri söz hakkı verdi: %(whom)@"
           }
         }
       }
@@ -2170,6 +3286,12 @@
             "state": "translated",
             "value": "%(who)@ gave the floor to you"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ size söz hakkı verdi"
+          }
         }
       }
     },
@@ -2181,6 +3303,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone gave the floor to you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri size söz hakkı verdi"
           }
         }
       }
@@ -2194,6 +3322,12 @@
             "state": "translated",
             "value": "%(who)@ gave up the floor"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ söz hakkını bıraktı"
+          }
         }
       }
     },
@@ -2205,6 +3339,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone gave up the floor"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri söz hakkını bıraktı"
           }
         }
       }
@@ -2218,6 +3358,12 @@
             "state": "translated",
             "value": "The room no longer exists."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda artık yok."
+          }
         }
       }
     },
@@ -2229,6 +3375,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hide ended rooms"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sona eren odaları gizle"
           }
         }
       }
@@ -2242,6 +3394,12 @@
             "state": "translated",
             "value": "%(computer)@ can't reach the hub. Shared rooms wait until it can."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ merkeze ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
+          }
         }
       }
     },
@@ -2253,6 +3411,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer can't reach the hub. Shared rooms wait until it can."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar merkeze ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
           }
         }
       }
@@ -2266,6 +3430,12 @@
             "state": "translated",
             "value": "The hub is moving to another computer. Shared rooms wait until it's done."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merkez başka bir bilgisayara taşınıyor. Taşınma bitene kadar ortak odalar bekler."
+          }
         }
       }
     },
@@ -2277,6 +3447,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ has no hub set up yet. Shared rooms wait for one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarı için henüz merkez ayarlanmamış. Ortak odalar merkez bekliyor."
           }
         }
       }
@@ -2290,6 +3466,12 @@
             "state": "translated",
             "value": "The computer has no hub set up yet. Shared rooms wait for one."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayara henüz bir merkez ayarlanmadı. Ortak odalar, bir merkez ayarlanana kadar bekler."
+          }
         }
       }
     },
@@ -2301,6 +3483,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Shared rooms are waiting for the hub."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ortak odalar merkezi bekliyor."
           }
         }
       }
@@ -2314,6 +3502,12 @@
             "state": "translated",
             "value": "%(who)@ invited %(whom)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ davet etti: %(whom)@"
+          }
         }
       }
     },
@@ -2325,6 +3519,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone invited %(whom)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri davet etti: %(whom)@"
           }
         }
       }
@@ -2338,6 +3538,12 @@
             "state": "translated",
             "value": "%(who)@ invited members"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ yeni üyeler davet etti"
+          }
         }
       }
     },
@@ -2349,6 +3555,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone invited members"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri yeni üyeler davet etti"
           }
         }
       }
@@ -2362,6 +3574,12 @@
             "state": "translated",
             "value": "%(who)@ invited you"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ sizi davet etti"
+          }
         }
       }
     },
@@ -2373,6 +3591,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone invited you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri sizi davet etti"
           }
         }
       }
@@ -2386,6 +3610,12 @@
             "state": "translated",
             "value": "%(who)@ joined"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ odaya katıldı"
+          }
         }
       }
     },
@@ -2397,6 +3627,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone joined"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri odaya katıldı"
           }
         }
       }
@@ -2410,6 +3646,12 @@
             "state": "translated",
             "value": "%(who)@ left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ odadan ayrıldı"
+          }
         }
       }
     },
@@ -2421,6 +3663,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Someone left"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri odadan ayrıldı"
           }
         }
       }
@@ -2434,6 +3682,12 @@
             "state": "translated",
             "value": "Meeting"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı"
+          }
         }
       }
     },
@@ -2445,6 +3699,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Members"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üyeler"
           }
         }
       }
@@ -2458,6 +3718,12 @@
             "state": "translated",
             "value": "Room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda"
+          }
         }
       }
     },
@@ -2469,6 +3735,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The meeting can't go on without this member."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı bu üye olmadan devam edemez."
           }
         }
       }
@@ -2482,6 +3754,12 @@
             "state": "translated",
             "value": "You don't have permission to do that here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Burada bunu yapma izniniz yok."
+          }
         }
       }
     },
@@ -2493,6 +3771,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No rooms yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz oda yok"
           }
         }
       }
@@ -2506,6 +3790,12 @@
             "state": "translated",
             "value": "When a Fonso opens a channel or calls a meeting, it shows up here."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso kanal açınca veya toplantı düzenleyince oda burada görünür."
+          }
         }
       }
     },
@@ -2517,6 +3807,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ didn't accept it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bunu kabul etmedi."
           }
         }
       }
@@ -2530,6 +3826,12 @@
             "state": "translated",
             "value": "The computer didn't accept it."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar bunu kabul etmedi."
+          }
         }
       }
     },
@@ -2541,6 +3843,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't be created"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oluşturulamadı"
           }
         }
       }
@@ -2554,6 +3862,12 @@
             "state": "translated",
             "value": "The room can't take that right now."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda şu anda bunu kabul edemiyor."
+          }
         }
       }
     },
@@ -2565,6 +3879,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Not syncing with your other computers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer bilgisayarlarınızla eşitlenmiyor"
           }
         }
       }
@@ -2578,6 +3898,12 @@
             "state": "translated",
             "value": "Close"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
         }
       }
     },
@@ -2589,6 +3915,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dropped when the room was repaired. Send it again if you still want it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda onarılırken bu mesaj silindi. Hâlâ göndermek istiyorsanız yeniden gönderin."
           }
         }
       }
@@ -2602,6 +3934,12 @@
             "state": "translated",
             "value": "You aren't a member of this room, so your message wasn't sent."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu odanın üyesi değilsiniz, bu yüzden mesajınız gönderilmedi."
+          }
         }
       }
     },
@@ -2613,6 +3951,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't save this post on the phone. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu mesaj telefona kaydedilemedi. Yeniden deneyin."
           }
         }
       }
@@ -2626,6 +3970,12 @@
             "state": "translated",
             "value": "The computer does not accept room posts from this device."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, bu cihazın odalara mesaj göndermesine izin vermiyor."
+          }
         }
       }
     },
@@ -2637,6 +3987,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dismiss"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }
@@ -2650,6 +4006,12 @@
             "state": "translated",
             "value": "You removed %(who)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan çıkardınız: %(who)@"
+          }
         }
       }
     },
@@ -2661,6 +4023,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You removed someone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Birini odadan çıkardınız"
           }
         }
       }
@@ -2674,6 +4042,12 @@
             "state": "translated",
             "value": "%(who)@ replied to the invitation"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(who)@ daveti yanıtladı"
+          }
         }
       }
     },
@@ -2686,6 +4060,12 @@
             "state": "translated",
             "value": "Someone replied to the invitation"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biri daveti yanıtladı"
+          }
         }
       }
     },
@@ -2697,6 +4077,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "A member couldn't join"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir üye odaya katılamadı"
           }
         }
       }
@@ -2722,6 +4108,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sona eren %(count)lld odayı göster"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sona eren %(count)lld odayı göster"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2733,6 +4137,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The computer does not accept room signals from this device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar, bu cihazın odalardaki mesajlara tepki vermesine izin vermiyor."
           }
         }
       }
@@ -2746,6 +4156,48 @@
             "state": "translated",
             "value": "The meeting is starting"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantı başlıyor"
+          }
+        }
+      }
+    },
+    "room_state_adjourned": {
+      "comment": "On the card of a room, in the line below its name, after its kind and a middle dot: “Channel · adjourned”. A room is a conversation of the person and several Fonsos. Somebody closed it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adjourned"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kapatıldı"
+          }
+        }
+      }
+    },
+    "room_state_cancelled": {
+      "comment": "On the card of a room, in the line below its name, after its kind and a middle dot: “Channel · adjourned”. A room is a conversation of the person and several Fonsos. The meeting didn’t take place.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cancelled"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iptal edildi"
+          }
         }
       }
     },
@@ -2757,6 +4209,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This room stopped syncing with your other computers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu oda artık diğer bilgisayarlarınızla eşitlenmiyor."
           }
         }
       }
@@ -2770,6 +4228,12 @@
             "state": "translated",
             "value": "Jump to newest post"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yeni mesaja git"
+          }
         }
       }
     },
@@ -2781,6 +4245,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You posted too fast. Wait a moment, then send it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çok hızlı mesaj gönderdiniz. Biraz bekleyin, sonra mesajı yeniden gönderin."
           }
         }
       }
@@ -2794,6 +4264,12 @@
             "state": "translated",
             "value": "Transcript unavailable"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar görüntülenemiyor"
+          }
         }
       }
     },
@@ -2805,6 +4281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "This room could not be read just now. It will fill in when the connection recovers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odanın mesajları şu anda okunamıyor. Bağlantı düzelince burada görünecek."
           }
         }
       }
@@ -2818,6 +4300,12 @@
             "state": "translated",
             "value": "Try again shortly."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Biraz sonra yeniden deneyin."
+          }
         }
       }
     },
@@ -2829,6 +4317,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Untitled room"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adsız oda"
           }
         }
       }
@@ -2842,6 +4336,12 @@
             "state": "translated",
             "value": "Urgent"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acil"
+          }
         }
       }
     },
@@ -2853,6 +4353,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The room was adjourned"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda kapatıldı"
           }
         }
       }
@@ -2866,6 +4372,12 @@
             "state": "translated",
             "value": "That doesn't match this kind of room."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu işlem bu tür odalara uygun değil."
+          }
         }
       }
     },
@@ -2877,6 +4389,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You accepted"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daveti kabul ettiniz"
           }
         }
       }
@@ -2890,6 +4408,12 @@
             "state": "translated",
             "value": "You adjourned the room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odayı kapattınız"
+          }
         }
       }
     },
@@ -2901,6 +4425,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You declined"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daveti reddettiniz"
           }
         }
       }
@@ -2914,6 +4444,12 @@
             "state": "translated",
             "value": "You gave the floor"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir üyeye söz hakkı verdiniz"
+          }
         }
       }
     },
@@ -2925,6 +4461,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You gave the floor to %(whom)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söz hakkı verdiniz: %(whom)@"
           }
         }
       }
@@ -2938,6 +4480,12 @@
             "state": "translated",
             "value": "You gave up the floor"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Söz hakkını bıraktınız"
+          }
         }
       }
     },
@@ -2949,6 +4497,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You invited %(whom)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Davet ettiniz: %(whom)@"
           }
         }
       }
@@ -2962,6 +4516,12 @@
             "state": "translated",
             "value": "You invited members"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni üyeler davet ettiniz"
+          }
         }
       }
     },
@@ -2973,6 +4533,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You joined"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaya katıldınız"
           }
         }
       }
@@ -2986,6 +4552,12 @@
             "state": "translated",
             "value": "You left"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odadan ayrıldınız"
+          }
         }
       }
     },
@@ -2997,6 +4569,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You replied to the invitation"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daveti yanıtladınız"
           }
         }
       }
@@ -3010,6 +4588,12 @@
             "state": "translated",
             "value": "CHANNELS"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KANALLAR"
+          }
         }
       }
     },
@@ -3022,6 +4606,12 @@
             "state": "translated",
             "value": "ENDED"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SONA ERENLER"
+          }
         }
       }
     },
@@ -3033,6 +4623,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "MEETINGS"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TOPLANTILAR"
           }
         }
       }
@@ -3068,6 +4664,34 @@
               }
             }
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@ uygulamayı doğruladığı anda odalarınız burada görünür."
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayar"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Bilgisayarlar"
+                    }
+                  }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3079,6 +4703,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rooms unavailable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odalar görüntülenemiyor"
           }
         }
       }
@@ -3092,6 +4722,12 @@
             "state": "translated",
             "value": "Your rooms could not be read just now. They will fill in when the connection recovers."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odalarınız şu anda okunamıyor. Bağlantı düzelince burada görünecek."
+          }
         }
       }
     },
@@ -3103,6 +4739,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Its rooms show as they were last seen."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgisayarın odaları son okunduğu hâliyle gösteriliyor."
           }
         }
       }
@@ -3116,6 +4758,12 @@
             "state": "translated",
             "value": "Their rooms show as they were last seen."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bilgisayarların odaları son okunduğu hâliyle gösteriliyor."
+          }
         }
       }
     },
@@ -3127,6 +4775,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "No live rooms."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkin oda yok."
           }
         }
       }
@@ -3140,6 +4794,12 @@
             "state": "translated",
             "value": "Delete"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sil"
+          }
         }
       }
     },
@@ -3151,6 +4811,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Edit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzenle"
           }
         }
       }
@@ -3164,6 +4830,12 @@
             "state": "translated",
             "value": "A share may already be posted"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaştığınız metin zaten gönderilmiş olabilir"
+          }
         }
       }
     },
@@ -3175,6 +4847,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The share sheet couldn't confirm it reached the room. Check the room before posting it again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paylaşım ekranı metnin odaya ulaştığını doğrulayamadı. Yeniden göndermeden önce odayı kontrol edin."
           }
         }
       }
@@ -3200,6 +4878,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld paylaşım daha"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "+%(count)lld paylaşım daha"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3211,6 +4907,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You're no longer in this room."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Artık bu odada değilsiniz."
           }
         }
       }
@@ -3224,6 +4926,12 @@
             "state": "translated",
             "value": "The room has closed."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oda kapatılmış."
+          }
         }
       }
     },
@@ -3235,6 +4943,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Couldn't be sent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi"
           }
         }
       }
@@ -3248,6 +4962,12 @@
             "state": "translated",
             "value": "You"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siz"
+          }
         }
       }
     },
@@ -3259,6 +4979,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "the computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "adsız bilgisayar"
           }
         }
       }
@@ -3272,6 +4998,12 @@
             "state": "translated",
             "value": "this Fonso"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bu Fonso"
+          }
         }
       }
     },
@@ -3284,6 +5016,12 @@
             "state": "translated",
             "value": "Try again"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden dene"
+          }
         }
       }
     },
@@ -3295,6 +5033,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi dene"
           }
         }
       }
@@ -3320,6 +5064,24 @@
               }
             }
           }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld okunmamış mesaj"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(count)lld okunmamış mesaj"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3331,6 +5093,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildirimler"
           }
         }
       }
@@ -3344,6 +5112,12 @@
             "state": "translated",
             "value": "%(person)@ answered"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ cevapladı"
+          }
         }
       }
     },
@@ -3355,6 +5129,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You answered"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevapladınız"
           }
         }
       }
@@ -3368,6 +5148,12 @@
             "state": "translated",
             "value": "%(person)@ answered in the app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ uygulamada cevapladı"
+          }
         }
       }
     },
@@ -3379,6 +5165,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You answered in the app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamada cevapladınız"
           }
         }
       }
@@ -3392,6 +5184,12 @@
             "state": "translated",
             "value": "%(person)@ answered on the desktop app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ bilgisayardaki uygulamada cevapladı"
+          }
         }
       }
     },
@@ -3403,6 +5201,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You answered on the desktop app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki uygulamada cevapladınız"
           }
         }
       }
@@ -3416,6 +5220,12 @@
             "state": "translated",
             "value": "%(person)@ answered on the phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ telefonda cevapladı"
+          }
         }
       }
     },
@@ -3427,6 +5237,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You answered on the phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda cevapladınız"
           }
         }
       }
@@ -3440,6 +5256,12 @@
             "state": "translated",
             "value": "%(person)@ clarified"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ açıklama yaptı"
+          }
         }
       }
     },
@@ -3451,6 +5273,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You clarified"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açıklama yaptınız"
           }
         }
       }
@@ -3464,6 +5292,12 @@
             "state": "translated",
             "value": "%(person)@ clarified in the app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ uygulamada açıklama yaptı"
+          }
         }
       }
     },
@@ -3475,6 +5309,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You clarified in the app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulamada açıklama yaptınız"
           }
         }
       }
@@ -3488,6 +5328,12 @@
             "state": "translated",
             "value": "%(person)@ clarified on the desktop app"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ bilgisayardaki uygulamada açıklama yaptı"
+          }
         }
       }
     },
@@ -3499,6 +5345,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You clarified on the desktop app"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayardaki uygulamada açıklama yaptınız"
           }
         }
       }
@@ -3512,6 +5364,12 @@
             "state": "translated",
             "value": "%(person)@ clarified on the phone"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ telefonda açıklama yaptı"
+          }
         }
       }
     },
@@ -3523,6 +5381,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "You clarified on the phone"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonda açıklama yaptınız"
           }
         }
       }
@@ -3536,6 +5400,12 @@
             "state": "translated",
             "value": "Question: %(question)@"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soru: %(question)@"
+          }
         }
       }
     },
@@ -3547,6 +5417,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(person)@ wrote"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(person)@ yazdı"
           }
         }
       }
@@ -3560,6 +5436,12 @@
             "state": "translated",
             "value": "You wrote"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şunu yazdınız"
+          }
         }
       }
     },
@@ -3571,6 +5453,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Message %(name)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ odasına yazın"
           }
         }
       }
@@ -3584,6 +5472,12 @@
             "state": "translated",
             "value": "Message the room"
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odaya yazın"
+          }
         }
       }
     },
@@ -3595,6 +5489,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "The message is too long."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj çok uzun."
           }
         }
       }
@@ -3608,6 +5508,12 @@
             "state": "translated",
             "value": "Reaches everyone at their next wake."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkese bir sonraki uyanışında ulaşır."
+          }
         }
       }
     },
@@ -3619,6 +5525,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wakes them outside quiet hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Onları sessiz saatler dışında uyandırır."
           }
         }
       }
@@ -3632,6 +5544,12 @@
             "state": "translated",
             "value": "Wakes them now, even in quiet hours."
           }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sessiz saatlerde bile onları hemen uyandırır."
+          }
         }
       }
     },
@@ -3643,6 +5561,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "siz"
           }
         }
       }

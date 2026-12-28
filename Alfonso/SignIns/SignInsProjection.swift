@@ -97,7 +97,7 @@ struct SignInsProjection: Sendable {
         guard let credential = identifier(row.id) else { return nil }
         switch row.kindValue {
         case .account:
-            guard let memberID = row.homeComputer ?? SecretVaultMembers.memberID(computerID: source.computer.key),
+            guard let memberID = row.homeComputer ?? ComputerFingerprint.vaultMember(computerID: source.computer.key),
                   SecretRules.isMemberID(memberID) else { return nil }
             return .account(memberID: memberID, credential: credential)
         case .apiKey:

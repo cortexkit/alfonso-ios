@@ -126,7 +126,7 @@ impl Walk {
         let page = self.direct.page();
         let app = AppSays::default();
         let actions: Vec<_> = (self.actions.iter())
-            .map(|action| self.ids.say(action, page.as_ref(), &app))
+            .map(|action| self.ids.say(action, self.direct.reading().as_ref(), &app))
             .collect();
         self.ids.finish(end);
         assert!(
@@ -153,7 +153,9 @@ impl Walk {
                 },
             "different page on {tag}"
         );
-        let words = page
+        let words = self
+            .direct
+            .reading()
             .as_ref()
             .filter(|_| !expected_same)
             .map(|page| app.page(page));

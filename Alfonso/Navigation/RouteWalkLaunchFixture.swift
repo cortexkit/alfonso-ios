@@ -78,7 +78,7 @@ final class RouteWalkLaunchFixture: UIViewController {
             router.attentionList.tab = .all
             router.attentionList.isPresented = true
             // The walk's fleet doesn't include the Fonso that asks, so the row shows its id beside its name.
-            try await visit("bell", label: "PLEX ‹agt_plex› asks, Copy a login", in: window) {
+            try await visit("bell", label: "PINE ‹agt_pine› asks, Copy a login", in: window) {
                 self.root.currentCover == .bell && self.root.coverage.bell
             }
             router.attentionList.isPresented = false
@@ -159,7 +159,7 @@ final class RouteWalkLaunchFixture: UIViewController {
 
     private static let routes: [(RootRoute, String, String)] = [
         (.ask(AskRoute(requestID: "ask_fixture_release")), "ask", "Ship the verified ingestion fix"),
-        (.elicitation(ElicitationRoute(elicitationID: ElicitationFixtureClient.githubLoginID)), "elicitation", "PLEX wants to copy"),
+        (.elicitation(ElicitationRoute(elicitationID: ElicitationFixtureClient.githubLoginID)), "elicitation", "PINE wants to copy"),
         (.room(RoomRoute(roomID: "room_fixture_meeting")), "room", "Athena agreed: audit looks clean"),
         (.workTranscript(WorkTranscriptRoute(computerKey: RouteWalkComputer.key, harness: "opencode",
              session: "alfonso:bg_route_walk", title: "Survey work")), "work-transcript", "Survey work"),

@@ -146,3 +146,12 @@ final class ToastCenter {
         }
     }
 }
+
+extension AgentCreatureDirectory {
+    /// The agent a notice is about: a worker's ask belongs to the lead agent
+    /// it names, any other ask to the agent whose session asked.
+    func entry(for subject: ToastSubject) -> Entry? {
+        if let head = subject.headAgentID, !head.isEmpty { return entry(agentID: head) }
+        return entry(session: subject.askerSessionID)
+    }
+}

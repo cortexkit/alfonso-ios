@@ -15,10 +15,17 @@ struct AnswerHistoryList: Equatable {
         let day: String
         let opens: Bool
         let located: LocatedAnswer
+        var titleLanguage: String? = nil
+        var answerLanguage: String? = nil
+        var askerLanguage: String? = nil
 
         /// VoiceOver reads a row as one button, with the day that a glance finds in the heading.
-        var spoken: String {
-            [title, asker, answer, place, day, time].compactMap { $0 }.joined(separator: ", ")
+        var spoken: String { spokenParts.map(\.text).joined(separator: ", ") }
+
+        var spokenParts: [PermissionText] {
+            [PermissionText(title, language: titleLanguage), asker.map { PermissionText($0, language: askerLanguage) },
+             answer.map { PermissionText($0, language: answerLanguage) }, place.map { PermissionText($0) },
+             PermissionText(day), PermissionText(time)].compactMap { $0 }
         }
     }
 
@@ -39,15 +46,18 @@ struct AnswerHistoryList: Equatable {
     var isEmpty = false
     var filters = AnswerHistoryFilters.Choice()
 
-    init(_ model: AnswerHistoryModel, now: Date, creature: (String) -> UIImage?) {
+    init(_ model: AnswerHistoryModel, now: Date, languages: [String] = Bundle.main.preferredLocalizations, creature: (String) -> UIImage?) {
         let names = model.names
         for located in model.answers {
             let entry = located.entry
+            let text = AnswerHistoryText(located, names: names, languages: languages)
+            let summary = text.summary, answer = text.answer, asker = text.asker(names: names)
             let day = AnswerHistoryWords.day(entry.answeredAt, now: now)
-            let row = Row(answer: AnswerHistoryWords.answer(entry), tone: AnswerHistoryWords.tone(entry), title: entry.summary,
-                          asker: AnswerHistoryWords.asker(entry, names: names), place: AnswerHistoryWords.place(located, names: names),
+            let row = Row(answer: answer?.text, tone: AnswerHistoryWords.tone(entry), title: summary.text,
+                          asker: asker?.text, place: AnswerHistoryWords.place(located, names: names),
                           time: AnswerHistoryWords.time(entry.answeredAt), creature: entry.shownFonsoID.flatMap(creature),
-                          day: day, opens: entry.opensPage, located: located)
+                          day: day, opens: entry.opensPage, located: located,
+                          titleLanguage: summary.language, answerLanguage: answer?.language, askerLanguage: asker?.language)
             if days.last?.title == day { days[days.count - 1].rows.append(row) } else { days.append(Day(title: day, rows: [row])) }
         }
         absences = model.absences
