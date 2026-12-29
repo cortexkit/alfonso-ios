@@ -6,9 +6,10 @@ import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-/// A computer that has unpaired this phone says so once, with the goodbye that
-/// ends its session. These tests hold what the app makes of it, over a real
-/// session with an in-memory computer.
+/// A computer that has unpaired this phone says so with the goodbye that ends
+/// its session, or, to a phone that was away, in the place of its hello. These
+/// tests hold what the app makes of it, the first over a real session with an
+/// in-memory computer.
 @MainActor
 @Suite(.serialized)
 struct EndedPairingTests {
@@ -173,9 +174,11 @@ struct EndedPairingTests {
         let address = LockedValue(CandidateTransportFailureKind.connectionRefused)
         /// The computer's row in the account's list: `[]` when it's there and names no address, nil when it's gone.
         let row = LockedValue<Result<[RdvCandidate]?, FedRendezvousError>>(.success([]))
+        /// It answers, and says goodbye with this code in the place of its hello.
+        let goodbye = LockedValue<String?>(nil)
     }
 
-    private func client(_ silence: Silence) throws -> FedManagementClient {
+    private func client(_ silence: Silence, _ world: World = World()) throws -> FedManagementClient {
         try FedManagementClient(
             computer: Self.studio, account: FedSettings(), handshakePacer: HandshakePacer(),
             dialSeams: .init(
@@ -186,6 +189,7 @@ struct EndedPairingTests {
                 },
                 firstToAnswer: { $0.first },
                 connect: { profile, _ in
+                    if let code = silence.goodbye.withLock({ $0 }) { throw FedFailure.protocolViolation(byeCode: code) }
                     let kind = silence.address.withLock { $0 }
                     throw FedFailure.allCandidatesFailed(profile.candidates.map {
                         CandidateFailure(candidateID: $0.candidateID, stage: .carrierConnect, reason: .transport(kind))
@@ -193,7 +197,7 @@ struct EndedPairingTests {
                 },
                 browseLocalNetwork: { _ in [] }, pathIdentity: { "home" },
                 mirrorCandidates: { try silence.row.withLock { $0 }.get() }, mintRelayGrant: { nil }),
-            connectionLog: OwnProofTestsHelpers.quietLog())
+            connectionLog: OwnProofTestsHelpers.quietLog(), isStillInAccount: { world.ask() })
     }
 
     private func absence(_ client: FedManagementClient, afterDials count: Int) async -> ComputerAbsence {
@@ -211,6 +215,32 @@ struct EndedPairingTests {
             #expect(await absence(client, afterDials: 1) == .closesUnanswered)
             silence.address.withLock { $0 = .connectionRefused }
             #expect(await absence(client, afterDials: 1) == .silent)
+        }
+    }
+
+    @Test func aPhoneThatWasAwayHearsTheGoodbyeOnItsNextConnection() async throws {
+        try await withStores { _ in
+            let silence = Silence(), world = World()
+            let client = try self.client(silence, world)
+            func dial() async { _ = try? await client.ensureClientForTesting() }
+
+            silence.goodbye.withLock { $0 = "fed_shutdown" }
+            await dial()
+            #expect(world.questions.withLock { $0 } == 0, "a computer that restarts has unpaired nobody")
+
+            silence.goodbye.withLock { $0 = "fed_tombstoned" }
+            await dial()
+            #expect(await WatchTestSupport.eventually { world.questions.withLock { $0 } >= 1 })
+            #expect(EndedPairings.computers().isEmpty, "the account hasn't said that this phone is still in it")
+
+            world.stillInAccount.withLock { $0 = true }
+            await dial()
+            #expect(await WatchTestSupport.eventually { EndedPairings.computers() == [Self.studio.id] })
+
+            // The same goodbye ends every later connection, and there's nothing left to ask.
+            let asked = world.questions.withLock { $0 }
+            for _ in 0..<3 { await dial() }
+            #expect(world.questions.withLock { $0 } == asked)
         }
     }
 

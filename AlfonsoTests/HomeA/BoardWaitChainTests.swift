@@ -99,6 +99,39 @@ struct BoardWaitChainTests {
         }
     }
 
+    /// An item with a note opens the note wherever it's tapped, and its pill still opens the question. The words stand on the pill.
+    @Test func thePillOfAnItemWithANoteShowsItsWordsAndTakesItsOwnTaps() async throws {
+        let object = try #require(JSONSerialization.jsonObject(with: decodedBoard("state")) as? [String: Any])
+        var lanes = try #require(object["laneBlocks"] as? [[String: Any]])
+        var items = try #require(lanes[0]["items"] as? [[String: Any]])
+        items[0]["followUp"] = "Ask again on Friday."
+        lanes[0]["items"] = items
+        let computer = BoardUITestComputer(lanes: lanes, agents: ["ag_root_waiter"])
+        let source = try await computer.source()
+        source.laneOverrides[laneID] = true
+        let input = source.boardInput(width: 366, category: .large, defaults: .standard)
+        let itemID = AgentBoardRow.ID.item(lane: laneID, item: "it_0000000000000001")
+        let row = try #require(await AgentBoardRowPreparer().prepare(input, now: now).rows.first { $0.id == itemID })
+        try #require(row.action == .item(itemID, true))
+
+        let cell = AgentBoardCell(frame: CGRect(x: 0, y: 0, width: row.width, height: row.bodyHeight))
+        let scope = ChatLinkScope(client: computer, links: ChatLinks())
+        var pressed: [AgentBoardRow.Action] = []
+        cell.configure(row, tint: .neutral, scope: scope, face: { _ in nil }, openNote: { _ in }) { pressed.append($0) }
+        cell.layoutIfNeeded()
+        func all(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(all) }
+        let words = try #require(all(cell).compactMap { $0 as? UILabel }.first { $0.text == "Your answer · 2h" })
+        let canvas = try #require(words.superview)
+        let pill = try #require(canvas.subviews.first { $0 is UIButton && $0.accessibilityLabel == "Your answer · 2h" } as? UIButton)
+        let above = try #require(canvas.subviews.firstIndex(of: words)), below = try #require(canvas.subviews.firstIndex(of: pill))
+        #expect(above > below)
+
+        func press(_ point: CGPoint) { (canvas.hitTest(point, with: nil) as? UIButton)?.sendActions(for: .touchUpInside) }
+        press(words.center)
+        press(CGPoint(x: canvas.bounds.maxX - 8, y: pill.center.y))
+        #expect(pressed == [.ask(rootAskID), .item(itemID, true)])
+    }
+
     private func decodedBoard(_ file: String) throws -> Data {
         let state = try sample(file)
         return try FedManagementClient.decodeReply(body: Data("{\"result\":".utf8) + state + Data("}".utf8),

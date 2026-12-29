@@ -1288,6 +1288,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         let premeasuredWithoutDetails = toolDetailsChanged ? newEntries.filter {
             $0.hasToolChips && previousEntries[$0.id] == nil
         }.map(\.id) : []
+        let richSettled = takeSettledReplies()
         heightCache.invalidate(ids: Array(Set(changedIDs).union(reloadedIDs).union(remeasuredTools)
             .union(widthChangedTools).union(premeasuredWithoutDetails)))
         // Drops preparations whose words changed out from under them; the
@@ -1309,7 +1310,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         // A preparation can settle for a row this snapshot no longer holds
         // (another agent's chat, a filtered or replaced row); reconfiguring
         // an id the snapshot lacks raises UIKit's inconsistency exception.
-        let richReconfigured = richReplies.takeUnreported().intersection(newIDs).intersection(previousEntries.keys)
+        let richReconfigured = richSettled.intersection(newIDs).intersection(previousEntries.keys)
         let reconfiguredIDs = Set(changedIDs).union(richReconfigured)
             .union(reconfiguredTools.intersection(newIDs).intersection(previousEntries.keys)).subtracting(reloadedIDs)
         if !reloadedIDs.isEmpty { snapshot.reloadItems(reloadedIDs) }
@@ -1438,7 +1439,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         let ids = entries.map(\.id)
         let incomingIDs = Set(ids)
         let removedIDs = Set(removed.map(\.id))
-        let richSettled = richReplies.takeUnreported()
+        let richSettled = takeSettledReplies()
         let richReconfigured = richSettled.filter { entriesByID[$0] != nil && !removedIDs.contains($0) }
         currentVersion = version
         if readyToolWindow?.version != version { readyToolWindow = nil }
@@ -1532,7 +1533,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         #if DEBUG
         defer { didUpdateForTesting?() }
         #endif
-        let richReconfigured = richReplies.takeUnreported().filter { entriesByID[$0] != nil }
+        let richReconfigured = takeSettledReplies().filter { entriesByID[$0] != nil }
         currentVersion = version
         if readyToolWindow?.version != version { readyToolWindow = nil }
         collectionView.holdVisibleBottom()
@@ -1863,6 +1864,15 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         prepareHeights(for: width, entries: currentEntries)
     }
 
+    /// The rows whose reply has got its layout since the last snapshot. One that was measured before that has the height of the Markdown
+    /// body, which can be another one: a gap would stay below the words, or their end would be cut off. So it's measured again, from the
+    /// layout that it draws now. A reply that stays Markdown keeps its height.
+    private func takeSettledReplies() -> Set<String> {
+        let settled = richReplies.takeUnreported()
+        heightCache.invalidate(ids: Array(settled.filter { !richReplies.isLegacy(id: $0) }))
+        return settled
+    }
+
     private func prepareHeights(for width: CGFloat, entries: [AlfonChatEntry]) {
         guard width > 0 else { return }
         heightCache.prepare(entries: mediaLayout.applying(to: entries), width: width) { entry, width in
@@ -1908,6 +1918,8 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         while start < entries.endIndex, !Task.isCancelled {
             let end = min(start + Self.gradualMeasureStep, entries.endIndex)
             let batch = Array(entries[start..<end])
+            // First the layout that such a reply draws, so that its words aren't measured as Markdown for nothing.
+            if needsRichRows(batch, width: width) { _ = await prepareRichRows(batch, width: width) }
             if needsToolRowPreparation(batch, width: width) {
                 await prepareToolRows(batch, width: width)
                 _ = commitToolPresentations(for: batch, width: width)

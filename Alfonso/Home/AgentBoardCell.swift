@@ -162,8 +162,9 @@ class AgentPageCell<Action: Equatable>: UICollectionViewCell {
                 return nil
             }.joined(separator: ", ")
             rowAction.isAccessibilityElement = true
-            canvas.addSubview(rowAction)
-            for (_, view) in parts where view.isUserInteractionEnabled { canvas.bringSubviewToFront(view) }
+            // Below every part: words and pictures let a tap through to it, and a button in the row keeps its own. The parts stay in
+            // the order in which they are drawn, so that a button's background doesn't cover the words that stand on it.
+            canvas.insertSubview(rowAction, aboveSubview: back)
         }
         rowAction.accessibilityHint = hint
         for case let (_, text as SelectableMarkdownTextView) in parts {

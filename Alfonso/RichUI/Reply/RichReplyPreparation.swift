@@ -229,7 +229,8 @@ final class RichReplyStore {
         return preparedByID[entry.id]?.min(by: { abs($0.key - key) < abs($1.key - key) })?.value
     }
 
-    func isLegacy(_ entry: AlfonChatEntry) -> Bool { legacyIDs.contains(entry.id) }
+    func isLegacy(_ entry: AlfonChatEntry) -> Bool { isLegacy(id: entry.id) }
+    func isLegacy(id: String) -> Bool { legacyIDs.contains(id) }
 
     func prepared(text: String, entryID: String, width: CGFloat) -> RichReplyPrepared? {
         let text = TextReferenceLinks.markdown(text, project: projectInformation, transient: true, tableLinks: false)

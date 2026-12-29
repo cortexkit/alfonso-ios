@@ -66,8 +66,8 @@ struct AnswerHistoryLayout {
         let time = MenuBox.text(row.time, font(.footnote), PaperPalette.inkFaint, width: stacked ? inside : inside / 3)
         let textWidth = stacked ? inside : max(1, inside - Self.creatureSide - 12)
         let titleWidth = stacked ? textWidth : max(1, textWidth - time.size.width - 10)
-        // A permission can take several hundred characters to say. Its own page has all of them.
-        let title = MenuBox.text(row.title, font(.subheadline, .semibold), PaperPalette.ink, width: titleWidth, lines: 3)
+        // A permission can take several hundred characters to say. Its own page has all of them. The largest letters need more lines for the same words.
+        let title = MenuBox.text(row.title, font(.subheadline, .semibold), PaperPalette.ink, width: titleWidth, lines: stacked ? 10 : 3)
         var lines: [MenuBox]
         if stacked {
             lines = [title, time]

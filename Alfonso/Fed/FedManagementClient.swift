@@ -2102,9 +2102,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         // arrives here. The computer won't say its goodbye again, so it's taken
         // from the dropped client, too, unless a newer session is up.
         if ended, !Task.isCancelled, client === fed || liveSession == nil, Self.saysPhoneIsUnknown(state) {
-            goodbyes += 1
-            EndedPairings.saidGoodbye(computer.id, defaults: settings)
-            askAccountAboutGoodbye()
+            hearGoodbye()
         }
         guard client === fed, !Task.isCancelled else { return false }
         if ended {
@@ -2127,6 +2125,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             dialSeams?.sdkRelayBackoffCleared?()
         }
         return true
+    }
+
+    private func hearGoodbye() {
+        // Every later connection ends with the same goodbye, and the account has answered already.
+        guard !EndedPairings.computers(settings).contains(computer.id) else { return }
+        goodbyes += 1
+        EndedPairings.saidGoodbye(computer.id, defaults: settings)
+        askAccountAboutGoodbye()
     }
 
     /// The goodbye means that the computer ended the pairing, or that the
@@ -3263,6 +3269,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             reportAccountDeleted()
             return FedFailure.accountDeleted
         }
+        // A phone that was away when the computer ended the pairing hears it on its next connection, in the place of the computer's hello.
+        if generation == dialGeneration, Self.saysPhoneIsUnknown(error) { hearGoodbye() }
         logDialFailure(ConnectionLog.Cause(error))
         lastDialTrace = finishTrace(trace, outcome: "failed")
         // A failed dial that included the relay starts the relay backoff
@@ -3440,10 +3448,13 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     /// the computer has ended the pairing (`EndedPairings`).
     nonisolated static func saysPhoneIsUnknown(_ state: FedConnectionState) -> Bool {
         switch state {
-        case let .disconnected(reason), let .reconnectWaiting(_, reason):
-            reason == .protocolViolation(byeCode: "fed_tombstoned")
+        case let .disconnected(reason), let .reconnectWaiting(_, reason): saysPhoneIsUnknown(reason)
         default: false
         }
+    }
+
+    nonisolated static func saysPhoneIsUnknown(_ error: Error) -> Bool {
+        error as? FedFailure == .protocolViolation(byeCode: "fed_tombstoned")
     }
 
     /// The configuration for this device's rendezvous control socket: the

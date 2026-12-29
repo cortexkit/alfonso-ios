@@ -309,6 +309,37 @@ Clearing the caches is safe.
             #expect(size.height == TranscriptRowView.height(entry: entry, width: width, store: controller.richReplies))
         }
 
+        /// A chat that opens measures its rows before all of its replies have their layout. Here the Markdown body has ten lines and the
+        /// layout one, and the row ends where its words end.
+        @Test(arguments: [false, true])
+        func aReplyMeasuredBeforeItsLayoutIsMeasuredAgain(whileTheChatOpens: Bool) async throws {
+            let width: CGFloat = 393
+            let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
+            let entry = try ReplyPreparationTestsHelpers.entry((1...10).map(String.init).joined(separator: "\n"))
+            let asMarkdown = TranscriptRowView.height(entry: entry, width: width)
+            func update(_ revision: Int) {
+                controller.update(entries: [entry], version: Self.version(revision: revision), topInset: 0, bottomInset: 0, scrollToNewestRequest: 0)
+            }
+            func rowHeight() -> CGFloat {
+                controller.collectionView(collection, layout: layout, sizeForItemAt: IndexPath(item: 0, section: 0)).height
+            }
+            if !whileTheChatOpens {
+                update(0)
+                #expect(rowHeight() == ceil(asMarkdown))
+            }
+            try await ComponentSamples.withRichMetrics {
+                if whileTheChatOpens {
+                    await controller.prepareHeightsGradually(for: [entry], width: width)
+                } else {
+                    _ = await controller.prepareRichRows([entry], width: width)
+                }
+            }
+            update(1)
+            let prepared = try #require(controller.richPrepared(for: entry, width: width))
+            #expect(rowHeight() == ceil(prepared.height + 2 * TranscriptRowView.outerVerticalPadding(for: entry)))
+            #expect(rowHeight() < asMarkdown / 2)
+        }
+
         /// A reply in a bubble is prepared at the bubble's narrower text width,
         /// and its height comes from that preparation: the one its row draws.
         @Test func aBubbledReplyIsMeasuredFromThePreparationItDraws() async throws {
