@@ -746,10 +746,24 @@ enum ConfigurationWire {
             let searchable: Bool?
             /// The computer's words for a section with nothing of its own to pick, such as "No chats yet."
             let empty: String?
+            /// The person types what this section is about. `options` then has only what is saved, for apps without this field.
+            var input: Input?
+
+            struct Input: Decodable, Equatable, Sendable {
+                let kind: String
+                let hint: String?
+
+                /// The app has a field for it.
+                var isEmailAddress: Bool { kind == "email" }
+            }
         }
+
+        /// Why what the ability reads isn't there now.
+        struct SourceState: Decodable, Equatable, Sendable { let reason: String }
 
         let reach_digest: String
         let sections: [Section]
         let picks: [String: [String]]?
+        var source_state: SourceState?
     }
 }

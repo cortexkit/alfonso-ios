@@ -967,222 +967,6 @@
         }
       }
     },
-    "quota_left_day": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a day.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Daily limit left"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlük sınırdan kalan"
-          }
-        }
-      }
-    },
-    "quota_left_days": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. days: a whole number, such as 3.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(days)lld-day limit left"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(days)lld-day limit left"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(days)lld günlük sınırdan kalan"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(days)lld günlük sınırdan kalan"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "quota_left_hours": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit counts what was used in the last hours; it isn’t the time that is left. hours: a whole number, such as 5.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(hours)lld-hour limit left"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(hours)lld-hour limit left"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(hours)lld saatlik sınırdan kalan"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(hours)lld saatlik sınırdan kalan"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "quota_left_minutes": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. minutes: a whole number.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(minutes)lld-minute limit left"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(minutes)lld-minute limit left"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(minutes)lld dakikalık sınırdan kalan"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(minutes)lld dakikalık sınırdan kalan"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "quota_left_month": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a month.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Monthly limit left"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aylık sınırdan kalan"
-          }
-        }
-      }
-    },
-    "quota_left_named": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. name: the limit’s own name from its company, such as Opus.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(name)@” left"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(name)@” sınırından kalan"
-          }
-        }
-      }
-    },
-    "quota_left_unknown": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. Nothing is known about the limit.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Limit left"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınırdan kalan"
-          }
-        }
-      }
-    },
-    "quota_left_week": {
-      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is left. The limit for a week.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weekly limit left"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Haftalık sınırdan kalan"
-          }
-        }
-      }
-    },
     "quota_limit": {
       "comment": "Name of a limit whose length isn’t known, beside how much of it is used.",
       "extractionState": "manual",
@@ -1387,20 +1171,20 @@
         }
       }
     },
-    "quota_of_left": {
-      "comment": "Beside a limit that several accounts share out: how many accounts’ worth is left together, such as “2.2 of 5 left”. accounts: how many there are.",
+    "quota_of_used": {
+      "comment": "Beside a limit that several accounts share out: how many accounts’ worth is used together, such as “2.8 of 5 used”. used: a number, or “<0.1” or “>4.9”. accounts: how many there are.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(left)@ of %(accounts)lld left"
+            "value": "%(used)@ of %(accounts)lld used"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kalan: %(left)@ / %(accounts)lld"
+            "value": "Kullanılan: %(used)@ / %(accounts)lld"
           }
         }
       }
@@ -2197,8 +1981,8 @@
         }
       }
     },
-    "quota_tile_left": {
-      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. percent: 0 to 100. limit: what stands on the tile, such as “5-hour limit left”.",
+    "quota_tile_used": {
+      "comment": "What VoiceOver reads for a provider’s tile at the top of the page. provider: such as Claude. percent: 0 to 100. limit: what stands on the tile, such as “5-hour limit used”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -2395,6 +2179,204 @@
         }
       }
     },
+    "quota_used_day": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. The limit for a day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily limit used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük sınırdan kullanılan"
+          }
+        }
+      }
+    },
+    "quota_used_days": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. days: a whole number, such as 3.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld-day limit used"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld-day limit used"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld günlük sınırdan kullanılan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(days)lld günlük sınırdan kullanılan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_used_hours": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. The limit counts what was used in the last hours. hours: a whole number, such as 5.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld-hour limit used"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld-hour limit used"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saatlik sınırdan kullanılan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(hours)lld saatlik sınırdan kullanılan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_used_minutes": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. minutes: a whole number.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld-minute limit used"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld-minute limit used"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakikalık sınırdan kullanılan"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(minutes)lld dakikalık sınırdan kullanılan"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "quota_used_month": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. The limit for a month.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monthly limit used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aylık sınırdan kullanılan"
+          }
+        }
+      }
+    },
+    "quota_used_named": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. name: the limit’s own name from its company, such as Opus.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” sınırından kullanılan"
+          }
+        }
+      }
+    },
+    "quota_used_unknown": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. Nothing is known about the limit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limit used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırdan kullanılan"
+          }
+        }
+      }
+    },
     "quota_used_up": {
       "comment": "In place of a percentage: nothing is left of this limit.",
       "extractionState": "manual",
@@ -2409,6 +2391,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tükendi"
+          }
+        }
+      }
+    },
+    "quota_used_week": {
+      "comment": "On a provider’s tile, below a ring with a percentage: of which limit that much is used. The limit for a week.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weekly limit used"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haftalık sınırdan kullanılan"
           }
         }
       }

@@ -406,7 +406,7 @@ final class TranscriptRowView: UIView {
                   message.blockSummaries.isEmpty, message.modelFallback == nil, message.replyError == nil else { return nil }
             if message.isOwnMessage {
                 let content = message.userContent
-                guard message.reasoning.isEmpty, content.count == 1, case .words = content[0] else { return nil }
+                guard message.reasoning.isEmpty, message.changedBy.isEmpty, content.count == 1, case .words = content[0] else { return nil }
                 return .bubble
             }
             guard message.role == "assistant", message.richUi == nil else { return nil }
@@ -1162,6 +1162,10 @@ final class TranscriptRowView: UIView {
             card.widthAnchor.constraint(equalTo: stack.widthAnchor).isActive = true
         } else if !userContent.isEmpty {
             addUserContent(userContent, message: message)
+            if !message.changedBy.isEmpty {
+                let modules = message.changedBy
+                addWidthMeasured(ChangedByLineView(modules: modules)) { ChangedByLineView.height(modules, width: $0) }
+            }
         } else if !message.isFromUser, !message.text.isEmpty {
             if let rich {
                 // A prepared rich reply replaces the Markdown body with its
@@ -1798,6 +1802,7 @@ final class TranscriptRowView: UIView {
                 heights.append(MarkedMessageRowView.height(for: message.text, width: contentWidth))
             } else if !userContent.isEmpty {
                 heights.append(userContentHeight(userContent, message: message, width: contentWidth))
+                if !message.changedBy.isEmpty { heights.append(ChangedByLineView.height(message.changedBy, width: contentWidth)) }
             } else if !message.isFromUser, !message.text.isEmpty {
                 // A prepared rich reply contributes its prepared height
                 // instead of the Markdown body's. Prepared from these exact

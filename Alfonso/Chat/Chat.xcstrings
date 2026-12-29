@@ -1159,6 +1159,24 @@
         }
       }
     },
+    "changed_by": {
+      "comment": "Small line under a message of the person's in a chat. Installed modules changed its words before the Fonso got it; the bubble shows the changed words. modules: one name or a list, for example \"Hide phones and Translate\".",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed by %(modules)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değiştiren: %(modules)@"
+          }
+        }
+      }
+    },
     "chat_cant_read": {
       "comment": "Instead of a chat that can’t be read. computer: such as Studio.",
       "extractionState": "manual",
@@ -8213,6 +8231,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sohbette ara"
+          }
+        }
+      }
+    },
+    "search_incomplete": {
+      "comment": "In the search of a chat, below the results or below \"No results\", when a stored part of the chat can't be opened any more. Said only when the computer's reason isn't one that the app has words for.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some older messages in this chat can't be searched."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbetteki bazı eski mesajlarda arama yapılamıyor."
           }
         }
       }

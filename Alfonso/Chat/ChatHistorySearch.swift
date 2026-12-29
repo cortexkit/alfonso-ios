@@ -22,7 +22,13 @@ extension MagicContextReads {
 struct ChatSearchReply: Decodable, Sendable {
     let hits: [ChatSearchHit]
     let nextCursor: String?
-    enum CodingKeys: String, CodingKey { case hits, nextCursor = "next_cursor" }
+    /// False when some old messages of the chat can't be searched, now and later. Searching again finds no more.
+    let complete: Bool?
+    let cause: SummarizerState.Cause?
+    enum CodingKeys: String, CodingKey { case hits, nextCursor = "next_cursor", complete, cause }
+
+    /// What the person has to know of messages that weren't searched.
+    var gap: String? { complete == false ? cause?.said ?? String(localized: .Chat.searchIncomplete) : nil }
 }
 
 struct ChatSearchHit: Decodable, Identifiable, Equatable, Sendable {
@@ -109,6 +115,8 @@ final class ChatHistorySearch {
     private(set) var state: State = .idle
     private(set) var hits: [ChatSearchHit] = []
     private(set) var nextCursor: String?
+    /// Why the results may not be all. The same on every page.
+    private(set) var gap: String?
     private(set) var query = ""
     private var generation = 0
     private var loadingCursor: String?
@@ -131,6 +139,7 @@ final class ChatHistorySearch {
         self.query = query
         hits = []
         nextCursor = nil
+        gap = nil
         loadingCursor = nil
         guard !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { state = .idle; return }
         await fetch(cursor: nil, generation: generation)
@@ -163,6 +172,7 @@ final class ChatHistorySearch {
                     $0.source == "message" && seen.insert($0.id).inserted
             }
             nextCursor = reply.nextCursor == cursor ? nil : reply.nextCursor
+            gap = reply.gap
             state = .ready
         } catch {
             guard generation == self.generation, !Task.isCancelled, !error.isCancellation else { return }

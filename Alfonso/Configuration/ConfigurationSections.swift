@@ -192,16 +192,18 @@ extension ConfigurationPage {
         let count = abilities.filter(model.abilityOn).count
         let header = V.group(heading, count: model.abilities == nil ? nil : String(localized: .Configuration.makeupCountOn(on: count, count: abilities.count)),
                              hint: model.abilities == nil ? nil : W.abilities(fonsoName), rows: [])
-        var lists: [String: ConfigurationAbilityPickList] = [:]
-        let rows = abilities.flatMap { ability($0, lists: &lists) }
+        var lists: [String: ConfigurationAbilityPickList] = [:], fields: [String: ConfigurationAddressField] = [:]
+        let rows = abilities.flatMap { ability($0, lists: &lists, fields: &fields) }
         abilityPickLists = lists
+        abilityFields = fields
         let empty = model.abilities == nil ? String(localized: .Configuration.makeupUnread) : String(localized: .Configuration.makeupNoAbilities)
         V.update(abilityCard, with: V.divided(rows.isEmpty ? [V.paragraph(empty)] : rows))
         V.update(abilityGroup, with: [header, abilityCard])
         return abilityGroup
     }
 
-    private func ability(_ item: Wire.Ability, lists: inout [String: ConfigurationAbilityPickList]) -> [UIView] {
+    private func ability(_ item: Wire.Ability, lists: inout [String: ConfigurationAbilityPickList],
+                         fields: inout [String: ConfigurationAddressField]) -> [UIView] {
         let id = item.ability
         let on = model.abilityOn(item)
         let known = Wire.AccessState(rawValue: item.state) != nil
@@ -214,6 +216,7 @@ extension ConfigurationPage {
         if !known { lines.append(W.plain(item.state)) }
         if item.state == "granted", on, let picks = model.savedPicks[id], let edit {
             let labels = edit.choices.sections.flatMap { section in
+                if section.input != nil { return picks[section.key, default: []] }
                 let selected = Set(picks[section.key, default: []])
                 return section.options.filter { selected.contains($0.id) }.map(\.label)
             }
@@ -221,7 +224,10 @@ extension ConfigurationPage {
         }
         if let reason = item.unavailable { lines += abilityUnavailableLines(reason) }
         let withdrawal = model.abilityWithdrawalLine(item)
-        let state = withdrawal ?? model.abilityErrors[id] ?? (!model.abilityAvailable ? String(localized: .Configuration.makeupComputerUseNotRunning) : nil)
+        let textProblem = model.showsChoices(id) ? model.textProblem(id) : nil
+        let state = withdrawal ?? (textProblem == nil ? model.abilityErrors[id] : nil)
+            ?? (!model.abilityAvailable ? String(localized: .Configuration.makeupComputerUseNotRunning) : nil)
+            ?? (item.state == "granted" && on ? W.sourceState(edit?.choices.source_state, computer: model.computer) : nil)
         var rows = [V.row(item.title, lines: lines, state: state, checked: known ? on : nil, disabled: !toggleEnabled, muted: true,
                           toggle: toggleEnabled ? { [weak model] in model?.switchAbility(item) } : nil,
                           open: enabled && item.unavailable == nil && on && item.state == "granted" ? { [weak model] in model?.openChoices(item) } : nil)]
@@ -234,6 +240,10 @@ extension ConfigurationPage {
         if model.choicesLoading == id { rows.append(V.paragraph(String(localized: .Configuration.makeupReachReading(ability: item.title)))); return rows }
         if let edit {
             for section in edit.choices.sections {
+                if let input = section.input {
+                    rows += addressRows(section, input, edit: edit, ability: id, problem: textProblem, enabled: enabled, fields: &fields)
+                    continue
+                }
                 let hint = section.max == section.min ? String(localized: .Configuration.pickExactly(count: section.max)) : section.min <= 0
                     ? String(localized: .Configuration.pickUpTo(max: section.max)) : String(localized: .Configuration.pickBetween(min: section.min, max: section.max))
                 rows.append(V.row(section.label, lines: [hint]))
@@ -261,6 +271,24 @@ extension ConfigurationPage {
             }
         }
         return rows
+    }
+
+    private func addressRows(_ section: Wire.Choices.Section, _ input: Wire.Choices.Section.Input, edit: ConfigurationAbilityEdit, ability id: String,
+                             problem: String?, enabled: Bool, fields: inout [String: ConfigurationAddressField]) -> [UIView] {
+        guard input.isEmailAddress else {
+            return [V.row(section.label, lines: [String(localized: .Configuration.makeupUpdateForField)])]
+        }
+        // The service's hint is in English. The app has its own words for the ability that it knows.
+        let isOneAddress = id == "@cortexkit/ability-mail-address"
+        let key = "\(id)/\(section.key)"
+        let field = abilityFields[key] ?? ConfigurationAddressField(
+            title: isOneAddress ? String(localized: .Configuration.makeupAddressTitle) : section.label,
+            hint: isOneAddress ? String(localized: .Configuration.makeupAddressHint) : input.hint)
+        field.configure(address: edit.picks[section.key]?.first ?? "", problem: problem, enabled: enabled) { [weak model] in
+            model?.enter($0, section: section, ability: id)
+        }
+        fields[key] = field
+        return [field]
     }
 
     private func abilityUnavailableLines(_ reason: String) -> [String] {

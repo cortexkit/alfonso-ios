@@ -241,6 +241,28 @@ enum ConfigurationWords {
         return String(localized: words)
     }
 
+    /// A refusal of the email address that the person has typed.
+    static func addressRefusal(_ error: Error, computer: String?, others: [String: String]) -> String? {
+        switch (error.managementCode, reason(error)) {
+        case ("invalid_request", "address_invalid"): return String(localized: .Configuration.makeupAddressInvalid)
+        case ("address_taken", _):
+            guard case let .object(detail) = error.managementDetail, case let .string(id) = detail["agent_id"], let name = others[id] else {
+                return String(localized: .Configuration.makeupAddressTakenBySomeone(computer: computer ?? HiringWords.unnamedComputer))
+            }
+            return String(localized: .Configuration.makeupAddressTaken(name: name))
+        default: return nil
+        }
+    }
+
+    /// Why what an ability reads isn't there now. Nil for a reason that the app doesn't know.
+    static func sourceState(_ state: ConfigurationWire.Choices.SourceState?, computer: String) -> String? {
+        switch state?.reason {
+        case "not_running": String(localized: .Configuration.makeupMailClosed(computer: computer))
+        case "not_permitted": String(localized: .Configuration.makeupMailNotPermitted(computer: computer))
+        default: nil
+        }
+    }
+
     static func abilityRefusal(_ error: Error, title: String, computer: String?, on: Bool, noun: String?,
                                currentAbility: ConfigurationWire.Ability?) -> String {
         let here = computer ?? HiringWords.unnamedComputer

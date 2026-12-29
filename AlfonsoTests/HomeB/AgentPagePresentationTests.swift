@@ -125,6 +125,23 @@ struct AgentPagePresentationTests {
         }
     }
 
+    @Test func aFailedReplyShowsOnlyWhereNothingNewerDoes() throws {
+        func row(_ members: [String: Any]) throws -> AgentFleetRow {
+            let all = ["agentId": "ada", "activity": "idle", "last_turn_failed": ["at_ms": 1_700_000_000_000, "code": "model_error"],
+                       "residence": ["state": "active", "harness": "opencode", "session": "chat"]].merging(members) { $1 }
+            return try JSONDecoder().decode(AgentFleetRow.self, from: JSONSerialization.data(withJSONObject: all))
+        }
+        let failed = try row([:])
+        #expect(stateLine(failed) == "Stopped by an error" && tone(failed) == .fault)
+        #expect(try JSONDecoder().decode(AgentFleetRow.self, from: JSONEncoder().encode(failed)) == failed)
+        #expect(try stateLine(row(["activity": "unknown"])) == "Stopped by an error")
+        #expect(try stateLine(row(["activity": "busy"])) == "Working")
+        #expect(try stateLine(row(["residence": NSNull()])) == "Not running")
+        #expect(try stateLine(row(["status": ["state": "failed", "text": "Its chat needs a module."]])) == "Chat didn't start")
+        #expect(try stateLine(row(["last_turn_failed": ["at": "unreadable"]])) == "Idle")
+        #expect(AgentPagePresentation.stateLine(for: failed, now: now, reach: .silent(lastAnswered: nil)).text == "Not answering")
+    }
+
     /// A row whose `activity` is "busy" reads "Working", even when the
     /// board's status says the agent is blocked: `activity` reports what the
     /// agent is doing now, the board only what it last posted.

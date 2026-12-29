@@ -73,6 +73,7 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
         message.orderedReplyRowID = id
         message.handOff = kind == .handOff || kind == .voiceCall
         message.isStopped = state == .stopped
+        if kind == .person { message.changedBy = (content["changedBy"] as? [Any] ?? []).compactMap { $0 as? String }.filter { !$0.isEmpty } }
         if kind == .arrival || kind == .askAnswer || message.handOff {
             message.wakeResolution = Self.records(content, kind: kind)
         }

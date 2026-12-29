@@ -144,6 +144,10 @@ struct ConfigurationAbilityEdit {
             // A missing or no-longer-offered pick on an existing grant needs a new choice, not a default.
             let defaults = newGrant && choices.picks == nil ? section.default : nil
             guard let offered = saved[section.key] ?? defaults else { continue }
+            if section.input != nil {
+                picks[section.key] = Array(offered.prefix(1))
+                continue
+            }
             let ids = Set(section.options.map(\.id))
             var seen = Set<String>()
             let selected = offered.filter { ids.contains($0) && seen.insert($0).inserted }
@@ -158,6 +162,9 @@ struct ConfigurationAbilityEdit {
     var incomplete: String? {
         let sections = choices.sections
         if let missing = sections.first(where: { (picks[$0.key]?.count ?? 0) < $0.min }) {
+            if let input = missing.input {
+                return String(localized: input.isEmailAddress ? .Configuration.makeupAddressMissing : .Configuration.makeupUpdateForField)
+            }
             return String(localized: missing.min == 1
                 ? .Configuration.pickFirstSome(noun: missing.item_noun)
                 : .Configuration.makeupChooseAtLeast(count: missing.min, noun: ConfigurationWords.plural(missing.item_noun)))
@@ -175,6 +182,19 @@ struct ConfigurationAbilityEdit {
         let state = section.ticks.tapping(id, ticked: picks[section.key, default: []])
         picks[section.key] = state.ticked
         return state
+    }
+
+    /// What the person has typed into a section, without the spaces around it. The computer checks the rest.
+    mutating func enter(_ text: String, in key: String) {
+        guard choices.sections.contains(where: { $0.key == key && $0.input != nil }) else { return }
+        let typed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        picks[key] = typed.isEmpty ? [] : [typed]
+    }
+
+    /// The picks of the sections that are typed.
+    var typed: [String: [String]] {
+        let keys = Set(choices.sections.filter { $0.input != nil }.map(\.key))
+        return picks.filter { keys.contains($0.key) }
     }
 
     var change: ConfigurationClient.AbilityChange {

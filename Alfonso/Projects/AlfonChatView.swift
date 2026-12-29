@@ -77,6 +77,10 @@ final class AlfonChatViewController: UIViewController {
         collectionController?.linkScope = linkScope
     }
 
+    /// Whether the person has this chat in front of them, as `showPage` was told last.
+    private(set) var isInFront = false
+    var onShown: (() -> Void)?
+
     private(set) var chatStartStatus: AgentChatStartStatus?
 
     func setChatStartStatus(_ status: AgentChatStartStatus?) {
@@ -889,6 +893,9 @@ final class AlfonChatViewController: UIViewController {
 
     /// Whether the person has this chat in front of them.
     func showPage(_ visible: Bool) {
+        let appeared = visible && !isInFront
+        isInFront = visible
+        if appeared { onShown?() }
         collectionController?.setPageVisible(visible)
         StoppedMessageAlerts.shared.show(
             visible ? .init(agentID: linkScope.reviewTarget?.agentID, session: session, computer: client.computerID) : nil, on: self)

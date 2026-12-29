@@ -259,6 +259,132 @@
         }
       }
     },
+    "makeup_address_example": {
+      "comment": "Placeholder in the empty field for an email address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "name@example.com"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ad@example.com"
+          }
+        }
+      }
+    },
+    "makeup_address_hint": {
+      "comment": "Under \"Email address\". Mail is Apple's app of that name on the person's computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso gets mail to this address when it arrives in Mail."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adrese gelen e-postalar Mail’e düştüğünde Fonso’ya iletilir."
+          }
+        }
+      }
+    },
+    "makeup_address_invalid": {
+      "comment": "Under the field, after the computer refused what was typed, for example a name in front of the address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter one email address, such as billing@example.com."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tek bir e-posta adresi girin, örneğin billing@example.com."
+          }
+        }
+      }
+    },
+    "makeup_address_missing": {
+      "comment": "Beside the page's Save button, while the field for the email address is empty.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter an email address first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce bir e-posta adresi girin."
+          }
+        }
+      }
+    },
+    "makeup_address_taken": {
+      "comment": "Under the field. Only one Fonso can get the mail of an address. name: the other Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ already gets the mail for this address."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu adrese gelen e-postaları zaten %(name)@ alıyor."
+          }
+        }
+      }
+    },
+    "makeup_address_taken_by_someone": {
+      "comment": "Under the field, when the app doesn't know the other Fonso's name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Fonso on %(computer)@ already gets the mail for this address."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki başka bir Fonso bu adrese gelen e-postaları zaten alıyor."
+          }
+        }
+      }
+    },
+    "makeup_address_title": {
+      "comment": "Above the text field of the ability \"Mail to one address\": a Fonso gets the mail that arrives for this one address of the person.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Email address"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "E-posta adresi"
+          }
+        }
+      }
+    },
     "makeup_always": {
       "comment": "On the page about a tool that a Fonso must have. The tool list is what the AI model sees at all times. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -1821,6 +1947,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kilitli"
+          }
+        }
+      }
+    },
+    "makeup_mail_closed": {
+      "comment": "Under an ability that is on. Mail is Apple's app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail isn’t open on %(computer)@. New mail arrives once it is."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında Mail açık değil. Açıldığında yeni e-postalar gelir."
+          }
+        }
+      }
+    },
+    "makeup_mail_not_permitted": {
+      "comment": "Under an ability that is on. macOS asks the person whether Alfonso may control Mail, and they refused or were never asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso isn’t allowed to control Mail on %(computer)@. Allow it there in the system settings."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alfonso’nun %(computer)@ bilgisayarında Mail’i denetlemesine izin verilmedi. Orada sistem ayarlarından izin verin."
           }
         }
       }
@@ -5471,6 +5633,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz okunmadı"
+          }
+        }
+      }
+    },
+    "makeup_update_for_field": {
+      "comment": "In place of a field that a newer version of the app has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update Alfonso on this phone to change this."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu değiştirmek için bu telefondaki Alfonso’yu güncelleyin."
           }
         }
       }

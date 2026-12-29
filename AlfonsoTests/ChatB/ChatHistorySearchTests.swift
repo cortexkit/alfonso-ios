@@ -157,6 +157,23 @@ struct ChatHistorySearchTests {
         #expect(text.attribute(.font, at: 2, effectiveRange: nil) as? UIFont == PaperText.font(.body, category: .large, weight: .semibold))
     }
 
+    /// A stored part of the chat is damaged. The search goes on without it, and says so on every page.
+    @Test(arguments: [("hits", 1, false), ("no-hits", 0, false), ("page-1", 50, true), ("page-2", 1, false)])
+    func aSearchThatCanNotReachSomeMessagesSaysSo(name: String, hits: Int, hasMore: Bool) async throws {
+        let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1-pretag/\(name).json")
+        let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        let params = try #require((sample["request"] as? [String: Any])?["params"] as? [String: Any])
+        let chat = try #require((params["scope"] as? [String: Any])?["session"] as? [String: String])
+        let computer = RecordedSearch(answer: try JSONSerialization.data(withJSONObject: #require(sample["response"])))
+        let search = ChatHistorySearch(client: computer, runner: try #require(chat["runner"]), harness: try #require(chat["harness"]),
+                                       session: try #require(chat["session"]), availability: ChatSearchAvailability())
+        await search.search(try #require(params["query"] as? String))
+        #expect(search.state == .ready && search.hits.count == hits && (search.nextCursor != nil) == hasMore)
+        #expect(search.gap?.isEmpty == false)
+        await search.search("")
+        #expect(search.gap == nil)
+    }
+
 @Test func pagingCarriesOpaqueCursorAndDeduplicatesByMessageID() async throws {
         let client = MagicContextFakeClient()
         var page = try ChatSearchSamples.object("mc-app-read-samples-v2/context.search/hits.json")["response"] as! [String: Any]

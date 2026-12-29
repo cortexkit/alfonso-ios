@@ -200,6 +200,30 @@ struct AgentQuietUITests {
         }
     }
 
+    /// The page and the dock of a Fonso whose last reply ended in an error, beside one that finished.
+    @Test func aFonsoThatAnErrorStoppedSaysSoInRed() async throws {
+        let host = try RenderHost()
+        defer { host.close() }
+        let story = try await Story.make()
+        var row = try story.source("ALE", layers: []).row
+        row.lastTurnFailure = try JSONDecoder().decode(AgentTurnFailure.self, from: Data(#"{"at_ms":1}"#.utf8))
+        let source = try story.source("ALE", layers: [])
+        source.update(row: row, needsYou: nil, creature: source.creature, tint: source.tint)
+        await source.board?.refresh()
+        let page = AgentBoardPageController(source: source, openAsk: { _ in }, openConsent: { _ in })
+        let provider = QuietPageProvider(board: page)
+        for style in [UIUserInterfaceStyle.light, .dark] {
+            host.window.overrideUserInterfaceStyle = style
+            host.show(story.home(provider: provider, current: row))
+            try #require(await WatchTestSupport.eventually {
+                host.window.layoutIfNeeded()
+                return labels(in: page.view).contains("Stopped by an error") && page.preparationSettled
+            })
+            try host.write("08-stopped-by-an-error-\(style == .dark ? "dark" : "light")")
+        }
+        withExtendedLifetime(provider) {}
+    }
+
     private func visibleButton(_ name: String, in view: UIView, host: RenderHost) async throws -> UIButton {
         try #require(await WatchTestSupport.eventually {
             host.window.layoutIfNeeded()
@@ -352,7 +376,8 @@ struct AgentQuietUITests {
         home.loadViewIfNeeded()
         home.setFleet(rows(keeping: current).map { row in
             DockItem(agentID: row.id, displayName: row.displayName ?? row.id, avatar: pictures[row.id],
-                     waitingCount: row.id == "CORAL" ? 2 : 0, isBlocking: false, quietMark: QuietMark(row.quiet))
+                     waitingCount: row.id == "CORAL" ? 2 : 0, isBlocking: false,
+                     quietMark: QuietMark(row.quiet), chatStartLine: row.saysStoppedByError ? "Stopped by an error" : nil)
         }, focusedID: current.id, mainAgentID: "ALE")
         home.setAttention(count: 0, showsBell: false)
         return home

@@ -343,6 +343,13 @@ samplePins:
     tagObject: e0b888360d5ba5e6b4d61142d4e96fcd3634827a
     directory: crates/cerebellum/tests/vectors/ability-access-v1
     fixtures: ability-access-v1
+  mail-address-v1:
+    repository: cerebellum
+    commit: 3ef827647dc099047b24cd609b1b8f6f8d9ee3eb
+    tag: v0.3.0
+    tagObject: 3ef827647dc099047b24cd609b1b8f6f8d9ee3eb
+    directory: crates/cerebellum/tests/vectors/mail-address-v1
+    fixtures: mail-address-v1
   ask-keep-for-later-v1:
     repository: prefrontal-archive
     commit: cf4c7f838f92cb9d81ecf4c570e6de4049e489f7
@@ -567,6 +574,12 @@ samplePins:
     tagObject: 2a0de5e2aab56dbd99786d6c8c99959621eea677
     directory: crates/occipital-app-reader/test-vectors/chat-list-key-refused-v1
     fixtures: chat-list-key-refused-v1
+  chat-list-changed-by-v1:
+    repository: occipital
+    commit: 81e965d3de41157ce5d45a8b5f3afb91fde91771
+    tagObject: 81e965d3de41157ce5d45a8b5f3afb91fde91771
+    directory: crates/occipital-app-reader/test-vectors/chat-list-changed-by-v1
+    fixtures: chat-list-changed-by-v1
   chat-list-account-wait-v1:
     repository: occipital
     commit: 5423d9a083d28fd8b63fdeadb2695ab8f3bbd3a0

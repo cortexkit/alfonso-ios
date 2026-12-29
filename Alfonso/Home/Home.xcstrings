@@ -10811,6 +10811,24 @@
         }
       }
     },
+    "standing_stopped_by_error": {
+      "comment": "A Fonso's state, on its page and spoken in the row of Fonsos. Its last reply ended with an error, and the person hasn't opened its chat since. The chat says why.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stopped by an error"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir hata nedeniyle durdu"
+          }
+        }
+      }
+    },
     "standing_unknown": {
       "comment": "State of a Fonso, below its name. A Fonso is one of the person’s AI partners. Nobody knows on which computer it is.",
       "extractionState": "manual",

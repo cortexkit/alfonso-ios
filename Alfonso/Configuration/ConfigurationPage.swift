@@ -16,6 +16,8 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
     let abilityGroup = V.stack([], gap: 7)
     let abilityCard = V.card([])
     var abilityPickLists: [String: ConfigurationAbilityPickList] = [:]
+    var abilityFields: [String: ConfigurationAddressField] = [:]
+    private var tabAreaHeight: CGFloat = 0
     /// One scroll view per tab, so each keeps its own position while the person moves between tabs.
     private var tabPages: [ConfigurationTab: (scroll: UIScrollView, body: UIStackView)] = [:]
     /// Tabs whose content was drawn before the last change and is redrawn when next shown.
@@ -104,7 +106,7 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         let safe = view.safeAreaLayoutGuide
         NSLayoutConstraint.activate([
             layout.topAnchor.constraint(equalTo: safe.topAnchor), layout.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
-            layout.trailingAnchor.constraint(equalTo: safe.trailingAnchor), layout.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
+            layout.trailingAnchor.constraint(equalTo: safe.trailingAnchor), layout.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
         ])
         model.onChange = { [weak self] in
             self?.redraw()
@@ -117,6 +119,17 @@ final class ConfigurationPage: UIViewController, GuardedPageDismissal {
         center.addObserver(self, selector: #selector(sceneWillDeactivate(_:)), name: UIScene.willDeactivateNotification, object: nil)
         observeFlows()
         redraw()
+    }
+
+    /// The keyboard takes a part of the list. The field that brought it stays in sight.
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        guard tabArea.bounds.height != tabAreaHeight else { return }
+        tabAreaHeight = tabArea.bounds.height
+        guard let field = abilityFields.values.first(where: { $0.field.isEditing }), let scroll = tabPages[selectedTab]?.scroll,
+              field.isDescendant(of: scroll) else { return }
+        scroll.layoutIfNeeded()
+        scroll.scrollRectToVisible(field.convert(field.bounds, to: scroll), animated: false)
     }
 
     override func viewWillAppear(_ animated: Bool) {

@@ -315,6 +315,65 @@ private actor StatusComputer: ManagementClient {
         }
     }
 
+    /// The mark is this phone's own: its chat was opened here, or it wasn't.
+    @Test func aFailedReplyStandsOnTheFonsosLineUntilItsChatIsOpened() async throws {
+        let computer = StatusComputer(), watch = ScriptedWatch(), settings = MemorySettings()
+        await computer.queue(watch, .fleetStatusWatch)
+        let coordinator = HomeShellLiveCoordinator(client: computer, routeRegistry: SessionRouteRegistry(), fleetCache: nil,
+                                                   failedTurnsSeen: FailedTurnsSeen(defaults: settings))
+        let home = HomeViewController(pageProvider: coordinator)
+        home.loadViewIfNeeded()
+        home.view.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
+        home.view.layoutIfNeeded()
+        coordinator.attach(to: home)
+        try #require(await coordinator.pollOnce())
+        coordinator.setSceneState(.foregroundInactive)
+        defer { coordinator.setSceneState(.background) }
+        try #require(await WatchTestSupport.eventually { await computer.cursors.count == 1 })
+
+        let id = "agent_fdc3c6eb4b068f4f", stopped = "Stopped by an error"
+        var sent = 0
+        func send(_ members: [String: Any], kind: String = "changes") {
+            sent += 1
+            watch.send(WatchTestSupport.notice(["kind": kind, "cursor": "failed:\(sent)", "final": true,
+                                                "agents": [members.merging(["agentId": id]) { $1 }]]))
+        }
+        func failed(at ms: Int) -> [String: Any] {
+            ["last_turn_failed": ["at_ms": ms, "code": "model_error", "in_a_row": 1, "message": "Fixture error"]]
+        }
+        send(["residence": ["harness": "opencode", "session": "chat", "state": "active"]].merging(failed(at: 1_000)) { $1 },
+             kind: "resync")
+        let board = try #require(coordinator.boardController(for: id) as? AgentBoardPageController)
+        func line() -> String { board.source.stateLine(now: .now).text }
+        func dockLabel() -> String? {
+            home.dock.subviews.flatMap(\.subviews).first { $0.isAccessibilityElement }?.accessibilityLabel
+        }
+        try #require(await WatchTestSupport.eventually { line() == stopped && dockLabel() == "Ada, \(stopped)" })
+
+        let chat = try #require(coordinator.chatController(for: id) as? AlfonChatViewController)
+        #expect(line() == stopped, "a chat that was only made isn't open")
+        chat.showPage(true)
+        try #require(await WatchTestSupport.eventually { line() == "Idle" && dockLabel() == "Ada" })
+        chat.showPage(false)
+
+        // The next reply failed as well, and the one after it didn't.
+        send(failed(at: 2_000))
+        try #require(await WatchTestSupport.eventually { line() == stopped })
+        send(["activity": "busy"])
+        try #require(await WatchTestSupport.eventually { line() == "Working" })
+        send(["activity": "idle", "last_turn_failed": NSNull()])
+        try #require(await WatchTestSupport.eventually { line() == "Idle" })
+
+        // One in the chat that is open is seen at once, also after a restart.
+        chat.showPage(true)
+        send(failed(at: 3_000))
+        try #require(await WatchTestSupport.eventually {
+            FailedTurnsSeen(defaults: settings).hasSeen(AgentTurnFailure(atMs: 3_000), of: id)
+        })
+        #expect(line() == "Idle")
+        #expect(!FailedTurnsSeen(defaults: settings).hasSeen(AgentTurnFailure(atMs: 3_001), of: id))
+    }
+
     @Test func anUnavailableStatusReadKeepsWarmRowsMarkedStale() async throws {
         let computer = StatusComputer()
         let store = AgentFleetStore(client: computer)

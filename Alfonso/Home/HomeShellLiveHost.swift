@@ -127,7 +127,8 @@ final class HomeShellLiveController {
             filterStore: FleetFilterStore(defaults: AppStores.current.settings),
             shareTargets: environment.computerClients.isEmpty ? nil : .shared,
             sleep: sleep,
-            activity: activity)
+            activity: activity,
+            failedTurnsSeen: AppStores.current.failedTurnsSeen)
         coordinator.updateComputerDisplayNames(environment.computerDisplayNames)
         computerNameUpdates = Task { [weak coordinator, environment] in
             let changes = Observations { @MainActor in environment.computerDisplayNames }
@@ -569,7 +570,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         activity: UserActivityMonitor? = nil,
         boardNoticeGap: Duration = .seconds(HomeShellLiveCoordinator.backgroundBoardCheckInterval),
         shownBoardNoticeGap: Duration = BoardDetailViewModel.pollInterval,
-        avatarRenderer: AvatarRenderer = .shared
+        avatarRenderer: AvatarRenderer = .shared,
+        failedTurnsSeen: FailedTurnsSeen? = nil
     ) {
         boardNoticeChecks = NoticeReadPacer(gap: boardNoticeGap)
         shownBoardNoticeReads = NoticeReadPacer(gap: shownBoardNoticeGap)
@@ -616,6 +618,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         self.retryAttentionWatches = retryAttentionWatches
         self.loader = AgentFleetAvatarLoader(clients: computers, genomeStore: .standard,
                                             fleetCache: fleetCache, now: now, readSleep: readSleep)
+        loader.failedTurnsSeen = failedTurnsSeen
         self.sleep = sleep
         self.activity = activity
         self.now = now
@@ -623,6 +626,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         MentionDisplay.openAgent = { [weak self] in self?.openAgentBoard($0) }
         loader.onChange = { [weak self] rows in
             guard let self else { return }
+            // An error in the chat that is open is seen already. Leaving it out calls this again with the new rows.
+            if let open = rows.first(where: { $0.agent.lastTurnFailure != nil && self.chatIsInFront(of: $0.id) }),
+               loader.sawChat(of: open.id) { return }
             self.noteOutboxFleetChats(rows)
             self.requestFleetAdoption(rows)
         }
@@ -2467,7 +2473,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     private func dockItemsWithChatStartLines(_ items: [DockItem], now: Date) -> [DockItem] {
         let lines = Dictionary(latestRows.compactMap { row -> (String, String)? in
-            guard row.agent.chatStartStatus != nil else { return nil }
+            guard row.agent.chatStartStatus != nil || row.agent.saysStoppedByError else { return nil }
             let state = AgentPagePresentation.stateLine(for: row.agent, now: now, reach: reach(for: row.id))
             return (row.id, state.text)
         }, uniquingKeysWith: { first, _ in first })
@@ -3198,7 +3204,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         let target = ConfigurationModel.Agent(id: agentID, name: name, persona: nil, computer: computer,
                                               elsewhere: computerID != nil && client.computerID != computerID,
                                               projectID: row.project?.id,
-                                              residenceEpoch: loader.confirmedResidenceEpoch(for: agentID, on: index))
+                                              residenceEpoch: loader.confirmedResidenceEpoch(for: agentID, on: index),
+                                              others: Dictionary(latestRows.compactMap { row in
+                                                  row.agent.displayName.map { (row.id, $0) }
+                                              }, uniquingKeysWith: { first, _ in first }))
         return (ConfigurationClient(management: client), target)
     }
 
@@ -3432,8 +3441,13 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 self.openChatApproval(approval, for: agentID, in: chat)
             }
             chat.setChatApprovals(approvalRows(for: agentID, in: chat))
+            chat.onShown = { [weak self] in self?.loader.sawChat(of: agentID) }
         }
         return built
+    }
+
+    private func chatIsInFront(of agentID: String) -> Bool {
+        (chatCache[agentID] as? AlfonChatViewController)?.isInFront == true
     }
 
     /// Only Home has both halves of the join: the card's serving computer and

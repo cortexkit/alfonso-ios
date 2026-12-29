@@ -200,7 +200,7 @@ struct RemovedPhoneForgetsTests {
         "alfonso.account.email", "alfonso.pairing.spent-codes", "attention.mutedComputers", "avatar.pageGreetings",
         "chat.thinking.receipt-latencies.v1", "chatLevels.agentDetails", "details.tabByAgent", "fed.app.session.id",
         "fed.computer.ended-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
-        "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fonso.move.unanswered-starts",
+        "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fleet.failedTurnsSeen", "fonso.move.unanswered-starts",
         "home.dock-filter", "pages.runFully", "presence.closedUntil",
         "quotas.savedResetOpenRequests", "quotas.savedResetOpenEffects", "rdv.token-renewal.state", "reviews.lastOpenedAtMs",
         // Only ever removed: what earlier builds wrote.

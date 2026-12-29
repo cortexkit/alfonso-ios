@@ -173,8 +173,10 @@ struct WorkTreeRenderTests {
             }
             #expect(await WatchTestSupport.eventually { chart(in: host.view).map { !$0.isHidden && $0.chartSize.width > 0 } == true })
             let scroll = try #require(chart(in: host.view), "the real graph did not load")
-            #expect(abs(scroll.zoomScale - ChartScrollView.openingZoom(chartWidth: scroll.chartSize.width,
-                                                                       screenWidth: scroll.bounds.width)) < 0.001)
+            // The chart takes its opening zoom with the layout after it has loaded.
+            #expect(await WatchTestSupport.eventually {
+                abs(scroll.zoomScale - ChartScrollView.openingZoom(chartWidth: scroll.chartSize.width, screenWidth: scroll.bounds.width)) < 0.001
+            })
             print("work tree render: default zoom \(scroll.zoomScale), chart \(scroll.chartSize), viewport \(scroll.bounds.size)")
         }
         let format = UIGraphicsImageRendererFormat()

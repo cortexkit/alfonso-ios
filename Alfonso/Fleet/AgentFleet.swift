@@ -138,6 +138,15 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
     }
 }
 
+/// The last reply of a Fonso's chat ended in an error. The computer drops it
+/// with the next reply that ends well. Why it failed, in the provider's words,
+/// is only for the chat, so it isn't read here.
+struct AgentTurnFailure: Codable, Equatable, Sendable {
+    let atMs: Int64
+
+    private enum CodingKeys: String, CodingKey { case atMs = "at_ms" }
+}
+
 /// Rows follow Entorhinal's identity order, with prefrontal's residence merged in by
 /// agentId. residenceIsKnown is tracked separately from the nullable residence:
 /// no prefrontal row means unknown to prefrontal, while a prefrontal row with null residence means
@@ -159,6 +168,8 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
     let residenceIsKnown: Bool
     let releasedHere: AgentFleetRelease?
     let chatStartStatus: AgentChatStartStatus?
+    /// Nil also once the person has opened the chat (`FailedTurnsSeen`).
+    var lastTurnFailure: AgentTurnFailure?
     let harnessMove: HarnessMoveSummary?
     let board: AgentFleetBoard?
     /// Nil means the count could not be computed; zero means it was computed empty.
@@ -180,6 +191,8 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
 
     var id: String { agentId }
     var isMoving: Bool { harnessMove != nil || computerMove != nil }
+    /// A Fonso that is working again says that instead.
+    var saysStoppedByError: Bool { lastTurnFailure != nil && state == .running && activity != "busy" }
     var projectInformation: ProjectInformation? { project?.information }
 
     enum State: String { case running, notRunning = "not_running", unknown }
@@ -207,6 +220,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         residenceIsKnown = core != nil
         releasedHere = core?.releasedHere
         chatStartStatus = core?.chatStartStatus
+        lastTurnFailure = core?.lastTurnFailure
         harnessMove = core?.harnessMove
         board = core?.board
         pendingAskCount = core?.pendingAskCount
@@ -232,6 +246,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         case residence
         case releasedHere
         case chatStartStatus = "status"
+        case lastTurnFailure = "last_turn_failed"
         case harnessMove = "switch"
         case quietLayers = "dnd_layers"
         case board
@@ -264,6 +279,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         residenceIsKnown = container.contains(.residence)
         releasedHere = Self.lenient(AgentFleetRelease.self, .releasedHere, in: container)
         chatStartStatus = Self.lenient(AgentChatStartStatus.self, .chatStartStatus, in: container)
+        lastTurnFailure = Self.lenient(AgentTurnFailure.self, .lastTurnFailure, in: container)
         harnessMove = Self.lenient(HarnessMoveSummary.self, .harnessMove, in: container)
         board = Self.lenient(AgentFleetBoard.self, .board, in: container)
         pendingAskCount = Self.lenient(Int.self, .pendingAskCount, in: container)
@@ -293,6 +309,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         if residenceIsKnown { try container.encode(residence, forKey: .residence) }
         try container.encodeIfPresent(releasedHere, forKey: .releasedHere)
         try container.encodeIfPresent(chatStartStatus, forKey: .chatStartStatus)
+        try container.encodeIfPresent(lastTurnFailure, forKey: .lastTurnFailure)
         try container.encodeIfPresent(harnessMove, forKey: .harnessMove)
         try container.encodeIfPresent(board, forKey: .board)
         try container.encodeIfPresent(pendingAskCount, forKey: .pendingAskCount)

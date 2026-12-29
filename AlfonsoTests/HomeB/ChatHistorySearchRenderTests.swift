@@ -54,6 +54,16 @@ struct ChatHistorySearchRenderTests {
         emptyClient.script(.contextSearch, [.reply(try ChatSearchSamples.reply("context.search/no-hits.json"))])
         let empty = ChatHistorySearch(client: emptyClient, runner: "pi", harness: "pi", session: "s", availability: ChatSearchAvailability())
         await empty.search("unmatched")
+        var gaps: [ChatHistorySearch] = []
+        for (name, session) in [("hits", "s-hits"), ("no-hits", "s-hits")] {
+            let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1-pretag/\(name).json")
+            let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+            let lost = MagicContextFakeClient()
+            lost.script(.contextSearch, [.reply(try JSONSerialization.data(withJSONObject: #require(sample["response"])))])
+            let search = ChatHistorySearch(client: lost, runner: "thalamus-harness", harness: "opencode2", session: session, availability: ChatSearchAvailability())
+            await search.search("lantern")
+            gaps.append(search)
+        }
 
         for style in [UIUserInterfaceStyle.light, .dark] {
             let suffix = style == .dark ? "dark" : "light"
@@ -72,6 +82,10 @@ struct ChatHistorySearchRenderTests {
                            name: "results-\(suffix)", style: style)
             try await draw(ChatHistorySearchScreen(search: empty, agentName: "Alfonso", openNewest: {}, initialQuery: "unmatched"),
                            name: "no-results-\(suffix)", style: style)
+            for (search, name) in zip(gaps, ["results-gap", "no-results-gap"]) {
+                try await draw(ChatHistorySearchScreen(search: search, agentName: "Alfonso", openNewest: {}, initialQuery: "lantern"),
+                               name: "\(name)-\(suffix)", style: style)
+            }
         }
         pages.chat.searchAvailability.hideUnmanaged()
         #expect(home.searchButton.isHidden)

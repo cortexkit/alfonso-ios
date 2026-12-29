@@ -22,6 +22,7 @@ struct AgentFleetCoreRow: Codable, Sendable {
     let residence: AgentFleetResidence?
     let releasedHere: AgentFleetRelease?
     let chatStartStatus: AgentChatStartStatus?
+    let lastTurnFailure: AgentTurnFailure?
     let harnessMove: HarnessMoveSummary?
     var board: AgentFleetBoard?
     var pendingAskCount: Int?
@@ -61,6 +62,7 @@ struct AgentFleetCoreRow: Codable, Sendable {
         case plan
         case releasedHere
         case chatStartStatus = "status"
+        case lastTurnFailure = "last_turn_failed"
         case harnessMove = "switch"
         case quietLayers = "dnd_layers"
     }
@@ -78,6 +80,7 @@ struct AgentFleetCoreRow: Codable, Sendable {
         releasedHere = try? c.decodeIfPresent(AgentFleetRelease.self, forKey: .releasedHere)
         // A start status this build can't show must not hide the rest of the row.
         chatStartStatus = try? c.decodeIfPresent(AgentChatStartStatus.self, forKey: .chatStartStatus)
+        lastTurnFailure = try? c.decodeIfPresent(AgentTurnFailure.self, forKey: .lastTurnFailure)
         harnessMove = try c.decodeIfPresent(HarnessMoveSummary.self, forKey: .harnessMove)
         board = try c.decodeIfPresent(AgentFleetBoard.self, forKey: .board)
         pendingAskCount = try c.decodeIfPresent(Int.self, forKey: .pendingAskCount)

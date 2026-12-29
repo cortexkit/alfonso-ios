@@ -97,7 +97,7 @@ struct QuotaUnmeteredPresentationTests {
         let headline = try #require(QuotasPresentation.headline(group))
         #expect(headline.name == "Gemini Models weekly")
         #expect(headline.accounts == 1, "the unmetered account counted toward the headline")
-        #expect(abs(headline.leftFraction - 0.58) < 1e-9)
+        #expect(abs(headline.usedFraction - 0.42) < 1e-9)
         #expect(QuotasPresentation.unmeteredHeadline(group) == nil, "a provider with a limit read as unmetered")
         #expect(QuotasPresentation.tone(of: group.entries[0]) == .unknown, "an unmetered account had a tone")
         #expect(QuotasPresentation.tone(of: group.entries[1]) == .plenty)
@@ -166,8 +166,8 @@ struct QuotaUnmeteredRowTests {
     @Test func theGlanceTilesNeverReadCreditForUnmeteredProviders() async throws {
         let mixed = try await UnmeteredSamples.reading("usage-get-unmetered.json")
         let mixedTile = try tile(QuotasPresentation.groups(mixed.entries))
-        #expect(mixedTile.accessibilityLabel == "Antigravity, 58 percent, “Gemini Models weekly” left")
-        #expect(texts(in: mixedTile).contains("58%"))
+        #expect(mixedTile.accessibilityLabel == "Antigravity, 42 percent, “Gemini Models weekly” used")
+        #expect(texts(in: mixedTile).contains("42%"))
 
         let unmetered = try tile(QuotasPresentation.groups(mixed.entries.filter(\.windows.isEmpty)))
         #expect(unmetered.accessibilityLabel == "Antigravity, quota unknown")

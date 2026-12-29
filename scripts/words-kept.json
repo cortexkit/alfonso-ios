@@ -9758,6 +9758,11 @@
       "file": "Alfonso/Enrollment/JoiningEnrollmentCalls.swift",
       "literal": "\"collect refused: \\(error.code.rawValue, privacy: .public)\"",
       "reason": "Written to the log."
+    },
+    {
+      "file": "Alfonso/Chat/ChangedByLineView.swift",
+      "literal": "\"not from a nib\"",
+      "reason": "Log or key, never displayed."
     }
   ],
   "composed": [

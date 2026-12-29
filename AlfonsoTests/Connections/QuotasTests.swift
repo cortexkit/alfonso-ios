@@ -170,12 +170,18 @@ struct QuotasPresentationTests {
         #expect(QuotasPresentation.windowName(Self.window("primary", 0, minutes: 10_080)) == "Week")
         #expect(QuotasPresentation.windowName(Self.window("primary", 0, minutes: 43_200)) == "30 days")
         #expect(QuotasPresentation.windowName(Self.window("primary", 0)) == "Limit")
-        // "5 hours left" would read as the time that is left.
-        let left = [Self.window("primary", 0, minutes: 300, kind: "five_hour"), Self.window("primary", 0, minutes: 10_080), Self.window("primary", 0, minutes: 1_440),
+        // "5 hours used" would read as a time.
+        let limits = [Self.window("primary", 0, minutes: 300, kind: "five_hour"), Self.window("primary", 0, minutes: 10_080), Self.window("primary", 0, minutes: 1_440),
                     Self.window("primary", 0, kind: "monthly"), Self.window("primary", 0, minutes: 4_320), Self.window("primary", 0, minutes: 90),
                     Self.window("extra:F", 0, title: "7 Day (Fable)"), Self.window("primary", 0)]
-        #expect(left.map(QuotasPresentation.leftName) == ["5-hour limit left", "Weekly limit left", "Daily limit left", "Monthly limit left", "3-day limit left",
-                                                         "90-minute limit left", "“7 Day (Fable)” left", "Limit left"])
+        #expect(limits.map(QuotasPresentation.usedName) == ["5-hour limit used", "Weekly limit used", "Daily limit used", "Monthly limit used", "3-day limit used",
+                                                         "90-minute limit used", "“7 Day (Fable)” used", "Limit used"])
+    }
+
+    /// Nothing used, or everything, is said only when it's so.
+    @Test(arguments: [(0.0, "0"), (0.004, "<0.1"), (0.8, "0.8"), (2.95, ">2.9"), (2.996, ">2.9"), (3, "3")])
+    func aFigureShortOfAnEndDoesNotReadAsThatEnd(used: Double, says: String) {
+        #expect(QuotasPresentation.Pooled(name: "Week", usedName: "Weekly limit used", accounts: 3, used: used, segments: []).usedFigure() == says)
     }
 
     /// `ck quota` sums each limit over the accounts that report it, capping

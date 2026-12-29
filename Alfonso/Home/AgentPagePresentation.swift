@@ -168,6 +168,7 @@ enum AgentPagePresentation {
         case .running:
             break
         }
+        if row.saysStoppedByError { return StateLine(text: String(localized: .Home.standingStoppedByError), tone: .fault) }
         switch row.activity {
         case "busy":
             return StateLine(text: String(localized: .Home.standingWorking), tone: .working)

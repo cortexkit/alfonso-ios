@@ -208,6 +208,9 @@ struct AgentTranscriptMessage: Identifiable, Equatable, Sendable {
     var handOff = false
     /// Drawn pale: the unfinished end of a reply that the person stopped.
     var isStopped = false
+    /// The ids of the modules that changed this message of the person's, in the
+    /// order in which they did.
+    var changedBy: [String] = []
     var wakeResolution: SessionWakeResolution? = nil
     var wakeRoomTitles: [String: String] = [:]
     var noticeMeasurement: ToolRowMeasurement? = nil

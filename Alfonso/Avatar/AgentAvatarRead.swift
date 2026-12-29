@@ -221,6 +221,8 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
     private var presentedHolders: [String: Int] = [:]
     var onChange: (@MainActor ([AgentFleetAvatarRow]) -> Void)?
     var onStatusChange: (@MainActor () -> Void)?
+    /// Leaves the failures out of the rows that the person has seen.
+    var failedTurnsSeen: FailedTurnsSeen?
     var computerStates: [Int: ComputerReadState] { fleet.computerStates }
     func confirmedResidenceEpoch(for agentID: String, on computer: Int) -> Int64? {
         fleet.confirmedResidenceEpoch(for: agentID, on: computer)
@@ -317,6 +319,18 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
         return layers
     }
 
+    /// The person has this Fonso's chat in front of them, where the error
+    /// stands. Whether that changed the rows, which are published then.
+    @discardableResult
+    func sawChat(of agentID: String) -> Bool {
+        guard let failedTurnsSeen, let index = agents.firstIndex(where: { $0.id == agentID }),
+              let failure = agents[index].lastTurnFailure else { return false }
+        failedTurnsSeen.see(failure, of: agentID)
+        agents[index].lastTurnFailure = nil
+        publishIfChanged()
+        return true
+    }
+
     /// Keeps the agent directory's watches open while the calling task runs
     /// (see `AgentFleetStore.runWatches()`).
     func runWatches() async { await fleet.runWatches() }
@@ -327,7 +341,11 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
     private func adopt(_ snapshot: AgentFleetSnapshot, readAvatars: Bool = true) {
         staleSources = snapshot.staleSources
         holders = snapshot.holders
-        agents = snapshot.rows
+        agents = snapshot.rows.map { row in
+            var row = row
+            if let failure = row.lastTurnFailure, failedTurnsSeen?.hasSeen(failure, of: row.id) == true { row.lastTurnFailure = nil }
+            return row
+        }
         identitySources = snapshot.identitySources
         if !recheckedDescriptors.isEmpty {
             recheckedDescriptors = agents.reduce(into: [:]) { kept, row in

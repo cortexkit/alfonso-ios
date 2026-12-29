@@ -25,7 +25,7 @@ enum QuotaGlanceStrip {
             if let unmetered = QuotasPresentation.unmeteredHeadline(group) { return "\(name), \(unmetered.lowercased())" }
             return String(localized: .Quotas.quotaTileCredit(provider: name))
         }
-        return String(localized: .Quotas.quotaTileLeft(provider: name, percent: Int((headline.leftFraction * 100).rounded()), limit: headline.leftName))
+        return String(localized: .Quotas.quotaTileUsed(provider: name, percent: Int((headline.usedFraction * 100).rounded()), limit: headline.usedName))
     }
 
     private static func tile(_ group: QuotasPresentation.ProviderGroup) -> MenuBox {
@@ -35,7 +35,7 @@ enum QuotaGlanceStrip {
         // the page shows when no quota readings are shared stands in for one.
         let emptySymbol = unmetered == nil ? "creditcard" : "gauge.with.dots.needle.33percent"
         let amount = headline.map {
-            MenuBox.text(SentenceValues().percent($0.leftFraction * 100),
+            MenuBox.text(SentenceValues().percent($0.usedFraction * 100),
                          PaperText.font(15, weight: .semibold, design: .rounded, monoDigits: true),
                          $0.tone == .plenty ? PaperPalette.ink : $0.tone.text, width: 54, lines: 1)
         } ?? .icon(emptySymbol, size: 15, weight: .medium, color: PaperPalette.inkSoft)
@@ -48,7 +48,7 @@ enum QuotaGlanceStrip {
             return view
         }
         let name = fittedText(QuotasPresentation.providerName(group.provider), size: 13, weight: .semibold, color: PaperPalette.ink)
-        let detail = fittedText(headline.map { $0.leftName } ?? unmetered ?? String(localized: .Quotas.quotaCredit), size: 11, weight: .medium, color: PaperPalette.inkFaint)
+        let detail = fittedText(headline.map { $0.usedName } ?? unmetered ?? String(localized: .Quotas.quotaCredit), size: 11, weight: .medium, color: PaperPalette.inkFaint)
         return MenuBox.column([ring, .column([name, detail], gap: 2, centered: true, width: 108)],
             gap: 10, centered: true, width: 108).inset(top: 14, bottom: 14).card(.warm(radius: 18))
     }
@@ -91,12 +91,14 @@ private final class QuotaRing: UIView {
                                 endAngle: .pi * 3 / 2, clockwise: true).cgPath
         track.path = path
         arc.path = path
-        arc.strokeEnd = headline.map { $0.left == 0 ? 1 : $0.leftFraction } ?? 0
+        // A stroke of length zero with round caps would still draw a dot.
+        arc.isHidden = (headline?.usedFraction ?? 0) <= 0
+        arc.strokeEnd = headline?.usedFraction ?? 0
     }
 
     private func updateColors() {
         track.strokeColor = PaperPalette.ink.withAlphaComponent(0.07).resolvedColor(with: traitCollection).cgColor
-        let tone = headline.map { $0.tone.fill.withAlphaComponent($0.left == 0 ? 0.35 : 1) } ?? .clear
+        let tone = headline?.tone.fill ?? .clear
         arc.strokeColor = tone.resolvedColor(with: traitCollection).cgColor
     }
 }
@@ -133,7 +135,7 @@ enum QuotaProviderCard {
 
     private static func pooledRow(_ pooled: QuotasPresentation.Pooled, width: CGFloat) -> MenuBox {
         let font = MenuFurnitureLayout.rounded(13, .semibold)
-        let amount = String(localized: .Quotas.quotaOfLeft(left: SentenceValues().number(pooled.left, decimals: 0...1), accounts: pooled.accounts))
+        let amount = String(localized: .Quotas.quotaOfUsed(used: pooled.usedFigure(), accounts: pooled.accounts))
         let left = MenuBox.text(pooled.name, font, PaperPalette.inkSoft, width: width, lines: 1)
         let right = MenuBox.text(amount, MenuFurnitureLayout.meta, pooled.tone == .plenty ? PaperPalette.inkSoft : pooled.tone.text,
                                  width: width, lines: 1)

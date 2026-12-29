@@ -14,6 +14,8 @@ final class ConfigurationModel {
         var projectID: String? = nil
         var chat: ChatReference? = nil
         var residenceEpoch: Int64? = nil
+        /// The names of the other Fonsos by their id, for a refusal that is about one of them.
+        var others: [String: String] = [:]
     }
 
     struct TargetBinding {
@@ -110,6 +112,8 @@ final class ConfigurationModel {
     private var pickNotes: [String: (section: String, words: String)] = [:]
     var pluginErrors: [String: String] = [:]
     private(set) var abilityErrors: [String: String] = [:]
+    /// The abilities whose last save was refused for what the person had typed.
+    private var refusedTexts = Set<String>()
     private(set) var recheckingAbility: String?
     private var abilityMutationVersion = 0
     private var startingAbility: String?
@@ -583,6 +587,7 @@ final class ConfigurationModel {
                 if turningOn { draft.abilities[id] = edit.change }
             } catch {
                 guard let self, targetIsCurrent() else { return }
+                refusedTexts.remove(id)
                 abilityErrors[id] = ConfigurationWords.abilityRefusal(error, title: item.title, computer: agent.computer,
                     on: turningOn, noun: nil, currentAbility: currentAbility(id, version: item.version))
             }
@@ -599,6 +604,21 @@ final class ConfigurationModel {
         guard ability.unavailable == nil else { return }
         let after = edit.pick(option, in: section.key)
         pickNotes = after.flatMap { ConfigurationWords.pickNote($0, section: section) }.map { [id: (section.key, $0)] } ?? [:]
+        take(edit, of: ability)
+    }
+
+    func enter(_ text: String, section: Wire.Choices.Section, ability id: String) {
+        guard takesEdits, !unreachable, abilityAvailable, var edit = abilityEdits[id],
+              let ability = abilities?.first(where: { $0.ability == id }), ability.unavailable == nil else { return }
+        let before = edit.picks
+        edit.enter(text, in: section.key)
+        guard edit.picks != before else { return }
+        pickNotes = [:]
+        take(edit, of: ability)
+    }
+
+    private func take(_ edit: ConfigurationAbilityEdit, of ability: Wire.Ability) {
+        let id = ability.ability
         abilityEdits[id] = edit
         let saved = savedPicks[id] ?? edit.choices.picks ?? [:]
         let original = ConfigurationAbilityEdit(choices: edit.choices, picks: saved).change
@@ -607,6 +627,9 @@ final class ConfigurationModel {
         status = nil
         onChange?()
     }
+
+    /// The problem with what the person has typed for an ability. It stands at the field, not in the ability's row.
+    func textProblem(_ ability: String) -> String? { refusedTexts.contains(ability) ? abilityErrors[ability] : nil }
 
     func pickNote(_ ability: String, section: String) -> String? {
         pickNotes[ability].flatMap { $0.section == section ? $0.words : nil }
@@ -1302,12 +1325,19 @@ final class ConfigurationModel {
             let latest = try? await client.choices(id, agentID: agent.id)
             guard targetIsCurrent() else { return }
             if let latest {
-                let edit = ConfigurationAbilityEdit(choices: latest, picks: [:])
+                let edit = ConfigurationAbilityEdit(choices: latest, picks: change.on ? abilityEdits[id]?.typed ?? [:] : [:])
                 abilityEdits[id] = edit
                 draft.abilities[id] = change.on ? edit.change : .turnOff
                 if change.on { expandedAbility = id }
             }
         }
+        if let problem = ConfigurationWords.addressRefusal(error, computer: agent.computer, others: agent.others) {
+            refusedTexts.insert(id)
+            abilityErrors[id] = problem
+            if change.on { expandedAbility = id }
+            return
+        }
+        refusedTexts.remove(id)
         let noun = abilityEdits[id]?.choices.sections.first?.item_noun
         abilityErrors[id] = ConfigurationWords.abilityRefusal(error, title: row?.title ?? String(localized: .Configuration.makeupUnnamedAbility), computer: agent.computer,
             on: change.on, noun: noun, currentAbility: currentAbility(id, version: row?.version))

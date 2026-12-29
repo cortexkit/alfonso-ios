@@ -60,6 +60,7 @@ final class ChatSearchResults: ChatSidePage {
         let state: ChatHistorySearch.State
         let hits: [ChatSearchHit]
         let hasMore: Bool
+        let gap: String?
     }
 
     private let search: ChatHistorySearch
@@ -133,7 +134,7 @@ final class ChatSearchResults: ChatSidePage {
 
     func refresh() {
         let next = withObservationTracking {
-            Content(state: search.state, hits: search.hits, hasMore: search.nextCursor != nil)
+            Content(state: search.state, hits: search.hits, hasMore: search.nextCursor != nil, gap: search.gap)
         } onChange: { [weak self] in Task { @MainActor in self?.refresh() } }
         guard content != next else { return }
         let becameUnavailable = content != nil && next.state == .unavailable
@@ -149,7 +150,8 @@ final class ChatSearchResults: ChatSidePage {
         var rows: [ChatSideRow] = []
         switch content.state {
         case .ready where content.hits.isEmpty:
-            rows.append(ChatSearchRows.notice(String(localized: .Chat.searchNothing), width: inside, category: category))
+            let words = [String(localized: .Chat.searchNothing), content.gap].compactMap(\.self).joined(separator: "\n\n")
+            rows.append(ChatSearchRows.notice(words, width: inside, category: category))
         case .idle:
             rows.append(ChatSearchRows.notice(String(localized: .Chat.searchEmpty), width: inside, category: category))
         case .loading:
@@ -175,9 +177,12 @@ final class ChatSearchResults: ChatSidePage {
                 card.content.addSubview(retry)
                 return ChatSearchRows.inset(card, width: inside, height: height)
             })
-        case .ready where content.hasMore:
+        case .ready:
+            // Below everything that was found.
+            if let gap = content.gap, !content.hasMore { rows.append(ChatSearchRows.notice(gap, width: inside, category: category)) }
+            guard content.hasMore else { break }
             rows.append(ChatSearchRows.actionRow(String(localized: .Chat.searchMore), width: inside, category: category) { [search] in Task { await search.more() } })
-        default:
+        case .unavailable:
             break
         }
         let scale = ChatSideText.displayScale
