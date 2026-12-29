@@ -70,6 +70,12 @@ package final class AppearancePreference {
         windowObserver = WindowObserver(token: token)
     }
 
+    package func stopFollowingWindows() {
+        windowObserver = nil
+        currentWindows = nil
+        windows.removeAllObjects()
+    }
+
     private func trackNewWindow(_ window: UIWindow) {
         // System leaves UIKit's style alone on windows that already supply their own traits.
         if selection != .system || window.overrideUserInterfaceStyle == .unspecified { track(window) }

@@ -447,7 +447,7 @@ struct AgentFleetJoinCache: Sendable {
     var computerStates: [Int: ComputerReadState] { reads.states.filter { clients.indices.contains($0.key) } }
     var unreachable: Set<Int> {
         Set(clients.indices.filter { index in
-            let evidence = (clients[index] as? FedManagementClient)?.reachabilitySnapshot
+            let evidence = (clients[index] as? any PairedComputerClient)?.reachabilitySnapshot
             // A failed fleet request can make its data stale without proving the
             // computer is unreachable, especially while a separate session is ready.
             return evidence?.state != .ready && reads.isUnreachable(index, after: evidence?.lastAnswer)

@@ -580,7 +580,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
     ///
     /// Workspaces are planned and have no screen yet, so they have no row: a
     /// row that answers a tap with nothing reads as a broken app.
-    enum Destination: Hashable {
+    enum Destination: Hashable, CaseIterable {
         /// The agents, each with its board and chat.
         case alfonsos
         case rooms
@@ -602,7 +602,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
             case .rooms: .rooms
             case .computers: .computers
             case .flows: .flows
-        case .catalog: nil
+            case .catalog: nil
             case .signIns: nil
             case .quotas: .quotas
             case .budgets: nil
@@ -652,7 +652,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
     /// the account's internal id would mean nothing to the reader.
     private var account: String?
 
-    init(current: HomeSection = .alfonsos, account: String? = nil) {
+    init(current: HomeSection = .alfonsos, account: String? = nil, pages: Set<Destination> = Set(Destination.allCases)) {
         entries = [
             Entry(title: String(localized: .Home.menuFonsos), systemImage: "person.2", destination: .alfonsos),
             Entry(title: String(localized: .Home.menuRooms), systemImage: "number", destination: .rooms),
@@ -663,7 +663,7 @@ final class MenuDrawerViewController: UIViewController, UITableViewDataSource,
             Entry(title: String(localized: .Home.menuQuotas), systemImage: "gauge.with.dots.needle.50percent", destination: .quotas),
             Entry(title: String(localized: .Home.menuBudgets), systemImage: "wallet.bifold", destination: .budgets),
             Entry(title: String(localized: .Home.menuPermissions), systemImage: "checkmark.shield", destination: .permissions),
-        ]
+        ].filter { pages.contains($0.destination) }
         self.current = current
         self.account = account.flatMap { $0.isEmpty ? nil : $0 }
         super.init(nibName: nil, bundle: nil)

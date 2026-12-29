@@ -257,7 +257,9 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             revealCallHome: { [weak self] in self?.revealHomeForCall() })
         homeHost = host
         environment.projects.elicitations.budgetNames = host.coordinator.budgetNames
-        environment.projects.elicitations.budgetVault = { [weak environment] in environment?.secretsHome }
+        if environment.canUsePhoneKeys {
+            environment.projects.elicitations.budgetVault = { [weak environment] in environment?.secretsHome }
+        }
         host.container.navigationItem.title = String(localized: .Navigation.homeTitle)
         let stack: [UIViewController] = [host.container] + routes.compactMap { entry in
             entry.retained ?? makeController(for: entry.route, in: navigation)
@@ -597,10 +599,12 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 route.agentID.flatMap { coordinator?.configurationTarget(for: $0, relativeTo: route.computerKey) }
             }
             details.flowProfile = userProfile
-            details.openProject = { [weak self, weak navigation, weak details] project in
-                guard let self, let navigation, let details, navigation.topViewController === details,
-                      details.teamProjectID == project.projectID else { return }
-                open(.catalogProject(project), in: navigation)
+            if environment.pages.account {
+                details.openProject = { [weak self, weak navigation, weak details] project in
+                    guard let self, let navigation, let details, navigation.topViewController === details,
+                          details.teamProjectID == project.projectID else { return }
+                    open(.catalogProject(project), in: navigation)
+                }
             }
             let openHire = hiringOpener()
             Task { [weak coordinator, weak details] in
@@ -680,7 +684,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         case let .settings(route):
             switch route {
             case .settings:
-                userProfile.refresh()
+                if environment.pages.personalization { userProfile.refresh() }
                 controller = SettingsPage(environment: environment, sceneState: sceneState, navigator: navigator)
             case .deleteAccount:
                 let email = AccountEmailStore().email ?? ""
@@ -745,10 +749,10 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 self?.signInsScope() ?? .init(account: "", accountVisit: accountVisit, sources: [])
             }
             let list = UnifiedSignInsPage(model: visit, foreground: sceneState == .foregroundActive, navigator: navigator)
-            return SignInsHome(signIns: list, tab: tab, makeSecrets: { [weak self, environment] onAdd in
+            return SignInsHome(signIns: list, tab: tab, makeSecrets: environment.canUsePhoneKeys ? { [weak self, environment] onAdd in
                 SecretsScreen(model: environment.secrets, onAddActionChanged: onAdd, flows: environment.flows,
                               sceneState: self?.sceneState ?? .foregroundActive)
-            }, close: navigator.close)
+            } : nil, close: navigator.close)
         case let .entry(visit, entry):
             return UnifiedSignInsPage(model: visit, entryID: entry, foreground: sceneState == .foregroundActive, navigator: navigator)
         case .list, .signIn, .cost, .access: break

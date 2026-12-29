@@ -12,7 +12,7 @@ extension AlfonChatViewController {
 
 extension AlfonChatViewController {
     var offersVoiceCall: Bool {
-        !isReadOnly && voiceAgentID != nil && CallAvailability.offered(
+        takesFromPhone && !isReadOnly && voiceAgentID != nil && CallAvailability.offered(
             computerOffersToken: computerOffersCallToken,
             realIPhone: CallAvailability.realIPhone, enabled: CallAvailability.productionEnabled)
     }
@@ -21,6 +21,16 @@ extension AlfonChatViewController {
         guard offersVoiceCall, voiceSession.phase != .recording, voiceSession.phase != .transcribing,
               let agentID = voiceAgentID, let transport = client.realtimeTransport else { return }
         composerField.resignFirstResponder()
+        // The first call on this phone asks before iOS asks for the microphone.
+        let consent = ProviderConsent.current
+        guard consent.isGiven(.calls) else {
+            guard presentedViewController == nil else { return }
+            PaperConfirmationController(ProviderConsent.callQuestion, regularForm: MenuScrollPage.confirmationForm) { [weak self] in
+                consent.give(.calls)
+                self?.startVoiceCall()
+            }.present(from: self)
+            return
+        }
         CallCoordinator.shared.start(agentID: agentID, name: agentLabel,
                                      creature: composerIdentityAvatar, avatar: callAvatar, mood: callMood,
                                      transport: transport, computerName: computerName, openPlace: openPlace, from: self)
@@ -29,7 +39,7 @@ extension AlfonChatViewController {
     /// Asks once per appearance whether the agent's computer offers a call's
     /// key. Only device builds ask: a simulator never calls.
     func refreshCallOffer() {
-        guard CallAvailability.builtForDevice, callOfferTask == nil, voiceAgentID != nil,
+        guard takesFromPhone, CallAvailability.builtForDevice, callOfferTask == nil, voiceAgentID != nil,
               client.realtimeTransport != nil else { return }
         let client = client
         callOfferTask = Task { [weak self] in
@@ -54,7 +64,7 @@ extension AlfonChatViewController {
     /// Whether holding the creature button records: on a chat that can send,
     /// whose leading control shows the agent's creature.
     var voiceRecordingOffered: Bool {
-        !isReadOnly && availability.canSend && composerIdentityAvatar != nil
+        !isReadOnly && takesFromPhone && availability.canSend && composerIdentityAvatar != nil
             && commandPalette.picked == nil
     }
 

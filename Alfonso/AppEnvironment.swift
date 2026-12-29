@@ -14,10 +14,10 @@ final class AppEnvironment {
     /// Human-readable transport state for the debug connection screen.
     private(set) var transportDescription: String
 
-    /// A paired computer's live client.
+    /// A paired computer and the client that reaches it.
     struct ComputerClient {
         let computer: PairedComputer
-        let client: FedManagementClient
+        let client: any PairedComputerClient
     }
 
     /// Every complete paired computer's live client, in the saved order, all
@@ -114,6 +114,10 @@ final class AppEnvironment {
     let accountDeletion: AccountDeletionCenter?
     let deletionGate: AccountDeletionGate
     let diagnosticsVisibility: DiagnosticsVisibility
+    let pages: AppPages
+    var canUsePhoneKeys: Bool { stores.canUsePhoneKeys }
+    private let pushBridge: LiveUpdateBridge
+    private let stores: AppStores
     @ObservationIgnored private var quiescingDeletedAccount: Task<Void, Never>?
     @ObservationIgnored private var leavingAccount: Task<Void, any Error>?
     #if DEBUG
@@ -166,7 +170,7 @@ final class AppEnvironment {
         let hub = LiveUpdateHub(toasts: toasts)
         // The push delegate has no path to this environment, so the hand-off
         // is a shared bridge. Set here, at the only place a hub is minted.
-        LiveUpdateBridge.shared.hub = hub
+        pushBridge.hub = hub
         liveHubInstance = hub
         return hub
     }
@@ -234,7 +238,7 @@ final class AppEnvironment {
             computerNames: computerClients.map(\.computer.name),
             computerKeys: computerClients.map(\.computer.peerPublicKeyHex),
             cache: .shared,
-            shareTargets: computerClients.isEmpty ? nil : .shared,
+            shareTargets: pages.account && !computerClients.isEmpty ? .shared : nil,
             postOutbox: computerClients.isEmpty ? nil : roomPostOutbox,
             savedDrafts: computerClients.isEmpty ? nil : .shared,
             seenInApp: computerClients.isEmpty ? nil : .shared)
@@ -411,6 +415,8 @@ final class AppEnvironment {
         deletionGate: AccountDeletionGate = .live,
         askDrafts: AskDraftStore = AskDraftStore(),
         diagnosticsVisibility: DiagnosticsVisibility = .shared,
+        pages: AppPages = .all,
+        pushBridge: LiveUpdateBridge = .shared,
         pairingAccount: @escaping @MainActor () -> String = {
             RemotePairingScope.accountID(account: FedSettings.load())
         }
@@ -420,6 +426,9 @@ final class AppEnvironment {
         self.accountDeletion = accountDeletion
         self.deletionGate = deletionGate
         self.diagnosticsVisibility = diagnosticsVisibility
+        self.pages = pages
+        self.pushBridge = pushBridge
+        stores = .current
         self.managementClient = managementClient
         self.computerClients = computerClients
         self.link = link
@@ -502,32 +511,8 @@ final class AppEnvironment {
                 return try await link.stateStore()
             })
         environment.followShareFacts(of: transport.computers)
-        // Sends the messages a previous run of the app left unsent, and those
-        // moved to another computer, through whichever transport is current
-        // when each is tried. A message names the paired computer it is for;
-        // one that names none, saved before messages recorded their computer
-        // or queued on fixtures, goes to the first.
-        VoiceComputers.paired = { [weak environment] in environment?.computerClients.map(\.client) ?? [] }
-        MessageOutbox.shared.accountDeleted = { [weak environment] in environment?.deletionGate.isDeleted != false }
-        ReviewServices.shared.outbox?.accountDeleted = { [weak environment] in environment?.deletionGate.isDeleted != false }
-        environment.startAccountQueues = Task { @MainActor in
-            if !environment.computerClients.isEmpty { _ = environment.rooms }
-            await MessageOutbox.shared.start(persistence: .standard, computerName: { [weak environment] computer in
-                environment?.computerClients.first { $0.computer.id == computer }?.computer.name
-            }) { [weak environment] session, computer in
-                environment?.outboxSender(session: session, computer: computer)
-            }
-            // After the outbox, which takes the shares meant for agents.
-            environment.startShareInbox()
-            // Resends notes on documents that a previous run left unsent, each
-            // to the paired computer it was for. Only when that computer says
-            // the review isn't there does a round follow its Fonso to another.
-            ReviewServices.shared.start(resolve: { [weak environment] computer in
-                environment?.computerClients.first { $0.computer.id == computer }?.client
-            }, name: { [weak environment] computer in
-                environment?.computerClients.first { $0.computer.id == computer }?.computer.name
-            })
-        }
+        VoiceComputers.paired = { [weak environment] in environment?.computerClients.compactMap { $0.client as? FedManagementClient } ?? [] }
+        environment.startQueues(takesShares: true)
         // A completed enrollment replaces this phone's device token, which
         // every computer's client and the shared rendezvous socket
         // authenticate with. The login model reports it through
@@ -561,6 +546,47 @@ final class AppEnvironment {
     ) -> (LoginModel, LiveEnrollmentService) {
         let login = makeLogin(availability)
         return (login, LiveEnrollmentService(isLoginComplete: { @MainActor in login.step == .done }))
+    }
+
+    // MARK: What waits to be sent
+
+    /// The environment owns its queues even if another root takes over the window.
+    ///
+    /// Sends the messages that an earlier run of the app left unsent, and those moved to another computer, through whichever transport is
+    /// current when each is tried. A message names the paired computer it is for; one that names none, saved before messages recorded
+    /// their computer or queued on fixtures, goes to the first.
+    func startQueues(takesShares: Bool) {
+        let reviews = stores.reviews, outbox = stores.messageOutbox, persistence = stores.outboxPersistence
+        outbox.accountDeleted = { [weak self] in self?.deletionGate.isDeleted != false }
+        reviews.outbox?.accountDeleted = { [weak self] in self?.deletionGate.isDeleted != false }
+        startAccountQueues = Task { @MainActor [weak self] in
+            guard let self, !Task.isCancelled else { return }
+            if !computerClients.isEmpty { _ = rooms }
+            await outbox.start(persistence: persistence, computerName: { [weak self] computer in
+                self?.computerClients.first { $0.computer.id == computer }?.computer.name
+            }) { [weak self] session, computer in
+                self?.outboxSender(session: session, computer: computer)
+            }
+            guard !Task.isCancelled else { return }
+            // After the outbox, which takes the shares meant for agents.
+            if takesShares { startShareInbox() }
+            // Resends notes on documents that a previous run left unsent, each to the paired computer it was for. Only when that computer
+            // says the review isn't there does a round follow its Fonso to another.
+            reviews.start(resolve: { [weak self] computer in
+                self?.computerClients.first { $0.computer.id == computer }?.client
+            }, name: { [weak self] computer in
+                self?.computerClients.first { $0.computer.id == computer }?.computer.name
+            })
+        }
+    }
+
+    func queuesHaveStarted() async { await startAccountQueues?.value }
+
+    func retire() {
+        startAccountQueues?.cancel()
+        stores.reviews.stop()
+        stores.messageOutbox.stop()
+        retireConnectionModels()
     }
 
     func outboxSender(session: String, computer: String?) -> SessionRouteOutboxSender? {

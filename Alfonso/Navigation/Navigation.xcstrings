@@ -55,6 +55,42 @@
         }
       }
     },
+    "demo_leave": {
+      "comment": "Button on the persistent demo notice. Ends the demo and returns to setup without keeping changes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leave"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıkın"
+          }
+        }
+      }
+    },
+    "demo_notice": {
+      "comment": "Message above all pages during the offline demo. No data leaves the device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a demo. Nothing leaves this phone."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir demo. Hiçbir şey bu telefondan dışarı çıkmaz."
+          }
+        }
+      }
+    },
     "home_title": {
       "comment": "Name of the app's first page, which lists the Fonsos. iOS shows it as the way back in a list of earlier pages.",
       "extractionState": "manual",

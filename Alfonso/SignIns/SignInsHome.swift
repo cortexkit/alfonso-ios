@@ -18,7 +18,7 @@ final class SignInsHome: UIViewController {
     let signIns: UnifiedSignInsPage
     private(set) var selected: Tab
     private(set) var secrets: SecretsScreen?
-    private let makeSecrets: (@escaping ((() -> Void)?) -> Void) -> SecretsScreen
+    private let makeSecrets: ((@escaping ((() -> Void)?) -> Void) -> SecretsScreen)?
     private let close: () -> Void
     private var addSecret: (() -> Void)?
     private var shown: UIViewController?
@@ -30,9 +30,9 @@ final class SignInsHome: UIViewController {
 
     /// `makeSecrets` gets a closure that takes the page's add action, or nil while nothing can be added.
     init(signIns: UnifiedSignInsPage, tab: Tab = .signIns,
-         makeSecrets: @escaping (@escaping ((() -> Void)?) -> Void) -> SecretsScreen, close: @escaping () -> Void) {
+         makeSecrets: ((@escaping ((() -> Void)?) -> Void) -> SecretsScreen)?, close: @escaping () -> Void) {
         self.signIns = signIns
-        selected = tab
+        selected = makeSecrets == nil ? .signIns : tab
         self.makeSecrets = makeSecrets
         self.close = close
         super.init(nibName: nil, bundle: nil)
@@ -44,7 +44,7 @@ final class SignInsHome: UIViewController {
         super.viewDidLoad()
         view.backgroundColor = PaperPalette.paper
         view.addSubview(bar)
-        view.addSubview(tabs)
+        if makeSecrets != nil { view.addSubview(tabs) }
         showPage()
         view.registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: UIView, _) in view.setNeedsLayout() }
     }
@@ -52,7 +52,7 @@ final class SignInsHome: UIViewController {
     func setSceneState(_ state: UIScene.ActivationState) { signIns.setSceneState(state) }
 
     func select(_ tab: Tab) {
-        guard tab != selected else { return }
+        guard tab != selected, tab == .signIns || makeSecrets != nil else { return }
         selected = tab
         guard isViewLoaded else { return }
         showPage()
@@ -63,6 +63,7 @@ final class SignInsHome: UIViewController {
         switch tab {
         case .signIns: return signIns
         case .secrets:
+            guard let makeSecrets else { return signIns }
             if let secrets { return secrets }
             let page = makeSecrets { [weak self] action in
                 self?.addSecret = action
@@ -85,7 +86,7 @@ final class SignInsHome: UIViewController {
         addChild(page)
         view.insertSubview(page.view, at: 0)
         page.didMove(toParent: self)
-        view.accessibilityElements = [bar, tabs, page.view as Any]
+        view.accessibilityElements = (makeSecrets == nil ? [bar] : [bar, tabs]) + [page.view as Any]
         updateAdd()
     }
 
@@ -99,9 +100,11 @@ final class SignInsHome: UIViewController {
         bar.frame = CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: barHeight)
         bar.paperExtensionAbove = safe.minY
         let width = min(safe.width - 32, 560)
-        let tabHeight = tabs.configure(selected: Tab.allCases.firstIndex(of: selected) ?? 0,
+        let tabHeight = makeSecrets == nil ? 0 : tabs.configure(selected: Tab.allCases.firstIndex(of: selected) ?? 0,
                                        font: PaperText.font(.subheadline, category: category, weight: .semibold), width: width)
-        tabs.frame = CGRect(x: safe.midX - width / 2, y: bar.frame.maxY, width: width, height: tabHeight)
+        if makeSecrets != nil {
+            tabs.frame = CGRect(x: safe.midX - width / 2, y: bar.frame.maxY, width: width, height: tabHeight)
+        }
         // The page scrolls below the tabs and fills the rest of the screen, as it does on its own.
         shown?.additionalSafeAreaInsets.top = barHeight + tabHeight + 4
         shown?.view.frame = view.bounds

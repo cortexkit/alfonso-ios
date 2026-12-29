@@ -393,6 +393,34 @@ struct DemoComputerTests {
         return object
     }
 
+    @Test func itIsConnectedOnThePhonesOwnNetworkWhileItCanBeReached() async throws {
+        let time = HandTime()
+        let computer = try Self.computer(
+            steps: """
+            [{"at": 0, "computer": "barn", "reachable": true, "answers": {"fleet.status": "a.json"}},
+             {"at": 5000, "computer": "barn", "reachable": false}, {"at": 9000, "computer": "barn", "reachable": true}]
+            """, files: ["a.json": "{}"], time: time)
+        #expect(computer.presenceSessionSerial() == 1 && computer.reachabilitySnapshot.state == .ready)
+        #expect(await computer.connectionSnapshot() == .init(isReady: true, connectedVia: .lanDirect))
+        #expect(await computer.offersProfileOperation("fleet.status"))
+        #expect(await !computer.offersProfileOperation("agent.hire"))
+
+        var changes = await computer.reachabilityChanges().makeAsyncIterator()
+        #expect(await changes.next() != nil)
+        time.set(5_000)
+        #expect(await changes.next() != nil)
+        #expect(computer.presenceSessionSerial() == nil && computer.reachabilitySnapshot.state == .closed)
+        #expect(await computer.connectionSnapshot() == .disconnected)
+        #expect(await !computer.offersProfileOperation("fleet.status"))
+        time.set(9_000)
+        #expect(await changes.next() != nil)
+        #expect(computer.presenceSessionSerial() == 2)
+
+        await computer.stop()
+        #expect(computer.presenceSessionSerial() == nil)
+        while await changes.next() != nil {}
+    }
+
     /// What was sent to a watch and not read yet, up to its end.
     private static func rest(of watch: any ManagementWatch) async -> (notices: [Data], end: ManagementWatchEnd?) {
         var notices: [Data] = []

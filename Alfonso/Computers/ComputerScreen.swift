@@ -43,24 +43,27 @@ final class ComputerScreen: MenuScrollPage {
     private var showsProofCommand = false
     private var fingerprintTask: Task<Void, Never>?
     private(set) weak var pairingScanner: QRPairingController?
+    private let showsAlerts: Bool
 
     convenience init(computerKey: String, model: ComputersModel, attention: AttentionModel,
                      environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void) {
         let source = environment.computerClients.first { $0.computer.id == computerKey }
         let name = environment.computerDisplayNames.label(for: computerKey)
             ?? model.computers.first { $0.key == computerKey }?.name
-        let operations = PhoneOperationsVisit(computerName: name, client: source?.client)
+        let pages = environment.pages
+        let operations = pages.phoneOperations ? PhoneOperationsVisit(computerName: name, client: source?.client) : nil
         self.init(computerKey: computerKey, model: model, attention: attention,
                   readSnapshot: { await environment.computerClients.first {
                       $0.computer.id == computerKey
                   }?.client.connectionSnapshot() ?? .disconnected },
-                  canRemove: { Self.canRemove(computerKey: computerKey, saved: PairedComputerList.load()) },
+                  canRemove: { pages.account && Self.canRemove(computerKey: computerKey, saved: PairedComputerList.load()) },
                   remove: { await environment.removePairedComputer(key: computerKey) }, pairAgain: pairAgain, close: navigator.close,
                   operations: operations, openOperations: { navigator.open(.phoneOperations($0)) },
-                  openFolders: { navigator.open(.folderApprovals($0)) },
-                  proof: OwnProofVisit(computerName: name ?? String(localized: .Computers.theComputerFirst), client: source?.client),
+                  openFolders: pages.account ? { navigator.open(.folderApprovals($0)) } : nil,
+                  proof: pages.account ? OwnProofVisit(computerName: name ?? String(localized: .Computers.theComputerFirst), client: source?.client) : nil,
+                  appAttestSupported: pages.account && AppleAppAttestService().isSupported,
                   makeQRPairing: { [environment] in
-                      guard let client = environment.computerClients.first?.client else { return nil }
+                      guard pages.account, let client = environment.computerClients.first?.client else { return nil }
                       return QRPairingModel(dialer: environment.qrPairingDialer(),
                           accountRows: { try await client.accountDevices() },
                           paired: { PairedComputerList.load() },
@@ -68,7 +71,7 @@ final class ComputerScreen: MenuScrollPage {
                           reconnectAfterProof: { computerID in
                               await environment.reconnectAfterProof(computerID: computerID)
                           })
-                  })
+                  }, showsAlerts: pages.phone)
     }
 
     init(computerKey: String, model: ComputersModel, attention: AttentionModel,
@@ -83,7 +86,7 @@ final class ComputerScreen: MenuScrollPage {
          loadPhoneFingerprint: @escaping () async -> String? = { await QRPairingModel.phoneFingerprint() },
          makeQRPairing: @escaping () -> QRPairingModel? = { nil },
          hasNewIdentity: (() -> Bool)? = nil,
-         copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }) {
+         copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }, showsAlerts: Bool = true) {
         self.computerKey = computerKey
         self.model = model
         self.attention = attention
@@ -102,6 +105,7 @@ final class ComputerScreen: MenuScrollPage {
         self.makeQRPairing = makeQRPairing
         self.hasNewIdentity = hasNewIdentity ?? { ComputerMachineIDs.changed().contains(computerKey) }
         self.copyText = copyText
+        self.showsAlerts = showsAlerts
         super.init(clock: clock, cadence: .periodic(60))
         self.close = close
     }
@@ -212,7 +216,7 @@ final class ComputerScreen: MenuScrollPage {
         if appAttestSupported, offersNothing || copy.proofState == "none", copy.state != .unpaired {
             result.append(proofCard(name: copy.name, offersNothing: offersNothing, category: category, font: headline, detailFont: detail, width: width))
         }
-        result.append(card([alerts, explanation]))
+        if showsAlerts { result.append(card([alerts, explanation])) }
         if let openFolders {
             result.append(FolderApprovalLayout.disclosure(width: width, category: category) { [computerKey] in
                 openFolders(FolderApprovalsRoute(computerKey: computerKey))

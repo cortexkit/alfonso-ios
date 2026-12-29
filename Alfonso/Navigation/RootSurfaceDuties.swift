@@ -23,6 +23,12 @@ final class RootSurfaceDuties {
             },
             prefetchModelChoices: { $0.prefetchModelChoices() },
             migrateKeychain: { PrivateKeychainMigration.startIfUnlocked() })
+
+        /// For a root whose computers are in the app itself: no network to
+        /// watch, no account, and no keychain items of earlier versions.
+        static let withoutAccountOrNetwork = Actions(
+            useRichTextMetrics: live.useRichTextMetrics, watchNetworkPath: { _ in }, renewDeviceToken: {},
+            refreshDeviceApprovals: { _ in }, prefetchModelChoices: live.prefetchModelChoices, migrateKeychain: {})
     }
 
     private let environment: AppEnvironment

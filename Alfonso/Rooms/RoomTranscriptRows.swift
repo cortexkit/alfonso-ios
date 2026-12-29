@@ -33,6 +33,8 @@ struct RoomRowInput: Equatable, @unchecked Sendable {
         var pending: RoomPendingPost? = nil
         var seq: UInt64? = nil
         var offersAgree = false
+        /// Whether a Fonso wrote it, whose words can be reported.
+        var offersReport = false
         /// The machine ID of the computer the author was on, whose files the post names.
         var authorMachine: String? = nil
     }
@@ -132,6 +134,7 @@ struct RoomRowSource {
                         unfolded: unfolded.contains(seq) || unfoldedSends.contains(id),
                         quote: quote(post.body?.replyToSeq, after: lastPost, in: bySeq),
                          verified: words, reactions: signals.chips, notes: signals.notes, seq: seq, offersAgree: offersAgree,
+                        offersReport: !group.mine && post.author?.agentId != nil,
                         authorMachine: group.mine ? nil : post.author?.computer?.id)
                     rows.append(.init(id: id, content: .post(postRow)))
                     lastPost = seq

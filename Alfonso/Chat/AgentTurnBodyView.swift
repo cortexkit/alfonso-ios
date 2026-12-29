@@ -294,6 +294,8 @@ enum AgentProseCache {
 @MainActor
 final class SelectableMarkdownTextView: QuoteTextView, UITextViewDelegate {
     var onQuote: ((String) -> Void)?
+    /// For words of a Fonso in a text without a link scope.
+    var onReport: ((String) -> Void)?
     var toolItemAction: ((String, UIView) -> (() -> Void)?)?
     private static let toolItemScheme = "cortexkit-tool-item"
     var copyTextOverride: String?
@@ -325,7 +327,8 @@ final class SelectableMarkdownTextView: QuoteTextView, UITextViewDelegate {
         _ textView: UITextView, editMenuForTextInRanges ranges: [NSValue],
         suggestedActions: [UIMenuElement]
     ) -> UIMenu? {
-        ChatQuoteMenu.menu(textView: textView, ranges: ranges, suggestedActions: suggestedActions, quote: onQuote)
+        ChatQuoteMenu.menu(textView: textView, ranges: ranges, suggestedActions: suggestedActions, quote: onQuote,
+                           report: onReport ?? linkScope?.reportWords)
     }
     /// What the shown text was built from, so the view can measure itself against
     /// the same cache that sized it before insertion.
@@ -1685,6 +1688,9 @@ final class AgentTurnBodyView: UIView {
 final class ReasoningBodyView: UIView {
     var onQuote: ((String) -> Void)? {
         didSet { textView.onQuote = onQuote }
+    }
+    var onReport: ((String) -> Void)? {
+        didSet { textView.onReport = onReport }
     }
     /// One point under the reply's own size. The gap has to be small enough that
     /// reasoning still reads as the same voice, and the colour does the rest.

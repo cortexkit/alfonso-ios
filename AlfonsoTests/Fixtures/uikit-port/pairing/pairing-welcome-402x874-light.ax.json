@@ -6,12 +6,12 @@
     ],
     "frame" : [
       [
-        34.66666666666667,
-        191.33333333333334
+        16,
+        140
       ],
       [
-        42.66666793823241,
-        38.333335876464844
+        124,
+        94
       ]
     ],
     "label" : "Alfonso",
@@ -24,12 +24,12 @@
     ],
     "frame" : [
       [
-        32,
-        244.16666666666666
+        16,
+        244
       ],
       [
-        316.3333333333333,
-        54.33333333333334
+        317,
+        52.666666666666686
       ]
     ],
     "label" : "Pair once, in person; then reach home from anywhere.",
@@ -42,15 +42,15 @@
     ],
     "frame" : [
       [
-        16,
-        377.66666666666663
+        32,
+        347
       ],
       [
-        370,
-        72.33333333333331
+        63.66666666666666,
+        18
       ]
     ],
-    "label" : "Add this phone → sign in → scan the computer's pairing code.",
+    "label" : "1. Sign in",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -61,14 +61,14 @@
     "frame" : [
       [
         32,
-        465
+        369
       ],
       [
-        120.66666666666666,
-        18
+        313,
+        28.666666666666686
       ]
     ],
-    "label" : "1. Add this phone",
+    "label" : "With your CortexKit account. If you don't have one, you make it here.",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -79,14 +79,14 @@
     "frame" : [
       [
         32,
-        485
+        430
       ],
       [
-        290,
-        33.66666666666663
+        130.33333333333334,
+        18
       ]
     ],
-    "label" : "Sign in to your CortexKit account so this device is yours.",
+    "label" : "2. Pair a computer",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -97,14 +97,14 @@
     "frame" : [
       [
         32,
-        548.6666666666667
+        452
       ],
       [
-        128,
-        18
+        315.3333333333333,
+        28.666666666666686
       ]
     ],
-    "label" : "2. Pair a computer",
+    "label" : "On the computer, open Alfonso and choose Computers, then Add a phone. Then scan the code it shows.",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -114,17 +114,17 @@
     ],
     "frame" : [
       [
-        32,
-        568.6666666666667
+        16,
+        516.6666666666667
       ],
       [
-        321,
-        33.66666666666663
+        370,
+        42
       ]
     ],
-    "label" : "Compare a code with the computer you're adding so the two devices trust each other.",
+    "label" : "Get started",
     "readingOrder" : 6,
-    "traits" : 64
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -132,15 +132,15 @@
     ],
     "frame" : [
       [
-        16,
-        652.3333333333333
+        125.66666666666666,
+        570.6666666666667
       ],
       [
-        370,
-        64.33333333333337
+        150.6666666666667,
+        44
       ]
     ],
-    "label" : "Get started",
+    "label" : "Look around first",
     "readingOrder" : 7,
     "traits" : 1
   },
@@ -150,16 +150,52 @@
     ],
     "frame" : [
       [
-        16,
-        337.33333333333337
+        108,
+        644.6666666666667
       ],
       [
-        370,
-        40.333333333333314
+        58.666666666666686,
+        44.33333333333337
+      ]
+    ],
+    "label" : "Help",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        194.66666666666669,
+        644.6666666666667
+      ],
+      [
+        99.33333333333331,
+        44.33333333333337
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        306.66666666666663
+      ],
+      [
+        90,
+        14.333333333333314
       ]
     ],
     "label" : "How it works",
-    "readingOrder" : 8,
+    "readingOrder" : 10,
     "traits" : 65600
   },
   {
@@ -168,16 +204,16 @@
     ],
     "frame" : [
       [
-        15.999999999999986,
-        119.66666666666667
+        138.89258193969727,
+        77.83333333333333
       ],
       [
-        245.33333333333331,
-        40.66666666666667
+        124.21483612060547,
+        20.33333333333333
       ]
     ],
     "label" : "Pair your phone",
-    "readingOrder" : 9,
+    "readingOrder" : 11,
     "traits" : 65536
   }
 ]

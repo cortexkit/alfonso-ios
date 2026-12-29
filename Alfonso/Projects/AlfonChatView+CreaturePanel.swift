@@ -122,6 +122,7 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
     /// Photo and Draw follow photo support; Camera also needs a camera,
     /// and File follows file support.
     var creaturePanelTiles: [CreaturePanelTile] {
+        guard takesFromPhone else { return [] }
         let sources = ComposerAttachmentSources(
             acceptedMimeTypes: composerAttachmentCapability.acceptedMimeTypes,
             allowsProjectFiles: true)

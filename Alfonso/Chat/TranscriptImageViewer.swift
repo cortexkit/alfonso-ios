@@ -427,6 +427,7 @@ final class TranscriptImageViewerViewController: UIViewController, UIScrollViewD
     let imageView: UIImageView
     let closeButton = UIButton(type: .system)
     let shareButton = UIButton(type: .system)
+    private let canShare = AppStores.current.reachesOutside
     let card = UIView()
     let cardMask = UIView()
     let dimmingView = UIView()
@@ -680,6 +681,7 @@ final class TranscriptImageViewerViewController: UIViewController, UIScrollViewD
                 ?? ConversationNavigationChromeGeometry.leadingDiameter)
         closeButton.accessibilityIdentifier = "transcript-image-viewer-close"
         shareButton.accessibilityIdentifier = "transcript-image-viewer-share"
+        shareButton.isHidden = !canShare
         closeButton.addTarget(self, action: #selector(closeTapped), for: .touchUpInside)
         shareButton.addTarget(self, action: #selector(shareTapped), for: .touchUpInside)
 
@@ -868,7 +870,7 @@ final class TranscriptImageViewerViewController: UIViewController, UIScrollViewD
         case .close:
             dismissViewer()
         case .share:
-            guard let image = imageView.image else { return }
+            guard canShare, let image = imageView.image else { return }
             // The sheet gets a file when it can, because an image in memory is
             // encoded again by whatever receives it.
             let file = TranscriptImageShareFile(shown.bytes)

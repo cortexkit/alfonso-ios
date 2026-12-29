@@ -65,9 +65,21 @@ struct MentionDisplaySnapshot: Hashable, @unchecked Sendable {
 enum MentionDisplay {
     @TaskLocal static var snapshot: MentionDisplaySnapshot?
     @MainActor static var current: MentionDisplaySnapshot { snapshot ?? .fleet() }
-    /// Learned only from room snapshots during this launch, never persisted.
-    @MainActor static var personName: String?
-    @MainActor static var openAgent: ((String) -> Void)?
+    @MainActor final class State {
+        /// Learned only from room snapshots during this launch, never persisted.
+        var personName: String?
+        var openAgent: ((String) -> Void)?
+    }
+
+    @MainActor static var personName: String? {
+        get { AppStores.current.mentionDisplay.personName }
+        set { AppStores.current.mentionDisplay.personName = newValue }
+    }
+
+    @MainActor static var openAgent: ((String) -> Void)? {
+        get { AppStores.current.mentionDisplay.openAgent }
+        set { AppStores.current.mentionDisplay.openAgent = newValue }
+    }
 
     @MainActor @discardableResult static func open(_ url: URL) -> Bool {
         guard url.scheme == "cortexkit-mention-agent" else { return false }
@@ -107,6 +119,10 @@ enum MentionDisplay {
         guard let encoded = id.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) else { return nil }
         return URL(string: "cortexkit-mention-agent:///" + encoded)
     }
+}
+
+extension AppStores {
+    @MainActor var mentionDisplay: MentionDisplay.State { mainStore { MentionDisplay.State() } }
 }
 
 /// A transcript keeps the snapshot paired with its exact height, including

@@ -1,0 +1,1 @@
+{"version":1,"agent":"agent_ffca0b9bd42e42ae","created_at_ms":1806301950000,"entry":"front-page.html","network":"no","omitted":[],"session":{"harness":"broca","session":"ses_12362232f6150089307d"},"files":{"front-page.html":{"artifact":"art_4c4164b5039c3606","mime":"text/html","sha256":"99162aaae7fca0e40aeb18a790a4fb3093c0b5d637e9a23b606ea51850bf607d","size":3596}}}

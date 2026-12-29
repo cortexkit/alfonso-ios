@@ -129,7 +129,7 @@ struct ChatLevelProfileTests: AsyncPredicateTestWaits {
         #expect(profile.profile == nil)
         #expect(await client.reads == [nil])
 
-        let transport = try #require(environment.computerClients.first?.client)
+        let transport = try #require(environment.computerClients.first?.client as? FedManagementClient)
         try #require(await WatchTestSupport.eventually { await transport.reachabilityObserverCountForTesting > 0 })
         await client.setRead(profileBytes(3))
         let session = try await SealedDispatchPeer().session()

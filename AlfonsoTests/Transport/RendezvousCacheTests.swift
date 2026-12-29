@@ -117,7 +117,7 @@ struct SharedLinkTests {
         let link = try #require(transport.link)
         // Identity comparisons are made outside `#expect`: its expansion of
         // `===` on an actor reference crashes the compiler.
-        let sharesOneLink = transport.computers.allSatisfy { $0.client.link === link }
+        let sharesOneLink = transport.computers.allSatisfy { ($0.client as? FedManagementClient)?.link === link }
         #expect(sharesOneLink, "a computer's client has its own link")
         let readsFirst = transport.computers.first.map { (transport.client as AnyObject) === $0.client } ?? false
         #expect(readsFirst, "the fallback client isn't the first computer's")

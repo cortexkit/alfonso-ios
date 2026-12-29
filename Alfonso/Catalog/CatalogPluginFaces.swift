@@ -22,8 +22,8 @@ final class CatalogPluginFaces {
 
     /// Tests run inside the app, so there the shared store never uses the
     /// network or another run's file.
-    static func makeShared(file: URL) -> CatalogPluginFaces {
-        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
+    static func makeShared(file: URL, online: Bool) -> CatalogPluginFaces {
+        guard online, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
             return CatalogPluginFaces(read: nil, file: nil, now: { ContinuousClock.now })
         }
         let reader = CatalogPublicReader(client: CatalogPublicClient())

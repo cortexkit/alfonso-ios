@@ -198,7 +198,7 @@ final class PageContentController: UIViewController {
             return AskAttachmentMessage(loading: String(localized: .Pages.pagePreparing(computer: model.computerName)), scalesSpinner: true)
         case .ready:
             guard let loader = next.loader else { return nil }
-            let page = PageWebView(loader: loader, allowsScripts: loader.manifest.allowsNetwork, lockdown: !next.runsFully,
+            let page = PageWebView(loader: loader, allowsScripts: model.allowsWebAccess && loader.manifest.allowsNetwork, lockdown: !next.runsFully,
                 offerAddress: { [weak self] in self?.offerAddress($0) }, stopped: { [weak self] in self?.model.webContentStopped() })
             web = page
             return page.view
@@ -218,7 +218,7 @@ final class PageContentController: UIViewController {
     }
 
     func offerAddress(_ target: PageAddressTarget) {
-        guard presentedViewController == nil, view.window != nil else { return }
+        guard model.allowsWebAccess, presentedViewController == nil, view.window != nil else { return }
         PageConfirmationController(.address(target)) { [openAddress] in openAddress(target.url) }.present(from: self)
     }
 

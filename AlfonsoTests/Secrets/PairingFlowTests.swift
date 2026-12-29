@@ -138,15 +138,23 @@ import UIKit
         let availability = hasTestProviders ? .all : AppEnvironment.makeLiveSignIn().0.availability
         let login = LoginModel(client: client, pendingStorage: store.storage, pushSealingKey: store.keys,
                                availability: availability)
+        let consent = ProviderConsent(settings: defaults)
         let warmer = FixtureLocalNetworkPermissionWarmer()
         let environment = AppEnvironment(managementClient: ProjectsFixtureClient(), transportDescription: "Fixture",
             enrollmentService: LiveEnrollmentService { login.step == .done }, localNetworkWarmer: warmer,
             pairingStateStore: DevProvisionedPairingStateStore(), loginModel: login, deletionGate: gate)
         let root = RootViewController(environment: environment, activity: UserActivityMonitor(), sceneState: .foregroundInactive,
-                                      pushReport: PushRegistrationReport())
+                                      pushReport: PushRegistrationReport(), consent: consent)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first { $0.keyWindow != nil })
         try await SharedPreferences.$injected.withValue(preferences) {
             try await AppearanceProbe.withWindow(in: scene, make: { root }) { _, _ in
+                // A phone that was paired before the app asked where the words go sees that page first, and home whatever the answer is.
+                try await readTestProgress("the page about the words did not appear") { root.children.contains { $0 is WhereWordsGoPage } }
+                #expect(root.router.home == nil)
+                let page = try #require(root.children.compactMap { $0 as? WhereWordsGoPage }.first)
+                page.view.layoutIfNeeded()
+                try #require(control(hasTestProviders ? "Agree and continue" : "Not now", in: page.view)).sendActions(for: .touchUpInside)
+                #expect(consent.isGiven(.words) == hasTestProviders)
                 try await readTestProgress { root.router.home != nil }
                 #expect(root.pairingModel == nil)
                 #expect(login.step == .methods, "A paired launch must leave sign-in untouched")
@@ -155,6 +163,11 @@ import UIKit
                 #expect(store.snapshot.events.isEmpty)
             }
         }
+    }
+
+    private func control(_ label: String, in view: UIView) -> UIControl? {
+        if let control = view as? UIControl, control.accessibilityLabel == label { return control }
+        return view.subviews.lazy.compactMap { self.control(label, in: $0) }.first
     }
 
     /// The pairing step saves a computer through the environment, which

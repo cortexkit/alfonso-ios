@@ -46,11 +46,11 @@
         347
       ],
       [
-        334.6666666666667,
-        36
+        63.66666666666666,
+        18
       ]
     ],
-    "label" : "Add this phone → sign in → scan the computer's pairing code.",
+    "label" : "1. Sign in",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -61,14 +61,14 @@
     "frame" : [
       [
         32,
-        415.33333333333337
+        369
       ],
       [
-        123,
-        18
+        313,
+        28.666666666666686
       ]
     ],
-    "label" : "1. Add this phone",
+    "label" : "With your CortexKit account. If you don't have one, you make it here.",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -79,14 +79,14 @@
     "frame" : [
       [
         32,
-        437.33333333333337
+        430
       ],
       [
-        317.6666666666667,
-        14.333333333333314
+        130.33333333333334,
+        18
       ]
     ],
-    "label" : "Sign in to your CortexKit account so this device is yours.",
+    "label" : "2. Pair a computer",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -97,14 +97,14 @@
     "frame" : [
       [
         32,
-        484.00000000000006
+        452
       ],
       [
-        130.33333333333334,
-        18
+        315.3333333333333,
+        28.666666666666686
       ]
     ],
-    "label" : "2. Pair a computer",
+    "label" : "On the computer, open Alfonso and choose Computers, then Add a phone. Then scan the code it shows.",
     "readingOrder" : 5,
     "traits" : 64
   },
@@ -114,26 +114,8 @@
     ],
     "frame" : [
       [
-        32,
-        506.00000000000006
-      ],
-      [
-        319,
-        28.666666666666686
-      ]
-    ],
-    "label" : "Compare a code with the computer you're adding so the two devices trust each other.",
-    "readingOrder" : 6,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         16,
-        570.6666666666667
+        516.6666666666667
       ],
       [
         370,
@@ -141,7 +123,43 @@
       ]
     ],
     "label" : "Get started",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        108,
+        574.6666666666667
+      ],
+      [
+        58.666666666666686,
+        44.33333333333337
+      ]
+    ],
+    "label" : "Help",
     "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        194.66666666666669,
+        574.6666666666667
+      ],
+      [
+        99.33333333333331,
+        44.33333333333337
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 8,
     "traits" : 1
   },
   {
@@ -159,7 +177,7 @@
       ]
     ],
     "label" : "How it works",
-    "readingOrder" : 8,
+    "readingOrder" : 9,
     "traits" : 65600
   },
   {
@@ -177,7 +195,7 @@
       ]
     ],
     "label" : "Pair your phone",
-    "readingOrder" : 9,
+    "readingOrder" : 10,
     "traits" : 65536
   },
   {
@@ -195,7 +213,7 @@
       ]
     ],
     "label" : "Settings",
-    "readingOrder" : 10,
+    "readingOrder" : 11,
     "traits" : 1
   }
 ]

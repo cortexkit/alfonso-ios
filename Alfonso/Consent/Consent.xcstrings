@@ -1,0 +1,240 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "call_goes_agree": {
+      "comment": "Button of the question before the first call. The call starts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agree and call"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabul et ve ara"
+          }
+        }
+      }
+    },
+    "call_goes_back": {
+      "comment": "Second paragraph of the question before the first call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit doesn’t hear the call. What is said comes back to your computer as text."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit aramayı duymaz. Söylenenler bilgisayarınıza metin olarak döner."
+          }
+        }
+      }
+    },
+    "call_goes_text": {
+      "comment": "First paragraph of the question before the first call. \"The voice that you've set\" is the voice the Fonso speaks with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "While a call lasts, this phone sends your voice straight to the provider of the voice that you’ve set on your computer. With the camera on, its picture goes there, too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama sürerken bu telefon, sesinizi bilgisayarınızda ayarladığınız sesin sağlayıcısına doğrudan gönderir. Kamera açıksa görüntüsü de oraya gider."
+          }
+        }
+      }
+    },
+    "call_goes_title": {
+      "comment": "Title of a question before the first call with a Fonso on this phone.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your voice goes to OpenAI or Google"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sesiniz OpenAI’a veya Google’a gider"
+          }
+        }
+      }
+    },
+    "not_now": {
+      "comment": "Button that declines for the moment, on the page \"Where your words go\" and before the first call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not now"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi değil"
+          }
+        }
+      }
+    },
+    "words_go_agree": {
+      "comment": "Button. The person agrees that their words go to these two places, and setup goes on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agree and continue"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kabul et ve devam et"
+          }
+        }
+      }
+    },
+    "words_go_computers": {
+      "comment": "First of two places, below the title \"Where your words go\".",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To your computers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarlarınıza"
+          }
+        }
+      }
+    },
+    "words_go_computers_text": {
+      "comment": "Below \"To your computers\". CortexKit is the name of the software and of who makes it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What you write, say, photograph or attach goes to your own computers. CortexKit can’t read it on the way."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazdıklarınız, söyledikleriniz, fotoğraflarınız ve ekleriniz kendi bilgisayarlarınıza gider. CortexKit bunları yolda okuyamaz."
+          }
+        }
+      }
+    },
+    "words_go_policy": {
+      "comment": "Link to CortexKit's web page about privacy.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gizlilik politikası"
+          }
+        }
+      }
+    },
+    "words_go_provider": {
+      "comment": "Second of two places. The provider is the company whose AI model the Fonso uses.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To the AI provider you chose"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seçtiğiniz yapay zekâ sağlayıcısına"
+          }
+        }
+      }
+    },
+    "words_go_provider_text": {
+      "comment": "Below \"To the AI provider you chose\". A Fonso is an AI agent of CortexKit; the word is explained here because it's the first time that the person reads it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "To answer you, a Fonso, an AI agent on your computer, sends what it needs to its provider, for example Anthropic, OpenAI or Google: what you write, and what it reads on your computer for the task."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso, bilgisayarınızda çalışan bir yapay zekâ ajanıdır. Size yanıt vermek için gerekenleri, örneğin Anthropic, OpenAI veya Google gibi sağlayıcısına gönderir: yazdıklarınızı ve görev için bilgisayarınızda okuduklarını."
+          }
+        }
+      }
+    },
+    "words_go_terms": {
+      "comment": "Below the two places. \"It\" is what was sent. A link \"Privacy policy\" follows on the same line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each provider handles it under its own terms."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her sağlayıcı bunları kendi koşullarına göre işler."
+          }
+        }
+      }
+    },
+    "words_go_title": {
+      "comment": "Title of a page that stands once before the phone connects to its first computer. It says who gets what the person writes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Where your words go"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sözleriniz nereye gider"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

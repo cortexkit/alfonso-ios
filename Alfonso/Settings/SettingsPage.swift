@@ -43,6 +43,7 @@ final class SettingsPage: SettingsPermissionsReaderPage {
     private let diagnosticsVisibility: DiagnosticsVisibility
     private let readStorage: (@MainActor () async -> String)?
     private let openWeb: (URL) -> Void
+    private let pages: AppPages
     private var content: Content
     private var storageTask: Task<Void, Never>?
     private var removalObservation: NSKeyValueObservation?
@@ -56,13 +57,16 @@ final class SettingsPage: SettingsPermissionsReaderPage {
         let content = Content(
             email: AccountEmailStore().email ?? "", phoneName: Self.phoneName,
             build: appBuildPresentation(infoDictionary: Bundle.main.infoDictionary ?? [:]))
-        let removal = RemoveThisPhoneRow(screen: environment.deviceApprovalScreen, style: .settingsCard)
-        self.init(content: content, phoneRemoval: removal, access: .live, sceneState: sceneState,
-                  followsAccountEmail: true, navigator: navigator, readStorage: { await StorageUsage.totalSize() },
+        let pages = environment.pages
+        let removal: UIViewController = pages.account
+            ? RemoveThisPhoneRow(screen: environment.deviceApprovalScreen, style: .settingsCard) : UIViewController()
+        let readStorage: @MainActor () async -> String = { await StorageUsage.totalSize() }
+        self.init(content: content, phoneRemoval: removal, access: pages.phone ? .live : nil, sceneState: sceneState,
+                  followsAccountEmail: pages.account, navigator: navigator, readStorage: pages.phone ? readStorage : nil,
                   accountDeletion: environment.accountDeletion,
                   showsDeletionRequest: environment.accountDeletion != nil && DeviceTokenStore().load() != nil,
                   hasComputer: !environment.computerClients.isEmpty,
-                  diagnosticsVisibility: environment.diagnosticsVisibility)
+                  diagnosticsVisibility: environment.diagnosticsVisibility, pages: pages)
         #if DEBUG
         clientIdentityAtConstruction = ObjectIdentifier(environment.managementClient as AnyObject)
         #endif
@@ -74,9 +78,10 @@ final class SettingsPage: SettingsPermissionsReaderPage {
          followsAccountEmail: Bool = false, navigator: ScreenNavigator? = nil,
          readStorage: (@MainActor () async -> String)? = nil, accountDeletion: AccountDeletionCenter? = nil,
          showsDeletionRequest: Bool = false, hasComputer: Bool = true, diagnosticsVisibility: DiagnosticsVisibility = .shared,
-         openWeb: @escaping (URL) -> Void = { UIApplication.shared.open($0) }) {
+         pages: AppPages = .all, openWeb: @escaping (URL) -> Void = { UIApplication.shared.open($0) }) {
         self.content = content
         self.openWeb = openWeb
+        self.pages = pages
         self.phoneRemoval = phoneRemoval
         self.accountDeletion = accountDeletion
         self.showsDeletionRequest = showsDeletionRequest
@@ -92,7 +97,7 @@ final class SettingsPage: SettingsPermissionsReaderPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        addChild(phoneRemoval)
+        if pages.account { addChild(phoneRemoval) }
         observeDeletion()
         removalObservation = phoneRemoval.observe(\.preferredContentSize, options: [.new]) { [weak self] _, _ in
             Task { @MainActor [weak self] in
@@ -188,28 +193,32 @@ final class SettingsPage: SettingsPermissionsReaderPage {
             SettingsRows.menuRow(title, icon: symbol, value: value, width: width, category: category)
                 .action(title, value: value) { [weak self] in self?.navigator?.open(route) }
         }
-        var rows = [
-            row(String(localized: .Settings.setLook), "circle.lefthalf.filled", route: .lookAndFeel),
-            row(String(localized: .Settings.appPermissionsTitle), "hand.raised", value: permissionValue, route: .appPermissions),
-            row(String(localized: .Settings.setStorage), "internaldrive", value: content.storageTotal, route: .storage),
-        ]
-        if hasComputer {
+        var rows = [row(String(localized: .Settings.setLook), "circle.lefthalf.filled", route: .lookAndFeel)]
+        if pages.phone {
+            rows.append(row(String(localized: .Settings.appPermissionsTitle), "hand.raised", value: permissionValue, route: .appPermissions))
+            rows.append(row(String(localized: .Settings.setStorage), "internaldrive", value: content.storageTotal, route: .storage))
+        }
+        if hasComputer && pages.account {
             rows.append(row(String(localized: .Settings.vaultRecoveryRow), "key.horizontal.fill", route: .vaultRecovery))
         }
-        rows.append(row(String(localized: .Settings.setDiagnostics), "stethoscope", route: .settings(.diagnostics)))
+        if pages.phone { rows.append(row(String(localized: .Settings.setDiagnostics), "stethoscope", route: .settings(.diagnostics))) }
         if diagnosticsVisibility.canOpenExperiments {
             rows.append(row(String(localized: .Settings.experimentsTitle), "flask", route: .settings(.experiments)))
         }
-        for (title, symbol, page) in [(String(localized: .Settings.legalPrivacy), "lock.doc", Self.privacyPolicy), (String(localized: .Settings.legalTerms), "signature", Self.terms)] {
-            rows.append(SettingsRows.menuRow(title, icon: symbol, opensWeb: true, width: width, category: category)
-                .action(title, value: String(localized: .Settings.opensWebsite)) { [weak self] in self?.openWeb(page) })
+        if pages.phone {
+            for (title, symbol, page) in [(String(localized: .Settings.legalPrivacy), "lock.doc", Self.privacyPolicy), (String(localized: .Settings.legalTerms), "signature", Self.terms)] {
+                rows.append(SettingsRows.menuRow(title, icon: symbol, opensWeb: true, width: width, category: category)
+                    .action(title, value: String(localized: .Settings.opensWebsite)) { [weak self] in self?.openWeb(page) })
+            }
         }
         rows.append(row(String(localized: .Settings.setLicenses), "doc.text", route: .settings(.licenses)))
         let list = SettingsRows.group(rows, width: width, ruleInset: SettingsRows.inset + SettingsRows.iconColumn)
-        var boxes = [accountCard(width: width, category: category), .empty(SettingsRows.cardGap)]
-        if hasComputer { boxes += [personalizationCard(width: width, category: category), .empty(SettingsRows.cardGap)] }
-        return boxes + [list, .empty(SettingsRows.cardGap), removalCard(width: width, category: category),
-                        version(width: width, category: category)]
+        var boxes: [MenuBox] = []
+        if pages.account { boxes += [accountCard(width: width, category: category), .empty(SettingsRows.cardGap)] }
+        if hasComputer && pages.personalization { boxes += [personalizationCard(width: width, category: category), .empty(SettingsRows.cardGap)] }
+        boxes.append(list)
+        if pages.account { boxes += [.empty(SettingsRows.cardGap), removalCard(width: width, category: category)] }
+        return boxes + [version(width: width, category: category)]
     }
 
     private func personalizationCard(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {

@@ -31,18 +31,7 @@ struct DiagnosticsComputerSource: Sendable {
     static func live(_ entry: AppEnvironment.ComputerClient) -> Self {
         let client = entry.client
         return Self(key: entry.computer.id, name: entry.computer.name, identity: ObjectIdentifier(client), read: {
-            let before = await client.diagnosticsReadySession()
-            let snapshot = await client.connectionSnapshot()
-            let trace = await client.lastDialTrace
-            let slowCalls = await client.slowCalls
-            let setup = await client.lastSessionSetup
-            let calls = await client.lastCallTimings()
-            let after = await client.diagnosticsReadySession()
-            let stable = before != nil && before == after && snapshot.isReady
-            return DiagnosticsComputerReading(snapshot: stable ? snapshot : .disconnected,
-                readySession: stable ? after : nil, timings: DiagnosticsConnectionTimings(
-                    trace: trace, slowCalls: slowCalls, setup: setup,
-                    read: stable ? calls.read : nil, change: stable ? calls.change : nil))
+            await client.diagnosticsReading()
         }, changes: {
             await client.reachabilityChanges(includeSessionReplacements: true)
         }, check: {
@@ -68,8 +57,25 @@ struct DiagnosticsComputerSource: Sendable {
     }
 }
 
-private extension FedManagementClient {
-    func diagnosticsReadySession() async -> DiagnosticsReadySession? {
+extension FedManagementClient {
+    // Not on the actor: a session that is replaced between two of these reads
+    // has to show up as a different one.
+    nonisolated func diagnosticsReading() async -> DiagnosticsComputerReading {
+        let before = await diagnosticsReadySession()
+        let snapshot = await connectionSnapshot()
+        let trace = await lastDialTrace
+        let slowCalls = await slowCalls
+        let setup = await lastSessionSetup
+        let calls = await lastCallTimings()
+        let after = await diagnosticsReadySession()
+        let stable = before != nil && before == after && snapshot.isReady
+        return DiagnosticsComputerReading(snapshot: stable ? snapshot : .disconnected,
+            readySession: stable ? after : nil, timings: DiagnosticsConnectionTimings(
+                trace: trace, slowCalls: slowCalls, setup: setup,
+                read: stable ? calls.read : nil, change: stable ? calls.change : nil))
+    }
+
+    private func diagnosticsReadySession() async -> DiagnosticsReadySession? {
         guard let serial = presenceSessionSerial(), let session = await installedPairingSession(),
               serial == presenceSessionSerial() else { return nil }
         return DiagnosticsReadySession(serial: serial, transport: ObjectIdentifier(session.fed), readyID: session.id)

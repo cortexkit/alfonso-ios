@@ -1,0 +1,1 @@
+{"actionable":true,"author":{"harness":"ck-operator","sessionId":"operator","kind":"member"},"body":{"beatSeq":"@seq","kind":"@kind","note":null,"sendId":"@sendId","targetSeq":"@seq"},"createdAt":"@now","eventId":"@sendId","kind":"signal","roomId":"rm_1f1c5b2fad778434","seq":"@count","targetSeq":"@seq"}

@@ -118,6 +118,7 @@ actor ConnectionsFixtureClient: ManagementClient {
     nonisolated var source: PermissionsComputer { .init(id: id, name: id.capitalized, client: self) }
     private var replies: [String: Reply] = [:]
     private var queue: [String: [(Reply, ConnectionLatch?)]] = [:]
+    private var firstPages: [String: (Reply, ConnectionLatch)] = [:]
     private var roster: [(id: String, name: String)] = []
     private var blocked: Set<String> = []
     private var dispatchGate: ConnectionLatch?
@@ -133,8 +134,19 @@ actor ConnectionsFixtureClient: ManagementClient {
     init(_ id: String = "home") { self.id = id }
 
     func respond(_ operation: FedOperation, _ reply: Reply) { replies[operation.rawValue] = reply }
+    /// With `limit` only to the reads that ask for as many rows from the start: a page's own reads go on beside those of the page above it.
+    func respond(_ operation: FedOperation, _ reply: Reply, gate: ConnectionLatch, limit: UInt64) {
+        firstPages[Self.key(operation.rawValue, limit, nil)] = (reply, gate)
+    }
     func enqueue(_ operation: FedOperation, _ reply: Reply, gate: ConnectionLatch? = nil) {
         queue[operation.rawValue, default: []].append((reply, gate))
+    }
+    /// Only for the reads that go on after `cursor` with as many rows.
+    func enqueue(_ operation: FedOperation, _ reply: Reply, limit: UInt64, cursor: UInt64) {
+        queue[Self.key(operation.rawValue, limit, cursor), default: []].append((reply, nil))
+    }
+    private static func key(_ method: String, _ limit: UInt64?, _ cursor: UInt64?) -> String {
+        "\(method)#\(limit.map(String.init) ?? "")@\(cursor.map(String.init) ?? "")"
     }
     func agents(_ agents: [(String, String)]) { roster = agents }
     func deny(_ operation: FedOperation) { blocked.insert(operation.rawValue) }
@@ -146,8 +158,14 @@ actor ConnectionsFixtureClient: ManagementClient {
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         calls.append(.init(method: method, params: params))
-        if let next = queue[method]?.first {
-            queue[method]?.removeFirst()
+        let page = Self.key(method, params["limit"] as? UInt64, params["cursor"] as? UInt64)
+        if let first = firstPages[page] {
+            await first.1.wait()
+            return try first.0.read()
+        }
+        for key in [page, method] {
+            guard let next = queue[key]?.first else { continue }
+            queue[key]?.removeFirst()
             await next.1?.wait()
             return try next.0.read()
         }
@@ -207,16 +225,16 @@ actor ConnectionsFixtureClient: ManagementClient {
 }
 
 actor ConnectionLatch {
-    private var continuation: CheckedContinuation<Void, Never>?
+    private var waiting: [CheckedContinuation<Void, Never>] = []
     private var released = false
 
     func wait() async {
-        if !released { await withCheckedContinuation { continuation = $0 } }
+        if !released { await withCheckedContinuation { waiting.append($0) } }
     }
 
     func release() {
         released = true
-        continuation?.resume()
-        continuation = nil
+        waiting.forEach { $0.resume() }
+        waiting = []
     }
 }

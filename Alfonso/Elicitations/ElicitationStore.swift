@@ -146,9 +146,18 @@ final class ElicitationStore {
     @ObservationIgnored private let machineIDs: @MainActor () -> [String: String]
     /// The app's vault session uses this phone's keys and pairing fingerprint.
     static func deviceSecretSession(_ client: any ManagementClient) -> SecretVaultSession {
-        SecretVaultSession(
-            client: client, keyStore: .device,
-            deviceFingerprint: { await SecretVaultSession.thisPhoneFingerprint() })
+        deviceSecretSession(client, in: AppStores.current)
+    }
+
+    private static func deviceSecretSession(_ client: any ManagementClient, in stores: AppStores) -> SecretVaultSession {
+        let canUsePhoneKeys = stores.canUsePhoneKeys
+        return SecretVaultSession(
+            client: client, keyStore: canUsePhoneKeys ? .device : nil,
+            deviceFingerprint: { [keychain = stores.keychain] in
+                guard canUsePhoneKeys else { return nil }
+                return await SecretVaultSession.thisPhoneFingerprint(in: keychain)
+            },
+            pairedComputers: { PairedComputerList.load(preferences: stores.sharedPreferences) })
     }
 
     convenience init(client: any ManagementClient, now: @escaping @Sendable () -> Date = { Date() }) {
@@ -164,11 +173,12 @@ final class ElicitationStore {
          dispatchNow: @escaping @Sendable () -> ContinuousClock.Instant = { ContinuousClock.now },
          readSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
          noticeReadGap: Duration = PollCadence.active,
-         makeSecretSession: @escaping @MainActor (any ManagementClient) -> SecretVaultSession
-             = ElicitationStore.deviceSecretSession,
+         makeSecretSession: (@MainActor (any ManagementClient) -> SecretVaultSession)? = nil,
          configConsent: ConfigConsentKeyRegistry = .shared,
          machineIDs: @escaping @MainActor () -> [String: String] = { ComputerMachineIDs.load() }) {
         precondition(!clients.isEmpty, "the card store needs a computer to read")
+        let stores = AppStores.current
+        self.stores = stores
         self.configConsent = configConsent
         self.machineIDs = machineIDs
         noticeReads = NoticeReadPacer(gap: noticeReadGap)
@@ -176,13 +186,14 @@ final class ElicitationStore {
         self.now = now
         self.dispatchNow = dispatchNow
         servedClocks = clients.map { _ in ServedClock(steadyNow: dispatchNow) }
-        self.makeSecretSession = makeSecretSession
+        self.makeSecretSession = makeSecretSession ?? { Self.deviceSecretSession($0, in: stores) }
         listReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
     }
 
     // MARK: The open request
 
     @ObservationIgnored private var openedDesk: ApprovalDesk?
+    @ObservationIgnored private let stores: AppStores
     /// The names of the computers where no pairing gives them, as in a fixture.
     @ObservationIgnored var fixtureComputerNames: [String] = []
     @ObservationIgnored var creatures: AgentCreatureDirectory?
@@ -195,8 +206,13 @@ final class ElicitationStore {
                 self?.secretSession(forComputer: index)
             }
         }
+        let canUsePhoneKeys = stores.canUsePhoneKeys
         let desk = ApprovalDesk(computers: computers, registry: configConsent, names: { [weak self] in self?.deskNames() ?? .init() }, date: now,
-                                fingerprint: { await SecretVaultSession.thisPhoneFingerprint() })
+                                kept: stores.vaultAnswers, canCheckOwner: canUsePhoneKeys,
+                                fingerprint: { [keychain = stores.keychain] in
+                                    guard canUsePhoneKeys else { return nil }
+                                    return await SecretVaultSession.thisPhoneFingerprint(in: keychain)
+                                })
         desk.onSettled = { [weak self] in self?.settledOnPage($0) }
         desk.onUnnamed = { [weak self] in self?.readNames(of: $0) }
         openedDesk = desk

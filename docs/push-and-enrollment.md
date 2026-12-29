@@ -55,6 +55,22 @@ The Computers page lists the paired computers, and a computer's own page removes
 
 `revoked` is the screen for a device removed from the account. `markRevoked()` enters it, but nothing calls it from a transport close yet.
 
+### Where your words go
+
+Between signing in and the first computer stands one more page,
+`WhereWordsGoPage` (`Alfonso/Consent/`, the state `whereWordsGo`). It says that a
+computer sends what the person writes to the AI providers that they chose there,
+and asks for their yes, as Apple wants from every app that hands personal data to
+an AI provider. “Not now” leads back to signing in and connects no computer. A
+phone that had its computers before this page existed shows it once at each start
+until the person agrees, and works meanwhile.
+
+`ProviderConsent` keeps each answer with the number of the text that was shown.
+Raise the number (`Question.text`) when a text begins to name another kind of
+data or somebody new who gets it; then everybody is asked again. Removing
+the phone from its account forgets the answers. A voice call has a question of its own, see
+[Live calls](calls.md). Tests: `AlfonsoTests/Secrets/ProviderConsentTests.swift`.
+
 ## Approving new devices
 
 When an account enforces device approval, a new computer or phone that joins it, a device being removed, and two accounts being linked each wait for an answer from a device the account already has. This phone answers from the bell list's Account section (`DeviceApprovalCardView`, laid out by `DeviceApprovalCardPresentation`). The account service sends each change as a signed notice over the relay's control connection. SubcFed checks the signature, and `DeviceApprovalNoticeStore` records the notice before it's acknowledged, so a notice is never lost to a crash. Removals and pending joins are read as lists, and planned links come from the account's own list (`GET /v1/device/merges`). A failed read keeps the cards already shown.

@@ -80,9 +80,9 @@ final class RoomTranscriptCell: UICollectionViewCell {
         var scope: ChatLinkScope?
         if case .post(let post) = row.input.content, let machine = post.authorMachine { scope = linkScope?(machine) }
         if case .post(let post) = row.input.content, let seq = post.seq {
-            postMenu = RoomPostMenu(agree: post.offersAgree ? { perform(.agree(seq)) } : nil) { [weak self] in
+            postMenu = RoomPostMenu(agree: post.offersAgree ? { perform(.agree(seq)) } : nil, copy: { [weak self] in
                 (self?.copyDestination ?? TextCopyDestination()).copy(post.body)
-            }
+            }, report: post.offersReport ? { perform(.report(seq)) } : nil)
         }
         let content = RoomRowView.make(row.drawing, traits: traitCollection, makeProse: {
             self.reusableProse.popLast() ?? SelectableMarkdownTextView()
@@ -136,10 +136,11 @@ private final class RoomPostMenu: NSObject, UIContextMenuInteractionDelegate {
 
     private let actions: [Action]
 
-    init(agree: (() -> Void)?, copy: @escaping () -> Void) {
+    init(agree: (() -> Void)?, copy: @escaping () -> Void, report: (() -> Void)?) {
         var actions: [Action] = []
         if let agree { actions.append(Action(title: String(localized: .Rooms.postMenuAgree), symbol: "hand.thumbsup", run: agree)) }
         actions.append(Action(title: String(localized: .Rooms.postMenuCopy), symbol: "doc.on.doc", run: copy))
+        if let report { actions.append(Action(title: String(localized: .Reports.reportAction), symbol: "exclamationmark.bubble", run: report)) }
         self.actions = actions
     }
 

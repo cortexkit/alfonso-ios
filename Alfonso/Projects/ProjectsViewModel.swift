@@ -45,6 +45,8 @@ final class ProjectsViewModel {
     /// The event pipeline this model's poll diff feeds. Optional: standalone
     /// use (tests, fixture hosts) leaves it unset.
     private let liveHub: LiveUpdateHub?
+    /// Only the app that owns the lock-screen alerts may reconcile them.
+    @ObservationIgnored private let clearsAlerts = AppStores.current.reachesOutside
 
     let client: any ManagementClient
     /// The agent directory (`agent.fleet_identity` joined with
@@ -203,7 +205,7 @@ final class ProjectsViewModel {
     private func reconcileNotifications(pending: PendingAsks, pendingElicitations: PendingAsks) async {
         if let captureReconciliationForTesting {
             captureReconciliationForTesting(pending, pendingElicitations)
-        } else {
+        } else if clearsAlerts {
             await NotificationReconcileRunner.run(
                 pending: pending, pendingElicitations: pendingElicitations,
                 asksRead: askEngine.listTimes, cardsRead: elicitations.listTimes)

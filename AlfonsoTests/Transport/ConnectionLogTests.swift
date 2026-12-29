@@ -149,9 +149,9 @@ struct ConnectionLogTests {
             localCatalogBytes: 2_500, peerCatalogBytes: 400_120))
     }
 
-    private func makeComputer(name: String, key: String, log: ConnectionLog) throws -> AppEnvironment.ComputerClient {
+    private func makeComputer(name: String, key: String, log: ConnectionLog) throws -> (computer: PairedComputer, client: FedManagementClient) {
         let computer = PairedComputer(peerPublicKeyHex: key, name: name)
-        return .init(computer: computer, client: try FedManagementClient(
+        return (computer: computer, client: try FedManagementClient(
             computer: computer, account: FedSettings(), handshakePacer: HandshakePacer(), connectionLog: log))
     }
 
@@ -645,7 +645,7 @@ struct ConnectionLogTests {
         await studio.client.recordSessionSetup(setupSnapshot(id: "new"), sessionID: "new", from: fed)
 
         let account = UUID()
-        let source = DiagnosticsComputerSource.live(studio)
+        let source = DiagnosticsComputerSource.live(.init(computer: studio.computer, client: studio.client))
         let store = DiagnosticsComputerStore(computers: ComputersModel(), sources: { .init(account: account, computers: [source]) })
         await store.refresh()
         guard case let .recorded(timings)? = store.rows.first?.timings?.setup else {

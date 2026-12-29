@@ -9763,6 +9763,26 @@
       "file": "Alfonso/Chat/ChangedByLineView.swift",
       "literal": "\"not from a nib\"",
       "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Reports/WordsReport.swift",
+      "literal": "\"CFBundleShortVersionString\"",
+      "reason": "Sent to the service or written to the log, never shown."
+    },
+    {
+      "file": "Alfonso/Reports/WordsReport.swift",
+      "literal": "\"CFBundleVersion\"",
+      "reason": "Sent to the service or written to the log, never shown."
+    },
+    {
+      "file": "Alfonso/Reports/WordsReport.swift",
+      "literal": "\"own model\"",
+      "reason": "Sent to the service or written to the log, never shown."
+    },
+    {
+      "file": "Alfonso/Reports/WordsReportSheet.swift",
+      "literal": "\"report not sent: \\(code, privacy: .public)\"",
+      "reason": "Sent to the service or written to the log, never shown."
     }
   ],
   "composed": [

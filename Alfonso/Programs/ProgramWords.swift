@@ -20,12 +20,7 @@ enum ProgramWords {
     static let starting = String(localized: .Programs.programStarting)
     static let checking = String(localized: .Programs.foldersChecking)
 
-    struct Terms: Equatable {
-        let name: String
-        /// The sentence that ends the paragraph. The words of `name` in it become the link.
-        let sentence: String
-        let url: URL
-    }
+    typealias Terms = LinkedParagraph.Link
 
     static func name(_ program: HarnessProgram) -> String {
         switch program {

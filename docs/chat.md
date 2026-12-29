@@ -253,6 +253,23 @@ its own `clientMessageId` and is retried like any other message, so a quote adds
 nothing to the send path. Both speakers' block quotes use the same
 softer ink and slim rule as the inline blocks.
 
+### Reporting words
+
+Select words that a Fonso wrote and choose **Report…**, the last entry of the
+same menu, or hold a Fonso's post in a room. `WordsReportSheet`
+(`Alfonso/Reports/`) shows the marked words exactly as they leave, asks for one
+of six reasons and offers a comment. Send posts them to CortexKit's service
+(`POST v1/device/report`) signed in with the phone's device token and not through a
+computer, where the Fonso could read the report. A report has at most 2,000
+characters of the words and 1,000 of the comment, a name of its own, the app's
+version and build, and nothing else: no Fonso, no chat, no name of a model.
+
+Nothing waits in the background. A report that couldn't be sent stays open with
+everything in it, and the next try has the same name, so that the service takes
+it once. After too many reports in a day the sheet says when the next one can
+go. The demo opens the sheet and sends nothing. Tests: `WordsReportTests` in
+`AlfonsoTests/Secrets/ProviderConsentTests.swift`.
+
 ### Mentions
 
 Typing `@` with no letter, digit or `_` just before it (`MentionQuery`, the rule

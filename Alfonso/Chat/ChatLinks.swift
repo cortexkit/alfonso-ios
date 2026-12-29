@@ -69,7 +69,7 @@ extension ChatLinkTarget {
 /// Decides which links in agent messages open, and opens them.
 ///
 /// A link opens only where it leads to something the phone can show, so a tap
-/// never ends at nothing. A web page always does. An ask does while it still
+/// never ends at nothing. A web page can open when browsing is available. An ask does while it still
 /// waits for the phone's user to answer it. The home screen's coordinator
 /// (`HomeShellLiveCoordinator`) supplies both halves of that: it sets
 /// `openAsk` to push the ask's page, and each time it polls the computer it
@@ -90,7 +90,8 @@ final class ChatLinks {
     /// link opens.
     var openAsk: ((String) -> Void)?
     /// Opens a web page in Safari; tests replace it. For a link that a Fonso has written use `openPage`.
-    var openWeb: (URL) -> Void = { UIApplication.shared.open($0) }
+    var openWeb: (URL) -> Void
+    let canOpenWeb: Bool
     /// Asks before a link opens whose words name another site; tests replace it.
     var askAboutLink: (LinkWords, UIView?, @escaping () -> Void) -> Void = { link, source, open in
         guard let presenter = ChatLinks.presenter(for: source) else { return }
@@ -98,6 +99,11 @@ final class ChatLinks {
     }
 
     private let views = NSHashTable<SelectableMarkdownTextView>.weakObjects()
+
+    init(canOpenWeb: Bool = true) {
+        self.canOpenWeb = canOpenWeb
+        openWeb = { url in if canOpenWeb { UIApplication.shared.open(url) } }
+    }
 
     func setWaitingAsks(_ requestIDs: Set<String>) {
         guard requestIDs != waitingAsks else { return }
@@ -121,9 +127,10 @@ final class ChatLinks {
     /// one.
     func opens(_ target: ChatLinkTarget, scope: ChatLinkScope? = nil) -> Bool {
         switch target {
-        case .web: true
+        case .web: canOpenWeb
         case let .ask(requestID): openAsk != nil && waitingAsks.contains(requestID)
-        case .artifact, .attachment, .file: scope?.opens(target) ?? false
+        case .artifact, .attachment, .file:
+            (scope?.opens(target) ?? false) && (canOpenWeb || scope?.webPage(of: target) == nil)
         case .other: false
         }
     }
@@ -149,6 +156,7 @@ final class ChatLinks {
     /// The one way to the browser for a link that a Fonso has written. Its words can name another site than the one it leads to; then the
     /// person decides first.
     func openPage(_ url: URL, words: String, source: UIView? = nil) {
+        guard canOpenWeb else { return }
         guard let link = LinkWords.misled(words, address: url) else { return openWeb(url) }
         askAboutLink(link, source) { [openWeb] in openWeb(url) }
     }

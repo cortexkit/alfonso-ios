@@ -34,6 +34,8 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     private var loadedKey: String?
     private var cardKey: String { verifiedComputerID == nil ? loadedKey ?? elicitationID : elicitationID }
     private var appeared = false
+    /// How much of the page the keyboard covers.
+    private var keyboardHeight: CGFloat = 0
     private var readTask: Task<Void, Never>?
     private var clockTask: Task<Void, Never>?
     private var observationRevision = 0
@@ -72,7 +74,18 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         paper.clipsToBounds = true
         view.addSubview(paper)
         view.addSubview(header)
+        NotificationCenter.default.addObserver(self, selector: #selector(keyboardMoved(_:)), name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
         refreshContent()
+    }
+
+    @objc private func keyboardMoved(_ notification: Notification) {
+        guard let screenFrame = notification.userInfo?[UIResponder.keyboardFrameEndUserInfoKey] as? CGRect, let window = view.window else { return }
+        let frame = window.screen.coordinateSpace.convert(screenFrame, to: view)
+        keyboardHeight = frame.maxY >= view.bounds.maxY ? max(0, view.bounds.maxY - frame.minY) : 0
+        view.setNeedsLayout()
+        UIView.animate(withDuration: notification.userInfo?[UIResponder.keyboardAnimationDurationUserInfoKey] as? Double ?? 0.25) {
+            self.view.layoutIfNeeded()
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -120,8 +133,12 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         header.setNeedsLayout()
         if let scrolling: UIScrollView = (recoveryPasskeyBody as UIScrollView?) ?? approvalPage {
             scrolling.frame = CGRect(x: 0, y: top, width: view.bounds.width, height: max(0, view.bounds.height - top))
-            let inset = UIEdgeInsets(top: 0, left: 0, bottom: safe.bottom, right: 0)
-            if scrolling.contentInset != inset { scrolling.contentInset = inset }
+            // The keyboard would cover the buttons, and the page couldn't be scrolled far enough to reach them.
+            let inset = UIEdgeInsets(top: 0, left: 0, bottom: max(safe.bottom, keyboardHeight), right: 0)
+            if scrolling.contentInset != inset {
+                scrolling.contentInset = inset
+                approvalPage?.revealField()
+            }
         } else {
             content?.frame = CGRect(x: 0, y: top, width: view.bounds.width, height: max(0, view.bounds.height - top - safe.bottom))
         }

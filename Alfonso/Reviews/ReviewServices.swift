@@ -83,6 +83,14 @@ final class ReviewServices {
         runner = Task { await outbox.run() }
     }
 
+    func stop() {
+        runner?.cancel()
+        runner = nil
+        resolver.resolve = { _ in nil }
+        resolver.name = { _ in nil }
+        resolver.findHolder = { _, _ in nil }
+    }
+
     func forgetAccount() throws {
         outbox?.forgetAccount()
         try drafts?.forgetAll()

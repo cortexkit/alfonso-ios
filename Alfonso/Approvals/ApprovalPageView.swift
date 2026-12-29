@@ -57,6 +57,7 @@ final class ApprovalPageView: UIScrollView {
         if factsExpanded { expanded.insert("facts") }
         super.init(frame: .zero)
         contentInsetAdjustmentBehavior = .never
+        keyboardDismissMode = .interactive
         showsVerticalScrollIndicator = false
         accessibilityElements = [column]
         addSubview(column)
@@ -269,7 +270,8 @@ final class ApprovalPageView: UIScrollView {
         }
     }
 
-    /// Where the answer counts, what a worker works on, and what the request calls itself.
+    /// Where the answer counts and what a worker works on. What the request calls itself is left out: the heading names who really asks, and
+    /// the request's own name can be the same one with its project behind it.
     private func placeBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block {
         // Beside a name that this phone doesn't know, or that two Fonsos have, only the id says who it is.
         let id: String? = switch page.who {
@@ -278,10 +280,8 @@ final class ApprovalPageView: UIScrollView {
         }
         let head = words.head
         let lines = [head.place, head.askedOn, head.work].compactMap { $0.map(plain) }
-        let itself = head.callsItself.map(plain)
-        return Block(id: "place", says: lines + [itself ?? "", id ?? ""]) { [unowned self] in
-            ApprovalUI.column((id.map { [exact($0)] } ?? []) + lines.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }
-                + (itself.map { [ApprovalUI.text($0, AskPageFonts.meta, Palette.amber)] } ?? []), gap: 4)
+        return Block(id: "place", says: lines + [id ?? ""]) { [unowned self] in
+            ApprovalUI.column((id.map { [exact($0)] } ?? []) + lines.map { ApprovalUI.text($0, AskPageFonts.meta, Palette.inkSoft) }, gap: 4)
         }
     }
 
@@ -378,6 +378,13 @@ final class ApprovalPageView: UIScrollView {
     }
 
     // MARK: The field
+
+    /// Scrolls the field that is being typed in, and what is said about it, above the keyboard.
+    func revealField() {
+        guard let field, field.view.isFirstResponder else { return }
+        layoutIfNeeded()
+        scrollRectToVisible(field.box.convert(field.box.bounds, to: self).insetBy(dx: 0, dy: -12), animated: false)
+    }
 
     /// The same field for as long as the rules mean the same one, so what stands in it survives a new page, and nothing survives a new field.
     /// It never leaves its place meanwhile, not even for a moment, because it would lose the keyboard.

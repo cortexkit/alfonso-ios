@@ -93,7 +93,7 @@ final class ProgramInstallSheet: MenuScrollPage {
         }
         for (index, paragraph) in page.paragraphs.enumerated() {
             let box = if let terms = page.terms, index == page.paragraphs.count - 1 {
-                LinkedParagraph.box(paragraph, terms: terms, font: body, width: width, openURL: openURL)
+                LinkedParagraph.box(paragraph, link: terms, font: body, width: width, openURL: openURL)
             } else {
                 MenuBox.text(paragraph, body, PaperPalette.inkSoft, width: width)
             }
@@ -266,47 +266,5 @@ final class ProgramInstallingLabel: UILabel {
     func isSeen(in area: UIView) -> Bool {
         guard window != nil, isDescendant(of: area) else { return false }
         return convert(bounds, to: area).intersects(area.bounds)
-    }
-}
-
-/// A paragraph that ends "Anthropic’s terms apply.", with the terms as a link that leaves the app.
-private final class LinkedParagraph: UITextView, UITextViewDelegate {
-    private var openURL: (@MainActor (URL) -> Void)?
-
-    static func box(_ text: String, terms: ProgramWords.Terms, font: UIFont, width: CGFloat,
-                    openURL: @escaping @MainActor (URL) -> Void) -> MenuBox {
-        let height = make(text, terms, font, openURL).sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
-        return MenuBox(size: CGSize(width: width, height: ceil(height))) { make(text, terms, font, openURL) }
-    }
-
-    private static func make(_ text: String, _ terms: ProgramWords.Terms, _ font: UIFont,
-                             _ openURL: @escaping @MainActor (URL) -> Void) -> LinkedParagraph {
-        let view = LinkedParagraph(usingTextLayoutManager: true)
-        view.openURL = openURL
-        view.delegate = view
-        view.backgroundColor = .clear
-        view.textContainerInset = .zero
-        view.textContainer.lineFragmentPadding = 0
-        view.isScrollEnabled = false
-        view.isEditable = false
-        view.textDragInteraction?.isEnabled = false
-        view.linkTextAttributes = [.foregroundColor: PaperPalette.inkSoft, .underlineStyle: NSUnderlineStyle.single.rawValue]
-        let words = NSMutableAttributedString(string: "\(text) \(terms.sentence)",
-                                              attributes: [.font: font, .foregroundColor: PaperPalette.inkSoft])
-        let sentence = NSRange(location: words.length - terms.sentence.utf16.count, length: terms.sentence.utf16.count)
-        let name = (words.string as NSString).range(of: terms.name, options: .backwards, range: sentence)
-        // A translation may bend the words inside its sentence. The whole sentence is the link then.
-        words.addAttribute(.link, value: terms.url, range: name.location == NSNotFound ? sentence : name)
-        view.attributedText = words
-        view.accessibilityCustomActions = [UIAccessibilityCustomAction(name: terms.name) { _ in
-            openURL(terms.url)
-            return true
-        }]
-        return view
-    }
-
-    func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem, defaultAction: UIAction) -> UIAction? {
-        guard case .link(let url) = textItem.content else { return defaultAction }
-        return UIAction { [openURL] _ in openURL?(url) }
     }
 }

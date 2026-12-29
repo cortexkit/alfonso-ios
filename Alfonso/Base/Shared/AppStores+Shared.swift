@@ -8,5 +8,9 @@ extension AppStores: AppearanceStores {
         }
     }
 
-    @MainActor package var siteIcons: SiteIconStore { mainStore { SiteIconStore.makeShared(directory: places.siteIcons) } }
+    @MainActor package var siteIcons: SiteIconStore {
+        mainStore {
+            reachesOutside ? SiteIconStore.makeShared(directory: places.siteIcons) : SiteIconStore(network: nil, directory: nil)
+        }
+    }
 }

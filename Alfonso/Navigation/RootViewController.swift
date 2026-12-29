@@ -21,6 +21,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         }
 
         static let live = Self()
+        static let unavailable = Self(setSceneActive: { _, _ in }, setLocked: { _, _ in }, setCovered: { _, _ in })
     }
 
     enum Cover {
@@ -76,6 +77,12 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var coverRetry: Task<Void, Never>?
     private var pairingBatchPresentation: RootPairingBatchPresentation?
     private var pairingBatchLocked = false
+    private let wayToLookAround: @MainActor () async -> (() -> Void)?
+    private let answers: ProviderConsent?
+
+    var showsFirstPage: Bool {
+        (contentController as? PairingFlowController)?.route == .welcome && currentCover == nil
+    }
 
     /// Whether this phone is on an account. The key is in the Keychain, which tests don't share with the app.
     var isOnAccount: () -> Bool = { DeviceTokenStore().load() != nil }
@@ -91,15 +98,19 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         pushReport: PushRegistrationReport = .shared,
         pendingAgentCall: PendingLink<String> = PendingLink(),
         presenceLifecycle: PresenceLifecycle = .live,
-        projectsPollSleep: (@MainActor (Duration) async -> Void)? = nil
+        projectsPollSleep: (@MainActor (Duration) async -> Void)? = nil,
+        wayToLookAround: @escaping @MainActor () async -> (() -> Void)? = { nil },
+        consent: ProviderConsent? = nil
     ) {
         self.environment = environment
         self.activity = activity
         self.sceneState = sceneState
         self.pushReport = pushReport
         self.pendingAgentCall = pendingAgentCall
-        self.presenceLifecycle = presenceLifecycle
+        self.presenceLifecycle = environment.pages.account ? presenceLifecycle : .unavailable
         self.projectsPollSleep = projectsPollSleep
+        self.wayToLookAround = wayToLookAround
+        answers = consent
         super.init(nibName: nil, bundle: nil)
     }
 
@@ -121,6 +132,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             homeCover: homeCover,
             projectsPollSleep: projectsPollSleep,
             confirmationTaps: confirmationTaps,
+            catalogAccountID: environment.pages.account ? { RemotePairingScope.accountID(account: FedSettings.load()) } : { "" },
             onAddComputer: { [weak self] in self?.showAddComputer() },
             onUncoverHome: { [weak self] in self?.uncoverHome() },
             onRevealCallHome: { [weak self] in self?.dismissAllCovers() },
@@ -171,7 +183,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
                 let warmedBefore = await warmer.hasFinishedBefore()
                 if !warmedBefore { await warmer.warm() }
                 guard !Task.isCancelled else { return }
-                showHome()
+                if consent?.isGiven(.words) == false { askWhereWordsGo() } else { showHome() }
                 if warmedBefore { await warmer.warm() }
             } else {
                 let login = environment.loginModel
@@ -190,7 +202,10 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
                     model = signedIn
                 }
                 // The sign-in page still has to say that the phone was removed.
-                showPairing(model, signIn: returning || environment.deletionGate.removalToShow != nil)
+                let signIn = returning || environment.deletionGate.removalToShow != nil
+                let lookAround = !signIn && model == nil && login?.showsApprovalWait != true ? await wayToLookAround() : nil
+                guard !Task.isCancelled else { return }
+                showPairing(model, signIn: signIn, lookAround: lookAround)
             }
         }
     }
@@ -199,10 +214,26 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         PairingFlowModel(
             enrollmentService: environment.enrollmentService,
             localNetworkWarmer: environment.localNetworkWarmer,
-            stateStore: environment.pairingStateStore)
+            stateStore: environment.pairingStateStore,
+            consent: consent)
     }
 
-    private func showPairing(_ started: PairingFlowModel? = nil, signIn: Bool = false) {
+    /// What the person has agreed to, or nil in the demo and on fixtures, from
+    /// which nothing reaches a provider.
+    private var consent: ProviderConsent? {
+        environment.pages.account && environment.loginModel != nil ? answers : nil
+    }
+
+    /// A phone that got its computers before the app asked shows the question
+    /// once at each start until the person agrees. Nothing waits for the answer.
+    private func askWhereWordsGo() {
+        installContent(WhereWordsGoPage(agree: { [weak self] in
+            self?.consent?.give(.words)
+            self?.showHome()
+        }, notNow: { [weak self] in self?.showHome() }))
+    }
+
+    private func showPairing(_ started: PairingFlowModel? = nil, signIn: Bool = false, lookAround: (() -> Void)? = nil) {
         guard !environment.deletionGate.isDeleted else { return }
         let model = started ?? makePairingModel()
         if started == nil, signIn || environment.loginModel?.showsApprovalWait == true {
@@ -212,7 +243,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         let host = PairingFlowController(
             model: model,
             environment: environment,
-            sceneState: sceneState)
+            sceneState: sceneState,
+            openDiagnostics: { [weak self] in self?.showConnectionSettings() }, lookAround: lookAround)
         installContent(host)
         let gear = SetupGear { [weak self] in self?.openSettingsBeforePairing() }
         setupGear = gear
@@ -444,6 +476,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     }
 
     func showAddComputer() {
+        guard environment.pages.account else { return }
         let host = AddComputerSheet(environment: environment, close: { [weak self] in self?.dismissCurrentCover() })
         presentCover(.addComputer, controller: host)
     }
@@ -698,6 +731,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     func rereadApprovalStorage() { environment.loginModel?.approvalStorageDidBecomeAvailable() }
 
     private func startPairingBatchPresentation() {
+        guard environment.pages.account else { return }
         pairingBatchLocked = !UIApplication.shared.isProtectedDataAvailable
         let presentation = RootPairingBatchPresentation(batches: environment.pairingBatches, root: self) { [weak self] in
             guard let self else { return false }

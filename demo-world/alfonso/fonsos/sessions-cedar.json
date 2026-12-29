@@ -1,0 +1,1 @@
+{"result":{"incarnation":"a97ce84661845f61","next_cursor":null,"sessions":[{"ended_at_ms":null,"harness":"broca","liveness":"active","network":"unknown","project_root":"Corner bakery","ref":"6482d15722f94896cd608dea48da2620","ref_kind":"broca-session","registered_at_ms":1806046200000,"runner":"broca","session":"ses_12362232f6150089307d"}]}}

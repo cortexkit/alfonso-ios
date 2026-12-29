@@ -102,7 +102,10 @@ final class AlfonChatViewController: UIViewController {
         refreshScreen()
     }
     let levelWiring: ChatLevelWiring
-    var agentInteractions = AgentInteractions()
+    var agentInteractions = AppStores.current.reachesOutside ? AgentInteractions()
+        : AgentInteractions(picture: { _ in nil }, donate: { _ in }, deleteAll: {})
+    /// Whether a message may take in a recording, a photo or a file.
+    var takesFromPhone = AppStores.current.reachesOutside
     let computerName: String?
     let session: String
     let harness: String
@@ -290,6 +293,10 @@ final class AlfonChatViewController: UIViewController {
         scope.openNoticePage = { [weak self] source in self?.selectNoticeCard(source) }
         if !isReadOnly {
             scope.quoteSelection = { [weak self] text in self?.appendQuote(text) }
+        }
+        scope.reportWords = { [weak self] words in
+            guard let self else { return }
+            WordsReportSheet.present(words, from: self)
         }
         return scope
     }()

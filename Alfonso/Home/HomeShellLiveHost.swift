@@ -139,6 +139,7 @@ final class HomeShellLiveController {
         }
         permissionsFleet.publish([:])
         coordinator.permissionsFleet = permissionsFleet
+        coordinator.pages = environment.pages
         if let userProfile { coordinator.userProfile = userProfile }
         coordinator.wakeRoomTitle = { [weak environment] in environment?.heldRoomTitle($0) }
         coordinator.requestWakeRoomList = { [weak environment] in
@@ -173,7 +174,7 @@ final class HomeShellLiveController {
                     switch section {
                     case .computers:
                         return ComputersController(model: computersList, attention: attentionList, open: pushComputer,
-                                                   addComputer: openAddComputer)
+                                                   addComputer: environment.pages.account ? openAddComputer : nil)
                     case .flows:
                         if let userProfile, !userProfile.hasRead { userProfile.refresh() }
                         let page = FlowsPage(model: environment.flows, agents: coordinator.flowAgentChoices(), sceneState: sceneState,
@@ -186,7 +187,9 @@ final class HomeShellLiveController {
                         return page
                     case .quotas:
                         let page = QuotasPage(model: environment.quotas, sceneState: sceneState)
-                        page.openBudgets = { [weak self] in self?.openMenuDestination(.budgets) }
+                        if environment.pages.menu.contains(.budgets) {
+                            page.openBudgets = { [weak self] in self?.openMenuDestination(.budgets) }
+                        }
                         page.openPlace = { [weak self] in self?.openPlace($0) }
                         quotasPage = page
                         return page
@@ -250,6 +253,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var harnessMoveChatID: String?
     var permissionsFleet: PermissionsFleetContext?
     var userProfile = UserProfileStore(computers: { [] })
+    var pages = AppPages.all
     lazy var chatLevelStores = ChatLevelWiring.Stores.shared
     /// Every paired computer's client, in the saved order.
     private let computers: [any ManagementClient]
@@ -646,7 +650,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             guard let self, let row = loader.rows.first(where: { $0.id == id }) else { return }
             await pageSource(for: row.agent).wakeBeforeSending(messageFrom: written)
         }
-        for fed in computers.compactMap({ $0 as? FedManagementClient }) {
+        for fed in computers.compactMap({ $0 as? any PairedComputerClient }) {
             guard let key = fed.computerID, reachabilityTasks[key] == nil else { continue }
             reachabilityTasks[key] = Task { [weak self] in
                 for await _ in await fed.reachabilityChanges() {
@@ -820,9 +824,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     func makeMenu() -> UIViewController {
         let menu = MenuDrawerViewController(
             current: controller?.section ?? .alfonsos,
-            account: accountEmails?.email ?? AccountEmailStore().email)
+            account: pages.account ? accountEmails?.email ?? AccountEmailStore().email : nil, pages: pages.menu)
         Task { [weak self, weak menu] in
-            guard let self else { return }
+            guard let self, pages.account else { return }
             let connections = await hiringConnections()
             guard !connections.isEmpty else { return }
             menu?.offerHiring { [weak self, weak menu] in
@@ -1221,7 +1225,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// What each computer's dials found out about why it can't be reached.
     private func readAbsences() -> [Int: ComputerAbsence] {
         Dictionary(uniqueKeysWithValues: computers.enumerated().compactMap { index, computer in
-            (computer as? FedManagementClient).map { (index, $0.reachabilitySnapshot.absence) }
+            (computer as? any PairedComputerClient).map { (index, $0.reachabilitySnapshot.absence) }
         })
     }
 
@@ -3694,6 +3698,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             compositions: compositions,
             sessionRoute: binding.route, sessionRunner: binding.magicContextRunner, routeLifetime: binding.lifetime,
             routeLookupPending: !binding.confirmedThisLaunch)
+        controller.takesFromPhone = pages.phone
         controller.movedSendDestination = { [weak self, weak binding] in
             guard let self, let binding, self.sessionRoutes[agentID] === binding,
                   self.loader.freshlyClaimedHolder(for: agentID) == binding.computer else { return (false, nil) }

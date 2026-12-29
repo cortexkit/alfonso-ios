@@ -120,6 +120,23 @@ func tap(_ action: UIAction) {
         #expect(quoted == "Ask @ALE, then read the notes")
     }
 
+/// "Report…" stands last, below what iOS and the app offer, and takes the marked words. A chat that can't quote still offers it.
+@Test func aFonsosMarkedWordsCanBeReported() throws {
+        let text = SelectableMarkdownTextView()
+        text.setMarkdown("The upper path. It stays dry.", pointSize: 16, lineSpacing: 0, blockSpacing: 6)
+        let range = [NSValue(range: (text.attributedText.string as NSString).range(of: "It stays dry."))]
+        let copy = UIAction(title: "Copy") { _ in }
+        var reported = ""
+        for quote in [{ _ in }, nil] as [((String) -> Void)?] {
+            let menu = ChatQuoteMenu.menu(textView: text, ranges: range, suggestedActions: [copy], quote: quote, report: { reported = $0 })
+            #expect(actions(in: menu).map(\.title) == ["Copy"] + (quote == nil ? [] : ["Quote"]) + ["Report…"])
+            tap(try #require(actions(in: menu).last))
+            #expect(reported == "It stays dry.")
+            reported = ""
+        }
+        #expect(actions(in: ChatQuoteMenu.menu(textView: text, ranges: range, suggestedActions: [copy], quote: nil)).map(\.title) == ["Copy"])
+    }
+
 @Test func quoteMenuExpandsSelectedRichInlineChips() async throws {
         let prepared = try await RichProseResilienceTestsHelpers.prepare(
             "Before <Badge>healthy</Badge> and <Badge>release notes</Badge> after.")
@@ -174,7 +191,7 @@ func menu(for text: UITextView, length: Int, suggestions: [UIMenuElement]) throw
         #expect(texts.count == 2)
         for text in texts {
             let offered = try menu(for: text, length: 8, suggestions: suggestions)
-            #expect(actions(in: offered).map(\.title) == ["Copy", "Quote", "Look Up"])
+            #expect(actions(in: offered).map(\.title) == ["Copy", "Quote", "Look Up", "Report…"])
             #expect(actions(in: offered)[0] === copy)
             #expect(actions(in: offered)[2] === lookup)
             #expect(!actions(in: try menu(for: text, length: 0, suggestions: suggestions)).contains { $0.title == "Quote" })

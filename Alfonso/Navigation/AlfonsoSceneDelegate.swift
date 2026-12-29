@@ -7,16 +7,30 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     private var duties: RootSurfaceDuties?
     private var operatorPresence: OperatorPresencePresentation?
     private var appTooOld: AppTooOldPresentation?
+    /// What the app's own root is made from, at the start and after a demo.
+    private struct Launch {
+        let app: PushAppDelegate
+        let actions: RootSurfaceDuties.Actions
+        let projectsPollSleep: (@MainActor (Duration) async -> Void)?
+    }
+    private var launch: Launch?
+    private(set) var demo: DemoSession?
+    /// Ends the demo when an alert is tapped, which belongs to the app itself.
+    private var demoTaps: Task<Void, Never>?
+    /// The world behind "Look around first". A test puts its own here.
+    var demoWorld: URL? = DemoSession.shippedWorld
     private var loggedPhase: ConnectionLog.Phase?
     private weak var activeGooglePrompt: GoogleLoginPrompt?
     private(set) var pendingAgentCall: PendingLink<String>?
     private let resolveAgentID: (NSUserActivity) -> String?
+    private let pushReport: PushRegistrationReport
 
     override convenience init() {
         self.init(resolveAgentID: { AgentCallActivity.agentID(from: $0) })
     }
 
-    init(resolveAgentID: @escaping (NSUserActivity) -> String?) {
+    init(pushReport: PushRegistrationReport = .shared, resolveAgentID: @escaping (NSUserActivity) -> String?) {
+        self.pushReport = pushReport
         self.resolveAgentID = resolveAgentID
         super.init()
     }
@@ -35,6 +49,7 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     ) {
         let state = scene.activationState
         logScenePhase(state)
+        launch = Launch(app: app, actions: actions, projectsPollSleep: projectsPollSleep)
         let host: UIViewController
         #if DEBUG
         if let fixture = Self.launchFixture(arguments: arguments, app: app, sceneState: state) {
@@ -49,19 +64,25 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
         for activity in activities { continueActivity(activity) }
 
         let window = AppWindow(windowScene: scene)
+        followAppearance(window)
+        window.rootViewController = host
+        self.window = window
+        window.makeKeyAndVisible()
+        if host is RootViewController { watchForTooOld(app.environment, window: window, state: state) }
+    }
+
+    private func followAppearance(_ window: UIWindow) {
         let appearance = AppearancePreference.shared
         appearance.followWindows {
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.flatMap(\.windows)
         }
         appearance.track(window)
-        window.rootViewController = host
-        self.window = window
-        window.makeKeyAndVisible()
-        if host is RootViewController {
-            let notice = AppTooOldPresentation(environment: app.environment, window: window)
-            appTooOld = notice
-            notice.updateState(state)
-        }
+    }
+
+    private func watchForTooOld(_ environment: AppEnvironment, window: AppWindow, state: UIScene.ActivationState) {
+        let notice = AppTooOldPresentation(environment: environment, window: window)
+        appTooOld = notice
+        notice.updateState(state)
     }
 
     #if DEBUG
@@ -147,25 +168,122 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
         app: PushAppDelegate, state: UIScene.ActivationState, actions: RootSurfaceDuties.Actions,
         projectsPollSleep: (@MainActor (Duration) async -> Void)?
     ) -> RootViewController {
+        makeRoot(environment: app.environment, activity: app.activity, pushReport: pushReport, state: state, actions: actions,
+                 projectsPollSleep: projectsPollSleep, wayToLookAround: { [weak self] in await self?.wayIntoDemo() })
+    }
+
+    private func makeRoot(
+        environment: AppEnvironment, activity: UserActivityMonitor, pushReport: PushRegistrationReport,
+        state: UIScene.ActivationState, actions: RootSurfaceDuties.Actions,
+        projectsPollSleep: (@MainActor (Duration) async -> Void)?,
+        wayToLookAround: @escaping @MainActor () async -> (() -> Void)? = { nil }
+    ) -> RootViewController {
         let call = PendingLink<String>()
         pendingAgentCall = call
         let host = RootViewController(
-            environment: app.environment,
-            activity: app.activity,
+            environment: environment,
+            activity: activity,
             sceneState: state,
+            pushReport: pushReport,
             pendingAgentCall: call,
-            projectsPollSleep: projectsPollSleep)
-        duties = RootSurfaceDuties(environment: app.environment, state: state, actions: actions)
-        let presence = OperatorPresencePresentation(
-            environment: app.environment, root: host, confirmationTaps: host.confirmationTaps)
-        operatorPresence = presence
-        presence.updateState(state)
+            projectsPollSleep: projectsPollSleep,
+            wayToLookAround: wayToLookAround,
+            consent: .current)
+        duties = RootSurfaceDuties(environment: environment, state: state, actions: actions)
+        if environment.pages.account {
+            let presence = OperatorPresencePresentation(
+                environment: environment, root: host, confirmationTaps: host.confirmationTaps)
+            operatorPresence = presence
+            presence.updateState(state)
+        }
         return host
     }
 
+    // MARK: The demo
+
+    /// Validate off the main actor before offering a link. The actual visit
+    /// opens a new world so waiting on the first page doesn't age its story.
+    private func wayIntoDemo() async -> (() -> Void)? {
+        guard let demoWorld, let world = await Self.readWorld(at: demoWorld), !world.computers.isEmpty else { return nil }
+        return { [weak self] in
+            Task { await self?.enterDemo() }
+        }
+    }
+
+    private static func readWorld(at folder: URL) async -> DemoWorld? {
+        await Task.detached(priority: .userInitiated) { try? DemoWorld.load(from: folder) }.value
+    }
+
+    /// Puts the demo in the place of the first page. Only from there: a phone
+    /// with a computer, or one that has begun to add one, stays where it is.
+    @discardableResult
+    func enterDemo() async -> Bool {
+        guard demo == nil, let launch, let demoWorld, let first = host as? RootViewController, first.showsFirstPage else { return false }
+        // What the app still starts would else take the demo's stores.
+        await launch.app.environment.queuesHaveStarted()
+        // Loaded anew, because its story begins with the loading.
+        guard let world = await Self.readWorld(at: demoWorld), !world.computers.isEmpty,
+              await launch.app.environment.pairingStateStore.isPaired() == false,
+              demo == nil, host === first, first.showsFirstPage, launch.app.environment.computerClients.isEmpty,
+              let window = window as? AppWindow, let scene = window.windowScene else { return false }
+        takeDownRoot(in: window)
+        let demo = DemoSession(world: world)
+        self.demo = demo
+        let state = scene.activationState
+        show(makeRoot(environment: demo.environment, activity: UserActivityMonitor(), pushReport: demo.pushReport, state: state,
+                      actions: .withoutAccountOrNetwork, projectsPollSleep: launch.projectsPollSleep),
+             in: window, environment: demo.environment, state: state)
+        window.onLeaveDemo = { [weak self] in self?.leaveDemo() }
+        demoTaps = Task { [weak self, pushReport] in
+            for await taps in Observations({ @MainActor in pushReport.pendingTaps }) where !taps.isEmpty {
+                self?.leaveDemo()
+                break
+            }
+        }
+        return true
+    }
+
+    /// Nothing in a demo is worth keeping, so this asks nothing.
+    func leaveDemo() {
+        guard let demo, let launch, let window = window as? AppWindow else { return }
+        window.onLeaveDemo = nil
+        takeDownRoot(in: window)
+        end(demo)
+        let state = window.windowScene?.activationState ?? .foregroundInactive
+        show(makeRoot(app: launch.app, state: state, actions: launch.actions, projectsPollSleep: launch.projectsPollSleep),
+             in: window, environment: launch.app.environment, state: state)
+        launch.app.publishDeferredRoute()
+    }
+
+    private func end(_ demo: DemoSession) {
+        demoTaps?.cancel()
+        demoTaps = nil
+        demo.end()
+        self.demo = nil
+    }
+
+    private func takeDownRoot(in window: UIWindow) {
+        window.endEditing(true)
+        host?.dismiss(animated: false)
+        stopRoot()
+        window.rootViewController = nil
+        AppearancePreference.shared.stopFollowingWindows()
+    }
+
+    private func show(_ root: RootViewController, in window: AppWindow, environment: AppEnvironment, state: UIScene.ActivationState) {
+        host = root
+        followAppearance(window)
+        window.rootViewController = root
+        watchForTooOld(environment, window: window, state: state)
+    }
+
+    // MARK: The scene's life
+
     func sceneDidBecomeActive(_ scene: UIScene) {
-        DeviceOwnerCheck.refresh()
-        (host as? RootViewController)?.rereadApprovalStorage()
+        if demo == nil {
+            DeviceOwnerCheck.refresh()
+            (host as? RootViewController)?.rereadApprovalStorage()
+        }
         updateState(.foregroundActive)
     }
     func sceneWillResignActive(_ scene: UIScene) { updateState(.foregroundInactive) }
@@ -174,6 +292,10 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func updateState(_ state: UIScene.ActivationState) {
         logScenePhase(state)
+        passOn(state)
+    }
+
+    private func passOn(_ state: UIScene.ActivationState) {
         #if DEBUG
         if let fixture = (host as? UINavigationController)?.viewControllers.first as? AskEvidenceFixtureHost {
             fixture.setSceneState(state)
@@ -189,6 +311,7 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func logScenePhase(_ state: UIScene.ActivationState) {
+        guard demo == nil else { return }
         let phase: ConnectionLog.Phase
         switch state {
         case .foregroundActive: phase = .active
@@ -208,6 +331,8 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func scene(_ scene: UIScene, openURLContexts contexts: Set<UIOpenURLContext>) {
+        // The app itself opened the link that leads back here, not the demo.
+        leaveDemo()
         for context in contexts {
             if forwardGoogleReturn(context.url, from: ObjectIdentifier(scene)) { break }
         }
@@ -230,18 +355,33 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func continueActivity(_ activity: NSUserActivity) {
-        guard let pendingAgentCall, let agentID = resolveAgentID(activity) else { return }
-        pendingAgentCall.value = agentID
+        guard pendingAgentCall != nil, let agentID = resolveAgentID(activity) else { return }
+        leaveDemo()
+        pendingAgentCall?.value = agentID
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {
+        logScenePhase(.background)
+        stopRoot()
+        if let demo {
+            AppearancePreference.shared.stopFollowingWindows()
+            end(demo)
+        }
+        window?.isHidden = true
+        window?.rootViewController = nil
+        window = nil
+        launch = nil
+    }
+
+    /// Ends everything that lives with the root. The next one gets its own.
+    private func stopRoot() {
         activeGooglePrompt?.cancel()
         activeGooglePrompt = nil
         (host as? RootViewController)?.dismantle()
         #if DEBUG
         (host as? RouteWalkLaunchFixture)?.dismantle()
         #endif
-        updateState(.background)
+        passOn(.background)
         duties?.cancel()
         duties = nil
         operatorPresence?.stop()
@@ -249,9 +389,6 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
         appTooOld?.stop()
         appTooOld = nil
         pendingAgentCall = nil
-        window?.isHidden = true
-        window?.rootViewController = nil
-        window = nil
         host = nil
     }
 }

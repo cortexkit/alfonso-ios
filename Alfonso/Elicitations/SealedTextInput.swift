@@ -82,6 +82,8 @@ final class SealedTextSecureField: UITextField {
         field.smartInsertDeleteType = .no
         field.autocapitalizationType = .none
         field.textContentType = nil
+        field.returnKeyType = .done
+        field.delegate = coordinator
         field.backgroundColor = .clear
         field.font = .preferredFont(forTextStyle: .body)
         field.adjustsFontForContentSizeCategory = true
@@ -102,9 +104,11 @@ final class SealedTextSecureField: UITextField {
         CGSize(width: size.width, height: font?.lineHeight ?? 0)
     }
 
-    @MainActor final class Coordinator: NSObject {
+    @MainActor final class Coordinator: NSObject, UITextFieldDelegate {
         let entry: SealedTextEntry
         init(entry: SealedTextEntry) { self.entry = entry }
+        /// Done only puts the keyboard away. Sending stays a button of its own.
+        func textFieldShouldReturn(_ textField: UITextField) -> Bool { textField.resignFirstResponder() }
         @objc func changed(_ field: UITextField) {
             entry.text = field.text ?? ""
             (field as? SealedTextSecureField)?.valueDidChange?()

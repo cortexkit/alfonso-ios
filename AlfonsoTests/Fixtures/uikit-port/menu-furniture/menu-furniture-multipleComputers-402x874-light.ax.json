@@ -13,7 +13,7 @@
         123
       ]
     ],
-    "label" : "Codex, 63 percent, 5-hour limit left",
+    "label" : "Codex, 38 percent, 5-hour limit used",
     "readingOrder" : 0,
     "traits" : 1
   },
@@ -31,7 +31,7 @@
         123
       ]
     ],
-    "label" : "Claude, 63 percent, 5-hour limit left",
+    "label" : "Claude, 38 percent, 5-hour limit used",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -85,7 +85,7 @@
         29.666666666666686
       ]
     ],
-    "label" : "5 hours, 5 of 8 left",
+    "label" : "5 hours, 3 of 8 used",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -103,7 +103,7 @@
         29.666666666666686
       ]
     ],
-    "label" : "Week, 7.2 of 8 left",
+    "label" : "Week, 0.8 of 8 used",
     "readingOrder" : 5,
     "traits" : 64
   },

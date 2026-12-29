@@ -7,6 +7,10 @@ single emergency-off switch and is enabled. Setting it to false hides all call
 buttons; enabling it still requires the normal device and capability checks.
 Simulator builds never offer the button or request a lease.
 
+The first call on a phone waits for one question: the sound goes straight from
+the phone to the provider of the voice, not through a computer. `ProviderConsent`
+(`Alfonso/Consent/`) keeps the yes. Before it the phone asks the computer for no `realtime.token`.
+
 `CallCoordinator` retains the full-screen `CallScreen` and `CallSession` across
 backgrounding. CallKit owns outgoing-call activation and interruption. WebRTC
 uses manual audio: CallKit activation alone does not enable it; the computer

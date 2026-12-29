@@ -211,6 +211,15 @@ struct UserFacingCopyTests {
     /// them to another. The desktop app words these the same way. The plural names every computer at once, so no single
     /// computer is being called "yours", which is what the scan exists to stop.
     static let everyComputerCopy: [(path: String, text: String)] = [
+        // Where words and voices go, asked before the first computer is paired and before the first call.
+        (path: "Alfonso/Consent/ProviderConsent.swift",
+         text: "CortexKit doesn’t hear the call. What is said comes back to your computer as text."),
+        (path: "Alfonso/Consent/ProviderConsent.swift",
+         text: "While a call lasts, this phone sends your voice straight to the provider of the voice that you’ve set on your computer. With the camera on, its picture goes there, too."),
+        (path: "Alfonso/Consent/WhereWordsGoPage.swift",
+         text: "To your computers"),
+        (path: "Alfonso/Consent/WhereWordsGoPage.swift",
+         text: "To answer you, a Fonso, an AI agent on your computer, sends what it needs to its provider, for example Anthropic, OpenAI or Google: what you write, and what it reads on your computer for the task."),
         (path: "Alfonso/Secrets/SecretsScreen.swift", text: "Delete %(name)@ on all your computers?"),
         (path: "Alfonso/Secrets/SecretsViewModel.swift",
          text: "Your computers hold different versions of %(name)@, so nothing was deleted. Choose the one to keep on a computer first."),

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The corner bakery</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fbf5ea; color: #3b2a1c; font: 17px/1.5 Georgia, serif; }
+  main { max-width: 640px; margin: 0 auto; padding: 0 20px 40px; }
+  header { background: #e9c98f; text-align: center; padding: 28px 20px 22px; }
+  h1 { margin: 10px 0 2px; font-size: 32px; line-height: 1.15; }
+  h2 { margin: 32px 0 10px; font-size: 22px; }
+  p { margin: 0 0 10px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid #e6d6bb; }
+  li svg { flex: none; width: 64px; height: 44px; }
+  li b { display: block; font-size: 18px; }
+  li small { color: #7a6046; font-size: 15px; }
+  li span:last-child { margin-left: auto; font-weight: bold; }
+  .phone { display: block; margin: 24px 0 0; padding: 16px; border-radius: 16px; background: #8a4b22; color: #fff;
+           text-align: center; text-decoration: none; }
+  .phone strong { display: block; font-size: 34px; letter-spacing: 1px; }
+  #call { display: none; margin-top: 12px; text-align: center; }
+  #call:target { display: block; }
+  table { width: 100%; border-collapse: collapse; }
+  td { padding: 6px 0; border-top: 1px solid #e6d6bb; }
+  td:last-child { text-align: right; }
+</style>
+</head>
+<body>
+<header>
+  <svg width="120" height="72" viewBox="0 0 120 72" role="img" aria-label="A loaf of bread">
+    <ellipse cx="60" cy="40" rx="54" ry="27" fill="#b8722f"/>
+    <ellipse cx="60" cy="35" rx="50" ry="23" fill="#d9964a"/>
+    <path d="M30 22l10 24M52 14l10 30M74 14l10 30" stroke="#f3d5a4" stroke-width="5" stroke-linecap="round"/>
+  </svg>
+  <h1>The corner bakery</h1>
+  <p>Good morning! Come in while it's warm.</p>
+</header>
+<main>
+  <h2>Today's breads</h2>
+  <ul>
+    <li>
+      <svg viewBox="0 0 64 44" aria-hidden="true"><ellipse cx="32" cy="24" rx="28" ry="16" fill="#8f5a2b"/><path d="M14 18l36 12" stroke="#d8b07a" stroke-width="4"/></svg>
+      <span><b>Dark rye</b><small>With sourdough, keeps for a week</small></span><span>4.80</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 64 44" aria-hidden="true"><rect x="6" y="14" width="52" height="18" rx="9" fill="#d79a4f"/><path d="M18 14l6 18M32 14l6 18" stroke="#f4dcb0" stroke-width="3"/></svg>
+      <span><b>Long white loaf</b><small>Crisp outside, soft inside</small></span><span>2.40</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 64 44" aria-hidden="true"><circle cx="32" cy="22" r="18" fill="#c98a45"/><g fill="#5b3a1e"><circle cx="25" cy="17" r="2"/><circle cx="36" cy="14" r="2"/><circle cx="40" cy="25" r="2"/><circle cx="29" cy="28" r="2"/></g></svg>
+      <span><b>Walnut bread</b><small>Good with cheese</small></span><span>5.20</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 64 44" aria-hidden="true"><path d="M8 32c4-18 14-24 24-24s20 6 24 24c-10-8-16-10-24-10s-14 2-24 10z" fill="#e0a755"/></svg>
+      <span><b>Butter croissant</b><small>Until ten o'clock, or until they're gone</small></span><span>1.60</span>
+    </li>
+  </ul>
+  <a class="phone" href="#call">Call us, we'll put it aside<strong>555 0142</strong></a>
+  <p id="call">This is a demo, so nobody picks up. On the real page the call begins now.</p>
+  <h2>Open</h2>
+  <table>
+    <tr><td>Tuesday to Saturday</td><td>7 to 18</td></tr>
+    <tr><td>Sunday</td><td>8 to 12</td></tr>
+    <tr><td>Monday</td><td>closed</td></tr>
+  </table>
+</main>
+</body>
+</html>

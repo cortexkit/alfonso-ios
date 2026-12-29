@@ -208,6 +208,7 @@ final class SignInPage: SignInSourcePage {
     private let openAccess: (String) -> Void
     private let openComputer: (SignInsComputer) -> Void
     private let openURL: @MainActor (URL) -> Void
+    private let canOpenWeb = AppStores.current.reachesOutside
     /// Set until the page has asked how the key is paid by itself, once.
     private var asksCost: Bool
     private lazy var priceChecks = PriceCheckLifetime(check: { [weak self] in self?.recheck($0) })
@@ -321,7 +322,7 @@ final class SignInPage: SignInSourcePage {
             let detail = [state.note, state.elsewhere].compactMap { $0 }.joined(separator: "\n")
             facts.append(.init(label: state.line, labelColor: state.isProblem ? PaperPalette.warning : PaperPalette.ink,
                                detail: detail.isEmpty ? nil : detail))
-            if let link = state.link, let url = state.linkURL {
+            if canOpenWeb, let link = state.link, let url = state.linkURL {
                 facts.append(.init(label: link, labelColor: PaperPalette.info, trailing: .outward,
                                     open: { [model, openURL] in if model.stillShows(row) { openURL(url) } }))
             }

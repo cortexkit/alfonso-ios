@@ -55,7 +55,7 @@ final class PlanPriceBook {
         // A struct client has no lasting identity to keep a book under.
         guard type(of: client) is AnyClass else { return PlanPriceBook() }
         let key = client as AnyObject
-        let pairing = (client as? FedManagementClient)?.pushPairingGeneration
+        let pairing = (client as? any PairedComputerClient)?.pushPairingGeneration
         if let book = books.object(forKey: key), book.pairing == pairing { return book }
         let book = PlanPriceBook(pairing: pairing)
         books.setObject(book, forKey: key)

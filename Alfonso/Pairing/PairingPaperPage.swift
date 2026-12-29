@@ -62,8 +62,9 @@ struct PairingPaperMenu {
     func footnote(_ text: String) -> MenuBox { meta(text).inset(x: Self.inset, width: width) }
 
     /// Quiet text that does something, large enough for a finger.
-    func link(_ title: String, enabled: Bool = true, action: @escaping () -> Void) -> MenuBox {
-        let text = MenuBox.text(title, metaFont, PaperPalette.info, width: inner)
+    func link(_ title: String, enabled: Bool = true, font: UIFont? = nil, color: UIColor = PaperPalette.info,
+              width: CGFloat? = nil, action: @escaping () -> Void) -> MenuBox {
+        let text = MenuBox.text(title, font ?? metaFont, color, width: width ?? inner)
         let vertical = max(6, ceil((44 - text.size.height) / 2))
         return text.inset(x: Self.inset, top: vertical, bottom: vertical).action(title, enabled: enabled, perform: action)
     }

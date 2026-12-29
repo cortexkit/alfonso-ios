@@ -127,7 +127,7 @@ actor SecretVaultSession {
 
     private let client: any ManagementClient
     private let pairedComputers: @Sendable () -> [PairedComputer]
-    private let keyStore: SecretPhoneKeyStore
+    private let keyStore: SecretPhoneKeyStore?
     /// This phone's fingerprint, as the computer's pairing names it
     /// (`fed-phone:<fingerprint>`). A delete envelope must carry it, and the
     /// vault refuses one whose fingerprint isn't the route's.
@@ -144,7 +144,7 @@ actor SecretVaultSession {
 
     init(
         client: any ManagementClient,
-        keyStore: SecretPhoneKeyStore,
+        keyStore: SecretPhoneKeyStore?,
         deviceFingerprint: @escaping @Sendable () async -> String?,
         clock: @escaping @Sendable () -> Date = { Date() },
         mintID: @escaping @Sendable () -> String = { CrockfordULID.makeNow() },
@@ -249,6 +249,7 @@ actor SecretVaultSession {
 
     private func loadKeys() throws(SecretFault) -> SecretPhoneKeys {
         if let keys { return keys }
+        guard let keyStore else { throw .signingKeyUnavailable(.sealedStorageUnavailable) }
         let loaded = try keyStore.loadOrCreate()
         keys = loaded
         return loaded
@@ -563,6 +564,7 @@ extension SecretVaultSession {
         guard let fingerprint = await deviceFingerprint() else {
             throw SecretFault.signingKeyUnavailable(.fingerprintUnavailable)
         }
+        guard let keyStore else { throw SecretFault.signingKeyUnavailable(.sealedStorageUnavailable) }
         return (fingerprint, try keyStore.existingApproval())
     }
 }

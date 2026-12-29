@@ -6,12 +6,12 @@
     ],
     "frame" : [
       [
-        36.33333333333333,
-        206.33333333333331
+        16,
+        140
       ],
       [
-        65,
-        58.66666793823242
+        124,
+        94
       ]
     ],
     "label" : "Alfonso",
@@ -24,12 +24,12 @@
     ],
     "frame" : [
       [
-        32,
-        280.66666666666663
+        16,
+        244
       ],
       [
-        338,
-        208.66666666666663
+        370,
+        147
       ]
     ],
     "label" : "Pair once, in person; then reach home from anywhere.",
@@ -42,15 +42,15 @@
     ],
     "frame" : [
       [
-        16,
-        595.9999999999999
+        32,
+        465.33333333333337
       ],
       [
-        370,
-        222
+        125.66666666666669,
+        38.333333333333314
       ]
     ],
-    "label" : "Add this phone → sign in → scan the computer's pairing code.",
+    "label" : "1. Sign in",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -61,14 +61,14 @@
     "frame" : [
       [
         32,
-        833
+        507.6666666666667
       ],
       [
-        269.66666666666663,
-        43
+        310.6666666666667,
+        98.33333333333331
       ]
     ],
-    "label" : "1. Add this phone",
+    "label" : "With your CortexKit account. If you don't have one, you make it here.",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -79,14 +79,14 @@
     "frame" : [
       [
         32,
-        878
+        638.3333333333334
       ],
       [
-        302.66666666666663,
-        119.66666666666674
+        258.3333333333333,
+        38.33333333333337
       ]
     ],
-    "label" : "Sign in to your CortexKit account so this device is yours.",
+    "label" : "2. Pair a computer",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -96,17 +96,17 @@
     ],
     "frame" : [
       [
-        16,
-        528
+        32,
+        680.6666666666667
       ],
       [
-        370,
-        68
+        328,
+        164.33333333333337
       ]
     ],
-    "label" : "How it works",
+    "label" : "On the computer, open Alfonso and choose Computers, then Add a phone. Then scan the code it shows.",
     "readingOrder" : 5,
-    "traits" : 65600
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -115,15 +115,105 @@
     "frame" : [
       [
         16,
-        116
+        881
       ],
       [
         370,
-        62.33333333333334
+        67
+      ]
+    ],
+    "label" : "Get started",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        63.166666666666686,
+        960
+      ],
+      [
+        275.66666666666663,
+        50.33333333333337
+      ]
+    ],
+    "label" : "Look around first",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        157,
+        1034.3333333333335
+      ],
+      [
+        88,
+        44.33333333333326
+      ]
+    ],
+    "label" : "Help",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        114.16666666666667,
+        1088.6666666666667
+      ],
+      [
+        173.66666666666663,
+        44.33333333333326
+      ]
+    ],
+    "label" : "Diagnostics",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        401
+      ],
+      [
+        204.66666666666666,
+        38.333333333333314
+      ]
+    ],
+    "label" : "How it works",
+    "readingOrder" : 10,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        138.89258193969727,
+        77.83333333333333
+      ],
+      [
+        124.21483612060547,
+        20.33333333333333
       ]
     ],
     "label" : "Pair your phone",
-    "readingOrder" : 6,
+    "readingOrder" : 11,
     "traits" : 65536
   }
 ]

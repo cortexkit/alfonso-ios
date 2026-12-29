@@ -20,6 +20,8 @@ final class PairingFlowModel {
         /// user-facing copy. Signing in to an existing account is not offered
         /// here yet, so this step assumes the account already exists.
         case signIn
+        /// Says where the person's words go, and asks for their yes.
+        case whereWordsGo
         /// Pairs the first computer.
         case pairComputer
         /// A computer is saved; the app moves on to the home screen.
@@ -41,16 +43,20 @@ final class PairingFlowModel {
     private let enrollmentService: any EnrollmentService
     private let localNetworkWarmer: any LocalNetworkPermissionWarmer
     private let stateStore: any PairingStateStore
+    /// Nil where nothing the person writes leaves the phone.
+    private let consent: ProviderConsent?
 
     init(
         enrollmentService: any EnrollmentService,
         localNetworkWarmer: any LocalNetworkPermissionWarmer,
         stateStore: any PairingStateStore,
+        consent: ProviderConsent? = nil,
         deviceName: String = UIDevice.current.name
     ) {
         self.enrollmentService = enrollmentService
         self.localNetworkWarmer = localNetworkWarmer
         self.stateStore = stateStore
+        self.consent = consent
         self.deviceName = deviceName
     }
 
@@ -86,7 +92,7 @@ final class PairingFlowModel {
             // step, keeps that prompt from holding up the first dial to the
             // computer.
             await localNetworkWarmer.warm()
-            state = .pairComputer
+            state = consent?.isGiven(.words) == false ? .whereWordsGo : .pairComputer
         case .notPersonalAccount:
             // The account service refuses to enroll a phone against anything
             // other than a personal account. Say what that means for the person
@@ -95,6 +101,21 @@ final class PairingFlowModel {
         case .failed:
             enrollmentMessage = Self.genericEnrollmentFailureMessage
         }
+    }
+
+    // MARK: whereWordsGo → pairComputer
+
+    func agreeWhereWordsGo() {
+        guard state == .whereWordsGo else { return }
+        consent?.give(.words)
+        state = .pairComputer
+    }
+
+    /// Back to the page before. The phone stays on the account and connects to
+    /// no computer; going on from there asks again.
+    func declineWhereWordsGo() {
+        guard state == .whereWordsGo else { return }
+        state = .signIn
     }
 
     // MARK: pairComputer → paired
@@ -134,7 +155,6 @@ final class PairingFlowModel {
     /// The welcome screen's one-line statement of the in-person-once design.
     static let welcomeTagline = String(localized: .Pairing.welcomeTagline)
     /// The two steps, as the person will meet them.
-    static let welcomeSteps = String(localized: .Pairing.welcomeSteps)
     static let deviceNameRequiredMessage = String(localized: .Pairing.nameRequired)
     /// Shown when the account service refuses enrollment because the account is
     /// not a personal one. It is the only refusal a healthy account can hit, so

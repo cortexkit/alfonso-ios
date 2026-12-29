@@ -10,10 +10,11 @@ final class ComputersController: MenuScrollPage {
     private let model: ComputersModel
     private let attention: AttentionModel
     private let open: (ComputerRoute) -> Void
-    private let addComputer: () -> Void
+    /// Nil where no computer can be paired.
+    private let addComputer: (() -> Void)?
 
     init(model: ComputersModel, attention: AttentionModel, open: @escaping (ComputerRoute) -> Void = { _ in },
-         addComputer: @escaping () -> Void = {}, clock: MenuPageClock = MenuPageClock()) {
+         addComputer: (() -> Void)? = {}, clock: MenuPageClock = MenuPageClock()) {
         self.model = model
         self.attention = attention
         self.open = open
@@ -41,13 +42,15 @@ final class ComputersController: MenuScrollPage {
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let cards = cards
         let heading = MenuBox.section(String(localized: .Computers.pairedHeading(count: cards.count)), width: width)
+        let list = [heading] + cards.map { box($0, width: width) }
+        guard let addComputer else { return list }
         let label = String(localized: .Computers.addComputer)
         let icon = MenuBox.icon("plus", size: 16, weight: .semibold, color: PaperPalette.ink)
         let text = MenuBox.text(label, PaperText.font(16, weight: .semibold, design: .rounded), PaperPalette.ink,
                                 width: width - 32 - icon.size.width - 6)
         let add = MenuBox.line([icon, text], gap: 6).inset(x: 16, top: 16, bottom: 16, width: width)
             .card(.warm(radius: 18)).action(label, perform: addComputer).inset(top: 8)
-        return [heading] + cards.map { box($0, width: width) } + [add]
+        return list + [add]
     }
 
     private func box(_ card: Card, width: CGFloat) -> MenuBox {

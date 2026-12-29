@@ -106,6 +106,50 @@ struct SealedTextRenderTests {
         }
     }
 
+    /// Without room for the keyboard, Send lay below it and no scrolling brought it up.
+    @Test func theKeyboardGoesAwayAndNeverCoversTheButtons() async throws {
+        let wire = try SealedTextSamples.card(live: true)
+        let record = try ElicitationRecord(wire: wire)
+        let client = ScriptedConsentClient()
+        await client.setGet(ConsentFixture.data(wire))
+        let store = ElicitationStore(client: client)
+        await store.loadRecord(id: record.id)
+        let entry = SealedTextEntry()
+        let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: ["Studio"], factsExpanded: true, sealedText: entry)
+        let window = try host(screen)
+        window.frame.size.height = 600
+        defer { window.isHidden = true }
+        try #require(await WatchTestSupport.eventually { field(in: window) != nil })
+        let nativeField = try #require(field(in: window))
+        window.layoutIfNeeded()
+        var above = nativeField.superview
+        while let view = above, !(view is ApprovalPageView) { above = view.superview }
+        let page = try #require(above as? ApprovalPageView)
+        #expect(page.keyboardDismissMode == .interactive)
+        #expect(nativeField.returnKeyType == .done)
+
+        #expect(nativeField.becomeFirstResponder())
+        func moveKeyboard(to top: CGFloat) {
+            let frame = window.convert(CGRect(x: 0, y: top, width: 402, height: 300), to: window.screen.coordinateSpace)
+            NotificationCenter.default.post(name: UIResponder.keyboardWillChangeFrameNotification, object: nil,
+                                            userInfo: [UIResponder.keyboardFrameEndUserInfoKey: frame, UIResponder.keyboardAnimationDurationUserInfoKey: 0.0])
+        }
+        moveKeyboard(to: 300)
+        #expect(page.contentInset.bottom == 300)
+        #expect(nativeField.convert(nativeField.bounds, to: window).maxY <= 300)
+        // Scrolled to its end, the page has its last line above the keyboard.
+        let end = page.contentSize.height + page.contentInset.bottom - page.bounds.height
+        #expect(page.convert(CGPoint(x: 0, y: page.contentSize.height), to: window).y + page.contentOffset.y - end <= 300.5)
+
+        nativeField.text = "invented"
+        nativeField.sendActions(for: .editingChanged)
+        #expect(nativeField.delegate?.textFieldShouldReturn?(nativeField) == true)
+        #expect(!nativeField.isFirstResponder)
+        #expect(entry.text == "invented")
+        moveKeyboard(to: 600)
+        #expect(page.contentInset.bottom == window.safeAreaInsets.bottom)
+    }
+
     @Test func withdrawalSettlementAndLeavingScreenWipeTheNativeField() async throws {
         for end in ["withdrawn", "answered", "leave-screen"] {
             let wire = try SealedTextSamples.card(live: true)

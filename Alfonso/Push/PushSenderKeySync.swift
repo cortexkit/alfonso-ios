@@ -98,7 +98,7 @@ actor PushSenderKeySync {
     /// caller performs the follow-up.
     @discardableResult
     func sync(computerID: String, client: any ManagementClient) async -> [Outcome] {
-        let generation = (client as? FedManagementClient)?.pushPairingGeneration
+        let generation = (client as? any PairedComputerClient)?.pushPairingGeneration
             ?? store.pairingGeneration(forComputer: computerID)
         // A discarded session must not replace work queued by the current
         // pairing while an earlier connection is still finishing its read.

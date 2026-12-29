@@ -198,8 +198,8 @@ struct PhoneAppAttestTests {
             enrollmentService: FixtureEnrollmentService(), localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(),
             pairingStateStore: InMemoryPairingStateStore(), computerClients: transport.computers,
             link: transport.link, deletionGate: gate)
-        let viaClient = try #require(environment.computerClients.first { $0.computer == via }?.client)
-        let targetClient = try #require(environment.computerClients.first { $0.computer == target }?.client)
+        let viaClient = try #require(environment.computerClients.first { $0.computer == via }?.client as? FedManagementClient)
+        let targetClient = try #require(environment.computerClients.first { $0.computer == target }?.client as? FedManagementClient)
         let viaSession = try DisconnectDuringDialTestsHelpers.makeSession()
         let targetSession = try DisconnectDuringDialTestsHelpers.makeSession()
         try #require(await viaClient.installClientForTesting(viaSession))

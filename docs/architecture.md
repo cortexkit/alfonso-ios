@@ -23,6 +23,8 @@ The app is Swift 6 with a deployment target of iOS 26.0. The app and share exten
 | Fonso directory | `Alfonso/Fleet/` | Joins two halves into one row per Fonso: Entorhinal holds who the Fonso is (name, role, avatar, project), and the executive module holds where it runs now (its residence: harness and session). |
 | Live updates | `Alfonso/Live/` | One pipeline where push payloads and poll diffs, both normalised to `LiveEvent`, are applied, plus in-app toasts. |
 | Enrollment, pairing and push | `Alfonso/Enrollment/`, `Alfonso/Pairing/`, `Alfonso/Push/`, `AlfonsoNotificationService/` | Account enrollment, device token renewal, the pairing gate, push sealing keys, route registration, the notification extension and deep links. See [Enrollment, pairing and push](push-and-enrollment.md) and the [push payload contract](push-payload-contract.md). |
+| Demo | `Alfonso/Demo/`, `demo-world/` | The app's own pages with an invented computer, for somebody who has none. It reaches nothing outside the app and leaves nothing behind. See [The demo](demo.md). |
+| Consent and reports | `Alfonso/Consent/`, `Alfonso/Reports/` | Asks before the first computer and before the first call whether words and voice may go to an AI provider, and sends CortexKit the words of a Fonso that the person reports. See [Where your words go](push-and-enrollment.md#where-your-words-go) and [Reporting words](chat.md#reporting-words). |
 | Share extension | `AlfonsoShare/` | `ShareViewController` hosts the UIKit share flow; `SharePickerController` draws the destination picker. |
 
 ### How the parts are compiled
@@ -72,5 +74,6 @@ These hold across the code. Breaking one usually fails a named test.
 - [Home shell](home-shell.md)
 - [Enrollment, pairing and push](push-and-enrollment.md)
 - [Push payload contract](push-payload-contract.md)
+- [The demo](demo.md)
 - [Testing](testing.md) and [Releasing to TestFlight](releasing.md)
 - [Contributing](../CONTRIBUTING.md) and [Security](../SECURITY.md)

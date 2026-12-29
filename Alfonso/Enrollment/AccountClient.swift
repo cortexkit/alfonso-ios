@@ -1085,6 +1085,15 @@ struct AccountClient: Sendable {
         }
     }
 
+    /// Tells CortexKit about words that a Fonso wrote. The same report can be
+    /// sent again: the service knows it by its name.
+    func report(_ report: WordsReport) async throws {
+        guard let bearer = installedDeviceBearer() else { throw WordsReportProblem.notSent }
+        _ = try await send(rendezvousBaseURL.appendingPathComponent(Self.reportPath), encodableBody: report, bearer: bearer)
+    }
+
+    private static let reportPath = "v1/device/report"
+
     /// How the account plane names this device's sealing key.
     ///
     /// A fingerprint rather than the key itself: the record is read by more
@@ -1226,6 +1235,10 @@ struct AccountClient: Sendable {
             if http.statusCode == 429, let code, url.path.hasPrefix("/v1/device/enroll") {
                 throw EnrollmentError.notYet(
                     code: code, until: Self.retryAfterSeconds(in: data).map { Date.now.addingTimeInterval(TimeInterval($0)) })
+            }
+            if http.statusCode == 429, url.path == "/" + Self.reportPath {
+                let wait = http.value(forHTTPHeaderField: "Retry-After").flatMap(Int.init) ?? 0
+                throw WordsReportProblem.tooMany(untilTomorrow: wait >= 3600)
             }
             // Only the calls that finish a sign-in answer this. The page that
             // tells the person needs the ways from the body, not just the code.

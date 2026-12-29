@@ -138,7 +138,6 @@ struct AbilityGrantBatchTests {
         #"{"abilities":["@cortexkit/ability-calendar","@example/ability-notes"]}"#,
         #"{"ability":"@cortexkit/ability-calendar","abilities":["@cortexkit/ability-calendar","@cortexkit/ability-mail"]}"#,
         #"{"ability":"@cortexkit/ability-calendar","abilities":["@example/ability-notes","@cortexkit/ability-calendar"]}"#,
-        #"{"ability":"@cortexkit/ability-calendar","abilities":["@cortexkit/ability-calendar"]}"#,
         #"{"ability":"@cortexkit/ability-calendar","abilities":["@cortexkit/ability-calendar",7]}"#,
     ])
     func aRefusalWhoseNamesDoNotFitTheRequestMarksNoRow(detail: String) async throws {

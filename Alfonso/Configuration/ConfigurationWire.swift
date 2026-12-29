@@ -708,7 +708,7 @@ enum ConfigurationWire {
                 if case let .string(id) = value { return id }
                 return nil
             }
-            guard ids.count == values.count, ids.count > 1, ids.first == first,
+            guard ids.count == values.count, ids.first == first,
                   ids == requested.filter(ids.contains) else { return nil }
             return ids
         }

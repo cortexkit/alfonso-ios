@@ -786,9 +786,9 @@ extension SessionRouteTests {
         let chat = try AlfonChatSource.read()
         #expect(chat.contains("guard routeIsActive, sessionRoute != nil else { return }"))
         let app = try String(contentsOf: root.appendingPathComponent("Alfonso/AppEnvironment.swift"), encoding: .utf8)
-        let factory = try #require(app.range(of: "await MessageOutbox.shared.start"))
-        let end = try #require(app.range(of: "environment.startShareInbox()", range: factory.upperBound..<app.endIndex))
-        #expect(app[factory.lowerBound..<end.lowerBound].contains("environment?.outboxSender(session: session, computer: computer)"))
+        let factory = try #require(app.range(of: "await outbox.start(persistence: persistence"))
+        let end = try #require(app.range(of: "if takesShares { startShareInbox() }", range: factory.upperBound..<app.endIndex))
+        #expect(app[factory.lowerBound..<end.lowerBound].contains("self?.outboxSender(session: session, computer: computer)"))
         let resolver = try #require(app.range(of: "func outboxSender(session:"))
         let nextMethod = try #require(app.range(of: "func addPairedComputer(", range: resolver.upperBound..<app.endIndex))
         let body = app[resolver.lowerBound..<nextMethod.lowerBound]

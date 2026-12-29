@@ -437,7 +437,7 @@ private enum CatalogViewport: String, Sendable {
             outcome = .failure(error)
         }
         router.stop()
-        for entry in clients { await entry.client.disconnect() }
+        for entry in clients { await (entry.client as? FedManagementClient)?.disconnect() }
         try outcome.get()
     }
 
@@ -516,7 +516,12 @@ private enum CatalogViewport: String, Sendable {
     func shown<T: UIViewController>(_ type: T.Type, host: Host) async throws -> T {
         try #require(await WatchTestSupport.eventually { host.router.navigation.topViewController is T })
         let page = try #require(host.router.navigation.topViewController as? T)
-        try #require(await ready(host, page))
+        // Once on GitHub the page never came to rest (29 December 2026), so a failure says what was missing.
+        try #require(await ready(host, page), """
+            in the window \(page.viewIfLoaded?.window === host.window), on top \(host.router.navigation.topViewController === page), \
+            moving \(host.router.navigation.transitionCoordinator.map { "\($0.percentComplete)" } ?? "no"), \
+            animations \(UIView.areAnimationsEnabled)
+            """)
         return page
     }
 

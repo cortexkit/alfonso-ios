@@ -1723,6 +1723,24 @@
         }
       }
     },
+    "look_around_first": {
+      "comment": "Link on the first setup page. Opens the interactive demo without pairing a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look around first"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce göz atın"
+          }
+        }
+      }
+    },
     "name_example": {
       "comment": "Example in the empty field for this phone’s name. Robin is a person’s name; choose one that is common in the language. e.g. means “for example”.",
       "extractionState": "manual",
@@ -3307,38 +3325,38 @@
         }
       }
     },
-    "welcome_step_add": {
-      "comment": "First of two numbered steps on the first page of the app.",
+    "welcome_help": {
+      "comment": "Quiet link from the first setup page to the online setup guide.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. Add this phone"
+            "value": "Help"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "1. Bu telefonu ekleyin"
+            "value": "Yardım"
           }
         }
       }
     },
-    "welcome_step_add_text": {
-      "comment": "Below “1. Add this phone”.",
+    "welcome_scan_preview": {
+      "comment": "Brief explanation of the second setup step. Computers and Add a phone are names of controls in the desktop app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign in to your CortexKit account so this device is yours."
+            "value": "On the computer, open Alfonso and choose Computers, then Add a phone. Then scan the code it shows."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu cihazı eklemek için CortexKit hesabınızla oturum açın."
+            "value": "Bilgisayarda Alfonso’yu açın, Bilgisayarlar’ı ve ardından Telefon ekle’yi seçin. Sonra ekranda çıkan kodu tarayın."
           }
         }
       }
@@ -3361,38 +3379,38 @@
         }
       }
     },
-    "welcome_step_pair_text": {
-      "comment": "Below “2. Pair a computer”. The code is shown on both devices, and the person compares them.",
+    "welcome_step_sign_in": {
+      "comment": "Heading of the first of two steps on the welcome page.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Compare a code with the computer you're adding so the two devices trust each other."
+            "value": "1. Sign in"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İki cihazın birbirine güvenmesi için bu telefondaki kodu bilgisayardaki kodla karşılaştırın."
+            "value": "1. Oturum açın"
           }
         }
       }
     },
-    "welcome_steps": {
-      "comment": "Below the first sentence of the app: the steps in short, with arrows between them.",
+    "welcome_step_sign_in_text": {
+      "comment": "Explanation of the first step to set up the app.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Add this phone → sign in → scan the computer's pairing code."
+            "value": "With your CortexKit account. If you don't have one, you make it here."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu telefonu ekleyin → oturum açın → bilgisayarın eşleştirme kodunu tarayın."
+            "value": "CortexKit hesabınızla oturum açın. Hesabınız yoksa burada oluşturabilirsiniz."
           }
         }
       }

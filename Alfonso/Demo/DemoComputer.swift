@@ -1,5 +1,6 @@
 import Foundation
 import SubcFed
+import Synchronization
 
 /// One computer of a `DemoWorld`, for the pages of the app the same as a real
 /// one: `DemoPlay` says what it answers, and this gives that to whoever asks
@@ -16,6 +17,7 @@ actor DemoComputer: ModuleRoutingClient {
         let continuation: AsyncStream<ManagementWatchEvent>.Continuation
     }
 
+    private nonisolated let pairing = UUID()
     private let clock: DemoClock
     private let delay: Int64
     private let operations: Set<String>
@@ -25,23 +27,51 @@ actor DemoComputer: ModuleRoutingClient {
     private var watches: [Int: Watch] = [:]
     /// Replies that are on their way to the phone.
     private var arrivals: [Int: Task<Void, any Error>] = [:]
-    /// Wakes the computer when something is due that an open watch may tell
-    /// about. Without a watch nobody can see it before the next call, which
-    /// plays everything that was due until then.
+    /// Wakes the computer when something is due that an open watch, or somebody
+    /// who follows whether it can be reached, may hear about. Without either
+    /// nobody can see it before the next call, which plays everything that was
+    /// due until then.
     private var timer: (id: Int, due: Int64, task: Task<Void, Never>)?
+    /// Whoever wants to hear when it can or can't be reached.
+    private var reachabilityObservers: [Int: AsyncStream<Void>.Continuation] = [:]
+
+    private struct Connection {
+        var reachability = FedManagementClient.Reachability()
+        /// How often it could be reached anew. Each time is a session of its own.
+        var sessions: UInt64 = 0
+
+        var session: UInt64? { reachability.state == .ready ? sessions : nil }
+
+        /// Whether that was news.
+        mutating func note(isReachable: Bool) -> Bool {
+            guard isReachable != (reachability.state == .ready) else { return false }
+            reachability = .init(state: isReachable ? .ready : .closed, lastAnswer: .now)
+            if isReachable { sessions += 1 }
+            return true
+        }
+    }
+
+    /// Whether it can be reached, for callers that can't wait for the actor.
+    private let connection = Mutex(Connection())
 
     init(world: DemoWorld, computer: DemoWorld.Computer) {
         computerID = computer.key
         clock = world.clock
         delay = world.delay
         operations = world.operations(of: computer.id)
-        play = DemoPlay(world: world, computer: computer.id)
+        // Its screens read at once whether it is connected.
+        var play = DemoPlay(world: world, computer: computer.id)
+        _ = play.goOn(to: world.clock.elapsed())
+        self.play = play
+        let isReachable = play.isReachable
+        connection.withLock { _ = $0.note(isReachable: isReachable) }
     }
 
     deinit {
         timer?.task.cancel()
         arrivals.values.forEach { $0.cancel() }
         watches.values.forEach { $0.continuation.finish() }
+        reachabilityObservers.values.forEach { $0.finish() }
     }
 
     /// Ends every watch, every reply on its way and all that is still to come.
@@ -54,6 +84,9 @@ actor DemoComputer: ModuleRoutingClient {
         arrivals = [:]
         endWatches()
         play.end()
+        noteConnection()
+        reachabilityObservers.values.forEach { $0.finish() }
+        reachabilityObservers = [:]
     }
 
     // MARK: Calls
@@ -212,11 +245,19 @@ actor DemoComputer: ModuleRoutingClient {
     private func goOn() -> Int64 {
         let now = clock.elapsed()
         if !isStopped { tell(play.goOn(to: now)) }
+        noteConnection()
         return now
     }
 
+    private func noteConnection() {
+        let isReachable = !isStopped && play.isReachable
+        guard connection.withLock({ $0.note(isReachable: isReachable) }) else { return }
+        reachabilityObservers.values.forEach { $0.yield() }
+    }
+
     private func setTimer() {
-        let due = isStopped || watches.isEmpty ? nil : play.nextDue
+        let nobodyLooks = watches.isEmpty && reachabilityObservers.isEmpty
+        let due = isStopped || nobodyLooks ? nil : play.nextDue
         guard timer?.due != due else { return }
         timer?.task.cancel()
         timer = nil
@@ -237,6 +278,73 @@ actor DemoComputer: ModuleRoutingClient {
         _ = goOn()
         setTimer()
     }
+}
+
+/// It is part of the phone, so whenever it can be reached it is connected, on
+/// the phone's own network. There is no session to end, no account behind it
+/// and no other phone, so everything about those is empty or does nothing.
+extension DemoComputer: PairedComputerClient {
+    nonisolated var reachabilitySnapshot: FedManagementClient.Reachability { connection.withLock { $0.reachability } }
+
+    func reachabilityChanges(includeSessionReplacements: Bool, includeCatalogChanges: Bool) -> AsyncStream<Void> {
+        let (changes, continuation) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
+        // Like a real computer's: the first tells how it is now.
+        continuation.yield()
+        guard !isStopped else { continuation.finish(); return changes }
+        lastID += 1
+        let id = lastID
+        continuation.onTermination = { [weak self] _ in Task { await self?.forgetObserver(id) } }
+        reachabilityObservers[id] = continuation
+        _ = goOn()
+        setTimer()
+        return changes
+    }
+
+    private func forgetObserver(_ id: Int) {
+        reachabilityObservers[id] = nil
+        setTimer()
+    }
+
+    nonisolated func presenceSessionSerial() -> UInt64? { connection.withLock { $0.session } }
+    func liveSessionSerial() -> UInt64? { presenceSessionSerial() }
+
+    func connectionSnapshot() -> ComputerConnectionSnapshot {
+        presenceSessionSerial() == nil ? .disconnected : .init(isReady: true, connectedVia: .lanDirect)
+    }
+
+    func diagnosticsReading() -> DiagnosticsComputerReading {
+        DiagnosticsComputerReading(
+            snapshot: connectionSnapshot(),
+            readySession: presenceSessionSerial().map {
+                DiagnosticsReadySession(serial: $0, transport: ObjectIdentifier(self), readyID: "")
+            }, timings: DiagnosticsConnectionTimings(trace: nil, slowCalls: [], setup: nil, read: nil, change: nil))
+    }
+
+    func offersProfileOperation(_ method: String) -> Bool {
+        _ = goOn()
+        setTimer()
+        return !isStopped && play.isReachable && operations.contains(method)
+    }
+
+    func presenceWatchAvailability() -> OperatorPresenceWatchAvailability { .notOffered }
+    func openPresenceWatch() throws -> OperatorPresenceSubscription {
+        throw ManagementWatchEnd(reason: ManagementWatchEnd.notExposed)
+    }
+
+    func pairingBatchSession(confirmer name: String) -> PairingBatchSession? { nil }
+    func accountDevices() -> [RdvRegistryRow] { [] }
+
+    nonisolated var shareFactsChanged: AsyncStream<Void> { AsyncStream { $0.finish() } }
+    func shareFacts() -> ShareDirectoryPublisher.Facts { .init() }
+    func installedSessionUploadPayloadLimit(module: String) -> Int? { nil }
+
+    /// The same pairing for as long as it lives.
+    nonisolated var pushPairingGeneration: UUID { pairing }
+
+    func disconnect(initiator: ConnectionLog.Initiator, cause: ConnectionLog.Cause) {}
+    func disconnectForAccountDeletion() {}
+    func networkPathDidChange() {}
+    func acknowledgeReenrollment(enrollmentID: String) {}
 }
 
 private final class DemoWatch: ManagementWatch {

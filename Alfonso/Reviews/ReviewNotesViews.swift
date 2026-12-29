@@ -395,7 +395,7 @@ class ReviewFormSheetController: ReviewSheetController {
     }
 }
 
-private extension ReviewRow {
+extension ReviewRow {
     static func existing(_ view: UIView, height: @escaping (CGFloat, UIContentSizeCategory) -> CGFloat) -> Self {
         Self(measure: height) { _, _ in view }
     }
@@ -619,7 +619,7 @@ private final class ReviewNoteFieldCard: ReviewCard {
     }
 }
 
-private final class ReviewPlainField: UITextView, UITextViewDelegate {
+final class ReviewPlainField: UITextView, UITextViewDelegate {
     private let hint = UILabel()
     private let face: UIFont
     private let lines: ClosedRange<Int>

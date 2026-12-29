@@ -82,15 +82,18 @@ final class ApprovalDesk {
 
     /// `date` is the phone's time of day.
     convenience init(computers: [Computer], registry: ConfigConsentKeyRegistry, names: @escaping () -> Names, date: @escaping @Sendable () -> Date,
-                     kept: VaultAnswerStore = AppStores.current.vaultAnswers, fingerprint: @escaping @Sendable () async -> String?) {
+                     kept: VaultAnswerStore = AppStores.current.vaultAnswers, canCheckOwner: Bool = true,
+                     fingerprint: @escaping @Sendable () async -> String?) {
         let byID = Dictionary(computers.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let field = ApprovalField(), now: @Sendable () -> Rules.Now = { AppApprovalHands.moment(date()) }
         let calls = ApprovalCalls(client: { @MainActor in byID[$0]?.client }, clock: { @MainActor in byID[$0]?.clock },
                                   now: now, clockAhead: { PhoneClockCheck.shared.aheadOfPhone() })
         let vaults = ApprovalKeys.Vaults(computer: { vault in computers.first { $0.client.vaultMemberID == vault }?.id }, session: { byID[$0]?.vault.flatMap { $0() } })
-        let keys = ApprovalKeys(registry: registry, client: { byID[$0]?.client }, clock: { byID[$0]?.clock }, now: now, vaults: vaults)
+        let keys = ApprovalKeys(registry: registry, client: { byID[$0]?.client }, clock: { byID[$0]?.clock }, now: now, vaults: vaults,
+                                hasPasscode: { canCheckOwner && DeviceOwnerCheck.passcodeIsSet() })
         let answers = VaultAnswers(hands: AppVaultAnswerHands(calls: calls, keys: keys, moment: now), store: kept, computers: Set(byID.keys))
-        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers, now: now), field: field,
+        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers,
+                                                               canCheckOwner: canCheckOwner, now: now), field: field,
                   answers: answers, names: names, now: now, fingerprint: fingerprint)
     }
 

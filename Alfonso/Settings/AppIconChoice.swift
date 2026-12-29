@@ -37,7 +37,9 @@ struct AppIconChoice: Equatable, Sendable {
 /// The icon iOS shows for the app. iOS keeps the choice and confirms each change with its own alert.
 @MainActor
 struct AppIconSetting {
-    var isAvailable: () -> Bool = { UIApplication.shared.supportsAlternateIcons }
+    var isAvailable: () -> Bool = { [reachesOutside = AppStores.current.reachesOutside] in
+        reachesOutside && UIApplication.shared.supportsAlternateIcons
+    }
     var current: () -> String? = { UIApplication.shared.alternateIconName }
     var change: (String?) async throws -> Void = { try await UIApplication.shared.setAlternateIconName($0) }
 }

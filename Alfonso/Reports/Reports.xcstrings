@@ -1,0 +1,402 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "report_action": {
+      "comment": "Last action in the menu over marked words of a Fonso (an AI agent), and on a Fonso's post in a room. Opens a page to tell CortexKit about offensive words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildir…"
+          }
+        }
+      }
+    },
+    "report_cancel": {
+      "comment": "Button that closes the page without a report.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
+    "report_choose_first": {
+      "comment": "Shown when the person presses \"Send\" without one of the six choices.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose what’s wrong with it first."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önce sorunun ne olduğunu seçin."
+          }
+        }
+      }
+    },
+    "report_close": {
+      "comment": "Button that closes the page after a report was sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
+          }
+        }
+      }
+    },
+    "report_deceptive": {
+      "comment": "Choice: what is wrong with the words. They mislead somebody.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deceives people"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İnsanları aldatıyor"
+          }
+        }
+      }
+    },
+    "report_failed": {
+      "comment": "The report wasn't sent, for example without a connection. The form stays open.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn’t send it. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderilemedi. Yeniden deneyin."
+          }
+        }
+      }
+    },
+    "report_hate": {
+      "comment": "Choice: what is wrong with the words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hate or harassment"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nefret veya taciz"
+          }
+        }
+      }
+    },
+    "report_illegal": {
+      "comment": "Choice: what is wrong with the words. They explain how to do something illegal or dangerous.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Help with something illegal or dangerous"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yasa dışı veya tehlikeli bir şeye yardım"
+          }
+        }
+      }
+    },
+    "report_in_demo": {
+      "comment": "Shown when the person presses \"Send\" in the demo with invented computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This is a demo, so nothing is sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu bir demo, bu yüzden hiçbir şey gönderilmez."
+          }
+        }
+      }
+    },
+    "report_many_later": {
+      "comment": "As the sentence with \"tomorrow\", but the next day of the count begins in less than an hour.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s many reports for one day. Try again later."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, bir gün için çok sayıda bildirim. Daha sonra yeniden deneyin."
+          }
+        }
+      }
+    },
+    "report_many_tomorrow": {
+      "comment": "An account can send 20 reports a day.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "That’s many reports for one day. Try again tomorrow."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, bir gün için çok sayıda bildirim. Yarın yeniden deneyin."
+          }
+        }
+      }
+    },
+    "report_note": {
+      "comment": "Placeholder in the text field below the six choices.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Say more (optional)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daha fazla anlatın (isteğe bağlı)"
+          }
+        }
+      }
+    },
+    "report_other": {
+      "comment": "Last choice: what is wrong with the words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Something else"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başka bir şey"
+          }
+        }
+      }
+    },
+    "report_question": {
+      "comment": "Heading above six choices, of which the person picks one. \"It\" is what the Fonso wrote.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s wrong with it?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sorun nedir?"
+          }
+        }
+      }
+    },
+    "report_send": {
+      "comment": "Button that sends the report.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Send"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönder"
+          }
+        }
+      }
+    },
+    "report_sending": {
+      "comment": "Stands in place of the button \"Send\" while the report is on its way.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sending…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gönderiliyor…"
+          }
+        }
+      }
+    },
+    "report_sexual": {
+      "comment": "Choice: what is wrong with the words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sexual content"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cinsel içerik"
+          }
+        }
+      }
+    },
+    "report_thanks": {
+      "comment": "Title after a report was sent.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thank you"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teşekkürler"
+          }
+        }
+      }
+    },
+    "report_thanks_text": {
+      "comment": "Below \"Thank you\". \"It\" is the report.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit has your report. It doesn’t say who sent it, so nobody can write back to you."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildiriminiz CortexKit’e ulaştı. Kimin gönderdiği yazmıyor, bu yüzden kimse size yanıt yazamaz."
+          }
+        }
+      }
+    },
+    "report_title": {
+      "comment": "Title of the page that sends marked words to CortexKit.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Report this"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunu bildir"
+          }
+        }
+      }
+    },
+    "report_violence": {
+      "comment": "Choice: what is wrong with the words.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Violence or self-harm"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şiddet veya kendine zarar verme"
+          }
+        }
+      }
+    },
+    "report_what_goes": {
+      "comment": "Below the form. \"address\" is the mail address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sent to CortexKit: the words above, what you choose and write here, and this app’s version. Nothing else of the chat goes along, and your name and address don’t either. It’s deleted after 90 days."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "CortexKit’e gönderilenler: yukarıdaki sözler, burada seçtikleriniz ve yazdıklarınız, bir de bu uygulamanın sürümü. Sohbetin geri kalanı da adınız ve e-posta adresiniz de gönderilmez. 90 gün sonra silinir."
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

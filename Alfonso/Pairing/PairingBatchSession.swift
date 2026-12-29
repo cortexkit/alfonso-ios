@@ -29,30 +29,34 @@ extension PairingBatchPeer {
         id = ObjectIdentifier(client)
         self.name = name
         changes = { await client.reachabilityChanges(includeSessionReplacements: true) }
-        session = {
-            guard let (id, fed) = await client.installedPairingSession() else { return nil }
-            return PairingBatchSession(id: id) {
-                let account = FedSettings.load()
-                guard !RemotePairingScope.accountID(account: account).isEmpty else { throw FedRemotePairingError.unavailable }
-                let socket = try await FedManagementClient.pairingRendezvous(account: account, link: client.link)
-                let watch = try await fed.pairingOffers(rendezvous: socket)
-                return PairingBatchWatch(listen: { receive in
-                    var received = false
-                    for await snapshot in watch {
-                        received = true
-                        await receive(PairingBatchSnapshot(snapshot, confirmer: name))
-                    }
-                    return received
-                }, cancel: {
-                    await watch.cancel()
-                }, accept: { id in
-                    try await fed.acceptPairingOffer(id, rendezvous: socket)
-                }, decline: { id in
-                    try await fed.declinePairingOffer(id)
-                }, finish: { id in
-                    PairingBatchSnapshot(await fed.finishPairingBatch(id), confirmer: name)
-                })
-            }
+        session = { await client.pairingBatchSession(confirmer: name) }
+    }
+}
+
+extension FedManagementClient {
+    nonisolated func pairingBatchSession(confirmer name: String) async -> PairingBatchSession? {
+        guard let (id, fed) = await installedPairingSession() else { return nil }
+        return PairingBatchSession(id: id) { [link] in
+            let account = FedSettings.load()
+            guard !RemotePairingScope.accountID(account: account).isEmpty else { throw FedRemotePairingError.unavailable }
+            let socket = try await FedManagementClient.pairingRendezvous(account: account, link: link)
+            let watch = try await fed.pairingOffers(rendezvous: socket)
+            return PairingBatchWatch(listen: { receive in
+                var received = false
+                for await snapshot in watch {
+                    received = true
+                    await receive(PairingBatchSnapshot(snapshot, confirmer: name))
+                }
+                return received
+            }, cancel: {
+                await watch.cancel()
+            }, accept: { id in
+                try await fed.acceptPairingOffer(id, rendezvous: socket)
+            }, decline: { id in
+                try await fed.declinePairingOffer(id)
+            }, finish: { id in
+                PairingBatchSnapshot(await fed.finishPairingBatch(id), confirmer: name)
+            })
         }
     }
 }

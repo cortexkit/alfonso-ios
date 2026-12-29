@@ -23,11 +23,14 @@ final class AppApprovalHands: ApprovalHands {
     private let field: ApprovalField
     private let moment: @Sendable () -> Rules.Now
     private let answers: VaultAnswers?
+    private let canCheckOwner: Bool
     private let deviceLock = DeviceLock()
 
-    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, answers: VaultAnswers? = nil, now: @escaping @Sendable () -> Rules.Now) {
+    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, answers: VaultAnswers? = nil,
+         canCheckOwner: Bool = true, now: @escaping @Sendable () -> Rules.Now) {
         (self.calls, self.keys, self.answers) = (calls, keys, answers)
         (self.field, moment) = (field, now)
+        self.canCheckOwner = canCheckOwner
     }
 
     static func steady(_ moment: ContinuousClock.Instant) -> Int64 { Int64(((moment - start) / .milliseconds(1)).rounded(.down)) }
@@ -46,6 +49,7 @@ final class AppApprovalHands: ApprovalHands {
     func answer(_ call: Rules.Call, mayLeave: @escaping @Sendable () -> Bool) async -> Rules.Answered { await calls.answer(call, mayLeave: mayLeave) }
 
     func check(saying words: ApprovalWords.Prompt) async -> (checked: Rules.Checked, at: Int64) {
+        guard canCheckOwner else { return (.notPossible(why: .other), now().steady) }
         let reason = ApprovalText.prompt(words, now: now())
         #if DEBUG
         if let check = Self.checkForTest { return (await check(reason), now().steady) }

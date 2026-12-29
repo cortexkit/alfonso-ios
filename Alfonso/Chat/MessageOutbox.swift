@@ -2115,8 +2115,8 @@ final class MessageOutbox {
     func flushPersistenceForTesting() async { await persistenceTail?.value }
     #endif
 
-    /// Stops every worker and timer, for a test that is finished with this
-    /// outbox.
+    /// Stops every worker and timer, once a demo or a test is finished with
+    /// this outbox.
     func stop() {
         for entry in entries.values { entry.uploadProgress.close() }
         for task in accountWaits.values { task.cancel() }

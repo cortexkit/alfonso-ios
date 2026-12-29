@@ -6,9 +6,9 @@ import UIKit
 final class CatalogLogoStore {
     static var shared: CatalogLogoStore { AppStores.current.catalogLogos }
 
-    static func makeShared(directory: URL) -> CatalogLogoStore {
+    static func makeShared(directory: URL, online: Bool) -> CatalogLogoStore {
         // Hosted tests must not use the real network or reuse logos from another run.
-        guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
+        guard online, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
             return CatalogLogoStore(source: nil, directory: nil)
         }
         return CatalogLogoStore(source: CatalogLogoNetwork(), directory: directory)

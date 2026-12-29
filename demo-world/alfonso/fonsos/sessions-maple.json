@@ -1,0 +1,1 @@
+{"result":{"incarnation":"a97ce84661845f61","next_cursor":null,"sessions":[{"ended_at_ms":null,"harness":"broca","liveness":"active","network":"unknown","project_root":"Letters","ref":"f943c3302d7ae56f5a57d31531dff4a1","ref_kind":"broca-session","registered_at_ms":1806046200000,"runner":"broca","session":"ses_c8e8a2ee61cccbfa05e0"}]}}

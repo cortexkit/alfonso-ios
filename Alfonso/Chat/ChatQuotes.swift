@@ -50,11 +50,12 @@ enum ChatQuoteMenu {
         return output as String
     }
 
+    /// `report` belongs to words that a Fonso wrote, and stands last.
     static func menu(
         textView: UITextView, ranges: [NSValue], suggestedActions: [UIMenuElement],
-        quote: ((String) -> Void)?
+        quote: ((String) -> Void)?, report: ((String) -> Void)? = nil
     ) -> UIMenu {
-        guard let quote else { return UIMenu(children: suggestedActions) }
+        guard quote != nil || report != nil else { return UIMenu(children: suggestedActions) }
         let text = textView.attributedText ?? NSAttributedString()
         let selections = ranges.compactMap { value -> String? in
             let range = value.rangeValue
@@ -66,6 +67,10 @@ enum ChatQuoteMenu {
         guard !selection.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {
             return UIMenu(children: suggestedActions)
         }
+        let last = report.map { report in
+            [UIAction(title: String(localized: .Reports.reportAction), image: UIImage(systemName: "exclamationmark.bubble")) { _ in report(selection) }]
+        } ?? []
+        guard let quote else { return UIMenu(children: suggestedActions + last) }
         let action = UIAction(title: String(localized: .Chat.writtenQuote), image: UIImage(systemName: "text.quote")) { _ in quote(selection) }
         func inserting(_ elements: [UIMenuElement]) -> (elements: [UIMenuElement], inserted: Bool) {
             var result = elements
@@ -91,7 +96,7 @@ enum ChatQuoteMenu {
             return (result, false)
         }
         let result = inserting(suggestedActions)
-        return UIMenu(children: result.inserted ? result.elements : result.elements + [action])
+        return UIMenu(children: (result.inserted ? result.elements : result.elements + [action]) + last)
     }
 }
 

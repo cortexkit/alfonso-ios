@@ -59,10 +59,11 @@ final class RoomsViewModel {
         activeRoomId == scope.roomId && openGeneration == scope.generation
             && computer(for: scope.roomId) == scope.computer
     }
+    @ObservationIgnored private let mentionDisplay = AppStores.current.mentionDisplay
     private(set) var snapshot: RoomSnapshot? {
         didSet {
             if let name = snapshot?.members?.first(where: { $0.identity.harness == Self.operatorHarness })?.displayName,
-               !name.isEmpty { MentionDisplay.personName = name }
+               !name.isEmpty { mentionDisplay.personName = name }
         }
     }
     private(set) var events: [RoomEvent] = []

@@ -44,11 +44,11 @@ extension AlfonChatViewController {
     }
 
     private var canStageFiles: Bool {
-        sessionRoute != nil
+        sessionRoute != nil && takesFromPhone
     }
 
     var attachOffered: Bool {
-        sessionRoute != nil && availability.canSend
+        sessionRoute != nil && takesFromPhone && availability.canSend
     }
 
     /// What a tap on the agent's creature in the message bar says when the

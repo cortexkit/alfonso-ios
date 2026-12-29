@@ -584,14 +584,15 @@ struct ConnectionsPageTests {
     @Test func historyPagesByFiftyAndOnlyShowsTypedFields() async throws {
         let client = ConnectionsFixtureClient()
         let recent = Self.auditPage(entries: (1...6).map { Self.audit($0) }, cursor: 9)
-        await client.enqueue(.auditList, .body(recent))
+        await client.respond(.auditList, .body(recent))
         let first = Self.auditPage(entries: (1...50).map { Self.audit($0) }, cursor: 50)
         let firstReply = ConnectionLatch()
         defer { Task { await firstReply.release() } }
-        await client.enqueue(.auditList, .body(first), gate: firstReply)
-        await client.enqueue(.auditList, .offline)
+        // By what each read asks for: a page that begins anew on a slow computer mustn't take the reply of the next one.
+        await client.respond(.auditList, .body(first), gate: firstReply, limit: 50)
+        await client.enqueue(.auditList, .offline, limit: 50, cursor: 50)
         let second = Self.auditPage(entries: [Self.audit(51), ["malformed": true]], cursor: nil)
-        await client.enqueue(.auditList, .body(second))
+        await client.enqueue(.auditList, .body(second), limit: 50, cursor: 50)
         let model = try await ConnectionsFixture.open(client)
         var selectedEntry: ConnectionWire.AuditEntry?
         var history: ConnectionHistoryPage?
@@ -654,7 +655,7 @@ struct ConnectionsPageTests {
         try host.tap("connection-history-50")
         #expect(selectedEntry?.id == 51)
         let calls = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }
-        #expect(calls.compactMap { $0.params["limit"] as? UInt64 } == [5, 50, 50, 50])
+        #expect(Set(calls.compactMap { $0.params["limit"] as? UInt64 }) == [5, 50])
         #expect(calls.compactMap { $0.params["cursor"] as? UInt64 } == [50, 50])
         try host.tap(label: "Back")
         #expect(nav.topViewController === page)

@@ -1,0 +1,1 @@
+{"log":"demo","asOf":0,"after":0,"atMs":"@now","view":"full","entries":[{"atMs":"@now","content":{"final":true,"network":"unknown","partIndex":0,"text":"That's a letter I'd gladly write,"},"id":"maple-reply-1","kind":"passage","message":"maple-reply-1","part":"0","place":"z","rev":"@count","simple":true,"turn":"run-maple-reply-1","state":"writing"}]}

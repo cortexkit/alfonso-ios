@@ -6,6 +6,20 @@ import UIKit
 @Suite(.serialized)
 @MainActor
 struct SecretsRedesignTests {
+    @Test func aPhoneWithKeysKeepsTheSecretsTabWhenTheEnclaveFails() async throws {
+        let fixture = SecretSessionFixture()
+        fixture.maker.refusal = .unavailableOnSimulator
+        let model = Self.model(fixture)
+        let home = Self.home(model: model)
+        home.loadViewIfNeeded()
+        home.select(.secrets)
+        await model.reload()
+        #expect(home.view.subviews.contains { $0 is PaperTabs })
+        #expect(home.selected == .secrets && home.secrets != nil)
+        guard case .cannot(let line) = model.phase else { Issue.record("Expected the enclave's normal error"); return }
+        #expect(line == SecretSigningKeyState.unavailableOnSimulator.sentence)
+    }
+
     @Test func introductionUsesNonbreakingHyphensOnlyInTheDisplayedName() {
         let computer = "home-mac-mini"
         #expect(SecretPresentation.introduction(computer: computer)

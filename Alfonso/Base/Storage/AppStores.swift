@@ -38,6 +38,8 @@ package final class AppStores: AppGroupStores {
 
     package let places: AppPlaces
     package let keychain: AppKeychain
+    /// Whether these stores belong to an app with access to device services and the network.
+    package let reachesOutside: Bool
     private let ordinarySettings: SettingsHandle
     private let makeGroupSettings: @Sendable () -> UserDefaults?
     private let makeSharedPreferences: @Sendable () -> SharedPreferences
@@ -45,18 +47,20 @@ package final class AppStores: AppGroupStores {
     package let name = UUID().uuidString
 
     private init(places: AppPlaces, settings: UserDefaults, groupSettings: @escaping @Sendable () -> UserDefaults?,
-                 makeSharedPreferences: @escaping @Sendable () -> SharedPreferences, keychain: AppKeychain) {
+                 makeSharedPreferences: @escaping @Sendable () -> SharedPreferences, keychain: AppKeychain,
+                 reachesOutside: Bool = true) {
         self.places = places
         ordinarySettings = SettingsHandle(defaults: settings)
         makeGroupSettings = groupSettings
         self.makeSharedPreferences = makeSharedPreferences
         self.keychain = keychain
+        self.reachesOutside = reachesOutside
     }
 
     /// Stores of their own below `temporaryFolder`, with settings and a
     /// keychain that are only in memory. Nothing they are given reaches what
     /// the app itself keeps, and once the folder is deleted nothing is left.
-    package convenience init(temporaryFolder: URL) {
+    package convenience init(temporaryFolder: URL, reachesOutside: Bool = true) {
         let group = temporaryFolder.appendingPathComponent("Group", isDirectory: true)
         let places = AppPlaces(
             support: temporaryFolder.appendingPathComponent("Application Support", isDirectory: true),
@@ -69,7 +73,7 @@ package final class AppStores: AppGroupStores {
         let ordinary = MemorySettings()
         let preferences = SharedPreferences(shared: shared.defaults, legacy: ordinary)
         self.init(places: places, settings: ordinary, groupSettings: { shared.defaults },
-                  makeSharedPreferences: { preferences }, keychain: .inMemory())
+                  makeSharedPreferences: { preferences }, keychain: .inMemory(), reachesOutside: reachesOutside)
     }
 
     #if DEBUG
@@ -77,7 +81,7 @@ package final class AppStores: AppGroupStores {
     /// memory, and the folders, settings and keychain of `ended`.
     package convenience init(relaunching ended: AppStores) {
         self.init(places: ended.places, settings: ended.settings, groupSettings: { ended.groupSettings },
-                  makeSharedPreferences: ended.makeSharedPreferences, keychain: ended.keychain)
+                  makeSharedPreferences: ended.makeSharedPreferences, keychain: ended.keychain, reachesOutside: ended.reachesOutside)
     }
     #endif
 
@@ -132,9 +136,11 @@ package final class AppStores: AppGroupStores {
 
     /// The app has one connection log, which stays in the App Group whichever
     /// stores are in use. Other stores count and clear a log of their own, so
-    /// their Storage page can't clear that one.
+    /// their Storage page can't clear that one. The demo keeps none: a log writes
+    /// a moment later, and would make the demo's folder again after it was left.
     package var connectionLog: ConnectionLog {
-        self === Self.installed ? .app : ConnectionLog(process: .app, container: places.group)
+        if self === Self.installed { return .app }
+        return ConnectionLog(process: .app, container: { [folder = places.group, reachesOutside] in reachesOutside ? folder() : nil })
     }
 }
 

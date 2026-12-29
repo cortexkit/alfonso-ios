@@ -126,6 +126,8 @@ final class PageViewModel {
         return type == "text/html" || type == "application/xhtml+xml" || isHTML(path: title)
     }
 
+    let allowsWebAccess = AppStores.current.reachesOutside
+
     func showSource() {
         mode = .source
     }
@@ -157,7 +159,7 @@ final class PageViewModel {
                 self.omitted = manifest.omissionsToShow
                 let key = PageRunFullyStore.pageKey(computer: client.computerID, bundle: reply.bundle)
                 self.bundleKey = key
-                self.runsFully = manifest.allowsNetwork && !self.phoneLockedDown && self.runFullyStore.contains(key)
+                self.runsFully = self.allowsWebAccess && manifest.allowsNetwork && !self.phoneLockedDown && self.runFullyStore.contains(key)
                 self.loader = PageResourceLoader(manifest: manifest, client: client)
                 self.phase = .ready
             } catch is CancellationError {
@@ -188,7 +190,7 @@ final class PageViewModel {
     /// without network runs no scripts, so Lockdown Mode changes nothing for
     /// it, and a page running fully needs no line.
     var lockdownLine: PageLockdown.Line? {
-        guard phase == .ready, let loader, loader.manifest.allowsNetwork, !runsFully else { return nil }
+        guard allowsWebAccess, phase == .ready, let loader, loader.manifest.allowsNetwork, !runsFully else { return nil }
         return phoneLockedDown ? .phoneLockedDown : .offer
     }
 

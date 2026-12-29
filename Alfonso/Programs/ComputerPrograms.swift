@@ -87,7 +87,7 @@ final class ComputerPrograms {
          sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.client = client
         self.sleep = sleep
-        pairing = (client as? FedManagementClient)?.pushPairingGeneration
+        pairing = (client as? any PairedComputerClient)?.pushPairingGeneration
     }
 
     /// The programs of the computer `client` reaches, the same object for every screen. A computer that was
@@ -105,7 +105,7 @@ final class ComputerPrograms {
 
     private func isMade(for other: any ManagementClient) -> Bool {
         type(of: other) is AnyClass && client as AnyObject === other as AnyObject
-            && pairing == (other as? FedManagementClient)?.pushPairingGeneration
+            && pairing == (other as? any PairedComputerClient)?.pushPairingGeneration
     }
 
     // MARK: What stands

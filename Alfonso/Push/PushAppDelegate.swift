@@ -113,6 +113,7 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
     }
     private var desiredRoute: RouteRequest?
     private var routeGeneration: UUID?
+    private var deferredRouteToken: String?
     private var publishingRoute: Task<Void, Never>?
 
     /// Registers as the notification centre's delegate.
@@ -126,6 +127,7 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
         _ application: UIApplication,
         didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]? = nil
     ) -> Bool {
+        DemoFolder.removeThoseLeftBehind()
         Self.runLiveLaunchWork(arguments: ProcessInfo.processInfo.arguments) {
             RecoveryPasskeyExportPicker.TempFile.removeAbandonedExports()
             PairedComputerList.retrySenderKeyPrune()
@@ -158,6 +160,7 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
         _ application: UIApplication,
         didReceiveRemoteNotification userInfo: [AnyHashable: Any]
     ) async -> UIBackgroundFetchResult {
+        guard AppStores.current.reachesOutside else { return .noData }
         let blob = PushPayloadReader.sealedBlob(in: userInfo)
         let plaintext: Data
         let verifiedComputerID: String?
@@ -337,6 +340,7 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
         willPresent notification: UNNotification,
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
+        guard AppStores.current.reachesOutside else { return completionHandler([]) }
         // Read here rather than inside the hop: the notification is not
         // Sendable, so only the extracted blob may cross. The banner is not
         // held hostage to the decrypt — it completes at once, and the
@@ -489,9 +493,11 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
     /// startup.
     @MainActor
     static func registerIfAlreadyPermitted() async {
+        guard AppStores.current.reachesOutside else { return }
         let status = await UNUserNotificationCenter.current()
             .notificationSettings().authorizationStatus
         guard status == .authorized || status == .provisional else { return }
+        guard AppStores.current.reachesOutside else { return }
         #if canImport(UIKit)
         UIApplication.shared.registerForRemoteNotifications()
         #endif
@@ -518,7 +524,18 @@ final class PushAppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificat
         // one-time ceremony would be silently wrong on a restored device.
         // The service keeps the last write, so publication follows callback
         // order and drops intermediate tokens that have not started writing.
-        _ = startPushRoutePublication(tokenHex: hex)
+        if AppStores.current.reachesOutside {
+            _ = startPushRoutePublication(tokenHex: hex)
+        } else {
+            deferredRouteToken = hex
+        }
+    }
+
+    /// An address assigned while the app couldn't publish it still belongs to the installed app.
+    func publishDeferredRoute() {
+        guard let token = deferredRouteToken else { return }
+        deferredRouteToken = nil
+        startPushRoutePublication(tokenHex: token)
     }
 
     /// Schedules publication. Callbacks inside enrollment must not wait for

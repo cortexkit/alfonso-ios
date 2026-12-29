@@ -351,6 +351,7 @@ final class TranscriptRowView: UIView {
             (view as? MarkedMessageRowView)?.onQuote = linkScope?.quoteSelection
             (view as? TranscriptNoticeRowView)?.onQuote = linkScope?.quoteSelection
             (view as? ReasoningBodyView)?.onQuote = linkScope?.quoteSelection
+            (view as? ReasoningBodyView)?.onReport = linkScope?.reportWords
         }
         if !toolDetailsChanged, renderedEntry == entry, renderedRichKey == rich?.cacheKey {
             if self.toolRows == toolRows { return }
@@ -571,6 +572,7 @@ final class TranscriptRowView: UIView {
         case (.reasoning, .turn(let message)):
             let reasoning = ReasoningBodyView()
             reasoning.onQuote = linkScope?.quoteSelection
+            reasoning.onReport = linkScope?.reportWords
             reasoning.render(text: message.reasoningText)
             child = reasoning
         default:
@@ -1288,6 +1290,7 @@ final class TranscriptRowView: UIView {
     private func addReasoning(text: String, transient: Bool = false) {
         let reasoning = ReasoningBodyView()
         reasoning.onQuote = linkScope?.quoteSelection
+        reasoning.onReport = linkScope?.reportWords
         reasoning.render(text: text, retention: transient ? .transient : .retained)
         reasoning.translatesAutoresizingMaskIntoConstraints = false
         let width = reasoning.widthAnchor.constraint(equalToConstant: 1)

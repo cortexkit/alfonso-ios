@@ -92,6 +92,9 @@ final class ChatLinkScope {
     /// Set only by a conversation with a message bar, and handed only to its
     /// transcript text views, never to document readers sharing the link scope.
     var quoteSelection: ((String) -> Void)?
+    /// Tells CortexKit about words that the Fonso of this chat wrote. Set only
+    /// by a chat, whose Fonso's words are the ones drawn as selectable prose.
+    var reportWords: ((String) -> Void)?
     /// The agent notes on a file opened from here go to: the agent whose chat
     /// or board this scope serves, or, for an attachment opened from a
     /// question, the agent that asked. Nil leaves documents without notes.

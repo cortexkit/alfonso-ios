@@ -380,6 +380,12 @@ samplePins:
     tagObject: 0fdf4a9a6a572d86fd20244b430de370275e4077
     directory: test-vectors/account-key-v1
     fixtures: account-key-v1
+  device-report-v1:
+    repository: cortexkit-cloud
+    commit: 01d75f3c4f6d12da92d775892481d3561632dcd5
+    tagObject: 01d75f3c4f6d12da92d775892481d3561632dcd5
+    directory: test-vectors/device-report
+    fixtures: device-report-v1
   board-versions-v2.1:
     repository: prefrontal-archive
     commit: 597d74812b9ea44b061a299e4a54345b61b01fce
@@ -3262,6 +3268,13 @@ targets:
           fi
     sources:
       - path: AlfonsoApp
+      # Preserve the world's file names and paths as the player reads them.
+      - path: demo-world/alfonso
+        type: folder
+        buildPhase:
+          copyFiles:
+            destination: resources
+            subpath: demo-world
       # Only the resources: AlfonsoCode compiles the code. The asset catalog
       # comes with the folder; listing it again would reference it twice.
       - path: Alfonso

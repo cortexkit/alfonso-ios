@@ -12,7 +12,7 @@ extension AppStores {
     @MainActor var unsentDrafts: UnsentDraftStore {
         mainStore {
             UnsentDraftStore(
-                directory: places.unsentDrafts, holdsBackgroundTime: true,
+                directory: places.unsentDrafts, holdsBackgroundTime: reachesOutside,
                 pairedComputers: { [weak self] in
                     // Nil says the paired computers can't be read, which removes no draft.
                     guard let self else { return nil }
@@ -29,7 +29,7 @@ extension AppStores {
         mainStore {
             MessageOutbox(
                 sharePhotoRoot: ShareFolder.folder(in: groupFolder), uploadStore: chatUploads,
-                holdsBackgroundTime: true, requiresDurableShareHandoff: true,
+                holdsBackgroundTime: reachesOutside, requiresDurableShareHandoff: true,
                 messageStopped: { [weak self] in self?.stoppedMessageAlerts.messageStopped(in: $0) })
         }
     }
@@ -60,6 +60,6 @@ extension AppStores {
 
     // MARK: Kept only in memory
 
-    @MainActor var chatLinks: ChatLinks { mainStore { ChatLinks() } }
+    @MainActor var chatLinks: ChatLinks { mainStore { ChatLinks(canOpenWeb: reachesOutside) } }
     var attachmentLimits: ChatAttachmentLimitsStore { store { ChatAttachmentLimitsStore() } }
 }

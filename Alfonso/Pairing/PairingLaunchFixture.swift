@@ -94,7 +94,7 @@ final class PairingLaunchFixture: UIViewController {
             default: .signIn
             }
             return PairingFlowController(model: flow(state, environment: environment), environment: environment,
-                sceneState: .foregroundInactive, fixtureComputers: computers(surface))
+                sceneState: .foregroundInactive, openDiagnostics: {}, lookAround: {}, fixtureComputers: computers(surface))
         case .addComputer, .addComputerEmpty, .addComputerFailed:
             return AddComputerSheet(environment: environment, fixtureComputers: computers(surface))
         case .remoteInstructions:

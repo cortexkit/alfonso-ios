@@ -479,6 +479,9 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
             refreshRows()
         case .ask(let id):
             openAsk(id)
+        case .report(let seq):
+            guard case .post(let post)? = applied[.post(seq)]?.input.content else { return }
+            WordsReportSheet.present(post.body, from: self)
         case .agree(let seq):
             Task { [model, roomId] in
                 guard model.activeRoomId == roomId, model.showsAgreeSignal,

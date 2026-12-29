@@ -1,0 +1,2843 @@
+{
+ "mark": "alfonso-demo-world-v1",
+ "format": 3,
+ "starts_at": 1806305400000,
+ "still_at": 6000,
+ "delay": 40,
+ "clock": "now",
+ "moments": [
+  "activityAtMs",
+  "added_at_ms",
+  "admitted_at_ms",
+  "as_of_ms",
+  "askedAt",
+  "atMs",
+  "at_ms",
+  "changed_at_ms",
+  "completedAtMs",
+  "content_changed_at_ms",
+  "createdAt",
+  "createdAtMs",
+  "created_at",
+  "decided_at_ms",
+  "ended_at_ms",
+  "fetchedAt",
+  "finishedAtMs",
+  "granted_at_ms",
+  "lastActivityAt",
+  "latestActivityMs",
+  "readAt",
+  "registered_at_ms",
+  "requested_at_ms",
+  "resetsAt",
+  "resets_at_ms",
+  "since_ms",
+  "startDeadlineAt",
+  "startedAtMs",
+  "stateChangedAt",
+  "until",
+  "updatedAt",
+  "updatedAtMs",
+  "updated_at_ms"
+ ],
+ "names": {
+  "agent.details": "agentId",
+  "agent.session_for_harness": "session",
+  "agent.sessions": "agent_id",
+  "artifact.get": "artifact_id",
+  "artifact.list_for_user": "agentId",
+  "artifact.read_range": "artifactId",
+  "artifact.stat": "artifactId",
+  "ask.get": "requestID",
+  "ask.keep_for_later": "id",
+  "ask.persist_answer": "requestID",
+  "ask.request_clarification": "requestID",
+  "ask.resolve_user_ask_checked": "requestID",
+  "audit.list": "connection_id",
+  "board.state": "agentId",
+  "consent.answer": "elicitationId",
+  "consent.get": "elicitationId",
+  "page.bundle": "artifact",
+  "policies.list": "connection_id",
+  "rooms.mark_read": "roomId",
+  "rooms.post": "roomId",
+  "rooms.posts_watch": "roomId",
+  "rooms.read_for_user": "roomId",
+  "rooms.signal": "roomId",
+  "session.chat_read": "session",
+  "session.chat_watch": "session",
+  "session.details": "session",
+  "session.enqueue_user_message": "session",
+  "session.transcript_page": "session"
+ },
+ "computers": [
+  {
+   "id": "studio",
+   "key": "7bd4a91c44357f33afa607b07250bbc4942fad00911628b245e1eae78e9d54df",
+   "name": "Studio",
+   "box": "98de1a8ce854416f42f05ca6dd55084c"
+  }
+ ],
+ "lists": {
+  "studio": {
+   "0-numbers": [
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json",
+    "chats/number.json"
+   ],
+   "juniper": [
+    "chats/juniper/01.json",
+    "chats/juniper/02.json",
+    "chats/juniper/03.json",
+    "chats/juniper/04.json",
+    "chats/juniper/05.json",
+    "chats/juniper/06.json",
+    "chats/juniper/07.json",
+    "chats/juniper/08.json"
+   ],
+   "cedar": [
+    "chats/cedar/01.json",
+    "chats/cedar/02.json",
+    "chats/cedar/03.json",
+    "chats/cedar/04.json",
+    "chats/cedar/05.json",
+    "chats/cedar/06.json",
+    "chats/cedar/07.json",
+    "chats/cedar/08.json",
+    "chats/cedar/09.json"
+   ],
+   "maple": [
+    "chats/maple/01.json",
+    "chats/maple/02.json"
+   ],
+   "thread": [],
+   "room": [
+    "room/01.json",
+    "room/02.json",
+    "room/03.json",
+    "room/04.json",
+    "room/05.json",
+    "room/06.json"
+   ]
+  }
+ },
+ "steps": [
+  {
+   "at": 0,
+   "computer": "studio",
+   "reachable": true,
+   "answers": {
+    "agent.fleet_identity": "fonsos/names.json",
+    "agent.avatar_read": "fonsos/pictures.json",
+    "agent.where_many": "fonsos/places.json",
+    "fleet.status": "fonsos/fleet/open-puts-open-unread.json",
+    "agent.sessions agent_9286c435908858b7": "fonsos/sessions-juniper.json",
+    "agent.session_for_harness ses_c49a8846fb39f7302994": "fonsos/route-juniper.json",
+    "agent.sessions agent_ffca0b9bd42e42ae": "fonsos/sessions-cedar.json",
+    "agent.session_for_harness ses_12362232f6150089307d": "fonsos/route-cedar.json",
+    "agent.sessions agent_6d0a32b8803350d7": "fonsos/sessions-maple.json",
+    "agent.session_for_harness ses_c8e8a2ee61cccbfa05e0": "fonsos/route-maple.json"
+   },
+   "opens": {
+    "agent.fleet_identity_watch": [
+     "fonsos/names-changed.json"
+    ],
+    "agent.where_watch": [
+     "fonsos/places-changed.json"
+    ],
+    "fleet.status_watch": [
+     "fonsos/watch-juniper/open-rests-heard.json",
+     "fonsos/watch-cedar/puts-rests-heard.json",
+     "fonsos/watch-maple/open-rests-heard.json",
+     "fonsos/watch-end/unread.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "board.state agent_9286c435908858b7": "boards/juniper/open.json",
+    "agent.details agent_9286c435908858b7": "boards/details-juniper/open.json",
+    "board.state agent_ffca0b9bd42e42ae": "boards/cedar/puts.json",
+    "agent.details agent_ffca0b9bd42e42ae": "boards/details-cedar.json",
+    "board.state agent_6d0a32b8803350d7": "boards/maple/open.json",
+    "agent.details agent_6d0a32b8803350d7": "boards/details-maple.json",
+    "artifact.list_for_user agent_9286c435908858b7": "boards/no-artifacts.json",
+    "artifact.list_for_user agent_ffca0b9bd42e42ae": "boards/artifacts.json",
+    "artifact.list_for_user agent_6d0a32b8803350d7": "boards/no-artifacts.json",
+    "artifact.list_for_user": "boards/artifacts.json",
+    "board.versions": "boards/versions/open-puts-open.json",
+    "review.list": "boards/reviews.json"
+   },
+   "opens": {
+    "board.versions_watch": [
+     "boards/changed.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "artifact.stat art_3660315a9af3df25": "page/stat-page.json",
+    "artifact.read_range art_3660315a9af3df25": "page/front-page.html",
+    "artifact.stat art_4c4164b5039c3606": "page/stat-page-alone.json",
+    "artifact.read_range art_4c4164b5039c3606": "page/front-page.html",
+    "artifact.stat art_1e6ed65d77d6364e": "page/stat-files.json",
+    "artifact.read_range art_1e6ed65d77d6364e": "page/files.txt",
+    "artifact.get art_3660315a9af3df25": "page/about.json",
+    "page.bundle art_3660315a9af3df25": "page/bundle.json"
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "session.chat_read ses_c49a8846fb39f7302994": "chats/juniper/read.json",
+    "session.details ses_c49a8846fb39f7302994": "chats/juniper/about.json",
+    "session.transcript_page ses_c49a8846fb39f7302994": "chats/juniper/steps.json",
+    "session.chat_read ses_12362232f6150089307d": "chats/cedar/read.json",
+    "session.details ses_12362232f6150089307d": "chats/cedar/about.json",
+    "session.transcript_page ses_12362232f6150089307d": "chats/cedar/steps/puts.json",
+    "session.chat_read ses_c8e8a2ee61cccbfa05e0": "chats/maple/read.json",
+    "session.details ses_c8e8a2ee61cccbfa05e0": "chats/maple/about.json",
+    "session.transcript_page ses_c8e8a2ee61cccbfa05e0": "chats/maple/steps.json",
+    "display.views": "chats/views.json",
+    "session.request_context": "chats/tools.json"
+   },
+   "opens": {
+    "session.chat_watch ses_c49a8846fb39f7302994": [
+     "chats/juniper/list.json",
+     "chats/juniper/now/rests.json"
+    ],
+    "session.chat_watch ses_12362232f6150089307d": [
+     "chats/cedar/list.json",
+     "chats/cedar/now/rests-puts.json"
+    ],
+    "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+     "chats/maple/list.json",
+     "chats/maple/now/rests.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "ask.list_pending_for_user": "question/list/open-silent-here.json",
+    "ask.get ask_1f5087db919ced5c": "question/page/open-silent-here.json"
+   },
+   "opens": {
+    "ask.watch_pending_for_user": [
+     "question/changed.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "consent.list_pending": "approval/list/open.json",
+    "consent.get el_9deb65b8788f41ff": "approval/card/open.json"
+   },
+   "opens": {
+    "consent.watch_pending": [
+     "approval/changed.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "rooms.list_for_user": "room/list.json",
+    "rooms.read_for_user rm_1f1c5b2fad778434": "room/read.json",
+    "rooms.mark_read rm_1f1c5b2fad778434": "room/marked.json"
+   },
+   "opens": {
+    "rooms.watch_for_user": [
+     "room/list-changed.json"
+    ],
+    "rooms.posts_watch rm_1f1c5b2fad778434": [
+     "room/changed.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "notice.list": "notices/list/unread-heard.json"
+   },
+   "opens": {
+    "notice.watch": [
+     "notices/changed.json"
+    ]
+   }
+  },
+  {
+   "at": 0,
+   "computer": "studio",
+   "answers": {
+    "callosum.own_proof_read": "menu/proof.json",
+    "callosum.own_declared_operations_read": "menu/phone.json",
+    "flow.overview": "menu/automations.json",
+    "flow.details": "menu/automation.json",
+    "flow.templates": "menu/templates.json",
+    "usage.get": "menu/quotas.json",
+    "spend.limits.status": "menu/spending.json",
+    "spend.limits.events": "menu/spending-history.json",
+    "connectors.list": "menu/sign-ins.json",
+    "connections.overview": "menu/services.json",
+    "secret.home": "menu/secrets-here.json",
+    "secret.phone_keys_register": "menu/secrets-known.json",
+    "secret.list": "menu/secrets.json",
+    "permissions.list_all": "menu/permissions/holds.json",
+    "policies.list calendar": "menu/rules-calendar.json",
+    "audit.list calendar": "menu/history-calendar.json",
+    "policies.list mail": "menu/rules-mail.json",
+    "audit.list mail": "menu/history-mail.json"
+   },
+   "opens": {
+    "callosum.own_declared_operations_watch": [
+     "menu/phone-changed.json"
+    ],
+    "usage.watch": [],
+    "spend.limits.subscribe": []
+   }
+  }
+ ],
+ "changes": [
+  {
+   "computer": "studio",
+   "call": "fleet.status",
+   "reply": "fonsos/fleet/open-puts-open-unread.json",
+   "nth": 1,
+   "then": [
+    {
+     "after": 12000,
+     "makes": [
+      "cedar tries"
+     ],
+     "adds": {
+      "cedar": [
+       "chats/cedar/puts.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 42000,
+     "ends": [
+      "cedar tries"
+     ],
+     "makes": [
+      "cedar done"
+     ],
+     "adds": {
+      "cedar": [
+       "chats/cedar/tries.json",
+       "chats/cedar/cedar-done.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch",
+      "board.versions_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_9286c435908858b7"
+    }
+   },
+   "ends": [
+    "juniper asleep"
+   ],
+   "makes": [
+    "juniper quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_9286c435908858b7"
+    }
+   },
+   "ends": [
+    "juniper quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_9286c435908858b7"
+    }
+   },
+   "ends": [
+    "juniper quiet"
+   ],
+   "makes": [
+    "juniper asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_9286c435908858b7"
+    }
+   },
+   "ends": [
+    "juniper asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_ffca0b9bd42e42ae"
+    }
+   },
+   "ends": [
+    "cedar asleep"
+   ],
+   "makes": [
+    "cedar quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_ffca0b9bd42e42ae"
+    }
+   },
+   "ends": [
+    "cedar quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_ffca0b9bd42e42ae"
+    }
+   },
+   "ends": [
+    "cedar quiet"
+   ],
+   "makes": [
+    "cedar asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_ffca0b9bd42e42ae"
+    }
+   },
+   "ends": [
+    "cedar asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_6d0a32b8803350d7"
+    }
+   },
+   "ends": [
+    "maple asleep"
+   ],
+   "makes": [
+    "maple quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-quiet.json",
+   "when": {
+    "scope": {
+     "kind": "agent",
+     "agent_id": "agent_6d0a32b8803350d7"
+    }
+   },
+   "ends": [
+    "maple quiet"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.set",
+   "reply": "fonsos/asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_6d0a32b8803350d7"
+    }
+   },
+   "ends": [
+    "maple quiet"
+   ],
+   "makes": [
+    "maple asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "dnd.clear",
+   "reply": "fonsos/not-asleep.json",
+   "when": {
+    "scope": {
+     "kind": "agent_move",
+     "agent_id": "agent_6d0a32b8803350d7"
+    }
+   },
+   "ends": [
+    "maple asleep"
+   ],
+   "tells": [
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c49a8846fb39f7302994",
+   "reply": "chats/accepted.json",
+   "nth": 1,
+   "adds": {
+    "juniper": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c49a8846fb39f7302994"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-06.json"
+      ]
+     }
+    },
+    {
+     "after": 2800,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-07.json"
+      ]
+     }
+    },
+    {
+     "after": 3100,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-08.json"
+      ]
+     }
+    },
+    {
+     "after": 3400,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-1-09.json"
+      ]
+     }
+    },
+    {
+     "after": 3700,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/reply-1.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c49a8846fb39f7302994",
+   "reply": "chats/accepted.json",
+   "nth": 2,
+   "adds": {
+    "juniper": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c49a8846fb39f7302994"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-2-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-2-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-2-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-2-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_c49a8846fb39f7302994": [
+       "chats/juniper/reply-2-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/reply-2.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c49a8846fb39f7302994",
+   "reply": "chats/accepted.json",
+   "adds": {
+    "juniper": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c49a8846fb39f7302994"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/reply-later.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_12362232f6150089307d",
+   "reply": "chats/accepted.json",
+   "nth": 1,
+   "adds": {
+    "cedar": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_12362232f6150089307d"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "cedar replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-06.json"
+      ]
+     }
+    },
+    {
+     "after": 2800,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-07.json"
+      ]
+     }
+    },
+    {
+     "after": 3100,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-08.json"
+      ]
+     }
+    },
+    {
+     "after": 3400,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-09.json"
+      ]
+     }
+    },
+    {
+     "after": 3700,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-10.json"
+      ]
+     }
+    },
+    {
+     "after": 4000,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-1-11.json"
+      ]
+     }
+    },
+    {
+     "after": 4300,
+     "ends": [
+      "cedar replies"
+     ],
+     "adds": {
+      "cedar": [
+       "chats/cedar/reply-1.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_12362232f6150089307d",
+   "reply": "chats/accepted.json",
+   "nth": 2,
+   "adds": {
+    "cedar": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_12362232f6150089307d"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "cedar replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-06.json"
+      ]
+     }
+    },
+    {
+     "after": 2800,
+     "notices": {
+      "session.chat_watch ses_12362232f6150089307d": [
+       "chats/cedar/reply-2-07.json"
+      ]
+     }
+    },
+    {
+     "after": 3100,
+     "ends": [
+      "cedar replies"
+     ],
+     "adds": {
+      "cedar": [
+       "chats/cedar/reply-2.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_12362232f6150089307d",
+   "reply": "chats/accepted.json",
+   "adds": {
+    "cedar": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_12362232f6150089307d"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "cedar replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "cedar replies"
+     ],
+     "adds": {
+      "cedar": [
+       "chats/cedar/reply-later.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_12362232f6150089307d",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c8e8a2ee61cccbfa05e0",
+   "reply": "chats/accepted.json",
+   "nth": 1,
+   "adds": {
+    "maple": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c8e8a2ee61cccbfa05e0"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "maple replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-06.json"
+      ]
+     }
+    },
+    {
+     "after": 2800,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-07.json"
+      ]
+     }
+    },
+    {
+     "after": 3100,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-1-08.json"
+      ]
+     }
+    },
+    {
+     "after": 3400,
+     "ends": [
+      "maple replies"
+     ],
+     "adds": {
+      "maple": [
+       "chats/maple/reply-1.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c8e8a2ee61cccbfa05e0",
+   "reply": "chats/accepted.json",
+   "nth": 2,
+   "adds": {
+    "maple": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c8e8a2ee61cccbfa05e0"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "maple replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 1000,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-01.json"
+      ]
+     }
+    },
+    {
+     "after": 1300,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-02.json"
+      ]
+     }
+    },
+    {
+     "after": 1600,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-03.json"
+      ]
+     }
+    },
+    {
+     "after": 1900,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-04.json"
+      ]
+     }
+    },
+    {
+     "after": 2200,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-05.json"
+      ]
+     }
+    },
+    {
+     "after": 2500,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-06.json"
+      ]
+     }
+    },
+    {
+     "after": 2800,
+     "notices": {
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0": [
+       "chats/maple/reply-2-07.json"
+      ]
+     }
+    },
+    {
+     "after": 3100,
+     "ends": [
+      "maple replies"
+     ],
+     "adds": {
+      "maple": [
+       "chats/maple/reply-2.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "session.enqueue_user_message ses_c8e8a2ee61cccbfa05e0",
+   "reply": "chats/accepted.json",
+   "adds": {
+    "maple": [
+     "chats/you.json"
+    ]
+   },
+   "tells": [
+    "session.chat_watch ses_c8e8a2ee61cccbfa05e0"
+   ],
+   "then": [
+    {
+     "after": 0,
+     "makes": [
+      "maple replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "maple replies"
+     ],
+     "adds": {
+      "maple": [
+       "chats/maple/reply-later.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.persist_answer ask_1f5087db919ced5c",
+   "reply": "question/answered-later.json",
+   "nth": 1,
+   "when": {
+    "answer": "Keep the later train"
+   },
+   "makes": [
+    "juniper later"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/later.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.persist_answer ask_1f5087db919ced5c",
+   "reply": "question/answered-earlier.json",
+   "nth": 1,
+   "when": {
+    "answer": "Take the earlier one"
+   },
+   "makes": [
+    "juniper earlier"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/earlier.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.persist_answer ask_1f5087db919ced5c",
+   "reply": "question/answered-own.json",
+   "nth": 1,
+   "makes": [
+    "juniper own"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/own.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.persist_answer ask_1f5087db919ced5c",
+   "reply": "question/answered-again.json"
+  },
+  {
+   "computer": "studio",
+   "call": "ask.resolve_user_ask_checked ask_1f5087db919ced5c",
+   "reply": "question/left.json",
+   "nth": 1,
+   "makes": [
+    "juniper left"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "juniper replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "juniper replies"
+     ],
+     "adds": {
+      "juniper": [
+       "chats/juniper/left.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c49a8846fb39f7302994",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.resolve_user_ask_checked ask_1f5087db919ced5c",
+   "reply": "question/left.json"
+  },
+  {
+   "computer": "studio",
+   "call": "ask.keep_for_later ask_1f5087db919ced5c",
+   "reply": "question/not-kept.json",
+   "when": {
+    "note": null
+   },
+   "ends": [
+    "question kept"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.keep_for_later ask_1f5087db919ced5c",
+   "reply": "question/kept.json",
+   "makes": [
+    "question kept"
+   ],
+   "tells": [
+    "ask.watch_pending_for_user"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "ask.request_clarification ask_1f5087db919ced5c",
+   "reply": "question/thread.json",
+   "makes": [
+    "question asked back"
+   ],
+   "adds": {
+    "thread": [
+     "question/asked.json"
+    ]
+   },
+   "tells": [
+    "ask.watch_pending_for_user"
+   ],
+   "then": [
+    {
+     "after": 2000,
+     "adds": {
+      "thread": [
+       "question/said.json"
+      ]
+     },
+     "tells": [
+      "ask.watch_pending_for_user"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "consent.answer el_9deb65b8788f41ff",
+   "reply": "approval/sent.json",
+   "nth": 1,
+   "when": {
+    "choiceId": "approve"
+   },
+   "makes": [
+    "maple sent"
+   ],
+   "tells": [
+    "consent.watch_pending",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "maple replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "maple replies"
+     ],
+     "adds": {
+      "maple": [
+       "chats/maple/sent.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "consent.answer el_9deb65b8788f41ff",
+   "reply": "approval/sent-again.json",
+   "when": {
+    "choiceId": "approve"
+   }
+  },
+  {
+   "computer": "studio",
+   "call": "consent.answer el_9deb65b8788f41ff",
+   "reply": "approval/kept.json",
+   "nth": 1,
+   "when": {
+    "choiceId": "deny"
+   },
+   "makes": [
+    "maple kept"
+   ],
+   "tells": [
+    "consent.watch_pending",
+    "fleet.status_watch",
+    "board.versions_watch"
+   ],
+   "then": [
+    {
+     "after": 700,
+     "makes": [
+      "maple replies"
+     ],
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    },
+    {
+     "after": 2000,
+     "ends": [
+      "maple replies"
+     ],
+     "adds": {
+      "maple": [
+       "chats/maple/kept.json"
+      ]
+     },
+     "tells": [
+      "session.chat_watch ses_c8e8a2ee61cccbfa05e0",
+      "fleet.status_watch"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "consent.answer el_9deb65b8788f41ff",
+   "reply": "approval/kept-again.json",
+   "when": {
+    "choiceId": "deny"
+   }
+  },
+  {
+   "computer": "studio",
+   "call": "rooms.post rm_1f1c5b2fad778434",
+   "reply": "room/accepted.json",
+   "nth": 1,
+   "adds": {
+    "room": [
+     "room/you.json"
+    ]
+   },
+   "tells": [
+    "rooms.posts_watch rm_1f1c5b2fad778434",
+    "rooms.watch_for_user"
+   ],
+   "then": [
+    {
+     "after": 3000,
+     "adds": {
+      "room": [
+       "room/answer-1.json"
+      ]
+     },
+     "tells": [
+      "rooms.posts_watch rm_1f1c5b2fad778434",
+      "rooms.watch_for_user"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "rooms.post rm_1f1c5b2fad778434",
+   "reply": "room/accepted.json",
+   "adds": {
+    "room": [
+     "room/you.json"
+    ]
+   },
+   "tells": [
+    "rooms.posts_watch rm_1f1c5b2fad778434",
+    "rooms.watch_for_user"
+   ],
+   "then": [
+    {
+     "after": 3000,
+     "adds": {
+      "room": [
+       "room/answer-2.json"
+      ]
+     },
+     "tells": [
+      "rooms.posts_watch rm_1f1c5b2fad778434",
+      "rooms.watch_for_user"
+     ]
+    }
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "rooms.signal rm_1f1c5b2fad778434",
+   "reply": "room/accepted.json",
+   "adds": {
+    "room": [
+     "room/signal.json"
+    ]
+   },
+   "tells": [
+    "rooms.posts_watch rm_1f1c5b2fad778434"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.read",
+   "reply": "notices/read.json",
+   "when": {
+    "noticeId": 1
+   },
+   "makes": [
+    "notice read"
+   ],
+   "tells": [
+    "notice.watch",
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.dismiss",
+   "reply": "notices/gone.json",
+   "when": {
+    "noticeId": 1
+   },
+   "ends": [
+    "notice read"
+   ],
+   "makes": [
+    "notice gone"
+   ],
+   "tells": [
+    "notice.watch",
+    "fleet.status_watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.mute",
+   "reply": "notices/muted-day.json",
+   "when": {
+    "noticeId": 1,
+    "duration": "1d"
+   },
+   "ends": [
+    "notice muted week",
+    "notice muted always"
+   ],
+   "makes": [
+    "notice muted day"
+   ],
+   "tells": [
+    "notice.watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.mute",
+   "reply": "notices/muted-week.json",
+   "when": {
+    "noticeId": 1,
+    "duration": "7d"
+   },
+   "ends": [
+    "notice muted day",
+    "notice muted always"
+   ],
+   "makes": [
+    "notice muted week"
+   ],
+   "tells": [
+    "notice.watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.mute",
+   "reply": "notices/muted-always.json",
+   "when": {
+    "noticeId": 1,
+    "duration": "forever"
+   },
+   "ends": [
+    "notice muted day",
+    "notice muted week"
+   ],
+   "makes": [
+    "notice muted always"
+   ],
+   "tells": [
+    "notice.watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "notice.unmute",
+   "reply": "notices/heard.json",
+   "ends": [
+    "notice muted day",
+    "notice muted week",
+    "notice muted always"
+   ],
+   "tells": [
+    "notice.watch"
+   ]
+  },
+  {
+   "computer": "studio",
+   "call": "permissions.revoke",
+   "reply": "menu/revoked.json",
+   "when": {
+    "module": "calendar",
+    "id": "calendar"
+   },
+   "makes": [
+    "calendar ended"
+   ]
+  }
+ ],
+ "instead": {
+  "approval/card/open.json": {
+   "maple sent": "approval/card/sent.json",
+   "maple kept": "approval/card/kept.json"
+  },
+  "approval/list/open.json": {
+   "maple sent": "approval/list/gone.json",
+   "maple kept": "approval/list/gone.json"
+  },
+  "boards/cedar/puts.json": {
+   "cedar tries": "boards/cedar/tries.json",
+   "cedar done": "boards/cedar/done.json"
+  },
+  "boards/details-juniper/open.json": {
+   "juniper later": "boards/details-juniper/later.json",
+   "juniper earlier": "boards/details-juniper/earlier.json",
+   "juniper own": "boards/details-juniper/own.json",
+   "juniper left": "boards/details-juniper/left.json"
+  },
+  "boards/juniper/open.json": {
+   "juniper earlier": "boards/juniper/answered.json",
+   "juniper later": "boards/juniper/answered.json",
+   "juniper own": "boards/juniper/answered.json",
+   "juniper left": "boards/juniper/left.json"
+  },
+  "boards/maple/open.json": {
+   "maple sent": "boards/maple/sent.json",
+   "maple kept": "boards/maple/kept.json"
+  },
+  "boards/versions/answered-done-open.json": {
+   "maple sent": "boards/versions/answered-done-sent.json",
+   "maple kept": "boards/versions/answered-done-kept.json"
+  },
+  "boards/versions/answered-puts-kept.json": {
+   "cedar tries": "boards/versions/answered-tries-kept.json",
+   "cedar done": "boards/versions/answered-done-kept.json"
+  },
+  "boards/versions/answered-puts-open.json": {
+   "cedar tries": "boards/versions/answered-tries-open.json",
+   "cedar done": "boards/versions/answered-done-open.json",
+   "maple sent": "boards/versions/answered-puts-sent.json",
+   "maple kept": "boards/versions/answered-puts-kept.json"
+  },
+  "boards/versions/answered-puts-sent.json": {
+   "cedar tries": "boards/versions/answered-tries-sent.json",
+   "cedar done": "boards/versions/answered-done-sent.json"
+  },
+  "boards/versions/answered-tries-open.json": {
+   "maple sent": "boards/versions/answered-tries-sent.json",
+   "maple kept": "boards/versions/answered-tries-kept.json"
+  },
+  "boards/versions/left-done-open.json": {
+   "maple sent": "boards/versions/left-done-sent.json",
+   "maple kept": "boards/versions/left-done-kept.json"
+  },
+  "boards/versions/left-puts-kept.json": {
+   "cedar tries": "boards/versions/left-tries-kept.json",
+   "cedar done": "boards/versions/left-done-kept.json"
+  },
+  "boards/versions/left-puts-open.json": {
+   "cedar tries": "boards/versions/left-tries-open.json",
+   "cedar done": "boards/versions/left-done-open.json",
+   "maple sent": "boards/versions/left-puts-sent.json",
+   "maple kept": "boards/versions/left-puts-kept.json"
+  },
+  "boards/versions/left-puts-sent.json": {
+   "cedar tries": "boards/versions/left-tries-sent.json",
+   "cedar done": "boards/versions/left-done-sent.json"
+  },
+  "boards/versions/left-tries-open.json": {
+   "maple sent": "boards/versions/left-tries-sent.json",
+   "maple kept": "boards/versions/left-tries-kept.json"
+  },
+  "boards/versions/open-done-kept.json": {
+   "juniper earlier": "boards/versions/answered-done-kept.json",
+   "juniper later": "boards/versions/answered-done-kept.json",
+   "juniper own": "boards/versions/answered-done-kept.json",
+   "juniper left": "boards/versions/left-done-kept.json"
+  },
+  "boards/versions/open-done-open.json": {
+   "juniper earlier": "boards/versions/answered-done-open.json",
+   "juniper later": "boards/versions/answered-done-open.json",
+   "juniper own": "boards/versions/answered-done-open.json",
+   "juniper left": "boards/versions/left-done-open.json",
+   "maple sent": "boards/versions/open-done-sent.json",
+   "maple kept": "boards/versions/open-done-kept.json"
+  },
+  "boards/versions/open-done-sent.json": {
+   "juniper earlier": "boards/versions/answered-done-sent.json",
+   "juniper later": "boards/versions/answered-done-sent.json",
+   "juniper own": "boards/versions/answered-done-sent.json",
+   "juniper left": "boards/versions/left-done-sent.json"
+  },
+  "boards/versions/open-puts-kept.json": {
+   "juniper earlier": "boards/versions/answered-puts-kept.json",
+   "juniper later": "boards/versions/answered-puts-kept.json",
+   "juniper own": "boards/versions/answered-puts-kept.json",
+   "juniper left": "boards/versions/left-puts-kept.json",
+   "cedar tries": "boards/versions/open-tries-kept.json",
+   "cedar done": "boards/versions/open-done-kept.json"
+  },
+  "boards/versions/open-puts-open.json": {
+   "juniper earlier": "boards/versions/answered-puts-open.json",
+   "juniper later": "boards/versions/answered-puts-open.json",
+   "juniper own": "boards/versions/answered-puts-open.json",
+   "juniper left": "boards/versions/left-puts-open.json",
+   "cedar tries": "boards/versions/open-tries-open.json",
+   "cedar done": "boards/versions/open-done-open.json",
+   "maple sent": "boards/versions/open-puts-sent.json",
+   "maple kept": "boards/versions/open-puts-kept.json"
+  },
+  "boards/versions/open-puts-sent.json": {
+   "juniper earlier": "boards/versions/answered-puts-sent.json",
+   "juniper later": "boards/versions/answered-puts-sent.json",
+   "juniper own": "boards/versions/answered-puts-sent.json",
+   "juniper left": "boards/versions/left-puts-sent.json",
+   "cedar tries": "boards/versions/open-tries-sent.json",
+   "cedar done": "boards/versions/open-done-sent.json"
+  },
+  "boards/versions/open-tries-kept.json": {
+   "juniper earlier": "boards/versions/answered-tries-kept.json",
+   "juniper later": "boards/versions/answered-tries-kept.json",
+   "juniper own": "boards/versions/answered-tries-kept.json",
+   "juniper left": "boards/versions/left-tries-kept.json"
+  },
+  "boards/versions/open-tries-open.json": {
+   "juniper earlier": "boards/versions/answered-tries-open.json",
+   "juniper later": "boards/versions/answered-tries-open.json",
+   "juniper own": "boards/versions/answered-tries-open.json",
+   "juniper left": "boards/versions/left-tries-open.json",
+   "maple sent": "boards/versions/open-tries-sent.json",
+   "maple kept": "boards/versions/open-tries-kept.json"
+  },
+  "boards/versions/open-tries-sent.json": {
+   "juniper earlier": "boards/versions/answered-tries-sent.json",
+   "juniper later": "boards/versions/answered-tries-sent.json",
+   "juniper own": "boards/versions/answered-tries-sent.json",
+   "juniper left": "boards/versions/left-tries-sent.json"
+  },
+  "chats/cedar/now/replies-puts.json": {
+   "cedar tries": "chats/cedar/now/replies-tries.json",
+   "cedar done": "chats/cedar/now/replies-done.json"
+  },
+  "chats/cedar/now/rests-done.json": {
+   "cedar replies": "chats/cedar/now/replies-done.json"
+  },
+  "chats/cedar/now/rests-puts.json": {
+   "cedar replies": "chats/cedar/now/replies-puts.json",
+   "cedar tries": "chats/cedar/now/rests-tries.json",
+   "cedar done": "chats/cedar/now/rests-done.json"
+  },
+  "chats/cedar/now/rests-tries.json": {
+   "cedar replies": "chats/cedar/now/replies-tries.json"
+  },
+  "chats/cedar/steps/puts.json": {
+   "cedar tries": "chats/cedar/steps/tries.json",
+   "cedar done": "chats/cedar/steps/done.json"
+  },
+  "chats/juniper/now/rests.json": {
+   "juniper replies": "chats/juniper/now/replies.json"
+  },
+  "chats/maple/now/rests.json": {
+   "maple replies": "chats/maple/now/replies.json"
+  },
+  "fonsos/fleet/answered-done-kept-unread.json": {
+   "notice read": "fonsos/fleet/answered-done-kept-read.json",
+   "notice gone": "fonsos/fleet/answered-done-kept-gone.json"
+  },
+  "fonsos/fleet/answered-done-open-gone.json": {
+   "maple sent": "fonsos/fleet/answered-done-sent-gone.json",
+   "maple kept": "fonsos/fleet/answered-done-kept-gone.json"
+  },
+  "fonsos/fleet/answered-done-open-read.json": {
+   "maple sent": "fonsos/fleet/answered-done-sent-read.json",
+   "maple kept": "fonsos/fleet/answered-done-kept-read.json"
+  },
+  "fonsos/fleet/answered-done-open-unread.json": {
+   "maple sent": "fonsos/fleet/answered-done-sent-unread.json",
+   "maple kept": "fonsos/fleet/answered-done-kept-unread.json",
+   "notice read": "fonsos/fleet/answered-done-open-read.json",
+   "notice gone": "fonsos/fleet/answered-done-open-gone.json"
+  },
+  "fonsos/fleet/answered-done-sent-unread.json": {
+   "notice read": "fonsos/fleet/answered-done-sent-read.json",
+   "notice gone": "fonsos/fleet/answered-done-sent-gone.json"
+  },
+  "fonsos/fleet/answered-puts-kept-gone.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-kept-gone.json",
+   "cedar done": "fonsos/fleet/answered-done-kept-gone.json"
+  },
+  "fonsos/fleet/answered-puts-kept-read.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-kept-read.json",
+   "cedar done": "fonsos/fleet/answered-done-kept-read.json"
+  },
+  "fonsos/fleet/answered-puts-kept-unread.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-kept-unread.json",
+   "cedar done": "fonsos/fleet/answered-done-kept-unread.json",
+   "notice read": "fonsos/fleet/answered-puts-kept-read.json",
+   "notice gone": "fonsos/fleet/answered-puts-kept-gone.json"
+  },
+  "fonsos/fleet/answered-puts-open-gone.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-open-gone.json",
+   "cedar done": "fonsos/fleet/answered-done-open-gone.json",
+   "maple sent": "fonsos/fleet/answered-puts-sent-gone.json",
+   "maple kept": "fonsos/fleet/answered-puts-kept-gone.json"
+  },
+  "fonsos/fleet/answered-puts-open-read.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-open-read.json",
+   "cedar done": "fonsos/fleet/answered-done-open-read.json",
+   "maple sent": "fonsos/fleet/answered-puts-sent-read.json",
+   "maple kept": "fonsos/fleet/answered-puts-kept-read.json"
+  },
+  "fonsos/fleet/answered-puts-open-unread.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-open-unread.json",
+   "cedar done": "fonsos/fleet/answered-done-open-unread.json",
+   "maple sent": "fonsos/fleet/answered-puts-sent-unread.json",
+   "maple kept": "fonsos/fleet/answered-puts-kept-unread.json",
+   "notice read": "fonsos/fleet/answered-puts-open-read.json",
+   "notice gone": "fonsos/fleet/answered-puts-open-gone.json"
+  },
+  "fonsos/fleet/answered-puts-sent-gone.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-sent-gone.json",
+   "cedar done": "fonsos/fleet/answered-done-sent-gone.json"
+  },
+  "fonsos/fleet/answered-puts-sent-read.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-sent-read.json",
+   "cedar done": "fonsos/fleet/answered-done-sent-read.json"
+  },
+  "fonsos/fleet/answered-puts-sent-unread.json": {
+   "cedar tries": "fonsos/fleet/answered-tries-sent-unread.json",
+   "cedar done": "fonsos/fleet/answered-done-sent-unread.json",
+   "notice read": "fonsos/fleet/answered-puts-sent-read.json",
+   "notice gone": "fonsos/fleet/answered-puts-sent-gone.json"
+  },
+  "fonsos/fleet/answered-tries-kept-unread.json": {
+   "notice read": "fonsos/fleet/answered-tries-kept-read.json",
+   "notice gone": "fonsos/fleet/answered-tries-kept-gone.json"
+  },
+  "fonsos/fleet/answered-tries-open-gone.json": {
+   "maple sent": "fonsos/fleet/answered-tries-sent-gone.json",
+   "maple kept": "fonsos/fleet/answered-tries-kept-gone.json"
+  },
+  "fonsos/fleet/answered-tries-open-read.json": {
+   "maple sent": "fonsos/fleet/answered-tries-sent-read.json",
+   "maple kept": "fonsos/fleet/answered-tries-kept-read.json"
+  },
+  "fonsos/fleet/answered-tries-open-unread.json": {
+   "maple sent": "fonsos/fleet/answered-tries-sent-unread.json",
+   "maple kept": "fonsos/fleet/answered-tries-kept-unread.json",
+   "notice read": "fonsos/fleet/answered-tries-open-read.json",
+   "notice gone": "fonsos/fleet/answered-tries-open-gone.json"
+  },
+  "fonsos/fleet/answered-tries-sent-unread.json": {
+   "notice read": "fonsos/fleet/answered-tries-sent-read.json",
+   "notice gone": "fonsos/fleet/answered-tries-sent-gone.json"
+  },
+  "fonsos/fleet/left-done-kept-unread.json": {
+   "notice read": "fonsos/fleet/left-done-kept-read.json",
+   "notice gone": "fonsos/fleet/left-done-kept-gone.json"
+  },
+  "fonsos/fleet/left-done-open-gone.json": {
+   "maple sent": "fonsos/fleet/left-done-sent-gone.json",
+   "maple kept": "fonsos/fleet/left-done-kept-gone.json"
+  },
+  "fonsos/fleet/left-done-open-read.json": {
+   "maple sent": "fonsos/fleet/left-done-sent-read.json",
+   "maple kept": "fonsos/fleet/left-done-kept-read.json"
+  },
+  "fonsos/fleet/left-done-open-unread.json": {
+   "maple sent": "fonsos/fleet/left-done-sent-unread.json",
+   "maple kept": "fonsos/fleet/left-done-kept-unread.json",
+   "notice read": "fonsos/fleet/left-done-open-read.json",
+   "notice gone": "fonsos/fleet/left-done-open-gone.json"
+  },
+  "fonsos/fleet/left-done-sent-unread.json": {
+   "notice read": "fonsos/fleet/left-done-sent-read.json",
+   "notice gone": "fonsos/fleet/left-done-sent-gone.json"
+  },
+  "fonsos/fleet/left-puts-kept-gone.json": {
+   "cedar tries": "fonsos/fleet/left-tries-kept-gone.json",
+   "cedar done": "fonsos/fleet/left-done-kept-gone.json"
+  },
+  "fonsos/fleet/left-puts-kept-read.json": {
+   "cedar tries": "fonsos/fleet/left-tries-kept-read.json",
+   "cedar done": "fonsos/fleet/left-done-kept-read.json"
+  },
+  "fonsos/fleet/left-puts-kept-unread.json": {
+   "cedar tries": "fonsos/fleet/left-tries-kept-unread.json",
+   "cedar done": "fonsos/fleet/left-done-kept-unread.json",
+   "notice read": "fonsos/fleet/left-puts-kept-read.json",
+   "notice gone": "fonsos/fleet/left-puts-kept-gone.json"
+  },
+  "fonsos/fleet/left-puts-open-gone.json": {
+   "cedar tries": "fonsos/fleet/left-tries-open-gone.json",
+   "cedar done": "fonsos/fleet/left-done-open-gone.json",
+   "maple sent": "fonsos/fleet/left-puts-sent-gone.json",
+   "maple kept": "fonsos/fleet/left-puts-kept-gone.json"
+  },
+  "fonsos/fleet/left-puts-open-read.json": {
+   "cedar tries": "fonsos/fleet/left-tries-open-read.json",
+   "cedar done": "fonsos/fleet/left-done-open-read.json",
+   "maple sent": "fonsos/fleet/left-puts-sent-read.json",
+   "maple kept": "fonsos/fleet/left-puts-kept-read.json"
+  },
+  "fonsos/fleet/left-puts-open-unread.json": {
+   "cedar tries": "fonsos/fleet/left-tries-open-unread.json",
+   "cedar done": "fonsos/fleet/left-done-open-unread.json",
+   "maple sent": "fonsos/fleet/left-puts-sent-unread.json",
+   "maple kept": "fonsos/fleet/left-puts-kept-unread.json",
+   "notice read": "fonsos/fleet/left-puts-open-read.json",
+   "notice gone": "fonsos/fleet/left-puts-open-gone.json"
+  },
+  "fonsos/fleet/left-puts-sent-gone.json": {
+   "cedar tries": "fonsos/fleet/left-tries-sent-gone.json",
+   "cedar done": "fonsos/fleet/left-done-sent-gone.json"
+  },
+  "fonsos/fleet/left-puts-sent-read.json": {
+   "cedar tries": "fonsos/fleet/left-tries-sent-read.json",
+   "cedar done": "fonsos/fleet/left-done-sent-read.json"
+  },
+  "fonsos/fleet/left-puts-sent-unread.json": {
+   "cedar tries": "fonsos/fleet/left-tries-sent-unread.json",
+   "cedar done": "fonsos/fleet/left-done-sent-unread.json",
+   "notice read": "fonsos/fleet/left-puts-sent-read.json",
+   "notice gone": "fonsos/fleet/left-puts-sent-gone.json"
+  },
+  "fonsos/fleet/left-tries-kept-unread.json": {
+   "notice read": "fonsos/fleet/left-tries-kept-read.json",
+   "notice gone": "fonsos/fleet/left-tries-kept-gone.json"
+  },
+  "fonsos/fleet/left-tries-open-gone.json": {
+   "maple sent": "fonsos/fleet/left-tries-sent-gone.json",
+   "maple kept": "fonsos/fleet/left-tries-kept-gone.json"
+  },
+  "fonsos/fleet/left-tries-open-read.json": {
+   "maple sent": "fonsos/fleet/left-tries-sent-read.json",
+   "maple kept": "fonsos/fleet/left-tries-kept-read.json"
+  },
+  "fonsos/fleet/left-tries-open-unread.json": {
+   "maple sent": "fonsos/fleet/left-tries-sent-unread.json",
+   "maple kept": "fonsos/fleet/left-tries-kept-unread.json",
+   "notice read": "fonsos/fleet/left-tries-open-read.json",
+   "notice gone": "fonsos/fleet/left-tries-open-gone.json"
+  },
+  "fonsos/fleet/left-tries-sent-unread.json": {
+   "notice read": "fonsos/fleet/left-tries-sent-read.json",
+   "notice gone": "fonsos/fleet/left-tries-sent-gone.json"
+  },
+  "fonsos/fleet/open-done-kept-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-kept-gone.json",
+   "juniper later": "fonsos/fleet/answered-done-kept-gone.json",
+   "juniper own": "fonsos/fleet/answered-done-kept-gone.json",
+   "juniper left": "fonsos/fleet/left-done-kept-gone.json"
+  },
+  "fonsos/fleet/open-done-kept-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-kept-read.json",
+   "juniper later": "fonsos/fleet/answered-done-kept-read.json",
+   "juniper own": "fonsos/fleet/answered-done-kept-read.json",
+   "juniper left": "fonsos/fleet/left-done-kept-read.json"
+  },
+  "fonsos/fleet/open-done-kept-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-kept-unread.json",
+   "juniper later": "fonsos/fleet/answered-done-kept-unread.json",
+   "juniper own": "fonsos/fleet/answered-done-kept-unread.json",
+   "juniper left": "fonsos/fleet/left-done-kept-unread.json",
+   "notice read": "fonsos/fleet/open-done-kept-read.json",
+   "notice gone": "fonsos/fleet/open-done-kept-gone.json"
+  },
+  "fonsos/fleet/open-done-open-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-open-gone.json",
+   "juniper later": "fonsos/fleet/answered-done-open-gone.json",
+   "juniper own": "fonsos/fleet/answered-done-open-gone.json",
+   "juniper left": "fonsos/fleet/left-done-open-gone.json",
+   "maple sent": "fonsos/fleet/open-done-sent-gone.json",
+   "maple kept": "fonsos/fleet/open-done-kept-gone.json"
+  },
+  "fonsos/fleet/open-done-open-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-open-read.json",
+   "juniper later": "fonsos/fleet/answered-done-open-read.json",
+   "juniper own": "fonsos/fleet/answered-done-open-read.json",
+   "juniper left": "fonsos/fleet/left-done-open-read.json",
+   "maple sent": "fonsos/fleet/open-done-sent-read.json",
+   "maple kept": "fonsos/fleet/open-done-kept-read.json"
+  },
+  "fonsos/fleet/open-done-open-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-open-unread.json",
+   "juniper later": "fonsos/fleet/answered-done-open-unread.json",
+   "juniper own": "fonsos/fleet/answered-done-open-unread.json",
+   "juniper left": "fonsos/fleet/left-done-open-unread.json",
+   "maple sent": "fonsos/fleet/open-done-sent-unread.json",
+   "maple kept": "fonsos/fleet/open-done-kept-unread.json",
+   "notice read": "fonsos/fleet/open-done-open-read.json",
+   "notice gone": "fonsos/fleet/open-done-open-gone.json"
+  },
+  "fonsos/fleet/open-done-sent-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-sent-gone.json",
+   "juniper later": "fonsos/fleet/answered-done-sent-gone.json",
+   "juniper own": "fonsos/fleet/answered-done-sent-gone.json",
+   "juniper left": "fonsos/fleet/left-done-sent-gone.json"
+  },
+  "fonsos/fleet/open-done-sent-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-sent-read.json",
+   "juniper later": "fonsos/fleet/answered-done-sent-read.json",
+   "juniper own": "fonsos/fleet/answered-done-sent-read.json",
+   "juniper left": "fonsos/fleet/left-done-sent-read.json"
+  },
+  "fonsos/fleet/open-done-sent-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-done-sent-unread.json",
+   "juniper later": "fonsos/fleet/answered-done-sent-unread.json",
+   "juniper own": "fonsos/fleet/answered-done-sent-unread.json",
+   "juniper left": "fonsos/fleet/left-done-sent-unread.json",
+   "notice read": "fonsos/fleet/open-done-sent-read.json",
+   "notice gone": "fonsos/fleet/open-done-sent-gone.json"
+  },
+  "fonsos/fleet/open-puts-kept-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-kept-gone.json",
+   "juniper later": "fonsos/fleet/answered-puts-kept-gone.json",
+   "juniper own": "fonsos/fleet/answered-puts-kept-gone.json",
+   "juniper left": "fonsos/fleet/left-puts-kept-gone.json",
+   "cedar tries": "fonsos/fleet/open-tries-kept-gone.json",
+   "cedar done": "fonsos/fleet/open-done-kept-gone.json"
+  },
+  "fonsos/fleet/open-puts-kept-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-kept-read.json",
+   "juniper later": "fonsos/fleet/answered-puts-kept-read.json",
+   "juniper own": "fonsos/fleet/answered-puts-kept-read.json",
+   "juniper left": "fonsos/fleet/left-puts-kept-read.json",
+   "cedar tries": "fonsos/fleet/open-tries-kept-read.json",
+   "cedar done": "fonsos/fleet/open-done-kept-read.json"
+  },
+  "fonsos/fleet/open-puts-kept-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-kept-unread.json",
+   "juniper later": "fonsos/fleet/answered-puts-kept-unread.json",
+   "juniper own": "fonsos/fleet/answered-puts-kept-unread.json",
+   "juniper left": "fonsos/fleet/left-puts-kept-unread.json",
+   "cedar tries": "fonsos/fleet/open-tries-kept-unread.json",
+   "cedar done": "fonsos/fleet/open-done-kept-unread.json",
+   "notice read": "fonsos/fleet/open-puts-kept-read.json",
+   "notice gone": "fonsos/fleet/open-puts-kept-gone.json"
+  },
+  "fonsos/fleet/open-puts-open-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-open-gone.json",
+   "juniper later": "fonsos/fleet/answered-puts-open-gone.json",
+   "juniper own": "fonsos/fleet/answered-puts-open-gone.json",
+   "juniper left": "fonsos/fleet/left-puts-open-gone.json",
+   "cedar tries": "fonsos/fleet/open-tries-open-gone.json",
+   "cedar done": "fonsos/fleet/open-done-open-gone.json",
+   "maple sent": "fonsos/fleet/open-puts-sent-gone.json",
+   "maple kept": "fonsos/fleet/open-puts-kept-gone.json"
+  },
+  "fonsos/fleet/open-puts-open-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-open-read.json",
+   "juniper later": "fonsos/fleet/answered-puts-open-read.json",
+   "juniper own": "fonsos/fleet/answered-puts-open-read.json",
+   "juniper left": "fonsos/fleet/left-puts-open-read.json",
+   "cedar tries": "fonsos/fleet/open-tries-open-read.json",
+   "cedar done": "fonsos/fleet/open-done-open-read.json",
+   "maple sent": "fonsos/fleet/open-puts-sent-read.json",
+   "maple kept": "fonsos/fleet/open-puts-kept-read.json"
+  },
+  "fonsos/fleet/open-puts-open-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-open-unread.json",
+   "juniper later": "fonsos/fleet/answered-puts-open-unread.json",
+   "juniper own": "fonsos/fleet/answered-puts-open-unread.json",
+   "juniper left": "fonsos/fleet/left-puts-open-unread.json",
+   "cedar tries": "fonsos/fleet/open-tries-open-unread.json",
+   "cedar done": "fonsos/fleet/open-done-open-unread.json",
+   "maple sent": "fonsos/fleet/open-puts-sent-unread.json",
+   "maple kept": "fonsos/fleet/open-puts-kept-unread.json",
+   "notice read": "fonsos/fleet/open-puts-open-read.json",
+   "notice gone": "fonsos/fleet/open-puts-open-gone.json"
+  },
+  "fonsos/fleet/open-puts-sent-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-sent-gone.json",
+   "juniper later": "fonsos/fleet/answered-puts-sent-gone.json",
+   "juniper own": "fonsos/fleet/answered-puts-sent-gone.json",
+   "juniper left": "fonsos/fleet/left-puts-sent-gone.json",
+   "cedar tries": "fonsos/fleet/open-tries-sent-gone.json",
+   "cedar done": "fonsos/fleet/open-done-sent-gone.json"
+  },
+  "fonsos/fleet/open-puts-sent-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-sent-read.json",
+   "juniper later": "fonsos/fleet/answered-puts-sent-read.json",
+   "juniper own": "fonsos/fleet/answered-puts-sent-read.json",
+   "juniper left": "fonsos/fleet/left-puts-sent-read.json",
+   "cedar tries": "fonsos/fleet/open-tries-sent-read.json",
+   "cedar done": "fonsos/fleet/open-done-sent-read.json"
+  },
+  "fonsos/fleet/open-puts-sent-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-puts-sent-unread.json",
+   "juniper later": "fonsos/fleet/answered-puts-sent-unread.json",
+   "juniper own": "fonsos/fleet/answered-puts-sent-unread.json",
+   "juniper left": "fonsos/fleet/left-puts-sent-unread.json",
+   "cedar tries": "fonsos/fleet/open-tries-sent-unread.json",
+   "cedar done": "fonsos/fleet/open-done-sent-unread.json",
+   "notice read": "fonsos/fleet/open-puts-sent-read.json",
+   "notice gone": "fonsos/fleet/open-puts-sent-gone.json"
+  },
+  "fonsos/fleet/open-tries-kept-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-kept-gone.json",
+   "juniper later": "fonsos/fleet/answered-tries-kept-gone.json",
+   "juniper own": "fonsos/fleet/answered-tries-kept-gone.json",
+   "juniper left": "fonsos/fleet/left-tries-kept-gone.json"
+  },
+  "fonsos/fleet/open-tries-kept-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-kept-read.json",
+   "juniper later": "fonsos/fleet/answered-tries-kept-read.json",
+   "juniper own": "fonsos/fleet/answered-tries-kept-read.json",
+   "juniper left": "fonsos/fleet/left-tries-kept-read.json"
+  },
+  "fonsos/fleet/open-tries-kept-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-kept-unread.json",
+   "juniper later": "fonsos/fleet/answered-tries-kept-unread.json",
+   "juniper own": "fonsos/fleet/answered-tries-kept-unread.json",
+   "juniper left": "fonsos/fleet/left-tries-kept-unread.json",
+   "notice read": "fonsos/fleet/open-tries-kept-read.json",
+   "notice gone": "fonsos/fleet/open-tries-kept-gone.json"
+  },
+  "fonsos/fleet/open-tries-open-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-open-gone.json",
+   "juniper later": "fonsos/fleet/answered-tries-open-gone.json",
+   "juniper own": "fonsos/fleet/answered-tries-open-gone.json",
+   "juniper left": "fonsos/fleet/left-tries-open-gone.json",
+   "maple sent": "fonsos/fleet/open-tries-sent-gone.json",
+   "maple kept": "fonsos/fleet/open-tries-kept-gone.json"
+  },
+  "fonsos/fleet/open-tries-open-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-open-read.json",
+   "juniper later": "fonsos/fleet/answered-tries-open-read.json",
+   "juniper own": "fonsos/fleet/answered-tries-open-read.json",
+   "juniper left": "fonsos/fleet/left-tries-open-read.json",
+   "maple sent": "fonsos/fleet/open-tries-sent-read.json",
+   "maple kept": "fonsos/fleet/open-tries-kept-read.json"
+  },
+  "fonsos/fleet/open-tries-open-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-open-unread.json",
+   "juniper later": "fonsos/fleet/answered-tries-open-unread.json",
+   "juniper own": "fonsos/fleet/answered-tries-open-unread.json",
+   "juniper left": "fonsos/fleet/left-tries-open-unread.json",
+   "maple sent": "fonsos/fleet/open-tries-sent-unread.json",
+   "maple kept": "fonsos/fleet/open-tries-kept-unread.json",
+   "notice read": "fonsos/fleet/open-tries-open-read.json",
+   "notice gone": "fonsos/fleet/open-tries-open-gone.json"
+  },
+  "fonsos/fleet/open-tries-sent-gone.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-sent-gone.json",
+   "juniper later": "fonsos/fleet/answered-tries-sent-gone.json",
+   "juniper own": "fonsos/fleet/answered-tries-sent-gone.json",
+   "juniper left": "fonsos/fleet/left-tries-sent-gone.json"
+  },
+  "fonsos/fleet/open-tries-sent-read.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-sent-read.json",
+   "juniper later": "fonsos/fleet/answered-tries-sent-read.json",
+   "juniper own": "fonsos/fleet/answered-tries-sent-read.json",
+   "juniper left": "fonsos/fleet/left-tries-sent-read.json"
+  },
+  "fonsos/fleet/open-tries-sent-unread.json": {
+   "juniper earlier": "fonsos/fleet/answered-tries-sent-unread.json",
+   "juniper later": "fonsos/fleet/answered-tries-sent-unread.json",
+   "juniper own": "fonsos/fleet/answered-tries-sent-unread.json",
+   "juniper left": "fonsos/fleet/left-tries-sent-unread.json",
+   "notice read": "fonsos/fleet/open-tries-sent-read.json",
+   "notice gone": "fonsos/fleet/open-tries-sent-gone.json"
+  },
+  "fonsos/watch-cedar/done-replies-heard.json": {
+   "cedar quiet": "fonsos/watch-cedar/done-replies-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/done-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/done-rests-asleep.json": {
+   "cedar replies": "fonsos/watch-cedar/done-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/done-rests-heard.json": {
+   "cedar replies": "fonsos/watch-cedar/done-replies-heard.json",
+   "cedar quiet": "fonsos/watch-cedar/done-rests-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/done-rests-asleep.json"
+  },
+  "fonsos/watch-cedar/done-rests-quiet.json": {
+   "cedar replies": "fonsos/watch-cedar/done-replies-quiet.json"
+  },
+  "fonsos/watch-cedar/puts-replies-asleep.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-replies-asleep.json",
+   "cedar done": "fonsos/watch-cedar/done-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/puts-replies-heard.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-replies-heard.json",
+   "cedar done": "fonsos/watch-cedar/done-replies-heard.json",
+   "cedar quiet": "fonsos/watch-cedar/puts-replies-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/puts-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/puts-replies-quiet.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-replies-quiet.json",
+   "cedar done": "fonsos/watch-cedar/done-replies-quiet.json"
+  },
+  "fonsos/watch-cedar/puts-rests-asleep.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-rests-asleep.json",
+   "cedar done": "fonsos/watch-cedar/done-rests-asleep.json",
+   "cedar replies": "fonsos/watch-cedar/puts-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/puts-rests-heard.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-rests-heard.json",
+   "cedar done": "fonsos/watch-cedar/done-rests-heard.json",
+   "cedar replies": "fonsos/watch-cedar/puts-replies-heard.json",
+   "cedar quiet": "fonsos/watch-cedar/puts-rests-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/puts-rests-asleep.json"
+  },
+  "fonsos/watch-cedar/puts-rests-quiet.json": {
+   "cedar tries": "fonsos/watch-cedar/tries-rests-quiet.json",
+   "cedar done": "fonsos/watch-cedar/done-rests-quiet.json",
+   "cedar replies": "fonsos/watch-cedar/puts-replies-quiet.json"
+  },
+  "fonsos/watch-cedar/tries-replies-heard.json": {
+   "cedar quiet": "fonsos/watch-cedar/tries-replies-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/tries-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/tries-rests-asleep.json": {
+   "cedar replies": "fonsos/watch-cedar/tries-replies-asleep.json"
+  },
+  "fonsos/watch-cedar/tries-rests-heard.json": {
+   "cedar replies": "fonsos/watch-cedar/tries-replies-heard.json",
+   "cedar quiet": "fonsos/watch-cedar/tries-rests-quiet.json",
+   "cedar asleep": "fonsos/watch-cedar/tries-rests-asleep.json"
+  },
+  "fonsos/watch-cedar/tries-rests-quiet.json": {
+   "cedar replies": "fonsos/watch-cedar/tries-replies-quiet.json"
+  },
+  "fonsos/watch-end/unread.json": {
+   "notice read": "fonsos/watch-end/read.json",
+   "notice gone": "fonsos/watch-end/gone.json"
+  },
+  "fonsos/watch-juniper/answered-replies-heard.json": {
+   "juniper quiet": "fonsos/watch-juniper/answered-replies-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/answered-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/answered-rests-asleep.json": {
+   "juniper replies": "fonsos/watch-juniper/answered-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/answered-rests-heard.json": {
+   "juniper replies": "fonsos/watch-juniper/answered-replies-heard.json",
+   "juniper quiet": "fonsos/watch-juniper/answered-rests-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/answered-rests-asleep.json"
+  },
+  "fonsos/watch-juniper/answered-rests-quiet.json": {
+   "juniper replies": "fonsos/watch-juniper/answered-replies-quiet.json"
+  },
+  "fonsos/watch-juniper/left-replies-heard.json": {
+   "juniper quiet": "fonsos/watch-juniper/left-replies-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/left-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/left-rests-asleep.json": {
+   "juniper replies": "fonsos/watch-juniper/left-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/left-rests-heard.json": {
+   "juniper replies": "fonsos/watch-juniper/left-replies-heard.json",
+   "juniper quiet": "fonsos/watch-juniper/left-rests-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/left-rests-asleep.json"
+  },
+  "fonsos/watch-juniper/left-rests-quiet.json": {
+   "juniper replies": "fonsos/watch-juniper/left-replies-quiet.json"
+  },
+  "fonsos/watch-juniper/open-replies-asleep.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-replies-asleep.json",
+   "juniper later": "fonsos/watch-juniper/answered-replies-asleep.json",
+   "juniper own": "fonsos/watch-juniper/answered-replies-asleep.json",
+   "juniper left": "fonsos/watch-juniper/left-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/open-replies-heard.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-replies-heard.json",
+   "juniper later": "fonsos/watch-juniper/answered-replies-heard.json",
+   "juniper own": "fonsos/watch-juniper/answered-replies-heard.json",
+   "juniper left": "fonsos/watch-juniper/left-replies-heard.json",
+   "juniper quiet": "fonsos/watch-juniper/open-replies-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/open-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/open-replies-quiet.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-replies-quiet.json",
+   "juniper later": "fonsos/watch-juniper/answered-replies-quiet.json",
+   "juniper own": "fonsos/watch-juniper/answered-replies-quiet.json",
+   "juniper left": "fonsos/watch-juniper/left-replies-quiet.json"
+  },
+  "fonsos/watch-juniper/open-rests-asleep.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-rests-asleep.json",
+   "juniper later": "fonsos/watch-juniper/answered-rests-asleep.json",
+   "juniper own": "fonsos/watch-juniper/answered-rests-asleep.json",
+   "juniper left": "fonsos/watch-juniper/left-rests-asleep.json",
+   "juniper replies": "fonsos/watch-juniper/open-replies-asleep.json"
+  },
+  "fonsos/watch-juniper/open-rests-heard.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-rests-heard.json",
+   "juniper later": "fonsos/watch-juniper/answered-rests-heard.json",
+   "juniper own": "fonsos/watch-juniper/answered-rests-heard.json",
+   "juniper left": "fonsos/watch-juniper/left-rests-heard.json",
+   "juniper replies": "fonsos/watch-juniper/open-replies-heard.json",
+   "juniper quiet": "fonsos/watch-juniper/open-rests-quiet.json",
+   "juniper asleep": "fonsos/watch-juniper/open-rests-asleep.json"
+  },
+  "fonsos/watch-juniper/open-rests-quiet.json": {
+   "juniper earlier": "fonsos/watch-juniper/answered-rests-quiet.json",
+   "juniper later": "fonsos/watch-juniper/answered-rests-quiet.json",
+   "juniper own": "fonsos/watch-juniper/answered-rests-quiet.json",
+   "juniper left": "fonsos/watch-juniper/left-rests-quiet.json",
+   "juniper replies": "fonsos/watch-juniper/open-replies-quiet.json"
+  },
+  "fonsos/watch-maple/kept-replies-heard.json": {
+   "maple quiet": "fonsos/watch-maple/kept-replies-quiet.json",
+   "maple asleep": "fonsos/watch-maple/kept-replies-asleep.json"
+  },
+  "fonsos/watch-maple/kept-rests-asleep.json": {
+   "maple replies": "fonsos/watch-maple/kept-replies-asleep.json"
+  },
+  "fonsos/watch-maple/kept-rests-heard.json": {
+   "maple replies": "fonsos/watch-maple/kept-replies-heard.json",
+   "maple quiet": "fonsos/watch-maple/kept-rests-quiet.json",
+   "maple asleep": "fonsos/watch-maple/kept-rests-asleep.json"
+  },
+  "fonsos/watch-maple/kept-rests-quiet.json": {
+   "maple replies": "fonsos/watch-maple/kept-replies-quiet.json"
+  },
+  "fonsos/watch-maple/open-replies-asleep.json": {
+   "maple sent": "fonsos/watch-maple/sent-replies-asleep.json",
+   "maple kept": "fonsos/watch-maple/kept-replies-asleep.json"
+  },
+  "fonsos/watch-maple/open-replies-heard.json": {
+   "maple sent": "fonsos/watch-maple/sent-replies-heard.json",
+   "maple kept": "fonsos/watch-maple/kept-replies-heard.json",
+   "maple quiet": "fonsos/watch-maple/open-replies-quiet.json",
+   "maple asleep": "fonsos/watch-maple/open-replies-asleep.json"
+  },
+  "fonsos/watch-maple/open-replies-quiet.json": {
+   "maple sent": "fonsos/watch-maple/sent-replies-quiet.json",
+   "maple kept": "fonsos/watch-maple/kept-replies-quiet.json"
+  },
+  "fonsos/watch-maple/open-rests-asleep.json": {
+   "maple sent": "fonsos/watch-maple/sent-rests-asleep.json",
+   "maple kept": "fonsos/watch-maple/kept-rests-asleep.json",
+   "maple replies": "fonsos/watch-maple/open-replies-asleep.json"
+  },
+  "fonsos/watch-maple/open-rests-heard.json": {
+   "maple sent": "fonsos/watch-maple/sent-rests-heard.json",
+   "maple kept": "fonsos/watch-maple/kept-rests-heard.json",
+   "maple replies": "fonsos/watch-maple/open-replies-heard.json",
+   "maple quiet": "fonsos/watch-maple/open-rests-quiet.json",
+   "maple asleep": "fonsos/watch-maple/open-rests-asleep.json"
+  },
+  "fonsos/watch-maple/open-rests-quiet.json": {
+   "maple sent": "fonsos/watch-maple/sent-rests-quiet.json",
+   "maple kept": "fonsos/watch-maple/kept-rests-quiet.json",
+   "maple replies": "fonsos/watch-maple/open-replies-quiet.json"
+  },
+  "fonsos/watch-maple/sent-replies-heard.json": {
+   "maple quiet": "fonsos/watch-maple/sent-replies-quiet.json",
+   "maple asleep": "fonsos/watch-maple/sent-replies-asleep.json"
+  },
+  "fonsos/watch-maple/sent-rests-asleep.json": {
+   "maple replies": "fonsos/watch-maple/sent-replies-asleep.json"
+  },
+  "fonsos/watch-maple/sent-rests-heard.json": {
+   "maple replies": "fonsos/watch-maple/sent-replies-heard.json",
+   "maple quiet": "fonsos/watch-maple/sent-rests-quiet.json",
+   "maple asleep": "fonsos/watch-maple/sent-rests-asleep.json"
+  },
+  "fonsos/watch-maple/sent-rests-quiet.json": {
+   "maple replies": "fonsos/watch-maple/sent-replies-quiet.json"
+  },
+  "menu/permissions/holds.json": {
+   "calendar ended": "menu/permissions/ended.json"
+  },
+  "notices/list/gone-heard.json": {
+   "notice muted day": "notices/list/gone-day.json",
+   "notice muted week": "notices/list/gone-week.json",
+   "notice muted always": "notices/list/gone-always.json"
+  },
+  "notices/list/read-heard.json": {
+   "notice muted day": "notices/list/read-day.json",
+   "notice muted week": "notices/list/read-week.json",
+   "notice muted always": "notices/list/read-always.json"
+  },
+  "notices/list/unread-always.json": {
+   "notice read": "notices/list/read-always.json",
+   "notice gone": "notices/list/gone-always.json"
+  },
+  "notices/list/unread-day.json": {
+   "notice read": "notices/list/read-day.json",
+   "notice gone": "notices/list/gone-day.json"
+  },
+  "notices/list/unread-heard.json": {
+   "notice read": "notices/list/read-heard.json",
+   "notice gone": "notices/list/gone-heard.json",
+   "notice muted day": "notices/list/unread-day.json",
+   "notice muted week": "notices/list/unread-week.json",
+   "notice muted always": "notices/list/unread-always.json"
+  },
+  "notices/list/unread-week.json": {
+   "notice read": "notices/list/read-week.json",
+   "notice gone": "notices/list/gone-week.json"
+  },
+  "question/list/gone-asked-here.json": {
+   "question kept": "question/list/gone-asked-kept.json"
+  },
+  "question/list/gone-silent-here.json": {
+   "question asked back": "question/list/gone-asked-here.json",
+   "question kept": "question/list/gone-silent-kept.json"
+  },
+  "question/list/gone-silent-kept.json": {
+   "question asked back": "question/list/gone-asked-kept.json"
+  },
+  "question/list/open-asked-here.json": {
+   "juniper later": "question/list/gone-asked-here.json",
+   "juniper earlier": "question/list/gone-asked-here.json",
+   "juniper own": "question/list/gone-asked-here.json",
+   "juniper left": "question/list/gone-asked-here.json",
+   "question kept": "question/list/open-asked-kept.json"
+  },
+  "question/list/open-asked-kept.json": {
+   "juniper later": "question/list/gone-asked-kept.json",
+   "juniper earlier": "question/list/gone-asked-kept.json",
+   "juniper own": "question/list/gone-asked-kept.json",
+   "juniper left": "question/list/gone-asked-kept.json"
+  },
+  "question/list/open-silent-here.json": {
+   "juniper later": "question/list/gone-silent-here.json",
+   "juniper earlier": "question/list/gone-silent-here.json",
+   "juniper own": "question/list/gone-silent-here.json",
+   "juniper left": "question/list/gone-silent-here.json",
+   "question asked back": "question/list/open-asked-here.json",
+   "question kept": "question/list/open-silent-kept.json"
+  },
+  "question/list/open-silent-kept.json": {
+   "juniper later": "question/list/gone-silent-kept.json",
+   "juniper earlier": "question/list/gone-silent-kept.json",
+   "juniper own": "question/list/gone-silent-kept.json",
+   "juniper left": "question/list/gone-silent-kept.json",
+   "question asked back": "question/list/open-asked-kept.json"
+  },
+  "question/page/earlier-asked-here.json": {
+   "question kept": "question/page/earlier-asked-kept.json"
+  },
+  "question/page/earlier-silent-here.json": {
+   "question asked back": "question/page/earlier-asked-here.json",
+   "question kept": "question/page/earlier-silent-kept.json"
+  },
+  "question/page/earlier-silent-kept.json": {
+   "question asked back": "question/page/earlier-asked-kept.json"
+  },
+  "question/page/later-asked-here.json": {
+   "question kept": "question/page/later-asked-kept.json"
+  },
+  "question/page/later-silent-here.json": {
+   "question asked back": "question/page/later-asked-here.json",
+   "question kept": "question/page/later-silent-kept.json"
+  },
+  "question/page/later-silent-kept.json": {
+   "question asked back": "question/page/later-asked-kept.json"
+  },
+  "question/page/left-asked-here.json": {
+   "question kept": "question/page/left-asked-kept.json"
+  },
+  "question/page/left-silent-here.json": {
+   "question asked back": "question/page/left-asked-here.json",
+   "question kept": "question/page/left-silent-kept.json"
+  },
+  "question/page/left-silent-kept.json": {
+   "question asked back": "question/page/left-asked-kept.json"
+  },
+  "question/page/open-asked-here.json": {
+   "juniper later": "question/page/later-asked-here.json",
+   "juniper earlier": "question/page/earlier-asked-here.json",
+   "juniper own": "question/page/own-asked-here.json",
+   "juniper left": "question/page/left-asked-here.json",
+   "question kept": "question/page/open-asked-kept.json"
+  },
+  "question/page/open-asked-kept.json": {
+   "juniper later": "question/page/later-asked-kept.json",
+   "juniper earlier": "question/page/earlier-asked-kept.json",
+   "juniper own": "question/page/own-asked-kept.json",
+   "juniper left": "question/page/left-asked-kept.json"
+  },
+  "question/page/open-silent-here.json": {
+   "juniper later": "question/page/later-silent-here.json",
+   "juniper earlier": "question/page/earlier-silent-here.json",
+   "juniper own": "question/page/own-silent-here.json",
+   "juniper left": "question/page/left-silent-here.json",
+   "question asked back": "question/page/open-asked-here.json",
+   "question kept": "question/page/open-silent-kept.json"
+  },
+  "question/page/open-silent-kept.json": {
+   "juniper later": "question/page/later-silent-kept.json",
+   "juniper earlier": "question/page/earlier-silent-kept.json",
+   "juniper own": "question/page/own-silent-kept.json",
+   "juniper left": "question/page/left-silent-kept.json",
+   "question asked back": "question/page/open-asked-kept.json"
+  },
+  "question/page/own-asked-here.json": {
+   "question kept": "question/page/own-asked-kept.json"
+  },
+  "question/page/own-silent-here.json": {
+   "question asked back": "question/page/own-asked-here.json",
+   "question kept": "question/page/own-silent-kept.json"
+  },
+  "question/page/own-silent-kept.json": {
+   "question asked back": "question/page/own-asked-kept.json"
+  }
+ },
+ "posts": []
+}

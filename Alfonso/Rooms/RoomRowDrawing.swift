@@ -6,7 +6,7 @@ struct RoomRowDrawing: @unchecked Sendable {
     enum Action: Equatable {
         case earlier, quote(UInt64), fold(UInt64), ask(String)
         case foldPending(RoomRowInput.ID)
-        case agree(UInt64)
+        case agree(UInt64), report(UInt64)
     }
 
     enum Graphic {

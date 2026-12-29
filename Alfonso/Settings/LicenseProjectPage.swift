@@ -54,7 +54,8 @@ private enum LicenseProjectLayout {
             for: .monospacedSystemFont(ofSize: 12, weight: .regular), compatibleWith: traits)
     }
 
-    static func metadata(_ notice: LicenseNotice, width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
+    static func metadata(_ notice: LicenseNotice, width: CGFloat, category: UIContentSizeCategory,
+                         links: ChatLinks = .shared) -> MenuBox {
         let inset: CGFloat = 4
         let inner = max(1, width - 2 * inset)
         let font = SettingsRows.valueFont(category)
@@ -65,7 +66,8 @@ private enum LicenseProjectLayout {
             let address = url.absoluteString
             let display = address.range(of: "://").map { String(address[$0.upperBound...]) } ?? address
             let label = MenuBox.text(display, font, PaperPalette.inkSoft, width: inner)
-            let link = label.inset(width: inner).action(display) { ChatLinks.shared.openWeb(url) }
+            guard links.canOpenWeb else { return label }
+            let link = label.inset(width: inner).action(display) { links.openWeb(url) }
             return MenuBox(size: link.size) {
                 let view = link.make()
                 view.accessibilityTraits = .link
@@ -82,6 +84,7 @@ private enum LicenseProjectLayout {
 @MainActor
 private final class LicenseTextViewport: UIView, UITextViewDelegate {
     private let notice: LicenseNotice
+    private let links = ChatLinks.shared
     private let reader = UITextView(usingTextLayoutManager: true)
     private let card = PaperSurface(style: SettingsRows.cardStyle)
     private var metadata: UIView?
@@ -124,7 +127,7 @@ private final class LicenseTextViewport: UIView, UITextViewDelegate {
         let width = bounds.width - 2 * inset
         let newCategory = traitCollection.preferredContentSizeCategory
         if width != metadataWidth || category != newCategory {
-            let box = LicenseProjectLayout.metadata(notice, width: width, category: newCategory)
+            let box = LicenseProjectLayout.metadata(notice, width: width, category: newCategory, links: links)
             metadata?.removeFromSuperview()
             let header = box.make()
             header.frame = CGRect(x: inset, y: 16, width: width, height: box.size.height)
@@ -140,7 +143,9 @@ private final class LicenseTextViewport: UIView, UITextViewDelegate {
             let text = NSMutableAttributedString(string: notice.body, attributes: [
                 .font: LicenseProjectLayout.font(category), .foregroundColor: PaperPalette.ink,
             ])
-            for link in notice.links { text.addAttribute(.link, value: link.url, range: link.range) }
+            if links.canOpenWeb {
+                for link in notice.links { text.addAttribute(.link, value: link.url, range: link.range) }
+            }
             reader.attributedText = text
         }
         reader.layoutIfNeeded()
@@ -161,6 +166,6 @@ private final class LicenseTextViewport: UIView, UITextViewDelegate {
 
     func textView(_ textView: UITextView, primaryActionFor textItem: UITextItem, defaultAction: UIAction) -> UIAction? {
         guard case let .link(url) = textItem.content else { return nil }
-        return UIAction { _ in ChatLinks.shared.openWeb(url) }
+        return UIAction { [links] _ in links.openWeb(url) }
     }
 }

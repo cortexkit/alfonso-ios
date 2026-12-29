@@ -75,6 +75,7 @@ final class VoiceInputButton: UIButton {
             return
         }
         #endif
+        guard AppStores.current.reachesOutside else { return }
         available = phone.supportsOnDevice
         if !available, let transport {
             availabilityTask = Task { [weak self] in
