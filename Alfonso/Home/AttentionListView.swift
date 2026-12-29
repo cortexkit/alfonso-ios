@@ -142,8 +142,6 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
     private func readDeletionForVisibleTab() {
         guard listIsVisible, let accountDeletion else { return }
         deletionRead?.cancel()
-        deletionRead = nil
-        guard model.tab == .all || model.tab == .approvals else { return }
         // A deletion hold can clear without a server notice, moving the scheduled time.
         deletionRead = Task { await accountDeletion.refresh() }
     }
@@ -421,9 +419,11 @@ private extension AttentionListController {
             order = model.order
             let showsAccount = accountCount > 0
             let deletionCount = deletion == nil ? 0 : 1
+            // Each number counts what stands below its own tab. The card about the account's deletion stands above every tab's list, but
+            // belongs to none of them, so only "All" counts it.
             titles = AttentionTab.allCases.map { tab in
-                let extra = tab == .all || tab == .approvals ? deletionCount : 0
-                return "\(tab.title) \(model.count(for: tab, accountCount: accountCount) + extra)"
+                let count = model.count(for: tab, accountCount: accountCount) + (tab == .all ? deletionCount : 0)
+                return count == 0 ? tab.title : "\(tab.title) \(count)"
             }
             var rows: [Entry] = []
             var nextGap: CGFloat = 12
@@ -437,7 +437,12 @@ private extension AttentionListController {
                                name: row.notice.senderKind == "agent" ? model.noticeNames[row.notice.senderId] : nil,
                                face: agent.flatMap { model.noticeFaces[$0] }, project: project), gap: gap)
             }
-            if tab == .notices, store != nil, opened != nil || muted { append(.returnToNotices) }
+            if tab == .notices, store != nil, opened != nil || muted {
+                append(.returnToNotices)
+            } else if let deletion {
+                append(.deletion(deletion))
+                if tab != .notices { nextGap = 26 }
+            }
             if let sentence = store?.sentence { append(.message(sentence, padding: 0)) }
             if tab == .all || tab == .notices {
                 for sentence in store?.readFailureSentences ?? [] {
@@ -475,10 +480,9 @@ private extension AttentionListController {
                     section(String(localized: .Home.bellHeadingComputers), count: problems.count, style: .computers)
                     for problem in problems { append(.problem(problem), gap: 10) }
                 }
-                let approvalCount = model.approvals.count + deletionCount
+                let approvalCount = model.approvals.count
                 if tab != .asks, approvalCount > 0 {
                     section(String(localized: .Home.bellSectionApprovals), count: approvalCount, style: .approvals)
-                    if let deletion { append(.deletion(deletion), gap: 10) }
                     for item in model.shownApprovals { append(.note(item, approval: true, project: nil), gap: 10) }
                 }
                 if tab != .approvals {

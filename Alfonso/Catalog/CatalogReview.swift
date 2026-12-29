@@ -158,6 +158,8 @@ struct CatalogReview: Equatable, Sendable {
         let summary: String
         let needsApprovalHere: Bool
         let bundledSkills: [String]
+        /// Only when this phone has asked for it, and never for a package that stays as it is.
+        let changelog: Changelog?
 
         var publisher: Publisher? {
             if case .publisher(let publisher) = provenance { return publisher }
@@ -209,7 +211,7 @@ struct CatalogReview: Equatable, Sendable {
         fileprivate init(_ raw: Any) throws {
             let fields = try CatalogReviewFields(raw, at: "packages", allowing: [
                 "name", "kind", "version", "status", "from_version", "publisher", "parents", "summary", "approval_here",
-                "bundled_skills", "source", "content_sha256",
+                "bundled_skills", "source", "content_sha256", "changelog",
             ])
             if let approval = try fields.optionalString("approval_here") {
                 guard approval == "needed" else { throw fields.invalid("approval_here") }
@@ -231,6 +233,7 @@ struct CatalogReview: Equatable, Sendable {
             }
             provenance = try Self.provenance(fields, name: package.name, kind: kind)
             bundledSkills = try Self.skills(fields, kind: kind)
+            changelog = status == .updated || status == .added ? Changelog(fields["changelog"]) : nil
             parents = try fields.strings("parents")
             summary = try fields.string("summary", nonblank: false)
             guard Set(parents).count == parents.count, parents.allSatisfy(CatalogJSON.isNotBlank) else { throw fields.invalid("parents") }

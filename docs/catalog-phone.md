@@ -10,13 +10,15 @@ An outside-publisher warning describes the public listing. A verified seal appli
 
 ## Review an installation or update
 
-On the package page, tap **Review installation…** or **Review update…**. Check the computer, the version and the publisher of each package, including any dependencies. The review shows what each flow can read and change. For an update, **Compare files** shows what changed when the computer can provide a comparison, and **Used by** names the Fonsos that use what is updated. A long list shows the first twelve and a button for the rest.
+On the package page, tap **Review installation…** or **Review update…**. Start in **Overview** for an installation or **Changes** for an update. Check the computer, the versions, the publishers, the packages that will be installed or removed, and what you need to connect, choose or allow. That first tab also includes the full access descriptions supplied for packages being installed or updated. When the publisher has shared release notes, they appear there in the publisher’s own words. Those notes are not part of what you approve or sign.
+
+**Details** shows the full review, including the packages already there, what each flow or plugin can read and change, and technical information. When the computer can compare the versions, **Compare files** is on this tab. The **Used by** row on **Changes** opens the list of Fonsos that use what is updated. You don’t have to open **Details** to approve.
 
 An update can give a flow more access than it has now. The review then begins with what is new, and **Allow more access for** that flow is a tick of its own. **Update** works once every such flow has its tick. The ticks belong to this one review: checking again starts without them. An update can't be approved if a flow would lose its saved data, if nobody could check what changes, or if it asks for something the app can't describe.
 
 Browsing and opening a review don't install anything. To proceed, tap **Install** or **Update** and confirm on your device. If the reply is lost, return to the package and tap **Check status**. This checks the original request without sending another one.
 
-A review can ask which Fonsos may use a plugin. **What you allow** then shows what your ticks allow on all your computers. The button changes to **Install with Face ID** or **Update with Face ID**, or names this phone's own check, and one check signs all of it. A ticked Fonso with "Only on" and a computer's name below it may use the plugin on that computer alone. The phone sends nothing until you've verified it's you, and canceling leaves the review as it was. If the permissions change in the meantime, the review shows the new ones and needs another tap. If not everything comes from CortexKit, the computer then asks once more.
+A review can ask which Fonsos may use a plugin. **What you allow** then shows what your ticks allow on all your computers. The signing button becomes available once you have seen the end of the first tab. It says **Install with Face ID** or **Update with Face ID**, or names this phone's own check, and one check signs all of it. A ticked Fonso with "Only on" and a computer's name below it may use the plugin on that computer alone. The phone sends nothing until you've verified it's you, and canceling leaves the review as it was. If the permissions change in the meantime, the review shows the new ones and needs another tap. If not everything comes from CortexKit, the computer then asks once more.
 
 ### Add a key
 

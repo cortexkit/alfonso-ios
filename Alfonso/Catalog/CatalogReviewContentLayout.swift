@@ -1,6 +1,8 @@
 import UIKit
 
 extension CatalogReviewContent {
+    static let usageCardTag = 9157
+
     /// The person's tick on what an updated flow may do from now on.
     struct AccessTick {
         let isOn: Bool
@@ -8,7 +10,7 @@ extension CatalogReviewContent {
     }
 
     /// What a flow's card says about its access. New access that the person can allow stands at the top of the review instead.
-    func flowUpdateAccess(_ access: CatalogReview.FlowUpdateAccess?) -> [MenuBox] {
+    func flowUpdateAccess(_ access: CatalogReview.FlowUpdateAccess?, saysNoMore: Bool = true) -> [MenuBox] {
         guard let access else {
             return [warning(String(localized: .Catalog.pkgAccessUnchecked), width: layout.inside)]
         }
@@ -20,10 +22,17 @@ extension CatalogReviewContent {
         if access.wider {
             boxes.append(layout.words(String(localized: .Catalog.pkgAccessNew), width: layout.inside, weight: .semibold))
             boxes += access.growth.map { growth($0, width: layout.inside) }
-        } else {
+        } else if saysNoMore {
             boxes.append(layout.words(String(localized: .Catalog.pkgAccessNoMore), width: layout.inside))
         }
         return boxes
+    }
+
+    func noAdditionalAccess() -> MenuBox {
+        let row = leading("checkmark", width: layout.inside, color: PaperPalette.moss) {
+            layout.words(String(localized: .Catalog.pkgAccessNoMore), width: $0)
+        }
+        return layout.group([row])
     }
 
     /// The operation's exact name stands below a sentence that its publisher wrote.
@@ -138,21 +147,28 @@ extension CatalogReviewContent {
     /// label. Use TextKit 1 from construction, as in the attachment reader,
     /// so the text view lays out the last line even before it scrolls into view.
     func listing(_ text: String) -> MenuBox {
+        plainText(text, font: PaperText.font(.caption1, category: layout.category, design: .monospaced),
+                  color: PaperPalette.ink, width: layout.inside)
+    }
+
+    func plainText(_ text: String, font: UIFont, color: UIColor, width: CGFloat, heading: Bool = false) -> MenuBox {
         let view = UITextView(usingTextLayoutManager: false)
         view.isEditable = false
         view.isSelectable = false
         view.isScrollEnabled = false
+        view.dataDetectorTypes = []
         view.textContainerInset = .zero
         view.textContainer.lineFragmentPadding = 0
         view.textContainer.heightTracksTextView = false
+        view.textContainer.lineBreakMode = .byWordWrapping
         view.backgroundColor = .clear
-        view.font = PaperText.font(.caption1, category: layout.category, design: .monospaced)
-        view.textColor = PaperPalette.ink
+        view.font = font
+        view.textColor = color
         view.text = text
         view.isAccessibilityElement = true
-        view.accessibilityTraits = .staticText
-        let size = view.sizeThatFits(CGSize(width: layout.inside, height: .greatestFiniteMagnitude))
-        return layout.box(view, width: layout.inside, height: ceil(size.height))
+        view.accessibilityTraits = heading ? [.staticText, .header] : .staticText
+        let size = view.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude))
+        return layout.box(view, width: width, height: ceil(size.height))
     }
 
     func code(_ text: String, width: CGFloat, selectable: Bool = false) -> MenuBox {
@@ -200,14 +216,24 @@ extension CatalogReviewContent {
     func usageCard(_ usage: CatalogReview.Usage?, showAll: (() -> Void)? = nil) -> MenuBox {
         guard let usage else { return section(String(localized: .Catalog.pkgUsedBy), [layout.note(String(localized: .Catalog.pkgUsageNotReported), width: layout.inside)]) }
         // One Fonso can use several of the updated packages, and stands here once.
-        var seen: Set<Data> = []
-        let users = CatalogUserChips.User.agents(usage.entries.map(\.user.id).filter { seen.insert(Data($0.utf8)).inserted }, name: agentName)
+        let users = CatalogUserChips.User.agents(usageUsers(usage), name: agentName)
         var rows = CatalogUserChips(layout: layout, creature: creature).rows(users, showAll: showAll)
         let missing = usage.total - usage.entries.count
         if missing > 0 { rows.append(layout.note(String(localized: .Catalog.pkgUsesUnlisted(count: missing)), width: layout.inside)) }
         if rows.isEmpty { rows.append(layout.note(String(localized: .Catalog.pkgUsedByNobody), width: layout.inside)) }
         let title = usage.isPartial || users.isEmpty ? String(localized: .Catalog.pkgUsedBy) : String(localized: .Catalog.pkgUsedByFonsos(count: users.count))
         return section(title, [.column(rows, gap: 8, width: layout.inside)])
+    }
+
+    private func usageUsers(_ usage: CatalogReview.Usage) -> [String] {
+        var seen: Set<Data> = []
+        return usage.entries.map(\.user.id).filter { seen.insert(Data($0.utf8)).inserted }
+    }
+
+    func usageLink(_ usage: CatalogReview.Usage, show: @escaping () -> Void) -> MenuBox {
+        let users = usageUsers(usage)
+        let title = usage.isPartial || users.isEmpty ? String(localized: .Catalog.pkgUsedBy) : String(localized: .Catalog.pkgUsedByFonsos(count: users.count))
+        return layout.group([action(title, perform: show)])
     }
 
     func comparison(_ comparison: CatalogReviewCompareReader.Comparison, showAllUsers: (() -> Void)? = nil) -> [MenuBox] {

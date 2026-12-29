@@ -51,6 +51,7 @@ import UIKit
     let form: CatalogSignIns.KeyForm
     let keyPage: URL?
     let note: String?
+    private let waitsForMediaChoice: Bool
     var file: String?
     /// The latest file selection couldn't be read, so no file is ready to send.
     var fileUnreadable = false
@@ -70,6 +71,7 @@ import UIKit
         self.form = form
         keyPage = provider?.keyPage
         note = provider?.keyNote
+        waitsForMediaChoice = provider?.waitsForMediaChoice == true
     }
 
     /// Names the site, so the person knows where the tap leads.
@@ -146,7 +148,7 @@ import UIKit
         settleLabelProblem()
     }
 
-    func rows(_ layout: HiringLayout, openKeyPage: @escaping (URL) -> Void, choose: @escaping () -> Void) -> [MenuBox] {
+    func rows(_ layout: HiringLayout, computerName: String, openKeyPage: @escaping (URL) -> Void, choose: @escaping () -> Void) -> [MenuBox] {
         let inset = layout.cardInset
         let width = layout.width
         let inner = width - 2 * inset
@@ -210,8 +212,11 @@ import UIKit
         if let shownLabelProblem {
             labelRows.append(layout.note(shownLabelProblem, width: width - 12).inset(x: 6, top: 0, bottom: 0, width: width))
         }
-        let noteRow = note.map { layout.note($0, width: width - 12).inset(x: 6, top: 0, bottom: 4, width: width) }
-        return (noteRow.map { [$0] } ?? []) + rows + labelRows
+        let media = waitsForMediaChoice ? String(localized: .Catalog.keyMediaWaits(computer: computerName)) : nil
+        let notes = [note, media].compactMap(\.self).map {
+            layout.note($0, width: width - 12).inset(x: 6, top: 0, bottom: 4, width: width)
+        }
+        return notes + rows + labelRows
     }
 
     static func card(_ box: MenuBox) -> MenuBox {

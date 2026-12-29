@@ -18,15 +18,22 @@ enum HeadModelWireTestsHelpers {
 
     /// A details sample's reply as the transport hands it over, optionally
     /// with another speed for the head's model.
-    static func detailsBody(_ name: String, tier: String? = nil, pending: Int? = nil) throws -> Data {
+    static func detailsBody(_ name: String, tier: String? = nil, pending: Int? = nil, applied: [String: String]? = nil) throws -> Data {
         var reply = try #require(try setModelSample(name)["reply"] as? [String: Any])
         if let pending { reply["pendingPlanChanges"] = pending }
+        if let applied { reply["appliedRunnerHeadModel"] = applied }
         if let tier, var model = reply["runnerHeadModel"] as? [String: Any] {
             model["service_tier"] = tier
             reply["runnerHeadModel"] = model
         }
         return try FedManagementClient.decodeReply(
             body: JSONSerialization.data(withJSONObject: ["result": reply]), method: FedOperation.agentDetails.rawValue)
+    }
+
+    /// As prefrontal 0.1.5 and older say that another model waits: with the one that still runs beside it.
+    static func detailsThatWait(tier: String = "fast") throws -> Data {
+        try detailsBody("details-runner-head", tier: tier, pending: 1,
+                        applied: ["provider": "anthropic", "model": "claude-sonnet-4-6", "service_tier": "standard"])
     }
 
     static func setModelBody(_ name: String) throws -> Data {

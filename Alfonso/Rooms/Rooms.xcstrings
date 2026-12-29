@@ -4924,13 +4924,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The room has closed."
+            "value": "The room has ended."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Oda kapatılmış."
+            "value": "Oda sona erdi."
           }
         }
       }

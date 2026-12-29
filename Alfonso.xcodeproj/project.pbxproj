@@ -145,6 +145,7 @@
 		0C105D658BAF5C8766B8111E /* AlfonChatView+Rendering.swift in Sources */ = {isa = PBXBuildFile; fileRef = 39E52CF12299E9F7CEB35E57 /* AlfonChatView+Rendering.swift */; };
 		0C14421D6F74E75CE025DB76 /* AccountTokenExpiryPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D8E2E15AFA7E7B215C5A74 /* AccountTokenExpiryPresentation.swift */; };
 		0C2BC1F877804E30899ECB83 /* DiagnosticsAccountFacts.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313941827DF06BD76A4F432 /* DiagnosticsAccountFacts.swift */; };
+		0C4005FA5D68E5CE1FFD9C64 /* CatalogReviewChangelogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE527B6BFBA1E5094F80D664 /* CatalogReviewChangelogTests.swift */; };
 		0C5A2CF504F56EECD62E46A2 /* LocalDiscoveryMatchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D77058BCA1F29EFED3DA36C /* LocalDiscoveryMatchTests.swift */; };
 		0C5A4DC2F0380E54E2F0AA11 /* NotificationReconcileRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9DE4987A00DA0EB93208B67 /* NotificationReconcileRunner.swift */; };
 		0C64B062B5EAA72640C0D639 /* SecretLocalUse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A35D9EB06384DEE1AAA1E58 /* SecretLocalUse.swift */; };
@@ -1710,6 +1711,7 @@
 		9773E34D34A30AD45EED9A66 /* KeyOnOneComputerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79EA4DB222FB93C72EC4604B /* KeyOnOneComputerTests.swift */; };
 		978089556A83E3FB80CB84CA /* ConnectionMutation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 395EB60038982EDD707C6C90 /* ConnectionMutation.swift */; };
 		97854B01B6722CA5B86A9A54 /* ModuleRoutedClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = E34BE4D7B2A4A34A886926AC /* ModuleRoutedClient.swift */; };
+		97ADB6AE511286600F933EEB /* CatalogReviewChangelog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79CB2890AE1D5110A78ACDB2 /* CatalogReviewChangelog.swift */; };
 		97B0F4D2B5EC66AFA355F7A3 /* AgentBoardPageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80C8881FAE0BA4A5332D07D0 /* AgentBoardPageTests.swift */; };
 		97B4CF495F2FA1AD8088EC28 /* SecretRules.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BA49CEFE99F979AAA9851FD /* SecretRules.swift */; };
 		97CDBC72F101D9E776D831D3 /* DeviceApprovalPairTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 248932ECA893FA949EB74F87 /* DeviceApprovalPairTests.swift */; };
@@ -4885,6 +4887,7 @@
 		7984CEEB7C9FADD99461E408 /* AskHTMLAttachmentTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskHTMLAttachmentTests.swift; sourceTree = "<group>"; };
 		79B558F46D557590D42CC717 /* TranscriptPagingWiredTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TranscriptPagingWiredTests.swift; sourceTree = "<group>"; };
 		79C4542F4A8897576056723E /* ElicitationDispatchCheck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElicitationDispatchCheck.swift; sourceTree = "<group>"; };
+		79CB2890AE1D5110A78ACDB2 /* CatalogReviewChangelog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogReviewChangelog.swift; sourceTree = "<group>"; };
 		79CC091268EAEF8FADA17748 /* ModelChangeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelChangeTests.swift; sourceTree = "<group>"; };
 		79E31A8E90A43CC0970DFBCA /* CatalogProjectModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogProjectModel.swift; sourceTree = "<group>"; };
 		79EA4DB222FB93C72EC4604B /* KeyOnOneComputerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyOnOneComputerTests.swift; sourceTree = "<group>"; };
@@ -5418,6 +5421,7 @@
 		ADFF836044BF0F434883EA6F /* AskDraftCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskDraftCard.swift; sourceTree = "<group>"; };
 		AE12BF6FF6BE6B9790A1E726 /* Voice+Sisters.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Voice+Sisters.swift"; sourceTree = "<group>"; };
 		AE26F8843F7147566C7E0756 /* ToolNativeComponentViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolNativeComponentViews.swift; sourceTree = "<group>"; };
+		AE527B6BFBA1E5094F80D664 /* CatalogReviewChangelogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogReviewChangelogTests.swift; sourceTree = "<group>"; };
 		AE66C519C2F75302E815E51F /* WindowAccessibilityTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowAccessibilityTree.swift; sourceTree = "<group>"; };
 		AE7B7B4A935374340A382A4D /* AgentPageRobotSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentPageRobotSettings.swift; sourceTree = "<group>"; };
 		AE7FF432D6EF6EFC53A6FBAB /* DeviceApprovalModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceApprovalModel.swift; sourceTree = "<group>"; };
@@ -7373,6 +7377,7 @@
 				43BCF93F7C15A50EBB0F768E /* CatalogProjectIdentityTests.swift */,
 				F8EDD58A130B443602E0BC37 /* CatalogProjectPageTests.swift */,
 				EF50ACA33D959209C0B581E0 /* CatalogPublicReaderTests.swift */,
+				AE527B6BFBA1E5094F80D664 /* CatalogReviewChangelogTests.swift */,
 				59DB5380A28B07B56CF885AB /* CatalogReviewDecisionTests.swift */,
 				E6642F237D81CBCF29B1107E /* CatalogReviewEntryTests.swift */,
 				68C66BC5DA584B593D22DE20 /* CatalogReviewGitHubSkillTests.swift */,
@@ -9400,6 +9405,7 @@
 				DC606FC51EB521E0D9B136B7 /* CatalogReview.swift */,
 				645E5BA055F5B0A561BD59E7 /* CatalogReviewAccessWording.swift */,
 				F930E72362FE03600DF96455 /* CatalogReviewAccountAccess.swift */,
+				79CB2890AE1D5110A78ACDB2 /* CatalogReviewChangelog.swift */,
 				166BE7291AA6FE1E1C0DFE52 /* CatalogReviewChanges.swift */,
 				DEB55379C8574EB55FDD20F7 /* CatalogReviewChecks.swift */,
 				44346316D75E03E513822382 /* CatalogReviewChildBinding.swift */,
@@ -12004,6 +12010,7 @@
 				A71CFD6800E36CB4C020F113 /* CatalogProjectIdentityTests.swift in Sources */,
 				1307F2A4D5B3DAAC57248CC5 /* CatalogProjectPageTests.swift in Sources */,
 				5E201759303CB15103B0F3C9 /* CatalogPublicReaderTests.swift in Sources */,
+				0C4005FA5D68E5CE1FFD9C64 /* CatalogReviewChangelogTests.swift in Sources */,
 				A35FEAE20E7A183113E77773 /* CatalogReviewDecisionTests.swift in Sources */,
 				EF3D4ECB6857320979FCD829 /* CatalogReviewEntryTests.swift in Sources */,
 				6FC2100450223B96DE043748 /* CatalogReviewGitHubSkillTests.swift in Sources */,
@@ -12416,6 +12423,7 @@
 				050987CC5FF5EB7487C52756 /* CatalogReview.swift in Sources */,
 				E5086D0E960F2B2DA99740F7 /* CatalogReviewAccessWording.swift in Sources */,
 				71C2A84C46DE4E4FFEF43E7D /* CatalogReviewAccountAccess.swift in Sources */,
+				97ADB6AE511286600F933EEB /* CatalogReviewChangelog.swift in Sources */,
 				80BF4F687069BC96AB4C82F8 /* CatalogReviewChanges.swift in Sources */,
 				BC60B38B44D9D2DE2B899020 /* CatalogReviewChecks.swift in Sources */,
 				8C75167905DDC3DEF2F76697 /* CatalogReviewChildBinding.swift in Sources */,
@@ -15872,7 +15880,7 @@
 			repositoryURL = "https://github.com/cortexkit/occipital.git";
 			requirement = {
 				kind = revision;
-				revision = bbdb2302f2a5489bd273d55af45284ed759a26de;
+				revision = b24ee9f8866e3f367f03b4466696901a83d86624;
 			};
 		};
 		BCE55AB43FD65BD45084AB3B /* XCRemoteSwiftPackageReference "mermaid-kit" */ = {

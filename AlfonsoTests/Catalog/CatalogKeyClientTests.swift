@@ -160,6 +160,17 @@ struct CatalogKeyClientTests {
         #expect(notes == ["google": "Without billing, Google may use what you send to improve its products, except in the EEA, Switzerland and the UK."])
     }
 
+    /// The vault's recorded replies before and after new keys wait for the person: only ElevenLabs is for voice and media.
+    @Test(arguments: [("ask", ["elevenlabs"]), ("automatic", [])])
+    func onlyAKeyForVoiceAndMediaWaits(setting: String, waiting: [String]) throws {
+        let file = TestFolders.fixtures.appendingPathComponent("connect-flow-v1.8/connect-describe.json")
+        let sample = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? Object)
+        let phone = try #require(((sample["cases"] as? Object)?[setting] as? Object)?["phone"] as? Object)
+        let names = try #require((phone["params"] as? Object)?["providers"] as? [String])
+        let read = try Self.receive(Self.result(phone), providers: names).providers
+        #expect(read.count == 2 && read.filter(\.value.waitsForMediaChoice).map(\.key) == waiting)
+    }
+
     private static func description(_ name: String) throws -> Object {
         let file = TestFolders.fixtures
             .appendingPathComponent("connect-flow-v1/connect-describe.json")

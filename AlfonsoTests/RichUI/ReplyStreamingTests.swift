@@ -194,6 +194,7 @@ extension EngineTests {
                 " with more words that wrap across several lines while the prepared badge remains inside the same sentence.",
                 "\n\n9. Ninth item\n10. Tenth item wraps over several lines at the phone width.\n\n- Outer item\n  - Nested item\n- [x] Completed item",
                 " with **bold words**, `inline code`, and [a complete link](https://example.com).\nA soft break continues here.\n\nA second paragraph wraps over several lines at the phone width.",
+                "\n\n1\n2  \n3\\\n4\n\n- top\n  bottom\n\n> first\n> second",
                 "\n\n## A heading\n\n- First item with **bold words**\n- Second item wraps over several lines at the phone width.\n\n> A quoted line\n> Another quoted line"
             ]
             func evaluated(_ display: TranscriptInFlightDisplay) async throws -> RichReplyPrepared {

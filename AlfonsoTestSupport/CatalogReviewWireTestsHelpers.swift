@@ -36,7 +36,7 @@ enum CatalogReviewWireTestsHelpers {
             // their replies, require the current phone to send all that it reads and match
             // every other parameter.
             if operation == .catalogReviewPrepare || operation == .catalogReviewGet {
-                params["accepts"] = .array(["picks.packages", "picks.grant", "flow.growth_text"].map { .string($0) })
+                params["accepts"] = .array(["picks.packages", "picks.grant", "flow.growth_text", "package.changelog"].map { .string($0) })
             }
             if restoreDigest, params["review_digest"] != nil {
                 let encoded = try JSONEncoder().encode(params)

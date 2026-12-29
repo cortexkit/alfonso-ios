@@ -654,6 +654,9 @@ class ReleaseCheck(unittest.TestCase):
         self.declaration = None
         self.calls.clear()
 
+    # The one build that is looked for, in the one group.
+    GROUP_BUILD = '/v1/builds?' + urlencode({'filter[app]': '42', 'filter[id]': 'mine', 'filter[betaGroups]': 'internal', 'limit': 2})
+
     def finish_call(self, method, path, body=None, *, deadline=None):
         self.calls.append((method, path))
         if method == 'GET':
@@ -661,6 +664,9 @@ class ReleaseCheck(unittest.TestCase):
                 return {'data': row('apps', '42', bundleId='io.cortexkit.alfonso')}
             if path == '/v1/buildUploads/up?include=build':
                 return {'data': self.upload}
+            if path == self.GROUP_BUILD:
+                self.assertIsNotNone(deadline)
+                return {'data': self.group_builds}
             if path.startswith('/v1/builds?'):
                 self.assertEqual(parse_qs(urlsplit(path).query), {'filter[app]': ['42'], 'filter[id]': ['mine'],
                     'filter[preReleaseVersion.version]': ['1.0'], 'filter[preReleaseVersion.platform]': ['IOS'], 'limit': ['2']})
@@ -684,9 +690,6 @@ class ReleaseCheck(unittest.TestCase):
             if path == '/v1/betaGroups/internal/betaTesters?limit=200':
                 self.assertIsNotNone(deadline)
                 return {'data': self.group_members}
-            if path == '/v1/betaGroups/internal/builds?limit=200':
-                self.assertIsNotNone(deadline)
-                return {'data': self.group_builds}
         elif method == 'PATCH':
             self.assertEqual((path, body), ('/v1/builds/mine', {'data': {
                 'type': 'builds', 'id': 'mine', 'attributes': {'usesNonExemptEncryption': False}}}))
@@ -850,7 +853,7 @@ class ReleaseCheck(unittest.TestCase):
                     if method == 'GET' and path == '/v1/betaGroups/internal/betaTesters?limit=200':
                         self.calls.append((method, path))
                         return members_reply
-                    if method == 'GET' and path == '/v1/betaGroups/internal/builds?limit=200':
+                    if method == 'GET' and path == self.GROUP_BUILD:
                         self.calls.append((method, path))
                         return builds_reply
                     return self.finish_call(method, path, body, deadline=deadline)

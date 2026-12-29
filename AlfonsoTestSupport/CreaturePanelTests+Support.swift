@@ -25,7 +25,7 @@ enum HeadModelSamples {
     /// The digest of each folder's `SHA256SUMS`, so a file added to a folder
     /// and to its sums together is still caught.
     static let choicesSumsDigest = "09721ffc5b8185735b11d6b377e8b1340404e52d6f686599f309023bba0cf583"
-    static let runnerHeadSumsDigest = "d9fed723b80c770d3655fe54dc2a8b167e1ddccda0715dc9dc74b52eb0b73e28"
+    static let runnerHeadSumsDigest = "da579b448a11ec01ee2bb94833771ced1fd4390f4769f290d6935a73d6e74689"
 
     static func sha256(_ data: Data) -> String {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()

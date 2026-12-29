@@ -218,19 +218,19 @@
       }
     },
     "voice_record_button_hint": {
-      "comment": "VoiceOver hint of the microphone button in the message bar.",
+      "comment": "VoiceOver hint of the microphone button beside a field to type in. Nothing is sent: what was said is put into the field and can be changed there.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hold to record a voice message."
+            "value": "Hold to speak. Your words appear as text in the field."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesli mesaj kaydetmek için basılı tutun."
+            "value": "Konuşmak için basılı tutun. Söyledikleriniz alanda metin olarak görünür."
           }
         }
       }

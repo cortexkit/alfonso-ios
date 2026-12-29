@@ -115,8 +115,10 @@ private struct Recording: Decodable {
         let page = try #require(sheet.topViewController as? CatalogReviewPage)
         let boxes = page.boxes(CatalogReviewPageTestsHelpers.content().layout)
         let labels = Self.labels([boxes.content])
-        let start = try #require(labels.firstIndex(of: expected[0]))
-        #expect(Array(labels[start...].prefix(expected.count)) == expected)
+        let changes = clears ? [Self.dataLoss] : expected
+        let start = try #require(labels.firstIndex(of: changes[0]))
+        #expect(Array(labels[start...].prefix(changes.count)) == changes)
+        if clears || unchecked { #expect(!labels.contains("No additional access.")) }
         let updateControl = try #require(CatalogReviewPageTestsHelpers.buttons([boxes.footer]).first { $0.accessibilityLabel == "Update, then verify it’s you" })
         #expect(updateControl.isEnabled == enabled)
         #expect(fixture.model.canApprove == enabled)
@@ -320,8 +322,9 @@ enum MalformedFlowAccess: CaseIterable {
             let title = "Update, then verify it’s you"
             try await Self.withHostedSheet(fixture, category: .large, button: title) { window, _, page in
                 let labels = Self.text(in: page)
-                let start = try #require(labels.firstIndex(of: expected[0]))
-                #expect(Array(labels[start...].prefix(expected.count)) == expected)
+                let changes = expected.contains(Self.dataLoss) ? expected.filter { $0 != "No additional access." } : expected
+                let start = try #require(labels.firstIndex(of: changes[0]))
+                #expect(Array(labels[start...].prefix(changes.count)) == changes)
                 #expect(try CatalogReviewPageTestsHelpers.control(title, in: page).isEnabled == enabled)
                 await WatchTestSupport.settle()
                 try Self.capture(window, name, category: .large)
@@ -453,7 +456,11 @@ enum MalformedFlowAccess: CaseIterable {
         let action = updatingSkill ? "Update" : "Install"
         let button = try #require(CatalogReviewPageTestsHelpers.buttons([boxes.footer]).first { $0.accessibilityLabel == "\(action), then verify it’s you" })
         #expect(button.isEnabled == !clearsFlowData)
-        #expect(Self.labels([boxes.content]).contains(clearsFlowData ? Self.dataLoss : "No additional access."))
+        let first = Self.labels([boxes.content])
+        #expect(first.contains(Self.dataLoss) == clearsFlowData)
+        #expect(!first.contains("No additional access."), "A skill has no access verdict, and Overview is not an update summary.")
+        let details = try #require(page.boxesWithPinnedParts(CatalogReviewPageTestsHelpers.content().layout).pinned?.alternate)
+        #expect(Self.labels([details]).contains("No additional access."))
     }
 
     private static func object(_ data: Data) throws -> [String: Any] {
@@ -461,6 +468,90 @@ enum MalformedFlowAccess: CaseIterable {
     }
 
     private static func labels(_ boxes: [MenuBox]) -> [String] { CatalogReviewPageTestsHelpers.views(boxes).compactMap { ($0 as? UILabel)?.text } }
+
+    @Test func everyRecordedReviewRowStillStandsOnOneOfTheTabs() throws {
+        let directory = CatalogReviewFixtureInventory.reviewDirectory
+        let files = try FileManager.default.contentsOfDirectory(atPath: directory.path).filter { $0.hasSuffix(".json") }.sorted()
+        let content = CatalogReviewPageTestsHelpers.content()
+        let cases = try files.flatMap { try CatalogReviewWireTestsHelpers.cases(in: $0) }
+        let flowCases = try Self.flowAccessCases.map { try Self.flowAccessRecording($0).reviewBody() }
+        var checked = Set<String>()
+        func texts(_ boxes: [MenuBox]) -> Set<String> {
+            Set(CatalogReviewPageTestsHelpers.views(boxes).compactMap { ($0 as? UILabel)?.text ?? ($0 as? UIControl)?.accessibilityLabel })
+        }
+        func check(_ review: CatalogReview, name: String) {
+            guard review.complete, review.origin == .direct, let first = CatalogReviewContent.FirstTab(review.change) else { return }
+            checked.insert(name)
+            // Draw the full reader's page independently so a row added there but not routed to either tab is caught.
+            let single = content.rows(review, previous: review, allowFlowAccess: { _, _ in }, canReadSource: true, canCompare: true,
+                                      showAllUsers: {}, open: { _ in }, choose: { _, _ in })
+            let tabs = content.pages(review, firstTab: first, previous: review, allowFlowAccess: { _, _ in },
+                                     canReadSource: true, canCompare: true, showAllUsers: {}, showUsage: {}, open: { _ in }, choose: { _, _ in })
+            #expect(texts(single).subtracting(texts(tabs.first + tabs.firstEnd + tabs.details)).isEmpty, "\(name)")
+        }
+        for recording in cases {
+            guard let review = try? recording.review() else { continue }
+            check(review, name: recording.name)
+        }
+        for (index, body) in flowCases.enumerated() {
+            check(try CatalogReview.decode(body), name: Self.flowAccessCases[index])
+        }
+        #expect(checked.isSuperset(of: [Self.cto.1, Self.ability.1, Self.picks.1, Self.sharedPicks.1, "wider", "unchecked"]))
+    }
+
+    @Test func decisionWarningsAndControlsStandBeforeTheInformationalRows() throws {
+        let content = CatalogReviewPageTestsHelpers.content()
+        let review = try CatalogReview.decode(Self.recording(Self.sharedPicks).reviewBody())
+        let previous = try CatalogReview.decode(Self.recording((Self.sharedPicks.0, "phone-two-updates-prepare")).reviewBody())
+        let pages = content.pages(review, firstTab: .changes, previous: previous, canCompare: true, showUsage: {},
+                                  open: { _ in }, choose: { _, _ in })
+        let first = Self.labels(pages.first + pages.firstEnd)
+        let details = Self.labels(pages.details)
+        let changed = try #require(first.firstIndex(of: "What changed"))
+        let header = try #require(first.firstIndex(where: { $0.hasPrefix("Version ") }))
+        // What changed names the choice, too, above the version.
+        let choice = try #require(first.lastIndex(where: { $0.hasPrefix("Which Fonsos may use Alpha") }))
+        let notes = try #require(first.firstIndex(where: { $0.hasPrefix("No release notes are available.") }))
+        #expect(changed < header && header < choice && choice < notes, "\(first)")
+        #expect(!first.contains("Compare files") && details.contains("Compare files"))
+        #expect(!details.contains { $0.hasPrefix("Which Fonsos may use Alpha") })
+
+        let removed = try CatalogReview.decode(Self.recording(("update-removed-and-github.json", "phone-update-removes-github-skill")).reviewBody())
+        let removing = content.pages(removed, firstTab: .changes, open: { _ in })
+        let decision = Self.labels(removing.first)
+        let technical = Self.labels(removing.details)
+        let gone = String(localized: .Catalog.pkgStatusWillGo)
+        #expect(decision.contains(gone) && decision.contains("This package is from an outside publisher."))
+        #expect(!decision.contains("Details") && technical.contains("Details"))
+    }
+
+    @Test func wholeTextAboutNewAccessIsFirstAndTextForExistingPackagesIsOnlyInDetails() throws {
+        let body = try Self.recording(("review-changelog.json", "prepare-update-with-changelog")).reviewBody()
+        var object = try Self.object(body)
+        var packages = try #require(object["packages"] as? [[String: Any]])
+        var present = try #require(packages.first)
+        let name = "@example/skill-already-installed"
+        let oldText = "This unchanged skill files the meeting notes."
+        let version = try #require(present["version"] as? String)
+        present["name"] = name
+        present["status"] = "present"
+        present["from_version"] = nil
+        present["changelog"] = nil
+        packages.append(present)
+        object["packages"] = packages
+        var sections = try #require(object["sections"] as? [[String: Any]])
+        let updatedText = try #require(sections.first?["text"] as? String)
+        sections.append(["module_id": "prefrontal", "label": "Existing skill", "text": oldText,
+                         "packages": [["package": name, "version": version]]])
+        object["sections"] = sections
+        let review = try CatalogReview.decode(JSONSerialization.data(withJSONObject: object))
+        let pages = CatalogReviewPageTestsHelpers.content().pages(review, firstTab: .changes)
+        let first = Self.labels(pages.first)
+        let details = Self.labels(pages.details)
+        #expect(first.contains(updatedText) && details.contains(updatedText))
+        #expect(!first.contains(oldText) && details.contains(oldText))
+        #expect(!first.contains("No additional access."))
+    }
 
 @Test func thePersonaDoesNotCountAsAnotherApprovalOfItsFlow() throws {
         let body = try Self.recording(("approve-here.json", "prepare-second-approved-root")).reviewBody()
@@ -627,7 +718,7 @@ enum MalformedFlowAccess: CaseIterable {
             }
             let labels = Self.text(in: page)
             #expect(labels.contains(install ? "Requested sign-in access" : "Changes to sign-in access"))
-            #expect(labels.contains("Compare files") == !install)
+            #expect(!labels.contains("Compare files"))
             #expect(!labels.contains("Connected"))
             #expect(try CatalogReviewPageTestsHelpers.control(button, in: page).isEnabled)
             try Self.capture(window, example, category: .large)
@@ -646,6 +737,8 @@ enum MalformedFlowAccess: CaseIterable {
                 }
                 try Self.capture(window, "slack-last-permission", category: .large)
             }
+            try Self.switchTab("Details", in: page)
+            #expect(Self.text(in: page).contains("Compare files") == !install)
             let methods = await fixture.computer.methods
             try #require(methods.first == "catalog.review_prepare")
             if removes { #expect(methods.count == 1) }
@@ -1656,8 +1749,8 @@ enum MalformedFlowAccess: CaseIterable {
         #expect(fixture.model.selections.isEmpty)
         #expect(await fixture.computer.methods == ["catalog.review_prepare", "catalog.review_apply_checked"])
 
-        let rows = parent.boxes(layout).content
-        let source = try #require(CatalogReviewPageTestsHelpers.buttons([rows]).first { $0.accessibilityLabel == "Source code" })
+        let details = try #require(parent.boxesWithPinnedParts(layout).pinned?.alternate)
+        let source = try #require(CatalogReviewPageTestsHelpers.buttons([details]).first { $0.accessibilityLabel == "Source code" })
         source.sendActions(for: .touchUpInside)
         let child = try #require(sheet.topViewController as? CatalogReviewChildPage)
         child.close?()
@@ -1805,6 +1898,7 @@ enum MalformedFlowAccess: CaseIterable {
             try await fixture.open()
             try await Self.withHostedSheet(fixture, category: size) { window, sheet, parent in
                 let expectedPackages = shared ? 2 : 1
+                try Self.switchTab("Details", in: parent)
                 #expect(Self.text(in: parent).filter { $0 == oldText }.count == 1)
                 #expect(!Self.text(in: parent).contains(newText))
                 let submit = try CatalogReviewPageTestsHelpers.control("Install, then verify it’s you", in: parent)
@@ -1813,9 +1907,10 @@ enum MalformedFlowAccess: CaseIterable {
                     if case .ready(let ready) = fixture.model.state { return ready.previous != nil }
                     return false
                 }
+                // The page goes back to its first tab with the new review, a moment after the model has it.
                 try await readTestProgress("The successor was not redrawn") {
                     parent.view.layoutIfNeeded()
-                    return Self.text(in: parent).contains(newText)
+                    return Self.text(in: parent).contains("What changed")
                 }
                 let rendered = Self.text(in: parent)
                 #expect(rendered.contains("What changed"))
@@ -1825,6 +1920,8 @@ enum MalformedFlowAccess: CaseIterable {
                 #expect(sheet.topViewController === parent)
                 #expect(await fixture.computer.methods == ["catalog.review_prepare", "catalog.review_apply_checked"])
                 try Self.capture(window, shared ? "changed-access-shared" : "changed-access", category: size)
+                try Self.switchTab("Details", in: parent)
+                #expect(Self.text(in: parent).filter { $0 == newText }.count == 1)
             }
         }
     }
@@ -1868,6 +1965,8 @@ enum MalformedFlowAccess: CaseIterable {
         let fixture = try CatalogReviewPageTestsHelpers.Fixture(reference: phone, prepare: .success(phone))
         try await fixture.open()
         try await Self.withHostedSheet(fixture, category: category) { _, _, page in
+            #expect(Self.text(in: page).filter { $0 == text }.count == 1)
+            try Self.switchTab("Details", in: page)
             page.view.layoutIfNeeded()
             let drawn = Self.text(in: page)
             #expect(drawn.filter { $0 == label }.count == 1)
@@ -1888,7 +1987,7 @@ enum MalformedFlowAccess: CaseIterable {
         try await Self.withHostedSheet(fixture, category: .large) { _, _, page in
             page.view.layoutIfNeeded()
             let drawn = Self.text(in: page)
-            #expect(drawn.contains("CortexKit · Version 1.0.0"))
+            #expect(drawn.contains("Version 1.0.0 · CortexKit"))
             #expect(drawn.contains("@example · Version 1.0.0"))
         }
 
@@ -1905,8 +2004,8 @@ enum MalformedFlowAccess: CaseIterable {
         try await Self.withHostedSheet(unverified, category: .large) { _, _, page in
             page.view.layoutIfNeeded()
             let drawn = Self.text(in: page)
-            #expect(drawn.contains("@cortexkit · Version 1.1.0"))
-            #expect(!drawn.contains("CortexKit · Version 1.1.0"))
+            #expect(drawn.contains("Version 1.1.0 · @cortexkit"))
+            #expect(!drawn.contains("Version 1.1.0 · CortexKit"))
         }
     }
 
@@ -1920,10 +2019,11 @@ enum MalformedFlowAccess: CaseIterable {
         try await fixture.open()
         try await Self.withHostedSheet(fixture, category: .large) { _, _, page in
             page.view.layoutIfNeeded()
+            #expect(Self.text(in: page).contains("Studio"))
+            try Self.switchTab("Details", in: page)
             let drawn = Self.text(in: page)
             #expect(drawn.contains(label))
             #expect(drawn.contains(association) == !ability)
-            #expect(drawn.contains("Studio"))
             #expect(CatalogReviewPageTestsHelpers.mountedControl("Install, then verify it’s you", in: page) != nil)
         }
     }
@@ -1941,6 +2041,7 @@ enum MalformedFlowAccess: CaseIterable {
         let fixture = try CatalogReviewPageTestsHelpers.Fixture(reference: body, prepare: .success(body))
         try await fixture.open()
         try await Self.withHostedSheet(fixture, category: .large) { _, _, page in
+            try Self.switchTab("Details", in: page)
             page.view.layoutIfNeeded()
             let drawn = Self.text(in: page)
             #expect(drawn.contains("@cortexkit/ability-install-check · 1.1.0"))
@@ -2023,6 +2124,7 @@ enum MalformedFlowAccess: CaseIterable {
             try await Self.withHostedSheet(ctoFixture, category: category, style: style) { window, sheet, parent in
                 #expect(Self.text(in: parent).contains("A chief technology officer"))
                 try Self.capture(window, "phone-prepare-cto", category: category)
+                try Self.switchTab("Details", in: parent)
                 let source = try CatalogReviewPageTestsHelpers.control("Source code", in: parent)
                 parent.reveal(source)
                 try await Self.waitUntilVisible(source, in: window)
@@ -2054,6 +2156,8 @@ enum MalformedFlowAccess: CaseIterable {
             try await abilityFixture.open()
             try await Self.withHostedSheet(abilityFixture, category: category, style: style) { window, _, parent in
                 #expect(Self.text(in: parent).contains { $0.contains("Sites: https://example.com.") })
+                try Self.switchTab("Details", in: parent)
+                #expect(Self.text(in: parent).contains { $0.contains("Sites: https://example.com.") })
                 try Self.capture(window, "phone-ability", category: category)
             }
             let picksFixture = try CatalogReviewPageTestsHelpers.Fixture(reference: picks, prepare: .success(picks))
@@ -2077,6 +2181,88 @@ enum MalformedFlowAccess: CaseIterable {
         }
     }
 
+    @Test func rendersPackageReviewTabsInLightDarkAndLargestText() async throws {
+        func withNotes(_ body: Data, current: [String], earlier: [String] = [], missing: Bool = false,
+                       usageNames: [String] = []) throws -> Data {
+            let review = try CatalogReview.decode(body)
+            var object = try Self.object(body)
+            var packages = try #require(object["packages"] as? [[String: Any]])
+            let subject = review.subject.package
+            let index = try #require(packages.firstIndex { $0["name"] as? String == subject.name })
+            var entries = [["version": subject.version, "changes": current] as [String: Any]]
+            if !earlier.isEmpty { entries.append(["version": "1.0.1", "changes": earlier]) }
+            packages[index]["changelog"] = ["source": "publisher", "entries": entries, "earlier_missing": missing]
+            object["packages"] = packages
+            if !usageNames.isEmpty {
+                var update = try #require(object["update"] as? [String: Any])
+                let owner = review.subject.kind.consumer
+                update["used_by"] = usageNames.map { ["package": subject.name, "owner": owner,
+                    "user": ["kind": "agent", "id": $0], "detach": "update"] as [String: Any] }
+                update["used_by_total"] = usageNames.count
+                object["update"] = update
+            }
+            return try JSONSerialization.data(withJSONObject: object)
+        }
+
+        let names = ["Cedar", "Birch", "Maple", "Willow", "Aspen", "Hazel", "Rowan", "Alder", "Linden", "Juniper"]
+            + (11...44).map { "Fonso \($0)" }
+        // The recording keeps access but removes an action. Leave that action in place for the no-change picture.
+        let keptRecording = try Self.recording(("plugin-update-keeps-access.json", "phone-plugin-update-keeps-access-prepare")).reviewBody()
+        var noChange = try Self.object(keptRecording)
+        var sections = try #require(noChange["sections"] as? [[String: Any]])
+        var plugins = try #require(sections[0]["facts"] as? [[String: Any]])
+        var pluginUpdate = try #require(plugins[0]["update"] as? [String: Any])
+        pluginUpdate["rows"] = [] as [[String: Any]]
+        plugins[0]["update"] = pluginUpdate
+        sections[0]["facts"] = plugins
+        noChange["sections"] = sections
+        let kept = try withNotes(JSONSerialization.data(withJSONObject: noChange),
+                                 current: ["Create an issue from a chat message.", "Shorter lists: only open issues are read first."],
+                                 earlier: ["Works with more than one workspace."], usageNames: names)
+        let growth = try CatalogReviewFixtureBody.replacingFlowAccess(in: Self.flowAccessRecording("unchanged").reviewBody(),
+            with: ["wider": true, "clears_values": false, "growth": [["kind": "root_added", "item": "~/Work/Reports"]]])
+        let wider = try withNotes(growth, current: ["Small fixes."], earlier: ["The report comes as a table."], missing: true)
+        let install = try withNotes(Self.recording(("plugin-install-scopes-google.json", "phone-plugin-install-scopes-google-prepare")).reviewBody(),
+                                    current: ["Long email threads are read in full."])
+        let variants: [(UIUserInterfaceStyle, UIContentSizeCategory)] = [(.light, .large), (.dark, .large), (.dark, .accessibilityExtraExtraExtraLarge)]
+        for (style, category) in variants {
+            let samples = category.isAccessibilityCategory ? [(kept, false, "unchanged")] :
+                [(kept, false, "unchanged"), (wider, false, "more-access"), (install, true, "install")]
+            for (body, isInstall, label) in samples {
+                let fixture = try CatalogReviewPageTestsHelpers.Fixture(reference: body, prepare: .success(body),
+                                                                        installedVersion: isInstall ? nil : "1.0.0")
+                try await fixture.open()
+                let button = isInstall ? "Install, then verify it’s you" : "Update, then verify it’s you"
+                try await Self.withHostedSheet(fixture, category: category, style: style, button: button) { window, _, page in
+                    let texts = Self.text(in: page)
+                    #expect(texts.contains(isInstall ? "Overview" : "Changes"))
+                    #expect(texts.contains(isInstall ? "New in 1.0.0" : "What’s new"))
+                    #expect(texts.contains("No additional access.") == (label == "unchanged"))
+                    #expect(try CatalogReviewPageTestsHelpers.control(button, in: page).isEnabled == (label != "more-access"))
+                    if category.isAccessibilityCategory {
+                        let heading = try #require(Self.sourceView(in: page, text: "What’s new"))
+                        let scroll = try #require(page.bodyView.superview as? UIScrollView)
+                        let y = heading.convert(heading.bounds, to: scroll).minY - 12
+                        scroll.setContentOffset(CGPoint(x: 0, y: min(y, max(0, scroll.contentSize.height - scroll.bounds.height))), animated: false)
+                        window.layoutIfNeeded()
+                    }
+                    try Self.capture(window, "package-review-\(label)", category: category)
+                    if label == "unchanged", !category.isAccessibilityCategory {
+                        try Self.switchTab("Details", in: page)
+                        #expect(Self.text(in: page).contains("Show all 44"))
+                        try Self.capture(window, "package-review-details", category: category)
+                        try Self.switchTab("Changes", in: page)
+                        let usage = try CatalogReviewPageTestsHelpers.control("Used by 44 Fonsos", in: page)
+                        usage.sendActions(for: .touchUpInside)
+                        page.view.layoutIfNeeded()
+                        #expect(page.showsAlternateContent)
+                        #expect(Self.text(in: page).contains("Fonso 44"))
+                    }
+                }
+            }
+        }
+    }
+
 @Test func hostedStaleSourceRetryCannotReadAfterBack() async throws {
         let cto = try Self.recording(Self.cto).reviewBody()
         let unavailable = ManagementCallError(message: "Scripted source read failure")
@@ -2084,6 +2270,7 @@ enum MalformedFlowAccess: CaseIterable {
             let fixture = try CatalogReviewPageTestsHelpers.Fixture(reference: cto, prepare: .success(cto), source: Array(repeating: .failure(unavailable), count: 3))
             try await fixture.open()
             try await Self.withHostedSheet(fixture, category: category) { window, sheet, parent in
+                try Self.switchTab("Details", in: parent)
                 @MainActor func openSource() async throws -> CatalogReviewChildPage {
                     let source = try CatalogReviewPageTestsHelpers.control("Source code", in: parent)
                     parent.reveal(source)
@@ -2189,6 +2376,16 @@ enum MalformedFlowAccess: CaseIterable {
     private static func text(in page: UIViewController) -> [String] {
         guard let view = page.viewIfLoaded else { return [] }
         return CatalogReviewPageTestsHelpers.descendants(view).compactMap { ($0 as? UILabel)?.text }
+    }
+
+    private static func switchTab(_ title: String, in page: CatalogReviewPage) throws {
+        page.view.layoutIfNeeded()
+        let tabs = try #require(CatalogReviewPageTestsHelpers.descendants(page.view).compactMap { $0 as? PaperTabs }.first)
+        let button = try #require(tabs.buttons.first { $0.title(for: .normal) == title })
+        button.sendActions(for: .touchUpInside)
+        page.view.layoutIfNeeded()
+        #expect(button.accessibilityTraits.contains(.selected))
+        #expect(button.isDescendant(of: page.view))
     }
 
     private static func isHittable(_ control: UIControl, in window: UIWindow) -> Bool {

@@ -18625,7 +18625,7 @@ SOFTWARE.
 ```
 
 - [Unicode Character Database and IDNA mapping data](https://www.unicode.org/Public/16.0.0/) 16.0.0 — Unicode-3.0
-  Part of cortexkit-occipital-lang 0.2.0.
+  Part of cortexkit-occipital-lang 0.2.1.
 
 <a id="license-text-185"></a>
 

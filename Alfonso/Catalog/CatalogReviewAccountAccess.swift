@@ -4,7 +4,7 @@ extension CatalogReviewContent {
     /// Account permissions belong to the service. Keeping a Fonso’s permission
     /// to use the plugin is a separate decision reported by the computer.
     func accountAccess(_ plugin: CatalogReview.PluginFact, package: CatalogReview.Package,
-                       subjectTitle: String?, signIns: CatalogSignIns?) -> [MenuBox] {
+                       subjectTitle: String?, signIns: CatalogSignIns?, technical: Bool = true) -> [MenuBox] {
         let update = plugin.update
         let name = plugin.connector?.name ?? update?.removedConnector?.name ?? plugin.package.name
         var result: [MenuBox] = []
@@ -29,8 +29,8 @@ extension CatalogReviewContent {
             result.append(section(String(localized: .Catalog.pkgActionsChanged), actions.map(actionRow)))
         }
 
-        var service = [servicePublisher(package)]
-        if let connector = plugin.connector ?? update?.removedConnector {
+        var service = technical ? [servicePublisher(package)] : []
+        if technical, let connector = plugin.connector ?? update?.removedConnector {
             var lines = [layout.words(connector.url, width: layout.inside)]
             switch connector.tools {
             case .fromServer:
@@ -67,7 +67,9 @@ extension CatalogReviewContent {
         }
         service += (update?.rows ?? []).map(changeRow)
         service += (update?.connectionChanges ?? []).map { connectionRow($0, signIns: signIns, service: serviceName) }
-        result.append(section(plugin.connector == nil ? String(localized: .Catalog.pkgConnectionRemovedTitle) : String(localized: .Catalog.pkgServiceLabel), service))
+        if !service.isEmpty {
+            result.append(section(plugin.connector == nil ? String(localized: .Catalog.pkgConnectionRemovedTitle) : String(localized: .Catalog.pkgServiceLabel), service))
+        }
         if let update {
             let text = if update.keepsAccess {
                 String(localized: .Catalog.pkgKeepsAccess)

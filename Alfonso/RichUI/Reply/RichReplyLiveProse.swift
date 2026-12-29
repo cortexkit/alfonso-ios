@@ -105,7 +105,16 @@ struct RichReplyLiveProse {
     /// fonts, item spacing, code/table parts and normalized block joining.
     private static func nodes(_ source: String, components: [RichJSON]) -> [RichJSON] {
         func inline(_ text: String) -> RichJSON {
-            .object([("m", .string("live-prose")), ("text", .string(text)), ("liveComponents", .array(components))])
+            .object([("m", .string("live-prose")), ("text", .string(written(text))), ("liveComponents", .array(components))])
+        }
+        // Each line as the evaluated reply will have it: without the spaces around its break and without the backslash that marks one.
+        func written(_ text: String) -> String {
+            guard text.contains("\n") else { return text }
+            let lines = text.components(separatedBy: "\n")
+            return lines.enumerated().map { index, line in
+                let end = index == lines.count - 1 ? line : line.replacing(/(\\|[ \t]+)$/, with: "")
+                return index == 0 ? end : String(end.drop { $0 == " " || $0 == "\t" })
+            }.joined(separator: "\n")
         }
         func block(_ kind: String, _ text: String, extra: [(key: String, value: RichJSON)] = []) -> RichJSON {
             .object([("m", .string(kind)), ("k", .array([inline(text)]))] + extra)
@@ -173,7 +182,7 @@ struct RichReplyLiveProse {
             nodes.append(node)
             lastListIndent = indent
         }
-        for sourced in MarkdownBlock.parseSourced(normalized, lineBreaks: .joined) {
+        for sourced in MarkdownBlock.parseSourced(normalized, lineBreaks: .kept) {
             let part = sourced.block
             if case .quote = part {} else { flushQuotes() }
             switch part {

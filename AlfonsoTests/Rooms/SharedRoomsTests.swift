@@ -370,7 +370,7 @@ struct SharedRoomsTests {
 
 @Test func reasonCodesUseOnlyTheApprovedAppWording() {
         let examples: [(String?, SharedRoomWording.Action, String)] = [
-            ("terminal", .other, "The room has closed."),
+            ("terminal", .other, "The room has ended."),
             ("unknown_member", .other, "You're no longer in this room."),
             ("forbidden", .other, "You don't have permission to do that here."),
             ("invalid_state", .other, "The room can't take that right now."),
@@ -415,7 +415,7 @@ struct SharedRoomsTests {
         client.replies[.roomsReadForUser] = try SharedRoomsSamples.lifecycle("read-lifecycle-rejected")
         await model.refreshOpenRoom()
         #expect(model.pendingLifecycleRefusals.map(\.status) == ["Scout couldn't be added.", "Couldn't leave the room."])
-        #expect(model.pendingLifecycleRefusals.map(\.reasonLine) == Array(repeating: "The room has closed.", count: 2))
+        #expect(model.pendingLifecycleRefusals.map(\.reasonLine) == Array(repeating: "The room has ended.", count: 2))
         client.replies[.roomsDismissRejected] = try SharedRoomsSamples.lifecycle("rooms-dismiss-rejected-post")
         let rows = model.pendingLifecycleRefusals
         for row in rows { await model.dismissLifecycleRefusal(row) }
@@ -553,7 +553,7 @@ struct SharedRoomsTests {
         await model.openRoom("<forged-room-id>")
         let refusal = try #require(model.pendingLifecycleRefusals.first { $0.write.kind == "leave" })
         #expect(refusal.status == "Couldn't leave the room.")
-        #expect(refusal.reasonLine == "The room has closed.")
+        #expect(refusal.reasonLine == "The room has ended.")
     }
 
 @Test func aRejectedInviteWithoutADisplayNameStillShowsARefusal() async throws {
@@ -563,7 +563,7 @@ struct SharedRoomsTests {
         await model.openRoom("<forged-room-id>")
         let refusal = try #require(model.pendingLifecycleRefusals.first { $0.write.kind == "invite" })
         #expect(refusal.status == "The Fonso couldn't be added.")
-        #expect(refusal.reasonLine == "The room has closed.")
+        #expect(refusal.reasonLine == "The room has ended.")
     }
 
     private static func replacing(_ token: String, with replacement: String, in sample: Data) -> Data {

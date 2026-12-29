@@ -1832,19 +1832,19 @@
       }
     },
     "composer_hold_voice": {
-      "comment": "Beside the message field of a chat. VoiceOver hint of the button that adds a photo or file: a long press records the voice instead.",
+      "comment": "Beside the message field of a chat. VoiceOver hint of the button that adds a photo or file: a long press records the voice instead. Nothing is sent: what was said is put into the field.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hold to record a voice message."
+            "value": "Hold to speak. Your words appear as text in the field."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesli mesaj kaydetmek için basılı tutun."
+            "value": "Konuşmak için basılı tutun. Söyledikleriniz alanda metin olarak görünür."
           }
         }
       }

@@ -57,6 +57,23 @@ import UIKit
         }
     }
 
+    /// The phone's save never lets voice and media use the key, so the form says it before a key is typed.
+    @Test func aKeyThatVoiceAndMediaWaitForSaysSoAboveTheField() async throws {
+        typealias KeyUI = CatalogKeyUIKitFixture
+        for waits in [true, false] {
+            let member = waits ? #","media_choice":true"# : ""
+            let fixture = try await KeyUI.open(describe: Data(#"{"providers":{"openai":{"display_name":"OpenAI (API Key)","mode":"key","connected":false\#(member)}}}"#.utf8))
+            try await fixture.host { window, sheet, _ in
+                let page = try await fixture.showFileForm(in: sheet) { _ in nil }
+                let key = try KeyUI.field("API key", in: page)
+                let shown = UIKitComparison.accessibility(in: window).first { $0.label?.hasPrefix("Voice and media can’t use this key until you allow it on ") == true }
+                #expect((shown != nil) == waits)
+                guard let shown else { return }
+                #expect(try #require(shown.frame).maxY <= key.convert(key.bounds, to: nil).minY)
+            }
+        }
+    }
+
     @Test func pickerCancellationAndOlderReadDoNotChangeTheSelectedFile() async throws {
         let fixture = try await CatalogKeyUIKitFixture.open(fileForm: true)
         let first = CatalogKeyGate<String?>()
@@ -600,7 +617,7 @@ import UIKit
     }
 
     private enum Sample: String, CaseIterable {
-        case single, link, multi, file, dark, saved, lost, changed, exists
+        case single, link, media, multi, file, dark, saved, lost, changed, exists
 
         var usesFile: Bool { self == .multi || self == .file }
 
@@ -629,7 +646,9 @@ import UIKit
         let output = try #require(try TestRenders.folder("slice-3b"))
         for category: UIContentSizeCategory in [.large, .accessibilityExtraExtraExtraLarge] {
             let linked = Data(#"{"providers":{"openai":{"display_name":"OpenAI (API Key)","mode":"key","connected":false,"key_url":"https://platform.openai.com/api-keys"}}}"#.utf8)
-            let fixture = try await KeyUI.open(fileForm: sample.usesFile, twoFlows: !sample.usesFile, describe: sample == .link ? linked : nil)
+            let media = Data(#"{"providers":{"openai":{"display_name":"ElevenLabs","mode":"key","connected":false,"key_url":"https://elevenlabs.io/app/settings/api-keys","media_choice":true}}}"#.utf8)
+            let describe = sample == .link ? linked : sample == .media ? media : nil
+            let fixture = try await KeyUI.open(fileForm: sample.usesFile, twoFlows: !sample.usesFile, describe: describe)
             switch sample {
             case .lost: await fixture.client.loseDepositReply()
             case .changed: await fixture.client.changeReview()

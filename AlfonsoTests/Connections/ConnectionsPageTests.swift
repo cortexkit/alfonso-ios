@@ -619,7 +619,9 @@ struct ConnectionsPageTests {
         #expect(selectedEntry?.id == 1)
         try host.tap("connection-see-all")
         let full = try #require(history)
-        try await readTestProgress("the history page did not appear") { full.viewIfLoaded?.window != nil }
+        try await readTestProgress("the history page did not appear") {
+            full.viewIfLoaded?.window != nil && nav.transitionCoordinator == nil
+        }
         try await readTestProgress("the history page did not request its first page") {
             await client.calls.contains {
                 $0.method == FedOperation.auditList.rawValue && $0.params["limit"] as? UInt64 == 50
@@ -628,9 +630,12 @@ struct ConnectionsPageTests {
         await firstReply.release()
         try await readTestProgress("the first full history page did not load") { model.history.entries.count == 50 }
         full.refresh()
-        full.view.layoutIfNeeded()
-        full.scroll.setContentOffset(CGPoint(x: 0, y: max(0, full.scroll.contentSize.height - full.scroll.bounds.height)), animated: false)
-        try await readTestProgress("scrolling to the end did not reach the failed next-page read") { model.history.problem == .failed }
+        // A slow computer lays the page out once more after the first scroll, so the end moves.
+        try await readTestProgress("scrolling to the end did not reach the failed next-page read") {
+            full.view.layoutIfNeeded()
+            full.scroll.setContentOffset(CGPoint(x: 0, y: max(0, full.scroll.contentSize.height - full.scroll.bounds.height)), animated: false)
+            return model.history.problem == .failed
+        }
         #expect(host.texts().contains("Couldn't load more entries."))
         try host.tap("connection-history-retry")
         do {

@@ -106,6 +106,13 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
     private var checkingDisplay: UUID?
     private var signIns: CatalogSignIns?
     private var renderedReviewID: String?
+    private var tabs: (kind: CatalogReviewContent.FirstTab, view: PaperTabs)?
+    private var tabOffsets: [CGFloat] = [0, 0]
+    private var tabReturnOffset: CGFloat?
+    private var revealUsage = false
+    private var layingOut = false
+    override var showsAlternateContent: Bool { showsDetails }
+    private var showsDetails = false
     /// The review whose long list of Fonsos the person asked to see whole.
     private var allUsersOf: String?
     private var revealStart = false
@@ -217,15 +224,25 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
     }
 
     override func viewDidLayoutSubviews() {
+        layingOut = true
         super.viewDidLayoutSubviews()
         if revealStart, let scroll = bodyView.superview as? UIScrollView {
             revealStart = false
             keyReturnOffset = nil
+            tabReturnOffset = nil
             scroll.setContentOffset(.zero, animated: false)
-        } else if let y = keyReturnOffset, let scroll = bodyView.superview as? UIScrollView {
+        } else if let y = tabReturnOffset ?? keyReturnOffset, let scroll = bodyView.superview as? UIScrollView {
             keyReturnOffset = nil
+            tabReturnOffset = nil
             scroll.setContentOffset(CGPoint(x: 0, y: min(y, max(0, scroll.contentSize.height - scroll.bounds.height))), animated: false)
         }
+        if revealUsage, let scroll = bodyView.superview as? UIScrollView,
+           let usage = bodyView.viewWithTag(CatalogReviewContent.usageCardTag) {
+            revealUsage = false
+            let top = usage.convert(usage.bounds, to: scroll).minY
+            scroll.setContentOffset(CGPoint(x: 0, y: min(top, max(0, scroll.contentSize.height - scroll.bounds.height))), animated: false)
+        }
+        layingOut = false
         lookForEnd()
     }
 
@@ -238,7 +255,8 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
 
     /// Notes when the end of what the ticks allow comes in sight. Once seen it stays seen, until the page would sign something else.
     private func lookForEnd() {
-        guard let drawnToSign, let scroll = bodyView.superview as? UIScrollView, scroll.bounds.height > 0,
+        guard !showsDetails, !layingOut, !revealStart, tabReturnOffset == nil,
+              let drawnToSign, drawnToSign == model.toSign, let scroll = bodyView.superview as? UIScrollView, scroll.bounds.height > 0,
               !hasSeenEnd(of: drawnToSign) else { return }
         let end = bodyView.frame.maxY
         let seen = end >= scroll.bounds.minY && end <= scroll.bounds.maxY + 1
@@ -261,6 +279,17 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
     }
 
     private var sheet: CatalogReviewSheet? { navigationController as? CatalogReviewSheet }
+
+    private func selectTab(_ index: Int) {
+        guard let tabs, index != (showsDetails ? 1 : 0), let scroll = bodyView.superview as? UIScrollView else { return }
+        tabOffsets[showsDetails ? 1 : 0] = tabReturnOffset ?? scroll.contentOffset.y
+        showsDetails = index == 1
+        tabReturnOffset = tabOffsets[index]
+        _ = tabs.view.configure(selected: index, font: PaperText.font(.subheadline, category: traitCollection.preferredContentSizeCategory),
+                                width: tabs.view.bounds.width)
+        // The tab itself stays mounted, so VoiceOver keeps its focus there.
+        view.setNeedsLayout()
+    }
 
     @objc private func refresh() {
         if !observing {
@@ -301,6 +330,9 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
         case .ready(let ready) where renderedReviewID != ready.review.identity.id:
             revealStart = true
             renderedReviewID = ready.review.identity.id
+            showsDetails = false
+            tabOffsets = [0, 0]
+            revealUsage = false
         case .failed, .outcome:
             revealStart = true
         default: break
@@ -350,6 +382,11 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
     }
 
     override func boxes(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox) {
+        let boxes = boxesWithPinnedParts(layout)
+        return (showsDetails ? boxes.pinned?.alternate ?? boxes.content : boxes.content, boxes.footer)
+    }
+
+    override func boxesWithPinnedParts(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox, pinned: PinnedParts?) {
         let displayed = model.displayID
         let state = model.state
         let content = CatalogReviewContent(layout: layout, names: names(), logoHashes: logoHashes, creature: creature)
@@ -360,6 +397,8 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
             self?.perform(displayed: displayed, state: state) { self?.model.checkAgain() }
         }
         var rows: [MenuBox] = []
+        var details: [MenuBox] = []
+        var firstTab: CatalogReviewContent.FirstTab?
         var actions: [MenuBox] = []
         var computer = model.displayedComputerKey
         var recoveryComputer: String?
@@ -374,10 +413,11 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
             actions = [content.capsule(String(localized: .Catalog.pkgCancel), perform: close)]
         case .ready(let ready):
             computer = ready.offer.binding.computerKey
+            if ready.review.origin == .direct { firstTab = .init(ready.review.change) }
             let targetName = content.names.computerName(ready.offer.binding.computerKey)
             let signIns = currentSignIns(displayed: displayed)
             let sharedNames = CatalogReviewContent.providersSharingNames(in: ready.review, signIns: signIns)
-            rows = content.rows(ready.review, previous: ready.previous, selections: model.selections, flowAccess: model.flowAccess,
+            let pages = content.pages(ready.review, firstTab: firstTab, previous: ready.previous, selections: model.selections, flowAccess: model.flowAccess,
                                 allowFlowAccess: ready.review.flowsGainingAccess == nil ? nil : { [weak self] flow, allowed in
                                     self?.perform(displayed: displayed, state: state) {
                                         self?.model.setFlowAccess(allowed, of: flow, displayed: displayed)
@@ -390,6 +430,14 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
             }, showAllUsers: allUsersOf == ready.review.identity.id ? nil : { [weak self] in
                 self?.allUsersOf = ready.review.identity.id
                 self?.refresh()
+            }, showUsage: { [weak self] in
+                guard let self else { return }
+                perform(displayed: displayed, state: state) {
+                    allUsersOf = ready.review.identity.id
+                    selectTab(1)
+                    revealUsage = true
+                    refresh()
+                }
             }) { [weak self] route in
                 self?.open(route, ready: ready, displayed: displayed, state: state)
             } choose: { [weak self, votes = model.selections] key, option in
@@ -403,6 +451,8 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
                     self?.refresh()
                 }
             }
+            rows = firstTab == nil ? pages.single : pages.first
+            details = pages.details
             let check = ownerCheck()
             let verb: CatalogReviewTicksWords.Verb = switch ready.offer.target.change {
             case .add: .install
@@ -445,8 +495,9 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
                 actions.insert(layout.note(CatalogReviewTicksWords.accessFirst), at: 0)
             }
             if let allowed = whatYouAllow(content) { rows.append(allowed) }
-            // The actions are pinned below the page. At the largest sizes these lines would leave no room for it, so they end the page.
+            // These explanations would leave no room for the review at the largest sizes if pinned with the actions.
             if layout.category.isAccessibilityCategory { rows += below } else { actions += below }
+            rows += pages.firstEnd
             actions.append(content.capsule(String(localized: .Catalog.pkgCancel), perform: close))
         case .failed(let failure, let recovery):
             let name = content.names.reviewRecoveryComputerName(computer)
@@ -508,7 +559,24 @@ final class CatalogReviewPage: HiringSheet, UIScrollViewDelegate {
             }
         }
         if let computer { rows.insert(layout.note(recoveryComputer ?? content.names.computerName(computer)), at: 0) }
-        return (.column(rows, gap: 12, width: layout.width), .column(actions, gap: 8, width: layout.width))
+        let body = MenuBox.column(rows, gap: 12, width: layout.width)
+        let footer = MenuBox.column(actions, gap: 8, width: layout.width)
+        guard let firstTab else {
+            tabs = nil
+            showsDetails = false
+            return (body, footer, nil)
+        }
+        let tabBar: PaperTabs
+        if let tabs, tabs.kind == firstTab {
+            tabBar = tabs.view
+        } else {
+            tabBar = PaperTabs([firstTab.title, String(localized: .Catalog.pkgDetails)]) { [weak self] in self?.selectTab($0) }
+            tabs = (firstTab, tabBar)
+        }
+        let font = PaperText.font(.subheadline, category: layout.category)
+        let height = tabBar.configure(selected: showsDetails ? 1 : 0, font: font, width: layout.width)
+        let header = layout.box(tabBar, width: layout.width, height: height)
+        return (body, footer, PinnedParts(header: header, alternate: .column(details, gap: 12, width: layout.width)))
     }
 
     private func whatYouAllow(_ content: CatalogReviewContent) -> MenuBox? {

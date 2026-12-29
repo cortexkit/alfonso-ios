@@ -2479,6 +2479,24 @@
         }
       }
     },
+    "key_media_waits": {
+      "comment": "In the form for a new key, above the field for the key. Only for a key that the module Voice and Media would use. The person allows it in Alfonso on that computer, not here.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voice and media can’t use this key until you allow it on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarında izin verene kadar Ses ve Medya bu anahtarı kullanamaz."
+          }
+        }
+      }
+    },
     "key_name_taken": {
       "comment": "Line under the field for a key’s name. name: the name the person typed, such as Work.",
       "extractionState": "manual",
@@ -4423,6 +4441,24 @@
         }
       }
     },
+    "pkg_earlier_changes_missing": {
+      "comment": "Below the publisher’s release notes when not all earlier versions are covered.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier changes may be missing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki değişiklikler eksik olabilir."
+          }
+        }
+      }
+    },
     "pkg_explanation": {
       "comment": "Label before its publisher’s words on what an automation does.",
       "extractionState": "manual",
@@ -5961,6 +5997,24 @@
         }
       }
     },
+    "pkg_new_in": {
+      "comment": "Heading of the publisher’s release notes for a first install. version: the version being installed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in %(version)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(version)@ sürümündeki yenilikler"
+          }
+        }
+      }
+    },
     "pkg_no_connection": {
       "comment": "About a plugin that doesn’t connect to any service.",
       "extractionState": "manual",
@@ -5975,6 +6029,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hiçbir hizmete bağlantı eklemez."
+          }
+        }
+      }
+    },
+    "pkg_no_release_notes": {
+      "comment": "On the Changes tab when the publisher did not supply readable release notes for this update.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No release notes are available."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm notu yok."
           }
         }
       }
@@ -6047,6 +6119,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu paket, CortexKit dışından bir yayıncıdan geliyor."
+          }
+        }
+      }
+    },
+    "pkg_overview": {
+      "comment": "Tab for the decision on a first package installation, next to Details.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Overview"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genel bakış"
           }
         }
       }
@@ -6793,6 +6883,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nelere izin verdiğinizi görmek için sona kadar kaydırın."
+          }
+        }
+      }
+    },
+    "pkg_see_details_to_compare": {
+      "comment": "After the missing release notes sentence, only when Details has the Compare files button. Details is the tab title.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See Details to compare files."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosyaları karşılaştırmak için Ayrıntılar’a bakın."
           }
         }
       }
@@ -7771,6 +7879,24 @@
         }
       }
     },
+    "pkg_whats_new": {
+      "comment": "Heading of a publisher’s release notes in a package update review.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What’s new"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neler yeni"
+          }
+        }
+      }
+    },
     "pkg_writes_fact": {
       "comment": "Label before a number: how many of a plugin’s actions change something.",
       "extractionState": "manual",
@@ -7803,6 +7929,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Değiştirme: %(count)@"
+          }
+        }
+      }
+    },
+    "pkg_written_by": {
+      "comment": "Attribution beside release notes. publisher: displayed name, such as CortexKit or @orchard.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written by %(publisher)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yazan: %(publisher)@"
           }
         }
       }

@@ -309,13 +309,14 @@ Clearing the caches is safe.
             #expect(size.height == TranscriptRowView.height(entry: entry, width: width, store: controller.richReplies))
         }
 
-        /// A chat that opens measures its rows before all of its replies have their layout. Here the Markdown body has ten lines and the
-        /// layout one, and the row ends where its words end.
+        /// A chat that opens measures its rows before all of its replies have their layout. Here the Markdown body shows the tags of
+        /// every badge in many lines, the layout has its badges in one or two, and the row ends where its words end.
         @Test(arguments: [false, true])
         func aReplyMeasuredBeforeItsLayoutIsMeasuredAgain(whileTheChatOpens: Bool) async throws {
             let width: CGFloat = 393
             let (controller, collection, layout) = ReplyPreparationTestsHelpers.controller(width: width)
-            let entry = try ReplyPreparationTestsHelpers.entry((1...10).map(String.init).joined(separator: "\n"))
+            let entry = try ReplyPreparationTestsHelpers.entry(
+                (1...10).map { "<Badge tone=\"success\">\($0)</Badge>" }.joined(separator: " "))
             let asMarkdown = TranscriptRowView.height(entry: entry, width: width)
             func update(_ revision: Int) {
                 controller.update(entries: [entry], version: Self.version(revision: revision), topInset: 0, bottomInset: 0, scrollToNewestRequest: 0)
@@ -489,6 +490,21 @@ Clearing the caches is safe.
                 } else {
                     #expect(prepared.segments.count > 1)
                 }
+            }
+        }
+
+        /// Lines that a Fonso wrote below each other stay below each other, in the reply and in what VoiceOver and Copy get from it.
+        @Test func aWrittenLineBreakStaysOne() async throws {
+            let store = RichReplyStore()
+            let entry = try ReplyPreparationTestsHelpers.entry("1\n2\n3\n\n- top\n  bottom\n\n> first\n> second", id: "msg-rich-lines")
+            try await ComponentSamples.withRichMetrics { _ = await store.prepare([entry], width: 393) }
+            let prepared = try #require(store.prepared(for: Self.firstTurn(entry), entryID: entry.id, width: 393))
+            let drawn = prepared.segments.compactMap { segment -> String? in
+                guard case let .prose(section) = segment else { return nil }
+                return section.parts.compactMap { if case let .text(text) = $0 { text.string.string } else { nil } }.joined(separator: "\n")
+            }.joined(separator: "\n").replacing("\u{2028}", with: "\n")
+            for lines in ["1\n2\n3", "top\nbottom", "first\nsecond"] {
+                #expect(drawn.contains(lines), "\(drawn)")
             }
         }
 

@@ -194,10 +194,10 @@ samplePins:
     tagObject: 2d4730ccc7b411550bcab54906e7ca658eebc452
     directory: test-vectors/catalog-installed-v1
     fixtures: catalog-installed-v1.11
-  catalog-review-v2.21:
+  catalog-review-v2.24:
     repository: entorhinal
-    commit: 03a28a911fff45bec13e2b7755cff43b3b0d5748
-    tagObject: 7a07d8dacf2f5f0268a6f11827e804bc6b848fad
+    commit: 686979c6014ac0fa6ac924efa4c75a1e392edc0d
+    tagObject: 828feb155175f17b8c508e5642bb70ae212e919f
     directory: test-vectors/catalog-review-v2
     fixtures: catalog-review-v2
   catalog-flow-asks-v1.1:
@@ -1769,6 +1769,12 @@ samplePins:
     tagObject: 43db83583b2a8330f24db0f3b56da68af3b27e8b
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.7
     fixtures: connect-flow-v1.7
+  connect-flow-v1.8:
+    repository: claustrum
+    commit: e2028025fa9923fc41bf3e98bf1081e30217702e
+    tagObject: e2028025fa9923fc41bf3e98bf1081e30217702e
+    directory: crates/credentials-module/tests/fixtures/connect-flow-v1.8
+    fixtures: connect-flow-v1.8
   secret-key-unusable-v1:
     repository: claustrum
     commit: b75087bbef89efecc6380264ea5169db1435089c
@@ -2393,9 +2399,9 @@ samplePins:
     fixtures: chat-fold-v6
   occipital-ffi-vectors:
     repository: occipital
-    tag: chat-list-queued-refusals-v1
-    commit: bbdb2302f2a5489bd273d55af45284ed759a26de
-    tagObject: bbdb2302f2a5489bd273d55af45284ed759a26de
+    tag: occipital-ffi-vectors-v37
+    commit: b24ee9f8866e3f367f03b4466696901a83d86624
+    tagObject: b24ee9f8866e3f367f03b4466696901a83d86624
     directory: crates/occipital-ffi/vectors/ffi
     fixtures: occipital-ffi-vectors
   text-references-v4.3:
@@ -3154,8 +3160,8 @@ packages:
     # AlfonsoTests/Fixtures/occipital-ffi-vectors, replayed by EngineVectorTests,
     # the recorded chats in AlfonsoTests/Fixtures/chat-list-draft-11,
     # and the sample calls in AlfonsoTests/Fixtures/call-view-v1.
-    # OccipitalCore source hash: 4f0c7127b3bd14fde6596b6ee56f9a1ecc78e3ec8582f62b5d5ada6b491bd42a
-    revision: bbdb2302f2a5489bd273d55af45284ed759a26de
+    # OccipitalCore source hash: f7cef8305606094a0c4ba58bb9d9fc22214b56f6069c9a4585b48c7fd415af9d
+    revision: b24ee9f8866e3f367f03b4466696901a83d86624
   AvatarKit:
     url: https://github.com/cortexkit/avatar.git
     # This AvatarKit revision keeps a fitted face level with its drawing.
@@ -3308,6 +3314,9 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         NSCameraUsageDescription: Alfonso uses the camera to scan pairing codes, take photos for messages and share video when you turn on the camera during a call.
+        # iOS shows a "Language" line for the app in its Settings, also on a
+        # phone that has only one language.
+        UIPrefersShowingLanguageSettings: true
         # Apple's export compliance answer: only encryption that is exempt from
         # its documentation. That holds while the app isn't sold in France:
         # there Apple asks for a French declaration, because the app brings

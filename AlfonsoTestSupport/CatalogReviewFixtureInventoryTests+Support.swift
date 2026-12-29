@@ -42,6 +42,7 @@ enum CatalogReviewFixtureInventory {
         case sharedPicks = "CatalogReviewWireTests/recordedSharedPicksReplayThroughThePhoneClient"
         case updateRemovals = "CatalogReviewWireTests/recordedRemovalUpdatesReplayThroughThePhoneClient"
         case serviceWords = "CatalogReviewWireTests/recordedWordsForNewAccessComeOnlyWhenTheyAreAccepted"
+        case changelogs = "CatalogReviewChangelogTests/theReviewStaysTheSameWithoutTheNotes"
     }
 
     struct Entry {
@@ -144,6 +145,10 @@ enum CatalogReviewFixtureInventory {
             "\($0)-get-without-accepts"
         }, owner: .sharedPicks),
         encoder("flow-growth-text.json", ["prepare-with-growth-text", "get-without-growth-text"], owner: .serviceWords),
+        encoder("review-changelog.json", [
+            "prepare-update-with-changelog", "get-without-changelog", "get-with-changelog", "prepare-update-without-changelog",
+            "prepare-install-with-changelog", "prepare-update-malformed-changelog-ignored", "prepare-update-legacy-body-ref-ignored",
+        ], owner: .changelogs),
         encoder("update-removed-and-github.json", ["phone-update-removes-package", "phone-update-removes-github-skill"], owner: .updateRemovals),
         reviewBodies("update-removed-and-github.json", .updateRemovals, ["phone-update-moves-github-skill"]),
         encoder("plugin-picks.json", [

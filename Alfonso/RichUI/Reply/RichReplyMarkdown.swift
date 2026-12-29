@@ -132,10 +132,10 @@ enum RichReplyMarkdown {
             if node["image"] != nil { return inner }
             return "[\(inner)](\(escapedHref(href)))"
         case "softbreak", "br":
-            // A soft break is a wrap opportunity, which the chat's own
-            // paragraph joining also writes as a space; a hard break keeps
-            // the line split the writer asked for.
-            return kind == "br" ? "\n" : " "
+            // Markdown lets an app write a single line break as a space. In a
+            // reply it's nearly always meant: numbers below each other, an
+            // address, a poem. So each break that was written stays one.
+            return "\n"
         case "Styled":
             guard let inner = inline(node["k"]?.array ?? [], components: &components, textForms: textForms, refusal: refusal) else { return nil }
             if textForms { return inner }

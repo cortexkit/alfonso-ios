@@ -15,6 +15,9 @@ struct CatalogSignIns: Equatable, Sendable {
         /// What the person should know before giving this key, in the
         /// computer's own words, such as what the vendor does with the data.
         var keyNote: String? = nil
+        /// Whether voice and media would use this key, and the computer waits
+        /// for the person before they may. The phone's save can't allow it.
+        var waitsForMediaChoice = false
     }
 
     enum KeyForm: Equatable, Sendable {
@@ -170,7 +173,7 @@ struct CatalogSignIns: Equatable, Sendable {
                                            keyPage: form == .apiKey ? Self.keyPage(item["key_url"]) : nil,
                                            keyNote: form == nil ? nil : (item["note"] as? String).flatMap {
                                                PushPayloadReader.displayText($0, limit: 500)
-                                           })
+                                           }, waitsForMediaChoice: form != nil && CatalogJSON.bool(item["media_choice"]) == true)
         }
         guard !request.addresses.isEmpty, let mcp = described["mcp"] as? [String: Any],
               mcp["mode"] as? String == "browser", Self.known(mcp) else { return }

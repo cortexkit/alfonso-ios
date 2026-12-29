@@ -145,7 +145,7 @@ import UIKit
             let data = try FedManagementClient.decodeReply(
                 body: JSONSerialization.data(withJSONObject: ["result": reply]), method: method)
             let decoded = try HeadModelWire.setModelReply(data)
-            #expect(decoded.agentID == "agent_11111111")
+            #expect(decoded.agentID == "agent_00000011")
             #expect(decoded.model == RunnerHeadModel(
                 provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
             #expect(decoded.changed == (name == "changed"))
@@ -210,7 +210,7 @@ import UIKit
             provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast")))
 
         client.setModel = .reply(try HeadModelWireTestsHelpers.setModelBody("changed"))
-        client.details = try HeadModelWireTestsHelpers.detailsBody("details-pending-model", tier: "standard")
+        client.details = try HeadModelWireTestsHelpers.detailsThatWait(tier: "standard")
         let before = client.detailsReads
         await model.choose(HeadModelPick(provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(client.detailsReads == before + 1, "read back after the change")
@@ -225,18 +225,19 @@ import UIKit
     /// The line shows when prefrontal reports the model the head actually runs
     /// and it differs from the one it is set to, whichever device picked it.
     @Test(arguments: [
-        ("details-pending-model", true),
+        (nil, 1, true),
         // Prefrontal's workspace guidance update waits; the model doesn't change.
-        ("details-pending-non-model", false),
-        // No applied model: an older prefrontal, or a change that names no model.
-        ("details-runner-head", false),
+        ("details-pending-non-model", 1, false),
+        // Since 0.1.6 a waiting model isn't among what waits: the chat says where the next one begins.
+        ("details-pending-model", 0, false),
+        ("details-runner-head", 0, false),
     ])
-    func theLineShowsOnlyForAModelThatWaits(_ name: String, shows: Bool) async throws {
+    func theLineShowsOnlyForAModelThatWaits(_ name: String?, waiting: Int, shows: Bool) async throws {
         let client = HeadModelFakeClient()
-        client.details = try HeadModelWireTestsHelpers.detailsBody(name)
+        client.details = try name.map { try HeadModelWireTestsHelpers.detailsBody($0) } ?? HeadModelWireTestsHelpers.detailsThatWait()
         let model = HeadModelWireTestsHelpers.model(client)
         await model.panelOpened()
-        #expect(model.details?.pendingPlanChanges == 1, "every sample has a change waiting")
+        #expect(model.details?.pendingPlanChanges == waiting)
         #expect(model.content.pendingChange == shows)
         let panel = CreaturePanelView()
         panel.configure(model.content)
@@ -245,7 +246,7 @@ import UIKit
     }
 
 @Test func theAppliedModelDecodesAsServed() throws {
-        let waiting = try RunnerHeadDetails.decode(HeadModelWireTestsHelpers.detailsBody("details-pending-model"))
+        let waiting = try RunnerHeadDetails.decode(HeadModelWireTestsHelpers.detailsThatWait())
         #expect(waiting.appliedRunnerHeadModel == RunnerHeadModel(
             provider: "anthropic", model: "claude-sonnet-4-6", variant: nil, serviceTier: "standard"))
         #expect(waiting.runnerHeadModel == RunnerHeadModel(
@@ -254,9 +255,9 @@ import UIKit
         let same = try RunnerHeadDetails.decode(HeadModelWireTestsHelpers.detailsBody("details-pending-non-model"))
         #expect(same.appliedRunnerHeadModel == same.runnerHeadModel)
         #expect(same.hasPendingChange && !same.modelChangeWaits)
-        let older = try RunnerHeadDetails.decode(HeadModelWireTestsHelpers.detailsBody("details-runner-head"))
-        #expect(older.appliedRunnerHeadModel == nil)
-        #expect(older.hasPendingChange && !older.modelChangeWaits)
+        let unnamed = try RunnerHeadDetails.decode(HeadModelWireTestsHelpers.detailsBody("details-runner-head", pending: 1))
+        #expect(unnamed.appliedRunnerHeadModel == nil)
+        #expect(unnamed.hasPendingChange && !unnamed.modelChangeWaits)
         // Any one difference is a change: level, speed, model or provider.
         let picked = try #require(waiting.runnerHeadModel)
         for applied in [

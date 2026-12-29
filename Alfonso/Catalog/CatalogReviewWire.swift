@@ -52,7 +52,7 @@ enum CatalogReviewRequest {
 
     /// Always all of them, also on a phone that can't sign: without `picks.grant` the computer refuses the whole review, although the
     /// plugin could be installed without ticks. A computer ignores names it doesn't know.
-    static let acceptedFeatures = ["picks.packages", "picks.grant", "flow.growth_text"]
+    static let acceptedFeatures = ["picks.packages", "picks.grant", "flow.growth_text", "package.changelog"]
 
     static let sourceChunkLength = 16_384
 

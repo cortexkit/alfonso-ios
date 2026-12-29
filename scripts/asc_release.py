@@ -343,9 +343,9 @@ def assigned(path, tester):
 
 
 def has_internal_access(source, build_id, tester):
-    # The group check is read-only and optional. A positive match must appear
-    # on the first pages for the same internal group, within a short budget.
-    deadline = time.monotonic() + 10
+    # The group check is read-only and optional, so it may not hold up the release for long. A check that ran out of
+    # time reads as "no access", and the assignment that then follows is refused by Apple for a tester of such a group.
+    deadline = time.monotonic() + 60
 
     def get(path):
         if time.monotonic() >= deadline:
@@ -375,8 +375,10 @@ def has_internal_access(source, build_id, tester):
         path = f'/v1/betaGroups/{group_id}'
         if not any(matches(row, 'betaTesters', tester) for row in get(path + '/betaTesters?limit=200')):
             continue
+        # Asks for this one build. The group's whole list has hundreds, and Apple takes many seconds for a page of it.
+        only = urlencode({'filter[app]': source['app'], 'filter[id]': build_id, 'filter[betaGroups]': group_id, 'limit': 2})
         if any(matches(row, 'builds', build_id) and agrees_with_linkage(row, 'app', 'apps', source['app'])
-               for row in get(path + '/builds?limit=200')):
+               for row in get('/v1/builds?' + only)):
             return True
     return False
 

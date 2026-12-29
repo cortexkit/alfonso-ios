@@ -17,8 +17,8 @@ struct CatalogReviewFixtureInventoryTests {
     @Test func bothFixtureFoldersMatchTheirPublishedSHA256SUMS() throws {
         try checkPublishedFolder(
             Inventory.reviewDirectory,
-            manifestDigest: "9d8a71b1141315895372e4936afb3d4237d9b00814ef7396aac3878965f42c0c",
-            listedCount: 62)
+            manifestDigest: "1302aefa2a3d29ea75f3c7554fb060bb922c87261057b56532685ee1e32fb619",
+            listedCount: 63)
         try checkPublishedFolder(
             Inventory.flowViewDirectory,
             manifestDigest: "ab177f403c1c39164cdc0acab1768a0fc44d8e90cb15637a0ee1b05f37a6915f",
@@ -29,7 +29,7 @@ struct CatalogReviewFixtureInventoryTests {
         let reviewFiles = try FileManager.default.contentsOfDirectory(
             at: Inventory.reviewDirectory, includingPropertiesForKeys: nil)
             .filter { $0.pathExtension == "json" }
-        try #require(reviewFiles.count == 61)
+        try #require(reviewFiles.count == 62)
 
         var recorded: Set<Inventory.CaseID> = []
         for file in reviewFiles {
@@ -41,7 +41,7 @@ struct CatalogReviewFixtureInventoryTests {
                 #expect(inserted, "Duplicate recording: \(id)")
             }
         }
-        try #require(recorded.count == 288)
+        try #require(recorded.count == 295)
         #expect(recorded.filter { $0.file == "in-use.json" }.count == 6)
 
         let assigned = Dictionary(grouping: Inventory.entries, by: \.id)
@@ -58,7 +58,7 @@ struct CatalogReviewFixtureInventoryTests {
             .requestBuilders: 90, .disallowedOperations: 15, .readRefusals: 5, .disallowedApplies: 6,
             .pairedApprovals: 24, .checkedPhone: 18, .pluginChoices: 16, .pluginAccess: 32, .relayedHires: 10, .keyProviderFrames: 6,
             .connectorChanges: 5, .googleSlackReviews: 22, .incompleteReviews: 5, .picksNote: 2, .picksNoteStandIns: 2, .preselectedPicks: 6,
-            .gitHubSkills: 4, .sharedPicks: 15, .updateRemovals: 3, .serviceWords: 2,
+            .gitHubSkills: 4, .sharedPicks: 15, .updateRemovals: 3, .serviceWords: 2, .changelogs: 7,
         ])
         let serverOnlyIDs = Set(Inventory.entries.filter { $0.classification == .serverOnly }.map(\.id))
         let expected = Self.expectedServerOnlyIDs

@@ -8,6 +8,7 @@
     "project": {
       "id": "project-plugin"
     },
+    "reports": [],
     "running": [],
     "runningCounts": {},
     "statusHistory": [],
@@ -20,7 +21,7 @@
   "request": {
     "method": "agent.details",
     "params": {
-      "agentId": "agent_22222222"
+      "agentId": "agent_00000022"
     }
   }
 }

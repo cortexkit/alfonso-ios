@@ -153,7 +153,7 @@ private struct RecordedComputer: ManagementClient {
             ($0.classification == .encoderReproducible || $0.classification == .desktopApplyParameters)
                 && $0.owner != .sharedPicks && $0.owner != .updateRemovals
         }
-        try #require(entries.filter { $0.classification == .encoderReproducible }.count == 155)
+        try #require(entries.filter { $0.classification == .encoderReproducible }.count == 162)
         try #require(entries.filter { $0.classification == .desktopApplyParameters }.count == 13)
         for (file, cases) in Dictionary(grouping: entries, by: \.id.file) {
             let recordings = try CatalogReviewWireTestsHelpers.cases(in: file)
@@ -461,7 +461,7 @@ extension CatalogReviewWireTests {
                 #expect(prepared.method == method)
                 #expect(prepared.params["change"] as? [String: [String: String]] == changes)
                 #expect(prepared.params["review"] as? String == "v2")
-                #expect(prepared.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text"])
+                #expect(prepared.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text", "package.changelog"])
                 #expect(Set(prepared.params.keys) == ["accepts", "change", "review"])
                 let binding = CatalogReview.DirectTarget(change: change, kind: review.subject.kind, installedVersion: "1.0.0")
                 let decision = try review.decision(for: binding, selections: [:], nowMilliseconds: 1)

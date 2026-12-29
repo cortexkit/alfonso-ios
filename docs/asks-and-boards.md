@@ -14,8 +14,11 @@ Notice IDs belong to their originating computer. The phone merges every
 paired computer's pages in memory and routes mutations back to that computer.
 The Notices count uses the fleet-wide unread count, summed once per computer,
 not the per-Fonso counts. The bell adds it to its existing approval/problem
-count and deliberately still excludes asks. All also counts its Account and
-computer rows, which have no tab of their own.
+count and deliberately still excludes asks. Each tab's number counts what stands
+below that tab and still waits for the person: open approvals, asks that aren't
+parked, unread notices. All also counts its Account and computer rows, which
+have no tab of their own. The card about the account's deletion stands above
+every tab and counts only in All. A tab without anything has no number.
 
 Notice watches are hints for paced list reads, with polling where a watch is
 not offered. An ambiguous mutation reply triggers a fresh read, not a resend;

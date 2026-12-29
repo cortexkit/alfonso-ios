@@ -359,7 +359,7 @@ private typealias Support = CatalogReviewOffer.Support
         let request = CatalogReviewRequest.prepare(fresh.target.change)
         #expect(request.method == "catalog.review_prepare")
         #expect(Set(request.params.keys) == ["accepts", "change", "review"])
-        #expect(request.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text"])
+        #expect(request.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text", "package.changelog"])
         #expect(request.params["change"] as? [String: [String: String]] == [
             "update": ["name": CatalogReviewOfferTestsHelpers.flow.name, "version": "2.0.0"],
         ])
@@ -494,7 +494,7 @@ private typealias Support = CatalogReviewOffer.Support
         let request = CatalogReviewRequest.prepare(offer.target.change)
         #expect(request.method == "catalog.review_prepare")
         #expect(Set(request.params.keys) == ["accepts", "change", "review"])
-        #expect(request.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text"])
+        #expect(request.params["accepts"] as? [String] == ["picks.packages", "picks.grant", "flow.growth_text", "package.changelog"])
         #expect(request.params["review"] as? String == "v2")
         #expect(request.params["change"] as? [String: [String: String]] == [
             "update": ["name": CatalogReviewOfferTestsHelpers.flow.name, "version": "1.0.1"],

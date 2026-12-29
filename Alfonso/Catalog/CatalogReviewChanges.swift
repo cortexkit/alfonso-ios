@@ -11,6 +11,83 @@ extension CatalogReview.ChangeRow.Kind {
 }
 
 extension CatalogReviewContent {
+    func changelog(_ review: CatalogReview, tab: FirstTab, offersComparison: Bool) -> [MenuBox] {
+        let subject = review.subject
+        let ordered = review.packages.filter { $0.package == subject.package } + review.packages.filter { $0.package != subject.package }
+        let notes = ordered.filter { $0.publisher != nil }.compactMap { row in row.changelog.map { (row, $0) } }
+        guard !notes.isEmpty else {
+            guard tab == .changes else { return [] }
+            let missing = String(localized: .Catalog.pkgNoReleaseNotes)
+            let compare = String(localized: .Catalog.pkgSeeDetailsToCompare)
+            return [layout.note(offersComparison ? "\(missing) \(compare)" : missing)]
+        }
+
+        let width = layout.inside
+        let title = switch tab {
+        case .changes: String(localized: .Catalog.pkgWhatsNew)
+        case .overview: String(localized: .Catalog.pkgNewIn(version: subject.package.version))
+        }
+        let identifiesPackages = notes.count > 1 || notes[0].0.package != subject.package
+        func writtenBy(_ row: CatalogReview.Package) -> String {
+            String(localized: .Catalog.pkgWrittenBy(publisher: publisherName(row)))
+        }
+        var rows = [changelogHeading(title, attribution: identifiesPackages ? nil : writtenBy(notes[0].0), width: width)]
+        for (row, notes) in notes {
+            let isSubject = row.package == subject.package
+            if identifiesPackages {
+                let name = isSubject ? CatalogPackageLabel.title(subject.title, for: row.package.name) : row.package.name
+                rows.append(changelogHeading(name, attribution: writtenBy(row), width: width))
+            }
+            let blocks = notes.entries.map { entry in
+                changelogBlock(entry, versionAlreadyShown: tab == .overview && isSubject && entry.version == subject.package.version,
+                               width: width)
+            }
+            rows.append(.column(blocks, gap: 8, width: width))
+            if notes.earlierMissing { rows.append(layout.note(String(localized: .Catalog.pkgEarlierChangesMissing), width: width)) }
+        }
+        return [MenuBox.column(rows, gap: 8, width: width).inset(x: layout.cardInset, top: 14, bottom: 14, width: layout.width)
+            .card(.init(radius: 16, fill: PaperPalette.card, border: .init(width: 0, color: .clear), shadow: nil))]
+    }
+
+    private func changelogHeading(_ title: String, attribution: String?, width: CGFloat) -> MenuBox {
+        let title = MenuBox.text(title, PaperText.font(.subheadline, category: layout.category, weight: .semibold),
+                                 PaperPalette.ink, width: width, header: true)
+        guard let attribution else { return title }
+        let byline = layout.note(attribution, width: width)
+        if layout.category.isAccessibilityCategory || title.size.width + 12 + byline.size.width > width {
+            return .column([title, byline], gap: 4, width: width)
+        }
+        return .positioned([(title, .zero), (byline, CGPoint(x: width - byline.size.width, y: 1))],
+                           width: width, height: max(title.size.height, byline.size.height + 1))
+    }
+
+    private func changelogBlock(_ entry: CatalogReview.Package.Changelog.Entry, versionAlreadyShown: Bool, width: CGFloat) -> MenuBox {
+        let inset: CGFloat = 12
+        let inner = max(1, width - inset)
+        var rows: [MenuBox] = []
+        if !versionAlreadyShown {
+            rows.append(plainText(entry.version, font: PaperText.font(.caption1, category: layout.category, weight: .semibold),
+                                  color: PaperPalette.inkSoft, width: inner, heading: true))
+        }
+        for line in entry.changes {
+            let font = PaperText.font(.subheadline, category: layout.category)
+            let bullet = MenuBox.dot(4, color: PaperPalette.inkSoft)
+            let textInset: CGFloat = 11
+            let text = plainText(line, font: font, color: PaperPalette.ink, width: max(1, inner - textInset))
+            rows.append(.positioned([(bullet, CGPoint(x: 0, y: max(0, (font.lineHeight - bullet.size.height) / 2))),
+                                     (text, CGPoint(x: textInset, y: 0))], width: inner, height: text.size.height))
+        }
+        let words = MenuBox.column(rows, gap: 4, width: inner)
+        let bar = MenuBox(size: CGSize(width: 2, height: words.size.height)) {
+            let view = UIView()
+            view.backgroundColor = PaperPalette.inkFaint
+            view.layer.cornerRadius = 1
+            view.accessibilityElementsHidden = true
+            return view
+        }
+        return .positioned([(bar, .zero), (words, CGPoint(x: inset, y: 0))], width: width, height: words.size.height)
+    }
+
     func changes(from previous: CatalogReview, to review: CatalogReview) -> [MenuBox] {
         var boxes = [warning(String(localized: .Catalog.pkgReviewReplaced))]
         var rows: [MenuBox] = []

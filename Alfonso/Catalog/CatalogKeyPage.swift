@@ -470,7 +470,7 @@ final class CatalogKeyPage: UIViewController, UIDocumentPickerDelegate {
         if display != .unavailable { rows.append(destination(content)) }
 
         if display == .editing, let fields, let computerName {
-            rows += fields.rows(layout, openKeyPage: { [weak self] page in
+            rows += fields.rows(layout, computerName: computerName, openKeyPage: { [weak self] page in
                 guard let self, self.actions == actions else { return }
                 openURL(page)
             }, choose: { [weak self] in

@@ -85,7 +85,7 @@ import UIKit
 
     @Test(arguments: [
         (HeadModelSamples.choicesFolder, HeadModelSamples.choicesSumsDigest, 11),
-        (HeadModelSamples.runnerHeadFolder, HeadModelSamples.runnerHeadSumsDigest, 16),
+        (HeadModelSamples.runnerHeadFolder, HeadModelSamples.runnerHeadSumsDigest, 22),
     ])
     func theHeldSamplesMatchTheirPublishedSums(folder: URL, digest: String, count: Int) throws {
         let sums = try Data(contentsOf: folder.appendingPathComponent("SHA256SUMS"))
@@ -145,10 +145,10 @@ import UIKit
             provider: "anthropic", model: "claude-opus-5-5", variant: "medium", serviceTier: "fast"))
         #expect(details.runnerModule == "thalamus-harness")
         #expect(details.runnerHarness == "opencode2")
-        #expect(details.pendingPlanChanges == 1)
-        #expect(details.pendingPlanChangesSince == 3)
         #expect(details.canSwitchModel)
-        #expect(details.hasPendingChange)
+        #expect(!details.hasPendingChange)
+        let waiting = try RunnerHeadDetails.decode(HeadModelSamples.detailsReply("details-pending-non-model"))
+        #expect(waiting.pendingPlanChanges == 1 && waiting.pendingPlanChangesSince == 3 && waiting.hasPendingChange)
         // The details page's own decoder still reads the same reply.
         #expect(try JSONDecoder().decode(AgentDetailsPage.self, from: data).project?.id == "project-runner")
         #expect(HeadModelPresentation.topRow(details, fallback: nil)

@@ -218,7 +218,8 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
         #expect(offline.pending?.deletionID == nextID)
     }
 
-@Test func bellReadsOnEntryToACardTabButNotOnClockTicks() async throws {
+    /// The card about the deletion stands above every tab, so each tab reads it when it's opened.
+    @Test func bellReadsOnEntryToATabButNotOnClockTicks() async throws {
         let read = try AccountDeletionVectors.sample("device-read-pending").http()
         let updated = EnrollFlowSamples.Case(name: "clock-final", method: read.method, path: read.path,
             authorization: nil, requestBody: nil, status: read.status, headers: read.headers,
@@ -229,7 +230,7 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
         let (client, host) = AccountDeletionVectors.client(gate: try AccountDeletionVectors.gate(), cases: [read, updated])
         let center = AccountDeletionCenter(calls: AccountDeletionCalls(transport: client, bearer: { "test-credential" }))
         let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "deletion-bell-\(UUID())")))
-        model.tab = .asks
+        model.tab = .notices
         let tick = AsyncStream<Void>.makeStream()
         defer { tick.continuation.finish() }
         var sleeps = 0
@@ -247,21 +248,38 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
             list.beginAppearanceTransition(false, animated: false)
             list.endAppearanceTransition()
         }
-        try await waitFor { sleeps == 1 }
-        #expect(EnrollFlowStub.sent(host).isEmpty)
-
-        model.tab = .approvals
-        try await waitFor { center.pending?.automaticHold == .coverageIncomplete }
+        try await waitFor { sleeps == 1 && center.pending?.automaticHold == .coverageIncomplete }
         #expect(EnrollFlowStub.sent(host).map(\.method) == ["GET"])
         now = now.addingTimeInterval(60)
         tick.continuation.yield()
         try await waitFor { sleeps == 2 }
         #expect(EnrollFlowStub.sent(host).map(\.method) == ["GET"])
 
-        model.tab = .all
+        model.tab = .asks
         try await waitFor { center.pending?.executeAfterMS == "1800176400000" }
         #expect(center.pending?.automaticHold == nil)
         #expect(EnrollFlowStub.sent(host).map(\.method) == ["GET", "GET"])
+    }
+
+    /// Only "All" counts the card about the deletion, every tab shows it, and a tab with nothing below it shows no number.
+    @Test func theDeletionCardStandsOnEveryTabAndCountsInAllOnly() async throws {
+        let read = try AccountDeletionVectors.sample("device-read-pending").http()
+        let (client, _) = AccountDeletionVectors.client(gate: try AccountDeletionVectors.gate(), cases: [read])
+        let center = AccountDeletionCenter(calls: AccountDeletionCalls(transport: client, bearer: { "test-credential" }))
+        await center.refresh()
+        let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "deletion-counts-\(UUID())")))
+        model.approvals = [.init(source: .consent(cardKey: "card"), question: "Allow using the key?", options: [],
+                                 isBlocking: false, isHardToUndo: false, raisedAtMs: nil)]
+        let list = AttentionListController(model: model, accountDeletion: center, open: { _ in }, openAgent: { _ in })
+        let host = try ConnectionsPageHost(list)
+        defer { host.close() }
+        func chips() -> [String] { host.descendants(list.view).compactMap { ($0 as? PaperChip)?.accessibilityLabel } }
+        for tab in AttentionTab.allCases {
+            model.tab = tab
+            list.refresh()
+            #expect(host.texts().contains("Your account will be deleted"), "\(tab)")
+            #expect(chips() == ["All 2", "Approvals 1", "Asks", "Notices"], "\(tab)")
+        }
     }
 
 @Test(arguments: ["enroll-deletion-pending", "pair-deletion-pending"])
