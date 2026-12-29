@@ -32,7 +32,8 @@ struct GrantPageRouteTests {
         try await AppearanceProbe.withWindow(in: windowScene(), make: { page }) { window, _ in
             try await readTestProgress("The shared page did not offer to sign the permission") { store.desk.showing.page?.signed?.yes != nil }
             // Approval buttons ignore taps until their terms have been visible long enough to read.
-            for _ in 0..<2 {
+            // A slow machine may still draw them after the second try. Once a yes is under way, the page isn't open anymore.
+            for _ in 0..<40 {
                 try await Task.sleep(for: .milliseconds(750))
                 guard case .open? = store.desk.showing.page?.state else { break }
                 guard let said = store.desk.showing.words?.signed?.yes else { break }

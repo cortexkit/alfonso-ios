@@ -289,6 +289,60 @@ struct ReviewReaderTests {
         }
     }
 
+    /// A Mermaid fence is drawn here as in a file without notes. A note on it is about the whole diagram, and a fence that can't be
+    /// drawn keeps its code. With `MOCK_RENDER_DIR` set, the page is saved as a picture.
+    @Test func aDiagramIsDrawnAndTakesANote() async throws {
+        let flow = """
+            flowchart LR
+              H["The person's harness"] --> E["The plugin, on its own"]
+              E --> T["The other harnesses"]
+              C["Another person's harness"] --> M["The server for its tools"]
+              T --> S["The service"]
+              M --> S
+            """
+        let file = ["# A plan", "```mermaid\n\(flow)\n```", "The words after it.", "```mermaid\nunsupportedDiagram\n  A --> B\n```"]
+            .joined(separator: "\n\n") + "\n"
+        let model = try model(ReviewTestClient([.data(Self.noReviews)]), file: file)
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let reader = ReviewReaderSurface(model: model, source: false)
+        try await AppearanceProbe.withWindow(in: scene, make: { reader }) { window, _ in
+            @MainActor func all<T: UIView>(_ type: T.Type) -> [T] { Self.descendants(reader.view).compactMap { $0 as? T } }
+            try await ReviewVectors.waitUntil {
+                window.layoutIfNeeded()
+                return reader.markdownLayoutComplete && model.phase == .ready && !all(ReviewCodeBlock.self).isEmpty
+            }
+            let drawing = try #require(all(ChatDiagramView.self).first)
+            #expect(all(ChatDiagramView.self).count == 1 && all(ReviewCodeBlock.self).count == 1)
+            #expect(drawing.diagram.source == flow)
+            let inside = reader.view.bounds.width - 2 * ReviewableMarkdownRows.margin
+            #expect(drawing.bounds.size == drawing.diagram.size(fitting: inside))
+            let after = try #require(all(ReviewableTextView.self).first { $0.text == "The words after it." })
+            let below = after.convert(after.bounds, to: reader.view).minY - drawing.convert(drawing.bounds, to: reader.view).maxY
+            #expect(abs(below - 10) < 1, "the words stand \(below) pt below the diagram")
+
+            let actions = drawing.pageActions()
+            #expect(actions.map(\.title) == ReviewNoteKind.written.map(\.title))
+            actions[0].performWithSender(nil, target: nil)
+            let composer = try #require(reader.presentedViewController as? ReviewNoteComposer)
+            try await ReviewVectors.waitUntil { composer.view.window != nil && composer.transitionCoordinator == nil }
+            composer.view.layoutIfNeeded()
+            try Self.enter("Where does the key come from?", in: composer)
+            let quoted = try #require(model.drafts.first?.anchor?.file?.exact)
+            #expect(quoted.hasPrefix("```mermaid") && quoted.contains("The other harnesses"))
+            reader.refresh()
+            composer.dismiss(animated: false)
+            try await ReviewVectors.waitUntil { window.layoutIfNeeded(); return !all(ReviewNoteDot.self).isEmpty }
+            let dot = try #require(all(ReviewNoteDot.self).first), drawn = try #require(all(ChatDiagramView.self).first)
+            let top = drawn.convert(drawn.bounds, to: reader.view).minY
+            #expect(abs(dot.convert(dot.bounds, to: reader.view).minY - top) < 20)
+            if let folder = try TestRenders.folder("review-diagram") {
+                try #require(UIGraphicsImageRenderer(bounds: window.bounds).image { _ in
+                    window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
+                }.pngData()).write(to: folder.appendingPathComponent("diagram.png"))
+            }
+        }
+    }
+
     /// A tap on a note in the list opens it, also when the list takes long to
     /// close, as it does on a busy phone.
     @Test func aNoteInTheListOpensHoweverLongTheListTakesToClose() async throws {

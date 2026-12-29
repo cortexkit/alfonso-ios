@@ -37,7 +37,7 @@ final class ReviewReaderSurface: UIViewController, UIScrollViewDelegate {
     let model: ReviewReaderModel
     private let source: Bool
     private let clock: ReviewMinuteClock
-    private lazy var markdown = ReviewMarkdownGeometry(blocks: model.blocks) { [weak self] item, width, height, category in
+    private lazy var markdown = ReviewMarkdownGeometry(blocks: model.blocks, text: model.file) { [weak self] item, width, height, category in
         guard let self else { return UIView() }
         return ReviewableMarkdownRows(model: model, marks: marks, note: { [weak self] in self?.write($0, $1) },
                                       openMark: { [weak self] in self?.open($0) })

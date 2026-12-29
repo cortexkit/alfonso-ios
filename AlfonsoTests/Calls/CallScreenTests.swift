@@ -249,7 +249,8 @@ struct CallScreenTests {
             stage?.stop()
         }
         let face = try picture(in: screen)
-        try #require(await ChatScreenSupport.eventually(seconds: 15) { face.isHidden })
+        // GitHub's machines have no graphics processor and can take longer than 15 seconds for a picture of the robot.
+        try #require(await ChatScreenSupport.eventually(seconds: 60) { face.isHidden })
         let robot = try #require(stage)
         #expect(robot.policy == .running(fps: 60, limits: []))
 
@@ -263,20 +264,20 @@ struct CallScreenTests {
         await withCheckedContinuation { continuation in
             cover.dismiss(animated: false) { continuation.resume() }
         }
-        try #require(await ChatScreenSupport.eventually(seconds: 15) { face.isHidden })
+        try #require(await ChatScreenSupport.eventually(seconds: 60) { face.isHidden })
 
         NotificationCenter.default.post(name: UIScene.didEnterBackgroundNotification, object: scene)
         #expect(robot.policy == .paused(heat: false))
         #expect(!face.isHidden && screen.state.phase == .live)
         NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
-        try #require(await ChatScreenSupport.eventually(seconds: 15) { face.isHidden })
+        try #require(await ChatScreenSupport.eventually(seconds: 60) { face.isHidden })
         for _ in 0..<4 {
             screen.applyRemoteSpeakingLevel(0.25)
             try await Task.sleep(for: .milliseconds(100))
         }
         #expect(!settled)
         screen.state.phase = .ended
-        #expect(await ChatScreenSupport.eventually(seconds: 15) { settled })
+        #expect(await ChatScreenSupport.eventually(seconds: 60) { settled })
     }
 
     private func robotAvatar(genome: String? = nil, version: Int? = nil) -> ResolvedAgentAvatar {

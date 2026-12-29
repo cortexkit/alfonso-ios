@@ -514,13 +514,14 @@ struct AskSendProgressTests {
     }
 
     /// The long limit is for GitHub's small machines. Nothing waits for it that may stay false.
-    private static func waitForLayout(_ message: String, _ ready: () throws -> Bool) async throws {
+    /// `state` says after the limit what the page looked like, for a failure that only happens there.
+    private static func waitForLayout(_ message: String, state: () -> String = { "" }, _ ready: () throws -> Bool) async throws {
         let deadline = ContinuousClock.now + .seconds(30)
         while ContinuousClock.now < deadline {
             if try ready() { return }
             await nextLayoutFrame()
         }
-        try #require(Bool(false), Comment(rawValue: message))
+        try #require(Bool(false), Comment(rawValue: "\(message) \(state())"))
     }
 
     private static func nextLayoutFrame() async {
@@ -660,7 +661,11 @@ struct AskSendProgressTests {
 
         func waitForThread(_ count: Int) async throws {
             var previous: Geometry?
-            try await AskSendProgressTests.waitForLayout("the \(count)-turn thread did not finish laying out") {
+            try await AskSendProgressTests.waitForLayout("the \(count)-turn thread did not finish laying out:", state: {
+                let thread = page.clarificationThreadView
+                return "\(thread?.input.entries.count ?? -1) entries, \(thread?.preparedRowCount ?? -1) prepared, scrolling \(page.scroll.isScrollAnimating), "
+                    + "animations \(page.scroll.layer.animationKeys() ?? []), \(previous.map { "\($0)" } ?? "no geometry")"
+            }) {
                 let current = try geometry()
                 defer { previous = current }
                 return page.clarificationThreadView?.input.entries.count == count

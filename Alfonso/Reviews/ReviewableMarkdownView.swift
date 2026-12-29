@@ -9,6 +9,7 @@ struct ReviewableMarkdownRows {
     let openMark: (ReviewMark) -> Void
 
     nonisolated static let margin: CGFloat = 20
+    nonisolated static func inside(_ width: CGFloat) -> CGFloat { max(1, width - 2 * margin) }
 
     func draw(_ item: ReviewMarkdownItem, width: CGFloat, height: CGFloat, category: UIContentSizeCategory) -> UIView {
         let block = item.block
@@ -23,9 +24,9 @@ struct ReviewableMarkdownRows {
                 body = text(block.texts[0], style: .body, block: block, marks: local, measuredHeight: height)
             case let .heading(level, _) where block.texts.count == 1:
                 body = text(block.texts[0], style: .heading(level), block: block, marks: local, measuredHeight: height)
-            default: body = fallback(block)
+            default: body = item.diagram.map { diagram($0, block: block) } ?? fallback(block)
             }
-            row = dots(local.filter { $0.byteRange.map { block.span.byteRange.contains($0.lowerBound) } ?? false }, on: body, in: block)
+            row = dots(local.filter { $0.byteRange.map { block.span.byteRange.contains($0.lowerBound) } ?? false }, on: body, in: block, isDrawn: item.diagram != nil)
         }
         return row.make(width, category)
     }
@@ -84,6 +85,26 @@ struct ReviewableMarkdownRows {
         }
     }
 
+    /// A note on a diagram is about the whole of it.
+    private func diagram(_ diagram: ChatDiagram, block: MarkdownSourcedBlock) -> ReviewRow {
+        ReviewRow { width, _ in
+            diagram.size(fitting: width).height
+        } make: { width, _ in
+            let size = diagram.size(fitting: width)
+            let parent = UIView(), drawing = ChatDiagramView(diagram)
+            drawing.frame = CGRect(origin: CGPoint(x: (width - size.width) / 2, y: 0), size: size)
+            drawing.pageActions = { [model, note] in
+                guard model.canWrite else { return [] }
+                return ReviewNoteKind.actions { kind in
+                    guard model.canWrite, let passage = try? MarkdownAnchor.make(file: model.file, block: block) else { return }
+                    note(kind, passage)
+                }
+            }
+            parent.addSubview(drawing)
+            return parent
+        }
+    }
+
     private func fallback(_ block: MarkdownSourcedBlock) -> ReviewRow {
         let file = model.file
         let canWrite = { model.canWrite }
@@ -118,10 +139,11 @@ struct ReviewableMarkdownRows {
     }
 
     /// How far down `content` the middle of the line is on which `mark`'s
-    /// passage begins. A passage in a table or a quote, which have no
-    /// selectable lines, counts as beginning on the first.
-    private func firstLine(of mark: ReviewMark, in content: UIView, block: MarkdownSourcedBlock, category: UIContentSizeCategory) -> CGFloat {
-        guard let passage = mark.byteRange else { return ReviewNoteMargin.top }
+    /// passage begins. A passage in a table, a quote or a diagram, which have
+    /// no selectable lines, counts as beginning on the first.
+    private func firstLine(of mark: ReviewMark, in content: UIView, block: MarkdownSourcedBlock, isDrawn: Bool,
+                           category: UIContentSizeCategory) -> CGFloat {
+        guard !isDrawn, let passage = mark.byteRange else { return ReviewNoteMargin.top }
         if case .code = block.block {
             // The line that opens the fence isn't drawn.
             let start = block.span.byteRange.lowerBound
@@ -141,7 +163,7 @@ struct ReviewableMarkdownRows {
         return view.subviews.flatMap(texts)
     }
 
-    private func dots(_ marks: [ReviewMark], on row: ReviewRow, in block: MarkdownSourcedBlock) -> ReviewRow {
+    private func dots(_ marks: [ReviewMark], on row: ReviewRow, in block: MarkdownSourcedBlock, isDrawn: Bool = false) -> ReviewRow {
         let open = openMark
         return ReviewRow(measure: row.measure) { width, category in
             let parent = ReviewNoteMargin()
@@ -149,7 +171,7 @@ struct ReviewableMarkdownRows {
             if content.frame == .zero { content.frame.size = CGSize(width: width - 2 * Self.margin, height: row.measure(width - 2 * Self.margin, category)) }
             content.frame.origin.x += Self.margin
             parent.addSubview(content)
-            let lines = marks.map { firstLine(of: $0, in: content, block: block, category: category) }
+            let lines = marks.map { firstLine(of: $0, in: content, block: block, isDrawn: isDrawn, category: category) }
             var order: [UIView] = []
             for (mark, y) in zip(marks, ReviewNoteMargin.places(beside: lines)) {
                 let dot = ReviewNoteDot(mark: mark, size: ReviewNoteMargin.side) { open(mark) }
@@ -234,6 +256,11 @@ private extension ReviewRow {
 extension ReviewNoteKind {
     /// The kinds a reader writes. Findings are written by agents.
     static let written: [ReviewNoteKind] = [.comment, .question, .change]
+
+    /// A menu's entries for writing a note of each kind.
+    @MainActor static func actions(_ write: @escaping (ReviewNoteKind) -> Void) -> [UIAction] {
+        written.map { kind in UIAction(title: kind.title, image: UIImage(systemName: kind.symbol)) { _ in write(kind) } }
+    }
 
     var symbol: String {
         switch self {
@@ -333,11 +360,9 @@ private final class ReviewBlockMenuView: UIView, UIContextMenuInteractionDelegat
                                 configurationForMenuAtLocation location: CGPoint) -> UIContextMenuConfiguration? {
         guard writable() else { return nil }
         return UIContextMenuConfiguration(actionProvider: { [weak self] _ in
-            UIMenu(children: ReviewNoteKind.written.map { kind in
-                UIAction(title: kind.title, image: UIImage(systemName: kind.symbol)) { _ in
-                    guard let self, self.writable(), let passage = self.anchor() else { return }
-                    self.note(kind, passage)
-                }
+            UIMenu(children: ReviewNoteKind.actions { kind in
+                guard let self, self.writable(), let passage = self.anchor() else { return }
+                self.note(kind, passage)
             })
         })
     }

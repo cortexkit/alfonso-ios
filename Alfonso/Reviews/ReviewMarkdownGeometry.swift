@@ -4,9 +4,14 @@ import UIKit
 struct ReviewMarkdownItem: Sendable {
     let block: MarkdownSourcedBlock
     let run: Range<Int>?
+    /// A Mermaid fence as it's drawn. Without one, the fence shows its code.
+    var diagram: ChatDiagram? = nil
 
-    static func items(_ blocks: [MarkdownSourcedBlock]) -> [Self] {
-        blocks.flatMap { block in
+    /// `diagrams` has a slot for each fenced block, in order.
+    static func items(_ blocks: [MarkdownSourcedBlock], diagrams: AskProseDiagrams? = nil) -> [Self] {
+        var fences = (diagrams?.fences ?? [])[...]
+        return blocks.flatMap { block in
+            if case .code = block.block { return [Self(block: block, run: nil, diagram: fences.popFirst() ?? nil)] }
             guard let list = block.block.list, block.texts.count == list.items.count,
                   block.itemSpans.count == list.items.count else { return [Self(block: block, run: nil)] }
             return list.tightRuns.map { Self(block: block, run: $0) }
@@ -14,7 +19,8 @@ struct ReviewMarkdownItem: Sendable {
     }
 
     func height(width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
-        let inside = max(1, width - 2 * ReviewableMarkdownRows.margin)
+        let inside = ReviewableMarkdownRows.inside(width)
+        if let diagram { return diagram.size(fitting: inside).height }
         if let run, let list = block.block.list {
             let indent = ReviewableMarkdownRows.markerWidth(run.map { list.marker(at: $0) }) + 6
             return run.reduce(CGFloat.zero) { height, index in
@@ -45,7 +51,12 @@ final class ReviewMarkdownGeometry {
     }
 
     let list = ChatSideList()
-    private let items: [ReviewMarkdownItem]
+    private let blocks: [MarkdownSourcedBlock]
+    /// The text that `blocks` were read from.
+    private let text: String
+    private var items: [ReviewMarkdownItem]
+    /// The width that the diagrams in `items` were laid out for.
+    private var diagramWidth: CGFloat?
     private let draw: (ReviewMarkdownItem, CGFloat, CGFloat, UIContentSizeCategory) -> UIView
     private var layout: Layout?
     private var chrome: [ChatSideRow] = []
@@ -56,7 +67,9 @@ final class ReviewMarkdownGeometry {
     private(set) var firstRowsMeasured = 0
     private static let trailing = ChatSideRow(id: "review-end", height: 8, makeView: nil)
 
-    init(blocks: [MarkdownSourcedBlock], draw: @escaping (ReviewMarkdownItem, CGFloat, CGFloat, UIContentSizeCategory) -> UIView) {
+    init(blocks: [MarkdownSourcedBlock], text: String, draw: @escaping (ReviewMarkdownItem, CGFloat, CGFloat, UIContentSizeCategory) -> UIView) {
+        self.blocks = blocks
+        self.text = text
         items = ReviewMarkdownItem.items(blocks)
         self.draw = draw
         list.gap = 10
@@ -78,6 +91,19 @@ final class ReviewMarkdownGeometry {
         layout = new
         worker?.cancel()
         generation += 1
+        let token = generation, inside = ReviewableMarkdownRows.inside(new.width)
+        guard ChatDiagrams.mayContainDiagram(text), diagramWidth != inside else { return measure(new) }
+        // The diagrams come first, so that no row changes its height when they're ready. Until then the page stays as it was.
+        worker = Task { [weak self, text, blocks] in
+            let diagrams = await AskProseDiagrams.prepare(text, width: inside, blocks: blocks.map(\.block))
+            guard !Task.isCancelled, let self, generation == token else { return }
+            items = ReviewMarkdownItem.items(blocks, diagrams: diagrams)
+            diagramWidth = inside
+            measure(new)
+        }
+    }
+
+    private func measure(_ new: Layout) {
         let token = generation
         let budget = list.bounds.height + 80
         var extent = chrome.reduce(CGFloat.zero) { $0 + $1.height + list.gap }

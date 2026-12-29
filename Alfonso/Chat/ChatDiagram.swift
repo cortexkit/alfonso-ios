@@ -110,6 +110,8 @@ final class ChatDiagramView: UIControl {
     let diagram: ChatDiagram
     private let imageID = UUID()
     var copyDestination = TextCopyDestination()
+    /// What the page offers in the diagram's menu, above copying its code.
+    var pageActions: () -> [UIAction] = { [] }
 
     init(_ diagram: ChatDiagram) {
         self.diagram = diagram
@@ -216,7 +218,7 @@ final class ChatDiagramView: UIControl {
             let copy = UIAction(title: String(localized: .Chat.diagramCopyMenu), image: UIImage(systemName: "doc.on.doc")) { [weak self] _ in
                 _ = self?.copySource()
             }
-            return UIMenu(children: [copy])
+            return UIMenu(children: (self?.pageActions() ?? []) + [copy])
         }
     }
 }
