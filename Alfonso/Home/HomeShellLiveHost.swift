@@ -500,6 +500,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private(set) var unreachableComputers: Set<Int> = [] {
         didSet { if unreachableComputers != oldValue { checkCreatureMoods() } }
     }
+    /// Computers of which nothing is known yet, neither that they answer nor that they don't (`AgentFleetStore.unheard`).
+    private var unheardComputers: Set<Int> = []
     /// The computers that answer but haven't confirmed this app, so their agent
     /// list isn't offered (`AgentFleetStore.unconfirmed`). Never one of
     /// `unreachableComputers`.
@@ -644,6 +646,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 for await _ in await fed.reachabilityChanges() {
                     guard !Task.isCancelled, let self else { return }
                     if self.unreachableComputers != self.loader.unreachable
+                        || self.unheardComputers != self.loader.unheard
                         || self.unconfirmedComputers != self.loader.unconfirmed
                         || self.unpairedComputers != self.readUnpaired()
                         || self.computerAbsences != self.readAbsences() {
@@ -1203,6 +1206,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     private func takeReach() {
         unreachableComputers = loader.unreachable
+        unheardComputers = loader.unheard
         unconfirmedComputers = loader.unconfirmed
         unpairedComputers = readUnpaired()
         computerAbsences = readAbsences()
@@ -2505,8 +2509,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// page whether its computer answers.
     private func updateProblems() {
         updateChatApprovals()
+        // Read here as well, because the rows kept from the last launch come before the first poll.
+        unheardComputers = loader.unheard
         let current = now()
-        for index in computers.indices where !unreachableComputers.contains(index) {
+        for index in computers.indices where !unreachableComputers.contains(index) && !unheardComputers.contains(index) {
             lastAnswered[index] = current
         }
         updateProblemLabels(now: current)
@@ -2560,8 +2566,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func computerStatuses(polled: Bool) -> [ComputerStatus] {
         ComputerStatus.statuses(
             computers: computers.indices.map { (computers[$0].computerID, Self.computerName($0, names: computerNames) ?? "") },
-            polled: polled, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers, unpaired: unpairedComputers,
-            lastAnswered: lastAnswered, holders: holders, absences: computerAbsences,
+            polled: polled, unheard: unheardComputers, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers,
+            unpaired: unpairedComputers, lastAnswered: lastAnswered, holders: holders, absences: computerAbsences,
             displayNames: pairedDisplayNames)
     }
 

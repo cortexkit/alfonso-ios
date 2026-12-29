@@ -390,7 +390,19 @@ struct FlowManagedBy: Decodable, Equatable, Sendable {
 }
 
 struct FlowTemplates: Decodable, Equatable, Sendable {
+    /// The ones that this app can read. Another one costs only itself.
     let templates: [FlowTemplate]
+
+    init(from decoder: any Decoder) throws {
+        struct Row: Decodable {
+            let template: FlowTemplate?
+            init(from decoder: any Decoder) { template = try? FlowTemplate(from: decoder) }
+        }
+        let rows = try decoder.container(keyedBy: CodingKeys.self).decode([Row].self, forKey: .templates)
+        templates = rows.compactMap(\.template)
+    }
+
+    private enum CodingKeys: String, CodingKey { case templates }
 }
 
 struct FlowTemplate: Decodable, Equatable, Sendable, Identifiable {
@@ -402,20 +414,11 @@ struct FlowTemplate: Decodable, Equatable, Sendable, Identifiable {
         private enum CodingKeys: String, CodingKey { case agents, personas, personaTitles = "persona_titles" }
     }
 
+    /// What it asks for. Which values it takes isn't read here: the page only names it, and each kind of value writes its limits
+    /// in its own way.
     struct Parameter: Decodable, Equatable, Sendable {
         let name: String
         let title: String?
-        let type: String
-        let required: Bool?
-        let values: [String]?
-        let labels: [String: String]?
-        let min: Int64?
-        let max: Int64?
-        let maxAhead: String?
-
-        private enum CodingKeys: String, CodingKey {
-            case name, title, type, required, values, labels, min, max, maxAhead = "max_ahead"
-        }
     }
 
     let name: String

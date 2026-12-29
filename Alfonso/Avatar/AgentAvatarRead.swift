@@ -237,6 +237,8 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
     private(set) var holders: [String: Int] = [:]
     /// Failed or long-pending list reads, as indexes into `clients`.
     var unreachable: Set<Int> { fleet.unreachable }
+    /// Computers that haven't answered yet (`AgentFleetStore.unheard`).
+    var unheard: Set<Int> { fleet.unheard }
     /// Computers that answer but haven't confirmed this app (`AgentFleetStore.unconfirmed`).
     var unconfirmed: Set<Int> { fleet.unconfirmed }
 

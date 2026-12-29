@@ -167,25 +167,39 @@ class Results(unittest.TestCase):
                 results.app_counts(broken)
 
 
+# Where a simulator keeps the app under test, by which the wrapper finds it.
+APP = "Devices/SIMULATOR/data/Containers/Bundle/Application/1/Alfonso.app/Alfonso"
+
+
 @unittest.skipUnless(sys.platform == "darwin", "it wraps Xcode, and reads times as macOS does")
 class BuildWrapper(unittest.TestCase):
     """scripts/bin/xcodebuild with a stand-in for Xcode that prints what several bundles print."""
 
-    def run_wrapper(self, output, *filters, bundles=None):
+    def run_wrapper(self, output, *filters, bundles=None, stuck_on=None):
         with tempfile.TemporaryDirectory() as folder:
-            xcode = Path(folder) / "xcode"
-            xcode.write_text("#!/bin/bash\ncat <<'END'\n" + output + "\nEND\n")
+            xcode, app = Path(folder) / "xcode", Path(folder) / APP
+            app.parent.mkdir(parents=True)
+            app.write_text("while :; do sleep 1; done\n")
+            wait = ""
+            if stuck_on:
+                output, rest = output.split(stuck_on)
+                # The app's own log goes on while its test is stuck, and only the end of the app lets Xcode go on.
+                wait = f"/bin/bash '{app}' & while kill -0 $! 2>/dev/null; do echo 'still waiting'; sleep 1; done\n"
+                wait += f"cat <<'END'\n{rest}\nEND\n"
+            xcode.write_text("#!/bin/bash\ncat <<'END'\n" + output + "\nEND\n" + wait)
             xcode.chmod(0o755)
             script = (HERE / "bin/xcodebuild").read_text()
             self.assertIn("/usr/bin/xcodebuild", script)
-            wrapper = Path(folder) / "wrapper"
+            wrapper = Path(folder) / "bin/wrapper"
+            wrapper.parent.mkdir()
             wrapper.write_text(script.replace("/usr/bin/xcodebuild", str(xcode)))
-            env = dict(os.environ, ALFONSO_BUILD_SLOT_ROOT=folder)
+            (Path(folder) / "lib").symlink_to(HERE / "lib")
+            env = dict(os.environ, ALFONSO_BUILD_SLOT_ROOT=folder, ALFONSO_TEST_QUIET_SECONDS="2")
             env.pop("ALFONSO_TEST_BUNDLES", None)
             if bundles:
                 env["ALFONSO_TEST_BUNDLES"] = str(bundles)
-            return subprocess.run(["/bin/bash", str(wrapper), "test", *filters], cwd=HERE.parent, env=env, text=True,
-                                  capture_output=True, timeout=60)
+            return subprocess.run(["/bin/bash", str(wrapper), "test", *filters], cwd=folder if stuck_on else HERE.parent, env=env,
+                                  text=True, capture_output=True, timeout=60)
 
     def test_a_run_ends_with_its_last_bundle(self):
         one, two = "-only-testing:AlfonsoHomeATests/AskSendProgressTests", "-only-testing:AlfonsoRoomsTests/OtherTests"
@@ -195,6 +209,14 @@ class BuildWrapper(unittest.TestCase):
         for run in (self.run_wrapper(both, one, two), self.run_wrapper(both, bundles=2)):
             self.assertNotEqual(run.returncode, 0)
             self.assertIn("only 1 of 2 test bundles", run.stderr)
+
+    def test_a_stuck_test_fails_and_the_next_ones_still_run(self):
+        run = self.run_wrapper("◇ Test run started.\n◇ Test slow() started.\nSTUCK◇ Test next() started.\n✔ Test next() passed.\n"
+                               "✔ Test run with 1 test in 1 suite passed after 1 seconds.",
+                               "-destination", "platform=iOS Simulator,id=SIMULATOR", stuck_on="STUCK")
+        self.assertIn("The last test to start: ◇ Test slow() started.", run.stderr)
+        self.assertIn("✔ Test next() passed.", run.stdout)
+        self.assertNotEqual(run.returncode, 0)
 
 
 class ShellIntegration(unittest.TestCase):

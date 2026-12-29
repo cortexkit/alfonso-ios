@@ -38,14 +38,15 @@ struct ComputerStatus: Equatable, Identifiable {
     /// and names. `unpaired` holds the indexes of those that have ended the
     /// pairing, which is known without a poll. Until a poll has finished
     /// (`polled` false), each other one is still being checked. After one,
-    /// `unreachable` holds the indexes of the
+    /// `unheard` holds the indexes of those that are being checked still,
+    /// `unreachable` those of the
     /// computers the latest poll couldn't read, `unconfirmed` those that
     /// answer but offer this phone nothing, and `lastAnswered` maps an index
     /// to when that computer last answered. `holders` maps each
     /// agent to the index of the computer running it, and `absences` say why
     /// an unreachable one is, where the phone knows more than that.
     static func statuses(
-        computers: [(key: String?, name: String)], polled: Bool, unreachable: Set<Int>,
+        computers: [(key: String?, name: String)], polled: Bool, unheard: Set<Int> = [], unreachable: Set<Int>,
         unconfirmed: Set<Int> = [], unpaired: Set<Int> = [], lastAnswered: [Int: Date], holders: [String: Int], absences: [Int: ComputerAbsence] = [:],
         displayNames: ComputerDisplayNames? = nil
     ) -> [ComputerStatus] {
@@ -58,7 +59,7 @@ struct ComputerStatus: Equatable, Identifiable {
                 ?? computer.name.trimmingCharacters(in: .whitespacesAndNewlines)
             let state: State = if unpaired.contains(index) {
                 .unpaired
-            } else if !polled {
+            } else if !polled || unheard.contains(index) {
                 .checking
             } else if unreachable.contains(index) {
                 .notAnswering(lastAnswered: lastAnswered[index], absence: absences[index] ?? .silent)

@@ -87,6 +87,9 @@ final class ComputerReadBatch<Value> {
         }
     }
 
+    /// When the read began that a computer has answered last.
+    func lastAnswer(of computer: Int) -> Date? { answeredReadStarted[computer] }
+
     var notAnswered: Set<Int> {
         Set((0..<count).filter { states[$0] != .answered })
     }

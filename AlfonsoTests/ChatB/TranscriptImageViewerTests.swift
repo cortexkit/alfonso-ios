@@ -235,15 +235,7 @@ struct TranscriptImageViewerTests {
         viewer.view.layoutIfNeeded()
         let thumbnailCeiling = viewer.scrollView.maximumZoomScale
 
-        // Real sleeps rather than bare yields: the delivery crosses a client
-        // actor, an AsyncStream, and a MainActor install, and a yield-only loop
-        // can exhaust before the chain is ever scheduled in an otherwise idle
-        // focused test run.
-        for _ in 0..<100 {
-            let callCount = await client.fullCallCount
-            if callCount == 1 { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the full image wasn't asked for") { await client.fullCallCount == 1 }
         let calls = await client.fullCalls
         let call = try #require(calls.first)
         #expect(calls.count == 1)
@@ -257,9 +249,7 @@ struct TranscriptImageViewerTests {
         // and a risen ceiling is unobservable, which is the property under test.
         await client.resolveAvailable(
             bytes: fullBytes, mime: "image/png", width: 6_400, height: 3_600)
-        for _ in 0..<100 where viewer.scrollView.maximumZoomScale == thumbnailCeiling {
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the full image didn't arrive") { viewer.scrollView.maximumZoomScale != thumbnailCeiling }
         let expectedCeiling = TranscriptImageViewerViewController.maximumZoomScale(
             sourcePixelSize: CGSize(width: 6_400, height: 3_600),
             viewportSize: viewer.scrollView.bounds.size,
@@ -292,21 +282,15 @@ struct TranscriptImageViewerTests {
         viewer.view.layoutIfNeeded()
         let thumbnailCeiling = viewer.scrollView.maximumZoomScale
 
-        // Real sleeps rather than bare yields: the delivery crosses a client
-        // actor, an AsyncStream, and a MainActor install, and a yield-only loop
-        // can exhaust before the chain is ever scheduled in an otherwise idle
-        // focused test run.
-        for _ in 0..<100 {
-            let callCount = await client.fullCallCount
-            if callCount == 1 { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the full image wasn't asked for") { await client.fullCallCount == 1 }
         await client.resolveUnavailable(reason: "gone", detail: "original removed")
-        for _ in 0..<10 { await Task.yield() }
+        // Until the refusal is noted, opening the image again would ask once more, and here that read never ends.
+        try await readTestProgress("the refusal wasn't noted") {
+            controller.fullImageRefusals == [.mediaDigest("att_refused")]
+        }
         let reopenedSource = controller.imageSourceForViewer(source)
         for await _ in reopenedSource.subsequentDeliveries() {}
 
-        #expect(reopenedSource is TranscriptAttachmentFullImageSource == false)
         #expect(viewer.scrollView.maximumZoomScale == thumbnailCeiling)
         #expect(viewer.imageView.image?.cgImage?.width == 160)
         #expect(viewer.imageView.image?.cgImage?.height == 90)
@@ -356,11 +340,7 @@ struct TranscriptImageViewerTests {
         viewer.loadViewIfNeeded()
         viewer.view.frame = CGRect(x: 0, y: 0, width: 400, height: 800)
         viewer.view.layoutIfNeeded()
-        for _ in 0..<100 {
-            let callCount = await client.fullCallCount
-            if callCount == 1 { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the full image wasn't asked for") { await client.fullCallCount == 1 }
 
         // The landed photo now asks the host for the original.
         #expect(await client.fullCallCount == 1)
@@ -410,22 +390,10 @@ struct TranscriptImageViewerTests {
             sourceView: { nil })
         let viewer = try #require(controller.presentImageViewer(selection))
         viewer.loadViewIfNeeded()
-        // Real sleeps rather than bare yields: the delivery crosses a client
-        // actor, an AsyncStream, and a MainActor install, and a yield-only loop
-        // can exhaust before the chain is ever scheduled in an otherwise idle
-        // focused test run.
-        for _ in 0..<100 {
-            let callCount = await client.fullCallCount
-            if callCount == 1 { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the full image wasn't asked for") { await client.fullCallCount == 1 }
 
         viewer.dismissViewer()
-        for _ in 0..<100 {
-            let cancellationCount = await client.cancellationCount
-            if cancellationCount == 1 { break }
-            try await Task.sleep(for: .milliseconds(10))
-        }
+        try await readTestProgress("the read wasn't cancelled") { await client.cancellationCount == 1 }
 
         #expect(await client.fullCallCount == 1)
         #expect(await client.cancellationCount == 1)

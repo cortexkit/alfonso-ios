@@ -16,6 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib/check-tests.sh
 . scripts/lib/prepare-simulator.sh
+. scripts/lib/stuck-test.sh
 
 DATA="$PWD/DerivedData/suite"
 LOGS="$PWD/DerivedData/suite-logs"
@@ -93,12 +94,31 @@ print(found[0] if found else "")
   prepare_simulator "$SIM_UDID"
 }
 
+# Ends the app when its tests have printed nothing for eight minutes, up to five times. The slowest test takes four here.
+watch_tests() {
+  local log="$1" lines before=-1 since=$SECONDS stuck=0
+  while sleep 10; do
+    # The marks of a test that starts, passes and fails, as in is_test_line.
+    lines="$(grep -acE '◇ |✔ |✘ ' "$log" || true)"
+    if [ "$lines" != "$before" ]; then before="$lines"; since=$SECONDS; continue; fi
+    [ "$lines" -gt 0 ] && [ $((SECONDS - since)) -gt 480 ] || continue
+    echo "==> no test printed a line for eight minutes, so one is stuck: $(grep -a '◇ Test' "$log" | tail -1)" >&2
+    stuck=$((stuck + 1))
+    [ "$stuck" -le 5 ] && end_stuck_app "$SIM_UDID" "$LOGS" || return 0
+    since=$SECONDS
+  done
+}
+
 run() {
-  local name="$1" bundle="$LOGS/$1.xcresult" log="$LOGS/$1.log" status=0
+  local name="$1" bundle="$LOGS/$1.xcresult" log="$LOGS/$1.log" status=0 watcher
   shift
+  : > "$log"
+  watch_tests "$log" &
+  watcher=$!
   xcodebuild test-without-building -xctestrun "$RUN" -destination "platform=iOS Simulator,id=$SIM_UDID" \
     -derivedDataPath "$DATA/run" -collect-test-diagnostics never -parallel-testing-enabled NO \
-    -resultBundlePath "$bundle" "$@" > "$log" 2>&1 || status=$?
+    -resultBundlePath "$bundle" "$@" >> "$log" 2>&1 || status=$?
+  kill "$watcher" 2>/dev/null || true
   # The app keeps no photo of an unsent message when less than a gigabyte is free, so a full disk fails tests.
   df -h . | awk 'NR == 2 {print "free disk space after the tests: " $4}'
   # When the app ends in the middle of a test, only its crash report says where. macOS writes it a moment later.

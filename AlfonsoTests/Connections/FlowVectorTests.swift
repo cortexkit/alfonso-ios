@@ -266,11 +266,7 @@ struct FlowVectorTests {
         let template = try #require(catalog.templates.last)
         #expect(template.name == "phone-template" && template.icon == "bell" && template.copies == 2)
         #expect(template.madeBy.agents == true && template.version == 2)
-        #expect(template.params.map(\.type) == ["enum", "integer", "timestamp"])
         #expect(template.params.map(\.title) == ["Tone", "Limit", "When"])
-        #expect(template.params[0].labels == ["short": "Quick", "long": "Detailed"])
-        #expect(template.params[1].min == 1 && template.params[1].max == 5)
-        #expect(template.params[2].maxAhead == "1d")
     }
 
     @Test func personaTitlesDecodeFromThePinnedOverviewAndCatalog() throws {
@@ -411,10 +407,20 @@ struct FlowVectorTests {
         """#.utf8))
         #expect(flow.persona?.sourceKind == "fleet" && flow.madeBy?.kind == "another_maker")
         #expect(flow.name?.text == "Fallback")
-        let templates = try JSONDecoder().decode(FlowTemplates.self, from: Data(#"""
-        {"templates":[{"name":"p","version":1,"copies":0,"made_by":{},"params":[{"name":"p","type":"new_type"}]}]}
+    }
+
+    /// A limit is a number for one kind of value and a text for another. Neither that nor a template that can't be read may cost the others.
+    @Test func aTemplateThatCannotBeReadCostsOnlyItself() throws {
+        let read = try JSONDecoder().decode(FlowTemplates.self, from: Data(#"""
+        {"templates":[
+          {"name":"wait","version":1,"copies":2,"made_by":{},"params":[
+            {"name":"count","type":"integer","min":1,"max":9},
+            {"name":"every","title":"How often","type":"new_type","min":"5m","max":"7d"}]},
+          {"name":"broken","version":"one","copies":0,"made_by":{},"params":[]},
+          {"name":"tidy","version":3,"copies":0,"made_by":{},"params":[]}]}
         """#.utf8))
-        #expect(templates.templates.first?.params.first?.type == "new_type")
+        #expect(read.templates.map(\.name) == ["wait", "tidy"])
+        #expect(read.templates.first?.params.map { $0.title ?? $0.name } == ["count", "How often"])
     }
 
     /// States and audience kinds a newer basal adds decode as themselves,

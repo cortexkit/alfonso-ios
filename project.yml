@@ -544,9 +544,9 @@ samplePins:
     fixtures: chat-list-played-draft-6
   call-view-v1:
     repository: occipital
-    tag: chat-list-draft-12
-    commit: bbdb2302f2a5489bd273d55af45284ed759a26de
-    tagObject: bbdb2302f2a5489bd273d55af45284ed759a26de
+    tag: chat-list-model-change-v1
+    commit: 0c2ccf394c589263a8b397a3ce4fbec6cb65892c
+    tagObject: 0c2ccf394c589263a8b397a3ce4fbec6cb65892c
     directory: crates/occipital-call-view/tests/calls
     fixtures: call-view-v1
   chat-list-draft-11:

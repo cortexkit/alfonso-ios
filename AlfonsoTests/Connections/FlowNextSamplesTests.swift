@@ -36,8 +36,18 @@ struct FlowNextSamplesTests {
             #expect(try FlowDetails(reply: data).flow.flowId == flow["flow_id"] as? String, "\(name)")
         }
         for name in try Self.names("templates") {
-            _ = try JSONDecoder().decode(FlowTemplates.self, from: Self.served(name, method: .flowTemplates).data)
+            let (data, object) = try Self.served(name, method: .flowTemplates)
+            let rows = try #require(object["templates"] as? [[String: Any]])
+            #expect(try JSONDecoder().decode(FlowTemplates.self, from: data).templates.map(\.name) == rows.compactMap { $0["name"] as? String }, "\(name)")
         }
+    }
+
+    /// A limit is a number for a whole number and a text such as "5m" for a duration.
+    @Test func aTemplateWithADurationKeepsTheWholeList() throws {
+        let folder = Self.folder.deletingLastPathComponent().appendingPathComponent("flows-phone-v1.15-pretag")
+        let templates = try JSONDecoder().decode(FlowTemplates.self, from: Self.served("templates.json", method: .flowTemplates, in: folder).data).templates
+        #expect(templates.map(\.name) == ["phone-persona", "phone-template", "synthetic-self"])
+        #expect(templates.last?.params.map(\.title) == ["Check every"])
     }
 
     /// A reminder is named by the first words of its note, a watch by what it watches, and both keep their kind and settings.

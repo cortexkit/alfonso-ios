@@ -451,6 +451,15 @@ struct AgentFleetJoinCache: Sendable {
         })
     }
 
+    /// Computers that haven't answered since the app started, while it isn't known yet that they can't be reached: the first read of
+    /// their list still runs. Nothing says that such a one is connected, or when it was seen last.
+    var unheard: Set<Int> {
+        Set(clients.indices.filter { index in
+            let evidence = (clients[index] as? FedManagementClient)?.reachabilitySnapshot
+            return evidence?.state != .ready && evidence?.lastAnswer == nil && reads.lastAnswer(of: index) == nil
+        }).subtracting(unreachable)
+    }
+
     /// Computers that answer but haven't confirmed that this phone runs the
     /// genuine app, so they offer it no list. Their last rows remain, as for an
     /// unreachable computer. The computer has said why through

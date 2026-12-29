@@ -31,7 +31,13 @@ final class FlowCatalog {
             let reply = try await client.flowTemplates()
             if !Task.isCancelled { entries[computer.id] = .available(reply.templates) }
         } catch {
-            if !Task.isCancelled, error.managementCode != nil {
+            guard !Task.isCancelled else { return }
+            if let error = error as? DecodingError {
+                ConnectionLog.app.record(.unreadable(operation: FedOperation.flowTemplates.rawValue,
+                                                     failure: ConnectionLog.unreadableFailure(error)))
+                // What was read before still says more than nothing.
+                if entries[computer.id] == nil { entries[computer.id] = .unavailable }
+            } else if error.managementCode != nil {
                 entries[computer.id] = .unavailable
             }
         }

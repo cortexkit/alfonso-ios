@@ -29,7 +29,8 @@ fi
 
 SLOTS=2
 STALE_SECONDS=2700
-TEST_QUIET_SECONDS=300
+TEST_QUIET_SECONDS="${ALFONSO_TEST_QUIET_SECONDS:-300}"
+. "$(dirname "$0")/../lib/stuck-test.sh"
 
 # The per-user temp folder, as for simulator claims: a sandboxed worker's
 # $TMPDIR is private to one call, so slots kept there would be invisible to
@@ -107,14 +108,13 @@ test_bundle_count() {
 #
 # A test that never finishes fails the run too. Every test prints a line when
 # it starts and when it ends, so once tests have started, five minutes without
-# any line means one is stuck. The run is stopped then, naming the last test
-# that started, instead of holding its slot until an outer timeout.
-#
-# Before stopping it, the stacks of the app under test are saved (see
-# sample_stuck_app): a hang that doesn't come back on a rerun otherwise leaves
-# no evidence of what its main thread was waiting for.
+# such a line means one is stuck. The app is ended then, naming the last test
+# that started, and Xcode goes on with the tests after it (see
+# scripts/lib/stuck-test.sh). When there is no app to end, as in a worker's
+# sandbox, or after five such tests, the whole run is stopped instead of
+# holding its slot until an outer timeout.
 run_test_watched() {
-  local slot="$1" fifo beat alive last stall status summary="" xb watcher line swift_seen="" quiet bundles summaries=0 failed=""
+  local slot="$1" fifo beat alive last stall status summary="" xb watcher line swift_seen="" quiet bundles summaries=0 failed="" stuck=0 logs
   bundles="$(test_bundle_count)"
   fifo="$root/.out.$$"; beat="$root/.beat.$$"
   alive="$root/.alive.$$"; last="$root/.last.$$"; stall="$root/.stall.$$"
@@ -138,9 +138,15 @@ run_test_watched() {
         break
       fi
       if [ ! -s "$beat" ] && [ -e "$alive" ] && [ $(( $(date +%s) - $(stat -f %m "$alive") )) -gt "$TEST_QUIET_SECONDS" ]; then
-        echo "==> no test printed a line for five minutes, so one is stuck; stopping xcodebuild. The last test to start: $(cat "$last" 2>/dev/null)" >&2
-        sample_stuck_app
-        : > "$stall"
+        echo "==> no test printed a line for $((TEST_QUIET_SECONDS / 60)) minutes, so one is stuck. The last test to start: $(cat "$last" 2>/dev/null)" >&2
+        : > "$stall"; stuck=$((stuck + 1))
+        logs="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/DerivedData/suite-logs"
+        if [ "$stuck" -le 5 ] && end_stuck_app "$(destination_udid)" "$logs"; then
+          echo 1 > "$alive"
+          echo "==> ended the app, so that Xcode goes on with the next test" >&2
+          continue
+        fi
+        echo "==> stopping xcodebuild" >&2
         kill -TERM -- "-$xb" 2>/dev/null; sleep 5; kill -KILL -- "-$xb" 2>/dev/null
         break
       fi
@@ -162,8 +168,8 @@ run_test_watched() {
         if [ "$summary" = xctest-empty ]; then summary=""; : > "$beat"; fi ;;
       *"Executed 0 tests"*) [ -z "$swift_seen" ] && [ -z "$summary" ] && summary=xctest-empty ;;
     esac
-    # Its modification time marks the last line seen once tests have started.
-    [ -n "$swift_seen" ] && echo 1 > "$alive"
+    # Its modification time marks the last line of a test once tests have started.
+    if [ -n "$swift_seen" ] && is_test_line "$line"; then echo 1 > "$alive"; fi
     # Non-empty once a summary has printed (or once XCTest finished with no
     # Swift Testing output yet); its modification time marks the last line
     # seen.
@@ -224,29 +230,6 @@ rest_queued_simulator() {
     echo "==> shut down simulator $udid while this run waits for a build slot" >&2
   fi
   return 0
-}
-
-# Samples the app under test for three seconds and saves its stacks under the
-# checkout's DerivedData/suite-logs, where run-suite.sh keeps its logs. The app
-# runs in the simulator named by -destination. Inside a worker's sandbox,
-# sample may be refused; the stuck run is stopped either way.
-sample_stuck_app() {
-  local udid pid="" dir out
-  udid="$(destination_udid)"
-  [ -n "$udid" ] || return 0
-  pid="$(pgrep -n -f "Devices/$udid/data/Containers/Bundle/Application/[^ ]*/Alfonso\.app/Alfonso" || true)"
-  if [ -z "$pid" ]; then
-    echo "==> found no app process in simulator $udid to sample" >&2
-    return 0
-  fi
-  dir="$(git rev-parse --show-toplevel 2>/dev/null || pwd)/DerivedData/suite-logs"
-  mkdir -p "$dir" 2>/dev/null || dir="$root"
-  out="$dir/stuck-$(date +%Y%m%dT%H%M%S)-$pid.sample.txt"
-  if /usr/bin/sample "$pid" 3 -file "$out" > /dev/null 2>&1; then
-    echo "==> saved the stuck app's stacks (process $pid) to $out" >&2
-  else
-    echo "==> could not sample the stuck app (process $pid)" >&2
-  fi
 }
 
 # Whether every -only-testing filter names suites that exist in its test

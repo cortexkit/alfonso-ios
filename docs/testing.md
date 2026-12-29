@@ -117,6 +117,8 @@ A worker's shell also gets a new `$TMPDIR` on every call, so state that has to o
 
 A waiter can reclaim a slot if the owner process is gone, its process ID is still missing after a minute, or the slot is over 45 minutes old. **A test run that has produced output in the last five minutes keeps its slot even after 45 minutes.** Reclaiming a slot does not stop the old process. A late exit cannot release the new owner's slot.
 
+A test that waits for something that never comes doesn't cost the run. When no test has printed a line for five minutes (eight on GitHub), the wrapper saves the app's stacks as `stuck-*.sample.txt` beside the logs and ends the app (`scripts/lib/stuck-test.sh`). Xcode counts that test as failed and goes on with the next one. After five such tests, or when there is no app to end, the whole run stops.
+
 For `test` and `test-without-building`, the wrapper stops a run that falls silent for a minute after the Swift Testing summary and uses the summary’s verdict. This handles sandboxed runs where Xcode cannot signal the simulator’s test runner. Five minutes of silence during a test fails the run and reports the last test that started.
 
 ## Proving a fix
@@ -133,7 +135,7 @@ It has three kinds of jobs. One macOS machine alone would take hours, so the tes
 - **build** (macOS, Xcode 27.3) checks out `cortexkit/subconscious` beside this repository, builds the app and its tests once with `scripts/ci-suite.sh build`, and passes them on.
 - **tests** (macOS 26, 13 machines) runs what was built: twelve parts of the suite on an iOS 26.5 iPhone simulator, planned by `scripts/test-shards.py`, and the tests that need the on-screen keyboard.
 
-The job **suite** is green only when all of them are. Each machine uploads its log.
+The job **suite** is green only when all of them are. Each machine uploads its log, and the stacks of a test that got stuck.
 
 A page that differs from its recording is uploaded, too, as a picture and as its accessibility elements. If the page changed on purpose, `scripts/take-changed-pages.sh <run-id>` downloads the pictures to look at, and with the names of the pages it takes them as the new recordings.
 

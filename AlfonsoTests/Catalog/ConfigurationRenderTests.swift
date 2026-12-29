@@ -64,10 +64,13 @@ struct ConfigurationRenderTests {
 
         let served = ConfigurationPage(model: ConfigurationModelTestsHelpers.makeModel(host, snapshot: try ConfigurationTabsTests().availableMandatory()),
                                        startRead: false, tint: tint)
-        nav.setViewControllers([served], animated: false)
+        // In a stack of its own: a page that is taken out of its stack counts as left, and its model stops.
+        let servedNav = UINavigationController(rootViewController: served)
+        servedNav.setNavigationBarHidden(true, animated: false)
+        window.rootViewController = servedNav
         served.showCapability(.init(kind: .capability, id: "board/v1"))
         try await draw("09b-capability-mandatory", window: window, check: "Always in the tool list.")
-        nav.setViewControllers([root], animated: false)
+        window.rootViewController = nav
 
         let shell = try #require(model.snapshot?.capabilities.first { $0.tag == "shell.exec/v1" })
         model.change(shell.key) { $0.checked = true }

@@ -1368,6 +1368,28 @@ struct HomeSeveralComputersTests {
         }
     }
 
+    /// The first computer answers while the other one is still being called. Nothing says then that the other one is connected, and
+    /// once it's known that it can't be reached, nothing says that it was seen a moment ago.
+    @Test func aComputerThatHasNotAnsweredYetIsStillBeingChecked() async throws {
+        let (studio, vm) = computers()
+        let line = SecretTestGate()
+        await vm.holdCalls(until: line)
+        let time = LockedValue(Date(timeIntervalSince1970: 1_800_000_000))
+        let (coordinator, _) = home([studio, vm], now: { time.withLock { $0 } })
+        await coordinator.pollOnce()
+        #expect(coordinator.computersList.computers.map(\.state) == [.answering, .checking])
+
+        await vm.setAnswering(false)
+        await line.release()
+        try await readTestProgress("the silent computer wasn't noticed") {
+            await coordinator.pollOnce()
+            return coordinator.unreachableComputers == [1]
+        }
+        time.withLock { $0 += 300 }
+        await coordinator.pollOnce()
+        #expect(coordinator.computersList.computers.last?.state == .notAnswering(lastAnswered: nil))
+    }
+
     /// With one computer: after a good poll, a poll that reads nothing lists
     /// the computer as not answering behind the bell, and its agents' pages
     /// say so with when it last answered; both go once it answers again. The
@@ -1555,7 +1577,10 @@ private actor HostedComputer: ModuleRoutingClient {
     private var busy: Set<String> = []
     private var linkedApproval: (id: String, agent: String)?
     private var routeGate: SecretTestGate?
+    private var callGate: SecretTestGate?
 
+    /// Every call waits, like one to a computer that is still being dialed.
+    func holdCalls(until gate: SecretTestGate) { callGate = gate }
     func linkApproval(_ id: String, agent: String) { linkedApproval = (id, agent) }
     func holdRoute(until gate: SecretTestGate) { routeGate = gate }
 
@@ -1591,6 +1616,7 @@ private actor HostedComputer: ModuleRoutingClient {
     }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        if let callGate { await callGate.wait() }
         guard answering else {
             throw UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
         }

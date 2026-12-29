@@ -30,7 +30,7 @@ package final class PaperSearchRow: UIView, UITextFieldDelegate {
         clear.accessibilityLabel = String(localized: .Shared.searchClear)
         field.addAction(UIAction { [weak self] _ in self?.edited() }, for: .editingChanged)
         clear.addAction(UIAction { [weak self] _ in self?.field.text = ""; self?.edited() }, for: .touchUpInside)
-        accessibilityElements = [field, clear]
+        accessibilityElements = [field]
     }
 
     package required init?(coder: NSCoder) { nil }
@@ -55,6 +55,8 @@ package final class PaperSearchRow: UIView, UITextFieldDelegate {
         clear.setPreferredSymbolConfiguration(symbol, forImageIn: .normal)
         clear.glyphSize = font.pointSize > 22 ? font.pointSize + 4 : font.pointSize + 2
         clear.isHidden = query.isEmpty
+        // Named one by one, a hidden button would still be read out.
+        accessibilityElements = query.isEmpty ? [field] : [field, clear]
         setNeedsLayout()
     }
 
