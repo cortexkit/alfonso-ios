@@ -2,6 +2,8 @@
 
 Open the Alfonso menu and choose **Catalog**, just after **Flows**. It brings together public packages and packages reported by paired computers. **All** includes every kind; the other filters are **Plugins**, **Skills**, **Flows**, **Personas**, **Memory packs**, and **Abilities**. Memory packs include base, agent, and project profiles, as well as profiles that don't report a role. Search runs on the device within the selected filter; the phone doesn't send what you type to the catalog service or to a paired computer.
 
+**Plugins** shows the ones in use first, and then a row for each category, such as **Tasks and projects**, with two examples and how many plugins it has. A category opens a page with its plugins from A to Z. The numbers appear only once the whole Catalog has been read. A search always looks through all plugins. The category is one unsigned word from the Catalog's service that only helps to find a plugin; it says nothing about what the plugin may do. A plugin without a word, or with one that this version of the app doesn't know, stands under **Other** (`CatalogCategory`, `CatalogPluginShelves`).
+
 ## Published packages and installed versions
 
 A public listing can supply a title. Each installed version can also supply its own title, independently of the listing and the other installed versions. When a source supplies no usable title, Catalog uses the package's literal slug, with its scope, rather than inventing a title. The latest published version is not necessarily the version selected, ready, or in use on any computer. Open a package to see those facts separately for each computer that reports them. If a computer doesn't answer, the screen doesn't treat that as proof that a package isn't installed or in use there.

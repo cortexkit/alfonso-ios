@@ -47,6 +47,11 @@ import UIKit
                 ]
                 for (title, names) in filters {
                     try await selectFilter(title, in: list)
+                    if title == "Plugins" {
+                        // None of them has a category or is in use.
+                        #expect(hasCategory("Other, \(names.count), ", in: list))
+                        continue
+                    }
                     let rows = packageLabels(in: list)
                     #expect(Set(rows.keys) == names, "\(title)")
                     if title == "All" {
@@ -98,7 +103,7 @@ import UIKit
                 scroll(list.scroll, to: top(of: list.scroll))
                 #expect(try search(in: list).text == "CAFE %_!")
                 try await type("", in: list)
-                #expect(Set(packageLabels(in: list).keys) == Set(plugins))
+                #expect(hasCategory("Other, \(plugins.count), ", in: list))
                 #expect(CatalogURLStub.sent().map(\.url) == [first, second], "Filtering and typing must not send requests")
 
                 await profile.setRead(profileReply(2))
@@ -106,11 +111,13 @@ import UIKit
                 try #require(await ready(host, list) { hasDirectorySwitch(in: list) })
                 list.scroll.setContentOffset(.zero, animated: false)
                 try capture("a3-plugins", host: host)
+                try await type("plugin-files", in: list)
                 let plugin = try await openPackage("@cortexkit/plugin-files", from: list, host: host)
                 #expect(texts(in: plugin.view).contains("Changes"))
                 assertNoActions(plugin)
                 try capture("a7-plugin", host: host)
                 try await back(from: plugin, to: list, host: host)
+                try await type("", in: list)
 
                 try setDirectory(true, in: list)
                 try #require(await cancelled.waitUntilHeld())
@@ -686,6 +693,11 @@ private enum CatalogViewport: String, Sendable {
 
     func scrollToEnd(_ page: MenuScrollPage) {
         scroll(page.scroll, to: bottom(of: page.scroll))
+    }
+
+    func hasCategory(_ prefix: String, in list: CatalogListPage) -> Bool {
+        list.view.layoutIfNeeded()
+        return views(in: list.scroll).contains { ($0 as? UIButton)?.accessibilityLabel?.hasPrefix(prefix) == true }
     }
 
     func openPackage(_ name: String, from list: CatalogListPage, host: Host) async throws -> CatalogPackagePage {

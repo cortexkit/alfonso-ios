@@ -141,7 +141,7 @@ struct CatalogDirectorySessionTests {
             let (model, _) = makeModel(savviness: 2)
             defer { model.stop() }
             try #require(await catalogEventually { model.browse?.state == .complete && model.directoryEligible })
-            @MainActor func list() -> CatalogListPage { CatalogListPage(model: model, onBack: {}, onSelection: { _ in }) }
+            @MainActor func list() -> CatalogListPage { CatalogListPage(model: model, onBack: {}) }
             try await capture(list(), named: "a2-catalog-all")
             #expect(!model.canOfferDirectory)
             #expect(model.setDirectoryEnabled(true) == nil)
@@ -309,7 +309,7 @@ struct CatalogDirectorySessionTests {
             defer { model.stop() }
             try #require(await catalogEventually { model.browse != nil && model.directoryEligible })
             model.setFilter(.plugins)
-            let page = CatalogListPage(model: model, onBack: {}, onSelection: { _ in })
+            let page = CatalogListPage(model: model, onBack: {})
             page.loadViewIfNeeded()
             let first = try #require(model.setDirectoryEnabled(true))
             await first.value

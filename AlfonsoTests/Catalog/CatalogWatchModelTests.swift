@@ -1073,7 +1073,7 @@ struct CatalogAutoUpdatesTests {
             let (model, _, reviews, installed) = autoUpdatesSession([("a", a), ("b", b)])
             defer { model.stop(); Task { await a.releaseAll(); await b.releaseAll() } }
             try #require(await Self.everyComputerChecked(installed, ["a", "b"]))
-            let page = CatalogListPage(model: model, onBack: {}, onSelection: { _ in })
+            let page = CatalogListPage(model: model, onBack: {})
             page.loadViewIfNeeded()
             #expect(model.autoUpdates.display.token?.target.computerKey == "a")
             let old = try #require(Self.autoUpdatesSwitch(in: page))
@@ -1185,7 +1185,7 @@ struct CatalogAutoUpdatesTests {
             let (model, clock, _, installed) = autoUpdatesSession([("a", a)])
             defer { model.stop(); Task { await a.releaseAll() } }
             try #require(await Self.everyComputerChecked(installed, ["a"]))
-            let page = CatalogListPage(model: model, onBack: {}, onSelection: { _ in })
+            let page = CatalogListPage(model: model, onBack: {})
             page.loadViewIfNeeded()
             let old = try #require(Self.autoUpdatesSwitch(in: page))
             let drawn = try #require(model.autoUpdates.display.token)

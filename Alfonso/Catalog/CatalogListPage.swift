@@ -1,9 +1,17 @@
 import UIKit
 
+/// Everything in the Catalog, or with `category` only the plugins of one category.
 final class CatalogListPage: MenuScrollPage {
+    enum Target: Hashable {
+        case selection(CatalogSessionModel.Selection)
+        case category(CatalogCategory)
+    }
+
+    /// Opens what the person pressed on this page.
+    var onOpen: (Target, UIViewController) -> Void = { _, _ in }
     private let model: CatalogSessionModel
+    private let category: CatalogCategory?
     private let logoStore: CatalogLogoStore
-    private let onSelection: (CatalogSessionModel.Selection) -> Void
     private let search = PaperSearchRow(prompt: String(localized: .Catalog.catSearch), style: .paper)
     private let filters = UIScrollView()
     private var filterContent: UIView?
@@ -16,23 +24,24 @@ final class CatalogListPage: MenuScrollPage {
     private var autoUpdatesSwitch: UISwitch?
     private var autoUpdatesSwitchToken: CatalogAutoUpdatesModel.Token?
 
-    init(model: CatalogSessionModel, logoStore: CatalogLogoStore = .shared, onBack: @escaping () -> Void,
-         onSelection: @escaping (CatalogSessionModel.Selection) -> Void) {
+    init(model: CatalogSessionModel, category: CatalogCategory? = nil, logoStore: CatalogLogoStore = .shared, onBack: @escaping () -> Void) {
         self.model = model
+        self.category = category
         self.logoStore = logoStore
-        self.onSelection = onSelection
         super.init()
         close = onBack
     }
 
     required init?(coder: NSCoder) { nil }
     override var sides: CGFloat { 20 }
+    /// The list is long, and each letter of a search draws it again.
+    override var reusesTextMeasurements: Bool { true }
     override var topPadding: CGFloat { 8 }
     override var bottomPadding: CGFloat { 24 }
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar(String(localized: .Catalog.menuCatalog))
+        setBar(category?.title ?? String(localized: .Catalog.menuCatalog))
         scroll.rowGap = 12
         scroll.keyboardDismissMode = .onDrag
         filters.showsHorizontalScrollIndicator = false
@@ -42,7 +51,7 @@ final class CatalogListPage: MenuScrollPage {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        guard !restoredScroll, scroll.bounds.width > 0 else { return }
+        guard category == nil, !restoredScroll, scroll.bounds.width > 0 else { return }
         restoredScroll = true
         let limit = max(0, scroll.contentSize.height + scroll.contentInset.bottom - scroll.bounds.height)
         scroll.setContentOffset(.init(x: 0, y: min(limit, max(0, model.scrollOffset))), animated: false)
@@ -50,17 +59,22 @@ final class CatalogListPage: MenuScrollPage {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        model.rememberScroll(scroll.contentOffset.y)
+        rememberScroll()
     }
 
-    override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let layout = HiringLayout(width: width, category: category, scale: max(1, traitCollection.displayScale))
+    private func rememberScroll() {
+        if category == nil { model.rememberScroll(scroll.contentOffset.y) }
+    }
+
+    override func render(width: CGFloat, category letters: UIContentSizeCategory) -> [MenuBox] {
+        let layout = HiringLayout(width: width, category: letters, scale: max(1, traitCollection.displayScale))
+        if let category { return renderCategory(category, layout: layout) }
         let query = model.query
         let content = model.content
         let names = model.names
         let selection = model.selection
-        search.configure(query: query, category: category)
-        let searchBox = layout.box(search, width: width, height: PaperSearchRow.height(category))
+        search.configure(query: query, category: letters)
+        let searchBox = layout.box(search, width: width, height: PaperSearchRow.height(letters))
             .retainingView(for: "catalog-search")
         let filterBox = filterStrip(layout, selected: model.filter)
         let listed = Set(content.packages.filter { $0.listing != nil }.map(\.id))
@@ -90,10 +104,10 @@ final class CatalogListPage: MenuScrollPage {
                 return tappable(row, title: "\(link.title), \(link.package.kindLabel)", selected: selection == target, target: target)
             }, ruleStart: 48))
         }
-        if !packages.isEmpty {
-            boxes.append(layout.group(packages.map {
-                packageRow($0, layout: layout, names: names, selected: selection == .package($0.id))
-            }, ruleStart: 48))
+        if model.filter == .plugins, query.isEmpty, !packages.isEmpty {
+            boxes += pluginShelves(packages, layout: layout)
+        } else if !packages.isEmpty {
+            boxes.append(rows(packages, layout: layout, place: .list))
         } else if pendingOnly.isEmpty && content.canShowEmpty {
             boxes.append(notice(query.isEmpty ? String(localized: .Catalog.catNoPackages) : String(localized: .Catalog.catNoMatch(query: query)),
                                 layout: layout, prominent: true))
@@ -102,6 +116,69 @@ final class CatalogListPage: MenuScrollPage {
             boxes += directoryBoxes(layout, query: query, selection: selection)
         }
         return boxes
+    }
+
+    /// What is in use, then the categories. They have a count only once the whole Catalog is read.
+    private func pluginShelves(_ packages: [CatalogPackageRow], layout: HiringLayout) -> [MenuBox] {
+        let plugins = CatalogPluginShelves(packages)
+        let counts = model.content.browseStatus == .complete
+        var boxes: [MenuBox] = []
+        if !plugins.inUse.isEmpty {
+            boxes += [heading(String(localized: .Catalog.catSectionInUse), layout), rows(plugins.inUse, layout: layout, place: .inUse)]
+        }
+        let shelves = plugins.shelves.map { shelf in
+            let count = SentenceValues().count(shelf.plugins.count)
+            var trailing = [layout.chevron()]
+            if counts { trailing.insert(layout.words(count, width: layout.inside, color: PaperPalette.inkSoft), at: 0) }
+            let icon = MenuBox.icon(shelf.category.symbol, size: 15, color: PaperPalette.ink)
+            // Symbols differ in width. All names start at the same place.
+            let leading = MenuBox.positioned([(icon, CGPoint(x: (Self.iconWidth - icon.size.width) / 2, y: 0))],
+                                             width: Self.iconWidth, height: icon.size.height)
+            let row = layout.row(shelf.category.title, detail: shelf.examples, leading: leading, trailing: .line(trailing, gap: 10))
+            let voice = [shelf.category.title, counts ? count : nil, shelf.examples].compactMap { $0 }.joined(separator: ", ")
+            return row.action(voice) { [weak self] in
+                guard let self else { return }
+                view.endEditing(true)
+                rememberScroll()
+                onOpen(.category(shelf.category), self)
+            }
+        }
+        boxes += [heading(String(localized: .Catalog.catSectionFind), layout),
+                  layout.group(shelves, ruleStart: layout.cardInset + Self.iconWidth + layout.leadingGap)]
+        return boxes
+    }
+
+    private static let iconWidth: CGFloat = 24
+
+    private func renderCategory(_ category: CatalogCategory, layout: HiringLayout) -> [MenuBox] {
+        let plugins = CatalogPluginShelves(model.content.packages).shelves.first { $0.category == category }?.plugins ?? []
+        return plugins.isEmpty ? [] : [rows(plugins, layout: layout, place: .category)]
+    }
+
+    private func heading(_ title: String, _ layout: HiringLayout) -> MenuBox {
+        MenuBox.section(title, width: layout.width - 8, category: layout.category, scales: true, header: true).inset(x: 4, width: layout.width)
+    }
+
+    private func rows(_ packages: [CatalogPackageRow], layout: HiringLayout, place: Place) -> MenuBox {
+        layout.group(packages.map {
+            packageRow($0, layout: layout, names: model.names, selected: model.selection == .package($0.id), place: place)
+        }, ruleStart: 48)
+    }
+
+    /// Where a row stands decides its last line, which leaves out what the place says already.
+    private enum Place { case list, inUse, category }
+
+    private func detail(of row: CatalogPackageRow, names: CatalogUseNames, place: Place) -> String {
+        let use = row.useLine(names: names)
+        if place != .list, row.uses.isUsed, let use { return use }
+        var parts = [row.id.kindLabel]
+        if place == .list, let word = row.listing?.category, CatalogCategory(rawValue: word) != nil {
+            parts.append(row.category.title)
+        }
+        parts += [row.listing?.memory?.role, use].compactMap { $0 }
+        parts += (row.listing.map(CatalogPublishedContent.tools) ?? []).map { "\($0.label) \($0.value)" }
+        if place == .category, row.listing?.plugin?.toolsFromServer == true { parts.append(String(localized: .Catalog.catToolsFromServer)) }
+        return parts.joined(separator: " · ")
     }
 
     private func filterStrip(_ layout: HiringLayout, selected: CatalogFilter) -> MenuBox {
@@ -200,11 +277,9 @@ final class CatalogListPage: MenuScrollPage {
         return control
     }
 
-    private func packageRow(_ row: CatalogPackageRow, layout: HiringLayout, names: CatalogUseNames, selected: Bool) -> MenuBox {
-        let metadata = row.listing.map(CatalogPublishedContent.tools) ?? []
-        let parts = [row.id.kindLabel, row.listing?.memory?.role, row.useLine(names: names)]
-            .compactMap { $0 } + metadata.map { "\($0.label) \($0.value)" }
-        let detail = parts.joined(separator: " · ")
+    private func packageRow(_ row: CatalogPackageRow, layout: HiringLayout, names: CatalogUseNames, selected: Bool,
+                            place: Place) -> MenuBox {
+        let detail = detail(of: row, names: names, place: place)
         let update = row.installations.contains { $0.offeredVersion != nil } ? String(localized: .Catalog.catUpdateAvailable) : nil
         let title = row.displayTitle
         let identifier = title == row.id.name ? nil : row.id.name
@@ -273,8 +348,8 @@ final class CatalogListPage: MenuScrollPage {
         box.action(title, value: selected ? String(localized: .Catalog.catSelected) : nil) { [weak self] in
             guard let self, model.select(target) else { return }
             view.endEditing(true)
-            model.rememberScroll(scroll.contentOffset.y)
-            onSelection(target)
+            rememberScroll()
+            onOpen(.selection(target), self)
         }
     }
 

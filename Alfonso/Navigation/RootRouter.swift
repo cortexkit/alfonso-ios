@@ -838,22 +838,30 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                                  navigation: UINavigationController) -> UIViewController {
         switch route {
         case .list(let visit):
-            let list = CatalogListPage(model: visit.model, onBack: navigator.close) { [weak self, weak navigation, weak visit] target in
-                guard let self, let navigation, let visit, visit === catalogVisit,
-                      navigation.topViewController === visit.list else { return }
-                switch target {
-                case .package(let id): open(.catalog(.package(visit, id)), in: navigation)
-                case .directory(let index): open(.catalog(.directory(visit, index)), in: navigation)
-                }
-            }
+            let list = CatalogListPage(model: visit.model, onBack: navigator.close)
+            list.onOpen = { [weak self, weak navigation, weak visit] in self?.openFromCatalog($0, visit: visit, in: navigation, from: $1) }
             visit.list = list
             return list
+        case .category(let visit, let category):
+            let page = CatalogListPage(model: visit.model, category: category, onBack: navigator.close)
+            page.onOpen = { [weak self, weak navigation, weak visit] in self?.openFromCatalog($0, visit: visit, in: navigation, from: $1) }
+            return page
         case .package(let visit, let id):
             return CatalogPackagePage(model: visit.model, packageID: id, creature: { [weak self] in
                 self?.sharedBudgetNames().agents[$0]?.creature
             }, onBack: navigator.close)
         case .directory(let visit, let index):
             return CatalogDirectoryPage(model: visit.model, index: index, onBack: navigator.close)
+        }
+    }
+
+    private func openFromCatalog(_ target: CatalogListPage.Target, visit: CatalogVisit?, in navigation: UINavigationController?,
+                                 from page: UIViewController) {
+        guard let navigation, let visit, visit === catalogVisit, navigation.topViewController === page else { return }
+        switch target {
+        case .category(let category): open(.catalog(.category(visit, category)), in: navigation)
+        case .selection(.package(let id)): open(.catalog(.package(visit, id)), in: navigation)
+        case .selection(.directory(let index)): open(.catalog(.directory(visit, index)), in: navigation)
         }
     }
 

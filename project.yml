@@ -170,12 +170,12 @@ samplePins:
     tagObject: 5bbf8191234385ebc624cf2a63c4a195f84f0e08
     directory: test-vectors/memory-pack-v1
     fixtures: memory-pack-v1.6
-  catalog-browse-icon-v1:
+  catalog-browse-category-v1:
     repository: cortexkit-cloud
-    commit: 7278a5adc43b0fd5526acbb6a01731acf07c6753
-    tagObject: 49ab4de77956ce44eab8d2ef72f2694ab6a8e8ea
+    commit: 2dad49ba91322cf9d86f836cc1c647521dd0301b
+    tagObject: a96e868f81dbbbc6ce61d9ecc92b47e95b162ee5
     directory: test-vectors/catalog-browse-v1
-    fixtures: catalog-browse-icon-v1
+    fixtures: catalog-browse-category-v1
   connectors-directory-vectors-v1.1:
     repository: cortexkit-cloud
     commit: fe4b50782b68a34d25e3eef1ce5e3a85375a8d64

@@ -30,6 +30,9 @@ Both PNGs came from `samplePng` in `workers/catalog/test/png-fixture.ts`. The up
 command below does not rewrite them, because another runtime can compress the same
 pixels into different bytes.
 
+`browse-category.json` records a titled package with a `category` and one without. A reader shows
+a package with an unknown or missing category under "Other".
+
 From `workers/catalog`, run
 `UPDATE_CATALOG_BROWSE_VECTORS=1 bun x vitest run test/browse.test.ts` on Linux to
 record the samples and their SHA-256 digests. Without the update flag the tests

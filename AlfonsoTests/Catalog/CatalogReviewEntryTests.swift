@@ -413,8 +413,9 @@ import UIKit
             model.start(computers: fixture.ordered(bFirst: bFirst), computerNames: Fixture.names)
             let nav = UINavigationController()
             navigation = nav
-            let list = CatalogListPage(model: model, onBack: {}) { [weak nav, weak model] target in
-                guard let nav, let model, case .package(let id) = target else { return }
+            let list = CatalogListPage(model: model, onBack: {})
+            list.onOpen = { [weak nav, weak model] target, _ in
+                guard let nav, let model, case .selection(.package(let id)) = target else { return }
                 let page = CatalogPackagePage(model: model, packageID: id, onBack: { [weak nav] in
                     nav?.popViewController(animated: false)
                 })

@@ -35,6 +35,8 @@ struct CatalogPublicPackage: Equatable, Sendable {
     let memory: Memory?
     let ability: Ability?
     let plugin: Plugin?
+    /// The service's word for what the package is for. The package's signature doesn't cover it.
+    let category: String?
     fileprivate let canonicalJSON: Data
 
     var displayTitle: String { CatalogPackageLabel.title(title, for: name) }
@@ -118,6 +120,7 @@ enum CatalogBrowseDecoder {
                 memory: memory(object["memory"]),
                 ability: ability(object["ability"]),
                 plugin: plugin(object["plugin"]),
+                category: object["category"] as? String,
                 canonicalJSON: canonicalJSON))
         }
         return CatalogBrowsePage(packages: packages, cursor: cursor, droppedRow: droppedRow)

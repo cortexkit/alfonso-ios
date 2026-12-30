@@ -189,14 +189,19 @@ final class FirstUseSignInRig {
                 return bar.subviews.compactMap { $0 as? UILabel }.contains { $0.text == title }
             }
         } catch {
-            Issue.record("""
-            Instead of "\(title)": step \(login.step), \(navigation.viewControllers.count) pages, the top one \
-            \(navigation.topViewController?.viewIfLoaded?.window == nil ? "not shown" : "shown"), \
-            \(navigation.transitionCoordinator == nil ? "no transition" : "in a transition"), \(login.canChooseMethod ? "can" : "can't") choose, \
-            message \(String(describing: login.message)), requests \(requests.map(\.path))
-            """)
+            Issue.record("Instead of \"\(title)\": \(state(of: navigation))")
             throw error
         }
+    }
+
+    /// What a page that didn't come leaves to look at. A slow machine shows it only once.
+    func state(of navigation: UINavigationController) -> String {
+        """
+        step \(login.step), \(navigation.viewControllers.count) pages, the top one \
+        \(navigation.topViewController?.viewIfLoaded?.window == nil ? "not shown" : "shown"), \
+        \(navigation.transitionCoordinator == nil ? "no transition" : "in a transition"), \(login.canChooseMethod ? "can" : "can't") choose, \
+        message \(String(describing: login.message)), requests \(requests.map(\.path))
+        """
     }
 
     func press(_ label: String, in navigation: UINavigationController) async throws {

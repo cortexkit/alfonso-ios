@@ -3307,6 +3307,24 @@
         }
       }
     },
+    "filter_hides_waiting": {
+      "comment": "Said by VoiceOver after the name of the filter button while the filter leaves out a Fonso (an AI agent) that needs an answer from the person. “It” is the filter.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On. A Fonso that it hides is waiting for you."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık. Gizlediği bir Fonso sizi bekliyor."
+          }
+        }
+      }
+    },
     "filter_label": {
       "comment": "On the page that narrows down which Fonsos the home page shows. A Fonso is one of the person’s AI partners. Heading above a group of choices. Words that the person has given to their Fonsos, to group them. A noun.",
       "extractionState": "manual",
@@ -3357,6 +3375,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Filtrelerinize uygun Fonso yok."
+          }
+        }
+      }
+    },
+    "filter_on": {
+      "comment": "Said by VoiceOver after the name of the filter button while the filter leaves out some Fonsos (AI agents).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Açık"
           }
         }
       }

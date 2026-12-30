@@ -418,8 +418,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var isSceneForeground = false
     /// Which agents the dock shows, as the reader chose in the filter drawer.
     private(set) var filter = FleetFilter() {
-        didSet { controller?.setFilterIsOn(!filter.isEmpty) }
+        didSet { controller?.setFilterMark(filterMark) }
     }
+    /// Whether a Fonso that the filter leaves out waits for the person, as of the last drawing of the strip.
+    private var filterHidesWaiting = false
+    private var filterMark: FilterMark { filter.isEmpty ? .none : filterHidesWaiting ? .hidesWaiting : .on }
     /// Where the filter is kept between launches; nil keeps it for this run
     /// only.
     private let filterStore: FleetFilterStore?
@@ -709,7 +712,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             trimChatCache()
             controller.setAttention(count: attentionList.badgeCount, showsBell: attentionList.hasAnything)
         }
-        controller.setFilterIsOn(!filter.isEmpty)
+        controller.setFilterMark(filterMark)
         let drawers = HomeDrawerPresenter(host: controller)
         drawers.onCoverChange = { [weak self, weak controller] covered in
             controller?.setCovered(covered)
@@ -2434,6 +2437,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             activeID: controller.focusedAgentID,
             filter: filter,
             face: { [self] row in face(for: row.agentId, needsFocus: false) })
+        filterHidesWaiting = assembly.hidesWaiting
+        controller.setFilterMark(filterMark)
 
         let assembledIDs = Set(assembly.dockItems.map(\.agentID))
         if rearrange || assembledIDs != Set(committedOrder) {

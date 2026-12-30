@@ -12,7 +12,7 @@ import UniformTypeIdentifiers
 
 @MainActor
 struct CatalogLogoTests {
-    nonisolated private static let set = "catalog-browse-icon-v1"
+    nonisolated private static let set = "catalog-browse-category-v1"
     nonisolated private static let pinnedHash = "f68d581ed440b1aae9ecccd7e7696c3d3157c81fae0e39e9eccd073af648c73e"
     nonisolated private static let logoURL = "https://catalog.cortexkit.io/v1/connectors/icons/\(pinnedHash)"
 
@@ -231,7 +231,7 @@ struct CatalogLogoTests {
             let network = LogoReplies([.received(try Self.bytes("icon.png"))], held: true)
             defer { Task { await network.release() } }
             let store = CatalogLogoStore(source: network, directory: nil)
-            let list = CatalogListPage(model: model, logoStore: store, onBack: {}, onSelection: { _ in })
+            let list = CatalogListPage(model: model, logoStore: store, onBack: {})
             list.loadViewIfNeeded()
             let rowsBox = try #require(list.render(width: 350, category: .large).last)
             let view = rowsBox.make()

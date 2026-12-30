@@ -111,13 +111,13 @@ struct DockFilterKeptTests {
         #expect(hasFilteredMessage(in: controller.view))
     }
 
-    /// The dot follows the filter from the first page on, also one kept from an
+    /// The button says that a filter is set from the first page on, also one kept from an
     /// earlier launch.
-    @Test func theDotOnTheButtonFollowsTheFilter() async throws {
-        func showsDot(_ controller: UIViewController) -> Bool {
+    @Test func theButtonFollowsTheFilter() async throws {
+        func isOn(_ controller: UIViewController) -> Bool {
             controller.view.setNeedsLayout()
             controller.view.layoutIfNeeded()
-            return visibleView(in: controller.view) { (_: FilterDot) in true } != nil
+            return visibleView(in: controller.view) { (button: UIButton) in button.accessibilityLabel == "Filter" }?.accessibilityValue == "On"
         }
         let store = try store()
         store.save(noMatches)
@@ -125,11 +125,11 @@ struct DockFilterKeptTests {
         let controller = HomeViewController(pageProvider: coordinator)
         controller.loadViewIfNeeded()
         coordinator.attach(to: controller)
-        #expect(showsDot(controller))
+        #expect(isOn(controller))
         coordinator.chooseFilter(FleetFilter())
-        #expect(!showsDot(controller))
+        #expect(!isOn(controller))
         coordinator.chooseFilter(noMatches)
-        #expect(showsDot(controller))
+        #expect(isOn(controller))
     }
 
     @Test func showAllRestoresEveryDockAgentAndSavesTheClearedFilter() async throws {

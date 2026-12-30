@@ -116,8 +116,13 @@ struct AddressHasAccountTests {
 
             try await rig.press(Self.link, in: navigation)
             if method == .email { try await rig.verify(in: navigation) }
-            try await readTestProgress("Expected the list of ways with the failure") {
-                navigation.viewControllers.count == 1 && rig.labels(in: window).contains(notice)
+            do {
+                try await readTestProgress("Expected the list of ways with the failure") {
+                    navigation.viewControllers.count == 1 && rig.labels(in: window).contains(notice)
+                }
+            } catch {
+                Issue.record("Instead of the list with \"\(notice)\": \(rig.state(of: navigation)), labels \(rig.labels(in: window))")
+                throw error
             }
             #expect(rig.login.step == .methods)
             #expect(secondAccountMembers(rig, method) == [nil, true])

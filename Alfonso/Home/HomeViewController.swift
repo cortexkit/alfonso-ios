@@ -303,9 +303,9 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     private(set) var showsBell = false
     let sectionAddButton = HomeViewController.capsuleButton(symbol: "plus")
     private var sectionAddAction: (() -> Void)?
-    private let filterButton = HomeViewController.capsuleButton(symbol: "line.3.horizontal.decrease")
+    private let filterButton = HomeViewController.capsuleButton(symbol: FilterDot.symbol(.none))
     private let filterDot = FilterDot()
-    private var filterIsOn = false
+    private var filterMark = FilterMark.none
     /// On the chat page the trailing button chooses what the conversation
     /// shows instead. The dock filter has nothing to act on there, because
     /// the chat page doesn't show the dock.
@@ -1226,9 +1226,9 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         detailButton.isHidden = !onChat
     }
 
-    func setFilterIsOn(_ isOn: Bool) {
-        guard isOn != filterIsOn else { return }
-        filterIsOn = isOn
+    func setFilterMark(_ mark: FilterMark) {
+        guard mark != filterMark else { return }
+        filterMark = mark
         view.setNeedsLayout()
     }
 
@@ -1332,10 +1332,11 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     /// A button inside the title row's trailing capsule (`trailingGroup`).
     /// The capsule draws the glass behind its buttons, so each button is
     /// plain.
+    private static let capsuleSymbolSize = UIImage.SymbolConfiguration(pointSize: 17, weight: .medium)
+
     private static func capsuleButton(symbol: String) -> TitleRowCapsuleButton {
         var configuration = UIButton.Configuration.plain()
-        configuration.image = UIImage(
-            systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 17, weight: .medium))
+        configuration.image = UIImage(systemName: symbol, withConfiguration: capsuleSymbolSize)
         configuration.baseForegroundColor = .label
         return TitleRowCapsuleButton(configuration: configuration)
     }
@@ -1440,7 +1441,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
         bellButton.frame = CGRect(x: addWidth + searchWidth, y: 0, width: size, height: size)
         filterButton.frame = CGRect(x: addWidth + bellWidth + searchWidth, y: 0, width: size, height: size)
         detailButton.frame = filterButton.frame
-        filterDot.show(filterIsOn, on: filterButton)
+        filterDot.show(filterMark, on: filterButton, size: Self.capsuleSymbolSize)
         filterDot.place(onButtonAt: filterButton.frame.offsetBy(dx: trailingGroup.frame.minX, dy: barY))
         let badgeWidth: CGFloat = (bellBadge.text?.count ?? 1) > 1 ? 21 : 16
         bellBadge.frame = CGRect(

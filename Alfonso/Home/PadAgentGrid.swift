@@ -36,7 +36,7 @@ final class PadShellChrome {
     var filter = PadGridFilter.all
     /// Whether the filter drawer's choices leave out Fonsos, unlike `filter`,
     /// the grid's own pills.
-    var fleetFilterIsOn = false
+    var fleetFilterMark = FilterMark.none
     var query = ""
     var searches = false
     var gridTitleMinimumLeading: CGFloat = 0
@@ -112,7 +112,7 @@ final class PadAgentGrid: UIViewController {
         let asks: [PadGridContent.AskRow]
         let faces: [String: UIImage]
         let filter: PadGridFilter
-        let fleetFilterIsOn: Bool
+        let fleetFilterMark: FilterMark
         let emptyState: HomeEmptyState?
         let query: String
         let searches: Bool
@@ -257,13 +257,13 @@ final class PadAgentGrid: UIViewController {
         let safe = view.safeAreaLayoutGuide.layoutFrame
         let category = traitCollection.preferredContentSizeCategory
         let input = Input(fleet: grid.items, summaries: grid.summaries, asks: grid.asks, faces: attention.faces,
-            filter: chrome.filter, fleetFilterIsOn: chrome.fleetFilterIsOn, emptyState: chrome.emptyState, query: chrome.query,
+            filter: chrome.filter, fleetFilterMark: chrome.fleetFilterMark, emptyState: chrome.emptyState, query: chrome.query,
             searches: chrome.searches, titleLeading: chrome.gridTitleMinimumLeading,
             width: safe.width, category: category, ages: grid.asks.map { $0.item.raisedAtMs.map { AgentPagePresentation.compactAge($0, now: now) } })
         guard input != lastInput else { return }
         lastInput = input
         snapshotsApplied += 1
-        filterDot.show(input.fleetFilterIsOn, on: filterButton)
+        filterDot.show(input.fleetFilterMark, on: filterButton, size: PadGlassControls.symbolSize)
         title(grid, input: input)
         placeScrollViews()
         body(grid, input: input)

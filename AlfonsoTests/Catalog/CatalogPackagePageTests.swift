@@ -61,7 +61,7 @@ struct CatalogPackagePageTests {
     }
 
     @Test func abilityMetadataAndTheOutsidePublisherWarningFollowThePublicListing() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse-ability.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse-ability.json")
         let rows = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "filtered")).packages
         try #require(rows.count == 2)
         let versions = rows.map {
@@ -79,7 +79,7 @@ struct CatalogPackagePageTests {
     }
 
     @Test func pluginToolsShowCountsServerNoteOrNoSection() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse-plugin-tools.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse-plugin-tools.json")
         let rows = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "filtered")).packages
         let versions = rows.map { CatalogPublishedContent(listing: $0, id: .init(kind: $0.kind, name: $0.name)) }
         #expect(versions.map(\.toolFacts) == [[.init("Reads", "2"), .init("Changes", "0")], [], []])

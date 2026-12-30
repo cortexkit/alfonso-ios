@@ -22,6 +22,8 @@ enum HomeFleetAssembler {
         var focusedIndex: Int
         var filterRows: [FleetFilterRow]
         var inputs: [AttentionInput]
+        /// Whether a Fonso that the filter leaves out waits for the person.
+        var hidesWaiting: Bool
     }
 
     /// Each agent's facts as the dock's filter reads them.
@@ -67,7 +69,7 @@ enum HomeFleetAssembler {
             blockingConsentsByAgent[head] = records.filter { $0.blockUntilMs != nil }.count
         }
 
-        let inputs = visibleRows.map { row in
+        func input(for row: AgentFleetRow) -> AttentionInput {
             // Blocking asks and all asks are counted separately, because
             // `AttentionOrder.score` ranks one blocking ask above any number
             // of others. When the pending-ask list holds none of this agent's
@@ -93,6 +95,8 @@ enum HomeFleetAssembler {
                 isWorking: row.board?.statusState == "working",
                 lastActivityMs: row.latestActivityMs.map(Int.init))
         }
+        let inputs = visibleRows.map(input)
+        let hidesWaiting = rows.contains { !surviving.contains($0.agentId) && input(for: $0).pendingAskCount > 0 }
 
         let fallbackActive = inputs.max { AttentionOrder.score($0) < AttentionOrder.score($1) }
         let active = activeID.flatMap { candidate in
@@ -113,7 +117,7 @@ enum HomeFleetAssembler {
         }
         return Assembly(
             dockItems: items, focusedIndex: activeIndex,
-            filterRows: filterRows, inputs: ordered)
+            filterRows: filterRows, inputs: ordered, hidesWaiting: hidesWaiting)
     }
 
     /// The fleet with each agent listed once, keeping its first row.

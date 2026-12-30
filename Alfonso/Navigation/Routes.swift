@@ -182,6 +182,7 @@ struct CatalogProjectRoute: Hashable {
 
 enum CatalogRoute: Hashable {
     case list(CatalogVisit)
+    case category(CatalogVisit, CatalogCategory)
     case package(CatalogVisit, CatalogPackageID)
     case directory(CatalogVisit, Int)
 }

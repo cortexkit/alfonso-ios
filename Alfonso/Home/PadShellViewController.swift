@@ -170,7 +170,7 @@ final class PadShellViewController: UIViewController, HomeShell, UIAdaptivePrese
     }
 
     func setAttention(count: Int, showsBell: Bool) { chrome.bellCount = count }
-    func setFilterIsOn(_ isOn: Bool) { chrome.fleetFilterIsOn = isOn }
+    func setFilterMark(_ mark: FilterMark) { chrome.fleetFilterMark = mark }
     func fleetPolled() {}
 
     func setCovered(_ covered: Bool) {

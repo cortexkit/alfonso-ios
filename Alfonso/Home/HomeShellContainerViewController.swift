@@ -33,8 +33,7 @@ protocol HomeShell: HomeDrawerHost {
 
     func setFleet(_ items: [DockItem], focusedID: String?, mainAgentID: String?)
     func setAttention(count: Int, showsBell: Bool)
-    /// Whether the filter leaves out any Fonsos by its choices.
-    func setFilterIsOn(_ isOn: Bool)
+    func setFilterMark(_ mark: FilterMark)
     func setCovered(_ covered: Bool)
     func setSectionAddAction(_ action: (() -> Void)?)
     func show(_ next: HomeSection)

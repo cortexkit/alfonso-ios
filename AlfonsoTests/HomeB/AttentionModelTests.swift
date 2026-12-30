@@ -129,7 +129,7 @@ struct AttentionModelTests {
 
     // MARK: The bell
 
-    @Test func theFilterWearsADotWhileItLeavesFonsosOut() throws {
+    @Test func theFilterWearsADotOnlyWhileItHidesAFonsoThatWaits() throws {
         let home = HomeViewController(pageProvider: Pages())
         home.loadViewIfNeeded()
         home.view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
@@ -138,9 +138,13 @@ struct AttentionModelTests {
         let dot = try #require(Self.first(FilterDot.self, in: home.view))
         #expect(dot.isHidden && filter.accessibilityValue == nil)
 
-        home.setFilterIsOn(true)
+        let plain = filter.configuration?.image
+        home.setFilterMark(.on)
         home.view.layoutIfNeeded()
-        #expect(!dot.isHidden && filter.accessibilityValue == "on")
+        #expect(dot.isHidden && filter.accessibilityValue == "On" && filter.configuration?.image != plain)
+        home.setFilterMark(.hidesWaiting)
+        home.view.layoutIfNeeded()
+        #expect(!dot.isHidden && filter.accessibilityValue == "On. A Fonso that it hides is waiting for you.")
         let button = filter.convert(filter.bounds, to: home.view)
         let place = dot.convert(dot.bounds, to: home.view)
         #expect(button.contains(place) && place.minX > button.midX && place.maxY < button.midY)
@@ -148,9 +152,9 @@ struct AttentionModelTests {
         home.setAttention(count: 2, showsBell: true)
         home.view.layoutIfNeeded()
         #expect(dot.convert(dot.bounds, to: home.view) == place, "the bell moved the dot")
-        home.setFilterIsOn(false)
+        home.setFilterMark(.none)
         home.view.layoutIfNeeded()
-        #expect(dot.isHidden && filter.accessibilityValue == nil)
+        #expect(dot.isHidden && filter.accessibilityValue == nil && filter.configuration?.image == plain)
     }
 
     @Test func theGridOfTheIPadWearsTheSameDot() async throws {
@@ -162,9 +166,13 @@ struct AttentionModelTests {
         page.refresh()
         let dot = try #require(Self.first(FilterDot.self, in: page.view))
         #expect(dot.isHidden)
-        chrome.fleetFilterIsOn = true
+        chrome.fleetFilterMark = .hidesWaiting
         try await readTestProgress("the dot didn't come") { !dot.isHidden }
-        #expect(Self.button(labelled: "Filter Fonsos", in: page.view)?.accessibilityValue == "on")
+        let filter = try #require(Self.button(labelled: "Filter Fonsos", in: page.view))
+        #expect(filter.accessibilityValue == "On. A Fonso that it hides is waiting for you.")
+        chrome.fleetFilterMark = .on
+        try await readTestProgress("the dot stayed") { dot.isHidden }
+        #expect(filter.accessibilityValue == "On")
     }
 
     /// The bell shows with its number while the list has anything. The

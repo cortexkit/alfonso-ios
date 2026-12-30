@@ -529,7 +529,7 @@ struct AnswerHistoryPageTests: AsyncPredicateTestWaits {
 
     @Test func catalogPackagePictureLoadsOnlyForCatalogPackageTargets() async throws {
         let iconData = try Data(contentsOf: TestFolders.fixtures
-            .appendingPathComponent("catalog-browse-icon-v1/icon.png"))
+            .appendingPathComponent("catalog-browse-category-v1/icon.png"))
         let hashText = "f68d581ed440b1aae9ecccd7e7696c3d3157c81fae0e39e9eccd073af648c73e"
         var row = catalogRow(kind: "plugin", name: "@example/plugin-mail", title: "Mail")
         row["icon"] = ["sha256": hashText, "url": "https://catalog.cortexkit.io/v1/connectors/icons/\(hashText)"]

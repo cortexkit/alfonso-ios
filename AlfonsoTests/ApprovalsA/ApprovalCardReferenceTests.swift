@@ -205,6 +205,12 @@ struct ApprovalCardReferenceTests {
                 try #require(await WatchTestSupport.eventually { screen.screenReconfigurations > 1 })
             }
             try await waitForPage(on: screen)
+            if [.secret, .secretBatch, .flowSecrets].contains(state) {
+                // The page checks a secret's request with its computer first. What it shows until then depends on how fast that goes.
+                try #require(await WatchTestSupport.eventually {
+                    !UIKitComparison.accessibility(in: window).contains { $0.label == "In progress" }
+                }, "\(name) never finished checking")
+            }
             await waitForWords(of: name, in: window)
             let capture = try UIKitComparison.capture(window)
             try #require(capture.accessibility.contains { $0.label == "Close" }, "\(name) was not laid out with application accessibility enabled")
@@ -390,7 +396,8 @@ struct ApprovalCardReferenceTests {
             wire = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
             wire["createdAtMs"] = 1_800_000_000_000 as Int64
             wire["expiresAtMs"] = 1_800_000_600_000 as Int64
-            wire["blockUntilMs"] = 1_800_000_060_000 as Int64
+            // Two minutes: "1 min" would stand there only for the first seconds, and a slow machine needs longer for the first page.
+            wire["blockUntilMs"] = 1_800_000_120_000 as Int64
         }
         if [.settings, .settingsDeclineOnly, .settingsUnverified].contains(state) {
             // The page gets the fixture's clock, which stands at the filing time.

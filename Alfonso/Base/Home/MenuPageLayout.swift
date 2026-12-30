@@ -284,7 +284,9 @@ private final class MenuTextSizeCache: NSObject {
 
     private static let shared = MenuTextSizeCache()
     private static var reuseInCurrentRender = false
-    private static let capacity = 2_048
+    /// The Catalog can list 2,000 entries with four texts each. A list that is longer than this would be measured
+    /// whole at every drawing, because each entry pushes out the one that is needed next.
+    private static let capacity = 8_192
     private var entries: [Key: Entry] = [:]
     private var oldest: Entry?
     private var newest: Entry?

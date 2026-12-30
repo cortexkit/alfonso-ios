@@ -1243,6 +1243,42 @@
         }
       }
     },
+    "cat_section_find": {
+      "comment": "Heading above the categories of the Catalog. A plugin connects a Fonso (an AI agent) to a service such as Gmail.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Find a plugin"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eklenti bulun"
+          }
+        }
+      }
+    },
+    "cat_section_in_use": {
+      "comment": "Heading above the plugins that the person’s Fonsos (AI agents) use.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In use"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kullanılıyor"
+          }
+        }
+      }
+    },
     "cat_selected": {
       "comment": "This version is the chosen one, or this chip or row is the chosen one. A state, also spoken by VoiceOver.",
       "extractionState": "manual",
@@ -1585,6 +1621,24 @@
         }
       }
     },
+    "cat_tools_from_server": {
+      "comment": "Small line below a plugin in the Catalog: the list of what it can do comes from the service’s own server, so the Catalog doesn’t know it beforehand.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tools come from its server"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araçları kendi sunucusundan gelir"
+          }
+        }
+      }
+    },
     "cat_tools_later": {
       "comment": "Note on the page of a plugin whose actions are only known once it is connected.",
       "extractionState": "manual",
@@ -1599,6 +1653,330 @@
           "stringUnit": {
             "state": "translated",
             "value": "İşlemler, bağlantı kurduğunuzda listelenir."
+          }
+        }
+      }
+    },
+    "cat_topic_ai_models": {
+      "comment": "Category of plugins in the Catalog: services that offer AI models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI models"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yapay zekâ modelleri"
+          }
+        }
+      }
+    },
+    "cat_topic_browser": {
+      "comment": "Category of plugins in the Catalog: using a web browser or the programs on a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browser and desktop"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tarayıcı ve masaüstü"
+          }
+        }
+      }
+    },
+    "cat_topic_calendar": {
+      "comment": "Category of plugins in the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Takvim"
+          }
+        }
+      }
+    },
+    "cat_topic_code": {
+      "comment": "Category of plugins in the Catalog: writing and publishing software.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kod"
+          }
+        }
+      }
+    },
+    "cat_topic_communication": {
+      "comment": "Category of plugins in the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages and email"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar ve e-posta"
+          }
+        }
+      }
+    },
+    "cat_topic_data": {
+      "comment": "Category of plugins in the Catalog: databases, tables and analysis.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Data"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Veriler"
+          }
+        }
+      }
+    },
+    "cat_topic_design": {
+      "comment": "Category of plugins in the Catalog: drawing and layout.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Design"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasarım"
+          }
+        }
+      }
+    },
+    "cat_topic_documents": {
+      "comment": "Category of plugins in the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents and files"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belgeler ve dosyalar"
+          }
+        }
+      }
+    },
+    "cat_topic_finance": {
+      "comment": "Category of plugins in the Catalog: payments, invoices and accounts.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Money"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Para"
+          }
+        }
+      }
+    },
+    "cat_topic_infrastructure": {
+      "comment": "Category of plugins in the Catalog: running software on servers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers and cloud"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sunucular ve bulut"
+          }
+        }
+      }
+    },
+    "cat_topic_lifestyle": {
+      "comment": "Category of plugins in the Catalog: shopping, sport, travel, home.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everyday life"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Günlük yaşam"
+          }
+        }
+      }
+    },
+    "cat_topic_media": {
+      "comment": "Category of plugins in the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos, video and music"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fotoğraf, video ve müzik"
+          }
+        }
+      }
+    },
+    "cat_topic_meetings": {
+      "comment": "Category of plugins in the Catalog: notes and recordings of meetings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Meetings"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toplantılar"
+          }
+        }
+      }
+    },
+    "cat_topic_observability": {
+      "comment": "Category of plugins in the Catalog: watching running software for errors and outages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monitoring"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzleme"
+          }
+        }
+      }
+    },
+    "cat_topic_other": {
+      "comment": "Last category of plugins in the Catalog: all that belong to no other category.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer"
+          }
+        }
+      }
+    },
+    "cat_topic_sales": {
+      "comment": "Category of plugins in the Catalog.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sales and marketing"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satış ve pazarlama"
+          }
+        }
+      }
+    },
+    "cat_topic_search": {
+      "comment": "Category of plugins in the Catalog: finding information on the web and in collections.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search and research"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arama ve araştırma"
+          }
+        }
+      }
+    },
+    "cat_topic_tasks": {
+      "comment": "Category of plugins in the Catalog: to-do lists and planning.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tasks and projects"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görevler ve projeler"
           }
         }
       }

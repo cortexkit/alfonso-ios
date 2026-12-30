@@ -7,7 +7,7 @@ import Testing
 struct CatalogPublicReaderTests {
     @Test("every frozen browse page decodes")
     func frozenBrowsePages() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse.json")
         for key in ["complete", "filtered", "plugins", "searched"] {
             let page = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: key))
             #expect(!page.packages.isEmpty)
@@ -34,7 +34,7 @@ struct CatalogPublicReaderTests {
 
     @Test("frozen refused pages are not valid envelopes")
     func frozenRefusals() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse.json")
         let refusals = try #require(fixture["refusals"] as? [Any])
         #expect(refusals.count == 12)
         for refusal in refusals {
@@ -49,7 +49,7 @@ struct CatalogPublicReaderTests {
     @Test("ability namespace and platforms are independent optional fields")
     func frozenAbilities() throws {
         let fixture = try CatalogFixtures.object(
-            "catalog-browse-icon-v1", "browse-ability.json")
+            "catalog-browse-category-v1", "browse-ability.json")
         for key in ["filtered", "mixed"] {
             _ = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: key))
         }
@@ -67,7 +67,7 @@ struct CatalogPublicReaderTests {
     @Test("all three frozen plugin metadata modes decode")
     func frozenPluginMetadata() throws {
         let fixture = try CatalogFixtures.object(
-            "catalog-browse-icon-v1", "browse-plugin-tools.json")
+            "catalog-browse-category-v1", "browse-plugin-tools.json")
         let page = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "filtered"))
         #expect(page.packages.count == 3)
         #expect(page.packages[0].plugin?.reads == 2)
@@ -99,7 +99,7 @@ struct CatalogPublicReaderTests {
     }
 
     @Test func recordedTitlesKeepPublisherAndPackageIdentityInSearch() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse-title.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse-title.json")
         let page = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "complete"))
         #expect(!page.droppedRow && page.cursor == nil)
         #expect(page.packages.map(\.displayTitle) == ["Code and web", "Board tidy · @vendor", "@vendor/skill-title-untitled"])
@@ -153,7 +153,7 @@ struct CatalogPublicReaderTests {
 
     @Test("local search matches the frozen server result")
     func searchMatchesFrozenServerResult() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse.json")
         let walk = try #require(fixture["cursor_walk"] as? [Any])
         let packages = try walk.flatMap { try CatalogBrowseDecoder.decode(CatalogFixtures.body($0)).packages }
         let expected = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "searched"))
@@ -163,7 +163,7 @@ struct CatalogPublicReaderTests {
 
     @Test("search is case and diacritic insensitive and treats wildcard characters literally")
     func literalSearch() throws {
-        let fixture = try CatalogFixtures.object("catalog-browse-icon-v1", "browse.json")
+        let fixture = try CatalogFixtures.object("catalog-browse-category-v1", "browse.json")
         let complete = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "complete"))
         let result = CatalogBrowseResult(packages: complete.packages, state: .complete, isStale: false)
         #expect(CatalogPublicSearch.packages(in: result, query: "%_!").map(\.name)
@@ -326,7 +326,7 @@ extension CatalogPublicReaderTests {
     func refusedCursor() async throws {
         try await withCatalogNetwork {
             let fixture = try CatalogFixtures.object(
-                "catalog-browse-icon-v1", "browse.json")
+                "catalog-browse-category-v1", "browse.json")
             let refusals = try #require(fixture["refusals"] as? [Any])
             let refusedBody = try CatalogFixtures.body(refusals[4])
             CatalogURLStub.install([

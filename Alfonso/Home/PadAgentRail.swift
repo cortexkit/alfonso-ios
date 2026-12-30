@@ -171,9 +171,11 @@ enum PadGlassControls {
         return view
     }
 
+    static let symbolSize = UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)
+
     static func button(_ symbol: String, label: String, action: @escaping () -> Void) -> UIButton {
         let button = UIButton(type: .custom)
-        button.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 16, weight: .semibold)), for: .normal)
+        button.setImage(UIImage(systemName: symbol, withConfiguration: symbolSize), for: .normal)
         button.tintColor = PaperPalette.ink
         button.accessibilityLabel = label
         button.addAction(UIAction { _ in action() }, for: .touchUpInside)

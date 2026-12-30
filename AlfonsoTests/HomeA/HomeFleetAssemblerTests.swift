@@ -76,6 +76,21 @@ struct HomeFleetAssemblerTests {
         #expect(assembly.dockItems.first { $0.agentID == "calm" }?.needsAttention == false)
     }
 
+    /// The dot on the filter's button is for those that the filter leaves out, not for those on the strip.
+    @Test func onlyAHiddenFonsoThatWaitsIsWorthADot() throws {
+        let rows = [try fleetRow(id: "ios", session: "s1", project: "alfonso-ios"), try fleetRow(id: "pf", session: "s2", project: "prefrontal")]
+        func hides(_ sessions: String..., filter: FleetFilter = FleetFilter(projects: ["alfonso-ios"])) throws -> Bool {
+            HomeFleetAssembler.assemble(
+                rows: rows, pendingAsks: try sessions.map { try ask(session: $0, blocking: false) }, activeID: nil, filter: filter,
+                face: { _ in nil }).hidesWaiting
+        }
+        #expect(try !hides())
+        #expect(try !hides("s1"), "the one that waits is on the strip")
+        #expect(try hides("s2"))
+        #expect(try hides("s1", "s2"))
+        #expect(try !hides("s1", "s2", filter: FleetFilter()))
+    }
+
     @Test func filterHidesRowsBeforeArrangementAndFocusFallsBackToNeediest() throws {
         let rows = [
             try fleetRow(id: "ios", session: "s1", project: "alfonso-ios"),
