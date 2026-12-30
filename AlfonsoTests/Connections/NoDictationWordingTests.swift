@@ -13,8 +13,7 @@ struct NoDictationWordingTests {
         // iOS's own keyboard dictation, refused in fields that take a key.
         "CatalogKeyFields.swift": ["insertDictationResult(_ dictationResult: [UIDictationPhrase])"],
         // Dictation on the computer, which its spending rules cover.
-        "BudgetsLayout.swift": ["A call or a dictation can't wait for a card."],
-        "BudgetsPage.swift": ["Voice messages, dictation and calls don't count."],
+        "BudgetsHelpSheet.swift": ["A call or a dictation can't wait for a card.", "Voice messages, dictation and calls don't count."],
     ]
 
     @Test func noAppSourceMentionsDictation() throws {

@@ -93,7 +93,7 @@ import UIKit
         #expect(media.rules.map(\.ruleId) == (explicit ? ["video-review"] : []))
         let page = try await Self.hostedTexts(status: status)
         #expect(page.contains("Check a Fonso"))
-        #expect(page.contains("Ask every time (default)") == !explicit)
+        #expect(page.contains(explicit ? "Everything else" : "All generated media") && page.contains("Asks every time"))
         #expect(page.contains("Everyone · Video") == explicit)
 
         let check = try BudgetWire.decode(BudgetMediaCheck.self, from: BudgetsTestsHelpers.sample(BudgetMediaTestsHelpers.set, "\(example).media-check.reply"))
@@ -376,15 +376,14 @@ import UIKit
     func theReadingNamesItsSourceWhetherOrNotOtherComputersAgree(_ name: String) async throws {
         let data = try BudgetsTestsHelpers.sample("budget-fleet-v1.3", "\(name).reply")
         let status = try BudgetWire.decode(BudgetStatus.self, from: data)
-        let words = try await Self.hostedTexts(status: status, computer: "Library")
-        #expect(words.contains { $0.hasPrefix("These limits apply on Library. Totals include spending that other computers reported for the same day or month.") })
+        let words = Self.explained(status, computer: "Library")
+        #expect(words.contains("These limits apply on Library. Totals include spending that other computers reported for the same day or month."))
         #expect(words.contains("Limits differ on Workshop Desk.") == (name == "status-limits-differ"))
-        #expect(words.contains("Change this setting in Alfonso on Library."))
+        #expect(words.contains("You change limits and media rules in Alfonso on Library."))
         #expect(!words.contains { $0.contains("The same limits apply on every computer") })
     }
 
-    /// What another computer has set differently. Only amounts, or a
-    /// difference nobody can name, are a warning at the top.
+    /// What another computer has set differently: the page marks that computer, and the sheet says all of it.
     @Test(arguments: [
         ("same", false, []), ("amounts-differ", true, []), ("older-tracker", true, []), ("unknown-choice", true, []),
         ("at-limit-differs", false, ["At a limit, Workshop Desk stops paid work. Studio asks you first."]),
@@ -400,8 +399,9 @@ import UIKit
     func anotherComputersSettingsAreSaidBesideIt(name: String, warns: Bool, sentences: [String]) async throws {
         let status = try BudgetWire.decode(
             BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.4", "status-\(name).reply"))
-        let words = try await Self.hostedTexts(status: status, computer: "Studio")
-        #expect(words.contains("Limits differ on Workshop Desk.") == warns)
+        let page = try await Self.hostedTexts(status: status, computer: "Studio"), words = Self.explained(status, computer: "Studio")
+        #expect(words.contains("Limits differ on Workshop Desk.") == warns && page.contains("Its limits are different") == warns)
+        #expect(page.contains("Its rules are different") == (!warns && !sentences.isEmpty))
         let starts = ["At a limit, Workshop", "If spending can't be checked, Workshop", "A day on Workshop"]
         #expect(words.filter { text in starts.contains { text.hasPrefix($0) } } == sentences)
     }
@@ -427,22 +427,21 @@ import UIKit
         object["overall"] = overall
         let status = try BudgetWire.decode(BudgetStatus.self, from: JSONSerialization.data(withJSONObject: object))
         let words = try await Self.hostedTexts(status: status, computer: "Studio")
-        #expect(words.contains("No general spending limits are set on Studio. Media rules are separate."))
+        #expect(words.contains("Limit for each Fonso") && words.contains("None") && words.contains("No limit"))
         #expect(words.contains("One-off $2.00 · $0.12 left"))
-        #expect(words.contains("These rules apply on Studio. Media made by Fonsos counts across computers with the same rule and period. Voice messages, dictation and calls don't count."))
     }
 
 @Test func theSectionSitsJustBeforeAtLimit() async throws {
         let texts = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status())
         let header = try #require(texts.firstIndex(of: "GENERATED MEDIA"))
-        let atLimit = try #require(texts.firstIndex(of: "At a limit: Refuse"))
+        let atLimit = try #require(texts.firstIndex(of: "At a limit"))
+        #expect(texts.contains("Paid work is refused"))
         let rules = try #require(texts.firstIndex(of: "CMO · Video"))
         #expect(header < rules && rules < atLimit)
-        #expect(texts.contains("These rules apply on home-mac. Media made by Fonsos counts across computers with the same rule and period. Voice messages, dictation and calls don't count."))
         #expect(texts.contains("One-off $2.00 · $0.12 left"))
         #expect(texts.contains("Check a Fonso"))
-        #expect(texts.contains("They are changed on a computer, not from the phone."))
-        #expect(!texts.contains("Ask every time (default)"))
+        let other = try #require(texts.firstIndex(of: "Everything else"))
+        #expect(rules < other && other < atLimit && texts.contains("Asks every time"))
         #expect(!texts.contains { $0.contains("example-") })
     }
 
@@ -451,28 +450,29 @@ import UIKit
         let shares = try #require(rule["by_computer"] as? [String: Any])
         let share = try #require(shares.first)
         rule["by_computer"] = [share.key: share.value]
-        let one = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: [rule]))
+        let one = try Self.explained(BudgetMediaTestsHelpers.status(media: [rule]))
         #expect(one.contains { $0.contains("counts across computers with the same rule and period") })
         for breakdown in [[:], nil] as [[String: Any]?] {
             rule["by_computer"] = breakdown
-            let local = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: [rule]))
+            let local = try Self.explained(BudgetMediaTestsHelpers.status(media: [rule]))
             #expect(local.contains { $0.contains("count only spending on home-mac") })
             #expect(!local.contains { $0.contains("counts across computers") })
         }
         rule["by_computer"] = "unreadable"
         let unknown = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: [rule]))
         #expect(unknown.contains("One-off $2.00 · $0.12 left"))
-        #expect(!unknown.contains { $0.contains("count only spending") || $0.contains("counts across computers") })
+        let explained = try Self.explained(BudgetMediaTestsHelpers.status(media: [rule]))
+        #expect(!explained.contains { $0.contains("count only spending") || $0.contains("counts across computers") })
     }
 
 @Test func mixedZonesCountOnlyTheMatchingPeriodAndKeepTheSourceName() async throws {
         let status = try BudgetWire.decode(BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.3", "status-zone-mismatch.reply"))
         let words = try await Self.hostedTexts(status: status, computer: "Studio Desk")
-        #expect(words.contains { $0.hasPrefix("These rules apply on Studio Desk. Media made by Fonsos counts across computers") })
         #expect(words.contains("$10.00 a day · $5.00 left"))
-        #expect(words.contains("Limits differ on New York Desk."))
-        #expect(words.contains("This report doesn’t count for today or this month."))
-        #expect(!words.contains("This report is from an earlier period and isn't counted."))
+        #expect(words.contains("New York Desk") && words.contains("Its limits are different"))
+        let explained = Self.explained(status, computer: "Studio Desk")
+        #expect(explained.contains("Media made by Fonsos counts across computers with the same rule and period."))
+        #expect(explained.contains("Limits differ on New York Desk."))
     }
 
 @Test func aSavedStopPolicyDistinguishesTheRegularLimitFromMediaAlone() async throws {
@@ -480,21 +480,19 @@ import UIKit
         object["when_unreachable"] = "stop"
         let status = try BudgetWire.decode(BudgetStatus.self, from: JSONSerialization.data(withJSONObject: object))
         let note = "Media allowances alone use the last known totals."
-        let saved = try await Self.hostedTexts(status: status)
-        #expect(saved.contains(note))
-        let defaults = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status())
-        #expect(!defaults.contains(note))
+        #expect(Self.explained(status).contains(note))
+        #expect(try !Self.explained(BudgetMediaTestsHelpers.status()).contains(note))
     }
 
 @Test func budgetScopeAndStopPolicyNameTheServingComputer() async throws {
         var object = try BudgetMediaTestsHelpers.payload()
         object["when_unreachable"] = "stop"
         let status = try BudgetWire.decode(BudgetStatus.self, from: JSONSerialization.data(withJSONObject: object))
-        let words = try await Self.hostedTexts(status: status, computer: "Workshop")
+        let words = Self.explained(status, computer: "Workshop")
         #expect(words.contains { $0.contains("If Workshop hasn't synced for 60 seconds") && $0.contains("until Workshop syncs.") })
         var rule = try #require(try Self.mediaEntries().first as? [String: Any])
         rule["by_computer"] = [:] as [String: Any]
-        let local = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: [rule]), computer: "Workshop")
+        let local = try Self.explained(BudgetMediaTestsHelpers.status(media: [rule]), computer: "Workshop")
         #expect(local.contains { $0.contains("Media allowances count only spending on Workshop.") })
     }
 
@@ -502,18 +500,16 @@ import UIKit
         let old = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(dropping: "media"))
         #expect(!old.contains("GENERATED MEDIA"))
         #expect(!old.contains("Check a Fonso"))
-        #expect(!old.contains("Ask every time (default)"))
-        #expect(old.contains("At a limit: Refuse"))
+        #expect(!old.contains("Asks every time"))
+        #expect(old.contains("At a limit") && old.contains("Paid work is refused"))
 
         let empty = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: [Any]()))
-        #expect(empty.contains("Ask every time (default)"))
-        #expect(empty.contains("Applies when no rule matches."))
+        #expect(empty.contains("All generated media") && empty.contains("Asks every time"))
 
         let malformed = try await Self.hostedTexts(status: BudgetMediaTestsHelpers.status(media: ["x": 1]))
         #expect(malformed.contains("The rules for generated media can't be shown on this phone."))
-        #expect(!malformed.contains("Ask every time (default)"))
-        #expect(malformed.contains("All paid usage"))
-        #expect(malformed.contains("At a limit: Refuse"))
+        #expect(!malformed.contains("Asks every time"))
+        #expect(malformed.contains("Paid work is refused"))
     }
 
 @Test(arguments: [false, true])
@@ -675,6 +671,13 @@ private struct TimedOut: Error {}
         let hide = try await host(page, category: .large)
         defer { hide() }
         return texts(page.view)
+    }
+
+    /// The sentences of the sheet that explains the page.
+    private static func explained(_ status: BudgetStatus, computer: String = "home-mac") -> [String] {
+        let home = BudgetsModel.Computer(key: "home", name: computer, client: BudgetMediaTestsHelpers.Client())
+        return BudgetsPresentation(reading: .init(computer: home, status: status, events: [], readAt: Date()), names: BudgetMediaTestsHelpers.names(),
+                                   paired: [home], machineIDs: [:], now: Date()).explanations.flatMap(\.sentences)
     }
 
     private static func labels(_ view: UIView) -> [UILabel] {

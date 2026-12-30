@@ -35,11 +35,15 @@ struct BudgetsPresentation {
         static func money(_ nanos: Decimal) -> String {
             SentenceValues().dollars(nanos / 1_000_000_000)
         }
+
+        var limitText: String? { limit.map { SentenceValues().shortDollars(Decimal($0) / 1_000_000_000) } }
     }
 
     struct Row {
         let name: String
-        let detail: String?
+        var detail: String? = nil
+        /// What the person should know about these amounts, in amber.
+        var warnings: [String] = []
         let artwork: Artwork
         let today: Period
         let month: Period
@@ -59,11 +63,6 @@ struct BudgetsPresentation {
         }
 
         var title: String { String(localized: .Budgets.budgetFolded(count: folded.count)) }
-    }
-
-    struct ComputerRow {
-        let row: Row
-        let notes: [String]
     }
 
     struct EventRow {
@@ -94,13 +93,24 @@ struct BudgetsPresentation {
     }
 
     var overall: Row {
-        row(String(localized: .Budgets.budgetAllUsage), String(localized: .Budgets.budgetAllUsageText), .symbol("globe"), status.overall)
+        row(String(localized: .Budgets.budgetAllUsage), nil, .none, status.overall)
     }
 
-    var defaults: Row {
-        Row(name: String(localized: .Budgets.budgetEveryFonso), detail: String(localized: .Budgets.budgetEveryFonsoText), artwork: .symbol("person.2"),
-            today: Period(amount: nil, limit: status.alfonsoDefault.dayNanos),
-            month: Period(amount: nil, limit: status.alfonsoDefault.monthNanos))
+    /// The calls that today's amount doesn't have yet.
+    var notPriced: String? {
+        let count = status.unresolvedUnmatchedMeteredCalls
+        return count > 0 ? String(localized: .Budgets.budgetNoPrice(calls: count)) : nil
+    }
+
+    /// The limit that a Fonso without one of its own has.
+    var fonsoLimit: (name: String, values: [String]) {
+        let limits = status.alfonsoDefault
+        func amount(_ nanos: UInt64) -> String { SentenceValues().shortDollars(Decimal(nanos) / 1_000_000_000) }
+        let values = [limits.dayNanos.map { String(localized: .Budgets.budgetADay(amount: amount($0))) },
+                      limits.monthNanos.map { String(localized: .Budgets.budgetAMonth(amount: amount($0))) }].compactMap(\.self)
+        let someHaveTheirOwn = status.alfonso.values.contains { $0.day.source == "override" || $0.month.source == "override" }
+        return (String(localized: someHaveTheirOwn ? .Budgets.budgetEachOtherFonso : .Budgets.budgetEachFonso),
+                values.isEmpty ? [String(localized: .Budgets.budgetNone)] : values)
     }
 
     var alfonsos: Fold {
@@ -108,17 +118,19 @@ struct BudgetsPresentation {
             let name = names.agents[id]
             let amounts = status.alfonso[id]
             let own = amounts?.day.source == "override" || amounts?.month.source == "override"
-            return row(name?.name ?? String(localized: .Budgets.anotherFonsoFirst), own ? String(localized: .Budgets.budgetOwnLimits) : String(localized: .Budgets.budgetUsesDefault),
-                .creature(name?.creature), amounts, own: own, usesDefaults: true)
+            return row(name?.name ?? String(localized: .Budgets.anotherFonsoFirst), nil, .creature(name?.creature), amounts, own: own, usesDefaults: true)
         })
     }
 
     var projects: Fold {
         let known = names.projects
+        let counts = Dictionary(known.values.map { ($0.name, 1) }, uniquingKeysWith: +)
         return Fold(Set(known.keys).union(status.project.keys).sorted().map { id in
             let name = known[id]
             let amounts = status.project[id]
-            return row(name?.name ?? String(localized: .Budgets.budgetAnotherProject), name?.workspace, .symbol("folder"), amounts,
+            // The workspace only tells two projects with one name apart.
+            let workspace = name.flatMap { counts[$0.name, default: 0] > 1 ? $0.workspace : nil }
+            return row(name?.name ?? String(localized: .Budgets.budgetAnotherProject), workspace, .symbol("folder"), amounts,
                 own: amounts?.day.limitNanos != nil || amounts?.month.limitNanos != nil)
         })
     }
@@ -162,13 +174,19 @@ struct BudgetsPresentation {
             ownLimits: own)
     }
 
-    /// The computers whose amounts differ, or that can only say that
-    /// something does. What else differs stands beside the computer. Nil for a computer without a name.
-    var differingLimits: [String?] {
-        (status.computers ?? []).filter { computer in
-            guard !computer.limitsMatch else { return false }
-            return computer.differs?.contains { $0.what == "limits" } == true || differences(of: computer).isEmpty
-        }.map { name(machine: $0.computer, reportedName: $0.name) }
+    /// Whether `computer` has other limits, or can only say that something differs.
+    private func limitsDiffer(on computer: BudgetStatus.Computer) -> Bool {
+        guard !computer.limitsMatch else { return false }
+        return computer.differs?.contains { $0.what == "limits" } == true || differences(of: computer).isEmpty
+    }
+
+    /// All that other computers have set differently, in sentences.
+    var differences: [String] {
+        (status.computers ?? []).filter { !$0.limitsMatch }.flatMap { computer in
+            let limits = limitsDiffer(on: computer)
+                ? [String(localized: .Budgets.budgetsDifferOn(computer: name(machine: computer.computer, reportedName: computer.name)))] : []
+            return limits + differences(of: computer)
+        }
     }
 
     /// What else `computer` has set differently, in sentences. A setting or a
@@ -194,7 +212,7 @@ struct BudgetsPresentation {
         }
     }
 
-    var computerRows: [ComputerRow] {
+    var computerRows: [Row] {
         let reports = status.computers ?? []
         let day = status.overall.day.byComputer ?? [:]
         let month = status.overall.month.byComputer ?? [:]
@@ -218,41 +236,29 @@ struct BudgetsPresentation {
     }
 
     private func computer(name: String?, report: BudgetStatus.Computer?, day: BudgetStatus.Spend?,
-                          month: BudgetStatus.Spend?) -> ComputerRow {
+                          month: BudgetStatus.Spend?) -> Row {
         let name = name ?? String(localized: .Budgets.budgetsAnotherComputer)
         let hasPart = day != nil || month != nil
         if let report, !report.this, report.timeZone == nil, !hasPart {
-            return ComputerRow(row: Row(name: name, detail: String(localized: .Budgets.budgetSpendingUnread), artwork: .symbol("desktopcomputer"),
-                                        today: Period(amount: nil), month: Period(amount: nil)),
-                               notes: [String(localized: .Budgets.budgetUpdateBoth(computer: reading.computer.name))])
+            return Row(name: name, detail: String(localized: .Budgets.budgetUpdateBoth(computer: reading.computer.name)),
+                       warnings: [String(localized: .Budgets.budgetSpendingUnread)], artwork: .symbol("desktopcomputer"),
+                       today: Period(amount: nil), month: Period(amount: nil))
         }
         let reported = report?.writtenAtMs.map(Self.date) ?? (report?.this == true && hasPart ? reading.readAt : nil)
         let stale = report?.stale == true || (reported.map { now.timeIntervalSince($0) > 5 * 60 } ?? false)
-        let detail: String
+        var detail: String?, warnings: [String] = []
         if stopPaidWork, report?.this == true, status.syncedAtMs == nil {
-            detail = String(localized: .Budgets.budgetNotSynced)
+            warnings.append(String(localized: .Budgets.budgetNotSynced))
         } else if let reported {
-            let time = reportTime(reported)
-            detail = stale ? String(localized: .Budgets.budgetOutOfDate(time: time)) : String(localized: .Budgets.budgetReported(time: time))
+            if stale { warnings.append(String(localized: .Budgets.budgetLastReport(time: reportTime(reported)))) }
         } else {
             detail = String(localized: .Budgets.budgetNoReport)
         }
-        var notes: [String] = []
-        if let day, day.heldNanos != 0 || day.estimatedNanos != 0 {
-            notes.append(String(localized: .Budgets.budgetParts(charged: Period.money(Decimal(day.pricedNanos)), held: Period.money(Decimal(day.heldNanos)), estimated: Period.money(Decimal(day.estimatedNanos)))))
-        } else if let month, month.heldNanos != 0 || month.estimatedNanos != 0 {
-            notes.append(String(localized: .Budgets.budgetParts(charged: Period.money(Decimal(month.pricedNanos)), held: Period.money(Decimal(month.heldNanos)), estimated: Period.money(Decimal(month.estimatedNanos)))))
+        if let report, !report.limitsMatch {
+            warnings.append(String(localized: limitsDiffer(on: report) ? .Budgets.budgetLimitsDiffer : .Budgets.budgetRulesDiffer))
         }
-        if report?.writtenAtMs != nil, day == nil || month == nil {
-            if day != nil { notes.append(String(localized: .Budgets.budgetOnlyToday)) }
-            else if month != nil { notes.append(String(localized: .Budgets.budgetOnlyMonth)) }
-            else { notes.append(String(localized: .Budgets.budgetCountsNothing)) }
-        } else if stale, hasPart {
-            notes.append(String(localized: .Budgets.budgetIncludesLast))
-        }
-        if let report, !report.limitsMatch { notes += differences(of: report) }
-        return ComputerRow(row: Row(name: name, detail: detail, artwork: .symbol("desktopcomputer"),
-            today: Period(amount: day?.total), month: Period(amount: month?.total)), notes: notes)
+        return Row(name: name, detail: detail, warnings: warnings, artwork: .symbol("desktopcomputer"),
+                   today: Period(amount: day?.total), month: Period(amount: month?.total))
     }
 
     func events(cardIsOpen: (String) -> Bool) -> [EventRow] {
@@ -295,7 +301,7 @@ struct BudgetsPresentation {
 
     private func reportTime(_ date: Date) -> String {
         let time = clock(date)
-        return calendar.isDate(date, inSameDayAs: now) ? String(localized: .Budgets.budgetReportToday(time: time))
+        return calendar.isDate(date, inSameDayAs: now) ? time
             : String(localized: .Budgets.budgetReportDay(day: values.day(date, month: .abbreviated, year: .never), time: time))
     }
 

@@ -123,9 +123,9 @@ import UIKit
         let now = BudgetsPresentation.date(1_773_144_000_000)
         func lines(_ status: BudgetStatus) -> String {
             let page = presentation(status, at: now)
-            return [String(reflecting: page.overall), String(reflecting: page.defaults), String(reflecting: page.alfonsos),
+            return [String(reflecting: page.overall), String(reflecting: page.fonsoLimit), String(reflecting: page.alfonsos),
                     String(reflecting: page.projects), String(reflecting: page.signIns), String(reflecting: page.uncountedKeys),
-                    String(reflecting: page.computerRows), page.differingLimits.compactMap(\.self).joined(), page.zoneSentence, String(reflecting: status.media)].joined(separator: "\n")
+                    String(reflecting: page.computerRows), String(reflecting: page.explanations), String(reflecting: status.media)].joined(separator: "\n")
         }
         #expect(lines(small) == lines(whole))
         let newest = try #require(recorded.first { $0.request.method == FedOperation.spendLimitsEvents.rawValue })
@@ -137,15 +137,14 @@ import UIKit
         let status = try Self.status("status-stale-rollover")
         let date = BudgetsPresentation.date(1767398400000)
         let rows = presentation(status, at: date, extraPaired: [computer("offline", "Offline desk")]).computerRows
-        try #require(rows.map(\.row.name) == ["home-mac", "Test VM", "studio-linux", "Offline desk"])
-        #expect(rows[0].row.today.amount == 0)
-        #expect(rows[1].row.today.amount == nil)
-        #expect(rows[1].row.month.amount == 4_000_000_000)
-        #expect(rows[1].row.detail?.hasPrefix("Out of date · Last report ") == true)
-        #expect(rows[1].notes.contains("This report counts for this month but not for today."))
-        #expect(rows[2].row.today.amount == nil && rows[2].row.month.amount == 0)
-        #expect(rows[3].row.detail == "No report yet")
-        #expect(rows[3].row.today.amount == nil && rows[3].row.month.amount == nil)
+        try #require(rows.map(\.name) == ["home-mac", "Test VM", "studio-linux", "Offline desk"])
+        #expect(rows[0].today.amount == 0)
+        #expect(rows[1].today.amount == nil)
+        #expect(rows[1].month.amount == 4_000_000_000)
+        #expect(rows[1].warnings.first?.hasPrefix("Last report ") == true && rows[1].detail == nil)
+        #expect(rows[2].today.amount == nil && rows[2].month.amount == 0)
+        #expect(rows[3].detail == "No report yet" && rows[3].warnings.isEmpty)
+        #expect(rows[3].today.amount == nil && rows[3].month.amount == nil)
     }
 
     /// The tracker knows only that this computer exists, because one of the two has an older version.
@@ -154,8 +153,8 @@ import UIKit
             BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6-pretag", "status-unreadable-computer.reply"))
         let rows = presentation(status, at: BudgetsPresentation.date(1767340800000), single: true).computerRows
         try #require(rows.count == 2)
-        #expect(rows[1].row.detail == "Its spending can't be read" && rows[1].row.today.amount == nil && rows[1].row.month.amount == nil)
-        #expect(rows[1].notes == ["Update CortexKit on this computer and on home-mac."])
+        #expect(rows[1].warnings == ["Its spending can't be read"] && rows[1].today.amount == nil && rows[1].month.amount == nil)
+        #expect(rows[1].detail == "Update CortexKit on this computer and on home-mac.")
         // One that could be read before still counts with its last amounts.
         let known = try BudgetWire.decode(
             BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6-pretag", "status-unreadable-after-a-readable-record.reply"))
@@ -187,8 +186,9 @@ import UIKit
 @Test func aMissingShareDrawsADashButACountedZeroDrawsMoney() throws {
         let status = try Self.status("status-stale-rollover")
         let rows = presentation(status, at: BudgetsPresentation.date(1767398400000)).computerRows
-        let peer = try #require(rows.first { $0.row.name == "studio-linux" })
-        let row = BudgetsLayout(width: 354, category: .large).row(peer.row, share: true, notes: peer.notes).make()
+        let peer = try #require(rows.first { $0.name == "studio-linux" })
+        let layout = BudgetsLayout(width: 354, category: .large)
+        let row = layout.row(peer, columns: layout.columns(for: rows)).make()
         #expect(labels(row).compactMap(\.text).filter { $0 == "—" || $0 == "$0.00" } == ["—", "$0.00"])
     }
 
@@ -197,26 +197,23 @@ import UIKit
         let date = BudgetsPresentation.date(1767340800000)
         let unpaired = presentation(status, at: date, single: true)
         let rows = unpaired.computerRows
-        #expect(rows.map(\.row.name) == ["home-mac", "Workshop Desk", "Another computer"])
-        #expect(unpaired.differingLimits == ["Workshop Desk"])
-        let named = try #require(rows.first { $0.row.name == "Workshop Desk" })
-        let row = BudgetsLayout(width: 354, category: .large).row(named.row, share: true, notes: named.notes).make()
-        #expect(labels(row).contains { $0.text == "Workshop Desk" })
+        #expect(rows.map(\.name) == ["home-mac", "Workshop Desk", "Another computer"])
+        #expect(rows.map { $0.warnings.contains("Its limits are different") } == [false, true, false])
+        #expect(unpaired.differences.first == "Limits differ on Workshop Desk.")
 
         let paired = presentation(status, at: date)
-        #expect(paired.computerRows.map(\.row.name) == ["home-mac", "Test VM", "studio-linux"])
-        #expect(paired.differingLimits == ["Test VM"])
+        #expect(paired.computerRows.map(\.name) == ["home-mac", "Test VM", "studio-linux"])
+        #expect(paired.differences.first == "Limits differ on Test VM.")
     }
 
 @Test func reportAgeAndPolicyAreIndependent() throws {
         let status = try Self.status("status-in-period", edits: ["when_unreachable": "stop"])
         let written = BudgetsPresentation.date(1767340800000)
         let boundary = presentation(status, at: written.addingTimeInterval(300)).computerRows
-        #expect(boundary[0].row.detail == "Not synced yet")
-        #expect(boundary[1].row.detail?.hasPrefix("Reported ") == true)
+        #expect(boundary[0].warnings == ["Not synced yet"])
+        #expect(boundary[1].warnings.isEmpty && boundary[1].detail == nil, "A current report needs no words")
         let expired = presentation(status, at: written.addingTimeInterval(301)).computerRows
-        #expect(expired[1].row.detail?.hasPrefix("Out of date · Last report ") == true)
-        #expect(expired[1].notes.contains("This total includes the last amount reported."))
+        #expect(expired[1].warnings.first?.hasPrefix("Last report ") == true)
         let local = try Self.status("status-local")
         #expect(presentation(local, at: written, single: true).computerRows.isEmpty)
     }
@@ -224,23 +221,23 @@ import UIKit
 @Test func timesFollowTheIPhonesClock() throws {
         let status = try Self.status("status-in-period")
         let written = BudgetsPresentation.date(1767340800000)
-        var page = presentation(status, at: written.addingTimeInterval(300))
+        var page = presentation(status, at: written.addingTimeInterval(301))
         page.calendar.timeZone = .gmt
         page.locale = Locale(identifier: "en_US")
         #expect(page.clock(written) == "8:00\u{202F}AM")
-        #expect(page.computerRows[1].row.detail == "Reported today at 8:00\u{202F}AM")
+        #expect(page.computerRows[1].warnings == ["Last report 8:00\u{202F}AM"])
         page.locale = Locale(identifier: "de_DE")
-        #expect(page.computerRows[1].row.detail == "Reported today at 08:00")
+        #expect(page.computerRows[1].warnings == ["Last report 08:00"])
         var tomorrow = presentation(status, at: written.addingTimeInterval(86_400))
         tomorrow.calendar.timeZone = .gmt
         tomorrow.locale = Locale(identifier: "en_US")
-        #expect(tomorrow.computerRows[1].row.detail == "Out of date · Last report Jan 2 at 8:00\u{202F}AM")
+        #expect(tomorrow.computerRows[1].warnings == ["Last report Jan 2 at 8:00\u{202F}AM"])
     }
 
 @Test func foldFollowsMonthlySpendAndKeepsOwnLimitsVisible() throws {
         typealias P = BudgetsPresentation
         func row(_ name: String, _ month: Decimal, own: Bool = false) -> P.Row {
-            P.Row(name: name, detail: nil, artwork: .none, today: .init(amount: 900), month: .init(amount: month), ownLimits: own)
+            P.Row(name: name, artwork: .none, today: .init(amount: 900), month: .init(amount: month), ownLimits: own)
         }
         let fold = P.Fold([row("Zephyr", 0), row("First", 700), row("Own", 0, own: true), row("Second", 50), row("Aster", 0)])
         #expect(fold.visible.map(\.name) == ["First", "Second", "Own"])
@@ -291,9 +288,11 @@ import UIKit
 
 @Test func largestTextStacksTheCellsAndFitsTheirLabels() async throws {
         let status = try Self.status("status-in-period")
-        let first = try #require(presentation(status, at: BudgetsPresentation.date(1767340800000)).computerRows.first)
+        let rows = presentation(status, at: BudgetsPresentation.date(1767340800000)).computerRows
+        let first = try #require(rows.first)
         let layout = BudgetsLayout(width: 354, category: .accessibilityExtraExtraExtraLarge)
-        let box = layout.row(first.row, share: true, notes: first.notes)
+        #expect(layout.columns(for: rows) == nil)
+        let box = layout.row(first, columns: nil)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -319,8 +318,42 @@ import UIKit
             #expect(row.bounds.insetBy(dx: -1, dy: -1).contains(frame))
             #expect(ideal.height <= frame.height + 1, "Clipped: \(label.text ?? "")")
         }
-        let defaults = BudgetsLayout(width: 354, category: .large).row(presentation(status, at: Date()).defaults).make()
-        #expect(labels(defaults).filter { $0.text == "no limit" }.count == 2)
+    }
+
+    /// Every amount on its own line of the page, with the limit it belongs to, and nothing else in words.
+    @Test func aRowHasItsAmountsUnderTheirHeadingsAndItsLimitBelow() throws {
+        typealias P = BudgetsPresentation
+        let rows = [P.Row(name: "Maple", artwork: .none, today: .init(amount: 1_200_000_000), month: .init(amount: 96_310_000_000, limit: 150_000_000_000)),
+                    P.Row(name: "Cedar", artwork: .none, today: .init(amount: 2_000_000, limit: 2_500_000_000), month: .init(amount: 1_214_080_000_000))]
+        let layout = BudgetsLayout(width: 366, category: .large), columns = layout.columns(for: rows)
+        try #require(columns != nil)
+        let drawn = rows.map { layout.row($0, columns: columns).make() }
+        #expect(labels(drawn[0]).compactMap(\.text) == ["Maple", "$1.20", "$96.31", "of $150"])
+        #expect(labels(drawn[1]).compactMap(\.text) == ["Cedar", "$0.00", "of $2.50", "$1,214.08"])
+        #expect(drawn[0].accessibilityLabel == "Maple, Today, $1.20, This month, $96.31, of $150")
+        func end(_ text: String, in row: UIView) throws -> CGFloat {
+            let label = try #require(labels(row).first { $0.text == text })
+            return label.convert(label.bounds, to: row).maxX
+        }
+        #expect(try abs(end("$96.31", in: drawn[0]) - end("$1,214.08", in: drawn[1])) < 1)
+        let heading = layout.section("Fonsos", columns: columns).make()
+        #expect(try abs(end("This month", in: heading) - end("$96.31", in: drawn[0])) < 1)
+        #expect(try abs(end("Today", in: heading) - end("$1.20", in: drawn[0])) < 1)
+    }
+
+    /// The person's own page said "$0.00 of today's amount is held" and had more sentences than numbers.
+    @Test func theExplanationsAreOnTheSheetAndNotOnThePage() throws {
+        let status = try Self.status("status-limits-differ", edits: ["when_unreachable": "stop", "at_limit": "card"])
+        let computers = [computer("home", "home-mac"), computer("test", "Test VM")]
+        let page = BudgetsPage(model: BudgetsModel(computers: computers, reading: .init(computer: computers[0], status: status, events: [], readAt: Date())),
+                               names: BudgetNames(), sceneState: .foregroundInactive, machineIDs: { [:] })
+        let words = page.render(width: 366, category: .large).flatMap { labels($0.make()) }.compactMap(\.text)
+        #expect(words.contains("Asks you first") && words.contains("Paid work stops") && words.contains("Its limits are different"))
+        #expect(words.allSatisfy { $0.count < 45 }, "\(words.filter { $0.count >= 45 })")
+        let sheet = BudgetsHelpSheet(presentation(status, at: Date()).explanations)
+        #expect(sheet.sections.map(\.title).starts(with: ["What counts", "Whose limits these are", "At a limit", "Computers out of contact"]))
+        let explained = sheet.render(width: 358, category: .large).flatMap { labels($0.make()) }.compactMap(\.text)
+        #expect(explained.contains("Limits differ on Test VM.") && explained.contains("You change limits and media rules in Alfonso on home-mac."))
     }
 
 @Test(arguments: [("none", 0), ("one-key", 1), ("two-keys", 2)])
@@ -360,7 +393,7 @@ import UIKit
         func rows(_ machineIDs: [String: String]) -> [String] {
             BudgetsPresentation(reading: .init(computer: computer("home", "Studio"), status: status, events: [], readAt: Date()), names: BudgetNames(),
                                 paired: [computer("home", "Studio"), computer("twin", "Copy of Studio")], machineIDs: machineIDs, now: Date())
-                .computerRows.map(\.row.name)
+                .computerRows.map(\.name)
         }
         #expect(rows(["home": report.computer]).contains("Studio"))
         let shared = rows(["home": report.computer, "twin": report.computer])

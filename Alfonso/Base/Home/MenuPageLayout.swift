@@ -553,12 +553,18 @@ open class MenuScrollPage: UIViewController, Sendable {
         if missedRefresh { refresh() }
     }
 
-    package func setBar(_ title: String, image: UIImage? = nil) {
+    /// The button at the right end of the bar, for a page that has one only at times.
+    package var trailingIsHidden: Bool {
+        get { bar?.trailingIsHidden ?? true }
+        set { bar?.trailingIsHidden = newValue }
+    }
+
+    package func setBar(_ title: String, image: UIImage? = nil, trailing: PaperPageTopBar.Action? = nil) {
         guard barTitle != title || barImage !== image else { return }
         barTitle = title
         barImage = image
         bar?.removeFromSuperview()
-        let topBar = PaperPageTopBar(title: title, titleImage: image) { [weak self] in self?.close?() }
+        let topBar = PaperPageTopBar(title: title, titleImage: image, trailing: trailing) { [weak self] in self?.close?() }
         view.addSubview(topBar)
         view.accessibilityElements = [topBar, scroll]
         bar = topBar

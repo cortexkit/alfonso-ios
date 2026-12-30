@@ -77,7 +77,8 @@ struct DemoWorldPagesTests {
                    sourceLocation: SourceLocation = #_sourceLocation) async throws {
             var missing = words
             var arrived = false
-            let deadline = ContinuousClock.now + .seconds(15)
+            // A page is there within a second here. GitHub's machines have needed more than fifteen.
+            let deadline = ContinuousClock.now + .seconds(60)
             repeat {
                 try await Task.sleep(for: .milliseconds(50))
                 let labels = labels(in: window)

@@ -3,6 +3,7 @@ import UIKit
 @MainActor
 struct BudgetsLayout {
     typealias Period = BudgetsPresentation.Period
+    typealias Row = BudgetsPresentation.Row
     let width: CGFloat
     let category: UIContentSizeCategory
     private let inset: CGFloat = 14
@@ -32,35 +33,154 @@ struct BudgetsLayout {
         return .scrollGroup(divided, width: width, top: 0, style: .warm(radius: 22))
     }
 
-    func row(_ row: BudgetsPresentation.Row, asksFirst: Bool = false,
-             share: Bool = false, notes: [String] = []) -> MenuBox {
-        let artwork = icon(row.artwork)
-        let titleWidth = inside - (artwork.map { $0.size.width + 10 } ?? 0)
-        let name = MenuBox.text(row.name, font(16, .semibold, .body), PaperPalette.ink, width: titleWidth)
-        let headline: MenuBox
-        if row.today.reached || row.month.reached {
-            let mark = limitMark(asksFirst: asksFirst, width: titleWidth)
-            headline = name.size.width + 8 + mark.size.width <= titleWidth
-                ? .line([name, mark], gap: 8)
-                : .column([name, mark], gap: 4, width: titleWidth)
-        } else {
-            headline = name
-        }
-        let subtitle = row.detail.map { MenuBox.text($0, font(13, .regular, .footnote), PaperPalette.inkSoft, width: titleWidth) }
-        let words = MenuBox.column([headline] + [subtitle].compactMap { $0 }, gap: 2, width: titleWidth)
-        let title = MenuBox.line([artwork, words].compactMap { $0 }, gap: 10)
+    // MARK: Amounts
 
-        let stacked = category.isAccessibilityCategory
-        let columnGap: CGFloat = 24
-        let columnWidth = stacked ? inside : (inside - columnGap) / 2
-        let day = period(String(localized: .Budgets.budgetToday), row.today, share: share, width: columnWidth)
-        let month = period(String(localized: .Budgets.budgetThisMonth), row.month, share: share, width: columnWidth)
-        let periods = stacked ? MenuBox.column([day, month], gap: 12, width: inside)
-            : .line([day, month], gap: columnGap, centered: false)
-        let figures = MenuBox.column([title, periods], gap: 12, width: inside)
-        let details = notes.map { MenuBox.text($0, font(13, .regular, .footnote), PaperPalette.inkSoft, width: inside, bodyLeading: true) }
-        return MenuBox.column([figures] + details, gap: 8, width: inside)
-            .inset(x: inset, top: 16, bottom: 16, width: width)
+    /// The card at the top: what all paid work has cost today and this month.
+    func overview(_ row: Row, asksFirst: Bool = false, note: String? = nil) -> MenuBox {
+        let isStacked = category.isAccessibilityCategory, gap: CGFloat = 24
+        let column = isStacked ? inside : (inside - gap) / 2
+        let periods = [(String(localized: .Budgets.budgetToday), row.today), (String(localized: .Budgets.budgetThisMonth), row.month)].map { title, period in
+            figures(title, period, valueFont: font(22, .semibold, .title2), saysNoLimit: true, width: column)
+        }
+        let mark = row.today.reached || row.month.reached ? limitMark(asksFirst: asksFirst, width: inside) : nil
+        let words = note.map { MenuBox.text($0, font(13, .regular, .footnote), PaperPalette.inkSoft, width: inside, bodyLeading: true) }
+        let amounts = isStacked ? MenuBox.column(periods, gap: 14, width: inside) : .line(periods, gap: gap, centered: false)
+        return MenuBox.column([mark, amounts, words].compactMap(\.self), gap: 12, width: inside).inset(x: inset, top: 16, bottom: 16, width: width)
+    }
+
+    /// Where today's and this month's amounts stand in all rows of a card.
+    struct Columns: Equatable {
+        let day: CGFloat
+        let month: CGFloat
+        static let gap: CGFloat = 12
+    }
+
+    /// Nil where the amounts leave the names too little room. Then each row has its amounts below its name.
+    func columns(for rows: [Row]) -> Columns? {
+        guard !category.isAccessibilityCategory else { return nil }
+        func widest(_ title: String, _ periods: [Period]) -> CGFloat {
+            ([heading(title, width: inside)] + periods.flatMap { amountLines($0, width: inside) }).map(\.size.width).max() ?? 0
+        }
+        let columns = Columns(day: widest(String(localized: .Budgets.budgetToday), rows.map(\.today)),
+                              month: widest(String(localized: .Budgets.budgetThisMonth), rows.map(\.month)))
+        return inside - 42 - columns.day - columns.month - 2 * Columns.gap >= 96 ? columns : nil
+    }
+
+    private func heading(_ words: String, width: CGFloat) -> MenuBox {
+        .text(words, font(13, .medium, .caption1), PaperPalette.inkSoft, width: width)
+    }
+
+    /// A section's title. The rows below say which amount is which to VoiceOver, so the two headings are only to look at.
+    func section(_ title: String, columns: Columns?) -> MenuBox {
+        guard let columns else { return section(title) }
+        let day = heading(String(localized: .Budgets.budgetToday), width: columns.day)
+        let month = heading(String(localized: .Budgets.budgetThisMonth), width: columns.month)
+        let end = width - inset, monthStart = end - columns.month - Columns.gap
+        let name = MenuBox.section(title.inCapitals, width: monthStart - columns.day - Columns.gap - 2, category: category, scales: true, header: true)
+        let height = max(name.size.height, day.size.height)
+        func hidden(_ box: MenuBox) -> MenuBox {
+            MenuBox(size: box.size) {
+                let view = box.make()
+                view.isAccessibilityElement = false
+                view.accessibilityElementsHidden = true
+                return view
+            }
+        }
+        return MenuBox.positioned([(name, CGPoint(x: 2, y: height - name.size.height)),
+                                   (hidden(day), CGPoint(x: monthStart - day.size.width, y: height - day.size.height)),
+                                   (hidden(month), CGPoint(x: end - month.size.width, y: height - month.size.height))], width: width, height: height)
+            .inset(bottom: 10, width: width)
+    }
+
+    func row(_ row: Row, columns: Columns?, asksFirst: Bool = false) -> MenuBox {
+        let artwork = icon(row.artwork)
+        let amounts = columns.map { $0.day + $0.month + 2 * Columns.gap } ?? 0
+        let nameWidth = inside - (artwork.map { $0.size.width + 10 } ?? 0) - amounts
+        let mark = row.today.reached || row.month.reached ? limitMark(asksFirst: asksFirst, width: nameWidth) : nil
+        let small = font(13, .regular, .footnote)
+        let words = MenuBox.column([MenuBox.text(row.name, font(16, .semibold, .body), PaperPalette.ink, width: nameWidth), mark].compactMap(\.self)
+            + row.warnings.map { .text($0, small, PaperPalette.warning, width: nameWidth) }
+            + [row.detail].compactMap(\.self).map { .text($0, small, PaperPalette.inkSoft, width: nameWidth) }, gap: 2, width: nameWidth)
+        let title = MenuBox.line([artwork, words].compactMap(\.self), gap: 10)
+        guard let columns else {
+            let periods = [(String(localized: .Budgets.budgetToday), row.today), (String(localized: .Budgets.budgetThisMonth), row.month)].map { title, period in
+                figures(title, period, valueFont: font(17, .semibold, .subheadline), saysNoLimit: false, width: inside)
+            }
+            return MenuBox.column([title] + periods, gap: 12, width: inside).inset(x: inset, top: 16, bottom: 16, width: width)
+        }
+        func cell(_ period: Period, width: CGFloat) -> MenuBox {
+            let lines = amountLines(period, width: width)
+            var y: CGFloat = 0
+            let pieces = lines.map { line in
+                defer { y += line.size.height + 1 }
+                return (line, CGPoint(x: width - line.size.width, y: y))
+            }
+            return .positioned(pieces, width: width, height: max(0, y - 1))
+        }
+        let day = cell(row.today, width: columns.day), month = cell(row.month, width: columns.month)
+        let height = max(title.size.height, day.size.height, month.size.height)
+        func middle(_ box: MenuBox) -> CGFloat { (height - box.size.height) / 2 }
+        let monthStart = inside - columns.month, dayStart = monthStart - Columns.gap - columns.day
+        let spoken = [row.name] + (mark == nil ? [] : [markText(asksFirst: asksFirst)]) + row.warnings + [row.detail].compactMap(\.self)
+            + [spoken(String(localized: .Budgets.budgetToday), row.today), spoken(String(localized: .Budgets.budgetThisMonth), row.month)]
+        return MenuBox.positioned([(title, CGPoint(x: 0, y: middle(title))), (day, CGPoint(x: dayStart, y: middle(day))),
+                                   (month, CGPoint(x: monthStart, y: middle(month)))], width: inside, height: height)
+            .inset(x: inset, top: 12, bottom: 12, width: width)
+            .combined(spoken.joined(separator: ", "))
+    }
+
+    private func spoken(_ title: String, _ period: Period) -> String {
+        [title, period.amount.map(Period.money) ?? "—", period.limitText.map { String(localized: .Budgets.budgetOf(limit: $0)) }]
+            .compactMap(\.self).joined(separator: ", ")
+    }
+
+    /// An amount, with its limit below it.
+    private func amountLines(_ period: Period, width: CGFloat) -> [MenuBox] {
+        let limit = period.limitText.map {
+            MenuBox.text(String(localized: .Budgets.budgetOf(limit: $0)), font(12.5, .regular, .caption1), PaperPalette.inkSoft, width: width, lines: 1)
+        }
+        guard let amount = period.amount.map(Period.money) else {
+            return [.text("—", font(16, .regular, .body), PaperPalette.inkSoft, width: width, lines: 1), limit].compactMap(\.self)
+        }
+        let ink = switch period.tone {
+        case .red: PaperPalette.brick
+        case .amber: PaperPalette.warning
+        case .green, nil: amount == Period.money(0) ? PaperPalette.inkSoft : PaperPalette.ink
+        }
+        return [.text(amount, font(16, .semibold, .body), ink, width: width, lines: 1), limit].compactMap(\.self)
+    }
+
+    /// What a row says at its right end, such as what happens at a limit.
+    func fact(_ name: String, _ values: [String]) -> MenuBox {
+        let valueFont = font(15, .semibold, .body), nameFont = font(15, .regular, .body)
+        let natural = values.map { MenuBox.text($0, valueFont, PaperPalette.ink, width: inside).size.width }.max() ?? 0
+        let isStacked = category.isAccessibilityCategory
+        let valueWidth = isStacked ? inside : min(natural, inside * 0.55)
+        let words = MenuBox.text(name, nameFont, PaperPalette.ink, width: isStacked ? inside : inside - valueWidth - 14)
+        let answers = values.map { MenuBox.text($0, valueFont, PaperPalette.ink, width: valueWidth, alignment: isStacked ? .natural : .right) }
+        let content: MenuBox
+        if isStacked {
+            content = .column([words] + answers, gap: 4, width: inside)
+        } else {
+            let height = answers.reduce(0) { $0 + $1.size.height }, all = max(height, words.size.height)
+            var y = (all - height) / 2
+            let pieces = answers.map { answer in
+                defer { y += answer.size.height }
+                return (answer, CGPoint(x: inside - answer.size.width, y: y))
+            }
+            content = .positioned([(words, CGPoint(x: 0, y: (all - words.size.height) / 2))] + pieces, width: inside, height: all)
+        }
+        return content.inset(x: inset, top: 14, bottom: 14, width: width).combined(([name] + values).joined(separator: ", "))
+    }
+
+    /// A row that leads to another page.
+    func linkRow(_ words: String, open: @escaping () -> Void) -> MenuBox {
+        let chevron = MenuBox.icon("chevron.right", size: 12, weight: .semibold, color: PaperPalette.inkFaint)
+        let text = MenuBox.text(words, font(15, .regular, .body), PaperPalette.info, width: inside - chevron.size.width - 10)
+        let height = max(text.size.height, chevron.size.height)
+        return MenuBox.positioned([(text, CGPoint(x: 0, y: (height - text.size.height) / 2)),
+                                   (chevron, CGPoint(x: inside - chevron.size.width, y: (height - chevron.size.height) / 2))], width: inside, height: height)
+            .inset(x: inset, top: 14, bottom: 14, width: width).action(words, perform: open)
     }
 
     /// A row without amounts: a name over one or more lines of detail, for
@@ -86,36 +206,28 @@ struct BudgetsLayout {
             .combined(([name] + lines.map(\.text)).joined(separator: ", "))
     }
 
-    private func period(_ title: String, _ reading: Period, share: Bool, width: CGFloat) -> MenuBox {
-        let caption = MenuBox.text(title, font(13, .medium, .caption1), PaperPalette.inkSoft, width: width)
-        let amount = reading.amount.map(Period.money)
-        let valueFont = font(17, .semibold, .subheadline)
-        let metaFont = font(15, .regular, .footnote)
-        if share {
-            let value = MenuBox.text(amount ?? "—", amount == nil ? metaFont : valueFont,
-                amount == nil ? PaperPalette.inkSoft : PaperPalette.ink, width: width)
-            return .column([caption, value], gap: 3, width: width).combined("\(title), \(amount ?? "—")")
-        }
-        let limitText = reading.limit.map { Period.money(Decimal($0)) } ?? String(localized: .Budgets.budgetNoLimit)
-        let suffix = reading.limit == nil ? limitText : String(localized: .Budgets.budgetOf(limit: limitText))
-        let value: MenuBox
-        if let amount {
-            let spent = MenuBox.text(amount, valueFont, reading.reached ? PaperPalette.brick : PaperPalette.ink, width: width)
-            let maximum = MenuBox.text(suffix, metaFont, PaperPalette.inkSoft, width: width)
-            if spent.size.width + 4 + maximum.size.width <= width {
-                let y = max(0, MenuFurnitureLayout.align(valueFont.ascender - metaFont.ascender))
-                value = .positioned([(spent, .zero), (maximum, CGPoint(x: spent.size.width + 4, y: y))],
-                    width: width, height: max(spent.size.height, maximum.size.height + y))
+    /// One period with its name above it and its limit beside the amount, or below it where there is no room.
+    private func figures(_ title: String, _ reading: Period, valueFont: UIFont, saysNoLimit: Bool, width: CGFloat) -> MenuBox {
+        let small = font(15, .regular, .footnote)
+        let amount = MenuBox.text(reading.amount.map(Period.money) ?? "—", valueFont, reading.reached ? PaperPalette.brick : PaperPalette.ink, width: width)
+        let limit = reading.limitText.map { String(localized: .Budgets.budgetOf(limit: $0)) }
+        let words = [heading(title, width: width), amount]
+        var lines = words
+        if let limit {
+            let maximum = MenuBox.text(limit, small, PaperPalette.inkSoft, width: width)
+            if amount.size.width + 4 + maximum.size.width <= width {
+                let y = max(0, MenuFurnitureLayout.align(valueFont.ascender - small.ascender))
+                lines[1] = .positioned([(amount, .zero), (maximum, CGPoint(x: amount.size.width + 4, y: y))], width: width,
+                                       height: max(amount.size.height, maximum.size.height + y))
             } else {
-                value = .column([spent, maximum], gap: 2, width: width)
+                lines.append(maximum)
             }
-        } else if reading.limit != nil {
-            value = .text(limitText, valueFont, PaperPalette.ink, width: width)
-        } else {
-            value = .text(limitText, metaFont, PaperPalette.inkSoft, width: width)
+        } else if saysNoLimit {
+            lines.append(.text(String(localized: .Budgets.budgetNoLimitLine), font(13, .regular, .footnote), PaperPalette.inkSoft, width: width))
         }
-        let figures = MenuBox.column([caption, value], gap: 3, width: width)
-            .combined([title, amount, amount == nil ? limitText : suffix].compactMap { $0 }.joined(separator: ", "))
+        let spokenLimit = limit ?? (saysNoLimit ? String(localized: .Budgets.budgetNoLimitLine) : nil)
+        let figures = MenuBox.column(lines, gap: 3, width: width)
+            .combined([title, reading.amount.map(Period.money) ?? "—", spokenLimit].compactMap(\.self).joined(separator: ", "))
         guard let tone = reading.tone else { return figures }
         let color = switch tone {
         case .green: PaperPalette.moss
@@ -140,9 +252,13 @@ struct BudgetsLayout {
         }
     }
 
+    private func markText(asksFirst: Bool) -> String {
+        asksFirst ? String(localized: .Budgets.budgetMarkAsks) : String(localized: .Budgets.budgetMarkRefuses)
+    }
+
     private func limitMark(asksFirst: Bool, width: CGFloat) -> MenuBox {
         let ink = asksFirst ? PaperPalette.warning : PaperPalette.brick
-        let title = MenuBox.text(asksFirst ? String(localized: .Budgets.budgetMarkAsks) : String(localized: .Budgets.budgetMarkRefuses), font(11, .semibold, .caption2), ink,
+        let title = MenuBox.text(markText(asksFirst: asksFirst), font(11, .semibold, .caption2), ink,
             width: width - 14)
         let badge = title.inset(x: 7, top: 3, bottom: 3)
         return badge.card(MenuFurnitureLayout.edge(1, radius: badge.size.height / 2,
@@ -195,30 +311,6 @@ struct BudgetsLayout {
         let text = MenuBox.text(words, font(13, .regular, .footnote), PaperPalette.info, width: width - 24, bodyLeading: true)
         return MenuBox.line([text, chevron], gap: 6).inset(x: 2, top: topPadding, bottom: 5, width: width)
             .action(words, perform: open)
-    }
-
-    func atLimit(asksFirst: Bool) -> MenuBox {
-        let title = asksFirst ? String(localized: .Budgets.budgetPolicyAsks) : String(localized: .Budgets.budgetPolicyRefuses)
-        let description = asksFirst
-            ? String(localized: .Budgets.budgetAsksHow)
-            : String(localized: .Budgets.budgetRefusesText)
-        let extra = asksFirst ? String(localized: .Budgets.budgetAsksExtra) : nil
-        return policy(title, description, extra)
-    }
-
-    func whenUnreachable(computer: String, stopPaidWork: Bool, sharedMedia: Bool) -> MenuBox {
-        let title = stopPaidWork ? String(localized: .Budgets.budgetStops(computer: computer)) : String(localized: .Budgets.budgetGoesOn(computer: computer))
-        let description = stopPaidWork ? String(localized: .Budgets.budgetStopsText(computer: computer, again: computer))
-            : String(localized: .Budgets.budgetGoesOnText)
-        return policy(title, description, stopPaidWork && sharedMedia ? String(localized: .Budgets.budgetStopsMedia) : nil)
-    }
-
-    private func policy(_ title: String, _ description: String, _ extra: String?) -> MenuBox {
-        let headline = MenuBox.text(title, font(16, .semibold, .body), PaperPalette.ink, width: inside, header: true)
-        let body = [description, extra].compactMap { $0 }.map {
-            MenuBox.text($0, font(14, .regular, .subheadline), PaperPalette.inkSoft, width: inside)
-        }
-        return card([MenuBox.column([headline] + body, gap: 7, width: inside).inset(x: inset, top: 16, bottom: 16, width: width)])
     }
 
     /// The keys that no limit counts, each with the way to say how it is paid.

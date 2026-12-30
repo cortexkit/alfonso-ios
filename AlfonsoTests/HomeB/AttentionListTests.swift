@@ -75,6 +75,19 @@ struct AttentionListTests {
         #expect(own?.map(\.byline) == [nil, nil])
     }
 
+    /// A question that needs more lines than it gets ends with "…", so nobody takes the piece for the whole question.
+    @Test(arguments: [2, 3])
+    func aCutQuestionSaysThatMoreFollows(_ lines: Int) {
+        let words = NSAttributedString(string: "When you save a key and the computer doesn't confirm it, should the phone stop sending it once you leave the page?",
+                                       attributes: [.font: BellDrawing.question])
+        let frame = CGRect(x: 0, y: 0, width: 300, height: CGFloat(lines) * BellDrawing.line(BellDrawing.question))
+        func label(_ lines: Int) -> BellProseLabel {
+            .init(text: BellDrawing.standardLineBreaks(words), font: BellDrawing.question, measuredFrame: frame, layoutWidth: frame.width, lines: lines)
+        }
+        #expect(label(lines).lineBreakMode == .byTruncatingTail)
+        #expect(label(0).lineBreakMode == .byWordWrapping)
+    }
+
     /// A Fonso's name never stands without its picture. An asker that has none keeps the shield.
     @Test func anApprovalShowsThePictureOfTheFonsoThatAsks() throws {
         let picture = UIGraphicsImageRenderer(size: CGSize(width: 8, height: 8)).image { _ in }

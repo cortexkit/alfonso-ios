@@ -94,8 +94,17 @@ struct SentenceValues {
     }
 
     /// "$5.00". Many regions would write "US$" for it, but the app says "$" in every language.
-    func dollars(_ amount: Decimal) -> String {
-        amount.formatted(.currency(code: "USD").presentation(.narrow).locale(numbers))
+    func dollars(_ amount: Decimal) -> String { dollars(amount, digits: 2) }
+
+    /// "$1,000" for a whole amount, as limits mostly are, and "$2.50" otherwise.
+    func shortDollars(_ amount: Decimal) -> String {
+        var amount = amount, whole = Decimal()
+        NSDecimalRound(&whole, &amount, 0, .plain)
+        return dollars(amount, digits: whole == amount ? 0 : 2)
+    }
+
+    private func dollars(_ amount: Decimal, digits: Int) -> String {
+        amount.formatted(.currency(code: "USD").presentation(.narrow).precision(.fractionLength(digits)).locale(numbers))
     }
 
     private func adding(_ month: Date.FormatStyle.Symbol.Month, _ year: Year, of date: Date, to style: Date.FormatStyle) -> Date.FormatStyle {

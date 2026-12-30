@@ -51,7 +51,10 @@ final class BudgetsPage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar(String(localized: .Budgets.budgetsTitle))
+        setBar(String(localized: .Budgets.budgetsTitle), trailing: .init(title: String(localized: .Budgets.budgetHow), symbol: "info") { [weak self] in
+            self?.explain()
+        })
+        trailingIsHidden = true
         pull.addTarget(self, action: #selector(pulled), for: .valueChanged)
         scroll.refreshControl = pull
     }
@@ -120,19 +123,28 @@ final class BudgetsPage: MenuScrollPage {
         }
     }
 
+    private var fleet: BudgetsPresentation? {
+        model.reading.map { BudgetsPresentation(reading: $0, names: names, paired: model.computers, machineIDs: machineIDs(), now: now) }
+    }
+
+    /// The page itself has only amounts and what matters now. All explanations are on this sheet.
+    private func explain() {
+        guard let fleet, presentedViewController == nil else { return }
+        present(BudgetsHelpSheet(fleet.explanations), animated: true)
+    }
+
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = BudgetsLayout(width: width, category: category)
         anchorOffsets.removeAll(keepingCapacity: true)
-        let fleet = model.reading.map {
-            BudgetsPresentation(reading: $0, names: names, paired: model.computers, machineIDs: machineIDs(), now: now)
-        }
+        let fleet = fleet
+        trailingIsHidden = fleet == nil
         var boxes: [MenuBox] = []
         var y = topPadding
         func append(_ box: MenuBox) { boxes.append(box); y += box.size.height }
-        func section(_ title: String, anchor: Anchor? = nil, top: CGFloat = 32) {
-            append(.empty(top))
+        func section(_ title: String, anchor: Anchor? = nil, columns: BudgetsLayout.Columns? = nil) {
+            append(.empty(28))
             if let anchor { anchorOffsets[anchor] = y - 8 }
-            append(layout.section(title))
+            append(layout.section(title, columns: columns))
         }
 
         if let failure = model.failure {
@@ -142,104 +154,71 @@ final class BudgetsPage: MenuScrollPage {
             append(layout.note(words).inset(x: 2, top: 12, width: width))
         }
         guard let fleet else { return [.spinner(category: category).inset(top: 36, width: width, centered: true)] }
-        let computer = fleet.reading.computer.name
-        if fleet.noLimits {
-            append(layout.note(String(localized: .Budgets.budgetsNoLimits(computer: computer)))
-                .inset(x: 2, top: 12, width: width))
-        }
-        append(layout.paragraph(String(localized: fleet.reading.status.countsPaidExtras ? .Budgets.budgetsAboutExtras : .Budgets.budgetsAbout))
-            .inset(x: 2, top: 12, width: width))
-        append(layout.paragraph("\(String(localized: .Budgets.budgetsApplyOn(computer: computer))) \(fleet.zoneSentence)")
-            .inset(x: 2, top: 8, width: width))
-        for name in fleet.differingLimits {
-            append(layout.note(String(localized: .Budgets.budgetsDifferOn(computer: name)), color: PaperPalette.warning).inset(x: 2, top: 10, width: width))
-        }
         let uncounted = fleet.uncountedKeys
         if !uncounted.isEmpty {
             let key = fleet.reading.computer.key
             append(layout.uncounted(uncounted) { [weak self] in self?.sayHowPaid?($0, key) }.inset(top: 16, width: width))
         }
-        section(String(localized: .Budgets.budgetsOverall), top: 28)
-        append(layout.card([layout.row(fleet.overall, asksFirst: fleet.asksFirst)]))
+        append(layout.card([layout.overview(fleet.overall, asksFirst: fleet.asksFirst, note: fleet.notPriced)]).inset(top: 12, width: width))
         let status = fleet.reading.status
-        let held = status.overall.day.spend.heldNanos
-        if held > 0 {
-            let amount = BudgetsLayout.Period.money(Decimal(held))
-            append(layout.note(String(localized: .Budgets.budgetHeld(amount: amount)))
-                .inset(x: 2, top: 10, width: width))
-        }
-        if status.unresolvedUnmatchedMeteredCalls > 0 {
-            let count = status.unresolvedUnmatchedMeteredCalls
-            append(layout.note(String(localized: .Budgets.budgetNotPriced(count: String(count), calls: count))).inset(x: 2, top: 10, width: width))
-        }
 
         let computers = fleet.computerRows
         if !computers.isEmpty {
-            section(String(localized: .Budgets.budgetsByComputer), anchor: .computers)
-            append(layout.card(computers.map { layout.row($0.row, share: true, notes: $0.notes) }))
+            let columns = layout.columns(for: computers)
+            section(String(localized: .Budgets.budgetsByComputer), anchor: .computers, columns: columns)
+            append(layout.card(computers.map { layout.row($0, columns: columns) }))
         }
-        section(String(localized: .Budgets.budgetsFonsos), anchor: .alfonsos)
-        let alfonsos = fleet.alfonsos
-        let visible = [layout.row(fleet.defaults)] + alfonsos.visible.map { layout.row($0, asksFirst: fleet.asksFirst) }
-        anchorOffsets[.fold] = y + visible.dropLast().reduce(0) { $0 + $1.size.height + MenuFurnitureLayout.hairline } - 8
-        append(layout.card(visible + folded(alfonsos, layout: layout, projects: false)))
-        let projects = fleet.projects
-        if !projects.visible.isEmpty || !projects.folded.isEmpty {
-            section(String(localized: .Budgets.budgetsProjects), anchor: .projects)
-            let visible = projects.visible.map { layout.row($0, asksFirst: fleet.asksFirst) }
-            append(layout.card(visible + folded(projects, layout: layout, projects: true)))
+        func fold(_ title: String, _ fold: BudgetsPresentation.Fold, anchor: Anchor, projects: Bool) {
+            guard !fold.visible.isEmpty || !fold.folded.isEmpty else { return }
+            let columns = fold.visible.isEmpty ? nil : layout.columns(for: fold.visible)
+            section(title, anchor: anchor, columns: columns)
+            let visible = fold.visible.map { layout.row($0, columns: columns, asksFirst: fleet.asksFirst) }
+            if !projects { anchorOffsets[.fold] = y + visible.dropLast().reduce(0) { $0 + $1.size.height + MenuFurnitureLayout.hairline } - 8 }
+            append(layout.card(visible + folded(fold, layout: layout, projects: projects)))
         }
+        fold(String(localized: .Budgets.budgetsFonsos), fleet.alfonsos, anchor: .alfonsos, projects: false)
+        fold(String(localized: .Budgets.budgetsProjects), fleet.projects, anchor: .projects, projects: true)
         let signIns = fleet.signIns
         if !signIns.isEmpty {
-            section(String(localized: .Budgets.budgetsSignIns))
-            append(layout.card(signIns.map { layout.row($0, asksFirst: fleet.asksFirst) }))
-            append(layout.link(String(localized: .Budgets.budgetSubscriptions)) { [weak self] in
-                self?.openQuotas?()
-            }.inset(top: 10, width: width))
+            let columns = layout.columns(for: signIns)
+            section(String(localized: .Budgets.budgetsPerUse), columns: columns)
+            append(layout.card(signIns.map { layout.row($0, columns: columns, asksFirst: fleet.asksFirst) }
+                + [layout.linkRow(String(localized: .Budgets.budgetSubscriptionsLink)) { [weak self] in self?.openQuotas?() }]))
         }
 
         // An older tracker serves no media rules: leave the section out rather
         // than suggest that none are set.
         if let media = status.media {
             section(String(localized: .Budgets.budgetsMedia), anchor: .media)
-            let scope: String? = switch media.countsAcrossComputers {
-            case true: String(localized: .Budgets.budgetsMediaShared)
-            case false: String(localized: .Budgets.budgetsMediaAlone(computer: computer))
-            case nil: nil
-            }
-            append(layout.paragraph([String(localized: .Budgets.budgetsMediaApplyOn(computer: computer)), scope,
-                                     String(localized: .Budgets.budgetsMediaNotCounted)].compactMap(\.self).joined(separator: " "))
-                .inset(x: 2, bottom: 12, width: width))
             let words = BudgetMediaPresentation(names: names)
-            if media.listUnreadable {
-                append(layout.note(String(localized: .Budgets.budgetMediaUnreadable)).inset(x: 2, width: width))
-            } else if media.rules.isEmpty, media.unreadable == 0 {
-                append(layout.card([layout.plain(String(localized: .Budgets.budgetMediaDefault), lines: [String(localized: .Budgets.budgetMediaDefaultText)])]))
-            } else if !media.rules.isEmpty {
-                append(layout.card(media.rules.map { rule in
-                    let row = words.row(rule)
-                    return layout.plain(row.name, lines: [row.detail], artwork: row.artwork)
-                }))
+            var rows = media.rules.map { rule in
+                let row = words.row(rule)
+                return layout.plain(row.name, lines: [row.detail], artwork: row.artwork)
             }
-            if media.unreadable > 0 {
+            if !media.listUnreadable {
+                rows.append(layout.fact(String(localized: rows.isEmpty && media.unreadable == 0 ? .Budgets.budgetAllMedia : .Budgets.budgetMediaElse),
+                                        [String(localized: .Budgets.budgetAsksAlways)]))
+            }
+            rows.append(layout.linkRow(String(localized: .Budgets.budgetCheck)) { [weak self] in self?.openMediaCheck?() })
+            append(layout.card(rows))
+            if media.listUnreadable {
+                append(layout.note(String(localized: .Budgets.budgetMediaUnreadable)).inset(x: 2, top: 10, width: width))
+            } else if media.unreadable > 0 {
                 append(layout.note(String(localized: .Budgets.budgetMediaHidden(count: media.unreadable))).inset(x: 2, top: 10, width: width))
             }
-            append(layout.link(String(localized: .Budgets.budgetCheck)) { [weak self] in self?.openMediaCheck?() }.inset(top: 12, width: width))
-            append(layout.note(String(localized: .Budgets.budgetMediaChange)).inset(x: 2, top: 10, width: width))
         }
 
-        append(.empty(22))
-        anchorOffsets[.atLimit] = y - 8
+        section(String(localized: .Budgets.budgetsRules), anchor: .atLimit)
+        var rules = [layout.fact(fleet.fonsoLimit.name, fleet.fonsoLimit.values)]
         if status.atLimit == "refuse" || fleet.asksFirst {
-            append(layout.atLimit(asksFirst: fleet.asksFirst))
-            append(layout.note(String(localized: .Budgets.budgetChangeOn(computer: computer)))
-                .inset(x: 2, top: 10, width: width))
+            rules.append(layout.fact(String(localized: .Budgets.budgetAtLimit),
+                                     [String(localized: fleet.asksFirst ? .Budgets.budgetMarkAsks : .Budgets.budgetWorkRefused)]))
         }
-        if status.whenUnreachable == "keep_going" || fleet.stopPaidWork {
-            append(layout.whenUnreachable(computer: computer, stopPaidWork: fleet.stopPaidWork,
-                                          sharedMedia: status.media?.countsAcrossComputers == true)
-                .inset(top: 12, width: width))
+        if !computers.isEmpty, status.whenUnreachable == "keep_going" || fleet.stopPaidWork {
+            rules.append(layout.fact(String(localized: .Budgets.budgetOutOfContact),
+                                     [String(localized: fleet.stopPaidWork ? .Budgets.budgetWorkStops : .Budgets.budgetWorkGoesOn)]))
         }
+        append(layout.card(rules))
         if !fleet.noLimits {
             let key = fleet.reading.computer.key
             let events = fleet.events { cardIsOpen($0, key) }

@@ -11,6 +11,16 @@ package enum PaperSheetStyle {
         controller.view.backgroundColor = PaperPalette.paper
     }
 
+    /// A sheet as tall as its content, and a form of that size in the middle where the width is regular, as on an iPad. A style has
+    /// no effect once the presentation controller has been asked for, so it comes before the detents.
+    package static func applyFittedForm(to controller: UIViewController, width: CGFloat, height: @escaping () -> CGFloat) {
+        controller.modalPresentationStyle = .formSheet
+        controller.sheetPresentationController?.detents = [fittedDetent(height)]
+        controller.sheetPresentationController?.prefersGrabberVisible = true
+        controller.preferredContentSize = CGSize(width: width, height: height())
+        controller.view.backgroundColor = PaperPalette.paper
+    }
+
     package static func fittedDetent(_ height: @escaping () -> CGFloat) -> UISheetPresentationController.Detent {
         .custom(identifier: contentDetent) { min(height(), $0.maximumDetentValue) }
     }

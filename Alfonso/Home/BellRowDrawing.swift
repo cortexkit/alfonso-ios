@@ -174,6 +174,8 @@ final class BellProseLabel: UILabel {
         lineBreakMode = lines == 0 ? .byWordWrapping : .byTruncatingTail
         lineBreakStrategy = .standard
         attributedText = text
+        // The text brings its own paragraph style, which would end a cut line without a sign that more follows.
+        if lines != 0 { lineBreakMode = .byTruncatingTail }
         accessibilityLabel = text.string
     }
 

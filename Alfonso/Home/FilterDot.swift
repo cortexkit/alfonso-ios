@@ -4,7 +4,7 @@ import UIKit
 enum FilterMark: Equatable {
     /// No filter is set.
     case none
-    /// A filter is set. The button's symbol stands in a full circle, because nothing else on the page says why Fonsos are missing.
+    /// A filter is set. The button's symbol stands in a thin ring, because nothing else on the page says why Fonsos are missing.
     case on
     /// A filter is set, and a Fonso that it leaves out waits for the person. Only then the button also has the dot, which looks
     /// like the badges on the bell and on the strip.
@@ -29,7 +29,7 @@ final class FilterDot: UIView {
     required init?(coder: NSCoder) { nil }
 
     static func symbol(_ mark: FilterMark) -> String {
-        mark == .none ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle.fill"
+        mark == .none ? "line.3.horizontal.decrease" : "line.3.horizontal.decrease.circle"
     }
 
     /// Shows what `mark` says on `button`, whose symbol has this size and weight.

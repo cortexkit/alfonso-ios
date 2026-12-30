@@ -163,24 +163,6 @@
         }
       }
     },
-    "budget_all_usage_text": {
-      "comment": "Below “All paid usage”: what is added up there. A sign-in is what the computer has stored to use a service.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Every Fonso, project and sign-in together"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm Fonsolar, projeler ve oturumlar birlikte"
-          }
-        }
-      }
-    },
     "budget_another_key": {
       "comment": "In place of the name of a key whose provider isn’t known, as a row’s title. An API key is a secret with which a program reaches a service.",
       "extractionState": "manual",
@@ -307,6 +289,24 @@
         }
       }
     },
+    "budget_asks_always": {
+      "comment": "The answer beside a kind of generated media on the Budgets page: the Fonso asks the person before every paid image or video.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Asks every time"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her seferinde sorar"
+          }
+        }
+      }
+    },
     "budget_asks_extra": {
       "comment": "In the section that says what happens when a limit is used up, after the explanation that the person gets an approval card. A call: talking to a Fonso; a dictation: speaking instead of typing, on the computer.",
       "extractionState": "manual",
@@ -339,6 +339,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Onay kartında işin istediği ek tutarı görürsünüz. Bu tutara izin verip vermemek size kalır."
+          }
+        }
+      }
+    },
+    "budget_at_limit": {
+      "comment": "A row on the Budgets page, and a heading on its sheet of explanations. The answer beside it says what happens when a spending limit is reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "At a limit"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınıra gelince"
           }
         }
       }
@@ -385,20 +403,38 @@
         }
       }
     },
-    "budget_change_on": {
-      "comment": "Below the section that says what happens at a limit. Alfonso is the app’s name, here on the computer. computer: a name, such as Studio.",
+    "budget_changing": {
+      "comment": "Heading on the sheet that explains the Budgets page.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Change this setting in Alfonso on %(computer)@."
+            "value": "Changing limits"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu ayarı %(computer)@ bilgisayarındaki Alfonso uygulamasında değiştirin."
+            "value": "Sınırları değiştirmek"
+          }
+        }
+      }
+    },
+    "budget_changing_text": {
+      "comment": "On the sheet that explains the Budgets page, under “Changing limits”. The name of a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You change limits and media rules in Alfonso on %(computer)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırları ve medya kurallarını %(computer)@ bilgisayarındaki Alfonso uygulamasında değiştirirsiniz."
           }
         }
       }
@@ -787,56 +823,56 @@
         }
       }
     },
-    "budget_counts_nothing": {
-      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
+    "budget_differences": {
+      "comment": "Heading on the sheet that explains the Budgets page. Sentences follow that say what another computer has set differently.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This report doesn’t count for today or this month."
+            "value": "Differences between computers"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu rapor ne bugünün ne de bu ayın toplamına dahil."
+            "value": "Bilgisayarlar arasındaki farklar"
           }
         }
       }
     },
-    "budget_every_fonso": {
-      "comment": "Name of the row with the limit that is for each Fonso by itself.",
+    "budget_each_fonso": {
+      "comment": "A row on the Budgets page: the spending limit that every single Fonso has. The amount, or “None”, stands beside it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Every Fonso"
+            "value": "Limit for each Fonso"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her Fonso"
+            "value": "Her Fonso için sınır"
           }
         }
       }
     },
-    "budget_every_fonso_text": {
-      "comment": "Below “Every Fonso”: for whom that limit counts.",
+    "budget_each_other_fonso": {
+      "comment": "A row on the Budgets page: the spending limit of every single Fonso that has none of its own. The amount, or “None”, stands beside it.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "For a Fonso with no limit of its own"
+            "value": "Limit for each other Fonso"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kendi sınırı olmayan Fonsolar için"
+            "value": "Diğer her Fonso için sınır"
           }
         }
       }
@@ -937,24 +973,6 @@
         }
       }
     },
-    "budget_goes_on": {
-      "comment": "Heading: what happens while this computer can’t ask the other ones how much they have spent. After the colon stands the setting’s name. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When %(computer)@ can't reach the others: Keep going"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ diğerlerine ulaşamazsa: Çalışmaya devam et"
-          }
-        }
-      }
-    },
     "budget_goes_on_text": {
       "comment": "Below the heading with “Keep going”: the computer goes on with what it knew last. The period is the day or the month.",
       "extractionState": "manual",
@@ -962,31 +980,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Check limits using the last totals reported for this period."
+            "value": "Limits are checked with the last totals reported for this period."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Sınırlar, bu dönem için bildirilen son toplamlara göre kontrol edilir."
-          }
-        }
-      }
-    },
-    "budget_held": {
-      "comment": "Below what was spent today. Held: set aside, because the price isn’t known before a job ends. amount: such as $1.20.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(amount)@ of today's amount is held for jobs that are running now. It is counted until their real cost is known."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bugünkü tutarın %(amount)@ kadarı süren işler için ayrıldı. Gerçek tutar belli olana kadar bu tutar harcanmış sayılır."
           }
         }
       }
@@ -1171,6 +1171,24 @@
         }
       }
     },
+    "budget_how": {
+      "comment": "Title of the sheet that explains the Budgets page, and the spoken name of the “i” button that opens it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How limits work"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırlar nasıl işler"
+          }
+        }
+      }
+    },
     "budget_images": {
       "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Images”. It means pictures.",
       "extractionState": "manual",
@@ -1189,20 +1207,20 @@
         }
       }
     },
-    "budget_includes_last": {
-      "comment": "Below a computer’s amounts, when its last report is old: the sum of all computers still has its amount from then.",
+    "budget_last_report": {
+      "comment": "Under a computer's name on the Budgets page, when its last report of what it spent is old. The time is a time of day, or a day and a time.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This total includes the last amount reported."
+            "value": "Last report %(time)@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu toplama, bildirilen son tutar da dahil."
+            "value": "Son rapor: %(time)@"
           }
         }
       }
@@ -1221,6 +1239,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(amount)@ kaldı"
+          }
+        }
+      }
+    },
+    "budget_limits_differ": {
+      "comment": "Under a computer's name on the Budgets page: other spending limits are set on it than on the computer whose limits the page shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Its limits are different"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sınırları farklı"
           }
         }
       }
@@ -1261,56 +1297,20 @@
         }
       }
     },
-    "budget_media_change": {
-      "comment": "Below the rules for generated media. They: these rules.",
+    "budget_media_else": {
+      "comment": "The last row of the rules for generated media on the Budgets page: images, videos and so on that no rule above covers. The answer beside it is “Asks every time”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "They are changed on a computer, not from the phone."
+            "value": "Everything else"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu kuralları telefondan değil, bilgisayardan değiştirebilirsiniz."
-          }
-        }
-      }
-    },
-    "budget_media_default": {
-      "comment": "The only rule for generated media when nobody has made one: each job needs the person’s approval.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ask every time (default)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her seferinde sor (varsayılan)"
-          }
-        }
-      }
-    },
-    "budget_media_default_text": {
-      "comment": "Below “Ask every time (default)”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Applies when no rule matches."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uygun kural yoksa geçerli."
+            "value": "Diğer her şey"
           }
         }
       }
@@ -1393,20 +1393,62 @@
         }
       }
     },
-    "budget_no_limit": {
-      "comment": "After an amount that was spent, or in its place: “$3.20 no limit”. It begins small.",
+    "budget_no_limit_line": {
+      "comment": "Under the amount spent on the Budgets page, when no limit is set for that day or month.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "no limit"
+            "value": "No limit"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "sınır yok"
+            "value": "Sınır yok"
+          }
+        }
+      }
+    },
+    "budget_no_price": {
+      "comment": "On the Budgets page, under what was spent: requests to a paid service whose price isn't known yet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 call has no price yet"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(calls)lld calls have no price yet"
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "1 kullanımın fiyatı henüz belli değil"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%(calls)lld kullanımın fiyatı henüz belli değil"
+                }
+              }
+            }
           }
         }
       }
@@ -1447,64 +1489,20 @@
         }
       }
     },
-    "budget_not_priced": {
-      "comment": "Below what was spent today. A paid call is a request to a service that costs money; its price isn’t known yet. count: how many.",
+    "budget_none": {
+      "comment": "Beside “Limit for each Fonso”: no limit is set.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(count)@ %#@calls@ priced yet, so today's amounts may rise."
-          },
-          "substitutions": {
-            "calls": {
-              "argNum": 2,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "paid call isn't"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "paid calls aren't"
-                    }
-                  }
-                }
-              }
-            }
+            "value": "None"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(count)@ ücretli kullanımın fiyatı henüz belli değil, bu yüzden bugünkü tutarlar %#@calls@"
-          },
-          "substitutions": {
-            "calls": {
-              "argNum": 2,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "artabilir."
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "artabilir."
-                    }
-                  }
-                }
-              }
-            }
+            "value": "Yok"
           }
         }
       }
@@ -1563,42 +1561,6 @@
         }
       }
     },
-    "budget_only_month": {
-      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This report counts for this month but not for today."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu rapor bu ayın toplamına dahil, bugünün toplamına dahil değil."
-          }
-        }
-      }
-    },
-    "budget_only_today": {
-      "comment": "Below a computer’s amounts: its last report is from another day or month. ",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This report counts for today but not for this month."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu rapor bugünün toplamına dahil, bu ayın toplamına dahil değil."
-          }
-        }
-      }
-    },
     "budget_other_media": {
       "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Other media”. The kind isn’t known to this version of the app.",
       "extractionState": "manual",
@@ -1617,92 +1579,20 @@
         }
       }
     },
-    "budget_out_of_date": {
-      "comment": "Below a computer’s name: its amounts are old. A noun: the last report came at that time. time: a day and time, such as “today at 14:02” or “21 Dec at 14:02”.",
+    "budget_out_of_contact": {
+      "comment": "A row on the Budgets page, and a heading on its sheet of explanations: what happens while the person's computers can't tell each other what they spent.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Out of date · Last report %(time)@"
+            "value": "Computers out of contact"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Güncel değil · Son rapor: %(time)@"
-          }
-        }
-      }
-    },
-    "budget_own_limits": {
-      "comment": "Below a Fonso’s name: somebody has set limits only for this Fonso.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Its own limits"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kendi sınırları var"
-          }
-        }
-      }
-    },
-    "budget_parts": {
-      "comment": "Below a computer’s amounts: what they’re made of. All three are amounts, such as $1.20. Held is set aside for jobs that are running; estimated is guessed, because the service names no price.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Charged %(charged)@ · Held %(held)@ · Estimated %(estimated)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ücretlendirilen: %(charged)@ · Ayrılan: %(held)@ · Tahmini: %(estimated)@"
-          }
-        }
-      }
-    },
-    "budget_policy_asks": {
-      "comment": "Heading in the section that says what happens when a limit is used up: the person is asked. After the colon stands the setting’s name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At a limit: Ask me first"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınıra gelince: Önce bana sor"
-          }
-        }
-      }
-    },
-    "budget_policy_refuses": {
-      "comment": "Heading in the section that says what happens when a limit is used up: paid work stops. After the colon stands the setting’s name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "At a limit: Refuse"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sınıra gelince: Reddet"
+            "value": "Bilgisayarlar birbirine ulaşamazsa"
           }
         }
       }
@@ -1761,38 +1651,20 @@
         }
       }
     },
-    "budget_report_today": {
-      "comment": "Stands in “Reported today at 14:02”, so it begins small. time: such as 14:02.",
+    "budget_rules_differ": {
+      "comment": "Under a computer's name on the Budgets page: another choice is set on it than on the computer whose limits the page shows, for example what happens at a limit.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "today at %(time)@"
+            "value": "Its rules are different"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "bugün %(time)@"
-          }
-        }
-      }
-    },
-    "budget_reported": {
-      "comment": "Below a computer’s name: when it last said what it has spent. time: a day and time, such as “today at 14:02” or “21 Dec at 14:02”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reported %(time)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son rapor: %(time)@"
+            "value": "Kuralları farklı"
           }
         }
       }
@@ -1869,24 +1741,6 @@
         }
       }
     },
-    "budget_stops": {
-      "comment": "Heading: what happens while this computer can’t ask the other ones how much they have spent. After the colon stands the setting’s name. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "When %(computer)@ can't reach the others: Stop paid work"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ diğerlerine ulaşamazsa: Ücretli işleri durdur"
-          }
-        }
-      }
-    },
     "budget_stops_media": {
       "comment": "After the explanation of “Stop paid work”: amounts that are only for generated media go on with what was known last. Generated media are pictures, videos, speech and music that a Fonso has made by a paid service.",
       "extractionState": "manual",
@@ -1923,20 +1777,20 @@
         }
       }
     },
-    "budget_subscriptions": {
-      "comment": "Link below the sign-ins that charge per use. Quotas is the page about subscriptions.",
+    "budget_subscriptions_link": {
+      "comment": "A row on the Budgets page that opens the page Quotas, where subscriptions stand.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A subscription isn't listed. Its usage limits are on the Quotas page."
+            "value": "Subscriptions are on Quotas"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Abonelikler burada listelenmez. Kullanım sınırları Kotalar sayfasındadır."
+            "value": "Abonelikler Kotalar sayfasında"
           }
         }
       }
@@ -2133,24 +1987,6 @@
         }
       }
     },
-    "budget_uses_default": {
-      "comment": "Below a Fonso’s name: nobody has set limits only for this Fonso, so the ones in the row “Every Fonso” count.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uses the limit for every Fonso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Her Fonso için belirlenen genel sınırı kullanır"
-          }
-        }
-      }
-    },
     "budget_video": {
       "comment": "A kind of generated media, as a row’s title or after a middle dot: “Cedar · Video”. It means films.",
       "extractionState": "manual",
@@ -2187,38 +2023,164 @@
         }
       }
     },
-    "budgets_about": {
-      "comment": "At the top of the page Budgets: what it counts. An API key is a secret with which a program reaches a service; a gateway sells access to several services; a call is one request.",
+    "budget_what_counts": {
+      "comment": "Heading on the sheet that explains the Budgets page.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed."
+            "value": "What counts"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu sınırlar, gerçekten para ödediğiniz kullanımlar içindir: API anahtarları, ağ geçitleri, ön ödemeli kredi, ücretli medya ve internette ücretli arama. Abonelikle yapılan kullanım $0 sayılır, çünkü planın ücreti sabittir."
+            "value": "Neler sayılır"
           }
         }
       }
     },
-    "budgets_about_extras": {
-      "comment": "At the top of the page Budgets: what it counts. An API key is a secret with which a program reaches a service; a gateway sells access to several services; a call is one request. This form is for somebody who also buys credit or extra usage on top of a plan.",
+    "budget_what_counts_extras": {
+      "comment": "On the sheet that explains the Budgets page, after “Subscriptions count as $0.”",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Limits on money that is really charged: API keys, gateways, prepaid credit, paid media and paid searches. A call on a subscription counts as $0, because the plan's fee is fixed. What you use beyond the plan and pay for counts."
+            "value": "What you use beyond a plan and pay for counts, too."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu sınırlar, gerçekten para ödediğiniz kullanımlar içindir: API anahtarları, ağ geçitleri, ön ödemeli kredi, ücretli medya ve internette ücretli arama. Abonelikle yapılan kullanım $0 sayılır, çünkü planın ücreti sabittir. Planı aşıp ayrıca ödediğiniz kullanım ise sayılır."
+            "value": "Planı aşıp ayrıca ödediğiniz kullanım da sayılır."
+          }
+        }
+      }
+    },
+    "budget_what_counts_text": {
+      "comment": "On the sheet that explains the Budgets page, under “What counts”. A gateway is a service that passes calls on to several AI providers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only money that is really charged: API keys, gateways, prepaid credit, paid media and searches. Subscriptions count as $0."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca gerçekten ödediğiniz para: API anahtarları, ağ geçitleri, ön ödemeli kredi, ücretli medya ve aramalar. Abonelikler $0 sayılır."
+          }
+        }
+      }
+    },
+    "budget_whose": {
+      "comment": "Heading on the sheet that explains the Budgets page. The text under it names the computer whose limits the page shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Whose limits these are"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sınırlar hangi bilgisayarın"
+          }
+        }
+      }
+    },
+    "budget_why_changes": {
+      "comment": "Heading on the sheet that explains the Budgets page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why today's amount can change"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bugünkü tutar neden değişebilir"
+          }
+        }
+      }
+    },
+    "budget_why_changes_text": {
+      "comment": "On the sheet that explains the Budgets page, under “Why today's amount can change”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running jobs hold some money until their real cost is known. Calls without a price are added once they have one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Süren işler için, gerçek tutar belli olana kadar bir miktar para ayrılır. Fiyatı belli olmayan kullanımlar, fiyatları belli olunca eklenir."
+          }
+        }
+      }
+    },
+    "budget_work_goes_on": {
+      "comment": "Beside “Computers out of contact” on the Budgets page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid work goes on"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli işler sürer"
+          }
+        }
+      }
+    },
+    "budget_work_refused": {
+      "comment": "Beside “At a limit” on the Budgets page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid work is refused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli işler reddedilir"
+          }
+        }
+      }
+    },
+    "budget_work_stops": {
+      "comment": "Beside “Computers out of contact” on the Budgets page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paid work stops"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ücretli işler durur"
           }
         }
       }
@@ -2583,24 +2545,6 @@
         }
       }
     },
-    "budgets_media_apply_on": {
-      "comment": "First sentence below the heading “Generated media”. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "These rules apply on %(computer)@."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu kurallar %(computer)@ bilgisayarında geçerli."
-          }
-        }
-      }
-    },
     "budgets_media_not_counted": {
       "comment": "Last sentence below the heading “Generated media”: what the rules for media aren’t about. Dictation: speaking instead of typing; calls: talking to a Fonso.",
       "extractionState": "manual",
@@ -2637,24 +2581,6 @@
         }
       }
     },
-    "budgets_no_limits": {
-      "comment": "At the top of the page Budgets. Media rules are about generated pictures, videos, speech and music, and stand further down. computer: a name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No general spending limits are set on %(computer)@. Media rules are separate."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ bilgisayarında genel bir harcama sınırı belirlenmemiş. Medya için ayrı kurallar var."
-          }
-        }
-      }
-    },
     "budgets_older": {
       "comment": "On the page Budgets, in place of the amounts or above old ones: Spending Tracker is the part of CortexKit that counts what was spent. computer and again: the same name, such as Studio.",
       "extractionState": "manual",
@@ -2673,20 +2599,20 @@
         }
       }
     },
-    "budgets_overall": {
-      "comment": "Heading on the page Budgets, above what everybody has spent together.",
+    "budgets_per_use": {
+      "comment": "Heading on the Budgets page over the sign-ins whose use is paid for piece by piece.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Overall"
+            "value": "Paid per use"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toplam"
+            "value": "Kullandıkça ödenenler"
           }
         }
       }
@@ -2727,20 +2653,20 @@
         }
       }
     },
-    "budgets_sign_ins": {
-      "comment": "Heading on the page Budgets, above what was spent with each stored key. A sign-in is what the computer has stored to use a service.",
+    "budgets_rules": {
+      "comment": "Heading on the Budgets page over what happens at a limit.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sign-ins that charge per use"
+            "value": "Rules"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kullandıkça ücretlendirilen oturumlar"
+            "value": "Kurallar"
           }
         }
       }
@@ -2939,6 +2865,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kartı aç"
+          }
+        }
+      }
+    },
+    "verify_close": {
+      "comment": "Spoken name of the button that closes the sheet of explanations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapat"
           }
         }
       }

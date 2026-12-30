@@ -182,7 +182,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         window.layoutIfNeeded()
         let scroll = budgets.scroll
         try #require(scroll.bounds.height > 0)
-        let label = "A subscription isn't listed. Its usage limits are on the Quotas page."
+        let label = "Subscriptions are on Quotas"
         var link: UIControl?
         for offset in stride(from: CGFloat.zero, through: scroll.contentSize.height, by: scroll.bounds.height / 2) {
             scroll.setContentOffset(CGPoint(x: 0, y: offset), animated: false)
