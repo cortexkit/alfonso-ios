@@ -42,18 +42,21 @@ final class PermissionDriver {
 
     @ObservationIgnored private let hands: any PermissionHands
     @ObservationIgnored private let delivery: VaultAnswers?
-    @ObservationIgnored private let disk: PermissionsMemory?
+    @ObservationIgnored private let disk: KeptLists?
     @ObservationIgnored private let now: @Sendable () -> Date
+    /// How old a list is goes by this clock, which nobody can set.
+    @ObservationIgnored private let steady: @Sendable () -> Int64
     /// How long after one reading the next one begins. Tests shorten it.
     @ObservationIgnored private let readInterval: Duration
     @ObservationIgnored private var following: [Task<Void, Never>] = []
     private static let log = Logger(subsystem: "io.cortexkit.alfonso", category: "permissions")
 
     /// `delivery` brings signed records to their computer. Without it nothing can be signed.
-    init(computers: [Computer], hands: any PermissionHands, delivery: VaultAnswers? = nil, disk: PermissionsMemory? = nil,
-         now: @escaping @Sendable () -> Date = { Date() }, readInterval: Duration = .seconds(30)) {
+    init(computers: [Computer], hands: any PermissionHands, delivery: VaultAnswers? = nil, disk: KeptLists? = nil,
+         now: @escaping @Sendable () -> Date = { Date() }, steady: @escaping @Sendable () -> Int64 = SendingClock().steady,
+         readInterval: Duration = .seconds(30)) {
         (self.computers, self.hands, self.delivery, self.disk, self.now) = (computers, hands, delivery, disk, now)
-        self.readInterval = readInterval
+        (self.steady, self.readInterval) = (steady, readInterval)
         begin()
         if let delivery {
             following = [Task { [weak self] in for await news in delivery.recordsNews() { self?.hear(news) } }]
@@ -78,7 +81,7 @@ final class PermissionDriver {
 
     // MARK: What is drawn
 
-    func page() -> Rules.Page? { ask { (rules) throws(Refusal) in try rules.page(now: millis) } }
+    func page() -> Rules.Page? { ask { (rules) throws(Refusal) in try rules.page(steady: steady()) } }
     func holder(_ key: Rules.HolderKey) -> Rules.HolderPage? { ask { (rules) throws(Refusal) in try rules.holder(key, now: millis) } }
     func search(_ text: String) -> Rules.Search? { ask { (rules) throws(Refusal) in try rules.search(text, now: millis) } }
     /// The question, the sheet or what became of it. `cannotSign` as `blocked(for:)` has said it.
@@ -265,7 +268,7 @@ final class PermissionDriver {
     private func heard(_ start: Int, _ call: Rules.Call, _ end: Rules.ReadEnd) {
         guard start == starts else { return }
         reading[call.computer, default: 1] -= 1
-        handle(.heard(id: call.id, end: end, now: millis))
+        handle(.heard(id: call.id, end: end, now: .init(steady: steady(), real: millis)))
         if reading[call.computer] == 0, readAgain.remove(call.computer) != nil { read(only: call.computer) }
         guard case .answer = end else { return }
         // A computer says what it offers together with its first answer.

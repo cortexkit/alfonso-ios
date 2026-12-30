@@ -15,11 +15,11 @@ struct CatalogSignInTests {
         let fixture = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? Object)
         let cases = try #require(fixture["cases"] as? [String: Object])
         let sample = try #require(cases["phone_mcp_resources"])
-        let request = try #require(CatalogSignIns.Request.batches([team, other, notion, team]).first)
+        let request = try #require(SignInStatuses.Request.batches([team, other, notion, team]).first)
         #expect(request.params as NSDictionary == (try #require(sample["params"] as? NSDictionary)))
         let body = try #require(sample["body"] as? Object)
         let result = try #require(body["result"])
-        var report = CatalogSignIns()
+        var report = SignInStatuses()
         try report.receive(JSONSerialization.data(withJSONObject: result), for: request)
         #expect(report.status(at: team) == .connected)
         #expect(report.status(at: notion) == .connected)
@@ -27,8 +27,8 @@ struct CatalogSignInTests {
         for variant in [team + "/", team.uppercased(), team + "?a", "https://example.test:443/team/mcp"] {
             #expect(report.status(at: variant) == .unknown)
         }
-        var partial = CatalogSignIns()
-        let onlyOther = try #require(CatalogSignIns.Request.batches([other]).first)
+        var partial = SignInStatuses()
+        let onlyOther = try #require(SignInStatuses.Request.batches([other]).first)
         try partial.receive(JSONSerialization.data(withJSONObject: result), for: onlyOther)
         #expect(partial.status(at: team) == .unknown)
         #expect(partial.status(at: other) == .notSignedIn)
@@ -40,12 +40,12 @@ struct CatalogSignInTests {
         let fixture = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? Object)
         let cases = try #require(fixture["cases"] as? [String: Object])
         let sample = try #require(cases["phone"])
-        let requests = CatalogSignIns.Request.batches([], providers: ["google-workspace", "slack"])
+        let requests = SignInStatuses.Request.batches([], providers: ["google-workspace", "slack"])
         try #require(requests.count == 1)
         #expect(requests[0].params as NSDictionary == (try #require(sample["params"] as? NSDictionary)))
         let body = try #require(sample["body"] as? Object)
         let result = try JSONSerialization.data(withJSONObject: #require(body["result"]))
-        var report = CatalogSignIns()
+        var report = SignInStatuses()
         try report.receive(result, for: requests[0])
         #expect(report.providers == ["google-workspace": .init(name: "Google Workspace", status: .connected, keyForm: nil),
                                      "slack": .init(name: "Slack", status: .notSignedIn, keyForm: nil)])
@@ -61,18 +61,18 @@ struct CatalogSignInTests {
         let cases = try #require(fixture["cases"] as? [String: Object])
         let sample = try #require(cases["phone_connected"])
         let providers = ["appstoreconnect", "openai", "cursor", "unknown-id", "openai"]
-        let requests = CatalogSignIns.Request.batches([], providers: providers)
+        let requests = SignInStatuses.Request.batches([], providers: providers)
         try #require(requests.count == 1)
         #expect(requests[0].params as NSDictionary == (try #require(sample["params"] as? NSDictionary)))
         let body = try #require(sample["body"] as? Object)
         let result = try JSONSerialization.data(withJSONObject: #require(body["result"]))
-        var report = CatalogSignIns()
+        var report = SignInStatuses()
         try report.receive(result, for: requests[0])
         #expect(report.providers == ["openai": .init(name: "OpenAI (API Key)", status: .connected, keyForm: nil),
                                      "appstoreconnect": .init(name: "App Store Connect", status: .needsKey,
                                                               keyForm: .appStoreConnect)])
-        var limited = CatalogSignIns()
-        let onlyUnknown = try #require(CatalogSignIns.Request.batches([], providers: ["cursor"]).first)
+        var limited = SignInStatuses()
+        let onlyUnknown = try #require(SignInStatuses.Request.batches([], providers: ["cursor"]).first)
         try limited.receive(result, for: onlyUnknown)
         #expect(limited.providers.isEmpty)
     }
@@ -80,7 +80,7 @@ struct CatalogSignInTests {
     @Test func eachMixedLookupFitsBothLimitsAndRetainsOnlyExactAddresses() {
         let providers = (0..<66).map { "key-\($0)" }
         let addresses = (0..<33).map { team + "/\($0)" }
-        let batches = CatalogSignIns.Request.batches(addresses + [team + "/0"], providers: providers + ["mcp"] + providers)
+        let batches = SignInStatuses.Request.batches(addresses + [team + "/0"], providers: providers + ["mcp"] + providers)
         #expect(batches.map { $0.providers.count } == [32, 32, 4])
         #expect(batches.map { $0.addresses.count } == [32, 1, 0])
         #expect(batches.flatMap(\.addresses) == addresses)
@@ -97,17 +97,17 @@ struct CatalogSignInTests {
                        team + "#", team + "#section", team + "\\x", team + " ", team + "\n"]
         let local = ["http://localhost:9000", "http://127.0.0.1", "http://[::1]:8080", team + "?a=1"]
         let valid = local + (0..<60).map { team + "/\($0)" } + [other]
-        let batches = CatalogSignIns.Request.batches(invalid + valid + local)
+        let batches = SignInStatuses.Request.batches(invalid + valid + local)
         #expect(batches.map { $0.addresses.count } == [32, 32, 1])
         #expect(batches.flatMap(\.addresses) == valid)
-        #expect(CatalogSignIns.Request.batches(invalid).isEmpty)
+        #expect(SignInStatuses.Request.batches(invalid).isEmpty)
     }
 
     @Test func aProviderFlagNeverStandsInForAnAddress() throws {
-        let request = try #require(CatalogSignIns.Request.batches([team]).first)
+        let request = try #require(SignInStatuses.Request.batches([team]).first)
         let provider: Object = ["mode": "browser", "connected": true]
         for value in [Object(), [other:["connected":true]], [team:["connected":1]], [team:["connected":"true"]]] {
-            var report = CatalogSignIns()
+            var report = SignInStatuses()
             let reply: Object = ["providers":["mcp":provider], "resources":value]
             let body = try JSONSerialization.data(withJSONObject: reply)
             try? report.receive(body, for: request)

@@ -57,7 +57,7 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
             return []
         }
         let layout = HiringLayout(width: width, category: category, scale: max(1, traitCollection.displayScale))
-        let content = CatalogReviewContent(layout: layout, names: .init())
+        let content = CatalogText(layout: layout)
         let displayed = model.displayID
         let dismiss: () -> Void = { [weak model] in model?.dismissSheet() }
         var boxes: [MenuBox]
@@ -114,7 +114,7 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         return row.action(choice.title) { [weak model] in model?.chooseKind(choice, displayed: displayed) }
     }
 
-    private func packRow(_ choice: Action.PackChoice, content: CatalogReviewContent, displayed: UUID) -> MenuBox {
+    private func packRow(_ choice: Action.PackChoice, content: CatalogText, displayed: UUID) -> MenuBox {
         let layout = content.layout
         let check = choice.isCurrent ? checkmark() : nil
         let width = layout.inside - (check.map { $0.size.width + layout.leadingGap } ?? 0)
@@ -143,7 +143,7 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         return .line([seal, layout.note(label, width: width - seal.size.width - 5)], gap: 5, centered: false).combined(label)
     }
 
-    private func subject(_ subject: Action.Subject?, content: CatalogReviewContent) -> [MenuBox] {
+    private func subject(_ subject: Action.Subject?, content: CatalogText) -> [MenuBox] {
         let layout = content.layout
         switch subject {
         case nil, .kind?:
@@ -166,7 +166,7 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         }
     }
 
-    private func effect(_ effect: Action.Effect, content: CatalogReviewContent) -> [MenuBox] {
+    private func effect(_ effect: Action.Effect, content: CatalogText) -> [MenuBox] {
         let layout = content.layout
         switch effect {
         case .kind(.keepsPack(let pack)):
@@ -196,7 +196,7 @@ final class CatalogProjectSheet: MenuScrollPage, UIAdaptivePresentationControlle
         }
     }
 
-    private func finished(_ finish: Action.Finish, content: CatalogReviewContent, displayed: UUID) -> [MenuBox] {
+    private func finished(_ finish: Action.Finish, content: CatalogText, displayed: UUID) -> [MenuBox] {
         let layout = content.layout
         switch finish {
         case .declined:

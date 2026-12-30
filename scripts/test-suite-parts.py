@@ -161,6 +161,16 @@ class Results(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never printed its summary"):
             results.counts("◇ Test run started.\n" + log(3) + "\n◇ Test run started.\n◇ Test slow() started.\n")
 
+    def test_a_result_line_cut_by_the_apps_diagnostics_is_read_whole(self):
+        whole = "◇ Test run started.\n" + log(3)
+        console = "2026-12-30 18:37:17.528167+0100 Alfonso[1:2] Unbalanced calls to begin/end appearance transitions\n"
+        for line in ("Test run with", "passed after"):
+            at = whole.index(line) + 6
+            self.assertEqual(results.counts(whole[:at] + console + whole[at:]), results.counts(whole))
+        failed = "✘ Test broken() recorded an issue\n"
+        with self.assertRaisesRegex(ValueError, "failure"):
+            results.counts(failed[:5] + console + failed[5:] + whole)
+
     def test_a_missing_or_failed_part_is_refused(self):
         for broken in (parts(log(3), of=2), parts(log(3), "it crashed"), parts(log(3), log(2, line="✘ Test broken() failed"))):
             with self.assertRaises(ValueError):

@@ -36,18 +36,23 @@ struct FlowQuestionWordsTests {
     }
 
     /// For whom an automation works, whom it writes to and why the person is asked.
-    @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved", "removed"])
-    func aNewAutomationSaysForWhomItWorks(_ name: String) async throws {
-        let asks = try #require(try Self.asks("basal-flow-install-cards-v1.16-pretag/\(name).json")["params"] as? [String: Any])
+    @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved", "removed"],
+          ["basal-flow-install-cards-v1.16", "basal-flow-install-cards-v1.17-pretag"])
+    func aNewAutomationSaysForWhomItWorks(_ name: String, cards: String) async throws {
+        let asks = try #require(try Self.asks("\(cards)/\(name).json")["params"] as? [String: Any])
         let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))
         #expect(!record.inputsUnreadable && !record.optionsIncomplete)
-        let (window, texts) = try await Self.drawn(record, height: 3_000, picture: name)
+        let (window, texts) = try await Self.drawn(record, height: 3_000, picture: "\(cards)-\(name)")
         defer { window.isHidden = true }
         let facts = try #require(asks["facts"] as? [[String: String]]).filter { !["Code hash", "Automation", "Version"].contains($0["label"]) }
-        #expect(facts.count >= 2)
+        #expect(!facts.isEmpty)
         for text in facts.flatMap({ [$0["label"], $0["value"]] }) {
             let text = try #require(text)
             #expect(texts.contains { $0.contains(text) }, "\(text)")
+        }
+        // A reason to hesitate stands open, not behind the details.
+        for warning in asks["warnings"] as? [String] ?? [] {
+            #expect(texts.contains { $0.contains(warning) } && !facts.contains { $0["value"] == warning }, "\(warning)")
         }
         let enabled = Self.enabled(in: window)
         #expect(enabled.contains { $0.hasPrefix("Approve") } && enabled.contains("Decline"))

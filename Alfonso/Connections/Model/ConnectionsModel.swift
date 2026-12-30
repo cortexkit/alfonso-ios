@@ -106,10 +106,16 @@ struct ConnectionListing: Hashable, Sendable, CustomReflectable {
 
 enum ConnectionOverviewState: Equatable {
     case loading, offline, unavailable, unreadable
+    /// Refused, and the computer has said why.
+    case refused(Trouble.Causes)
     case answered([ConnectionRow], partial: Bool)
 
     var rows: [ConnectionRow] {
         if case .answered(let rows, _) = self { rows } else { [] }
+    }
+
+    var causes: Trouble.Causes? {
+        if case .refused(let causes) = self { causes } else { nil }
     }
 }
 
@@ -523,7 +529,10 @@ extension ConnectionsModel {
         // model decodes it. Only a failure to get an answer means offline.
         do { body = try await client.call(method: request.method, params: request.checkedParams()) }
         catch is ManagementCallError { return .unreadable }
-        catch { return error.managementCode == nil ? .offline : .unreadable }
+        catch {
+            if let causes = Trouble.Causes(refusal: error) { return .refused(causes) }
+            return error.managementCode == nil ? .offline : .unreadable
+        }
         guard let overview = try? JSONDecoder().decode(ConnectionWire.Overview.self, from: body) else { return .unreadable }
         let keyed = ConnectionListing.rows(computerID: id, in: overview)
         let groups = Dictionary(grouping: keyed, by: \.id)
@@ -558,7 +567,7 @@ extension ConnectionsModel {
         case .loading: detailState = .loading
         case .offline: resetDetails(keepingVisit: true); detailState = .offline
         case .unavailable: resetDetails(keepingVisit: true); detailState = .unavailable
-        case .unreadable: resetDetails(keepingVisit: true); detailState = .unreadable
+        case .unreadable, .refused: resetDetails(keepingVisit: true); detailState = .unreadable
         case .answered(let rows, let partial):
             guard rows.contains(where: { $0.id == key }), let context = contexts[key] else {
                 resetDetails(keepingVisit: partial)

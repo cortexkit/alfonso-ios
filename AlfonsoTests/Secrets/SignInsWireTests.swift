@@ -19,7 +19,7 @@ import SubcFed
     }
 
     @Test func everyOperationIsRoutedToTheVaultAndSentAsBuilt() {
-        #expect(SignInsWire.operations.count == 12)
+        #expect(SignInsWire.operations.count == 13)
         for method in SignInsWire.operations {
             let module = method == FedOperation.planPrices.rawValue ? "fusiform" : "claustrum"
             #expect(FedManagementClient.moduleOverrides[method] == module, "\(method)")

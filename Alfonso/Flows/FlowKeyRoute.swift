@@ -7,17 +7,18 @@ struct FlowKeyRoute: Sendable {
     let computerName: String
     let client: any ManagementClient
     let projectedQuery: FlowOverviewQuery?
-    let binding: CatalogReviewStore.Binding?
+    let binding: PairedLease?
 
-    var bindingIsLive: Bool {
-        guard let binding, binding.installed.computerKey == computerID,
-              binding.client === (client as AnyObject) else { return false }
-        return binding.isLive
+    /// Every read through it also shows whether an unsettled save still has a need.
+    var key: KeyRoute {
+        KeyRoute(place: .flow(id: Data(flowID.utf8)), computerID: computerID, computerName: computerName, client: client, binding: binding) {
+            try await read()?.flow.keyNeeds.map(\.need) ?? []
+        }
     }
 
-    var displayName: String {
-        (computerID == "fixture" ? nil : FlowRow.trimmed(computerName)) ?? HiringWords.unnamedComputer
-    }
+    var bindingIsLive: Bool { key.bindingIsLive }
+    var displayName: String { key.displayName }
+    func namesVault(_ vault: String?) -> Bool { key.namesVault(vault) }
 
     func read() async throws -> FlowDetails? {
         // A first install has no stored details yet; its overview row is the status read.
@@ -36,18 +37,13 @@ struct FlowKeyRoute: Sendable {
             return nil
         }
     }
+}
 
-    func provider(_ id: String) async throws -> CatalogSignIns.Provider? {
-        guard bindingIsLive else { return nil }
-        let request = CatalogSignIns.Request(addresses: [], providers: [id])
-        var status = CatalogSignIns()
-        try status.receive(await client.connectionStatus(request), for: request, forFlowNeed: true)
-        return status.providers[id]
+extension FlowKeyNeed {
+    var need: KeyNeed {
+        .init(owner: [Data(install.id.utf8), Data("\(install.version)".utf8), Data(install.codeHash.utf8)], connectRef: connectRef, provider: provider,
+              expiresAtMs: expiresAtMs, vault: vault)
     }
 
-    func namesVault(_ vault: String?) -> Bool {
-        guard let vault, client.computerID == computerID,
-              let memberID = ComputerFingerprint.vaultMember(computerID: computerID) else { return false }
-        return vault == memberID
-    }
+    func matches(_ other: Self) -> Bool { need.matches(other.need) }
 }

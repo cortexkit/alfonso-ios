@@ -8,4 +8,4 @@
 -only-testing:AlfonsoTests/ThinkingMotionHostedTests/aWaitingCloudClearsTheNextDraftAndItsPhoto()
 -only-testing:AlfonsoTests/FlowBrowserTests/typingSearchKeepsTheSoftwareKeyboardWhileMatchingCopiesChange()
 -only-testing:AlfonsoTests/HiringPhoneFormRenderTests/renderTyping()
--only-testing:AlfonsoTests/CatalogKeyPageTests/keyboardKeepsTheEditorAndFooterReachable()
+-only-testing:AlfonsoTests/KeyPageTests/keyboardKeepsTheEditorAndFooterReachable()

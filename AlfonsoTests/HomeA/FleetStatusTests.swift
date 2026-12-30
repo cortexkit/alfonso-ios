@@ -89,7 +89,7 @@ struct FleetStatusReducerTests {
     }
 
     @Test func aPausedFonsoIsReadFromTheRecordedReplyAndAPatchEndsThePause() throws {
-        let reply = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("fleet-paused-0115-pretag/response.paused.json"))
+        let reply = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("fleet-status-v1/response.paused.json"))
         let row = try #require(try JSONDecoder().decode(AgentFleetResidenceReply.self, from: reply).agents?.first)
         #expect(row.paused?.reason == "account_limit" && row.paused?.nextMs == 1_700_000_060_000)
 

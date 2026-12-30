@@ -5,7 +5,12 @@
 The home bell presents `AttentionSheetController`, a UIKit navigation stack with `AttentionListController` at its root. The list remembers four tabs: All, Approvals, Asks and Notices. Opening an ask or approval from the list pushes inside the sheet; Back returns to the list.
 All keeps Account and Computers first, followed by approvals, asks grouped
 by Fonso, other requests and up to three unread notices. Its All notices row
-opens the complete, newest-change-first list. Notices need no answer; opening
+opens the complete, newest-change-first list. "Mark all read" beside that
+heading asks each computer once, naming the moment of the newest notice that it
+has served, so a notice that comes later stays unread. A computer whose version
+doesn't know that request is asked for each loaded notice instead. The rows and
+the number go with the press; what a computer refuses comes back after its list
+has been read again. Notices need no answer; opening
 one marks it read and reveals its full body, links, creation/update times,
 Dismiss and mute choices. Read and resolved notices are quieter. Sorting
 still affects approvals and asks, never notices.

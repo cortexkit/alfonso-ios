@@ -334,7 +334,7 @@ struct WildCreatureTests {
         let manifest = try Self.colourManifest()
         #expect(manifest.producerTag == "avatar-colour-versions-v1")
         #expect(manifest.producerSha == "3ee161e2b0a2e75efb08357057627c81409bb83e")
-        #expect(project.contains("revision: bbeaab6fc7001bd5f2e42f8f74c2cfc8ac9a3abb"))
+        #expect(project.contains("revision: aeea3581e630e5f4f1fd26a8dc443b57e2de190b"))
         #expect(Set(manifest.genomesByCreature.keys) == Set(ColourCreature.allCases.map(\.rawValue)))
     }
 

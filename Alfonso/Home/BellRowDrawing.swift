@@ -244,3 +244,16 @@ final class BellProseView: UITextView, UITextViewDelegate {
         return UIAction { [weak textView] _ in ChatLinks.shared.open(ChatLinkTarget(url), words: words, source: textView) }
     }
 }
+
+/// A heading of the bell. The small button in it takes a finger that lands beside it, also outside the row.
+final class BellHeadingView: UIView {
+    weak var button: UIButton?
+
+    private func isAtButton(_ point: CGPoint) -> Bool { button?.frame.insetBy(dx: -12, dy: -12).contains(point) == true }
+
+    override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
+        super.point(inside: point, with: event) || isAtButton(point)
+    }
+
+    override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { isAtButton(point) ? button : super.hitTest(point, with: event) }
+}

@@ -21,6 +21,7 @@ chat-outbox = { workspace = true }
 chat-own = { workspace = true }
 computer-devices = { workspace = true }
 devices-page = { workspace = true }
+key-edit = { workspace = true }
 link-words = { workspace = true }
 speech-hints = { workspace = true }
 model-change = { workspace = true }

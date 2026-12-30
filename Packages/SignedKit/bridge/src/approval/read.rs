@@ -99,6 +99,32 @@ fn plain<'a, T: Deserialize<'a>>(value: &'a RawValue, part: &'static str) -> Res
     serde_json::from_str(value.get()).map_err(|_| Refusal::BadRequest(part))
 }
 
+fn read_member<'de, D: Deserializer<'de>, T: FromWire>(
+    deserializer: D,
+    part: &'static str,
+) -> std::result::Result<T, D::Error> {
+    let raw = Box::<RawValue>::deserialize(deserializer)?;
+    T::read(&raw, part).map_err(|_| de::Error::custom(part))
+}
+
+pub(crate) fn read_place<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<phone_signed::Place, D::Error> {
+    read_member(deserializer, "place")
+}
+
+pub(crate) fn read_signing_here<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<SigningHere, D::Error> {
+    read_member(deserializer, "signing")
+}
+
+pub(crate) fn read_sign_end<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<SignEnd, D::Error> {
+    read_member(deserializer, "end")
+}
+
 macro_rules! plain_types {
     ($($kind:ty),+) => {$(
         impl FromWire for $kind {

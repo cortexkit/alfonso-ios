@@ -48,8 +48,8 @@ struct WindowsPathPlacesTests {
         view.frame = CGRect(x: 0, y: 0, width: 390, height: 1_200)
         view.layoutIfNeeded()
         let words = UIKitComparison.visibleTexts(in: view)
-        #expect(words.contains(path))
-        #expect(words.contains { $0.contains("wants to read \(path)") })
+        // The question names only the file. A lasting yes says where it is.
+        #expect(words.contains { $0.contains(path) }, "\(words)")
     }
 
     /// The cards of a Windows computer as Approvals recorded them for a phone.

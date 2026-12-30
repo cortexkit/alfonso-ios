@@ -13,8 +13,14 @@ extension AlfonChatViewController {
 extension AlfonChatViewController {
     var offersVoiceCall: Bool {
         takesFromPhone && !isReadOnly && voiceAgentID != nil && CallAvailability.offered(
-            computerOffersToken: computerOffersCallToken,
+            computerOffersToken: computerOffersCallToken == true,
             realIPhone: CallAvailability.realIPhone, enabled: CallAvailability.productionEnabled)
+    }
+
+    /// What the computer has said about calling this Fonso since the chat was opened. Nil until both answers are there.
+    var computerTakesCalls: Bool? {
+        if usesSay == false || computerOffersCallToken == false { return false }
+        return usesSay == nil || computerOffersCallToken == nil ? nil : true
     }
 
     func startVoiceCall() {

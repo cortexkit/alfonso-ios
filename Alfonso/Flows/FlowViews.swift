@@ -122,7 +122,7 @@ final class FlowSheet: MenuScrollPage {
     /// What the details were last read again for, so one change starts one read.
     private var readFor: DetailsStamp?
     private var openingKey: Task<Void, Never>?
-    private weak var keyForm: CatalogKeyPage?
+    private weak var keyForm: KeyPage?
     private var keyStatusMissing = false
     private var withdrawnNeed: FlowKeyNeed?
     private var keyNotice: String?
@@ -410,25 +410,25 @@ private extension FlowSheet {
         guard let route = keyRoute, openingKey == nil, view.window != nil, presentedViewController == nil,
               canOpenKey(need, on: route) else { return }
         openingKey = Task { [weak self, clock] in
-            let provider: CatalogSignIns.Provider?
-            let failure: CatalogKeySave.Failure?
+            let provider: SignInStatuses.Provider?
+            let failure: KeySave.Failure?
             let milliseconds = Int64(clock.now().timeIntervalSince1970 * 1000)
-            if FlowKeyDeposits.current(on: route)?.deposit(for: need, at: milliseconds) != nil {
+            if KeyDeposits.current(on: route.key)?.deposit(for: need.need, at: milliseconds) != nil {
                 // An unsettled save opens as itself, even when the computer can't be reached.
                 provider = nil
                 failure = nil
             } else {
-                do { provider = try await route.provider(need.provider); failure = nil }
-                catch { provider = nil; failure = FlowKeySave.isTransport(error) ? .connectionUnavailable : .setupRequired }
+                do { provider = try await route.key.provider(need.provider); failure = nil }
+                catch { provider = nil; failure = KeySave.isTransport(error) ? .connectionUnavailable : .setupRequired }
             }
             guard !Task.isCancelled, let self else { return }
             openingKey = nil
             guard view.window != nil, presentedViewController == nil, canOpenKey(need, on: route) else { return }
             keyNotice = nil
             refresh()
-            let save = FlowKeySave(route: route, need: need, provider: provider, originName: displayName, failure: failure,
+            let save = KeySave(route: route.key, need: need.need, provider: provider, origins: [displayName], failure: failure,
                 changed: { [weak self] in self?.keyRequestChanged(need) }, saved: { [weak self] in self?.reloadKeyStatus() })
-            let page = CatalogKeyPage(flow: save)
+            let page = KeyPage(save: save) { [weak self] in self?.dismiss(animated: true) }
             let navigation = UINavigationController(rootViewController: page)
             navigation.setNavigationBarHidden(true, animated: false)
             PaperSheetStyle.apply(to: navigation, detents: [.large()])
@@ -649,7 +649,7 @@ private extension FlowSheet {
                 if let keyRoute {
                     result = try await keyRoute.read()
                     let milliseconds = Int64(clock.now().timeIntervalSince1970 * 1000)
-                    FlowKeyDeposits.current(on: keyRoute)?.receive(result, on: keyRoute, at: milliseconds)
+                    KeyDeposits.current(on: keyRoute.key)?.receive(result?.flow.keyNeeds.map(\.need) ?? [], on: keyRoute.key, at: milliseconds)
                 } else {
                     result = try await loadDetails()
                 }

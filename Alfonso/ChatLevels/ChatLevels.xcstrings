@@ -169,6 +169,68 @@
         }
       }
     },
+    "arrival_mail": {
+      "comment": "A row of a chat: new mail for the Fonso. number: how many. address: the mail address it came to.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(number)@ %#@count@ to %(address)@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "new mail"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "new mails"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(address)@ adresine %(number)@ %#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 3,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "yeni e-posta"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "yeni e-posta"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "arrival_message": {
       "comment": "Name of what came in, on a row of a chat and for VoiceOver. A message to the Fonso. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -201,6 +263,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mesajlar"
+          }
+        }
+      }
+    },
+    "arrival_new_mail": {
+      "comment": "Name of what came in, on a row of a chat and for VoiceOver: new mail for a Fonso, one of the person's AI partners. It also stands alone when nobody knows how many or to which address.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New mail"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni e-posta"
           }
         }
       }

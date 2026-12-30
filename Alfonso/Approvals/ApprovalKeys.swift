@@ -100,10 +100,34 @@ final class ApprovalKeys {
             guard let there = await approvalKey(on: about.computer) else { return not(about.computer) }
             guard there.key == key else { return says(.not(why: .notAcceptedAtTheVault)) }
         }
-        let signer = Rules.Signer(key: key, pairing: facts.deviceFingerprint, session: .init(
-            computer: facts.computer, pairing: facts.deviceFingerprint, pairingID: facts.pairingID))
-        return says(.ready(signer: signer),
+        return says(.ready(signer: Self.signer(key, facts)),
                     second: about.vault == nil ? await second(on: checker, client: client, couldTakeATap: couldTakeATap) : .not)
+    }
+
+    /// Whether this phone can sign at a computer outside of a request, such as for what an installation allows for good. It says so once at the
+    /// beginning, and again whenever its key or the computer's answer to it changes.
+    func follow(_ computer: String, tell: @escaping @MainActor (Rules.SigningHere) -> Void) async {
+        let registry = registry
+        let changes = Observations { @MainActor in
+            Standing(first: registry.registration(computerID: computer), second: nil, isStopped: registry.stopped.contains(computer), clock: nil)
+        }
+        for await _ in changes {
+            let here = await signingHere(on: computer)
+            if Task.isCancelled { return }
+            tell(here)
+        }
+    }
+
+    private func signingHere(on computer: String) async -> Rules.SigningHere {
+        guard hasPasscode() else { return .not(why: .noScreenLock) }
+        guard registry.isEnabled, !registry.stopped.contains(computer) else { return .not(why: .notAccepted) }
+        guard let (key, facts) = await approvalKey(on: computer) else { return .not(why: .preparing) }
+        return .ready(signer: Self.signer(key, facts))
+    }
+
+    private static func signer(_ key: Data, _ facts: ConfigConsentComputerFacts) -> Rules.Signer {
+        .init(key: key, pairing: facts.deviceFingerprint, session: .init(
+            computer: facts.computer, pairing: facts.deviceFingerprint, pairingID: facts.pairingID))
     }
 
     private func approvalKey(on computer: String) async -> (key: Data, facts: ConfigConsentComputerFacts)? {
@@ -151,18 +175,24 @@ final class ApprovalKeys {
 
     /// One signature with the key that the checking computer knows.
     func sign(_ bytes: Data, reason: String, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
-        guard hasPasscode() else { return (.notPossible(why: .noScreenLock), now().steady) }
         guard let checker = checker(of: about) else { return (.keyGone, now().steady) }
-        let sign: @Sendable () async throws(SecretFault) -> Data
         if about.vault != nil, about.namesThePairing {
             guard let session = vaults.session(checker) else { return (.keyGone, now().steady) }
-            sign = { () async throws(SecretFault) in try await session.signApproval(bytes, reason: reason) }
-        } else {
-            guard let registration = registry.registration(computerID: checker), let signer = registry.signer(for: registration) else {
-                return (.keyGone, now().steady)
-            }
-            sign = { () async throws(SecretFault) in try await signer.sign(bytes, reason: reason) }
+            return await sign { () async throws(SecretFault) in try await session.signApproval(bytes, reason: reason) }
         }
+        return await sign(bytes, reason: reason, on: checker)
+    }
+
+    /// The same for something that no request asks for.
+    func sign(_ bytes: Data, reason: String, on computer: String) async -> (end: Rules.SignEnd, at: Int64) {
+        guard let registration = registry.registration(computerID: computer), let signer = registry.signer(for: registration) else {
+            return (.keyGone, now().steady)
+        }
+        return await sign { () async throws(SecretFault) in try await signer.sign(bytes, reason: reason) }
+    }
+
+    private func sign(_ sign: @Sendable () async throws(SecretFault) -> Data) async -> (end: Rules.SignEnd, at: Int64) {
+        guard hasPasscode() else { return (.notPossible(why: .noScreenLock), now().steady) }
         do {
             let (signature, at) = try await Self.timed(sign, now: now)
             return (.signature(bytes: signature), at)

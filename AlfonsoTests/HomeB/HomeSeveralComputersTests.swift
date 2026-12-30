@@ -48,6 +48,39 @@ struct HomeSeveralComputersTests {
         }
     }
 
+    /// The call button goes by what the computer last said until it says so again, and a tap in between still calls.
+    @Test func aFonsoThatCouldBeCalledKeepsItsCallButtonWhileItsChatOpens() async throws {
+        let suite = "callable-fonsos-\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        #expect(!CallableFonsos(defaults: defaults).offers("kim", answer: nil))
+        #expect(CallableFonsos(defaults: defaults).offers("kim", answer: true))
+
+        let (studio, vm) = computers()
+        let (coordinator, controller) = home(studio, vm, callableFonsos: CallableFonsos(defaults: defaults))
+        var calls: [String] = []
+        coordinator.startActivityCall = { calls.append($0.session) }
+        controller.onVisibilityChanged?(true)
+        #expect(await coordinator.pollOnce())
+        #expect(coordinator.offersCall(with: "kim") && !coordinator.offersCall(with: "ada"))
+
+        _ = controller.openChat("kim")
+        let chat = try #require(coordinator.chatController(for: "kim") as? AlfonChatViewController)
+        #expect(chat.computerTakesCalls == nil && coordinator.offersCall(with: "kim"))
+        coordinator.call("kim")
+        try #require(await WatchTestSupport.eventually { !calls.isEmpty })
+        #expect(calls == [kim])
+
+        let opened = try #require(coordinator.chatController(for: "kim") as? AlfonChatViewController)
+        opened.computerOffersCallToken = true
+        #expect(coordinator.offersCall(with: "kim"))
+        opened.sessionStop.onMessageTool?("respond")
+        #expect(!coordinator.offersCall(with: "kim"))
+        #expect(!CallableFonsos(defaults: defaults).offers("kim", answer: nil), "the new answer counts from now on")
+        opened.sessionStop.onMessageTool?("say")
+        #expect(coordinator.offersCall(with: "kim") && CallableFonsos(defaults: defaults).offers("kim", answer: nil))
+    }
+
     @Test func departedAgentsReleaseTheirDetachedPageControllers() async throws {
         let computer = ReadTestComputer("old")
         let coordinator = HomeShellLiveCoordinator(client: computer, fleetCache: nil)
@@ -828,9 +861,9 @@ struct HomeSeveralComputersTests {
 
     private func home(
         _ studio: HostedComputer, _ vm: HostedComputer,
-        outbox: OutboxDriver = .scratch()
+        outbox: OutboxDriver = .scratch(), callableFonsos: CallableFonsos? = nil
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
-        home([studio, vm], outbox: outbox)
+        home([studio, vm], outbox: outbox, callableFonsos: callableFonsos)
     }
 
     /// The home screen over `computers`, named `names` in the same order.
@@ -839,14 +872,14 @@ struct HomeSeveralComputersTests {
         _ computers: [HostedComputer], names: [String] = [], now: @escaping @Sendable () -> Date = { Date() },
         asksStale: @escaping @MainActor () -> [Int: Bool] = { [:] },
         outbox: OutboxDriver = .scratch(),
-        compositions: ChatCompositionCache = .shared
+        compositions: ChatCompositionCache = .shared, callableFonsos: CallableFonsos? = nil
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
         let directory = FileManager.default.temporaryDirectory
             .appendingPathComponent("home-several-\(UUID().uuidString)", isDirectory: true)
         let coordinator = HomeShellLiveCoordinator(
             client: computers[0], fleetClients: computers, computerNames: names, asksStale: asksStale,
             boardSnapshots: BoardSnapshotStore(directory: directory), outbox: outbox, compositions: compositions,
-            fleetCache: nil, now: now)
+            fleetCache: nil, now: now, callableFonsos: callableFonsos)
         let controller = HomeViewController(pageProvider: coordinator)
         controller.loadViewIfNeeded()
         coordinator.attach(to: controller)

@@ -179,6 +179,16 @@ void rules_removal_free(RulesRemoval *rules);
 void rules_removal_info(const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_removal_key_list(const uint8_t *request, size_t len, SignedKitReply *reply);
 
+// One saved key edit. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesKeyEdit RulesKeyEdit;
+RulesKeyEdit *rules_key_edit_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_key_edit_handle(RulesKeyEdit *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_key_edit_ask(RulesKeyEdit *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_key_edit_free(RulesKeyEdit *rules);
+void rules_key_edit_card(const uint8_t *request, size_t len, SignedKitReply *reply);
+// This call only borrows the replacement input and returns a judgment, never the input itself.
+uint8_t rules_key_edit_look(const uint8_t *bytes, size_t len, uint8_t kind);
+
 // Approval key standing at one paired computer. Serialize access and free each reply with signed_kit_free_reply.
 typedef struct RulesApprovalStanding RulesApprovalStanding;
 RulesApprovalStanding *rules_approval_standing_new(const uint8_t *request, size_t len, SignedKitReply *reply);

@@ -426,16 +426,20 @@ struct AvatarRenderingTests {
         #expect(tally.calls == 2, "blank results must come from asking the core about the unsupported rows")
     }
 
-    /// The library draws this type before it lists it for new Fonsos, so that no computer shows an animal that a phone can't draw.
-    @Test func foldedPaperIsDrawnFlat() async throws {
+    /// The library draws a new type before it lists it for new Fonsos, so that no computer shows a picture that a phone can't draw.
+    @Test(arguments: ["creature.folded-paper", "creature.abstract"]) func aTypeWithoutAModelIsDrawnFlat(_ type: String) async throws {
         let renderer = AvatarRenderer(resources: AvatarRenderResources(notificationCenter: NotificationCenter()))
         let seed = "9874ac90a64ce488cbf0ac1a21a3ce95"
-        let paper = ResolvedAgentAvatar(agentId: "paper", fingerprint: "paper", genome: String(repeating: seed, count: 16_384 / (seed.count / 2)),
-                                        type: "creature.folded-paper", version: 1)
-        let request = AvatarRenderer.Request(avatar: paper, size: CGSize(width: 96, height: 96), scale: 3)
-        await renderer.prepare([request])
-        #expect(try #require(renderer.image(request)).size == request.size)
-        #expect(!AvatarStageView.supportsCreature(paper))
+        let flat = ResolvedAgentAvatar(agentId: "flat", fingerprint: "flat", genome: String(repeating: seed, count: 16_384 / (seed.count / 2)),
+                                       type: type, version: 1)
+        let calm = AvatarRenderer.Request(avatar: flat, size: CGSize(width: 96, height: 96), scale: 3)
+        let working = AvatarRenderer.Request(avatar: flat, size: CGSize(width: 96, height: 96), scale: 3, mood: .working)
+        await renderer.prepare([calm, working])
+        let picture = try #require(renderer.image(calm))
+        #expect(picture.size == calm.size)
+        // A print has no face, so its outline has to show what the Fonso does.
+        #expect(renderer.image(working)?.pngData() != picture.pngData())
+        #expect(!AvatarStageView.supportsCreature(flat))
     }
 
     @Test func unsetAvatarVersionDrawsBlankWithoutChoosingARenderVersion() async {

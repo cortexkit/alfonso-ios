@@ -28,7 +28,7 @@ final class AppEnvironment {
     private(set) var computerClients: [ComputerClient] {
         willSet {
             // A reconnect can replace the client without changing a single key.
-            revokeObsoleteCatalogBindings(accountID: pairingAccount(), computers: newValue)
+            revokeObsoleteLeases(accountID: pairingAccount(), computers: newValue)
         }
         didSet {
             followSendingComputers()
@@ -81,17 +81,16 @@ final class AppEnvironment {
         })
         return driver
     }
-    /// Catalog review decisions, held here because a decision whose outcome
-    /// is not yet known must outlive the scene and router that sent it.
-    /// Made on first use, then kept bound to the signed-in account and the
-    /// computers Connections accepts (`syncCatalogReviews()`).
-    @ObservationIgnored private var catalogReviewsInstance: CatalogReviewStore?
-    @ObservationIgnored private var catalogAccountObservation: UUID?
-    var catalogReviews: CatalogReviewStore {
-        if let catalogReviewsInstance { return catalogReviewsInstance }
-        let made = CatalogReviewStore(deletionGate: deletionGate)
-        catalogReviewsInstance = made
-        syncCatalogReviews()
+    /// Whether something may still be changed on a paired computer. Made on
+    /// first use, then kept bound to the signed-in account and the computers
+    /// Connections accepts (`syncPairingLeases()`).
+    @ObservationIgnored private var pairingLeasesInstance: PairingLeases?
+    @ObservationIgnored private var leasedAccountObservation: UUID?
+    var pairingLeases: PairingLeases {
+        if let pairingLeasesInstance { return pairingLeasesInstance }
+        let made = PairingLeases(deletionGate: deletionGate)
+        pairingLeasesInstance = made
+        syncPairingLeases()
         return made
     }
 
@@ -99,18 +98,46 @@ final class AppEnvironment {
     /// Catalog writes, but do not use Catalog's review or approval state.
     func signInDispatchCheck(on client: FedManagementClient, accountID: String) -> (@Sendable () -> Bool)? {
         guard accountID == pairingAccount(), let key = client.computerID,
-              let peer = catalogReviews.binding(accountID: accountID, computerKey: key), peer.client === client else { return nil }
+              let peer = pairingLeases.lease(accountID: accountID, computerKey: key), peer.client === client else { return nil }
         return { peer.isLive && client.pairingLifetime.isCurrent }
     }
     @ObservationIgnored private var folderApprovalsInstance: FolderDriver?
-    @ObservationIgnored private var folderApprovalsAccount: CatalogReviewLifetime?
+    @ObservationIgnored private var folderApprovalsAccount: RevocableLease?
     var folderApprovals: FolderDriver {
         if let folderApprovalsInstance { return folderApprovalsInstance }
-        let reviews = catalogReviews
+        let leases = pairingLeases
         let made = FolderDriver()
         folderApprovalsInstance = made
-        syncFolderComputers(reviews)
+        syncFolderComputers(leases)
         return made
+    }
+
+    @ObservationIgnored private var catalogInstance: CatalogDriver?
+    @ObservationIgnored private var catalogAccount: RevocableLease?
+    /// The Catalog of this account. It's kept when its pages close, because an
+    /// installation goes on without them. Another account gets its own.
+    var catalog: CatalogDriver {
+        let leases = pairingLeases
+        if let catalogInstance, catalogAccount === leases.account { return catalogInstance }
+        catalogInstance?.stop()
+        let made = CatalogDriver(computers: catalogComputers(leases), hands: catalogHands,
+                                 lists: stores.catalogLists, requests: stores.catalogRequests.of(account: pairingAccount()), clockAhead: { [weak self] computer in
+            self?.projects.elicitations.clock(of: computer)?.nowMillis().map { $0 - Int64(Date().timeIntervalSince1970 * 1_000) }
+        })
+        (catalogInstance, catalogAccount) = (made, leases.account)
+        return made
+    }
+
+    private var catalogHands: AppCatalogHands {
+        let keys = ApprovalKeys(registry: stores.configConsentKeys, client: { [weak self] id in self?.computerClients.first { $0.computer.id == id }?.client },
+                                clock: { [weak self] in self?.projects.elicitations.clock(of: $0) }, now: { AppApprovalHands.moment() })
+        return AppCatalogHands(registry: stores.reachesOutside ? CatalogPublicClient() : nil, keys: keys)
+    }
+
+    /// An installation whose end nobody knew when the app ended is asked about
+    /// now, before anybody opens the Catalog.
+    func followInstallations() {
+        if catalogInstance == nil, stores.catalogRequests.of(account: pairingAccount()).holdsAny { _ = catalog }
     }
     #if DEBUG
     func useFolderDriverForTesting(_ driver: FolderDriver) { folderApprovalsInstance = driver }
@@ -392,7 +419,7 @@ final class AppEnvironment {
         let computers = computerClients.isEmpty
             ? [FlowsModel.Computer(id: "fixture", name: HiringWords.unnamedComputer, client: managementClient)]
             : computerClients.map {
-                let binding = canBindKeys ? catalogReviews.binding(accountID: accountID, computerKey: $0.computer.id) : nil
+                let binding = canBindKeys ? pairingLeases.lease(accountID: accountID, computerKey: $0.computer.id) : nil
                 return FlowsModel.Computer(id: $0.computer.id, name: $0.computer.name, client: $0.client, keyBinding: binding)
             }
         let made = FlowsModel(computers: computers)
@@ -719,11 +746,11 @@ final class AppEnvironment {
         let sources = !deletionGate.isDeleted && accountID == connectionsAccountID ? computerClients : []
         let paired = Set(PairedComputerList.load().map(\.id))
         bindApprovalStandings(sources.filter { paired.contains($0.computer.id) }, account: accountID)
-        revokeObsoleteCatalogBindings(accountID: accountID, computers: sources)
+        revokeObsoleteLeases(accountID: accountID, computers: sources)
         connections.updateComputers(sources.map {
             PermissionsComputer(id: $0.computer.id, name: $0.computer.name, client: $0.client)
         }, accountID: accountID, reread: transportReplaced)
-        syncCatalogReviews()
+        syncPairingLeases()
     }
 
     private func bindApprovalStandings(_ sources: [ComputerClient], account: String) {
@@ -734,51 +761,84 @@ final class AppEnvironment {
         registry.approvalStandings.bind(clients, account: account, registry: registry)
     }
 
-    /// Revokes the Catalog bindings a coming change makes obsolete. A pending
-    /// Catalog write can reach its final check on a background thread before
+    /// Revokes the leases a coming change makes obsolete. A pending
+    /// write can reach its final check on a background thread before
     /// anything observing the change runs, so this is called synchronously
     /// before the account, a client or the paired list changes. The
-    /// replacement bindings are made later, by `syncCatalogReviews()`.
-    private func revokeObsoleteCatalogBindings(accountID: @autoclosure () -> String?,
+    /// replacements are made later, by `syncPairingLeases()`.
+    private func revokeObsoleteLeases(accountID: @autoclosure () -> String?,
                                                 computers: @autoclosure () -> [ComputerClient]) {
-        guard let catalogReviewsInstance else { return }
-        catalogReviewsInstance.revokeObsoleteBindings(accountID: accountID(), computers: computers().map {
+        guard let pairingLeasesInstance else { return }
+        pairingLeasesInstance.revokeObsolete(accountID: accountID(), computers: computers().map {
             .init(publicKey: $0.computer.id, client: $0.client)
         })
     }
 
-    /// Binds the Catalog review store to the signed-in account and the paired
-    /// computers Connections accepts as current sources. Nothing is bound
-    /// while the account is being deleted.
-    func syncCatalogReviews() {
-        guard let catalogReviewsInstance else { return }
+    /// Binds the leases to the signed-in account and the paired computers
+    /// Connections accepts as current sources. There are none while the
+    /// account is being deleted.
+    func syncPairingLeases() {
+        guard let pairingLeasesInstance else { return }
         let accountID = deletionGate.isDeleted ? nil : pairingAccount()
-        let eligible = Set(connections.computerIDs)
-        let previous = catalogReviewsInstance.accountLifetime
-        catalogReviewsInstance.setLiveBindings(accountID: accountID, computers: computerClients.filter {
-            eligible.contains($0.computer.id)
+        // Connections hears of a removal only after the app has waited for other work, and the client of a pairing that has ended can stand here
+        // until then, also beside a new pairing with the same key.
+        let eligible = Set(connections.computerIDs), saved = Set(PairedComputerList.load().filter(\.isComplete).map(\.id))
+        let previous = pairingLeasesInstance.account
+        pairingLeasesInstance.set(accountID: accountID, computers: computerClients.filter {
+            guard eligible.contains($0.computer.id) else { return false }
+            guard let client = $0.client as? FedManagementClient else { return true }
+            return saved.contains($0.computer.id) && client.pairingLifetime.isCurrent
         }.map {
             .init(publicKey: $0.computer.id, client: $0.client)
         })
-        syncFolderComputers(catalogReviewsInstance)
-        if previous !== catalogReviewsInstance.accountLifetime || catalogAccountObservation == nil {
-            observeCatalogAccount(catalogReviewsInstance)
+        syncFolderComputers(pairingLeasesInstance)
+        syncCatalogComputers(pairingLeasesInstance)
+        if previous !== pairingLeasesInstance.account || leasedAccountObservation == nil {
+            observeLeasedAccount(pairingLeasesInstance)
         }
     }
 
-    private func syncFolderComputers(_ reviews: CatalogReviewStore) {
+    private func syncCatalogComputers(_ leases: PairingLeases) {
+        guard let catalogInstance else { return }
+        guard catalogAccount === leases.account else {
+            // The next account must not see what this one has asked for.
+            catalogInstance.stop()
+            (self.catalogInstance, catalogAccount) = (nil, nil)
+            return
+        }
+        catalogInstance.know(catalogComputers(leases))
+    }
+
+    private func catalogComputers(_ leases: PairingLeases) -> [CatalogDriver.Computer] {
+        let names = computerDisplayNames, machines = ComputerMachineIDs.load(), accountID = pairingAccount()
+        // The saved list says who is paired. A computer whose client is being replaced stays, because the Catalog forgets everything about one
+        // that goes, also an installation under way.
+        let others = computerClients.filter { !($0.client is FedManagementClient) }.map(\.computer)
+        return (PairedComputerList.load().filter(\.isComplete) + others).map { computer in
+            let key = computer.id, name = names.label(for: key) ?? computer.name
+            guard let entry = computerClients.first(where: { $0.computer.id == key }), let client = entry.client as? any CatalogConnection,
+                  let lease = leases.lease(accountID: accountID, computerKey: key), lease.client === entry.client else {
+                return .init(id: key, name: name, machine: machines[key], client: nil, isLive: { false })
+            }
+            let pairing = (entry.client as? FedManagementClient)?.pairingLifetime
+            return .init(id: key, name: name, machine: machines[key], client: client, lease: lease,
+                         isLive: { lease.isLive && pairing?.isCurrent != false })
+        }
+    }
+
+    private func syncFolderComputers(_ leases: PairingLeases) {
         guard let folders = folderApprovalsInstance else { return }
         let accountID = pairingAccount()
-        if folderApprovalsAccount !== reviews.accountLifetime {
+        if folderApprovalsAccount !== leases.account {
             // A new signed-in account must not inherit the previous account's page or outstanding decisions.
             folders.know([])
-            folderApprovalsAccount = reviews.accountLifetime
+            folderApprovalsAccount = leases.account
         }
         let names = computerDisplayNames
         folders.know(computerClients.compactMap { entry -> FolderDriver.Computer? in
             let key = entry.computer.id
             guard let client = entry.client as? FedManagementClient else { return nil }
-            guard let binding = reviews.binding(accountID: accountID, computerKey: key),
+            guard let binding = leases.lease(accountID: accountID, computerKey: key),
                   binding.client === client else { return nil }
             return .init(key: key, name: names.label(for: key) ?? entry.computer.name, client: client,
                          isLive: { binding.isLive && client.pairingLifetime.isCurrent })
@@ -788,18 +848,18 @@ final class AppEnvironment {
     /// Revokes the store's account bindings as soon as the account changes.
     /// A credential change begins another account visit even when the paired
     /// computers and their clients have not changed.
-    private func observeCatalogAccount(_ store: CatalogReviewStore) {
-        let lifetime = store.accountLifetime
+    private func observeLeasedAccount(_ store: PairingLeases) {
+        let lifetime = store.account
         let observation = UUID()
-        catalogAccountObservation = observation
+        leasedAccountObservation = observation
         withObservationTracking {
             _ = connections.accountVisit
             _ = pairingAccount()
         } onChange: { [weak self] in
             lifetime.revoke()
             Task { @MainActor in
-                guard let self, self.catalogAccountObservation == observation else { return }
-                self.syncCatalogReviews()
+                guard let self, self.leasedAccountObservation == observation else { return }
+                self.syncPairingLeases()
             }
         }
     }
@@ -819,7 +879,7 @@ final class AppEnvironment {
         let account = pairingAccount()
         bindApprovalStandings(account == connectionsAccountID && !deletionGate.isDeleted
             ? computerClients.filter { keys.contains($0.computer.id) } : [], account: account)
-        revokeObsoleteCatalogBindings(accountID: pairingAccount(),
+        revokeObsoleteLeases(accountID: pairingAccount(),
             computers: computerClients.filter { keys.contains($0.computer.id) })
         #if DEBUG
         beforeSavingPairedListForTesting?()
@@ -979,12 +1039,12 @@ final class AppEnvironment {
     func quiesceDeletedAccount() async {
         guard deletionGate.isDeleted else { return }
         bindApprovalStandings([], account: "")
-        revokeObsoleteCatalogBindings(accountID: nil, computers: [])
+        revokeObsoleteLeases(accountID: nil, computers: [])
         if let quiescingDeletedAccount { await quiescingDeletedAccount.value; return }
         let task = Task {
             accountDeletion?.reset()
             connections.updateComputers([], accountID: nil)
-            syncCatalogReviews()
+            syncPairingLeases()
             retireConnectionModels()
             followSenderKeys(of: [])
             let shareListeners = shareFactListeners

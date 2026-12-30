@@ -21,12 +21,14 @@ struct ComputerDisplayNameTests {
         #expect(rows.map(\.agentCount) == [1, 0])
     }
 
-    @Test func catalogPersonalUseResolvesTheSameLabelAsTheComputer() {
-        let names = CatalogUseNames(computers: [first: "Studio", second: "Studio"],
+    @Test func theTwoMachineIDsResolveToTheirDisambiguatedComputerLabels() {
+        let names = ComputerDisplayNames(names: [first: "Studio", second: "Studio"],
                                     machineIDs: [first: "01020304aaaa", second: "05060708bbbb"])
 
-        #expect(names.personalUse(machineID: "01020304aaaa") == "Personal use on Studio · 01020304")
-        #expect(names.personalUse(machineID: "05060708bbbb") == "Personal use on Studio · 05060708")
+        #expect(pairedKey(names.match(machineID: "01020304aaaa")) == first)
+        #expect(pairedKey(names.match(machineID: "05060708bbbb")) == second)
+        #expect(names.label(for: first) == "Studio · 01020304")
+        #expect(names.label(for: second) == "Studio · 05060708")
     }
 
     @Test func literalNamesStayUnchangedWhenGeneratedNamesWouldCollide() {
@@ -87,12 +89,19 @@ struct ComputerDisplayNameTests {
         #expect(labels.label(for: other) == "Computer · ffeeddcc")
     }
 
-    @Test func personalUseDoesNotGuessWhenAnOfflineComputerSharesTheMachineID() {
+    @Test func aMachineIDMatchIgnoresUnpairedComputersAndDoesNotGuessBetweenPairedOnes() {
         let machine = "0123456789abcdef"
-        var names = CatalogUseNames(computers: [first: ""], machineIDs: [first: machine, second: machine])
-        #expect(names.personalUse(machineID: machine) == "Personal use on Computer · 01234567")
-        names.computers[second] = "Other Studio"
-        #expect(names.personalUse(machineID: machine) == "Personal use on a computer")
+        let IDs = [first: machine, second: machine]
+        let one = ComputerDisplayNames(names: [first: ""], machineIDs: IDs)
+        #expect(pairedKey(one.match(machineID: machine)) == first)
+        #expect(one.label(for: first) == "Computer · 01234567")
+        let both = ComputerDisplayNames(names: [first: "", second: "Other Studio"], machineIDs: IDs)
+        if case .ambiguous = both.match(machineID: machine) {} else { Issue.record("Neither paired computer wins an ambiguous match") }
+    }
+
+    private func pairedKey(_ match: ComputerDisplayNames.MachineMatch) -> String? {
+        if case let .paired(key) = match { return key }
+        return nil
     }
 
     @MainActor @Test func theTwoComputerButtonsStillOpenTheirOwnStaticKeys() throws {

@@ -20,6 +20,15 @@ SUMMARY = re.compile(r"[✔━] Test run with (\d+) tests? in (\d+) suites? pass
 FROM_XCODE = "\n==> the same results as Xcode recorded them\n"
 
 
+# A line that the app's diagnostics print, when it stands in the middle of another one.
+INSIDE = re.compile(r"(?<=[^\n])\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d{6}[+-]\d{4} [^\n]*\n")
+
+
+def joined(text):
+    """The log with the lines put together again that the app's diagnostics have cut in two."""
+    return INSIDE.sub("", text)
+
+
 def readable(text):
     """The part of a log whose result lines are whole."""
     return text.rpartition(FROM_XCODE)[2]
@@ -27,6 +36,7 @@ def readable(text):
 
 def total(text):
     """How many tests ran, and in how many suites: one summary stands in a log for every test bundle that ran."""
+    text = joined(text)
     summaries = SUMMARY.findall(readable(text))
     if not summaries:
         raise ValueError("found no passing Swift Testing summary")
@@ -38,6 +48,7 @@ def total(text):
 
 
 def counts(text):
+    text = joined(text)
     if "✘ Test " in text:
         raise ValueError("a test reported a failure before the passing summary")
     tests, label = total(text)

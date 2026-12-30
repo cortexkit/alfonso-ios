@@ -1899,17 +1899,17 @@
       "reason": "Accessibility identifier, not the visible or spoken label."
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyFields.swift",
+      "file": "Alfonso/Keys/KeyFields.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"Pinned actions\"",
       "reason": "Accessibility identifier, not the visible or spoken label."
     },
@@ -1917,11 +1917,6 @@
       "file": "Alfonso/Catalog/CatalogLogoStore.swift",
       "literal": "\"XCTestConfigurationFilePath\"",
       "reason": "Name of an environment variable, not shown."
-    },
-    {
-      "file": "Alfonso/Catalog/CatalogPackageContent.swift",
-      "literal": "\" and \"",
-      "reason": "Joins a list of counts. Lists keep their form until the system writes them for each language."
     },
     {
       "file": "Alfonso/Catalog/CatalogPackageContent.swift",
@@ -1960,28 +1955,58 @@
       "count": 2
     },
     {
-      "file": "Alfonso/Catalog/CatalogReviewContent.swift",
-      "literal": "\"(\\($0.name) · version \\($0.version))\"",
-      "reason": "Compared with the end of a computer’s text, not shown."
-    },
-    {
       "file": "Alfonso/Catalog/CatalogReviewPage.swift",
       "literal": "\"Constructed with a review model\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 2
     },
     {
-      "file": "Alfonso/Catalog/CatalogSignIns.swift",
+      "file": "Alfonso/Catalog/CatalogDriver.swift",
+      "literal": "\"the rules for the Catalog gave no answer to a page: \\(String(describing: error), privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogDriver.swift",
+      "literal": "\"the rules for the Catalog couldn't begin\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogDriver.swift",
+      "literal": "\"the rules for the Catalog have failed\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogDriver.swift",
+      "literal": "\"the rules for the Catalog refused a \\(part, privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogDriver.swift",
+      "literal": "\"a list of the Catalog wasn't kept\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogHands.swift",
+      "literal": "\"an answer about packages couldn't be read: \\(unexpected.part, privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Catalog/CatalogRequestStore.swift",
+      "literal": "\"a request for an installation can't be read\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Keys/SignInStatuses.swift",
       "literal": "\"Issuer ID\"",
       "reason": "Label sent by the catalog, matched letter for letter and not shown."
     },
     {
-      "file": "Alfonso/Catalog/CatalogSignIns.swift",
+      "file": "Alfonso/Keys/SignInStatuses.swift",
       "literal": "\"Key ID\"",
       "reason": "Label sent by the catalog, matched letter for letter and not shown."
     },
     {
-      "file": "Alfonso/Catalog/CatalogSignIns.swift",
+      "file": "Alfonso/Keys/SignInStatuses.swift",
       "literal": "\"Private key (.p8)\"",
       "reason": "Label sent by the catalog, matched letter for letter and not shown."
     },
@@ -5341,6 +5366,11 @@
     {
       "file": "Alfonso/Base/Storage/AppPlaces.swift",
       "literal": "\"Permissions\"",
+      "reason": "Names of folders and files."
+    },
+    {
+      "file": "Alfonso/Base/Storage/AppPlaces.swift",
+      "literal": "\"Catalog\"",
       "reason": "Names of folders and files."
     },
     {
@@ -15318,7 +15348,7 @@
       }
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"Couldn’t reach \\(computer). Nothing was saved.\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {
@@ -15331,7 +15361,7 @@
       }
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"Finish setting up this key on \\(computer).\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {
@@ -15344,7 +15374,7 @@
       }
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"The computer\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {
@@ -15355,7 +15385,7 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"\\(saved) Return to the review to decide whether to install the package.\"",
       "reason": "The sentence has an entry of its own, and Swift joins it with a space.",
       "forms": {
@@ -15366,7 +15396,7 @@
       "prefix": " "
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"\\(subject) may have saved the key. Check the original request before adding another key.\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {
@@ -15379,7 +15409,7 @@
       }
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"\\(subject) saved the key.\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {
@@ -15392,7 +15422,7 @@
       }
     },
     {
-      "file": "Alfonso/Catalog/CatalogKeyPage.swift",
+      "file": "Alfonso/Keys/KeyPage.swift",
       "literal": "\"the computer\"",
       "reason": "A computer without a name now has a sentence of its own.",
       "forms": {

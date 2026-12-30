@@ -184,7 +184,7 @@ struct AgentPageRobotTests {
         let accepted: [(String, [Int])] = [
             ("creature.small-robots", [1, 2, 3, 4]), ("creature.wild", [3, 4, 5, 6]), ("creature.wild-plus", [1, 2, 3, 4]),
             ("creature.pixel-critters", [1, 2, 3, 4]), ("creature.sprouts", [1, 2, 3, 4]), ("creature.knitted-toys", [1, 2, 3, 4]),
-            ("creature.drawn-heads", []), ("creature.classic", []), ("creature.folded-paper", []), ("creature.unknown", []),
+            ("creature.drawn-heads", []), ("creature.classic", []), ("creature.folded-paper", []), ("creature.abstract", []), ("creature.unknown", []),
         ]
         for (type, versions) in accepted {
             for version in [nil, -1, 0, 1, 2, 3, 4, 5, 6, 7, Int.max] as [Int?] {

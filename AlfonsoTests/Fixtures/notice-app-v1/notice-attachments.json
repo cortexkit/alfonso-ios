@@ -11,13 +11,13 @@
         {
           "attachments": [
             {
-              "url": "https://github.com/example/repo/actions/runs/1"
+              "url": "https://example.com/ci-fixture/actions/runs/1"
             },
             {
-              "artifact_id": "art_0123456789abcdef"
+              "artifact_id": "art_0000006789abcdef"
             },
             {
-              "path": "/Users/user/Work/report.md"
+              "path": "/Users/example/Work/report.md"
             },
             {
               "mime": "text/html",
@@ -25,11 +25,11 @@
               "url": "https://example.com/page"
             },
             {
-              "path": "/Users/user/Work/notes.md",
+              "path": "/Users/example/Work/notes.md",
               "title": "Notes"
             },
             {
-              "artifact_id": "art_fedcba9876543210"
+              "artifact_id": "art_0000009876543210"
             }
           ],
           "body": null,
@@ -58,20 +58,20 @@
     "params": {}
   },
   "stored_attachments": [
-    "https://github.com/example/repo/actions/runs/1",
-    "art_0123456789abcdef",
-    "/Users/user/Work/report.md",
+    "https://example.com/ci-fixture/actions/runs/1",
+    "art_0000006789abcdef",
+    "/Users/example/Work/report.md",
     {
       "mime": "text/html",
       "title": "Page",
       "url": "https://example.com/page"
     },
     {
-      "path": "/Users/user/Work/notes.md",
+      "path": "/Users/example/Work/notes.md",
       "title": "Notes"
     },
     {
-      "artifact_id": "art_fedcba9876543210"
+      "artifact_id": "art_0000009876543210"
     },
     {
       "title": "no locator"

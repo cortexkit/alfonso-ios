@@ -374,6 +374,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// request, or shares it with the person's other computers again.
     case manageSetThisComputerOnly = "manage.set_this_computer_only"
     case manageSecretSetThisComputerOnly = "manage.secret_set_this_computer_only"
+    case manageSecretEdit = "manage.secret_edit"
     /// Model Catalog's plans and their list prices, for one provider. The
     /// Sign-ins & keys plan sheet offers the named, current plans it lists.
     case planPrices = "plan.prices"
@@ -536,7 +537,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .accessApprove, .mediaSubmit, .mediaCancel, .routeSelect, .runnerHeadSetModel,
              .manageLogout, .manageRemove, .manageReactivate, .manageSetPlan, .manageSetChargeBasis,
              .manageClearCondition, .manageRevokeGrant, .manageSyncResolve,
-             .manageSetThisComputerOnly, .manageSecretSetThisComputerOnly, .harnessInstall,
+             .manageSetThisComputerOnly, .manageSecretSetThisComputerOnly, .manageSecretEdit, .harnessInstall,
              .runnerHeadFlush,
              .recoveryPasskeySealPhone,
              .realtimeToken, .realtimeCallStarted, .realtimeToolCall, .realtimeCallReport, .realtimeCallEnded,

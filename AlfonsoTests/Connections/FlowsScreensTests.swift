@@ -58,7 +58,7 @@ struct FlowsScreensTests {
 
     /// The page before, during and after a tap on Pause.
     @Test func aFlowIsPausedOnItsPageInBothAppearances() async throws {
-        let sample = try FlowSamples.served("details-paused-phone.json", method: .flowDetails, in: FlowSamples.next)
+        let sample = try FlowSamples.served("details-paused-phone.json", method: .flowDetails, in: FlowSamples.folder)
         let paused = try #require(try JSONSerialization.jsonObject(with: sample) as? [String: Any])
         let running = paused.merging(["state": "enabled", "disabled": NSNull(), "allowed_actions": ["pause", "uninstall"]]) { $1 }
         let pages = try [running, paused].map { try FlowDetails(reply: JSONSerialization.data(withJSONObject: $0)) }
@@ -66,7 +66,7 @@ struct FlowsScreensTests {
             let suffix = style == .dark ? "dark" : "light"
             let computer = FlowComputer()
             await computer.serve(FlowComputer.overview([running]))
-            await computer.answer(.flowDisable, with: .success(try FlowSamples.data("pause-phone.json", in: FlowSamples.next)))
+            await computer.answer(.flowDisable, with: .success(try FlowSamples.data("pause-phone.json", in: FlowSamples.folder)))
             let model = FlowsModel(computers: [.init(id: "studio", name: "studio", client: computer)])
             await model.refresh()
             let id = pages[0].flow.flowId

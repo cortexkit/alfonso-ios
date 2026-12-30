@@ -335,6 +335,8 @@ struct DemoWorldReaderTests {
             _ = try AgentQuietWriteReply.decode(body, for: raw?["held"] == nil ? .end(.doNotDisturb) : .end(.sleep))
 
         case .ownProofRead: _ = try OwnProofReader.decode(body)
+        // For Android. The iPhone's demo has no key of its own, and without one the page leaves the devices out.
+        case .computerPageRead: break
         case .ownDeclaredOperationsRead: _ = try PhoneOperationsVisit.decode(body)
         case .flowOverview: try check(await client.flowOverview().flows.count == 1, "one automation")
         case .flowDetails: try check(await client.flowDetails(flowID: "f").runs.count == 5, "its last runs")
@@ -351,8 +353,8 @@ struct DemoWorldReaderTests {
             _ = try rules.handle(.computers(computers: [.init(key: "studio", name: "Studio")]))
             let read = try rules.handle(.read(computers: ["studio"]))
             guard let call = read.asks.first else { throw Unread(why: "no permissions read") }
-            let reply = try rules.handle(.heard(id: call.id, end: .answer(body: body), now: 1_806_298_200_000))
-            let page = try rules.page(now: 1_806_298_200_000)
+            let reply = try rules.handle(.heard(id: call.id, end: .answer(body: body), now: .init(steady: 0, real: 1_806_298_200_000)))
+            let page = try rules.page(steady: 0)
             let modules = raw?["modules"] as? [[String: Any]] ?? []
             let hasCalendar = modules.contains { !($0["grants"] as? [Any] ?? []).isEmpty }
             try check(reply.unexpected.isEmpty && !page.holders.isEmpty == hasCalendar, "the calendar permission")

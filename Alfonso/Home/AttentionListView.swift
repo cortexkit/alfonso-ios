@@ -381,7 +381,7 @@ private extension AttentionListController {
 
     fileprivate enum Row: Equatable {
         case message(String, padding: CGFloat, centered: Bool = false)
-        case heading(String, count: Int, style: Heading)
+        case heading(String, count: Int, style: Heading, readsAll: Bool = false)
         case agent(AgentPagePresentation.NeedsYouGroup, UIImage?)
         case otherRequests
         case note(Item, approval: Bool, project: ProjectInformation?)
@@ -467,8 +467,8 @@ private extension AttentionListController {
                     }
                 } else { append(.message(String(localized: .Home.noticesNone), padding: 14)) }
             } else {
-                func section(_ title: String, count: Int, style: Row.Heading) {
-                    append(.heading(title, count: count, style: style))
+                func section(_ title: String, count: Int, style: Row.Heading, readsAll: Bool = false) {
+                    append(.heading(title, count: count, style: style, readsAll: readsAll))
                     nextGap = 26
                 }
                 if tab == .all, showsAccount {
@@ -509,10 +509,12 @@ private extension AttentionListController {
                         }
                     }
                 }
-                if tab == .all, let store, model.unreadNoticeCount > 0 || !store.unread.isEmpty {
-                    section(String(localized: .Home.bellSectionUnread), count: model.unreadNoticeCount, style: .notices)
+                if tab == .all, let store, model.unreadNoticeCount > 0 || !store.remainingUnread.isEmpty {
+                    let remaining = store.remainingUnread
+                    section(String(localized: .Home.bellSectionUnread), count: model.unreadNoticeCount, style: .notices,
+                            readsAll: !remaining.isEmpty)
                     let unread = store.visibleUnreadKeys
-                    for row in store.unread.prefix(3) { notice(row, unread: unread.contains(row.id), gap: 10) }
+                    for row in remaining.prefix(3) { notice(row, unread: unread.contains(row.id), gap: 10) }
                     append(.allNotices(fromUnreadSection: true), gap: 10)
                 }
                 if tab == .approvals, approvalCount == 0 { append(.message(String(localized: .Home.bellNoApprovals), padding: 14)) }
@@ -685,7 +687,7 @@ private extension AttentionListController {
 
         switch row {
         case let .message(message, padding, centered): return text(message, font: subheadline, padding: padding, centered: centered)
-        case let .heading(title, count, style):
+        case let .heading(title, count, style, readsAll):
             let color: UIColor = switch style {
             case .account: Ink.ink
             case .computers: Ink.brick
@@ -697,8 +699,21 @@ private extension AttentionListController {
             let titleSize = BellDrawing.size(title, font, width, tracking: 1.1)
             let countSize = BellDrawing.size(number, font, width, tracking: 1.1)
             let x: CGFloat = style == .asks ? 0 : 2
-            return (titleSize.height, nil, {
-                let group = UIView(frame: CGRect(x: 0, y: 0, width: width, height: titleSize.height))
+            let readAll = String(localized: .Home.bellReadAll), readAllFont = AgentBoardRow.Font.chip.ui
+            let readAllSize = readsAll ? BellDrawing.size(readAll, readAllFont, width - 2) : .zero
+            // A long translation stands below the heading.
+            let isBeside = x + titleSize.width + 6 + countSize.width + 12 + readAllSize.width <= width - 2
+            let readAllY = isBeside ? (titleSize.height - readAllSize.height) / 2 : titleSize.height + 8
+            return (isBeside ? titleSize.height : readAllY + readAllSize.height, nil, { [weak self] in
+                let group = BellHeadingView(frame: CGRect(x: 0, y: 0, width: width, height: titleSize.height))
+                if readsAll {
+                    let button = BellDrawing.button(readAll, font: readAllFont, color: Ink.info,
+                        frame: CGRect(x: isBeside ? width - 2 - readAllSize.width : x, y: readAllY,
+                                      width: readAllSize.width, height: readAllSize.height)) { self?.model.readAllNotices() }
+                    button.accessibilityLabel = String(localized: .Home.bellReadAllSpoken)
+                    group.addSubview(button)
+                    group.button = button
+                }
                 let pair = UIView(frame: CGRect(x: x, y: 0, width: titleSize.width + 6 + countSize.width, height: titleSize.height))
                 let titleLabel = BellDrawing.label(title, font: font, color: color, frame: CGRect(origin: .zero, size: titleSize))
                 let countLabel = BellDrawing.label(number, font: font, color: color.withAlphaComponent(0.6),

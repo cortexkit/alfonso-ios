@@ -223,6 +223,8 @@ struct LocatedNoticeMute: Identifiable, Equatable, Sendable {
 enum NoticeRequest: Sendable {
     case list(limit: Int? = nil, cursor: String? = nil)
     case read(Int64), dismiss(Int64)
+    /// Every notice that last changed at this moment or before.
+    case readAll(throughMs: Int64)
     case mute(Int64, NoticeMuteScope, NoticeMuteDuration)
     case unmute(Int64)
     case watch
@@ -230,7 +232,7 @@ enum NoticeRequest: Sendable {
     var operation: FedOperation {
         switch self {
         case .list: .noticeList
-        case .read: .noticeRead
+        case .read, .readAll: .noticeRead
         case .dismiss: .noticeDismiss
         case .mute: .noticeMute
         case .unmute: .noticeUnmute
@@ -245,6 +247,7 @@ enum NoticeRequest: Sendable {
             if let cursor { params["cursor"] = cursor }
             return params
         case let .read(id), let .dismiss(id): return ["noticeId": id]
+        case let .readAll(moment): return ["throughMs": moment]
         case let .mute(id, scope, duration): return ["noticeId": id, "scope": scope.rawValue, "duration": duration.rawValue]
         case let .unmute(id): return ["muteId": id]
         case .watch: return [:]

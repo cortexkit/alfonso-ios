@@ -7,7 +7,7 @@ import Testing
 /// the client's own reply handling.
 struct FlowPauseSampleTests {
     private static func files(_ prefix: String) throws -> [String] {
-        try FileManager.default.contentsOfDirectory(atPath: FlowSamples.next.path).filter { $0.hasPrefix(prefix) }.sorted()
+        try FileManager.default.contentsOfDirectory(atPath: FlowSamples.folder.path).filter { $0.hasPrefix(prefix) }.sorted()
     }
 
     @Test func everyListAndPageOfTheNextVersionReadsWithItsActions() throws {
@@ -16,7 +16,7 @@ struct FlowPauseSampleTests {
         #expect(lists.count == 16 && pages.count == 15)
         for file in lists + pages {
             let isPage = file.hasPrefix("details")
-            let body = try FlowSamples.served(file, method: isPage ? .flowDetails : .flowOverview, in: FlowSamples.next)
+            let body = try FlowSamples.served(file, method: isPage ? .flowDetails : .flowOverview, in: FlowSamples.folder)
             let root = try #require(try JSONSerialization.jsonObject(with: body) as? [String: Any])
             let sent = isPage ? [root] : try #require(root["flows"] as? [[String: Any]])
             let rows = isPage ? [try FlowDetails(reply: body).flow] : try JSONDecoder().decode(FlowOverview.self, from: body).flows
@@ -33,7 +33,7 @@ struct FlowPauseSampleTests {
             for file in try Self.files("\(word)-") {
                 let computer = FlowComputer()
                 await computer.answer(action.operation, with: .success(
-                    try FlowSamples.served(file, method: action.operation, in: FlowSamples.next)))
+                    try FlowSamples.served(file, method: action.operation, in: FlowSamples.folder)))
                 let outcome = await FlowSwitchOutcome.sending(action, flowID: "flow-phone-paused", through: computer)
                 #expect(outcome == .answered(state: state), "\(file)")
                 let call = try #require(await computer.switchCalls.first)
@@ -48,10 +48,10 @@ struct FlowPauseSampleTests {
     @Test func anAnswerAboutAnotherFlowOrStateIsNoAnswer() async throws {
         let computer = FlowComputer()
         await computer.answer(.flowDisable, with: .success(try FlowSamples.served(
-            "resume-phone.json", method: .flowDisable, in: FlowSamples.next)))
+            "resume-phone.json", method: .flowDisable, in: FlowSamples.folder)))
         #expect(await FlowSwitchOutcome.sending(.pause, flowID: "flow-phone-paused", through: computer) == .failed(.unknown))
         await computer.answer(.flowDisable, with: .success(try FlowSamples.served(
-            "pause-phone.json", method: .flowDisable, in: FlowSamples.next)))
+            "pause-phone.json", method: .flowDisable, in: FlowSamples.folder)))
         #expect(await FlowSwitchOutcome.sending(.pause, flowID: "another", through: computer) == .failed(.unknown))
     }
 
@@ -138,7 +138,7 @@ struct FlowPauseSampleTests {
             ("refusal-resume-operator-carrier-required.json", .flowEnable, "studio" + vouched),
         ]
         for (file, method, sentence) in recorded {
-            guard case let .refused(code, _) = FlowCallFailure(try FlowSamples.refusal(file, method: method, in: FlowSamples.next)) else {
+            guard case let .refused(code, _) = FlowCallFailure(try FlowSamples.refusal(file, method: method, in: FlowSamples.folder)) else {
                 Issue.record("\(file) lost its code")
                 continue
             }
@@ -333,7 +333,7 @@ struct FlowPauseModelTests: TwentyYieldTestScheduling {
     }
 
     private func pauseReply() throws -> Result<Data, any Error> {
-        .success(try FlowSamples.data("pause-phone.json", in: FlowSamples.next))
+        .success(try FlowSamples.data("pause-phone.json", in: FlowSamples.folder))
     }
 
     private func model(_ computer: FlowComputer) async -> FlowsModel {

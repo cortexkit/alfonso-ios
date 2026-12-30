@@ -3,12 +3,10 @@ import Testing
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-/// Automations' samples of tag `flows-phone-v1.13`: every row says
-/// what a person may do with it (`allowed_actions`), and a phone may pause and
-/// resume.
+/// Automations' samples of the phone's list and page: every row says what a
+/// person may do with it (`allowed_actions`), and a phone may pause and resume.
 struct FlowNextSamplesTests {
-    private static let folder = FlowSamples.folder.deletingLastPathComponent()
-        .appendingPathComponent("flows-phone-v1.13")
+    private static let folder = FlowSamples.folder
 
     private static func names(_ prefix: String) throws -> [String] {
         try FileManager.default.contentsOfDirectory(atPath: folder.path)
@@ -44,8 +42,7 @@ struct FlowNextSamplesTests {
 
     /// A limit is a number for a whole number and a text such as "5m" for a duration.
     @Test func aTemplateWithADurationKeepsTheWholeList() throws {
-        let folder = Self.folder.deletingLastPathComponent().appendingPathComponent("flows-phone-v1.15-pretag")
-        let templates = try JSONDecoder().decode(FlowTemplates.self, from: Self.served("templates.json", method: .flowTemplates, in: folder).data).templates
+        let templates = try JSONDecoder().decode(FlowTemplates.self, from: Self.served("templates.json", method: .flowTemplates).data).templates
         #expect(templates.map(\.name) == ["phone-persona", "phone-template", "synthetic-self"])
         #expect(templates.last?.params.map(\.title) == ["Check every"])
     }

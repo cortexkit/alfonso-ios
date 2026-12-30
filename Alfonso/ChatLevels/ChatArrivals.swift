@@ -9,7 +9,7 @@ import SubcFed
 struct ChatArrival: Equatable, Sendable {
     /// What an arrival is, where it isn't another Alfonso's message.
     enum Mark: Equatable, Sendable {
-        case message, rooms, worker, workerAsks, sidekick, approval, flow, ask, command, notice
+        case message, rooms, worker, workerAsks, sidekick, approval, flow, ask, command, mail, notice
 
         var name: String {
             switch self {
@@ -22,6 +22,7 @@ struct ChatArrival: Equatable, Sendable {
             case .flow: String(localized: .ChatLevels.arrivalFlow)
             case .ask: String(localized: .ChatLevels.arrivalYourAsk)
             case .command: String(localized: .ChatLevels.arrivalCommand)
+            case .mail: String(localized: .ChatLevels.arrivalNewMail)
             case .notice: String(localized: .ChatLevels.arrivalNotice)
             }
         }
@@ -38,6 +39,7 @@ struct ChatArrival: Equatable, Sendable {
             case .flow: "point.3.connected.trianglepath.dotted"
             case .ask: "clock"
             case .command: "terminal"
+            case .mail: "envelope"
             case .notice: "bell"
             }
         }
@@ -266,6 +268,9 @@ extension ChatArrival {
             }
         case "approval_card":
             row.from = .mark(.approval)
+        case "notice" where item.mail != nil:
+            row.from = .mark(.mail)
+            row.text = item.mail?.words ?? ""
         case "notice":
             row.subject = subject
             if string("family") == "flow_digest" {

@@ -23,7 +23,7 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/cortexkit/avatar.git",
       "state" : {
-        "revision" : "bbeaab6fc7001bd5f2e42f8f74c2cfc8ac9a3abb"
+        "revision" : "aeea3581e630e5f4f1fd26a8dc443b57e2de190b"
       }
     },
     {

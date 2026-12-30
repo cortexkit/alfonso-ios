@@ -16,6 +16,11 @@ struct ConnectionPageLayout {
         .text(text, PaperText.font(.footnote, category: category), color, width: width ?? self.width)
     }
 
+    /// The page's own sentence, or the reason that the computer gives in its place.
+    func note(_ note: TroubleNote, color: UIColor = PaperPalette.inkSoft) -> MenuBox {
+        note.box(.footnote, color, width: width, category: category) { self.note($0, color: color) }
+    }
+
     func heading(_ title: String, top: CGFloat = 24) -> MenuBox {
         .section(title, width: width, category: category, scales: true, header: true).inset(top: top, bottom: 10)
     }

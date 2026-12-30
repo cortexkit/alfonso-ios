@@ -3,8 +3,38 @@ use base64::{Engine as _, engine::general_purpose::STANDARD};
 use super::*;
 use crate::rules_handle::tests::{Core, answer, fixture, sample, unpack};
 
+mod installation;
+
 const BROWSE: &str = include_str!("../../fixtures/catalog/browse-title.json");
 const SWITCH: &str = include_str!("../../fixtures/catalog/switch.json");
+
+#[test]
+fn recorded_plugin_list_size() {
+    let sample: Value = serde_json::from_str(include_str!(
+        "../../../../../AlfonsoTests/Fixtures/catalog-browse-category-v1/browse.json"
+    ))
+    .unwrap();
+    let mut story = Story::new(&[], vec![]);
+    let opens = story.send(json!({"opens": {}}));
+    story.send(
+        json!({"fetched": {"id": id(&opens, "fetches", 0), "end": {"answer": {
+            "status": sample["complete"]["status"],
+            "body": STANDARD.encode(sample["complete"]["body"].as_str().unwrap())
+        }}}}),
+    );
+    story.send(json!({"looks": {"filter": "plugins", "search": ""}}));
+    let reply = story.question("list", json!({"now": now(story.at)}));
+    println!("catalog-browse-category-v1 list: {} bytes", reply.len());
+    let list: Value = serde_json::from_str(&reply).unwrap();
+    assert_eq!(list["ok"]["rows"], json!([]));
+    assert!(
+        list["ok"]["shelves"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .all(|one| one.get("rows").is_none())
+    );
+}
 
 fn now(at: i64) -> Value {
     json!({"steady": at, "real": at + 100, "lasting": at + 100})
@@ -118,7 +148,7 @@ impl Story {
         let live = unsafe { &mut *self.core.ptr }.0.as_mut().unwrap();
         let mut turn = Turn::default();
         live.installs(event, now, &mut turn);
-        live.finish(turn)
+        live.finish(turn, now)
     }
 
     fn fixture(self) -> Value {
@@ -156,7 +186,23 @@ impl Story {
     }
 
     fn list(&mut self) -> Value {
-        self.view("list", json!({"now": now(self.at)}))
+        let mut list = self.view("list", json!({"now": now(self.at)}));
+        for rows in ["rows", "in_use_rows"] {
+            list[rows] = self.rows(list[rows].take());
+        }
+        list
+    }
+
+    fn shelf(&mut self, code: &str) -> Value {
+        let numbers = self.view("shelf", json!({"code": code, "now": now(self.at)}))["rows"].take();
+        self.rows(numbers)
+    }
+
+    fn rows(&mut self, numbers: Value) -> Value {
+        if numbers.as_array().is_none_or(Vec::is_empty) {
+            return numbers;
+        }
+        self.view("rows", json!({"numbers": numbers}))["rows"].take()
     }
 
     fn package(&mut self, key: &Value) -> Value {
@@ -535,7 +581,8 @@ fn silent_computer_is_named_and_usage_stays_uncertain() {
                 .iter()
                 .any(|piece| piece["name"]["text"] == "Attic")
     }));
-    let row = list["rows"]
+    let rows = story.shelf("other");
+    let row = rows
         .as_array()
         .unwrap()
         .iter()
@@ -557,16 +604,16 @@ fn incomplete_plugin_shelves_do_not_count_and_other_keeps_registry_order() {
     assert_eq!(list["in_use_rows"][0]["key"]["name"], "@vendor/code");
     let shelves = list["shelves"].as_array().unwrap();
     assert!(shelves.iter().all(|shelf| shelf["count"].is_null()));
-    let code = shelves
-        .iter()
-        .find(|shelf| shelf["code"] == "code")
-        .unwrap();
-    assert_eq!(code["rows"][0]["key"]["name"], "@vendor/code");
+    assert_eq!(list["rows"], json!([]));
+    assert!(shelves.iter().all(|shelf| shelf.get("rows").is_none()));
+    assert_eq!(story.shelf("code")[0]["key"]["name"], "@vendor/code");
+    assert!(story.shelf("unknown-code").is_null());
     let other = shelves
         .iter()
         .find(|shelf| shelf["code"] == "other")
         .unwrap();
-    let names: Vec<_> = other["rows"]
+    let other_rows = story.shelf("other");
+    let names: Vec<_> = other_rows
         .as_array()
         .unwrap()
         .iter()
@@ -580,7 +627,7 @@ fn incomplete_plugin_shelves_do_not_count_and_other_keeps_registry_order() {
             "@vendor/installed-only"
         ]
     );
-    assert_eq!(other["rows"][0]["picture"], "a".repeat(64));
+    assert_eq!(other_rows[0]["picture"], "a".repeat(64));
     assert!(!list.to_string().contains("not-a-picture"));
     assert!(
         other["examples"]["ours"]["words"]["pieces"]
@@ -621,6 +668,50 @@ fn outside_publisher_and_summary_stay_out_of_app_sentences() {
             .to_string()
             .contains("Publisher **plain** words.")
     );
+}
+
+#[test]
+fn a_letter_in_the_search_names_rows_that_the_app_has() {
+    let mut story = Story::new(&["studio"], vec![]);
+    let opens = story.send(json!({"opens": {}}));
+    public(
+        &mut story,
+        id(&opens, "fetches", 0),
+        &[
+            listing("@vendor/code", "Code", None),
+            listing("@vendor/data", "Data", None),
+        ],
+    );
+    let studio = story.connect("studio");
+    let used = json!({"packages": [
+        {"kind": "plugin", "name": "@vendor/code", "version": "1.0.0", "here": "active", "selected": true,
+         "used_by": {"agents": ["ag_juniper"], "projects": [], "computer": []}}
+    ]});
+    story.heard(id(&studio, "asks", 0), answer(&used));
+    story.send(
+        json!({"names": {"fonsos": [{"id": "ag_juniper", "name": "Juniper"}], "projects": []}}),
+    );
+    let numbers = |story: &mut Story, search: &str| -> Vec<u64> {
+        story.send(json!({"looks": {"filter": "all", "search": search}}));
+        let mut list = story.view("list", json!({"now": now(story.at)}));
+        serde_json::from_value(list["rows"].take()).unwrap()
+    };
+    let all = numbers(&mut story, "");
+    let found = numbers(&mut story, "data");
+    assert_eq!(found.len(), 1);
+    assert!(all.contains(&found[0]));
+    assert_eq!(numbers(&mut story, ""), all);
+    let before = story.rows(json!(all));
+
+    // A Fonso's new name stands in one row. Only that one is another row now.
+    story.send(json!({"names": {"fonsos": [{"id": "ag_juniper", "name": "Maple"}], "projects": []}}));
+    let after = numbers(&mut story, "");
+    let changed: Vec<_> = (0..all.len()).filter(|at| all[*at] != after[*at]).collect();
+    assert_eq!(changed.len(), 1);
+    let drawn = story.rows(json!(after));
+    assert_eq!(drawn[changed[0]]["key"]["name"], "@vendor/code");
+    assert_ne!(drawn[changed[0]], before[changed[0]]);
+    assert!(story.rows(json!([all[changed[0]]]))[0].is_null());
 }
 
 #[test]
@@ -690,6 +781,8 @@ fn a_withdrawn_package_remains_readable_when_a_computer_has_it() {
 fn drawing_in(language: &str) -> Value {
     let mut story = view_story(language);
     let list = story.list();
+    story.shelf("other");
+    story.shelf("unknown-code");
     let named = key("plugin", "@vendor/unknown");
     story.send(json!({"package_opens": {"key": named}}));
     let third_party = story.package(&named);
@@ -710,7 +803,7 @@ fn drawing_in(language: &str) -> Value {
     let searched = story.list();
     assert_eq!(searched["rows"].as_array().unwrap().len(), 1);
     assert_eq!(searched["rows"][0]["key"]["name"], "@vendor/data");
-    assert!(searched["shelves"][0]["count"].is_null());
+    assert_eq!(searched["shelves"], json!([]));
     story.view("text", json!({"id": 1, "offset": 0}));
     story.fixture()
 }
@@ -877,6 +970,18 @@ fn catalog_replies() {
             "drawing_en": english,
             "drawing_tr": turkish,
             "text": text_story(),
+            "installations": installation::whole_installation(),
+            "signed_installation": installation::sealed_before_apply(),
+            "uncertain_installation": installation::lost_and_restored(),
+            "unopenable_seal": installation::unopenable_seal(),
+            "stale_yes": installation::stale_yes(),
+            "cancelled_signature": installation::cancelled_signature(),
+            "ended_signature": installation::late_signature(),
+            "flawed_review": installation::flawed_review(),
+            "review_needs": installation::review_needs(),
+            "review_text": installation::program(),
+            "review_tr": installation::turkish(),
+            "standing": installation::standing(),
         }),
     );
 }

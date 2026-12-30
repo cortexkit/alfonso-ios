@@ -1,5 +1,5 @@
 import Foundation
 
 extension AppStores {
-    var permissions: PermissionsMemory { store { PermissionsMemory(folder: places.permissions) } }
+    var permissions: KeptLists { store { KeptLists(folder: places.permissions) } }
 }

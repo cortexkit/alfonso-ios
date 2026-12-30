@@ -171,7 +171,7 @@ enum AgentPagePresentation {
         if row.saysStoppedByError { return StateLine(text: String(localized: .Home.standingStoppedByError), tone: .fault) }
         switch row.activityNow {
         case "paused":
-            let next = row.paused?.nextMs.map { Date(timeIntervalSince1970: Double($0) / 1_000) }
+            let next = row.paused?.nextTryMs.map { Date(timeIntervalSince1970: Double($0) / 1_000) }
             guard let next, next > now else { return StateLine(text: String(localized: .Home.standingPaused), tone: .quiet) }
             return StateLine(text: String(localized: .Home.standingPausedUntil(time: SentenceValues(now: now).moment(next))), tone: .quiet)
         case "busy":

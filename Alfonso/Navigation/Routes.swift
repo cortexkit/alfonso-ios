@@ -118,6 +118,7 @@ enum SignInsRoute: Hashable {
     /// All computers' sign-ins and keys, or the secrets beside them.
     case overview(SignInsHome.Tab = .signIns)
     case entry(UnifiedSignInsModel, UnifiedSignInsModel.EntryID)
+    case editKey(KeyEditRoute)
     /// The list of the sign-ins and keys its vault holds.
     case list(computerKey: String)
     /// One sign-in's or key's own page, by the vault's row id.
@@ -129,7 +130,7 @@ enum SignInsRoute: Hashable {
 
     var computerKey: String? {
         switch self {
-        case .overview, .entry: nil
+        case .overview, .entry, .editKey: nil
         case let .list(key), let .signIn(key, _, _), let .cost(key, _), let .access(key, _, _, _): key
         }
     }
@@ -137,9 +138,16 @@ enum SignInsRoute: Hashable {
     var binding: UnifiedSignInsModel.RowBinding? {
         switch self {
         case let .signIn(_, _, binding), let .access(_, _, _, binding): binding
-        case .overview, .entry, .list, .cost: nil
+        case .overview, .entry, .editKey, .list, .cost: nil
         }
     }
+}
+
+struct KeyEditRoute: Hashable {
+    let visit: KeyEditVisit
+
+    static func == (lhs: Self, rhs: Self) -> Bool { lhs.visit === rhs.visit }
+    func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(visit)) }
 }
 
 struct PhoneOperationsRoute: Hashable {
@@ -182,8 +190,8 @@ struct CatalogProjectRoute: Hashable {
 
 enum CatalogRoute: Hashable {
     case list(CatalogVisit)
-    case category(CatalogVisit, CatalogCategory)
-    case package(CatalogVisit, CatalogPackageID)
+    case shelf(CatalogVisit, String)
+    case package(CatalogVisit, CatalogRules.PackageKey)
     case directory(CatalogVisit, Int)
 }
 

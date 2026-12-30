@@ -13,7 +13,7 @@ struct PermissionDriverTests {
     private nonisolated static let now = Date(timeIntervalSince1970: 1_060)
     private static let ale = Rules.HolderKey.fonso(id: "agent-alf")
 
-    private func driver(_ hands: PretendPermissions, computers: [String] = ["studio"], delivery: VaultAnswers? = nil, disk: PermissionsMemory? = nil) -> PermissionDriver {
+    private func driver(_ hands: PretendPermissions, computers: [String] = ["studio"], delivery: VaultAnswers? = nil, disk: KeptLists? = nil) -> PermissionDriver {
         PermissionDriver(computers: computers.map { .init(id: $0, name: $0) }, hands: hands, delivery: delivery, disk: disk, now: { Self.now })
     }
 
@@ -69,7 +69,7 @@ struct PermissionDriverTests {
         let old = folder.appending(path: "older-build.json")
         try Data("{}".utf8).write(to: old)
         // One memory, as in the app: what it still has to write is on the disk before it looks what is there.
-        let memory = PermissionsMemory(folder: folder)
+        let memory = KeptLists(folder: folder)
         let first = driver(PretendPermissions(["studio": .answer(body: try recorded())]), disk: memory)
         await first.readForTest()
         let shown = subjects(first)

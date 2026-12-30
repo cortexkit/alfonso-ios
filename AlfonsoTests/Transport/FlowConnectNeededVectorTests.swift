@@ -15,7 +15,7 @@ private enum FlowConnectNeededSamples {
 struct FlowConnectNeededVectorTests {
     @Test func recordedFilesMatchTheirPinnedDigests() throws {
         let sums = try FlowConnectNeededSamples.data("SHA256SUMS")
-        #expect(FlowSamples.sha256(sums) == "f8b98876363153591ff21eba75ee05477d773f490599033dac75b091829e9d18")
+        #expect(FlowSamples.sha256(sums) == "6039ed0204835cbd818fbbb3722e78ae8464c33d920f0d4bb15aef592b888769")
         #expect(FlowSamples.sha256(try FlowConnectNeededSamples.data("README.md"))
                 == "54259de1c64a5abbdc92c80ae7b79f46462536118b5f6c0224e3d4d9ca88476a")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")

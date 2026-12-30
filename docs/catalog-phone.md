@@ -2,7 +2,9 @@
 
 Open the Alfonso menu and choose **Catalog**, just after **Flows**. It brings together public packages and packages reported by paired computers. **All** includes every kind; the other filters are **Plugins**, **Skills**, **Flows**, **Personas**, **Memory packs**, and **Abilities**. Memory packs include base, agent, and project profiles, as well as profiles that don't report a role. Search runs on the device within the selected filter; the phone doesn't send what you type to the catalog service or to a paired computer.
 
-**Plugins** shows the ones in use first, and then a row for each category, such as **Tasks and projects**, with two examples and how many plugins it has. A category opens a page with its plugins from A to Z. The numbers appear only once the whole Catalog has been read. A search always looks through all plugins. The category is one unsigned word from the Catalog's service that only helps to find a plugin; it says nothing about what the plugin may do. A plugin without a word, or with one that this version of the app doesn't know, stands under **Other** (`CatalogCategory`, `CatalogPluginShelves`).
+**Plugins** shows the ones in use first, and then a row for each category, such as **Tasks and projects**, with two examples and how many plugins it has. A category opens a page with its plugins from A to Z. The numbers appear only once the whole Catalog has been read. A search always looks through all plugins. The category is one unsigned word from the Catalog's service that only helps to find a plugin; it says nothing about what the plugin may do. A plugin without a word, or with one that this version of the app doesn't know, stands under **Other**.
+
+What stands on these pages, in which order, and what a tap may do is decided by the rules that all Alfonso apps share (`alfonso-rules`: `phone-catalog`, `phone-install`, `package-words`), reached through `SignedKit`. `CatalogDriver` is the part around them: it reads the public list, asks the computers, keeps requests on the disk, asks for signatures and sends. It never decides whether something may be installed. The app keeps the last lists on the disk, so the page has something to show before anybody answers; a list from before says so.
 
 ## Published packages and installed versions
 
@@ -18,13 +20,17 @@ On the package page, tap **Review installation…** or **Review update…**. Sta
 
 An update can give a flow more access than it has now. The review then begins with what is new, and **Allow more access for** that flow is a tick of its own. **Update** works once every such flow has its tick. The ticks belong to this one review: checking again starts without them. An update can't be approved if a flow would lose its saved data, if nobody could check what changes, or if it asks for something the app can't describe.
 
-Browsing and opening a review don't install anything. To proceed, tap **Install** or **Update** and confirm on your device. If the reply is lost, return to the package and tap **Check status**. This checks the original request without sending another one.
+Browsing and opening a review don't install anything. To proceed, tap **Install** or **Update** and confirm on your device. After that the package's page has a row for the request, and a tap on it opens the review again where it was. If the reply is lost, **Check status** asks the computer about the original request and never sends another one. The request is on the phone's disk before it leaves, so the row is there after a restart of the app, too (`CatalogRequestStore`). Each account has requests of its own. A paired computer that the app has no connection for yet keeps its requests, and the app calls it to ask about them, also when nobody has the Catalog open. "Selected" and "ready" stand there only after a computer has said so.
+
+A computer can also keep a new version back until somebody approves it. Its card on the package's page then has **Review on** with the computer's name, and the sheet approves the version instead of installing it.
 
 A review can ask which Fonsos may use a plugin. **What you allow** then shows what your ticks allow on all your computers. The signing button becomes available once you have seen the end of the first tab. It says **Install with Face ID** or **Update with Face ID**, or names this phone's own check, and one check signs all of it. A ticked Fonso with "Only on" and a computer's name below it may use the plugin on that computer alone. The phone sends nothing until you've verified it's you, and canceling leaves the review as it was. If the permissions change in the meantime, the review shows the new ones and needs another tap. If the package or something it needs comes from another publisher than CortexKit, the maker of Alfonso, the computer then asks once more.
 
 ### Add a key
 
 If the review offers **Add key**, check **Save on** and **Requested by** first. When two flows request the same service together, one key can serve both. Enter the key or choose the requested file, then confirm **Save** on your device. For a service that needs a browser sign-in, finish on the computer instead.
+
+One form serves a review and an automation that waits for a key (`KeyPage`, `KeySave`). A key for a review goes to the computer and under the reference that the review names. The form closes when the review is gone. If a review names two different references, the phone offers no form at all.
 
 Saving a key doesn't install the package or grant new access. Flows that already have approval to use the key can start using it. Cancelling installation doesn't remove the key.
 

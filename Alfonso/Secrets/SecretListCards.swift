@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 @MainActor
@@ -36,12 +37,16 @@ struct SecretListCards {
     var offersActions = true
     /// The other computer these cards belong to, or nil for the page's own list.
     var otherComputerKey: String? = nil
+    var editCard: (SecretListEntry) -> KeyEditRules.Card? = { _ in nil }
+    var offerEdit: (SecretListEntry) -> Bool = { _ in false }
+    var edit: (SecretListEntry) -> Void = { _ in }
     let revoke: (SecretGrantSummary) -> Void
     let delete: (SecretDeleteTarget) -> Void
     let openFlow: (SecretFlowGrantSummary, String) -> Void
 
     private var inner: CGFloat { max(1, width - 32) }
     private enum RowID: Hashable { case grant(String), flow(String), actions }
+    private enum EditActionID: Hashable { case edit }
 
     /// The words on a secret's Delete button: "Checking…" while its delete
     /// statement is being asked for, "Deleting…" while the signed delete is
@@ -55,6 +60,9 @@ struct SecretListCards {
     }
 
     func secret(_ entry: SecretListEntry) -> MenuBox {
+        let editing = editCard(entry)
+        let says = PermissionSays(now: now)
+        func coverage(_ permission: String) -> PermissionText? { editing?.coverage[permission].map { says($0) } }
         var contents = [name(entry.name, kind: SecretPresentation.kindLabel(entry.kind),
                              tag: keeper(entry).map(SignInsWords.onlyOn), header: true),
                         layout.scopedDetails(SecretPresentation.useDetails(entry.scope), width: inner,
@@ -62,11 +70,15 @@ struct SecretListCards {
         if let line = SecretPresentation.unusableLine(entry) {
             contents.append(layout.warning(line, color: Palette.amber, width: inner, bold: true).inset(top: 2))
         }
+        for line in [editing?.awaits, editing?.behind].compactMap({ $0 }) {
+            let words = says(line)
+            contents.append(layout.warning(words.text, color: Palette.amber, width: inner, bold: true).speaking(words.language))
+        }
         var rows: [MenuBox] = [MenuBox.column(contents, gap: 8, width: inner).inset(x: 16, top: 16, bottom: 14),
                                layout.divider(width: width)]
         var hasPermissionRows = true
         if let fleet {
-            let permissions = fleetRows(entry, fleet: fleet)
+            let permissions = fleetRows(entry, fleet: fleet, coverage: coverage)
             hasPermissionRows = !permissions.isEmpty
             rows += permissions
         } else {
@@ -76,17 +88,18 @@ struct SecretListCards {
             }
             for (index, grant) in entry.grants.enumerated() {
                 if index > 0 { rows.append(layout.divider(width: width - 16).inset(x: 16, width: width)) }
-                rows.append(grantRow(grant, scope: SecretPresentation.basicSignInLines(entry.scope)))
+                rows.append(grantRow(grant, scope: SecretPresentation.basicSignInLines(entry.scope), coverage: coverage(grant.grantID)))
             }
             for (index, grant) in entry.flowGrants.enumerated() {
                 if !entry.grants.isEmpty || index > 0 { rows.append(layout.divider(width: width - 16).inset(x: 16, width: width)) }
-                rows.append(flowGrant(grant, secretName: entry.name).retainingView(for: RowID.flow(grant.grantID)))
+                rows.append(flowGrant(grant, secretName: entry.name, coverage: coverage(grant.grantID))
+                    .retainingView(for: RowID.flow(grant.grantID)))
             }
         }
         if let notice = flowNotices[entry.name] {
             rows.append(layout.text(notice, .meta, Palette.inkSoft, width: inner).inset(x: 16, bottom: 12, width: width))
         }
-        let actions = offersActions ? actionRow(entry) : nil
+        let actions = offersActions ? actionRow(entry, editing: editing) : nil
         // A card with no permission rows (a fleet vault still catching up)
         // keeps the one rule under its header.
         if actions != nil, hasPermissionRows || flowNotices[entry.name] != nil { rows.append(layout.divider(width: width)) }
@@ -98,8 +111,14 @@ struct SecretListCards {
 
     /// "Keep only on …" or "Share with all your computers" beside "Delete", or
     /// above it where both don't fit on one line.
-    private func actionRow(_ entry: SecretListEntry) -> MenuBox? {
+    private func actionRow(_ entry: SecretListEntry, editing: KeyEditRules.Card?) -> MenuBox? {
         var buttons: [MenuBox] = []
+        if let editing, editing.offerEdit, offerEdit(entry) {
+            let title = PermissionSays(now: now)(editing.label)
+            buttons.append(layout.button(title.text, .secondary, width: inner, compact: true,
+                enabled: !editing.dim && !isChanging(entry), oneLineRadius: true) { edit(entry) }
+                .modifyingSecretView { ($0 as? SecretActionButton)?.actionID = EditActionID.edit }.speaking(title.language))
+        }
         if let offer = offer(entry) {
             let title = switch offer {
             case let .keep(place): SignInsWords.keepOnlyOn(place.name)
@@ -201,7 +220,7 @@ struct SecretListCards {
     /// A fleet vault's permission rows for a secret this computer holds: its
     /// own, then "On other computers" with each computer's copies. None while
     /// the vault is still catching up, since what it has may be incomplete.
-    private func fleetRows(_ entry: SecretListEntry, fleet: SecretFleetPage) -> [MenuBox] {
+    private func fleetRows(_ entry: SecretListEntry, fleet: SecretFleetPage, coverage: (String) -> PermissionText?) -> [MenuBox] {
         guard fleet.catchUpComplete else { return [] }
         var rows: [MenuBox] = []
         let groups = fleet.groups(for: entry.name)
@@ -212,7 +231,7 @@ struct SecretListCards {
         for (index, grant) in entry.fleetGrants.enumerated() {
             if index > 0 { rows.append(layout.divider(width: width - 16).inset(x: 16, width: width)) }
             rows.append(fleetRow(grant, scope: SecretPresentation.basicSignInLines(entry.scope), secretName: entry.name,
-                                 state: SecretFleetPresentation.ownStateLine(grant.state)))
+                                 state: SecretFleetPresentation.ownStateLine(grant.state), coverage: coverage(grant.grantID)))
         }
         guard !groups.isEmpty else { return rows }
         if !entry.fleetGrants.isEmpty { rows.append(layout.divider(width: width)) }
@@ -253,14 +272,14 @@ struct SecretListCards {
     /// as the last line.
     private func fleetRow(_ grant: SecretFleetGrant, scope: [String], secretName: String,
                           state: (String, SecretFleetPresentation.Tone)?, isRevoked: Bool = false,
-                          verticalPadding: CGFloat = 12) -> MenuBox {
+                          verticalPadding: CGFloat = 12, coverage: PermissionText? = nil) -> MenuBox {
         let line = state.map { (words: $0.0, color: SecretFleetColors.color($0.1)) }
         if let flow = grant.flowSummary {
-            return flowGrant(flow, secretName: secretName, state: line).retainingView(for: RowID.flow(grant.id))
+            return flowGrant(flow, secretName: secretName, state: line, coverage: coverage).retainingView(for: RowID.flow(grant.id))
         }
         guard let summary = grant.agentSummary else { return .empty(0) }
         return grantRow(summary, scope: scope, verticalPadding: verticalPadding, state: line,
-                        offersRevoke: grant.offersRevoke && !isRevoked, identity: grant.id)
+                         offersRevoke: grant.offersRevoke && !isRevoked, identity: grant.id, coverage: coverage)
     }
 
     /// The secret's name with its kind chip beside it, or under it at
@@ -306,17 +325,17 @@ struct SecretListCards {
 
     private func grantRow(_ grant: SecretGrantSummary, scope: [String], verticalPadding: CGFloat = 12,
                           state: (words: String, color: UIColor)? = nil, offersRevoke: Bool = true,
-                          identity: String? = nil) -> MenuBox {
+                          identity: String? = nil, coverage: PermissionText? = nil) -> MenuBox {
         let agent = SecretPresentation.agent(grant) { directory.entry(agentID: $0) }
         return SecretGrantRow(grant: grant, agent: agent, isRevoking: revoking.contains(grant.grantID),
                               revoke: { revoke(grant) }, scopeLines: scope, stateLine: state,
-                              offersRevoke: offersRevoke && offersActions)
+                              coverage: coverage, offersRevoke: offersRevoke && offersActions)
             .box(width: width, category: layout.category, now: now, verticalPadding: verticalPadding, directory: directory)
             .retainingView(for: RowID.grant(identity ?? grant.grantID))
     }
 
     private func flowGrant(_ grant: SecretFlowGrantSummary, secretName: String,
-                           state: (words: String, color: UIColor)? = nil) -> MenuBox {
+                           state: (words: String, color: UIColor)? = nil, coverage: PermissionText? = nil) -> MenuBox {
         let stacked = layout.category.isAccessibilityCategory
         let chevron = layout.icon("chevron.right", size: SecretTypography.chip.font(layout.category).pointSize,
                                   color: Palette.ink, weight: .semibold)
@@ -329,6 +348,9 @@ struct SecretListCards {
         let textWidth = stacked || !offersActions ? inner : max(1, inner - button.size.width - 32)
         var lines = [layout.text(SecretPresentation.flowHolder(grant), .row, width: textWidth),
                      layout.text(SecretPresentation.flowGrantDetails(grant, now: now), .meta, Palette.inkSoft, width: textWidth)]
+        if let coverage {
+            lines.append(layout.text(coverage.text, .meta, Palette.inkSoft, width: textWidth).speaking(coverage.language))
+        }
         if let state { lines.append(layout.text(state.words, .meta, state.color, width: textWidth)) }
         let copy = MenuBox.column(lines, gap: 3, width: textWidth)
         if stacked {
@@ -390,6 +412,7 @@ struct SecretGrantRow {
     var scopeLines: [String] = []
     /// A fleet permission's state, drawn as the last line in its colour.
     var stateLine: (words: String, color: UIColor)? = nil
+    var coverage: PermissionText? = nil
     /// False for a permission already being removed, which has no Revoke.
     var offersRevoke = true
 
@@ -414,6 +437,9 @@ struct SecretGrantRow {
         words += scopeLines.map { layout.text($0, .detail, width: inner) }
         let details = self.details ?? grant.map { SecretPresentation.grantDetails($0, now: now) } ?? ""
         words.append(layout.text(details, .meta, Palette.inkSoft, width: inner))
+        if let coverage {
+            words.append(layout.text(coverage.text, .meta, Palette.inkSoft, width: inner).speaking(coverage.language))
+        }
         if let stateLine { words.append(layout.text(stateLine.words, .meta, stateLine.color, width: inner)) }
         let face = agent.map { self.face($0, directory: directory) }
         let text = MenuBox.column(words, gap: 3, width: inner)

@@ -99,11 +99,11 @@ struct FlowKeyNeededTests {
         #expect(labels.contains("OpenAI"))
         #expect(Self.keyActions(in: views).isEmpty)
 
-        let provider = try #require(await route.provider(need.provider))
+        let provider = try #require(await route.key.provider(need.provider))
         let reads = await client.calls
         let authentication = Authentication()
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
-        let save = FlowKeySave(route: route, need: need, provider: provider, originName: "Example flow",
+        let save = KeySave(route: route.key, need: need.need, provider: provider, origins: ["Example flow"],
             dependencies: .init(authenticator: authentication, loadKey: { sender }), now: { 20_000 }, changed: {}, saved: {})
         let attempt = save.save(.apiKey("Invented test key"))
         #expect(attempt == nil)
@@ -134,12 +134,12 @@ struct FlowKeyNeededTests {
         }
         await client.serve(answer)
         if recheck == .live { await client.setProviderConnected() }
-        let provider = try #require(await route.provider(need.provider))
+        let provider = try #require(await route.key.provider(need.provider))
         #expect(provider.keyForm == .apiKey)
         if recheck == .live {
             #expect(provider.status == .connected)
-            let request = CatalogSignIns.Request(addresses: [], providers: [need.provider])
-            var catalog = CatalogSignIns()
+            let request = SignInStatuses.Request(addresses: [], providers: [need.provider])
+            var catalog = SignInStatuses()
             try catalog.receive(await client.connectionStatus(request), for: request)
             #expect(catalog.providers[need.provider]?.keyForm == nil)
         }
@@ -147,7 +147,7 @@ struct FlowKeyNeededTests {
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
         var changed = 0
         var saved = 0
-        let save = FlowKeySave(route: route, need: need, provider: provider, originName: "Example flow",
+        let save = KeySave(route: route.key, need: need.need, provider: provider, origins: ["Example flow"],
             dependencies: .init(authenticator: authentication, loadKey: { sender }), now: { 20_000 },
             changed: { changed += 1 }, saved: { saved += 1 })
         await (try #require(save.save(.apiKey("Invented test key"), label: "Sample"))).value
@@ -178,7 +178,7 @@ struct FlowKeyNeededTests {
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
         var saved = 0
         var changed = 0
-        let save = FlowKeySave(route: live.route, need: live.need, provider: live.provider, originName: "Example flow",
+        let save = KeySave(route: live.route.key, need: live.need.need, provider: live.provider, origins: ["Example flow"],
             dependencies: .init(authenticator: authentication, loadKey: { sender }), now: { 20_000 },
             changed: { changed += 1 }, saved: { saved += 1 })
         let gate = ReadGate()
@@ -189,13 +189,13 @@ struct FlowKeyNeededTests {
         #expect(save.state == .sending)
         #expect(await client.deposits.isEmpty)
 
-        let peers: [CatalogInstalledStore.Computer] = switch change {
+        let peers: [PairingLeases.Computer] = switch change {
         case .unpaired: []
         case .clientReplaced: [.init(publicKey: client.id, client: replacement)]
         case .accountReplaced, .sameIdentity: [.init(publicKey: client.id, client: client)]
         }
         let accountID = change == .accountReplaced ? "replacement-account" : Self.accountID
-        store.setLiveBindings(accountID: accountID, computers: peers)
+        store.set(accountID: accountID, computers: peers)
         let stillLive = change == .sameIdentity
         #expect(live.route.bindingIsLive == stillLive)
         await gate.release()
@@ -221,7 +221,7 @@ struct FlowKeyNeededTests {
         let live = try await Self.liveSaveRoute(client)
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
         var callbacks = 0
-        let save = FlowKeySave(route: live.route, need: live.need, provider: live.provider, originName: "Example flow",
+        let save = KeySave(route: live.route.key, need: live.need.need, provider: live.provider, origins: ["Example flow"],
             dependencies: .init(authenticator: Authentication(), loadKey: { sender }), now: { 20_000 },
             changed: { callbacks += 1 }, saved: { callbacks += 1 })
         let gate = ReadGate()
@@ -230,7 +230,7 @@ struct FlowKeyNeededTests {
         let attempt = try #require(save.save(.apiKey("Invented test key")))
         try #require(await WatchTestSupport.eventually { await gate.isWaiting })
         try #require(await client.deposits.count == 1)
-        live.store.setLiveBindings(accountID: Self.accountID, computers: [])
+        live.store.set(accountID: Self.accountID, computers: [])
         save.startWatching()
         #expect(save.state == .closed)
         save.close()
@@ -249,8 +249,8 @@ struct FlowKeyNeededTests {
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
         var changed = 0
         var saved = 0
-        func open() -> FlowKeySave {
-            FlowKeySave(route: live.route, need: live.need, provider: live.provider, originName: "Example flow",
+        func open() -> KeySave {
+            KeySave(route: live.route.key, need: live.need.need, provider: live.provider, origins: ["Example flow"],
                 dependencies: .init(authenticator: authentication, loadKey: { sender }), now: { 20_000 },
                 changed: { changed += 1 }, saved: { saved += 1 })
         }
@@ -307,11 +307,11 @@ struct FlowKeyNeededTests {
         #expect(try !form.canSave)
         try form.fill("Name", with: "not a name")
         try form.nameField.sendActions(for: .editingDidEnd)
-        try await form.waitFor(CatalogKeyFields.labelRequirement)
+        try await form.waitFor(KeyFields.labelRequirement)
         #expect(!form.text.contains(OpenForm.unnamed))
         try form.fill("Name", with: "openai-second")
         try form.nameField.sendActions(for: .editingDidEnd)
-        try await form.host.wait { !form.text.contains(CatalogKeyFields.labelRequirement) }
+        try await form.host.wait { !form.text.contains(KeyFields.labelRequirement) }
         #expect(try form.nameField.accessibilityHint == nil)
         #expect(await form.client.deposits.count == 1)
 
@@ -461,8 +461,8 @@ struct FlowKeyNeededTests {
     }
 
     /// The first send had the same bytes, so it was refused in the same way.
-    @Test(arguments: [("invalid_field", CatalogKeyClient.Refusal.invalid), ("account_id_required", .setupOnComputer)])
-    func tryAgainRefusedForWhatWasSentSettlesTheSave(_ code: String, _ refusal: CatalogKeyClient.Refusal) async throws {
+    @Test(arguments: [("invalid_field", KeyDepositClient.Refusal.invalid), ("account_id_required", .setupOnComputer)])
+    func tryAgainRefusedForWhatWasSentSettlesTheSave(_ code: String, _ refusal: KeyDepositClient.Refusal) async throws {
         let form = try await OpenForm()
         defer { form.host.close() }
         try await form.lose(.unconfirmed, name: nil)
@@ -629,7 +629,7 @@ struct FlowKeyNeededTests {
         try await form.lose(.unconfirmed, name: nil)
         try #require(form.kept != nil)
         let other = try Computer(sample: .first, id: String(repeating: "bb", count: 32))
-        let own = CatalogInstalledStore.Computer(publicKey: form.client.id, client: form.client)
+        let own = PairingLeases.Computer(publicKey: form.client.id, client: form.client)
         var route = form.route
         var need = form.need
         func changedNeed(_ change: (inout [String: Any]) -> Void) throws -> FlowKeyNeed {
@@ -639,14 +639,14 @@ struct FlowKeyNeededTests {
         }
         switch owner {
         case .computer:
-            form.store.setLiveBindings(accountID: Self.accountID, computers: [own, .init(publicKey: other.id, client: other)])
+            form.store.set(accountID: Self.accountID, computers: [own, .init(publicKey: other.id, client: other)])
             route = Self.boundRoute(like: form.route, client: other, store: form.store)
         case .account:
-            form.store.setLiveBindings(accountID: "replacement-account", computers: [own])
+            form.store.set(accountID: "replacement-account", computers: [own])
             route = Self.boundRoute(like: form.route, client: form.client, store: form.store, account: "replacement-account")
         case .pairing:
-            form.store.setLiveBindings(accountID: Self.accountID, computers: [])
-            form.store.setLiveBindings(accountID: Self.accountID, computers: [own])
+            form.store.set(accountID: Self.accountID, computers: [])
+            form.store.set(accountID: Self.accountID, computers: [own])
             route = Self.boundRoute(like: form.route, client: form.client, store: form.store)
         case .connectRef: need = try changedNeed { $0["connect_ref"] = "00000000000000000000000000000009" }
         case .install:
@@ -657,8 +657,8 @@ struct FlowKeyNeededTests {
         case .provider: need = try changedNeed { $0["provider"] = "anthropic" }
         }
         try #require(route.bindingIsLive)
-        let deposits = try #require(FlowKeyDeposits.current(on: route))
-        #expect(deposits.deposit(for: need, at: form.clock.now) == nil)
+        let deposits = try #require(KeyDeposits.current(on: route.key))
+        #expect(deposits.deposit(for: need.need, at: form.clock.now) == nil)
         // The original route finds the request only while its account and pairing last.
         #expect((form.kept != nil) == (owner != .account && owner != .pairing))
     }
@@ -671,8 +671,8 @@ struct FlowKeyNeededTests {
         let flow = try await Self.summary(.first, client: client)
         let route = Self.route(flow, client: client)
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
-        let first = FlowKeySave(route: route, need: try #require(flow.keyNeeds.first), provider: try await route.provider(listed.provider),
-            originName: "Example flow", dependencies: .init(authenticator: Authentication(), loadKey: { sender }), changed: {}, saved: {})
+        let first = KeySave(route: route.key, need: try #require(flow.keyNeeds.first).need, provider: try await route.key.provider(listed.provider),
+            origins: ["Example flow"], dependencies: .init(authenticator: Authentication(), loadKey: { sender }), changed: {}, saved: {})
         await client.failDeposits(with: .unconfirmed)
         await (try #require(first.save(.apiKey("Invented test key")))).value
         #expect(first.state == .outcome(.unconfirmed))
@@ -689,16 +689,16 @@ struct FlowKeyNeededTests {
         try #require(Self.keyActions(in: [detail.view]).first).sendActions(for: .touchUpInside)
         try await host.wait {
             let navigation = detail.presentedViewController as? UINavigationController
-            return navigation?.topViewController is CatalogKeyPage && navigation?.transitionCoordinator == nil
+            return navigation?.topViewController is KeyPage && navigation?.transitionCoordinator == nil
         }
-        let page = try #require((detail.presentedViewController as? UINavigationController)?.topViewController as? CatalogKeyPage)
+        let page = try #require((detail.presentedViewController as? UINavigationController)?.topViewController as? KeyPage)
         try await host.wait { CatalogKeyUIKitFixture.mountedControl("Try again", in: page) != nil }
         #expect(CatalogKeyUIKitFixture.mountedControl("API key", in: page) == nil)
         #expect(!Self.keyActions(in: [detail.view]).isEmpty)
 
         await client.failDeposits(with: nil)
         try CatalogKeyUIKitFixture.control("Try again", in: page).sendActions(for: .touchUpInside)
-        try await host.wait { page.flowSaveForTesting?.state == .outcome(.saved(id: "vault/receipt")) }
+        try await host.wait { page.saveForTesting.state == .outcome(.saved(id: "vault/receipt")) }
         let requests = await client.requests
         #expect(requests.count == 2 && Set(requests).count == 1)
     }
@@ -707,11 +707,12 @@ struct FlowKeyNeededTests {
         let form = try await OpenForm()
         defer { form.host.close() }
         try await form.lose(.unconfirmed, name: nil)
-        let deposits = try #require(FlowKeyDeposits.current(on: form.route))
-        deposits.receive(try await form.route.read(), on: form.route, at: form.clock.now)
+        let route = form.route.key
+        let deposits = try #require(KeyDeposits.current(on: route))
+        deposits.receive(try await route.read(), on: route, at: form.clock.now)
         #expect(form.kept != nil)
         await form.client.serve(try Sample.bound.result())
-        deposits.receive(try await form.route.read(), on: form.route, at: form.clock.now)
+        deposits.receive(try await route.read(), on: route, at: form.clock.now)
         #expect(form.kept == nil)
         #expect(await form.client.deposits.count == 1)
     }
@@ -779,7 +780,8 @@ struct FlowKeyNeededTests {
         #expect(await form.client.deposits.count == 1)
     }
 
-    @Test func theCatalogFormStillEndsWhenAKeyExists() async throws {
+    /// The form over a review is the same one.
+    @Test func aReviewsFormAsksForANameWhenAKeyExists() async throws {
         typealias KeyUI = CatalogKeyUIKitFixture
         let fixture = try await KeyUI.open()
         await fixture.client.refuseExistingKey()
@@ -789,11 +791,12 @@ struct FlowKeyNeededTests {
             field.text = "Invented key"
             field.sendActions(for: .editingChanged)
             try KeyUI.control(OpenForm.saveTitle, in: page).sendActions(for: .touchUpInside)
-            try await readTestProgress("The refusal did not appear") { KeyUI.text(in: page).contains("A key is already saved") }
-            #expect(KeyUI.text(in: page).contains("Nothing was replaced. To change the existing key, use Studio (paired)."))
-            #expect(KeyUI.mountedControl("Back to review", in: page) != nil)
-            #expect(KeyUI.mountedControl("API key", in: page) == nil)
-            #expect(KeyUI.mountedControl(OpenForm.saveTitle, in: page) == nil)
+            try await readTestProgress("The refusal did not appear") {
+                KeyUI.text(in: page).contains("Another OpenAI (API Key) key is already saved. Give this one a name.")
+            }
+            #expect(KeyUI.mountedControl("Cancel", in: page) != nil)
+            #expect(try (KeyUI.field("API key", in: page).text ?? "").isEmpty)
+            #expect(KeyUI.mountedControl(OpenForm.saveTitle, in: page)?.isEnabled == false)
             #expect(await fixture.client.count(.deposit) == 1)
         }
     }
@@ -809,10 +812,10 @@ struct FlowKeyNeededTests {
         let localReply = try Self.replacingFirstNeed(in: Sample.first.result(), with: need, expiry: Int64.max)
         await client.serve(localReply)
         let flow = try await Self.summary(.first, client: client)
-        let store = CatalogReviewStore()
-        store.setLiveBindings(accountID: Self.accountID, computers: [.init(publicKey: client.id, client: client)])
+        let store = PairingLeases()
+        store.set(accountID: Self.accountID, computers: [.init(publicKey: client.id, client: client)])
         let model = FlowsModel(computers: [.init(id: other.id, name: "Office", client: other),
-            .init(id: client.id, name: "Studio", client: client, keyBinding: store.binding(accountID: Self.accountID, computerKey: client.id))])
+            .init(id: client.id, name: "Studio", client: client, keyBinding: store.lease(accountID: Self.accountID, computerKey: client.id))])
         let browser = FlowBrowserData(model: model, catalog: FlowCatalog(), zoneID: { nil }, agentName: { _ in "Cedar" },
                                       personaName: { $0 }, avatar: { _ in nil })
         let root = MenuScrollPage()
@@ -826,11 +829,11 @@ struct FlowKeyNeededTests {
         button.sendActions(for: .touchUpInside)
         try await host.wait {
             let navigation = detail.presentedViewController as? UINavigationController
-            return navigation?.topViewController is CatalogKeyPage && navigation?.transitionCoordinator == nil
+            return navigation?.topViewController is KeyPage && navigation?.transitionCoordinator == nil
         }
         let navigation = try #require(detail.presentedViewController as? UINavigationController)
-        let form = try #require(navigation.topViewController as? CatalogKeyPage)
-        let save = try #require(form.flowSaveForTesting)
+        let form = try #require(navigation.topViewController as? KeyPage)
+        let save = form.saveForTesting
         #expect(save.route.computerID == client.id)
         #expect(save.need.connectRef == "00000000000000000000000000000001")
         #expect(save.need.vault == client.vault)
@@ -925,10 +928,10 @@ struct FlowKeyNeededTests {
         await client.gateOverview(on: gate)
         defer { Task { await gate.release() } }
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
-        let provider = try #require(await route.provider(need.provider))
-        let save = FlowKeySave(route: route, need: need, provider: provider, originName: "Example flow",
+        let provider = try #require(await route.key.provider(need.provider))
+        let save = KeySave(route: route.key, need: need.need, provider: provider, origins: ["Example flow"],
             dependencies: .init(authenticator: Authentication(), loadKey: { sender }), now: { 20_000 }, changed: {}, saved: {})
-        let form = CatalogKeyPage(flow: save)
+        let form = KeyPage(save: save, goAway: {})
         let nav = UINavigationController(rootViewController: form)
         nav.setNavigationBarHidden(true, animated: false)
         let host = try Host(nav)
@@ -979,30 +982,30 @@ private extension FlowKeyNeededTests {
         return try #require(try await client.flowOverview(.init(agentID: "agent_0123456789abcdef")).flows.first)
     }
 
-    static func route(_ flow: FlowSummary, client: Computer, computer: String = "Studio", store: CatalogReviewStore? = nil) -> FlowKeyRoute {
-        let store = store ?? CatalogReviewStore()
-        store.setLiveBindings(accountID: accountID, computers: [.init(publicKey: client.id, client: client)])
+    static func route(_ flow: FlowSummary, client: Computer, computer: String = "Studio", store: PairingLeases? = nil) -> FlowKeyRoute {
+        let store = store ?? PairingLeases()
+        store.set(accountID: accountID, computers: [.init(publicKey: client.id, client: client)])
         return FlowKeyRoute(flowID: flow.flowId, computerID: client.id, computerName: computer,
             client: client, projectedQuery: flow.projected == true ? .init() : nil,
-            binding: store.binding(accountID: accountID, computerKey: client.id))
+            binding: store.lease(accountID: accountID, computerKey: client.id))
     }
 
     /// The same flow's route as one computer or account would open it now.
-    static func boundRoute(like route: FlowKeyRoute, client: Computer, store: CatalogReviewStore,
+    static func boundRoute(like route: FlowKeyRoute, client: Computer, store: PairingLeases,
                            account: String = accountID) -> FlowKeyRoute {
         FlowKeyRoute(flowID: route.flowID, computerID: client.id, computerName: route.computerName, client: client,
-                     projectedQuery: route.projectedQuery, binding: store.binding(accountID: account, computerKey: client.id))
+                     projectedQuery: route.projectedQuery, binding: store.lease(accountID: account, computerKey: client.id))
     }
 
     static func liveSaveRoute(_ client: Computer) async throws -> (
-        route: FlowKeyRoute, store: CatalogReviewStore, need: FlowKeyNeed, provider: CatalogSignIns.Provider
+        route: FlowKeyRoute, store: PairingLeases, need: FlowKeyNeed, provider: SignInStatuses.Provider
     ) {
         let flow = try await summary(.first, client: client)
         let need = try localNeed(try #require(flow.keyNeeds.first), client: client)
         await client.serve(try replacingFirstNeed(in: Sample.first.result(), with: need))
-        let store = CatalogReviewStore()
+        let store = PairingLeases()
         let route = Self.route(flow, client: client, store: store)
-        return (route, store, need, try #require(await route.provider(need.provider)))
+        return (route, store, need, try #require(await route.key.provider(need.provider)))
     }
 
     static func sheet(_ flow: FlowSummary, _ route: FlowKeyRoute) -> FlowSheet {
@@ -1136,15 +1139,15 @@ private extension FlowKeyNeededTests {
         let client: Computer
         let need: FlowKeyNeed
         let route: FlowKeyRoute
-        private(set) var save: FlowKeySave
-        private(set) var page: CatalogKeyPage
+        private(set) var save: KeySave
+        private(set) var page: KeyPage
         let host: Host
         let authentication: Authentication
         let clock: Clock
         let tally: Tally
-        let store: CatalogReviewStore
+        let store: PairingLeases
         private let navigation: UINavigationController
-        private let openSave: () -> FlowKeySave
+        private let openSave: () -> KeySave
 
         init(taken: Set<String> = [], style: UIUserInterfaceStyle = .light, category: UIContentSizeCategory = .large) async throws {
             let client = try Computer(sample: .first)
@@ -1155,12 +1158,12 @@ private extension FlowKeyNeededTests {
             let tally = Tally()
             let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
             let openSave = {
-                FlowKeySave(route: live.route, need: live.need, provider: live.provider, originName: "Example flow",
+                KeySave(route: live.route.key, need: live.need.need, provider: live.provider, origins: ["Example flow"],
                     dependencies: .init(authenticator: authentication, loadKey: { sender }), now: { clock.now },
                     changed: { tally.changed += 1 }, saved: { tally.saved += 1 })
             }
             let save = openSave()
-            let page = CatalogKeyPage(flow: save, ownerCheck: { .faceID })
+            let page = KeyPage(save: save, ownerCheck: { .faceID }, goAway: {})
             page.announce = { tally.announced.append($0) }
             let navigation = UINavigationController(rootViewController: page)
             navigation.setNavigationBarHidden(true, animated: false)
@@ -1183,14 +1186,14 @@ private extension FlowKeyNeededTests {
         func reopen() async throws {
             page.hide()
             save = openSave()
-            page = CatalogKeyPage(flow: save, ownerCheck: { .faceID })
+            page = KeyPage(save: save, ownerCheck: { .faceID }, goAway: {})
             page.announce = { [tally] in tally.announced.append($0) }
             navigation.setViewControllers([page], animated: false)
             try await host.wait { page.view.window != nil && !KeyUI.text(in: page).isEmpty }
         }
 
         /// The sealed request still waiting for a definite answer.
-        var kept: FlowKeyDeposit? { FlowKeyDeposits.current(on: route)?.deposit(for: need, at: clock.now) }
+        var kept: KeyDeposit? { KeyDeposits.current(on: route.key)?.deposit(for: need.need, at: clock.now) }
 
         func shows(_ title: String) -> Bool { KeyUI.mountedControl(title, in: page) != nil }
         func press(_ title: String) throws { try KeyUI.control(title, in: page).sendActions(for: .touchUpInside) }
@@ -1221,7 +1224,7 @@ private extension FlowKeyNeededTests {
         var text: [String] { KeyUI.text(in: page) }
         var canSave: Bool { get throws { try KeyUI.control(Self.saveTitle, in: page).isEnabled } }
         var keyIsEmpty: Bool { get throws { try (KeyUI.field("API key", in: page).text ?? "").isEmpty } }
-        var nameField: CatalogKeyTextField {
+        var nameField: KeyTextField {
             get throws {
                 try KeyUI.field(KeyUI.mountedControl("Name", in: page) == nil ? "Label (optional)" : "Name", in: page)
             }

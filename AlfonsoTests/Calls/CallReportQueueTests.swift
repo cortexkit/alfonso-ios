@@ -461,7 +461,7 @@ extension CallReportQueueTests {
         #expect(harness.queue.unacknowledgedSeqsForTesting == [1, 2])
 
         harness.computer.completeNext(ReportComputerFake.acknowledging(harness.computer.sent[0], callID: ReportHarness.callID))
-        await harness.yield()
+        try await readTestProgress("the second report was not sent") { harness.computer.sent.count == 2 }
         #expect(harness.computer.sent.map(\.kind) == [.report(seq: 1), .report(seq: 2)])
         harness.computer.completeNext(.notSent)
         await harness.yield()

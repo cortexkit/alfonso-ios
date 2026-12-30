@@ -63,7 +63,7 @@ pub(super) enum Event {
     Heard {
         id: u64,
         end: ReadEnd,
-        now: i64,
+        now: Clocks,
     },
     Press {
         row: String,
@@ -128,10 +128,19 @@ pub(super) enum Event {
     },
 }
 
+/// How old a list is goes by the steady clock, so that a changed date makes nothing old. Dates go by the other one.
+#[derive(Clone, Copy, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct Clocks {
+    pub steady: i64,
+    pub real: i64,
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "snake_case")]
 pub(super) enum Question {
-    Page { now: i64 },
+    /// By the steady clock, as the ends of the readings.
+    Page { steady: i64 },
     Holder { key: Holder, now: i64 },
     Search { text: String, now: i64 },
     Asking { cannot_sign: Option<Blocked> },

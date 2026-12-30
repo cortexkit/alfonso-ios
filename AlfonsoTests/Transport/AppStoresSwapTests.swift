@@ -58,7 +58,7 @@ struct AppStoresSwapTests {
             ("OccipitalThumbnailStore", { OccipitalThumbnailStore.shared }), ("BoardSnapshotStore", { BoardSnapshotStore.shared }),
             ("RoomCacheStore", { RoomCacheStore.shared }), ("CatalogLogoStore", { CatalogLogoStore.shared }),
             ("CatalogPluginFaces", { CatalogPluginFaces.shared }), ("SiteIconStore", { SiteIconStore.shared }),
-            ("PermissionsMemory", { AppStores.current.permissions }), ("ShareTargetsPublisher", { ShareTargetsPublisher.shared }),
+            ("KeptLists", { AppStores.current.permissions }), ("ShareTargetsPublisher", { ShareTargetsPublisher.shared }),
             ("AccountDeletionGate", { AccountDeletionGate.live }), ("DeviceTokenRenewal", { DeviceTokenRenewal.shared }),
             ("AppearancePreference", { AppearancePreference.shared }), ("SharedPreferences", { SharedPreferences.current }),
             ("AgentHistoryPreferences", { AgentHistoryPreferences.shared }), ("SendEffectSettings", { SendEffectSettings.shared }),

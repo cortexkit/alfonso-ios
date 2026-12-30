@@ -1,7 +1,28 @@
 import Foundation
 
 extension CatalogRules {
-    public struct List: Decodable, Equatable, ApprovalPayload {
+    /// What stands on the page, with its rows.
+    @dynamicMemberLookup public struct List: Equatable, ApprovalPayload {
+        private let page: ListPage
+        public let rows: [Row]
+        public let inUseRows: [Row]
+
+        init(page: ListPage, rows: [Row], inUseRows: [Row]) { (self.page, self.rows, self.inUseRows) = (page, rows, inUseRows) }
+
+        public subscript<Part>(dynamicMember part: KeyPath<ListPage, Part>) -> Part { page[keyPath: part] }
+
+        /// Only shelf headings are ordered here. The rules give the order of all rows.
+        public func shelves(in locale: Locale = .current) -> [Shelf] {
+            page.shelves.sorted { left, right in
+                if left.code == "other" { return false }
+                if right.code == "other" { return true }
+                return left.heading.compare(right.heading, locale: locale) == .orderedAscending
+            }
+        }
+    }
+
+    /// The page as the rules write it. It names its rows by their numbers.
+    public struct ListPage: Decodable, Equatable, ApprovalPayload {
         public let title: SharedSentence
         public let search: SharedSentence
         public let inUse: SharedSentence
@@ -11,24 +32,15 @@ extension CatalogRules {
         public let `public`: [SharedSentence]
         public let notes: [Note]
         public let tryAgain: SharedSentence?
-        public let rows: [Row]
-        /// Index into `rows`, in the order of the rules.
+        let rows: [UInt64]
+        /// Index into the rows, in the order of the rules.
         public let top: Int?
         public let isReading: Bool
         public let pluginsOnly: Bool
         public let filter: Filter
         public let query: String
-        public let inUseRows: [Row]
-        private let shelves: [Shelf]
-
-        /// Only shelf headings are ordered here. The rules give the order of all rows.
-        public func shelves(in locale: Locale = .current) -> [Shelf] {
-            shelves.sorted { left, right in
-                if left.code == "other" { return false }
-                if right.code == "other" { return true }
-                return left.heading.compare(right.heading, locale: locale) == .orderedAscending
-            }
-        }
+        let inUseRows: [UInt64]
+        fileprivate let shelves: [Shelf]
     }
 
     public struct Shelf: Decodable, Equatable, ApprovalPayload {
@@ -36,7 +48,6 @@ extension CatalogRules {
         public let title: SharedSentence
         public let count: Int?
         public let examples: Line?
-        public let rows: [Row]
 
         fileprivate var heading: String {
             // Category labels have only words, with no names or values to format.
@@ -93,6 +104,8 @@ extension CatalogRules {
     public struct Fact: Decodable, Equatable, ApprovalPayload {
         public let label: SharedSentence
         public let values: [Line]
+
+        public init(label: SharedSentence, values: [Line]) { (self.label, self.values) = (label, values) }
     }
 
     public enum Package: Decodable, Equatable, ApprovalPayload {
@@ -185,6 +198,7 @@ extension CatalogRules {
         public let key: String
         public let name: SharedSentence
         public let state: SharedSentence
+        public let standing: Standing
         public let seen: SharedSentence?
         public let trouble: SharedSentence?
         public let review: SharedSentence?
@@ -205,12 +219,30 @@ extension CatalogRules {
         public let by: Publisher?
         public let selection: SharedSentence
         public let state: SharedSentence
+        public let standing: Standing
         public let update: [SharedSentence]
         public let cameByItself: SharedSentence?
         public let needed: Needed?
         public let memory: [Line]
         public let github: [Fact]
         public let users: Users?
+    }
+
+    public enum Standing: Decodable, Equatable, ApprovalPayload {
+        case ready, needsApproval, notReady, notAvailable, notInstalled, unknown, offline, other(String)
+
+        public init(from decoder: any Decoder) throws {
+            self = switch try decoder.singleValueContainer().decode(String.self) {
+            case "ready": .ready
+            case "needs_approval": .needsApproval
+            case "not_ready": .notReady
+            case "not_available": .notAvailable
+            case "not_installed": .notInstalled
+            case "unknown": .unknown
+            case "offline": .offline
+            case let word: .other(word)
+            }
+        }
     }
 
     public struct Needed: Decodable, Equatable, ApprovalPayload {

@@ -196,22 +196,14 @@ struct AddComputerTests {
         }
     }
 
-    /// With no router open, the environment's own review store loses the
-    /// removed computer's pairing before its pin is saved away, keeps the
-    /// computer that stays paired, and drops the removed computer's pending
-    /// review once the paired list is published.
-    @Test func pendingReviewsLoseThePairingBeforeItsPinIsRemoved() async throws {
+    @Test func aPairingLeaseEndsBeforeItsPinIsRemoved() async throws {
         try await withPairingPreferences {
             let first = PairingBatchTestsHelpers.computer(1), other = PairingBatchTestsHelpers.computer(2)
             PairedComputerList.save([first, other])
             let environment = makePairingEnvironment(account: { "signed-in" }, paired: [first, other])
-            let store = environment.catalogReviews
-            let kept = try #require(store.binding(accountID: "signed-in", computerKey: first.id))
-            let removed = try #require(store.binding(accountID: "signed-in", computerKey: other.id))
-            let package = CatalogPackageID(kind: "plugin", name: "@example/removed-computer")
-            store.rememberApplyingReview("review-removed", on: removed, link: .init(package: package, title: "Removed"),
-                target: .init(change: .add(name: package.name, version: "1.0.0"), kind: .plugin, installedVersion: nil))
-            try #require(store.suppressesOffer(for: package))
+            let store = environment.pairingLeases
+            let kept = try #require(store.lease(accountID: "signed-in", computerKey: first.id))
+            let removed = try #require(store.lease(accountID: "signed-in", computerKey: other.id))
             let save = PairedListSaves()
             environment.beforeSavingPairedListForTesting = {
                 save.seen.append((PairedComputerList.load().map(\.id), kept.isLive, removed.isLive))
@@ -228,66 +220,55 @@ struct AddComputerTests {
             #expect(save.seen.first?.pins == [first.id, other.id])
             #expect(save.seen.first?.kept == true)
             #expect(save.seen.first?.removed == false)
-            #expect(environment.catalogReviews === store)
+            #expect(environment.pairingLeases === store)
             #expect(environment.connections.computerIDs == [first.id])
-            #expect(store.binding(accountID: "signed-in", computerKey: other.id) == nil)
-            #expect(store.binding(accountID: "signed-in", computerKey: first.id)?.installed == kept.installed)
-            #expect(!store.suppressesOffer(for: package))
-            #expect(store.pending(for: package, accountID: "signed-in") == nil)
+            #expect(store.lease(accountID: "signed-in", computerKey: other.id) == nil)
+            #expect(store.lease(accountID: "signed-in", computerKey: first.id)?.identity == kept.identity)
             await gate.open()
             #expect(await operation.value == [first])
             #expect(environment.connections.computerIDs == [first.id])
-            #expect(store.binding(accountID: "signed-in", computerKey: first.id) != nil)
-            #expect(store.binding(accountID: "signed-in", computerKey: other.id) == nil)
+            #expect(store.lease(accountID: "signed-in", computerKey: first.id) != nil)
+            #expect(store.lease(accountID: "signed-in", computerKey: other.id) == nil)
         }
     }
 
-    /// With no router open, a granted computer is bound on the same actor
-    /// turn as the grant, and a credential for another account retires every
-    /// binding and pending review of the old one.
-    @Test func reviewBindingsFollowAnAddedComputerAndTheAccountWithoutWaitingForObservation() async throws {
+    @Test func pairingLeasesFollowAnAddedComputerAndTheAccountWithoutWaitingForObservation() async throws {
         try await withPairingPreferences {
             let first = PairingBatchTestsHelpers.computer(1), second = PairingBatchTestsHelpers.computer(2)
             var account = "signed-in"
             PairedComputerList.save([first])
             let environment = makePairingEnvironment(account: { account }, paired: [first])
-            let store = environment.catalogReviews
-            let original = try #require(store.binding(accountID: "signed-in", computerKey: first.id))
+            let store = environment.pairingLeases
+            let original = try #require(store.lease(accountID: "signed-in", computerKey: first.id))
             try #require(environment.savePairingGrant(second, accountID: account))
             #expect(environment.connections.computerIDs == [first.id, second.id])
-            let added = try #require(store.binding(accountID: "signed-in", computerKey: second.id))
+            let added = try #require(store.lease(accountID: "signed-in", computerKey: second.id))
             #expect(original.isLive && added.isLive)
-            #expect(store.binding(accountID: "signed-in", computerKey: first.id)?.installed == original.installed)
-            let package = CatalogPackageID(kind: "plugin", name: "@example/old-account")
-            store.rememberApplyingReview("review-old-account", on: added, link: .init(package: package, title: "Old account"),
-                target: .init(change: .add(name: package.name, version: "1.0.0"), kind: .plugin, installedVersion: nil))
-            try #require(store.suppressesOffer(for: package))
+            #expect(store.lease(accountID: "signed-in", computerKey: first.id)?.identity == original.identity)
             account = "another-account"
             await environment.credentialDidChange()
             #expect(environment.connections.computerIDs.isEmpty)
             #expect(!original.isLive && !added.isLive)
             #expect(store.accountID == "another-account")
-            #expect(store.binding(accountID: "another-account", computerKey: first.id) == nil)
-            #expect(store.pending(for: package, accountID: "signed-in") == nil)
-            #expect(!store.suppressesOffer(for: package))
+            #expect(store.lease(accountID: "another-account", computerKey: first.id) == nil)
         }
     }
 
     /// Connections retires the account's removal coordinator when its account
-    /// changes. The environment's review store follows that change at once,
+    /// changes. The environment immediately revokes the account's pairing leases,
     /// with no router open and before the paired list is published again.
-    @Test func aRetiredRemovalCoordinatorRevokesReviewBindingsWithoutARouter() async throws {
+    @Test func aRetiredRemovalCoordinatorRevokesPairingLeasesWithoutARouter() async throws {
         try await withPairingPreferences {
             let first = PairingBatchTestsHelpers.computer(1)
             PairedComputerList.save([first])
             let environment = makePairingEnvironment(account: { "signed-in" }, paired: [first])
-            let store = environment.catalogReviews
-            let binding = try #require(store.binding(accountID: "signed-in", computerKey: first.id))
+            let store = environment.pairingLeases
+            let binding = try #require(store.lease(accountID: "signed-in", computerKey: first.id))
             let original = environment.connections.accountVisit
             environment.connections.updateComputers([], accountID: "another-account")
             try #require(environment.connections.accountVisit !== original)
             #expect(!binding.isLive)
-            #expect(store.binding(accountID: "signed-in", computerKey: first.id) == nil)
+            #expect(store.lease(accountID: "signed-in", computerKey: first.id) == nil)
         }
     }
 

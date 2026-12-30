@@ -3,7 +3,7 @@ use phone_install as install;
 use serde::Serialize;
 use serde_json::{Value, json};
 
-use crate::rules_handle::BadRequest;
+use crate::{bytes::Bytes, rules_handle::BadRequest, say::Say};
 
 use super::{Live, kept_name, wire};
 
@@ -40,6 +40,8 @@ pub(super) struct Turn {
     open: Vec<Value>,
     close: Vec<u64>,
     forget: Vec<u64>,
+    sign: Option<Value>,
+    pub signing: Option<u64>,
     store: Vec<Value>,
     records: Vec<Value>,
     unseal: Vec<String>,
@@ -273,15 +275,36 @@ impl Live {
         Ok(())
     }
 
-    pub fn forget_sheet_questions(&mut self, turn: &mut Turn) {
+    pub fn replace_sheet(&mut self, event: install::Event, now: wire::Now, turn: &mut Turn) {
+        let mut abandoned = Vec::new();
         self.work.retain(|id, work| {
-            if matches!(work, Work::Question { status: false, .. }) {
+            if let Work::Question {
+                status: false,
+                ask,
+                issued,
+                ..
+            } = work
+            {
                 turn.cancels(*id, Cancel::Ask);
+                abandoned.push((*ask, *issued));
                 false
             } else {
                 true
             }
         });
+        self.installs(event, now, turn);
+        // The old visit is gone. Complete its questions here instead of waiting for a cancelled read.
+        for (ask, issued) in abandoned {
+            let age = install::Age {
+                asked: issued,
+                clock_ahead: None,
+            };
+            self.installs(
+                install::Event::Answered(ask, install::Reply::NoAnswer, age),
+                now,
+                turn,
+            );
+        }
     }
 
     pub fn session_down(&mut self, key: &catalog::ComputerKey, now: wire::Now, turn: &mut Turn) {
@@ -586,8 +609,20 @@ impl Live {
                     self.pages.text_slot.show(text);
                     None
                 }
-                Action::Sign { .. } | Action::EndSign(_) => {
-                    unreachable!("catalog does not expose signing events")
+                Action::Sign { id: sign, bytes } => {
+                    let id = self.numbers.next();
+                    self.signing = Some((id, sign));
+                    turn.sign = Some(json!({"id": id, "bytes": Bytes(bytes.0).say()}));
+                    None
+                }
+                Action::EndSign(sign) => {
+                    if let Some((id, _)) = self.signing.filter(|(_, active)| *active == sign) {
+                        self.signing = None;
+                        if turn.sign.as_ref().and_then(|one| one["id"].as_u64()) == Some(id) {
+                            turn.sign = None;
+                        }
+                    }
+                    None
                 }
             };
             if let Some(answer) = answer {

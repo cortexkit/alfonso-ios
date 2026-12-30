@@ -331,12 +331,6 @@ struct FlowKeyNeed: Decodable, Equatable, Sendable {
         case install, connectRef = "connect_ref", provider, name, expiresAtMs = "expires_at_ms", vault
     }
 
-    func matches(_ other: Self) -> Bool {
-        install.id.utf8.elementsEqual(other.install.id.utf8) && install.version == other.install.version
-            && install.codeHash.utf8.elementsEqual(other.install.codeHash.utf8)
-            && connectRef.utf8.elementsEqual(other.connectRef.utf8) && provider == other.provider
-    }
-
     func isUnexpired(at now: Int64) -> Bool { expiresAtMs.map { now < $0 } ?? true }
 }
 

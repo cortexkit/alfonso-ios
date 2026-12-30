@@ -52,6 +52,14 @@ struct SessionWakeRecord: Codable, Equatable, Sendable {
             return ReceivedPeerMessage(id: id, sender: from, recipient: to, arrivedAt: at, excerpt: excerpt)
         }
 
+        /// New mail for the Fonso. Its excerpt goes on with a line for the Fonso, so a person sees only how many came and to which address.
+        var mail: WakeMail? {
+            guard kind == "notice", case let .object(about)? = refs["about"], case .string("mail")? = about["kind"] else { return nil }
+            guard case let .integer(count)? = about["count"], (1...9_999).contains(count), case let .string(address)? = about["address"],
+                  (1...100).contains(address.utf8.count), address.utf8.allSatisfy({ (0x21...0x7e).contains($0) }) else { return WakeMail(batch: nil) }
+            return WakeMail(batch: .init(count: Int(count), address: address))
+        }
+
         var askAnswer: WakeAskAnswer? {
             guard kind == "ask_answer", case let .string(askID)? = refs["ask"], askID.hasPrefix("ask_"),
                   case let .string(question)? = refs["question"], !question.isEmpty,
@@ -107,7 +115,7 @@ struct SessionWakeRecord: Codable, Equatable, Sendable {
                 content = .notice(title: title)
             default: return nil
             }
-            return WakeNotice(content: content, excerpt: excerpt)
+            return WakeNotice(content: content, excerpt: mail?.words ?? excerpt)
         }
     }
 
@@ -156,6 +164,22 @@ struct ReceivedPeerMessage: Equatable, Sendable {
     let recipient: SessionWakeRecord.Agent
     let arrivedAt: Int64
     let excerpt: String
+}
+
+struct WakeMail: Equatable, Sendable {
+    struct Batch: Equatable, Sendable {
+        let count: Int
+        let address: String
+    }
+
+    /// Nil when the number or the address can't be shown.
+    let batch: Batch?
+
+    var words: String {
+        guard let batch else { return String(localized: .ChatLevels.arrivalNewMail) }
+        // The address keeps its own direction in a sentence that is written from right to left.
+        return String(localized: .ChatLevels.arrivalMail(number: SentenceValues().count(batch.count), address: "\u{2066}\(batch.address)\u{2069}", count: batch.count))
+    }
 }
 
 struct WakeAskAnswer: Equatable, Sendable {

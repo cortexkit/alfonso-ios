@@ -39,7 +39,7 @@ struct ModuleRoutingTests {
             .catalogReviewCompare, .catalogReviewPickedGrants, .catalogReviewApplyChecked, .catalogReviewStatus,
         ]
         #expect(Set(FedOperation.allCases.filter { $0.rawValue.hasPrefix("catalog.review_") }) == operations)
-        #expect(CatalogComputerWire.verbatim == Set(operations.map(\.rawValue)))
+        #expect(CatalogComputerWire.verbatim == Set((operations + [.catalogInstalled, .catalogInstalledWatch, .catalogAutoUpdatesSet]).map(\.rawValue)))
         for operation in operations {
             #expect(FedManagementClient.moduleOverrides[operation.rawValue] == "entorhinal")
             #expect(CatalogComputerWire.identityFree.contains(operation.rawValue))
@@ -53,12 +53,12 @@ struct ModuleRoutingTests {
         #expect(!FedOperation.keyDeposit.schedulesAsRead)
         let peer = KeyDepositRoutePeer()
         let manager = try await peer.connect()
-        let client = CatalogKeyClient(management: manager)
+        let client = KeyDepositClient(management: manager)
         let target = try SecretDepositTarget(.init(memberID: "fed-computer:00000000000000000000000000000011", keys: [
             .init(state: "current", keyID: "0123456789abcdef", publicKey: Data(repeating: 3, count: 32)),
         ]))
         let sender = try SecretDepositKey(privateKeyRawRepresentation: Data(repeating: 0x13, count: 32))
-        let prepared = try CatalogKeyDeposit.prepare(target: target, provider: "openai", label: "work",
+        let prepared = try SealedKey.prepare(target: target, provider: "openai", label: "work",
                                                      connectRef: "review:1", material: .apiKey("invented"), sender: sender)
         let result = await client.deposit(prepared, dispatchAllowed: { true })
         #expect(result == .saved(id: "receipt/Example"))
@@ -68,7 +68,7 @@ struct ModuleRoutingTests {
         )])
 
         let allowed = LockedValue(true)
-        let next = try CatalogKeyDeposit.prepare(target: target, provider: "openai", label: nil, connectRef: "review:1",
+        let next = try SealedKey.prepare(target: target, provider: "openai", label: nil, connectRef: "review:1",
                                                  material: .apiKey("invented"), sender: sender)
         await manager.setBeforeTrackedSendForTesting { _ in allowed.withLock { $0 = false } }
         let veto = await client.deposit(next, dispatchAllowed: { allowed.withLock { $0 } })
@@ -95,6 +95,20 @@ struct ModuleRoutingTests {
         #expect(operation.schedulesAsRead == (operation == .projectPackChangePreview))
     }
 
+    /// The shared rules look for the keys that a computer gives its answer. With camelized keys they would miss parts of it without a word.
+    /// The rules for folders aren't here: they know the camelized names.
+    @Test func theSharedRulesReadAnswersWithTheKeysOfTheComputer() throws {
+        let methods = [CatalogRules.Operation.installed, .autoUpdatesSet, .reviewPrepare, .reviewGet, .reviewStatus, .reviewApplyChecked,
+                       .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName)
+            + [AutomationReviewRules.Operation.status, .resume].map(\.wireName) + [HistoryRules.Operation.history, .delete].map(\.wireName)
+            + [PermissionRules.Operation.listAll.wireName, FedOperation.restoreRead.rawValue, FedOperation.restoreTodoSet.rawValue]
+        for method in methods {
+            let answer = try FedManagementClient.decodeReply(body: Data(#"{"result":{"used_by":{"agent_id":"a"}}}"#.utf8), method: method)
+            #expect(String(decoding: answer, as: UTF8.self).contains(#""used_by":{"agent_id":"a"}"#), "\(method)")
+        }
+        #expect(FedManagementClient.keepsServedKeys(CatalogRules.Operation.installedWatch.wireName))
+    }
+
     /// An override exists only for an operation this app actually calls.
     ///
     /// A redirect whose operation has no caller is not harmless: it points at a
@@ -118,7 +132,9 @@ struct ModuleRoutingTests {
         let references = try FedOperationVocabularyTestsHelpers.references(in: sources)
         // The shared rules name these themselves in the calls that they order.
         let ordered = Set([PermissionRules.Operation.listAll, .revoke].map(\.wireName) + [HistoryRules.Operation.history, .delete].map(\.wireName)
-            + [FolderRules.Operation.enumerate, .approveRootConfirmed, .approveWorkspaceRootConfirmed].map(\.wireName))
+            + [FolderRules.Operation.enumerate, .approveRootConfirmed, .approveWorkspaceRootConfirmed].map(\.wireName)
+            + [CatalogRules.Operation.installed, .installedWatch, .autoUpdatesSet, .reviewPrepare, .reviewGet, .reviewStatus, .reviewApplyChecked,
+               .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName))
 
         for (method, moduleID) in FedManagementClient.moduleOverrides {
             let operation = try #require(FedOperation.allCases.first { $0.rawValue == method })

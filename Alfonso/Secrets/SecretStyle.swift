@@ -457,8 +457,10 @@ final class SiteIconSymbol: UIImageView, SiteIconWatcher {
 /// A native text input that exposes the placeholder as its value when empty.
 /// Password characters never become an accessibility label or value.
 final class SecretTextField: UITextField {
+    var formLabel: String?
+
     override var accessibilityLabel: String? {
-        get { nil }
+        get { formLabel }
         set { }
     }
 

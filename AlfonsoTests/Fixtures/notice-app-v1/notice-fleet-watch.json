@@ -23,6 +23,7 @@
             "state": "active"
           },
           "unreadNoticeCount": 0,
+          "waitingModulesKnown": false,
           "work": {
             "campaigns": 0,
             "consults": 0,

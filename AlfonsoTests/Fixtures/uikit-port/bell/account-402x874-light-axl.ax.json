@@ -330,6 +330,24 @@
     ],
     "frame" : [
       [
+        304.6666666666667,
+        895.3333333333333
+      ],
+      [
+        79.33333333333331,
+        15.666666666666629
+      ]
+    ],
+    "label" : "Mark all notices read",
+    "readingOrder" : 18,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         18,
         896
       ],
@@ -339,7 +357,7 @@
       ]
     ],
     "label" : "UNREAD NOTICES, 1",
-    "readingOrder" : 18,
+    "readingOrder" : 19,
     "traits" : 65600
   },
   {
@@ -357,7 +375,7 @@
       ]
     ],
     "label" : "All notices",
-    "readingOrder" : 19,
+    "readingOrder" : 20,
     "traits" : 1
   },
   {
@@ -375,7 +393,7 @@
       ]
     ],
     "label" : "Sheet Grabber",
-    "readingOrder" : 20,
+    "readingOrder" : 21,
     "traits" : 1,
     "value" : "Expanded"
   }

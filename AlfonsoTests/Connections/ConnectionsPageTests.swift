@@ -131,6 +131,26 @@ struct ConnectionsPageTests {
         }
     }
 
+    /// With a damaged file a computer lists nothing. The page says why and what helps, and names the computer when there are several.
+    @Test(arguments: [("database", "The database of Service Connections is damaged."),
+                      ("list-of-removed-permissions", "Service Connections can’t start, because its list of revoked permissions is damaged")], [1, 2])
+    func aDamagedServiceSaysWhyItListsNothing(_ damage: (String, String), computers: Int) async throws {
+        let recorded = try JSONSerialization.jsonObject(with: Data(contentsOf: TestFolders.fixtures
+            .appendingPathComponent("damaged-store-v1-pretag/\(damage.0).json")))
+        let refusal = try ConnectionsFixture.data(#require((recorded as? [String: Any])?["refused_call"] as? [String: Any]))
+        let home = ConnectionsFixtureClient(), test = ConnectionsFixtureClient("test")
+        await home.respond(.connectionsOverview, .refusal(refusal))
+        await test.respond(.connectionsOverview, .body(ConnectionsFixture.overview([])))
+        let model = ConnectionsModel()
+        model.updateComputers(computers == 1 ? [home.source] : [home.source, test.source], accountID: "test")
+        let host = try await navigationHost(showing: ConnectionsPage(model: model, open: { _ in }, close: {}))
+        defer { host.close(); model.close() }
+        try await readTestProgress { model.overviews[home.id]?.causes != nil }
+        let lead = computers == 1 ? "" : "Home · "
+        #expect(host.texts().contains { $0.hasPrefix(lead + damage.1) }, "\(host.texts())")
+        #expect(host.view(label: "Try again") != nil && !host.texts().contains { $0.contains("Couldn't read") })
+    }
+
     @Test func overviewKeepsPartialAndOfflineSeparateFromEmpty() async throws {
         let home = ConnectionsFixtureClient()
         let test = ConnectionsFixtureClient("test")

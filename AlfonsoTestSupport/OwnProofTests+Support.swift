@@ -55,6 +55,7 @@ actor ProofLoopbackPeer {
     private var connections: [Int: Connection] = [:]
     private var proofCalls: [ProofCall] = []
     private var offersFleet = false
+    private var served: [String: (module: String, reply: Data)] = [:]
     private var gone = 0
 
     init(offersOwnProof: Bool, byConnection: [Int: [Data]], fallback: Data) {
@@ -65,6 +66,8 @@ actor ProofLoopbackPeer {
 
     func proofCallList() -> [ProofCall] { proofCalls }
     func offerFleet() { offersFleet = true }
+    /// Offers this read to the sessions that begin later, always with this answer.
+    func serve(_ operation: FedOperation, of module: String, reply: Data) { served[operation.rawValue] = (module, reply) }
 
     /// Ends the newest session with this code, and says nothing more on it.
     func sayGoodbye(_ code: String) async throws {
@@ -125,6 +128,9 @@ actor ProofLoopbackPeer {
                     ]])
                 }
             }
+            for (module, methods) in Dictionary(grouping: served.keys, by: { served[$0]!.module }) {
+                modules.append(["module_id": module, "management": ["operations": methods.map { ["name": $0, "kind": "query"] }]])
+            }
             reply = FedFrame(type: "catalog", fields: ["generation": .integer(1)],
                 body: try JSONSerialization.data(withJSONObject: ["modules": modules]))
         case .call:
@@ -139,7 +145,9 @@ actor ProofLoopbackPeer {
                     method: method, paramsEmpty: params.isEmpty))
             }
             let body: Data
-            if method == FedOperation.agentFleetIdentity.rawValue || method == FedOperation.fleetStatus.rawValue {
+            if let answer = served[method] {
+                body = answer.reply
+            } else if method == FedOperation.agentFleetIdentity.rawValue || method == FedOperation.fleetStatus.rawValue {
                 let served = try FleetStatusSamples.object(
                     method == FedOperation.agentFleetIdentity.rawValue ? "entorhinal-served" : "core-served")
                 body = try FleetStatusSamples.data(served[params["token"] == nil ? "full" : "unchanged"]!)

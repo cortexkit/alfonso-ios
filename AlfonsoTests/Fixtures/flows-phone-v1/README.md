@@ -31,6 +31,40 @@ BASAL_WRITE_VECTORS=1 RUST_TEST_THREADS=1 cargo test --locked -p basal-module --
 
 Run the same command without `BASAL_WRITE_VECTORS=1` to check for drift.
 
+## Pause and resume
+
+Pausing is `flow.disable {"flow_id":...}` and resuming is `flow.enable
+{"flow_id":...}`; the apps send no `reason`. The `phone` files are answers to
+Connected Devices, the `desktop` files to the stamped desktop app. The answers
+are the same for both.
+
+| File | What it shows |
+| --- | --- |
+| `pause-phone.json`, `pause-desktop.json` | The flow was running and is now paused: `changed: true`. |
+| `pause-phone-repeat.json`, `pause-desktop-repeat.json` | The same request again: `changed: false`. |
+| `resume-phone.json`, `resume-desktop.json` | The flow was paused and now runs again: `changed: true`. |
+| `resume-phone-repeat.json`, `resume-desktop-repeat.json` | The same request again: `changed: false`. |
+| `details-paused-phone.json`, `details-paused-desktop.json` | `flow.details` while paused from there. Both show `disabled.by: "operator"`. |
+| `refusal-resume-persona-off.json` | The persona switch holds the flow: `persona_off`. |
+| `refusal-resume-agent-retired.json` | The flow's agent is retired: `agent_retired`, with the evidence in `detail`. |
+| `refusal-pause-operator-carrier-required.json`, `refusal-resume-operator-carrier-required.json` | A local caller without the daemon's stamp. |
+
+## Allowed actions
+
+Every row of `flow.overview` and its watch, and `flow.details`, has
+`allowed_actions`: any of `pause`, `resume` and `uninstall`, or `[]`. A row
+without it comes from an older version. Examples:
+
+| File | `allowed_actions` |
+| --- | --- |
+| `details.json` | `["pause", "uninstall"]`: an enabled flow. |
+| `details-paused-phone.json` | `["resume", "uninstall"]`: a paused flow. |
+| `overview-managed-by-persona.json` | `["pause"]`: a copy that a module keeps in place, so it can't be uninstalled here. |
+| `details-persona-switch-disabled.json` | `[]`: such a copy while its persona is off. |
+| `overview-copies-and-removed.json` | `[]` for the removed flow. |
+
+Every overview, details and watch sample from before gained only this member.
+
 ## Persona switch
 
 `overview-persona-off.json` is the result of `flow.overview {}` after an
@@ -105,7 +139,9 @@ with `{"include_removed":true,"removed_limit":1}`. It includes two template
 copies created by prefrontal for an agent, a persona package copy, and a removed
 page with a cursor. The older template copy uses the later name pattern because
 it has no `at` parameter. `templates.json` is `flow.templates {}` over the same
-store and shows a declared icon, parameter titles and enum labels.
+store and shows a declared icon, parameter titles and enum labels. In that
+reply `limit` has numeric bounds (`1`, `5`) and `every` has duration strings
+(`"5m"`, `"1d"`). Readers must accept both in one list.
 
 `details-copy-no-display.json` shows the older copy before the template had a
 `display` block; `icon` and `name` are absent. `details-copy-display.json` shows

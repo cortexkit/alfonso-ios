@@ -6,14 +6,11 @@ import Testing
 @testable import Alfonso
 
 /// basal's flow samples, as its real handlers serve them, recorded in its
-/// repository at the annotated tag `flows-phone-v1.11` and copied here byte for
-/// byte. The reply files are `result` values; the refusal files are the
+/// repository and copied here byte for byte (project.yml names the release). The reply files are `result` values; the refusal files are the
 /// `{error: {code, message}}` bodies a refusal arrives in.
 enum FlowSamples {
     static let folder = TestFolders.fixtures
         .appendingPathComponent("flows-phone-v1")
-    /// The next version's samples, with `allowed_actions`, pausing and resuming.
-    static let next = folder.deletingLastPathComponent().appendingPathComponent("flows-phone-v1.13")
     /// The watch that sends only what changed.
     static let watch = folder.deletingLastPathComponent().appendingPathComponent("flows-overview-watch-v2")
 

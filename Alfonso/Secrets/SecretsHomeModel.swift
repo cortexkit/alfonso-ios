@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// What the Secrets page knows about the paired computers, and the home it
 /// reads and writes through (`SecretHome`).
@@ -71,6 +72,9 @@ final class SecretsHomeModel {
     private(set) var fleetKeys: Set<String> = []
     /// The computers that didn't answer the last check.
     private(set) var silentKeys: Set<String> = []
+
+    /// What each vault said about where changes belong. Silence does not replace an answer.
+    private(set) var keyEditHomeBlocks: [String: KeyEditRules.Changes] = [:]
 
     let computers: [SecretHomeComputer]
     /// The vault session over the home's client, made once the home is known.
@@ -196,6 +200,19 @@ final class SecretsHomeModel {
         _ resolution: SecretHome.Resolution, reading: SecretHomeProbe.Reading, previous: SecretHome.Home?
     ) {
         pendingKeys = Set(reading.pending.map(\.computerKey))
+        for report in reading.reports {
+            let block: KeyEditRules.Changes?
+            switch report.result {
+            case .answer(let answer): block = !answer.isHome && answer.namedMemberID != nil ? .elsewhere : nil
+            case .refused(let refusal):
+                switch refusal.known {
+                case .secretHomeElsewhere: block = .elsewhere
+                case .remoteSetupIncomplete, .secretSetupIncomplete: block = .missingSetup
+                default: continue
+                }
+            }
+            keyEditHomeBlocks[report.computerKey] = block
+        }
         silentKeys = Set(reading.dropouts.map(\.computerKey))
         fleetKeys = fleetKeys.intersection(pendingKeys.union(silentKeys)).union(reading.reports.compactMap { report in
             if case let .answer(answer) = report.result, answer.isFleetHome { report.computerKey } else { nil }

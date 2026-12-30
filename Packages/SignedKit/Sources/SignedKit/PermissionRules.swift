@@ -40,7 +40,8 @@ public final class PermissionRules {
         }
     }
 
-    public func page(now: Int64) throws(Refusal) -> Page { try ask(.page(now: now)) }
+    /// `steady` is a moment of the same clock as `Clocks.steady`.
+    public func page(steady: Int64) throws(Refusal) -> Page { try ask(.page(steady: steady)) }
     public func holder(_ key: HolderKey, now: Int64) throws(Refusal) -> HolderPage { try ask(.holder(key: key, now: now)) }
     public func search(_ text: String, now: Int64) throws(Refusal) -> Search { try ask(.search(text: text, now: now)) }
 
@@ -74,7 +75,7 @@ public final class PermissionRules {
     private struct ServiceAnswer: Decodable { let rules: [ServiceRule] }
 
     private enum Question: Encodable {
-        case page(now: Int64)
+        case page(steady: Int64)
         case holder(key: HolderKey, now: Int64)
         case search(text: String, now: Int64)
         case asking(cannotSign: Blocked?)
@@ -130,13 +131,23 @@ extension PermissionRules {
         public init(id: String, name: String, on: String? = nil) { self.id = id; self.name = name; self.on = on }
     }
 
+    /// How old a list is goes by a clock that nobody can set. Dates go by the phone's date.
+    public struct Clocks: Encodable, Equatable, Sendable {
+        /// Milliseconds since any fixed moment.
+        public let steady: Int64
+        /// Milliseconds since 1970.
+        public let real: Int64
+
+        public init(steady: Int64, real: Int64) { (self.steady, self.real) = (steady, real) }
+    }
+
     public enum Event: Encodable, Equatable, ApprovalPayload {
         case computers(computers: [Computer])
         case fonsos(fonsos: [Fonso])
         case language(languages: [String])
         case restore(computer: String, bytes: Data)
         case read(computers: [String])
-        case heard(id: UInt64, end: ReadEnd, now: Int64)
+        case heard(id: UInt64, end: ReadEnd, now: Clocks)
         case press(row: String)
         case pressConfirm(row: String, computer: String)
         case pressConfirmAll(holder: HolderKey, computer: String)

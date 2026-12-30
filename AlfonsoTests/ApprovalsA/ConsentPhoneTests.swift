@@ -1327,7 +1327,7 @@ private enum EscalatedPermissionCorpus {
 struct EscalatedPermissionCardTests {
     @Test func escalatedSamplesMatchTheirManifestLines() throws {
         let manifest = try Data(contentsOf: EscalatedPermissionCorpus.directory.appendingPathComponent("SHA256SUMS"))
-        #expect(ConsentPhoneCorpus.digest(manifest) == "a5d1332d4679c2878dfec3c057bddef707c87d22a702e28b3723eecbc473093c")
+        #expect(ConsentPhoneCorpus.digest(manifest) == "ab81bf6940544e72d9f18acda3699822ad195fa4f597f6494587af0eb82541e7")
         var listed: [String: String] = [:]
         for row in try #require(String(data: manifest, encoding: .utf8)).split(whereSeparator: \.isNewline) {
             let parts = row.split(separator: " ", omittingEmptySubsequences: true)
@@ -1360,7 +1360,7 @@ struct EscalatedPermissionCardTests {
             #expect(card.isPending)
             #expect(card.subject.headAgentID == "agent")
             #expect(card.title == "Worker permission")
-            #expect(card.prompt == "A Fonso wants to read /x/y")
+            #expect(card.prompt == "A Fonso wants to read y")
             #expect(card.subject.viaWorker)
             #expect(AskAsker.title(for: card, in: AgentCreatureDirectory()) == "One of agent's workers asks")
             let phone = try ApprovalPageTestsHelpers.Phone(card)
@@ -1368,7 +1368,7 @@ struct EscalatedPermissionCardTests {
             view.frame = .init(x: 0, y: 0, width: 402, height: 874)
             view.layoutIfNeeded()
             #expect(UIKitComparison.visibleTexts(in: view).contains("From Agent Foundational Toolkit"))
-            #expect(card.options.map(\.label) == ["Allow once", "Until this worker ends, allow reading y", "Don't allow"])
+            #expect(card.options.map(\.label) == ["Allow once", "Until this worker ends, allow reading /x/y", "Don't allow"])
             #expect(card.options.map(\.effect) == [.grant, .grant, .decline])
             #expect(card.facts.contains { $0.label == "Fonso's note" && $0.value == "Please approve this read" })
         }
@@ -1401,13 +1401,13 @@ struct EscalatedPermissionCardTests {
         #expect(head.title == "Fonso permission")
         #expect(AskAsker.title(for: head, in: AgentCreatureDirectory()) == "Navigator ‹\(try #require(head.subject.headAgentID))› asks")
         let headPage = try #require(try ApprovalPageTestsHelpers.Phone(head).page)
-        #expect(headPage.options.filter { !$0.isDangerous }.map(\.label.text) == ["Allow once", "Always allow reading notes", "Don't allow"])
+        #expect(headPage.options.filter { !$0.isDangerous }.map(\.label.text) == ["Allow once", "Always allow reading /example/notes", "Don't allow"])
         #expect(worker.facts.contains { $0.label == "Fonso's note" && $0.value == "Please decide" })
         #expect(try #require(try ApprovalPageTestsHelpers.Phone(informational).page).options.isEmpty)
         let response = try FedManagementClient.decodeReply(body: samples.bytes("phone-settled-reply"), method: "consent.answer")
         let settled = try #require(ElicitationReplyParser.answerOutcome(data: response).record)
         #expect(settled.elicitationID == worker.elicitationID)
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: Until this worker ends, allow reading file")
+        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: Until this worker ends, allow reading /tmp/file")
     }
 
     /// A store holding the pending escalated card, read from the list sample.

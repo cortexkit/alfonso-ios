@@ -106,7 +106,7 @@ struct SceneLifecycleTests: AsyncPredicateTestWaits, TwentyYieldTestScheduling {
         #expect(app.activity.observedWindowForTesting === first.window)
         let firstController = try #require(first.window?.rootViewController)
         let projects = environment.projects
-        let reviews = environment.catalogReviews
+        let reviews = environment.pairingLeases
         try await waitForRootAppearance(in: first.window)
         first.sceneDidDisconnect(scene)
         try #require(await eventually { poll.cancellations == 1 })
@@ -117,7 +117,7 @@ struct SceneLifecycleTests: AsyncPredicateTestWaits, TwentyYieldTestScheduling {
         #expect(second.window?.rootViewController !== firstController)
         #expect(app.environment === environment && app.environment.projects === projects)
         // Catalog review decisions outlive the scene that showed them.
-        #expect(app.environment.catalogReviews === reviews)
+        #expect(app.environment.pairingLeases === reviews)
         try #require(await eventually { poll.starts == 2 })
         #expect(await client.callCount(for: askList) == 2)
         #expect(app.activity.observedWindowForTesting === second.window)

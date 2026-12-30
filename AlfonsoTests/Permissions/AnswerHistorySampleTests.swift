@@ -48,6 +48,16 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
         #expect(answer.refused.first?.reading.map(text) == "Yalnızca şuraya gönderilir: garden.example.com")
     }
 
+    /// What a card warned of can still be read after it was answered, before its other facts.
+    @Test func aWarningStandsFirstInItsEntry() throws {
+        let step = try #require(AnswerHistorySamples.steps("warned", set: "answer-history-words-v1.2-pretag").first)
+        let rules = try loaded(FedManagementClient.decodeReply(body: step.body, method: step.method))
+        let row = try #require(try rules.page(now: 1)?.rows.first)
+        let facts = try answer(row.key, from: rules).facts
+        #expect(facts.map { $0.label.map(text) } == ["Warning", "Site"])
+        #expect(facts.map { $0.filed.map(\.parts) } == [[[.words(text: "You removed this plan before.")]], [[.words(text: "example.com")]]])
+    }
+
     @Test func anEntryWithANewerPhraseKeepsAllItsEnglish() throws {
         let rules = try savedAnswers(newerPhrase: true)
         let history = try #require(try rules.page(now: 1))

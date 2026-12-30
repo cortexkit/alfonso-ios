@@ -1,7 +1,10 @@
 # Live calls
 
 On a physical iPhone, a call button stands beside the Fonso’s name on its
-details, board and chat pages if the Fonso’s computer offers `realtime.token`.
+details, board and chat pages if the Fonso’s computer offers `realtime.token`
+and the Fonso writes with the `say` tool. The computer says both only after the
+chat has opened. Until then the button goes by its last answer
+(`CallableFonsos`), and a tap waits for the new one before the call begins.
 `CallAvailability.productionEnabled` is the
 single emergency-off switch and is enabled. Setting it to false hides all call
 buttons; enabling it still requires the normal device and capability checks.

@@ -120,7 +120,7 @@ struct AgentPagePresentationTests {
             // It's still so after the app has read its own copy.
             #expect(stateLine(try JSONDecoder().decode(AgentFleetRow.self, from: JSONEncoder().encode(paused))) == stateLine(paused))
         }
-        #expect(stateLine(try row(["reason": "later_reason"])) == "Paused")
+        #expect(stateLine(try row(["reason": "later_reason", "next_ms": nowMs + 120_000])) == "Paused")
         #expect(stateLine(try row(["reason": "account_limit", "next_ms": nowMs - 1])) == "Paused")
         #expect(stateLine(try row(NSNull())) == "Working")
     }

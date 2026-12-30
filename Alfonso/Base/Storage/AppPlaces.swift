@@ -57,6 +57,7 @@ package struct AppPlaces: Sendable {
     package var localNetworkWarmed: URL { support.appendingPathComponent("Alfonso/local-network-warmed") }
     package var voiceRecordings: URL { support.appendingPathComponent("VoiceRecordings", isDirectory: true) }
     package var vaultAnswers: URL { support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true) }
+    package var catalogRequests: URL { support.appendingPathComponent("Alfonso/CatalogRequests", isDirectory: true) }
     package var removedComputerKeyLists: URL { own.appendingPathComponent("removed-computer-key-lists.json") }
     package var recoveryKeys: URL { support.appendingPathComponent("Alfonso/RecoveryKeys", isDirectory: true) }
     package var roomActions: URL { support.appendingPathComponent("RoomActions/pending.json") }
@@ -79,10 +80,10 @@ package struct AppPlaces: Sendable {
         [unsentDrafts, written, outbox, chatUploads, roomPostOutbox, toolDesigns, conversations, sentMessages, sentPhotos,
          sessionRoutes.deletingLastPathComponent(), agentFleet, joinedLists, formerFleet, modelPicker, askDrafts, unknownRoomShares,
          pendingEnrollment.deletingLastPathComponent(), accountDeletionNotice, accountDeletionView, voiceRecordings,
-         vaultAnswers, removedComputerKeyLists, recoveryKeys, roomActions.deletingLastPathComponent(),
+         vaultAnswers, catalogRequests, removedComputerKeyLists, recoveryKeys, roomActions.deletingLastPathComponent(),
          reviewDrafts.deletingLastPathComponent(), reviewReads,
          thumbnails, boards, rooms, transcriptVideos, formerSentPhotos, avatarGenomes, catalogLogos, catalogPluginFaces,
-         siteIcons, permissions]
+         siteIcons, permissions, catalogLists]
     }
 
     // MARK: Caches
@@ -95,6 +96,7 @@ package struct AppPlaces: Sendable {
     package var formerSentPhotos: URL { caches.appendingPathComponent("Alfonso/SentPhotos", isDirectory: true) }
     package var avatarGenomes: URL { caches.appendingPathComponent("AvatarGenomes", isDirectory: true) }
     package var catalogLogos: URL { caches.appending(path: "CatalogLogos", directoryHint: .isDirectory) }
+    package var catalogLists: URL { caches.appending(path: "Catalog", directoryHint: .isDirectory) }
     package var catalogPluginFaces: URL { caches.appending(path: "CatalogPluginFaces.json") }
     package var siteIcons: URL { caches.appending(path: "SiteIcons", directoryHint: .isDirectory) }
     package var permissions: URL { caches.appending(path: "Permissions", directoryHint: .isDirectory) }

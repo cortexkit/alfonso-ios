@@ -16,7 +16,7 @@ use crate::{
 impl Live {
     pub(super) fn ask(&self, question: Question) -> Value {
         self.with_app(|app| match question {
-            Question::Page { now } => self.page(now, app),
+            Question::Page { steady } => self.page(steady, app),
             Question::Holder { key, now } => self.holder(&key.into(), &self.around(now, app)),
             Question::Search { text, now } => self.search(&text, &self.around(now, app)),
             Question::Asking { cannot_sign } => {
@@ -76,7 +76,7 @@ impl Live {
         }
     }
 
-    fn page(&self, now: i64, app: &words::App<'_>) -> Value {
+    fn page(&self, steady: i64, app: &words::App<'_>) -> Value {
         let page = self.rules.page();
         let says = view::page(&page, app);
         let holders: Vec<_> = page
@@ -91,7 +91,7 @@ impl Live {
         json!({"title": says.title.say(), "intro": says.intro.say(), "search": says.search.say(),
             "fonsos": says.fonsos.say(), "other": says.other.say(), "empty": says.empty.say(),
             "notes": says.notes.say(), "restored": restored, "holders": holders,
-            "checked": checked(page.checked_at, now, app.language), "said": said(&page.said, app.language)})
+            "checked": checked(page.checked_at, steady, app.language), "said": said(&page.said, app.language)})
     }
 
     fn holder(&self, key: &phone::HolderKey, around: &view::Around<'_>) -> Value {

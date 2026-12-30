@@ -103,12 +103,13 @@ struct CatalogDirectoryReaderTests {
                     CatalogURLStub.Reply(url: source, status: 302, headers: ["Location": target], body: Data()),
                     CatalogURLStub.Reply(url: target, body: catalogData(["entries": []])),
                 ])
-                let session = CatalogSession(publicClient: CatalogURLStub.client())
+                let client = CatalogURLStub.client()
                 if source == snapshotURL {
-                    #expect(await session.directoryReader.refresh() == .failed)
+                    #expect(await CatalogDirectoryReader(client: client).refresh() == .failed)
                 } else {
-                    let result = await session.publicReader.refresh()
-                    #expect(result.state == .failed)
+                    let result = await client.answer(to: "/v1/browse?limit=50", within: .seconds(30))
+                    if case let .answer(status, _) = result { #expect(status == 302) }
+                    else { Issue.record("The original redirect status did not reach the caller") }
                 }
                 #expect(CatalogURLStub.sent().map(\.url) == [source])
                 #expect(CatalogURLStub.unscriptedRequestCount() == 0)

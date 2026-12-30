@@ -133,7 +133,7 @@ extension ManagementClient {
         catch { throw SecretCallFailure.reading(error) }
     }
 
-    func connectionStatus(_ request: CatalogSignIns.Request) async throws(SecretCallFailure) -> Data {
+    func connectionStatus(_ request: SignInStatuses.Request) async throws(SecretCallFailure) -> Data {
         try await secretCall(.connectDescribe, request.params)
     }
 

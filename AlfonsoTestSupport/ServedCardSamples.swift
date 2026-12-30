@@ -31,7 +31,7 @@ struct ServedSampleFolder {
         let sums = try String(contentsOf: url.appendingPathComponent("SHA256SUMS"), encoding: .utf8)
         for row in sums.split(whereSeparator: \.isNewline) {
             let parts = row.split(separator: " ", omittingEmptySubsequences: true)
-            let file = String(try #require(parts.last))
+            let path = String(try #require(parts.last)), file = path.hasPrefix("./") ? String(path.dropFirst(2)) : path
             #expect(try digest(file) == String(parts[0]), "\(file) changed")
             listed.insert(file)
         }

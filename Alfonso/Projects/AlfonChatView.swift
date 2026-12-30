@@ -166,7 +166,7 @@ final class AlfonChatViewController: UIViewController {
         stop.onCommandSubject = { [weak self] subject in self?.commandPalette.setSubject(subject) }
         stop.onMessageTool = { [weak self] tool in
             guard let self, usesSay != (tool == "say") else { return }
-            usesSay.toggle()
+            usesSay = tool == "say"
             onCallOfferChange?()
         }
         return stop
@@ -247,8 +247,8 @@ final class AlfonChatViewController: UIViewController {
 
     /// Which parts of the field's text came from recordings.
     var voiceSpans = VoiceDraftSpans()
-    /// Whether the agent's computer offers the key a voice call needs.
-    var computerOffersCallToken = false
+    /// Whether the agent's computer offers the token (`realtime.token`) a voice call needs. Nil until it has said so.
+    var computerOffersCallToken: Bool?
     var callOfferTask: Task<Void, Never>?
     /// Finds out whose voice a first call would use.
     var callProviderTask: Task<Void, Never>?
@@ -370,8 +370,8 @@ final class AlfonChatViewController: UIViewController {
     var chatIsAppearing = false
     var leavingList: Task<Void, Never>?
     /// Whether the Fonso writes to the person with a message of its own, which
-    /// a call needs.
-    var usesSay = false
+    /// a call needs. Nil until its computer has said so.
+    var usesSay: Bool?
     /// Whether the Fonso works, by the chat's own word.
     var isWorking: Bool { seenState?.activity == .busy }
 

@@ -59,6 +59,10 @@ jobs:
           path: ${{ runner.temp }}/built.tar.zst
           compression-level: 0
           retention-days: 1
+      # It's written for the shell of macOS.
+      - name: Tests of the check before a push
+        working-directory: alfonso-ios
+        run: python3 scripts/test-prepush.py
       - name: Keep the log
         if: failure()
         uses: actions/upload-artifact@v4

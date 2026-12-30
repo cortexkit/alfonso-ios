@@ -1,6 +1,6 @@
 # Core wake records v1
 
-Tagged samples for OCCI, CKIOS and CKDESK, using
+Tagged samples for Occipital, the phone app and the desktop app, using
 `cortexkit-role-tool-display =0.1.4`, sections 2 and 8 of its
 [CONTRACT.md](https://docs.rs/crate/cortexkit-role-tool-display/0.1.4/source/CONTRACT.md).
 
@@ -39,14 +39,15 @@ delivers today has its own label; a family added later shows the shared system
 label for its key prefix, or "Notice". Draw the title as given; it is not a key
 to match on, so use `refs.family` for logic.
 
-To regenerate locally from the worktree root, use an internal-disk cargo
-target directory under `$HOME/.cache/` as required by `.cortexkit/WORKER.md`, then remove that build
-cache after recording:
+`mail_notice` includes the assignment, count and opaque Mail reference under
+`refs.about`. Build the row that a person sees from its `count` and `address`:
+the excerpt goes on with a line for the Fonso. The reference is local to the source and grants no access itself.
+
+To regenerate from the repository root:
 
 ```sh
-CARGO_TARGET_DIR="$HOME/.cache/ck-worker-target-wake-vectors" \
-  cargo test --locked -p prefrontal-core-module --lib \
-  inbox::wake::builder::tests::record_local_samples -- --ignored --exact --nocapture
+cargo nextest run --locked -p prefrontal-runners --lib --run-ignored only \
+  -E 'test(=inbox::wake::builder::tests::record_local_samples)'
 (cd test-vectors/wake-records-v1 && shasum -a 256 -c SHA256SUMS)
 ```
 

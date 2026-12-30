@@ -198,16 +198,9 @@ struct AgentNameCreatureTests {
             return Page(controller: navigation, begin: { await page.flows?.refresh() },
                         ready: { find("Custom automation by CORAL", in: page.view) != nil }, close: { AgentCreatureDirectory.shared.update([]) })
         case .catalogReview:
-            let package = "@example/flow-board-tidy"
-            let uses = names.keys.sorted().reversed().map {
-                ["package": package, "owner": "basal", "detach": "auto", "user": ["kind": "agent", "id": $0]] as [String: Any]
-            }
-            let fields = try CatalogReviewFields(["used_by": uses, "used_by_total": 2], at: "compare", allowing: ["used_by", "used_by_total"])
-            let usage = try #require(try CatalogReview.Usage.decode(fields, truncated: false, owners: [package: "basal"]))
+            let users = names.sorted { $0.key > $1.key }.map { CatalogUserChips.User(agentID: $0.key, label: $0.value) }
             return Page(controller: BoxesPage { width, category in
-                let content = CatalogReviewContent(layout: .init(width: width, category: category, scale: 3), names: .init(agents: names),
-                                                   creature: lookup)
-                return content.comparison(.init(files: [], usage: usage, completeness: .verified))
+                CatalogUserChips(layout: .init(width: width, category: category, scale: 3), creature: lookup).rows(users, showAll: nil)
             })
         case .connectionHistory:
             share(creature)

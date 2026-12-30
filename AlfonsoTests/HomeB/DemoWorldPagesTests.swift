@@ -89,6 +89,8 @@ struct DemoWorldPagesTests {
                 Issue.record("\(page) doesn't show \(missing). It shows \(labels(in: window).prefix(60))", sourceLocation: sourceLocation)
             }
             try await Task.sleep(for: .milliseconds(1_200))
+            // While something is still on its way, a page can say so. It only mustn't stay.
+            while !complaints(in: window).isEmpty, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(50)) }
             for complaint in complaints(in: window) {
                 Issue.record("\(page) says: \(complaint)", sourceLocation: sourceLocation)
             }

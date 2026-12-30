@@ -536,12 +536,12 @@ extension ApprovalMachine {
         }
     }
 
-    public enum SigningHere: Encodable, ApprovalPayload {
+    public enum SigningHere: Encodable, Equatable, ApprovalPayload {
         case ready(signer: Signer)
         case not(why: NotHere)
     }
 
-    public struct Signer: Encodable, ApprovalPayload {
+    public struct Signer: Encodable, Equatable, ApprovalPayload {
         /// The uncompressed public key in 65 raw bytes.
         public let key: Data
         public let pairing: String?
@@ -558,7 +558,7 @@ extension ApprovalMachine {
         }
     }
 
-    public enum NotHere: Codable, ApprovalPayload {
+    public enum NotHere: Codable, Equatable, ApprovalPayload {
         case preparing
         case noScreenLock
         case notAccepted
@@ -576,7 +576,7 @@ extension ApprovalMachine {
         case known(key: Data)
     }
 
-    public enum SignEnd: Encodable, ApprovalPayload {
+    public enum SignEnd: Encodable, Equatable, ApprovalPayload {
         case signature(bytes: Data)
         case cancelled
         case notPossible(why: NoCheck)
@@ -1077,27 +1077,27 @@ extension ApprovalMachine {
         public let rows: Rows?
     }
 
-    public struct ForGood: Decodable, ApprovalPayload {
+    public struct ForGood: Decodable, Equatable, ApprovalPayload {
         public let section: String?
         public let lines: [ChoiceGrants.Line]
         public let permission: SignedCard.Permission
         public let lasts: SignedCard.Lasts
     }
 
-    public struct Rows: Decodable, ApprovalPayload {
+    public struct Rows: Decodable, Equatable, ApprovalPayload {
         public let id: UInt64
         public let onASheet: Bool
         public let wasRead: Bool
     }
 
-    public enum Pale: Decodable, ApprovalPayload {
+    public enum Pale: Decodable, Equatable, ApprovalPayload {
         case cannotBeSigned(why: SignedCard.OnlyNo)
         case computerTooOld
         case notReadYet
         case notHere(why: NotHere)
     }
 
-    public enum TicksAllow: Decodable, ApprovalPayload {
+    public enum TicksAllow: Decodable, Equatable, ApprovalPayload {
         case reading
         case these(permissions: [ForGood])
         case notRead

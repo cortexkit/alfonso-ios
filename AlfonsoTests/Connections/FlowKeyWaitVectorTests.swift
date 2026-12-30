@@ -6,7 +6,7 @@ import Testing
 struct FlowKeyWaitVectorTests {
     @Test func theRecordedRepliesAndReadmeMatchTheirPinnedDigests() throws {
         let sums = try FlowKeyWaitSamples.data("SHA256SUMS")
-        #expect(FlowSamples.sha256(sums) == "dd44d11582cced7e08cc377a5d15f26fc4e32a298df6f9c17ccf345c1a389235")
+        #expect(FlowSamples.sha256(sums) == "47d2dd815f86a7d0df13e5a6e5b6b00d39c978e11bcf319f2143db114239299d")
         #expect(FlowSamples.sha256(try FlowKeyWaitSamples.data("README.md"))
                 == "5a00adfffef8cb22286339f948736fefecf6e309bf46e350b2983c3e237439a0")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")

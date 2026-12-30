@@ -234,7 +234,7 @@ extension SignedCard {
         }
 
         /// The session with the card's computer. Only settings need it.
-        public struct Session: Encodable, Sendable {
+        public struct Session: Encodable, Equatable, Sendable {
             /// The computer's public key, 64 hex digits.
             public let computer: String
             /// The fingerprint of the pairing, 32 hex digits.

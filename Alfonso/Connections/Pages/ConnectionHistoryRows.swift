@@ -104,8 +104,9 @@ extension ConnectionsWire.AuditEntry {
         case "target_denied": String(localized: .Connections.connBecauseRule)
         case "policy_blocked": String(localized: .Connections.connBecauseSetting)
         case "consent_denied": String(localized: .Connections.connBecausePerson)
-        case "consent_expired": String(localized: .Connections.connBecauseExpired)
-        case "consent_withdrawn": String(localized: .Connections.connBecauseWithdrawn)
+        // `approval_` stands in the row of a call that waited for an answer until its request ended.
+        case "approval_expired", "consent_expired": String(localized: .Connections.connBecauseExpired)
+        case "approval_withdrawn", "consent_withdrawn", "consent_outdated": String(localized: .Connections.connBecauseWithdrawn)
         default: String(localized: .Connections.connVerdictRefused)
         }
     }

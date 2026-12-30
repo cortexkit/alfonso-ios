@@ -1381,7 +1381,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         let subscription = try await client.subscribe(module: target.moduleID, op: method, body: body)
         return FedManagementWatch(
             subscription: subscription,
-            verbatim: Self.verbatimReplyOperations.contains(method),
+            verbatim: Self.keepsServedKeys(method),
             moduleSource: moduleSource(answering: target))
     }
 
@@ -1506,8 +1506,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         // (TranscriptJSONNormalizer), and Occipital already names its keys in
         // camelCase. Walking a long page here as well only doubled the work
         // before a chat could draw.
-        if Self.verbatimReplyOperations.contains(method) || ConfigurationWire.verbatim.contains(method)
-            || CatalogComputerWire.verbatim.contains(method) || method == FedOperation.sessionTranscriptPage.rawValue {
+        if keepsServedKeys(method) || method == FedOperation.sessionTranscriptPage.rawValue {
             value = result
         } else {
             value = JSONKeyNormalizer.camelize(result)

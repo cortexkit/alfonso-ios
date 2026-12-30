@@ -74,7 +74,7 @@ struct CatalogRulesTests {
         } catch { #expect(error == .badRequest(part: "id")) }
         let turn = try rules.handle(heard, now: now(4))
         #expect(turn == expected.turns[4])
-        let list = try #require(expected.questions?.first).read(Rules.List.self)
+        let list = try Rules.List(page: #require(expected.questions?.first).read(Rules.ListPage.self), rows: [], inUseRows: [])
         #expect(try rules.list(now: now(4)) == list)
         #expect(try rules.list(now: now(5)) == list)
         let store = try #require(turn.store.first)
@@ -91,21 +91,69 @@ struct CatalogRulesTests {
     @Test func everyRecordedCatalogQuestionDecodes() throws {
         let stories = try fixtures()
         let questions = stories.values.flatMap { $0.questions ?? [] }
-        #expect(Set(questions.map(\.kind)) == ["list", "package", "text"])
+        #expect(Set(questions.map(\.kind)) == ["list", "shelf", "rows", "package", "under_way", "sheet", "review", "needs", "text"])
         for reply in questions {
             switch reply.kind {
-            case "list": _ = try reply.read(Rules.List.self)
+            case "list": _ = try reply.read(Rules.ListPage.self)
+            case "rows": _ = try reply.read(Rules.RowsReply.self)
+            case "shelf": _ = try reply.read(Rules.ShelfReply.self)
             case "package": _ = try reply.read(Rules.Package.self)
+            case "under_way": _ = try reply.read(Rules.UnderWayReply.self)
+            case "sheet": _ = try reply.read(Rules.SheetReply.self)
+            case "review": _ = try reply.read(Rules.ReviewReply.self)
+            case "needs": _ = try reply.read(Rules.NeedsReply.self)
             case "text": _ = try reply.read(TextReply.self)
             default: Issue.record("Unknown catalog question in the fixture")
             }
         }
     }
 
+    @Test func printingInstallationSheetDoesNotRevealNamesPathsOrPrograms() throws {
+        let stories = try fixtures()
+        let program = try #require(stories["review_text"]?.questions)
+        let sheets = program.filter { $0.kind == "sheet" }
+        let reply = try #require(sheets.last)
+        let sheet = try #require(reply.read(Rules.SheetReply.self).sheet)
+        let text = try #require(program.first { $0.kind == "text" }).read(TextReply.self)
+        #expect(sheet.name == .own("@example/flow-board-tidy"))
+        #expect(sheet.textID == text.text?.id)
+        let line = try #require(text.text?.lines.first?.line.parts.first)
+        guard case let .words(source) = line else { Issue.record("Expected program text"); return }
+        #expect(source.hasPrefix("// private program 000"))
+        let paths = try #require(stories["review_text"]?.turns.flatMap(\.asks).first { $0.operation == .reviewSource })
+        #expect(!paths.params.isEmpty)
+        for description in [String(describing: sheet), String(reflecting: sheet), String(reflecting: sheet.name)] {
+            for value in ["@example/flow-board-tidy", "Studio", "<source-3>", source] {
+                #expect(!description.contains(value))
+            }
+        }
+        // A right can include the exact path it allows. Keep it available for drawing but not for printing the sheet.
+        let path = "/private/catalog/review"
+        var wire = try #require(JSONSerialization.jsonObject(with: Data(reply.replyBytes.utf8)) as? [String: Any])
+        var ok = try #require(wire["ok"] as? [String: Any])
+        var rawSheet = try #require(ok["sheet"] as? [String: Any])
+        let title = try #require(rawSheet["title"])
+        rawSheet["access"] = [["version": sheet.version, "package": "private-flow", "title": title, "allow": title,
+                               "rights": [["words": title, "exact": [path]]], "ticked": false]]
+        ok["sheet"] = rawSheet
+        wire["ok"] = ok
+        let bytes = try JSONSerialization.data(withJSONObject: wire)
+        let withPath = try #require(Bridge.decoder().decode(Asked<Rules.SheetReply>.self, from: bytes).ok.sheet)
+        #expect(withPath.access.first?.rights.first?.exact == [path])
+        #expect(!String(reflecting: withPath).contains(path))
+        let needs = try #require(stories["review_needs"]?.questions?.first { reply in
+            reply.kind == "needs" && (try? reply.read(Rules.NeedsReply.self).needs) != nil
+        }).read(Rules.NeedsReply.self).needs
+        let facts = try #require(needs)
+        #expect(!facts.reviewDigest.isEmpty)
+        #expect(!String(reflecting: facts).contains(facts.reviewDigest))
+        #expect(!String(reflecting: facts).contains("<connect-ref-1>"))
+    }
+
     @Test func catalogViewsKeepWordsSeparateAndStayPrivateWhenPrinted() throws {
         let stories = try fixtures()
         let replies = try #require(stories["drawing_tr"]?.questions)
-        let list = try #require(replies.first { $0.kind == "list" }).read(Rules.List.self)
+        let list = try Rules.List(page: #require(replies.first { $0.kind == "list" }).read(Rules.ListPage.self), rows: [], inUseRows: [])
         let package = try #require(replies.first { $0.kind == "package" }).read(Rules.Package.self)
         guard case let .page(page) = package else { Issue.record("Expected a catalog package"); return }
         #expect(list.title.language == "tr")
@@ -127,6 +175,9 @@ struct CatalogRulesTests {
         let button = try decoder.decode(Rules.Button.self, from: Data(#"{"new_button":{"words":"private"}}"#.utf8))
         #expect(line == .other("new_kind"))
         #expect(button == .other("new_button"))
+        #expect(try decoder.decode(Rules.Standing.self, from: Data(#""new_standing""#.utf8)) == .other("new_standing"))
+        #expect(try decoder.decode(Rules.PackageChange.self, from: Data(#""new_change""#.utf8)) == .other("new_change"))
+        #expect(try decoder.decode(Rules.Command.self, from: Data(#"{"new_command":{}}"#.utf8)) == .other("new_command"))
         let source = Data(#"{"prose":{"prose":{"paragraphs":[{"parts":[{"words":{"text":"**publisher**"}},{"code":{"text":"\\u202e"}}]}]}}}"#.utf8)
         let decoded = try decoder.decode(Rules.Line.self, from: source)
         guard case let .prose(prose) = decoded else { Issue.record("Expected a prose line"); return }

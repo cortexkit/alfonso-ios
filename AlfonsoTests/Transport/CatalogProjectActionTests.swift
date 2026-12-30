@@ -661,8 +661,8 @@ fileprivate extension CatalogProjectActionTests {
 }
 
 @MainActor @Observable fileprivate final class ActionOwner {
-    var computer: CatalogInstalledStore.Computer?
-    init(_ computer: CatalogInstalledStore.Computer?) { self.computer = computer }
+    var computer: CatalogProjectModel.Computer?
+    init(_ computer: CatalogProjectModel.Computer?) { self.computer = computer }
 }
 
 /// A model bound to one simulated account and paired computer.
@@ -678,13 +678,13 @@ fileprivate extension CatalogProjectActionTests {
     let probe: ActionProbe
     let owner: ActionOwner
     /// Stands for the Catalog binding the app revokes before an account or client changes.
-    let live: CatalogReviewLifetime
+    let live: RevocableLease
     let model: CatalogProjectModel
 
     init(_ probe: ActionProbe, liveness: Bool = true, waitForReads: Bool = true) async throws {
         self.probe = probe
         let owner = ActionOwner(.init(publicKey: "paired-owner", client: probe))
-        let live = CatalogReviewLifetime()
+        let live = RevocableLease()
         let keys = Keys()
         self.owner = owner
         self.live = live

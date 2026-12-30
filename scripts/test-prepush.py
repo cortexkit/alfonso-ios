@@ -53,6 +53,7 @@ class PrepushTests(unittest.TestCase):
                    "print('release wrapper fixture:', *sys.argv[1:])\n"
                    "raise SystemExit(int(os.getenv('TESTFLIGHT_WRAPPER_EXIT', '0')))\n")
         self.write("scripts/test-suite-parts.py", "print('suite parts fixture')\n")
+        self.write("scripts/test-translations.py", "print('translations fixture')\n")
         self.write("scripts/developer-dir.sh", ":\n")
         self.write("scripts/build-env.sh", "# No Xcode needed for orchestration tests.\n")
         self.write("scripts/claim-simulator.sh", "#!/bin/bash\n"

@@ -156,6 +156,12 @@ extension FedManagementClient {
         .merging(HarnessInstallWire.moduleOverrides) { original, _ in original }
         .merging(ComputerMoveWire.moduleOverrides) { original, _ in original }
 
+    /// Whether the answers and the notices of this operation reach their reader with the keys that the computer gives them. All others are
+    /// camelized.
+    static func keepsServedKeys(_ method: String) -> Bool {
+        verbatimReplyOperations.contains(method) || ConfigurationWire.verbatim.contains(method) || CatalogComputerWire.verbatim.contains(method)
+    }
+
     /// Operations whose result is returned exactly as served, without turning
     /// snake_case keys into camelCase.
     ///
@@ -277,6 +283,7 @@ extension FedManagementClient {
         FedOperation.accessApprove.rawValue,
         FedOperation.recoveryPasskeySealPhone.rawValue,
         FedOperation.secretList.rawValue,
+        FedOperation.manageSecretEdit.rawValue,
         FedOperation.secretCopiesCheck.rawValue,
         FedOperation.secretCopies.rawValue,
         FedOperation.secretDelete.rawValue,

@@ -877,6 +877,42 @@
         }
       }
     },
+    "bell_read_all": {
+      "comment": "On the page with everything that needs the person, beside the small heading “UNREAD NOTICES”. Small button: marks every unread notice as read. A command, and short.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark all read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tümünü okundu say"
+          }
+        }
+      }
+    },
+    "bell_read_all_spoken": {
+      "comment": "Read aloud by VoiceOver for the button “Mark all read” beside the unread notices. A command.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark all notices read"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm duyuruları okundu say"
+          }
+        }
+      }
+    },
     "bell_section_approvals": {
       "comment": "On the page with everything that needs the person: questions, requests and notices. Small heading; English writes these headings in capitals. Above the requests to allow something.",
       "extractionState": "manual",

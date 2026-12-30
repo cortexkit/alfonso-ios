@@ -108,11 +108,12 @@ final class ConnectionsPage: ConnectionsPaperPage {
                 retry = true
                 boxes.append(layout.note(ConnectionPageCopy.overviewOffline(computer),
                                          color: PaperPalette.warning).inset(top: boxes.isEmpty ? 0 : 12))
-            case .unavailable, .unreadable, .answered(_, partial: true):
-                retry = true
-                boxes.append(layout.note(ConnectionPageCopy.overviewUnreadable(computer),
-                                         color: PaperPalette.warning).inset(top: boxes.isEmpty ? 0 : 12))
             case .answered(_, partial: false): break
+            case let overview:
+                retry = true
+                let lead = model.computerIDs.count > 1 ? "\(computer) · " : nil
+                boxes.append(layout.note(ConnectionPageCopy.unread(overview.causes, computer, ConnectionPageCopy.overviewUnreadable(computer), lead: lead),
+                                         color: PaperPalette.warning).inset(top: boxes.isEmpty ? 0 : 12))
             }
         }
         if reading { boxes.append(layout.spinner().inset(top: boxes.isEmpty ? 0 : 12)) }
@@ -130,6 +131,11 @@ extension ConnectionPageCopy {
 
     static func overviewUnreadable(_ computer: String) -> String {
         String(localized: .Connections.connNoteCantRead(computer: computer))
+    }
+
+    /// Why a computer has refused to list its connections, or `text` when it gives no reason.
+    static func unread(_ causes: Trouble.Causes?, _ computer: String, _ text: String, lead: String? = nil) -> TroubleNote {
+        TroubleNote(text, causes.map { .init(causes: $0, module: ConnectionWire.moduleID, computer: computer, lead: lead) })
     }
 }
 

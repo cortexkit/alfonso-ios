@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// Whether this phone can store and approve secrets on one computer.
 enum SecretPhoneReadiness: Equatable, Sendable {
@@ -314,6 +315,70 @@ actor SecretVaultSession {
         try await registered { () async throws(SecretCallFailure) -> SecretInventory in
             try await client.secretInventory()
         }
+    }
+
+    // MARK: Editing a saved key
+
+    nonisolated var keyEditConnection: (any PairedComputerClient)? { client as? any PairedComputerClient }
+
+    func keyEditChanges() async -> KeyEditRules.Changes {
+        guard await client.moduleProvides(SecretModule.editSavedKey, module: SecretModule.moduleID) else { return .unsupported }
+        async let websites = client.listsOperation(FedOperation.manageSecretEdit.rawValue)
+        async let replacement = client.listsOperation(FedOperation.secretDeposit.rawValue)
+        let offered = await (websites, replacement)
+        return offered.0 == true && offered.1 == true ? .allowed : .unsupported
+    }
+
+    struct KeyEditSeal: Sendable {
+        let target: SecretDepositTarget
+        let sender: SecretDepositKey
+    }
+
+    func keyEditSeal(memberID: String) async -> KeyEditSeal? {
+        guard let keys = try? loadKeys(),
+              let reply = try? await registered({ () async throws(SecretCallFailure) -> SecretReply.DepositKeys in
+                  try await client.secretDepositKeys()
+              }), reply.memberID == memberID, let target = try? SecretDepositTarget(reply) else { return nil }
+        return KeyEditSeal(target: target, sender: keys.deposit)
+    }
+
+    /// Keeps the result body intact so the rules can use a row in a refusal.
+    func sendKeyEdit(
+        _ operation: FedOperation, body: [String: any Sendable],
+        mayDispatch: @MainActor @Sendable () -> Bool, transportAllowed: @escaping @Sendable () -> Bool
+    ) async -> KeyEditRules.Answer {
+        guard case .ready = await prepare() else { return .notPrepared }
+        let first = await keyEditCall(operation, body: body, mayDispatch: mayDispatch, transportAllowed: transportAllowed)
+        guard first.unregistered, await mayDispatch() else { return first.answer }
+        isRegistered = false
+        guard case .ready = await prepare() else { return first.answer }
+        return await keyEditCall(operation, body: body, mayDispatch: mayDispatch, transportAllowed: transportAllowed).answer
+    }
+
+    private func keyEditCall(
+        _ operation: FedOperation, body: [String: any Sendable],
+        mayDispatch: @MainActor @Sendable () -> Bool, transportAllowed: @escaping @Sendable () -> Bool
+    ) async -> (answer: KeyEditRules.Answer, unregistered: Bool) {
+        guard await mayDispatch() else { return (.notSent, false) }
+        do {
+            let reply = try await client.callTracked(method: operation.rawValue, params: body, dispatchAllowed: transportAllowed)
+            return keyEditAnswer(reply.body)
+        } catch {
+            let cause = (error as? ManagementTrackedCallError)?.underlying ?? error
+            if cause.provedNotSent { return (.notSent, false) }
+            switch CallEnd(error) {
+            case .didNotRun: return (.notSent, false)
+            case let .answered(body): return keyEditAnswer(body)
+            case let .refused(code, _, _): return (.lost, code == SecretCode.phoneNotRegistered.rawValue)
+            case .unknown, .leftOut: return (.lost, false)
+            }
+        }
+    }
+
+    private func keyEditAnswer(_ body: Data) -> (answer: KeyEditRules.Answer, unregistered: Bool) {
+        // The same reply can come from the live call or its recorded result. In either case keep the whole body.
+        let refusal = SecretRefusal(reply: body)
+        return refusal?.mayHaveStarted == true ? (.lost, false) : (.answered(body: body), refusal?.known == .phoneNotRegistered)
     }
 
     /// `secret.revoke_grant`, unsigned. Sent once; the page reloads after it

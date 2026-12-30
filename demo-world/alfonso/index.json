@@ -378,6 +378,7 @@
    "computer": "studio",
    "answers": {
     "callosum.own_proof_read": "menu/proof.json",
+    "callosum.computer_page_read": "menu/computer-devices.json",
     "callosum.own_declared_operations_read": "menu/phone.json",
     "flow.overview": "menu/automations.json",
     "flow.details": "menu/automation.json",

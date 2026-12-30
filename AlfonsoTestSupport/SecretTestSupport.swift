@@ -179,6 +179,7 @@ actor SecretFakeVault: ManagementClient {
     /// What the vault module says that it can do beyond its operations.
     private var provided: Set<String> = []
     private var catalogued: Set<String> = []
+    private var editBodies: [String: [Data]]?
 
     /// When true, every tracked call is given a new effect id, as SubcFed
     /// gives a mutation one; otherwise tracked calls carry none.
@@ -279,6 +280,9 @@ actor SecretFakeVault: ManagementClient {
     func provide(_ capabilities: Set<String>) { provided = capabilities }
     func advertise(_ operations: [FedOperation]) { catalogued.formUnion(operations.map(\.rawValue)) }
 
+    func recordKeyEditBodies() { editBodies = [:] }
+    func keyEditBodies(_ method: FedOperation) -> [Data] { editBodies?[method.rawValue] ?? [] }
+
     func calls(_ method: FedOperation) -> [Call] {
         calls.filter { $0.method == method.rawValue }
     }
@@ -306,6 +310,12 @@ actor SecretFakeVault: ManagementClient {
     }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        let isEdit = editBodies != nil && [FedOperation.manageSecretEdit.rawValue, FedOperation.secretDeposit.rawValue].contains(method)
+        if isEdit {
+            let wire = try FedManagementClient.wireParams(params, harness: "unused", sessionID: "unused",
+                                                          callerDirectory: "/unused", method: method)
+            editBodies?[method, default: []].append(try wire.jsonData())
+        }
         calls.append(Call(method: method, params: params.compactMapValues { $0 as? String },
                           rules: params["rules"] as? [[String: String]], origins: params["origins"] as? [String],
                           targets: params["targets"] as? [[String: String]],
@@ -326,9 +336,9 @@ actor SecretFakeVault: ManagementClient {
         }
         switch reply {
         case let .body(text):
-            return Data(text.utf8)
+            return try body(text, method: method, enveloped: isEdit)
         case let .refusal(code, codeClass):
-            return Data(#"{"error":{"code":"\#(code)","class":"\#(codeClass)"}}"#.utf8)
+            return try body(#"{"error":{"code":"\#(code)","class":"\#(codeClass)"}}"#, method: method, enveloped: isEdit)
         case let .errorFrame(code):
             throw ManagementCallError(message: "\(method): \(code)", isPermanent: true, code: code,
                 moduleSource: FedManagementClient.moduleSource(for: method))
@@ -340,6 +350,11 @@ actor SecretFakeVault: ManagementClient {
             try await Task.sleep(for: .seconds(60))
             throw ManagementCallError(message: "\(method): no answer")
         }
+    }
+
+    private func body(_ text: String, method: String, enveloped: Bool) throws -> Data {
+        guard enveloped else { return Data(text.utf8) }
+        return try FedManagementClient.decodeReply(body: Data("{\"result\":\(text)}".utf8), method: method)
     }
 }
 

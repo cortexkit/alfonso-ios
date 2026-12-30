@@ -186,6 +186,23 @@ struct ConnectionsWireTests {
         #expect(page.entries.map(\.refusalReason) == ["The approval was withdrawn", "The approval expired", nil])
     }
 
+    /// The row of a call that waited stays where it is and says how the waiting ended.
+    @Test func aCallThatWaitedKeepsItsRowInTheHistory() throws {
+        let recording = try Self.fixture("person-action-rules-v1.1-pretag/history-of-calls-that-asked.json")
+        func page(_ name: String) throws -> Wire.AuditPage {
+            let reply = try #require((recording[name] as? [String: Any])?["reply"])
+            let page = try Self.decode(Wire.AuditPage.self, body: JSONSerialization.data(withJSONObject: reply), operation: .auditList)
+            #expect(!page.hasUnreadableRows, "\(name)")
+            return page
+        }
+        let first = try page("first_page"), answered = try page("first_page_again"), older = try page("second_page_after_an_answer")
+        #expect(first.entries.map(\.verdict) == [.held, .held] && answered.entries.map(\.verdict) == [.allowed, .held])
+        #expect(first.entries.map(\.id) == answered.entries.map(\.id) && answered.entries.map(\.completed) == [true, false])
+        #expect(older.entries.map(\.refusalReason) == ["You declined", nil])
+        let ended = try page("ended_without_an_answer")
+        #expect(ended.entries.map(\.refusalReason) == ["The approval expired", nil, "The approval was withdrawn"])
+    }
+
     @Test(arguments: ["policies_set", "policies_set_allow", "policies_set_check_declined"])
     func recordedPolicySetOutcomes(_ name: String) throws {
         let result = try Self.decode(Wire.PolicySetOutcome.self, frame: Self.appOp(name), operation: .policiesSet)

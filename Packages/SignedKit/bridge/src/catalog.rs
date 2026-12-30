@@ -18,6 +18,7 @@ use crate::{
 };
 
 mod pages;
+mod review;
 mod text;
 mod turn;
 mod views;
@@ -38,6 +39,7 @@ struct Live {
     work: BTreeMap<u64, Work>,
     unseal: BTreeSet<String>,
     keeping: BTreeSet<String>,
+    signing: Option<(u64, install::SignId)>,
     numbers: Numbers,
     pages: Pages,
     app: wire::App,
@@ -56,7 +58,9 @@ impl Live {
         let catalog = catalog::Catalog::new();
         let view = catalog::View::default();
         let app = start.app;
-        let pages = Pages::new(views::list(&catalog.list(), &view, &app.words(), None));
+        let mut rows = views::Rows::default();
+        let list = views::list(&catalog.list(), &view, &app.words(), None, &mut rows);
+        let pages = Pages::new(list, rows);
         let mut live = Self {
             catalog,
             install,
@@ -69,6 +73,7 @@ impl Live {
             work: BTreeMap::new(),
             unseal: BTreeSet::new(),
             keeping: BTreeSet::new(),
+            signing: None,
             numbers: Numbers::default(),
         };
         let mut turn = Turn::default();
@@ -79,7 +84,7 @@ impl Live {
                 live.catalog.restore(&what, &list.bytes.0);
             }
         }
-        let turn = live.finish(turn);
+        let turn = live.finish(turn, start.now);
         (live, turn)
     }
 
@@ -233,13 +238,105 @@ impl Live {
             } => {
                 let key = key.into();
                 if let Some(asked) = self.pages.tapped(&key, version, command, &mut turn)? {
-                    self.forget_sheet_questions(&mut turn);
-                    self.installs(install::Event::Open(asked), now, &mut turn);
+                    self.replace_sheet(install::Event::Open(asked), now, &mut turn);
                 }
             }
             Event::CloseSheet {} => {
-                self.forget_sheet_questions(&mut turn);
-                self.installs(install::Event::Close, now, &mut turn);
+                self.replace_sheet(install::Event::Close, now, &mut turn);
+            }
+            Event::Yes {
+                version,
+                choices,
+                review,
+                digest,
+                key,
+            } => self.installs(
+                install::Event::Yes(install::Yes {
+                    version: install::Version(version),
+                    choices: install::ChoicesVersion(choices),
+                    review,
+                    digest,
+                    key,
+                }),
+                now,
+                &mut turn,
+            ),
+            Event::Choose {
+                version,
+                list,
+                choice,
+                on,
+            } => self.installs(
+                install::Event::Choose {
+                    version: install::Version(version),
+                    list,
+                    choice,
+                    on,
+                },
+                now,
+                &mut turn,
+            ),
+            Event::TickAccess {
+                version,
+                package,
+                on,
+            } => self.installs(
+                install::Event::TickAccess {
+                    version: install::Version(version),
+                    package,
+                    on,
+                },
+                now,
+                &mut turn,
+            ),
+            Event::RowsWereRead { id } => self.installs(
+                install::Event::RowsWereRead(install::RowsId(id)),
+                now,
+                &mut turn,
+            ),
+            Event::ReadTicksAgain {} => {
+                self.installs(install::Event::ReadTicksAgain, now, &mut turn)
+            }
+            Event::CheckAgain {} => self.installs(install::Event::CheckAgain, now, &mut turn),
+            Event::OpenSource { version, package } => self.installs(
+                install::Event::OpenSource {
+                    version: install::Version(version),
+                    package,
+                },
+                now,
+                &mut turn,
+            ),
+            Event::OpenFiles { version, package } => self.installs(
+                install::Event::OpenFiles {
+                    version: install::Version(version),
+                    package,
+                },
+                now,
+                &mut turn,
+            ),
+            Event::ReadAgain {} => self.installs(install::Event::ReadAgain, now, &mut turn),
+            Event::CloseText {} => self.installs(install::Event::CloseText, now, &mut turn),
+            Event::Signing {
+                computer,
+                place,
+                signing,
+            } => {
+                self.paired(computer.clone())?;
+                self.installs(
+                    install::Event::Signing {
+                        computer,
+                        place: Box::new(place),
+                        signing,
+                    },
+                    now,
+                    &mut turn,
+                );
+            }
+            Event::Signed { id, end } => {
+                if let Some((_, sign)) = self.signing.filter(|(active, _)| *active == id) {
+                    self.signing = None;
+                    self.installs(install::Event::Signed(sign, end), now, &mut turn);
+                }
             }
             Event::Found { key, bytes } => {
                 let text = bytes
@@ -258,20 +355,37 @@ impl Live {
                 self.installs(install::Event::Tick, now, &mut turn);
             }
         }
-        Ok(self.finish(turn))
+        Ok(self.finish(turn, now))
     }
 
-    fn finish(&mut self, mut turn: Turn) -> Value {
+    fn finish(&mut self, mut turn: Turn, now: wire::Now) -> Value {
         let names = |id: &str| self.fonsos.get(id).map(ToString::to_string);
         let app = package_words::App {
             fonso: &names,
             ..self.app.words()
         };
+        let computer = |id: &str| {
+            let known = self.computers.iter().find(|one| one.key.as_str() == id)?;
+            let name = known.name.trim().to_lowercase();
+            let same = self
+                .computers
+                .iter()
+                .any(|one| one.key != known.key && one.name.trim().to_lowercase() == name);
+            Some(Arc::new(catalog::ComputerName {
+                key: known.key.clone(),
+                name: known.name.clone(),
+                mark: same.then(|| id.chars().take(4).collect::<String>().into()),
+            }))
+        };
+        let around = package_words::install::Around {
+            app: &app,
+            computer: &computer,
+        };
         self.pages.refresh(
             &self.catalog,
             &self.install,
             &self.view,
-            &app,
+            &around,
             &mut self.numbers,
             &mut turn,
         );
@@ -280,7 +394,9 @@ impl Live {
             .wake_at()
             .into_iter()
             .chain(self.install.wake_at())
+            .chain(self.pages.wake_for_sheet(now.steady, &mut turn))
             .min();
+        turn.signing = self.signing.map(|(id, _)| id);
         turn.say()
     }
 
@@ -292,7 +408,23 @@ impl Live {
     fn ask(&self, question: wire::Question) -> Value {
         let app = self.app.words();
         match question {
-            wire::Question::List { now: _now } => self.pages.list.clone(),
+            wire::Question::List { now: _now } => self.pages.list.page.clone(),
+            wire::Question::Shelf { code, now: _now } => {
+                json!({"rows": self.pages.list.shelves.get(code.as_str())})
+            }
+            wire::Question::Rows { numbers } => {
+                let rows: Vec<_> = numbers
+                    .iter()
+                    .map(|number| self.pages.rows.says(*number))
+                    .collect();
+                json!({"rows": rows})
+            }
+            wire::Question::Sheet { now } => json!({"sheet": self.pages.sheet(now.steady)}),
+            wire::Question::Review { now: _now } => json!({"review": self.pages.review()}),
+            wire::Question::Needs { now } => json!({"needs": self.pages.needs(now.steady)}),
+            wire::Question::UnderWay { key } => {
+                json!({"requests": self.pages.under_way(&key.into())})
+            }
             wire::Question::Package { key, now: _now } => {
                 let key = key.into();
                 self.pages.package(&key).cloned().unwrap_or_else(|| {

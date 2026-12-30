@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -8,13 +9,11 @@ import UIKit
     @Test(arguments: [320, 500, 820])
     func menuRoutesKeepOneListAndWithdrawAnOpenDirectoryEntry(_ width: Int) async throws {
         try await withCatalogNetwork { @MainActor in
-            let browse = CatalogURLStub.browseURL(cursor: nil)
             let snapshot = "https://catalog.cortexkit.io/v1/connectors/snapshot"
             let packages = (0..<22).map { index in
                 catalogRow(kind: "plugin", name: "@example/plugin-\(index)", summary: "Literal example \(index)")
             }
             CatalogURLStub.install([
-                .init(url: browse, body: catalogPage(rows: packages)),
                 .init(url: snapshot, body: catalogData(["entries": [["id": "entry", "status": "active", "state": "listed",
                                                                     "name": "Example directory entry"]]])),
             ])
@@ -28,16 +27,17 @@ import UIKit
                 localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(),
                 pairingStateStore: InMemoryPairingStateStore(paired: true), computerClients: [],
                 deletionGate: AccountDeletionGate(defaults: defaults))
-            var sessions: [CatalogSessionModel] = []
+            let browse = catalogPage(rows: packages)
+            let hands = try PretendCatalog(fetch: { _ in .answer(status: 200, body: browse) }, read: { _, _ in .noAnswer })
+            var visits: [CatalogVisit] = []
             var account = "catalog-account"
             let router = RootRouter(environment: environment, activity: UserActivityMonitor(), sceneState: .background,
                 pushReport: PushRegistrationReport(), pendingAgentCall: PendingLink<String>(), homeCover: HomeCover(),
-                projectsPollSleep: nil, profile: profileStore, catalogAccountID: { account }, makeCatalogModel: { id, store in
-                    #expect(store === profileStore)
-                    let model = CatalogSessionModel(accountID: id, profileStore: store,
-                        readers: .init(publicClient: CatalogURLStub.client()), machineIDs: { [:] })
-                    sessions.append(model)
-                    return model
+                projectsPollSleep: nil, profile: profileStore, catalogAccountID: { account }, makeCatalogVisit: { id in
+                    let visit = CatalogVisit(accountID: id, driver: hands.driver(computers: []),
+                        directory: .init(reader: .init(client: CatalogURLStub.client()), profile: profileStore))
+                    visits.append(visit)
+                    return visit
                 }, defaults: defaults, onAddComputer: {}, onUncoverHome: {}, onRevealCallHome: {},
                 onPresentSecurityNotice: {}, isSecurityNoticePresented: { false }, onCoverageChanged: { _ in })
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -60,34 +60,37 @@ import UIKit
             menu.tableView(menu.tableView, didSelectRowAt: row)
 
             let list = try #require(router.navigation.topViewController as? CatalogListPage)
-            let model = try #require(sessions.first)
-            try #require(await WatchTestSupport.eventually {
-                list.view.window === window && router.navigation.transitionCoordinator == nil && model.browse?.state == .complete
-            })
-            model.setFilter(.plugins)
-            #expect(!model.canOfferDirectory)
+            let visit = try #require(visits.first)
+            let driver = visit.driver
+            defer { driver.stop() }
+            driver.appears()
+            try await readTestProgress("The Catalog did not load") {
+                list.view.window === window && router.navigation.transitionCoordinator == nil && driver.list?.rows.count == packages.count
+            }
+            driver.look(filter: .plugins)
+            #expect(!visit.directory.canOffer)
             profileStore.refresh()
-            try #require(await WatchTestSupport.eventually { model.canOfferDirectory })
-            model.query = "Example"
+            try await readTestProgress("The profile did not offer the directory") { visit.directory.canOffer }
+            driver.look(search: "Example")
             list.refresh()
-            let packageID = CatalogPackageID(kind: "plugin", name: "@example/plugin-17")
             try #require(scrollToButton(in: list, startingWith: "@example/plugin-17,")).sendActions(for: .touchUpInside)
             try #require(await WatchTestSupport.eventually {
                 router.navigation.topViewController is CatalogPackagePage && router.navigation.transitionCoordinator == nil
             })
             let package = try #require(router.navigation.topViewController as? CatalogPackagePage)
             #expect(package.navigationController === list.navigationController)
-            let offset = model.scrollOffset
+            let offset = list.scroll.contentOffset.y
             #expect(offset > 0)
-            #expect(model.selection == .package(packageID))
             try #require(button(in: package.view, startingWith: "Back")).sendActions(for: .touchUpInside)
             try #require(await WatchTestSupport.eventually {
                 router.navigation.topViewController === list && router.navigation.transitionCoordinator == nil
             })
-            #expect(model.query == "Example" && model.selection == .package(packageID))
+            #expect(driver.list?.query == "Example")
             #expect(abs(list.scroll.contentOffset.y - offset) < 1)
 
-            await model.setDirectoryEnabled(true)?.value
+            visit.directory.turn(true)
+            try await readTestProgress("The directory did not arrive") { visit.directory.entry(0) != nil }
+            driver.look(search: "")
             list.refresh()
             try #require(scrollToButton(in: list, startingWith: "Example directory entry,")).sendActions(for: .touchUpInside)
             try #require(await WatchTestSupport.eventually {
@@ -97,15 +100,15 @@ import UIKit
             router.replaceHome()
             #expect(router.navigation.topViewController === directory)
             #expect(router.navigation.viewControllers.contains(list))
-            #expect(model.selection == .directory(0))
-            #expect(sessions.count == 1)
+            #expect(visit.directory.entry(0)?.name == "Example directory entry")
+            #expect(visits.count == 1)
 
             await profileClient.setRead(profile(1))
             profileStore.refresh()
             try #require(await WatchTestSupport.eventually { router.navigation.topViewController === list })
-            #expect(model.query == "Example" && model.filter == .plugins && model.browse?.state == .complete)
-            #expect(model.selection == nil && !model.directoryEnabled)
-            #expect(CatalogURLStub.sent().map(\.url) == [browse, snapshot])
+            #expect(driver.list?.filter == .plugins)
+            #expect(!visit.directory.isOn)
+            #expect(CatalogURLStub.sent().map(\.url) == [snapshot])
 
             if width == 820 {
                 account = "another-account"
@@ -113,17 +116,13 @@ import UIKit
             } else {
                 try #require(button(in: list.view, startingWith: "Back")).sendActions(for: .touchUpInside)
             }
-            try #require(await WatchTestSupport.eventually { router.navigation.topViewController === router.home && model.browse == nil })
-            #expect(model.query.isEmpty && model.scrollOffset == 0)
+            try #require(await WatchTestSupport.eventually { router.navigation.topViewController === router.home })
+            #expect(!router.navigation.viewControllers.contains(list))
             #expect(CatalogURLStub.unscriptedRequestCount() == 0)
         }
     }
 
-    /// A scene's router can stop, and another start on the same environment,
-    /// while a review decision is still unconfirmed. The decision belongs to
-    /// the environment: neither router's lifetime may revoke its computer's
-    /// binding, clear it, or let the package be offered again.
-    @Test func anUnconfirmedReviewOutlivesTheRouterThatSentIt() async throws {
+    @Test func aPairingLeaseOutlivesItsRouterOnTheSameEnvironment() async throws {
         try await withPairingPreferences {
             let computer = PairingBatchTestsHelpers.computer(1)
             PairedComputerList.save([computer])
@@ -145,15 +144,8 @@ import UIKit
             }
             let stale = makeRouter()
             stale.startHome()
-            let store = environment.catalogReviews
-            let binding = try #require(store.binding(accountID: "signed-in", computerKey: computer.id))
-            let package = CatalogPackageID(kind: "plugin", name: "@example/unconfirmed")
-            let link = CatalogReviewStore.Link(package: package, title: "Unconfirmed")
-            store.rememberApplyingReview("review-unconfirmed", on: binding, link: link,
-                target: .init(change: .add(name: package.name, version: "1.0.0"), kind: .plugin, installedVersion: nil))
-            let unconfirmed = CatalogReviewStore.Pending.ambiguous(computerKey: computer.id, origin: .reviewOnly,
-                                                                   canCheck: true, checking: false, readFailed: false)
-            try #require(store.pending(for: package, accountID: "signed-in") == unconfirmed)
+            let store = environment.pairingLeases
+            let binding = try #require(store.lease(accountID: "signed-in", computerKey: computer.id))
 
             stale.stop()
             let fresh = makeRouter()
@@ -162,14 +154,9 @@ import UIKit
             // The stopped router stops again after the new one has started.
             stale.stop()
 
-            #expect(environment.catalogReviews === store)
+            #expect(environment.pairingLeases === store)
             #expect(binding.isLive)
-            #expect(store.binding(accountID: "signed-in", computerKey: computer.id)?.installed == binding.installed)
-            #expect(store.suppressesOffer(for: package))
-            #expect(store.links(accountID: "signed-in") == [link])
-            // Its status can still be checked on the same binding; nothing
-            // was sent again to make it checkable.
-            #expect(store.pending(for: package, accountID: "signed-in") == unconfirmed)
+            #expect(store.lease(accountID: "signed-in", computerKey: computer.id)?.identity == binding.identity)
         }
     }
 

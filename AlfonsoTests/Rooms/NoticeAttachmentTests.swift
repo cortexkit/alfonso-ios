@@ -210,9 +210,9 @@ import Testing
         #expect(served.notices.count == 1)
         let attachments = try #require(served.notices.first?.attachments)
         #expect(attachments.map(\.kind) == [.url, .artifactID, .path, .url, .path, .artifactID])
-        #expect(attachments.map(\.value) == ["https://github.com/example/repo/actions/runs/1", "art_0123456789abcdef",
-                                            "/Users/user/Work/report.md", "https://example.com/page",
-                                            "/Users/user/Work/notes.md", "art_fedcba9876543210"])
+        #expect(attachments.map(\.value) == ["https://example.com/ci-fixture/actions/runs/1", "art_0000006789abcdef",
+                                            "/Users/example/Work/report.md", "https://example.com/page",
+                                            "/Users/example/Work/notes.md", "art_0000009876543210"])
         #expect(attachments.map(\.title) == [nil, nil, nil, "Page", "Notes", nil])
         #expect(attachments.map(\.mime) == [nil, nil, nil, "text/html", nil, nil])
 

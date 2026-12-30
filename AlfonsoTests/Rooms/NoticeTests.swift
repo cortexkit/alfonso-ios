@@ -9,9 +9,13 @@ private actor HeldNoticeListClient: ManagementClient {
     private var held: [Int: CheckedContinuation<Data, any Error>] = [:]
     private(set) var listReads = 0
     private(set) var markedRead = 0
+    private let confirmsReading: Bool
+
+    init(confirmsReading: Bool = true) { self.confirmsReading = confirmsReading }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         guard method == FedOperation.noticeList.rawValue else {
+            if !confirmsReading { throw FedFailure.indeterminateMutation }
             markedRead += 1
             return Data(#"{"id":1,"state":"read"}"#.utf8)
         }
@@ -22,6 +26,26 @@ private actor HeldNoticeListClient: ManagementClient {
 
     func answer(_ read: Int, _ result: Result<Data, any Error>) {
         held.removeValue(forKey: read)?.resume(with: result)
+    }
+}
+
+/// A computer that reads one notice for each request, and finds none in a request that names a moment.
+private actor OlderNoticeComputer: ManagementClient {
+    private var page: [String: Any]
+    private(set) var asked: [[String: Int64]] = []
+
+    init(_ page: Data) throws { self.page = try #require(JSONSerialization.jsonObject(with: page) as? [String: Any]) }
+
+    func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        guard method == FedOperation.noticeRead.rawValue else { return try JSONSerialization.data(withJSONObject: page) }
+        asked.append(params.compactMapValues { $0 as? Int64 })
+        var rows = try #require(page["notices"] as? [[String: Any]])
+        guard let id = params["noticeId"] as? Int64, let row = rows.firstIndex(where: { $0["id"] as? Int64 == id }) else {
+            throw ManagementCallError(message: "", code: "notice.not_found", detail: nil)
+        }
+        rows[row]["state"] = "read"
+        page["notices"] = rows
+        return try JSONSerialization.data(withJSONObject: ["id": id, "state": "read"] as [String: Any])
     }
 }
 
@@ -78,7 +102,9 @@ private actor HeldNoticeListClient: ManagementClient {
             var typed: NoticeRequest?
             switch operation {
             case .noticeList: typed = .list(limit: params["limit"] as? Int, cursor: params["cursor"] as? String)
-            case .noticeRead: typed = .read(try #require(params["noticeId"] as? Int64))
+            case .noticeRead:
+                if let moment = (params["throughMs"] as? NSNumber)?.int64Value { typed = .readAll(throughMs: moment) }
+                else if let id = params["noticeId"] as? Int64 { typed = .read(id) }
             case .noticeDismiss: typed = .dismiss(try #require(params["noticeId"] as? Int64))
             case .noticeUnmute: typed = .unmute(try #require(params["muteId"] as? Int64))
             case .noticeMute:
@@ -116,7 +142,7 @@ private actor HeldNoticeListClient: ManagementClient {
             }
         }
         #expect(methods == ["notice.list", "notice.read", "notice.dismiss", "notice.mute", "notice.unmute"])
-        #expect(codes == ["notice.not_found", "notice.mute_invalid", "notice.cursor_invalid"])
+        #expect(codes == ["notice.not_found", "notice.mute_invalid", "notice.cursor_invalid", "invalid_params"])
         let watch = NoticeRequest.watch
         let fixture = try NoticeTestData.object("notice-watch")
         let request = try #require(fixture["request"] as? [String: Any])
@@ -275,6 +301,68 @@ private actor HeldNoticeListClient: ManagementClient {
         #expect(model.hasAnything)
         model.tab = .notices
         #expect(AttentionModel(defaults: defaults).tab == .notices)
+    }
+
+    @Test func readingAllCoversWhatEachComputerHasServed() async throws {
+        func page(_ rows: [(id: Int64, at: Int64, state: String)]) throws -> Data {
+            try NoticeTestData.page(rows.map { try NoticeTestData.row(id: $0.id, updated: $0.at, state: $0.state) })
+        }
+        let a = NoticeTestClient(page: try page([(1, 10, "unread"), (2, 30, "read"), (3, 20, "unread")]))
+        let b = NoticeTestClient(page: try page([(1, 40, "unread")])), quiet = NoticeTestClient(page: try page([(9, 5, "read")]))
+        let store = NoticeStore(computers: [.init(id: "a", client: a), .init(id: "b", client: b), .init(id: "quiet", client: quiet)])
+        let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "NoticeTests.\(UUID())")))
+        model.notices = store
+        model.unreadNoticeCount = 3
+        await store.refresh()
+        #expect(store.remainingUnread.count == 3 && model.badgeCount == 3)
+        await a.enqueue(.noticeRead, .body(Data(#"{"throughMs":30,"readCount":2}"#.utf8)))
+        await b.enqueue(.noticeRead, .body(Data(#"{"throughMs":40,"readCount":1}"#.utf8)))
+        // One notice comes between the press and the list after it.
+        await a.setPage(try page([(4, 50, "unread"), (2, 30, "read"), (3, 20, "read"), (1, 10, "read")]))
+        await b.setPage(try page([(1, 40, "read")]))
+
+        model.readAllNotices()
+        try await readTestProgress { !store.isReadingAll && store.notice(NoticeKey(computer: "a", noticeID: 4)) != nil }
+        #expect(await a.calls.filter { $0.0 == "notice.read" }.map { $0.1["throughMs"] as? Int64 } == [30])
+        #expect(await b.calls.filter { $0.0 == "notice.read" }.map { $0.1["throughMs"] as? Int64 } == [40])
+        #expect(await quiet.count(.noticeRead) == 0)
+        #expect(store.remainingUnread.map(\.id) == [NoticeKey(computer: "a", noticeID: 4)])
+        #expect(store.sentence == nil)
+        model.unreadNoticeCount = 1
+        #expect(model.unreadNoticeCount == 1)
+    }
+
+    /// The number goes with the press. What a computer doesn't confirm comes back.
+    @Test func whatAComputerDoesNotConfirmIsUnreadAgain() async throws {
+        let held = HeldNoticeListClient(confirmsReading: false)
+        let store = NoticeStore(computers: [.init(id: "a", name: "Studio", client: held)])
+        let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "NoticeTests.\(UUID())")))
+        model.notices = store
+        model.unreadNoticeCount = 1
+        let page = try NoticeTestData.page([NoticeTestData.row(id: 1, updated: 10)])
+        async let first: Void = store.refresh()
+        try await readTestProgress { await held.listReads == 1 }
+        await held.answer(1, .success(page))
+        await first
+        model.readAllNotices()
+        // The list is being read again, and nothing is settled yet.
+        try await readTestProgress { await held.listReads == 2 }
+        #expect(store.remainingUnread.isEmpty && !store.showsUnread(NoticeKey(computer: "a", noticeID: 1)))
+        #expect(model.unreadNoticeCount == 0)
+        await held.answer(2, .success(page))
+        try await readTestProgress { !store.isReadingAll }
+        #expect(model.unreadNoticeCount == 1 && store.showsUnread(NoticeKey(computer: "a", noticeID: 1)))
+        #expect(store.sentence?.contains("hasn’t confirmed") == true)
+    }
+
+    @Test func anOlderComputerIsAskedForOneNoticeAfterTheOther() async throws {
+        let older = try OlderNoticeComputer(NoticeTestData.page([
+            NoticeTestData.row(id: 1, updated: 10), NoticeTestData.row(id: 2, updated: 20), NoticeTestData.row(id: 3, updated: 30, state: "read")]))
+        let store = NoticeStore(computers: [.init(id: "a", client: older)])
+        await store.refresh()
+        await store.readAll()
+        #expect(await older.asked == [["throughMs": 30], ["noticeId": 1], ["noticeId": 2]])
+        #expect(store.remainingUnread.isEmpty && store.notices.count == 3 && store.sentence == nil)
     }
 
     @Test func indeterminateMutationReloadsButNeverResends() async throws {

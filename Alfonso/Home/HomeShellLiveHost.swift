@@ -136,7 +136,8 @@ final class HomeShellLiveController {
             shareTargets: environment.computerClients.isEmpty ? nil : .shared,
             sleep: sleep,
             activity: activity,
-            failedTurnsSeen: AppStores.current.failedTurnsSeen)
+            failedTurnsSeen: AppStores.current.failedTurnsSeen,
+            callableFonsos: AppStores.current.callableFonsos)
         coordinator.updateComputerDisplayNames(environment.computerDisplayNames)
         computerNameUpdates = Task { [weak coordinator, environment] in
             let changes = Observations { @MainActor in environment.computerDisplayNames }
@@ -370,6 +371,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var agentCallWatch: Task<Void, Never>?
     private var agentCallStart: Task<Void, Never>?
     private var revealCallHome: (() -> Void)?
+    private let callableFonsos: CallableFonsos?
     #if DEBUG
     var observesExternalLinksForTesting: Bool { agentMessageWatch != nil && agentCallWatch != nil }
     var hasExternalLinksForTesting: Bool { agentMessageLink != nil || agentCallLink != nil }
@@ -582,8 +584,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         boardNoticeGap: Duration = .seconds(HomeShellLiveCoordinator.backgroundBoardCheckInterval),
         shownBoardNoticeGap: Duration = BoardDetailViewModel.pollInterval,
         avatarRenderer: AvatarRenderer = .shared,
-        failedTurnsSeen: FailedTurnsSeen? = nil
+        failedTurnsSeen: FailedTurnsSeen? = nil,
+        callableFonsos: CallableFonsos? = nil
     ) {
+        self.callableFonsos = callableFonsos
         boardNoticeChecks = NoticeReadPacer(gap: boardNoticeGap)
         shownBoardNoticeReads = NoticeReadPacer(gap: shownBoardNoticeGap)
         self.filterStore = filterStore
@@ -759,13 +763,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 let chat = self?.chatController(for: agentID) as? AlfonChatViewController
                 chat?.openAgentDetails?()
             }
-            phone.callOffered = { [weak self] agentID in
-                guard let chat = self?.chatCache[agentID] as? AlfonChatViewController else { return false }
-                return chat.usesSay && chat.offersVoiceCall
+            phone.callOffered = { [weak self] in
+                CallAvailability.realIPhone && CallAvailability.productionEnabled && self?.offersCall(with: $0) == true
             }
-            phone.onCall = { [weak self] agentID in
-                (self?.chatController(for: agentID) as? AlfonChatViewController)?.startVoiceCall()
-            }
+            phone.onCall = { [weak self] in self?.call($0) }
         }
         if let pad = controller as? PadShellViewController {
             pad.onSettings = { [weak self] in self?.openMenuDestination(.settings) }
@@ -2998,6 +2999,22 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         agentCallStart = Task { [weak self] in
             await self?.startOpenedAgentCall(agentID)
         }
+    }
+
+    /// Whether the call button stands beside this Fonso's name. Until its computer has answered, the last answer counts.
+    func offersCall(with agentID: String) -> Bool {
+        if let pane = chatCache[agentID] as? EmptyChatPane, pane.content != .chat { return false }
+        let chat = chatCache[agentID] as? AlfonChatViewController
+        if let chat, !chat.takesFromPhone || chat.isReadOnly { return false }
+        return callableFonsos?.offers(agentID, answer: chat?.computerTakesCalls) ?? (chat?.computerTakesCalls == true)
+    }
+
+    /// Calls a Fonso from the button beside its name. The button can stand there before the computer has said that it still takes calls, and
+    /// then the call begins with that answer.
+    func call(_ agentID: String) {
+        _ = chatController(for: agentID)
+        agentCallStart?.cancel()
+        agentCallStart = Task { [weak self] in await self?.startOpenedAgentCall(agentID) }
     }
 
     var startActivityCall: (AlfonChatViewController) -> Void = { $0.startVoiceCall() }

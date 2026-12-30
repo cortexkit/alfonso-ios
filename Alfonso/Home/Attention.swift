@@ -137,7 +137,24 @@ final class AttentionModel {
     @ObservationIgnored var rowPlanCache = AttentionListController.PlanCache()
     @ObservationIgnored var accountDeletion: AccountDeletionCenter?
     var notices: NoticeStore?
-    var unreadNoticeCount = 0
+    /// As the computers count them. While all of them are being marked read, the number goes with the press and not only with the
+    /// computers' next count.
+    var unreadNoticeCount: Int {
+        get { countBeforeReading != nil && notices?.remainingUnread.isEmpty != false ? 0 : countedNotices }
+        set {
+            countedNotices = newValue
+            if newValue != countBeforeReading { countBeforeReading = nil }
+        }
+    }
+    private var countedNotices = 0
+    private var countBeforeReading: Int?
+
+    func readAllNotices() {
+        guard let notices, !notices.isReadingAll else { return }
+        countBeforeReading = countedNotices
+        Task { await notices.readAll() }
+    }
+
     var noticeNames: [String: String] = [:]
     var noticeFaces: [String: UIImage] = [:]
     /// Looks up the notice's agent only on the computer that served the notice.

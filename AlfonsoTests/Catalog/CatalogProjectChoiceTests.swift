@@ -15,7 +15,7 @@ struct CatalogProjectChoiceTests {
         let current = try await reader.projectPack("pj-legacy-memory")
         #expect(current.local == false)
         let choices = CatalogProjectChoices(current: current, domain: "@example/software", kinds: [],
-                                           sameComputerInstalled: .init(answer: try await reader.installed(), freshness: .current))
+                                           installed: try await reader.installed())
         let checked = try explicit(choices)
         #expect(checked.name == "@example/project-memory")
         #expect(checked.version == "1.0.0")
@@ -39,13 +39,13 @@ struct CatalogProjectChoiceTests {
                     row("@cortexkit/MEMORY-SWE", serves: []), row("@cortexkit/memory-swe-extra", serves: []),
                     row("@cortexkit/memory-research", serves: []), row("@cortexkit/memory-swe", serves: [], title: "Installed title")]
         let choices = CatalogProjectChoices(current: try unset(), domain: domain, kinds: kinds,
-                                           sameComputerInstalled: try installed(rows))
+                                           installed: try installed(rows))
         #expect(followsDefault(choices))
         #expect(choices.selectable.map(\.name) == ["@cortexkit/memory-swe"])
         #expect(choices.selectable.map(\.displayTitle) == ["Installed title"])
 
         let unavailable = CatalogProjectChoices(current: try unset(), domain: domain, kinds: kinds,
-                                               sameComputerInstalled: try installed([]))
+                                               installed: try installed([]))
         #expect(followsDefault(unavailable))
         #expect(unavailable.selectable.isEmpty)
     }
@@ -62,7 +62,7 @@ struct CatalogProjectChoiceTests {
         for entries in [[], [exact, exact], [exact, malformed], [malformed],
                         [["domain": "@example/cafe\u{301}", "defaultPack": ["name": name]]]] {
             let choices = CatalogProjectChoices(current: current, domain: domain, kinds: try kinds(entries),
-                                               sameComputerInstalled: snapshot)
+                                               installed: snapshot)
             #expect(choices.selectable.map(\.name) == ["@example/serves"])
         }
 
@@ -74,11 +74,11 @@ struct CatalogProjectChoiceTests {
             var candidate = row(name)
             candidate["memoryProfile"] = profile
             let choices = CatalogProjectChoices(current: current, domain: domain, kinds: entries,
-                                               sameComputerInstalled: try installed([candidate]))
+                                               installed: try installed([candidate]))
             #expect(choices.selectable.isEmpty)
         }
         let noServes = CatalogProjectChoices(current: current, domain: domain, kinds: entries,
-                                            sameComputerInstalled: try installed([row(name), row("@example/me\u{301}mory")]))
+                                            installed: try installed([row(name), row("@example/me\u{301}mory")]))
         #expect(noServes.selectable.map(\.name) == [name])
     }
 
@@ -91,7 +91,7 @@ struct CatalogProjectChoiceTests {
                     row("@example/cafe\u{301}", version: "3", serves: [domain], title: "aaa")]
         for order in [rows, Array(rows.reversed())] {
             let choices = CatalogProjectChoices(current: current, domain: domain, kinds: [],
-                                               sameComputerInstalled: try installed(order))
+                                               installed: try installed(order))
             #expect(choices.selectable.map { Data($0.name.utf8) } == [Data("@example/Z".utf8), Data("@example/cafe\u{301}".utf8)])
             #expect(choices.selectable.map(\.version) == ["1", "3"])
             #expect(choices.selectable.map(\.displayTitle) == ["zzz · @example", "aaa · @example"])
@@ -106,7 +106,7 @@ struct CatalogProjectChoiceTests {
                     row("@example/conflict", serves: [domain]), row("@example/conflict", version: "2"),
                     row("@example/wrong-version"), row("@example/wrong-version", version: "2", pin: false, serves: [domain]),
                     row("@example/wrong-kind", kind: "persona", serves: [domain])]
-        let choices = CatalogProjectChoices(current: try unset(), domain: domain, kinds: [], sameComputerInstalled: try installed(rows))
+        let choices = CatalogProjectChoices(current: try unset(), domain: domain, kinds: [], installed: try installed(rows))
         #expect(choices.selectable.map(\.name) == ["@example/good"])
         #expect(choices.selectable.map(\.version) == ["1"])
         #expect(choices.selectable.map(\.isCertified) == [false])
@@ -123,7 +123,7 @@ struct CatalogProjectChoiceTests {
                     row("@example/alternative", serves: [domain])]
         for hasExact in [false, true] {
             let snapshot = try installed(rows + (hasExact ? [row(name, pin: false, serves: [], title: "Own title", certified: true)] : []))
-            let choices = CatalogProjectChoices(current: current, domain: domain, kinds: [], sameComputerInstalled: snapshot)
+            let choices = CatalogProjectChoices(current: current, domain: domain, kinds: [], installed: snapshot)
             let checked = try explicit(choices)
             #expect(checked.name == name)
             #expect(checked.version == "1")
@@ -133,20 +133,19 @@ struct CatalogProjectChoiceTests {
         }
     }
 
-    @Test func missingDomainOrIncompleteOrStaleInventoryLeavesOnlyTheAssignment() throws {
+    @Test func missingDomainOrIncompleteInventoryLeavesOnlyTheAssignment() throws {
         let domain = "@example/software"
         let current = try pack(["state": "set", "pack": ["name": "@example/assigned", "version": "1"]])
         let good = row("@example/good", serves: [domain])
         let unrelated = row("@example/unrelated", kind: "persona")
         let fresh = try installed([good])
-        let stale = CatalogInstalledSnapshot(answer: fresh.answer, freshness: .stale)
         let partial = try installed([good, ["kind": "persona", "name": "@example/incomplete"]])
         let duplicated = try installed([good, unrelated, unrelated])
         let unidentified = try installed([good, ["version": "2"]])
-        let reads: [(String?, CatalogInstalledSnapshot?)] = [(nil, fresh), (" ", fresh), (domain, nil), (domain, stale),
+        let reads: [(String?, CatalogInstalledAnswer?)] = [(nil, fresh), (" ", fresh), (domain, nil),
                                                               (domain, partial), (domain, duplicated), (domain, unidentified)]
         for (readDomain, snapshot) in reads {
-            let choices = CatalogProjectChoices(current: current, domain: readDomain, kinds: [], sameComputerInstalled: snapshot)
+            let choices = CatalogProjectChoices(current: current, domain: readDomain, kinds: [], installed: snapshot)
             let checked = try explicit(choices)
             #expect(checked.name == "@example/assigned")
             #expect(checked.version == "1")
@@ -160,11 +159,11 @@ struct CatalogProjectChoiceTests {
         let contradictory = try pack(["state": "unset", "pack": ["name": "@example/assigned", "version": "1"]])
         let snapshot = try installed([row("@example/good", serves: [domain])])
         for current in [nil, contradictory, nameOnly] {
-            let choices = CatalogProjectChoices(current: current, domain: domain, kinds: [], sameComputerInstalled: snapshot)
+            let choices = CatalogProjectChoices(current: current, domain: domain, kinds: [], installed: snapshot)
             #expect(!followsDefault(choices))
             #expect(choices.selectable.isEmpty)
         }
-        let named = CatalogProjectChoices(current: nameOnly, domain: domain, kinds: [], sameComputerInstalled: snapshot)
+        let named = CatalogProjectChoices(current: nameOnly, domain: domain, kinds: [], installed: snapshot)
         let checked = try explicit(named)
         #expect(checked.name == "@example/assigned")
         #expect(checked.version == nil)
@@ -194,9 +193,8 @@ struct CatalogProjectChoiceTests {
         try JSONDecoder().decode(CatalogComputerWire.ProjectKinds.self, from: JSONSerialization.data(withJSONObject: ["kinds": rows])).kinds
     }
 
-    private func installed(_ rows: [[String: Any]]) throws -> CatalogInstalledSnapshot {
-        let answer = try CatalogInstalledAnswer.decode(JSONSerialization.data(withJSONObject: ["packages": rows]))
-        return .init(answer: answer, freshness: .current)
+    private func installed(_ rows: [[String: Any]]) throws -> CatalogInstalledAnswer {
+        try CatalogInstalledAnswer.decode(JSONSerialization.data(withJSONObject: ["packages": rows]))
     }
 
     private func row(_ name: String, version: String = "1", pin: Any = true, kind: String = "memory-profile",

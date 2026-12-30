@@ -80,7 +80,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     let permissionsFleet = PermissionsFleetContext()
     private let userProfile: UserProfileStore
     private let catalogAccountID: () -> String
-    private let makeCatalogModel: (String, UserProfileStore) -> CatalogSessionModel
+    private let makeCatalogVisit: (String) -> CatalogVisit
     private var homeAccountID: String?
     private var catalogVisit: CatalogVisit?
     private var catalogTracking: Task<Void, Never>?
@@ -139,7 +139,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         confirmationTaps: PendingLink<ConfirmationTap> = PendingLink(),
         profile: UserProfileStore? = nil,
         catalogAccountID: @escaping () -> String = { RemotePairingScope.accountID(account: FedSettings.load()) },
-        makeCatalogModel: ((String, UserProfileStore) -> CatalogSessionModel)? = nil,
+        makeCatalogVisit: ((String) -> CatalogVisit)? = nil,
         workTranscriptLevelStores: ChatLevelWiring.Stores = .shared,
         defaults: UserDefaults = AppStores.current.settings,
         onAddComputer: @escaping () -> Void,
@@ -152,17 +152,16 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     ) {
         self.environment = environment
         self.catalogAccountID = catalogAccountID
-        self.makeCatalogModel = makeCatalogModel ?? { id, profile in
-            CatalogSessionModel(accountID: id, profileStore: profile, installed: CatalogInstalledStore(waitForPoll: { interval in
-                let idle = await activity.idleSeconds
-                await activity.waitForPoll(max(interval, PollCadence.interval(idleSeconds: idle)))
-            }))
-        }
         detailsTabs = DetailsTabPreferences(defaults: defaults)
         self.workTranscriptLevelStores = workTranscriptLevelStores
-        userProfile = profile ?? UserProfileStore(computers: { [weak environment] in
+        let userProfile = profile ?? UserProfileStore(computers: { [weak environment] in
             environment?.computerClients.map { .init(id: $0.computer.id, client: $0.client) } ?? []
         })
+        self.userProfile = userProfile
+        self.makeCatalogVisit = makeCatalogVisit ?? { [environment] accountID in
+            CatalogVisit(accountID: accountID, driver: environment.catalog,
+                         directory: CatalogDirectoryModel(reader: CatalogDirectoryReader(client: CatalogPublicClient()), profile: userProfile))
+        }
         self.activity = activity
         self.sceneState = sceneState
         self.pushReport = pushReport
@@ -317,7 +316,13 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         }
         sceneState = state
         environment.connections.setForeground(state == .foregroundActive)
-        catalogVisit?.model.setForeground(state == .foregroundActive)
+        if state == .foregroundActive {
+            catalogVisit?.driver.appears()
+            environment.followInstallations()
+        } else if state == .background {
+            // Face ID only makes the app inactive, and the person comes back to the same page.
+            catalogVisit?.driver.leaves()
+        }
         homeHost?.setSceneState(state)
         polls?.updateState(state)
         for case let page as AskRecordScreen in navigation.viewControllers { page.setSceneState(state) }
@@ -341,8 +346,8 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         environment.connections.close()
         tapTask?.cancel()
         tapTask = nil
-        // The environment keeps the Catalog review store bound. A decision
-        // still being confirmed outlives this router and its scene.
+        // The environment keeps the Catalog's driver. An installation that is
+        // still on its way outlives this router and its scene.
         stopCatalogPages()
         stopHome()
         profileComputerIDs.removeAll()
@@ -673,7 +678,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         case let .folderApprovals(route):
             let key = route.computerKey
             let label = { [environment] in environment.computerDisplayNames.label(for: key) ?? String(localized: .Navigation.theComputerFirst) }
-            let binding = environment.catalogReviews.binding(accountID: catalogAccountID(), computerKey: key)
+            let binding = environment.pairingLeases.lease(accountID: catalogAccountID(), computerKey: key)
             let driver = binding.map { _ in environment.folderApprovals }
             controller = FolderApprovalsPage(driver: driver, computerKey: key, computerLabel: label,
                                               sceneState: sceneState, navigator: navigator)
@@ -785,10 +790,13 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                                           keyLists: AppStores.current.removedComputerKeyLists, navigator: navigator)
             return SignInsHome(signIns: list, tab: tab, makeSecrets: environment.canUsePhoneKeys ? { [weak self, environment] onAdd in
                 SecretsScreen(model: environment.secrets, onAddActionChanged: onAdd, flows: environment.flows,
-                              sceneState: self?.sceneState ?? .foregroundActive)
+                              sceneState: self?.sceneState ?? .foregroundActive, onEdit: { [weak self] entry, model in
+                    self?.openKeyEdit(entry, in: model, navigator: navigator)
+                })
             } : nil, close: navigator.close)
         case let .entry(visit, entry):
             return UnifiedSignInsPage(model: visit, entryID: entry, foreground: sceneState == .foregroundActive, navigator: navigator)
+        case let .editKey(route): return KeyEditPage(visit: route.visit, close: navigator.close)
         case .list, .signIn, .cost, .access: break
         }
         guard let key = route.computerKey else { preconditionFailure("A source page needs its computer key") }
@@ -831,8 +839,20 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 openComputer: { navigator.open(.signIns(.list(computerKey: $0.key))) }, close: navigator.close)
         case let .access(_, rowID, grantID, _):
             return SignInAccessPage(model: model, rowID: rowID, grantID: grantID, close: navigator.close)
-        case .overview, .entry: preconditionFailure("Not a source page")
+        case .overview, .entry, .editKey: preconditionFailure("Not a source page")
         }
+    }
+
+    private func openKeyEdit(_ entry: SecretListEntry, in model: SecretsViewModel, navigator: ScreenNavigator) {
+        guard let session = model.session, let home = model.home.home,
+              let current = model.entries.first(where: { $0.id == entry.id && $0.incarnation == entry.incarnation }),
+              let card = model.editCard(for: current), card.offerEdit, !card.dim else { return }
+        let lease = environment.pairingLeases.lease(accountID: catalogAccountID(), computerKey: home.computerKey)
+        if let client = session.keyEditConnection {
+            guard let lease, lease.isLive, lease.client === client else { return }
+        }
+        guard let visit = KeyEditVisit(entry: current, model: model, lease: lease) else { return }
+        navigator.open(.signIns(.editKey(.init(visit: visit))))
     }
 
     /// The permissions of the paired computers. It stays while the pairings do, because a revoke goes on when its page is closed.
@@ -861,16 +881,11 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
 
     func openCatalog() {
         guard catalogVisit == nil, !environment.deletionGate.isDeleted else { return }
-        environment.syncCatalogReviews()
+        environment.syncPairingLeases()
         let accountID = catalogAccountID()
-        let visit = CatalogVisit(accountID: accountID, model: makeCatalogModel(accountID, userProfile))
-        visit.model.useReviewStore(environment.catalogReviews)
+        let visit = makeCatalogVisit(accountID)
         catalogVisit = visit
-        visit.model.setForeground(sceneState == .foregroundActive)
-        let paired = environment.computerClients
-        visit.model.start(computers: paired.map { .init(publicKey: $0.computer.id, client: $0.client) },
-                          computerNames: Dictionary(paired.map { ($0.computer.id, $0.computer.name) },
-                                                    uniquingKeysWith: { first, _ in first }))
+        if sceneState != .background { visit.driver.appears() }
         open(.catalog(.list(visit)))
         followCatalog(visit)
     }
@@ -879,20 +894,20 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                                  navigation: UINavigationController) -> UIViewController {
         switch route {
         case .list(let visit):
-            let list = CatalogListPage(model: visit.model, onBack: navigator.close)
+            let list = CatalogListPage(driver: visit.driver, directory: visit.directory, onBack: navigator.close)
             list.onOpen = { [weak self, weak navigation, weak visit] in self?.openFromCatalog($0, visit: visit, in: navigation, from: $1) }
             visit.list = list
             return list
-        case .category(let visit, let category):
-            let page = CatalogListPage(model: visit.model, category: category, onBack: navigator.close)
+        case .shelf(let visit, let shelf):
+            let page = CatalogListPage(driver: visit.driver, directory: visit.directory, shelf: shelf, onBack: navigator.close)
             page.onOpen = { [weak self, weak navigation, weak visit] in self?.openFromCatalog($0, visit: visit, in: navigation, from: $1) }
             return page
-        case .package(let visit, let id):
-            return CatalogPackagePage(model: visit.model, packageID: id, creature: { [weak self] in
+        case .package(let visit, let key):
+            return CatalogPackagePage(driver: visit.driver, key: key, creature: { [weak self] in
                 self?.sharedBudgetNames().agents[$0]?.creature
             }, onBack: navigator.close)
         case .directory(let visit, let index):
-            return CatalogDirectoryPage(model: visit.model, index: index, onBack: navigator.close)
+            return CatalogDirectoryPage(directory: visit.directory, index: index, onBack: navigator.close)
         }
     }
 
@@ -900,9 +915,9 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                                  from page: UIViewController) {
         guard let navigation, let visit, visit === catalogVisit, navigation.topViewController === page else { return }
         switch target {
-        case .category(let category): open(.catalog(.category(visit, category)), in: navigation)
-        case .selection(.package(let id)): open(.catalog(.package(visit, id)), in: navigation)
-        case .selection(.directory(let index)): open(.catalog(.directory(visit, index)), in: navigation)
+        case .shelf(let shelf): open(.catalog(.shelf(visit, shelf)), in: navigation)
+        case .package(let key): open(.catalog(.package(visit, key)), in: navigation)
+        case .directory(let index): open(.catalog(.directory(visit, index)), in: navigation)
         }
     }
 
@@ -910,19 +925,15 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         catalogTracking?.cancel()
         catalogTracking = Task { [weak self, weak visit] in
             let changes = Observations { @MainActor [weak self, weak visit] in
-                let selection = visit?.model.selection
-                let entryIndex: Int?
-                if case .directory(let index) = selection, visit?.model.directoryEntry(index) != nil {
-                    entryIndex = index
-                } else { entryIndex = nil }
                 let names = self?.sharedBudgetNames()
-                return (self?.environment.computerClients ?? [], names?.agents.mapValues(\.name) ?? [:],
-                        names?.staffedProjects.mapValues(\.name) ?? [:], entryIndex)
+                return (self?.environment.computerClients.count ?? 0, names?.agents.mapValues(\.name) ?? [:],
+                        names?.staffedProjects.mapValues(\.name) ?? [:], visit?.directory.state, visit?.driver.hasStopped)
             }
-            for await (paired, agents, projects, entryIndex) in changes {
+            for await (_, fonsos, projects, _, _) in changes {
                 guard !Task.isCancelled, let self, let visit, visit === catalogVisit else { break }
-                environment.syncCatalogReviews()
-                if visit.accountID != catalogAccountID() {
+                environment.syncPairingLeases()
+                // After leaving and joining the same account again its id is the same, but its Catalog's driver is another one.
+                if visit.accountID != catalogAccountID() || visit.driver.hasStopped {
                     endCatalogVisit()
                     await waitForTransition(in: navigation)
                     if let list = visit.list, let i = navigation.viewControllers.firstIndex(of: list), i > 0 {
@@ -930,34 +941,25 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     }
                     break
                 }
-                visit.model.update(computers: paired.map { .init(publicKey: $0.computer.id, client: $0.client) },
-                                   computerNames: Dictionary(paired.map { ($0.computer.id, $0.computer.name) },
-                                                             uniquingKeysWith: { first, _ in first }), fleet: [])
-                visit.model.updateFleetNames(agents: agents, projects: projects)
-                if navigation.viewControllers.contains(where: { isWithdrawnDirectory($0, visit: visit, entryIndex: entryIndex) }) {
+                visit.driver.know(.init(fonsos: fonsos, projects: projects))
+                if navigation.viewControllers.contains(where: { isWithdrawnDirectory($0, visit: visit) }) {
                     await waitForTransition(in: navigation)
                     guard !Task.isCancelled, visit === catalogVisit else { break }
-                    let stack = navigation.viewControllers.filter { controller in
-                        guard case let .catalog(.directory(owner, index))? = pushedRoutes.object(forKey: controller)?.route,
-                              owner === visit else { return true }
-                        return visit.model.selection == .directory(index) && visit.model.directoryEntry(index) != nil
-                    }
-                    navigation.setViewControllers(stack, animated: false)
+                    navigation.setViewControllers(navigation.viewControllers.filter { !isWithdrawnDirectory($0, visit: visit) }, animated: false)
                 }
             }
         }
     }
 
-    private func isWithdrawnDirectory(_ controller: UIViewController, visit: CatalogVisit, entryIndex: Int?) -> Bool {
-        guard case let .catalog(.directory(owner, index))? = pushedRoutes.object(forKey: controller)?.route,
-              owner === visit else { return false }
-        return index != entryIndex
+    private func isWithdrawnDirectory(_ controller: UIViewController, visit: CatalogVisit) -> Bool {
+        guard case let .catalog(.directory(owner, index))? = pushedRoutes.object(forKey: controller)?.route, owner === visit else { return false }
+        return visit.directory.entry(index) == nil
     }
 
     private func endCatalogVisit() {
         catalogTracking?.cancel()
         catalogTracking = nil
-        catalogVisit?.model.stop()
+        catalogVisit?.driver.leaves()
         catalogVisit = nil
     }
 
@@ -988,12 +990,12 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             // The Catalog binding is revoked synchronously before an account or
             // client changes, so a write still waiting to be sent sees it at once.
             guard let self, !accountID.isEmpty, catalogAccountID() == accountID,
-                  let binding = environment.catalogReviews.binding(accountID: accountID, computerKey: computer.publicKey),
+                  let binding = environment.pairingLeases.lease(accountID: accountID, computerKey: computer.publicKey),
                   binding.client === computer.client, binding.isLive else { return nil }
             return { binding.isLive }
         }, folderDriver: { [weak self] computer in
             guard let self, !accountID.isEmpty, catalogAccountID() == accountID,
-                  let binding = environment.catalogReviews.binding(accountID: accountID, computerKey: computer.publicKey),
+                  let binding = environment.pairingLeases.lease(accountID: accountID, computerKey: computer.publicKey),
                   binding.client === computer.client, binding.isLive else { return nil }
             return environment.folderApprovals
         }, markFolderPath: { [environment] in environment.folderApprovals.path($0) })

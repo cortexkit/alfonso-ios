@@ -18,8 +18,7 @@ struct CatalogProjectChoices: Sendable {
 
     /// The caller supplies reads bound to this project's current computer and client.
     init(current: ConfigurationWire.ProjectPack?, domain: String?, kinds: [CatalogComputerWire.ProjectKinds.Kind],
-         sameComputerInstalled: CatalogInstalledSnapshot?) {
-        let answer = sameComputerInstalled?.freshness == .current ? sameComputerInstalled?.answer : nil
+         installed answer: CatalogInstalledAnswer?) {
         let followsDefault = current?.state == "unset" && current?.pack == nil
         let explicit = current?.state == "unset" ? nil : Self.explicit(current?.pack, in: answer)
         if followsDefault { checked = .followsDefault }

@@ -124,14 +124,16 @@ private extension ConnectionsPaperPage {
         guard model.isCurrentVisit(presentation) else { return [layout.note(ConnectionPageCopy.missing)] }
 
         let message: String
+        var causes: Trouble.Causes?
         switch model.detailState {
         case .loading: return [layout.spinner()]
         case .unpaired: return [layout.note(unpairedMessage)]
         case .missing, .ready: return [layout.note(ConnectionPageCopy.missing)]
         case .offline: message = ConnectionPageCopy.overviewOffline(computer)
-        case .unreadable, .unavailable: message = ConnectionPageCopy.overviewUnreadable(computer)
+        case .unreadable, .unavailable:
+            (message, causes) = (ConnectionPageCopy.overviewUnreadable(computer), model.overviews[presentation.key.computerID]?.causes)
         }
-        return [layout.note(message), layout.link(String(localized: .Connections.tryAgain), id: retryID) { [weak self] in
+        return [layout.note(ConnectionPageCopy.unread(causes, computer, message)), layout.link(String(localized: .Connections.tryAgain), id: retryID) { [weak self] in
             guard let self, self.model.isCurrentVisit(presentation), self.model.presentation == nil else { return }
             self.model.refresh()
         }.inset(top: 8)]

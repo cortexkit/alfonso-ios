@@ -20,7 +20,8 @@ class WordsTests(unittest.TestCase):
         scratch.mkdir(parents=True, exist_ok=True)
         workspace = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(workspace.cleanup)
-        self.root = Path(workspace.name)
+        # `target` can be a link to another disk, and the script resolves the paths that it compares.
+        self.root = Path(workspace.name).resolve()
         override = patch.object(words, "ROOT", self.root)
         override.start()
         self.addCleanup(override.stop)

@@ -93,6 +93,10 @@ struct AgentFleetPause: Codable, Equatable, Sendable {
 
     private enum CodingKeys: String, CodingKey { case reason, nextMs = "next_ms" }
 
+    /// The next try, for a reason whose time means that. Nobody knows what the time of a newer reason stands for. The shared rule is
+    /// `transcript::FonsoPaused` in alfonso-rules.
+    var nextTryMs: Int64? { ["account_limit", "spend_limit"].contains(reason) ? nextMs : nil }
+
     /// Only that it's paused counts. A member that can't be read is left out.
     init(from decoder: any Decoder) throws {
         let values = try decoder.container(keyedBy: CodingKeys.self)

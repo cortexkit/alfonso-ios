@@ -182,6 +182,21 @@ struct ChatWorkRowsTests {
         return try #require(ChatArrival.arrived(item, id: "notice", addressee: "Head"))
     }
 
+    /// The excerpt of new mail goes on with a line for the Fonso.
+    @Test func newMailSaysHowManyCameAndToWhichAddress() throws {
+        func row(_ count: Any, _ address: Any) throws -> ChatArrival {
+            try arrived("notice", ["family": "mail_notice", "title": "New mail", "about": ["kind": "mail", "count": count, "address": address,
+                                                                                          "reference": "ref-1"]], "3 new mails to a@b.example. List them with await tools")
+        }
+        #expect(try row(1, "billing@example.com").text == "1 new mail to \u{2066}billing@example.com\u{2069}")
+        #expect(try row(3, "billing@example.com").text == "3 new mails to \u{2066}billing@example.com\u{2069}")
+        for (count, address) in [(0, "a@b.example"), (10_000, "a@b.example"), ("2", "a@b.example"), (1, ""), (1, "a b"), (1, "a\u{202e}b"),
+                                 (1, String(repeating: "a", count: 101))] as [(Any, String)] {
+            let row = try row(count, address)
+            #expect(row.text == "New mail" && row.from == .mark(.mail) && row.subject == nil && row.opens == nil, "\(count) \(address)")
+        }
+    }
+
     @Test(arguments: [true, false])
     func aSavedRoomSubjectSurvivesFreshRoomNames(short: Bool) throws {
         let row = try arrived("room_post", ["room": "rm_1", "first_seq": 8, "last_seq": 8,

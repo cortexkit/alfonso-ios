@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// The Secrets page: the one computer that keeps this account's agent secrets,
 /// and the secrets it holds with their grants, revoking a grant and deleting a
@@ -93,6 +94,21 @@ final class SecretsViewModel {
     private(set) var listsRead = 0
     /// Runs after each list that was read.
     @ObservationIgnored var onListRead: (() -> Void)?
+    typealias EditReadEnd = @MainActor (KeyEditListReading) -> Void
+    @ObservationIgnored var editReadListeners: [UUID: (SecretVaultSession) -> EditReadEnd?] = [:]
+    private var listedEditCards: [String: KeyEditRules.Card] = [:]
+    private var listedEditChanges: KeyEditRules.Changes = .unsupported
+
+    func editCard(for entry: SecretListEntry) -> KeyEditRules.Card? {
+        guard session === listOwner else { return nil }
+        return listedEditCards[entry.id]
+    }
+
+    func editChanges(on owner: SecretVaultSession, computerKey: String) -> KeyEditRules.Changes {
+        if let block = home.keyEditHomeBlocks[computerKey] { return block }
+        if let home = home.home, home.computerKey != computerKey { return .elsewhere }
+        return session === owner && listOwner === owner && home.home != nil ? listedEditChanges : .readOnly
+    }
     /// The secrets that are kept on one computer, on this one or another.
     @ObservationIgnored private(set) lazy var oneComputer = SecretsOnOneComputer(page: self, kept: kept)
     @ObservationIgnored private let kept: KeptOnOneComputer
@@ -219,36 +235,52 @@ final class SecretsViewModel {
         return task
     }
 
-    private func performLoad() async {
+    /// Asks this list's vault once, never a new vault that took over while the edit was open.
+    func readForKeyEdit(on owner: SecretVaultSession) async -> KeyEditListReading {
+        var result = KeyEditListReading.unavailable
+        let task = enqueue { model in
+            guard model.session === owner else { return }
+            result = await model.performLoad()
+        }
+        await task.value
+        return result
+    }
+
+    @discardableResult
+    private func performLoad() async -> KeyEditListReading {
         // A read never clears the notice a change just left: a lost revoke or
         // delete settles by reading again, and the person is still told what
         // happened to the change they asked for.
         guard let found = home.home, let session = home.session else {
             phase = .failed(TroubleNote(SecretHome.noHomeLine))
-            return
+            return .unavailable
         }
+        var reading = KeyEditListReading.unavailable
+        let editEnds = editReadListeners.values.compactMap { $0(session) }
+        defer { for end in editEnds { end(reading) } }
         if listOwner !== session { resetList(for: session) }
         let readiness = await session.prepare()
         // A late answer can revoke the resolved home while registration waits.
         // Never follow that registration with a list read from the discarded session.
-        guard home.session === session, home.home == found else { return }
+        guard home.session === session, home.home == found else { return .unavailable }
         switch readiness {
         case .ready:
             break
         case .keyConflict:
             phase = .cannot(Self.conflictLine(computer: computerLabel))
-            return
+            return .unavailable
         case let .cannotHoldKeys(state):
             phase = .cannot(state.sentence)
-            return
+            return .unavailable
         case let .notRegistered(failure):
             failRead(failure)
-            return
+            return .unavailable
         }
         do {
             let inventory = try await session.inventory()
             let deletesElsewhere = inventory.programsElsewhere.isEmpty ? false : await session.deletesPasswordsElsewhere()
-            guard home.session === session, home.home == found else { return }
+            let offersEdit = inventory.secrets.contains { !$0.isForAProgram } ? await session.keyEditChanges() : .unsupported
+            guard home.session === session, home.home == found else { return .unavailable }
             phase = .loaded(inventory.secrets.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending })
             listedKeys = inventory.sshKeys
             unreadableKeys = inventory.unreadableSSHKeyCount
@@ -256,21 +288,31 @@ final class SecretsViewModel {
             listedPrograms = inventory.programsElsewhere
             listDeletesElsewhere = deletesElsewhere
             listTakesRulePorts = inventory.takesRulePorts
+            listedEditChanges = offersEdit
+            listedEditCards = [:]
+            let languages = Bundle.main.preferredLocalizations
+            for entry in inventory.secrets where !entry.isForAProgram {
+                guard let row = entry.vaultRow else { continue }
+                listedEditCards[entry.id] = try? KeyEditRules.card(row: row, memberID: found.memberID,
+                    computer: found.computerName, changes: offersEdit, languages: languages)
+            }
             revokedElsewhere.formIntersection(copies.filter { $0.state != .removed }.map(\.grantID))
             // Until the vault has caught up, its list says nothing about them.
             if inventory.fleet?.catchUpComplete == true { revokedReports.formIntersection(listedReports.map(\.id)) }
             isShowingStale = false
             listsRead += 1
+            reading = .listed(inventory.secrets, rulePorts: inventory.takesRulePorts)
             onListRead?()
         } catch {
-            guard home.session === session, home.home == found else { return }
+            guard home.session === session, home.home == found else { return .unavailable }
             if case let .refused(refusal) = error, refusal.known == .phoneKeyConflict {
                 phase = .cannot(Self.conflictLine(computer: computerLabel))
-                return
+                return .unavailable
             }
-            if await handleWrongVault(error) { return }
+            if await handleWrongVault(error) { return .unavailable }
             failRead(error)
         }
+        return reading
     }
 
     private func resetList(for session: SecretVaultSession?) {
@@ -281,6 +323,8 @@ final class SecretsViewModel {
         listedPrograms = []
         listDeletesElsewhere = false
         listTakesRulePorts = false
+        listedEditCards = [:]
+        listedEditChanges = .unsupported
         revokedElsewhere = []
         revokedReports = []
         isShowingStale = false

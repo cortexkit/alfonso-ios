@@ -1,6 +1,0 @@
-{
-  "error": {
-    "code": "not_permitted",
-    "message": "agent:agent_phone_owner may not call flow.details"
-  }
-}

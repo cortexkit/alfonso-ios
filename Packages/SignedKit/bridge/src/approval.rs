@@ -16,6 +16,7 @@ use crate::{Reply, input, say::Say};
 mod glance;
 mod ids;
 mod read;
+pub(crate) use read::{read_place, read_sign_end, read_signing_here};
 mod say;
 mod words;
 

@@ -8,6 +8,8 @@ extension CatalogRules {
         public let open: [Watch]
         public let close: [UInt64]
         public let forget: [UInt64]
+        public let sign: PermissionRules.ToSign?
+        public let signing: UInt64?
         public let store: [Store]
         public let records: [Record]
         public let unseal: [String]
@@ -68,13 +70,14 @@ extension CatalogRules {
     }
 
     public enum Change: Decodable, Equatable, ApprovalPayload {
-        case list, package, sheet, text, project, other(String)
+        case list, package, sheet, review, text, project, other(String)
 
         public init(from decoder: any Decoder) throws {
             self = switch try decoder.singleValueContainer().decode(String.self) {
             case "list": .list
             case "package": .package
             case "sheet": .sheet
+            case "review": .review
             case "text": .text
             case "project": .project
             case let word: .other(word)
@@ -100,6 +103,7 @@ extension CatalogRules {
 
     public enum Operation: Decodable, Equatable, ApprovalPayload {
         case installed, installedWatch, autoUpdatesSet, reviewPrepare, reviewGet, reviewStatus, reviewApplyChecked
+        case reviewPickedGrants, reviewSource, reviewCompare
         case other(String)
 
         public var wireName: String {
@@ -111,6 +115,9 @@ extension CatalogRules {
             case .reviewGet: "catalog.review_get"
             case .reviewStatus: "catalog.review_status"
             case .reviewApplyChecked: "catalog.review_apply_checked"
+            case .reviewPickedGrants: "catalog.review_picked_grants"
+            case .reviewSource: "catalog.review_source"
+            case .reviewCompare: "catalog.review_compare"
             case .other(let word): word
             }
         }
@@ -124,6 +131,9 @@ extension CatalogRules {
             case "catalog.review_get": .reviewGet
             case "catalog.review_status": .reviewStatus
             case "catalog.review_apply_checked": .reviewApplyChecked
+            case "catalog.review_picked_grants": .reviewPickedGrants
+            case "catalog.review_source": .reviewSource
+            case "catalog.review_compare": .reviewCompare
             case let word: .other(word)
             }
         }

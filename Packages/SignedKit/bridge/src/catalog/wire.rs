@@ -51,6 +51,17 @@ pub(super) struct Start {
 pub(super) struct App {
     languages: Vec<String>,
     device: Device,
+    #[serde(default)]
+    check: Check,
+}
+
+#[derive(Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+enum Check {
+    FaceId,
+    TouchId,
+    #[default]
+    ScreenLock,
 }
 
 #[derive(Default, Deserialize)]
@@ -69,8 +80,11 @@ impl App {
                 Device::Iphone => package_words::Device::IPhone,
                 Device::Ipad => package_words::Device::IPad,
             },
-            // Catalog words use the device, but do not describe an identity check.
-            check: package_words::CheckBy::ScreenLock,
+            check: match self.check {
+                Check::FaceId => package_words::CheckBy::FaceId,
+                Check::TouchId => package_words::CheckBy::TouchId,
+                Check::ScreenLock => package_words::CheckBy::ScreenLock,
+            },
             computer: &|_| None,
             fonso: &|_| None,
             project: &|_| None,
@@ -85,7 +99,13 @@ impl App {
 #[serde(deny_unknown_fields, rename_all = "snake_case")]
 pub(super) enum Question {
     List { now: Now },
+    Shelf { code: String, now: Now },
+    Rows { numbers: Vec<u64> },
     Package { key: Key, now: Now },
+    UnderWay { key: Key },
+    Sheet { now: Now },
+    Review { now: Now },
+    Needs { now: Now },
     Text { id: u64, offset: usize },
 }
 
@@ -217,6 +237,51 @@ pub(super) enum Event {
         command: Command,
     },
     CloseSheet {},
+    Yes {
+        version: u64,
+        choices: u64,
+        review: String,
+        digest: String,
+        key: String,
+    },
+    Choose {
+        version: u64,
+        list: String,
+        choice: String,
+        on: bool,
+    },
+    TickAccess {
+        version: u64,
+        package: String,
+        on: bool,
+    },
+    RowsWereRead {
+        id: u64,
+    },
+    ReadTicksAgain {},
+    CheckAgain {},
+    OpenSource {
+        version: u64,
+        package: String,
+    },
+    OpenFiles {
+        version: u64,
+        package: String,
+    },
+    ReadAgain {},
+    CloseText {},
+    Signing {
+        computer: String,
+        #[serde(deserialize_with = "crate::approval::read_place")]
+        place: install::phone_signed::Place,
+        #[serde(deserialize_with = "crate::approval::read_signing_here")]
+        signing: install::SigningHere,
+    },
+    Signed {
+        id: u64,
+        #[serde(deserialize_with = "crate::approval::read_sign_end")]
+        end: install::SignEnd,
+    },
     Found {
         key: String,
         bytes: Option<Bytes>,
@@ -252,6 +317,25 @@ impl From<Key> for catalog::PackageId {
 pub(super) enum Command {
     Button {},
     Approval { computer: String },
+    UnderWay { computer: String, change: Change },
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Deserialize, serde::Serialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum Change {
+    Add,
+    Update,
+    ApproveHere,
+}
+
+impl From<&install::What> for Change {
+    fn from(what: &install::What) -> Self {
+        match what {
+            install::What::Add => Self::Add,
+            install::What::Update { from: _ } => Self::Update,
+            install::What::ApproveHere => Self::ApproveHere,
+        }
+    }
 }
 
 #[derive(Deserialize)]

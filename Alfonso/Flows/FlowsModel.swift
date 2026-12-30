@@ -26,9 +26,9 @@ final class FlowsModel {
         let id: String
         let name: String
         let client: any ManagementClient
-        let keyBinding: CatalogReviewStore.Binding?
+        let keyBinding: PairedLease?
 
-        init(id: String, name: String, client: any ManagementClient, keyBinding: CatalogReviewStore.Binding? = nil) {
+        init(id: String, name: String, client: any ManagementClient, keyBinding: PairedLease? = nil) {
             self.id = id
             self.name = name
             self.client = client

@@ -27,6 +27,8 @@ final class NoticeStore {
     private(set) var hasMore = false
     private var muted: [String: [NoticeMute]] = [:]
     private var openedUnread = Set<NoticeKey>()
+    /// What "Mark all read" covers, until each computer has answered and its list has been read again.
+    private var readingAll = Set<NoticeKey>()
     @ObservationIgnored private var revisions: [String: Int] = [:]
     private enum ReadOutcome {
         /// `cursor` names the page that was read, nil for the newest one, and
@@ -90,6 +92,9 @@ final class NoticeStore {
     }
 
     var unread: [LocatedNotice] { notices.filter { $0.notice.isUnread } }
+    var isReadingAll: Bool { !readingAll.isEmpty }
+    /// The unread notices without those that are being marked read all at once.
+    var remainingUnread: [LocatedNotice] { unread.filter { !readingAll.contains($0.id) } }
     var mutes: [LocatedNoticeMute] {
         computers.flatMap { computer in (muted[computer.id] ?? []).map { LocatedNoticeMute(computer: computer.id, mute: $0) } }
     }
@@ -108,11 +113,13 @@ final class NoticeStore {
         return scope
     }
 
-    func showsUnread(_ key: NoticeKey) -> Bool { notice(key)?.notice.isUnread == true && !openedUnread.contains(key) }
+    func showsUnread(_ key: NoticeKey) -> Bool {
+        notice(key)?.notice.isUnread == true && !openedUnread.contains(key) && !readingAll.contains(key)
+    }
     /// The local mark-read overlay hides dots while the request is in flight;
     /// server unread totals and the All tab's membership still use `unread`.
     var visibleUnreadKeys: Set<NoticeKey> {
-        Set(notices.lazy.filter { $0.notice.isUnread }.map(\.id)).subtracting(openedUnread)
+        Set(notices.lazy.filter { $0.notice.isUnread }.map(\.id)).subtracting(openedUnread).subtracting(readingAll)
     }
 
     func refresh() async {
@@ -291,6 +298,58 @@ final class NoticeStore {
         if openedUnread.contains(key) { openedUnread.remove(key) }
     }
 
+    /// Marks everything read that the computers have served until now. A notice that comes or changes after that stays unread, and what
+    /// a computer refuses is unread again.
+    func readAll() async {
+        guard readingAll.isEmpty else { return }
+        readingAll = Set(unread.map(\.id))
+        sentence = nil
+        await withTaskGroup(of: Void.self) { group in
+            for index in computers.indices where readingAll.contains(where: { $0.computer == computers[index].id }) {
+                group.addTask { await self.readAll(on: index) }
+            }
+        }
+    }
+
+    private func readAll(on index: Int) async {
+        let id = computers[index].id, client = computers[index].client
+        defer { readingAll = readingAll.filter { $0.computer != id } }
+        guard let newest = pages[id]?.map(\.updatedAt).max() else { return }
+        func send(_ request: NoticeRequest) async throws -> Data {
+            try await client.callTrackedRetryingStoreBusy(method: request.operation.rawValue, params: request.params).body
+        }
+        func isGone(_ error: any Error) -> Bool {
+            ((error as? ManagementTrackedCallError)?.underlying ?? error).managementCode == "notice.not_found"
+        }
+        do {
+            do {
+                struct Done: Decodable { let throughMs: Int64 }
+                let reply = try await send(.readAll(throughMs: newest))
+                guard try JSONDecoder().decode(Done.self, from: reply).throughMs == newest else { throw NoticeReplyError() }
+            } catch where isGone(error) {
+                // Versions before 0.1.15 of Agent Coordination read one notice at a time, and find none in a request that names a moment.
+                for row in (pages[id] ?? []) where row.isUnread {
+                    do { _ = try await send(.read(row.id)) } catch where isGone(error) { continue }
+                }
+            }
+            func mark(_ row: UserNotice) -> UserNotice {
+                guard row.isUnread, row.updatedAt <= newest else { return row }
+                var row = row
+                row.state = "read"
+                return row
+            }
+            heads[id] = heads[id]?.map(mark)
+            if var archive = archives[id] {
+                archive.rows = archive.rows.map(mark)
+                archives[id] = archive
+            }
+            publish(id)
+        } catch {
+            sentence = String(localized: .Notices.noticeChangeUnconfirmed)
+        }
+        await read(index, append: false)
+    }
+
     /// Checking an old row is work for the open action, not every foreground poll.
     private func revalidateArchivedNotice(_ key: NoticeKey) async {
         guard heads[key.computer]?.contains(where: { $0.id == key.noticeID }) != true,
@@ -348,7 +407,7 @@ final class NoticeStore {
             case .unmute:
                 struct Unmuted: Decodable { let muteId: Int64 }
                 _ = try JSONDecoder().decode(Unmuted.self, from: reply.body)
-            case .list, .watch: break
+            case .list, .watch, .readAll: break
             }
         } catch {
             let error = (error as? ManagementTrackedCallError)?.underlying ?? error

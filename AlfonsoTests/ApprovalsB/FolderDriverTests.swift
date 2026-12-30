@@ -97,7 +97,7 @@ import Testing
     @Test func aRevokedPairingVetoesAnApprovalThatHasNotBeenWritten() async throws {
         let client = Peer(try Peer.list(projects: [Peer.project()]))
         let driver = FolderDriver(languages: ["en"])
-        let lifetime = CatalogReviewLifetime()
+        let lifetime = RevocableLease()
         driver.know([.init(key: Peer.key, name: "Orchard", client: client, isLive: { lifetime.isLive })])
         let visit = driver.open(on: Peer.key)
         let sheet = try await ready(driver, visit)

@@ -9,13 +9,13 @@ import Testing
 struct FlowVectorTests {
     @Test func theFlowSamplesMatchTheirPinnedDigests() throws {
         let sums = try FlowSamples.data("SHA256SUMS")
-        #expect(FlowSamples.sha256(sums) == "31f231c9d084d3d84d209ac92aafd5b53354eb71a415f8929e4d965f92c52b6d",
-                "flows-phone-v1.11's SHA256SUMS changed")
+        #expect(FlowSamples.sha256(sums) == "326700e83b6d61178d24b5f6059bf942361e21dd1fce0def54fbf104c9773392",
+                "the automations' SHA256SUMS changed")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
-        #expect(lines.count == 46, "SHA256SUMS no longer lists the forty-six samples")
+        #expect(lines.count == 60, "SHA256SUMS no longer lists the sixty samples")
         // The producer README accompanies the vectors but is not listed in SHA256SUMS.
         #expect(FlowSamples.sha256(try FlowSamples.data("README.md"))
-                == "723e0d565998a051e6efe5d3a6f3b1b133cc724317c8632398d20dc27f13ee07")
+                == "f876fc9a6b85c079b80764aca496d9ee4e44a888c19693f31bce348800d74499")
         var listed: Set<String> = ["SHA256SUMS", "README.md"]
         for line in lines {
             let parts = line.split(separator: " ")
@@ -45,7 +45,7 @@ struct FlowVectorTests {
         // watchSampleReadBodiesDecodeChangingDisplayMetadata checks both bodies in the watch recording.
         let lists = files.filter { $0.hasPrefix("overview") && $0 != "overview-watch.json" }
         let pages = files.filter { $0.hasPrefix("details") }
-        #expect(lists.count == 16 && pages.count == 13)
+        #expect(lists.count == 16 && pages.count == 15)
         for file in lists {
             let body = try FlowSamples.served(file, method: .flowOverview)
             let expected = try #require((JSONSerialization.jsonObject(with: body) as? [String: Any])?["flows"] as? [[String: Any]])
@@ -263,7 +263,7 @@ struct FlowVectorTests {
         let catalog = try decoder.decode(FlowTemplates.self, from: FlowSamples.served("templates.json", method: .flowTemplates))
         #expect(catalog.templates.first?.madeBy.personas == ["docs"])
         #expect(catalog.templates.first?.madeBy.personaTitles == nil)
-        let template = try #require(catalog.templates.last)
+        let template = try #require(catalog.templates.first { $0.name == "phone-template" })
         #expect(template.name == "phone-template" && template.icon == "bell" && template.copies == 2)
         #expect(template.madeBy.agents == true && template.version == 2)
         #expect(template.params.map(\.title) == ["Tone", "Limit", "When"])
@@ -471,9 +471,22 @@ struct FlowVectorTests {
             ("refusal-uninstall-operator-carrier-required.json", .flowUninstall, "operator_carrier_required",
              "The computer couldn't confirm this request came from your paired phone, so it refused it."),
         ]
+        // Pause and Resume say the same codes in sentences of their own.
+        let switches: [(String, FedOperation, String, String)] = [
+            ("refusal-pause-operator-carrier-required.json", .flowDisable, "operator_carrier_required",
+             "The computer couldn't confirm this request came from your paired phone, so it refused it."),
+            ("refusal-resume-operator-carrier-required.json", .flowEnable, "operator_carrier_required",
+             "The computer couldn't confirm this request came from your paired phone, so it refused it."),
+            ("refusal-resume-agent-retired.json", .flowEnable, "agent_retired", "Its Fonso has retired, so it can't run again."),
+            ("refusal-resume-persona-off.json", .flowEnable, "persona_off", "It's switched off for all Fonsos with this persona. Switch it on there first."),
+        ]
         let refusalFiles = try FileManager.default.contentsOfDirectory(atPath: FlowSamples.folder.path)
             .filter { $0.hasPrefix("refusal-") }
-        #expect(Set(refusalFiles) == Set(sentences.map(\.0)), "a refusal sample has no sentence here")
+        #expect(Set(refusalFiles) == Set((sentences + switches).map(\.0)), "a refusal sample has no sentence here")
+        for (name, method, code, sentence) in switches {
+            #expect(try FlowSamples.refusal(name, method: method).managementCode == code, "\(name) lost its code")
+            #expect(FlowRefusal.switchSentence(for: code) == sentence, "\(name)")
+        }
         for (name, method, code, sentence) in sentences {
             let error = try FlowSamples.refusal(name, method: method)
             #expect(error.managementCode == code, "\(name) lost its code")

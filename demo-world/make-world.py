@@ -837,8 +837,8 @@ def notice(entries, **more):
     return {"log": "demo", "asOf": 0, "after": 0, "atMs": "@now", "view": "full", "entries": entries, **more}
 
 
-EVERY_KIND = {entry["id"]: entry for entry in sample("chat-list-draft-6/every-kind.json", "entries")}
-WITH_WORDS = {entry["id"]: entry for entry in sample("chat-list-draft-6/plain-text.json", "entries")}
+EVERY_KIND = {entry["id"]: entry for entry in sample("chat-list-draft-11/every-kind.json", "entries")}
+WITH_WORDS = {entry["id"]: entry for entry in sample("chat-list-draft-11/plain-text.json", "entries")}
 
 
 def entry(like, id, at, place="@id", **more):
@@ -920,7 +920,7 @@ def says(key, name, text, id="@id", turn_name=None):
 
 def chat_state(key, works, running=None):
     """The chat's own state. It changes, so it can't stand in the list."""
-    content = sample("chat-list-draft-6/chat-states.json", "working" if works else "done")
+    content = sample("chat-list-draft-11/chat-states.json", "working" if works else "done")
     content.pop("running", None)
     content.pop("messageTool")
     content.pop("attachments")
@@ -1168,7 +1168,7 @@ def the_approval():
         f"consent.get {CARD}": states("approval/card", [MAPLE], lambda state: {"result": card(state)}),
     }, opens={CARD_WATCH: [write("approval/changed.json", sample("consent-watch-pending-v1/live-01-reread.json"))]})
     for decided, choice in (("sent", "approve"), ("kept", "deny")):
-        reply = sample("gmail-send-card-served-v1/phone-answer.json", "reply")
+        reply = sample("gmail-send-card-served-v2/phone-answer.json", "reply")
         reply["result"].update(alreadyAnswered=False, elicitation=card(decided), ok=True)
         change(f"consent.answer {CARD}", write(f"approval/{decided}.json", reply), nth=1, when={"choiceId": choice},
                makes=[f"maple {decided}"], tells=[CARD_WATCH, FLEET_WATCH, BOARD_WATCH],
@@ -1374,8 +1374,17 @@ def the_menu():
             return {"result": {"modules": [{**grants, "grants": []}], "version": digest("permissions", 2)}}
         return {"result": {"modules": [grants], "version": digest("permissions", 1)}}
 
+    # The computer itself, and the phone that looks at it.
+    studio = hashlib.sha256(bytes.fromhex(KEY)).hexdigest()[:32]
+    devices = {
+        "computer": {"fingerprint": studio}, "phone": "@phone", "main": {"fingerprint": studio, "name": COMPUTER_NAME},
+        "devices": [{"class": "phone", "fingerprint": "@phone", "name": "Pocket phone",
+                     "pairing_id": "00000000-0000-4000-8000-000000000022:0", "connected": True, "can": {"unpair": "self"}}],
+        "missing_links": [], "served_at_ms": "@now"}
+
     begin(answers={
         "callosum.own_proof_read": write("menu/proof.json", proof),
+        "callosum.computer_page_read": write("menu/computer-devices.json", devices),
         "callosum.own_declared_operations_read": write("menu/phone.json", may),
         "flow.overview": write("menu/automations.json", {"result": overview}),
         "flow.details": write("menu/automation.json", {"result": page}),

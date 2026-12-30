@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 /// The list uses only the resolved vault session. Until the home is known,
@@ -10,6 +11,7 @@ final class SecretsScreen: MenuScrollPage {
     private let flows: FlowsModel?
     private let directory: AgentCreatureDirectory
     private let onAddActionChanged: ((() -> Void)?) -> Void
+    private let onEdit: ((SecretListEntry, SecretsViewModel) -> Void)?
     private let observesScene: Bool
     private var sceneState: UIScene.ActivationState
     private var activationRead: Task<Void, Never>?
@@ -28,12 +30,14 @@ final class SecretsScreen: MenuScrollPage {
     init(model: SecretsViewModel, confirmingDelete: SecretListEntry? = nil, confirmingRevoke: SecretGrantSummary? = nil,
          query: String = "", onAddActionChanged: @escaping ((() -> Void)?) -> Void = { _ in },
          flows: FlowsModel? = nil, directory: AgentCreatureDirectory = .shared,
-         sceneState: UIScene.ActivationState = .foregroundActive, clock: MenuPageClock = MenuPageClock(), observesScene: Bool = true) {
+         sceneState: UIScene.ActivationState = .foregroundActive, clock: MenuPageClock = MenuPageClock(), observesScene: Bool = true,
+         onEdit: ((SecretListEntry, SecretsViewModel) -> Void)? = nil) {
         self.model = model
         self.confirmingDelete = confirmingDelete
         self.confirmingRevoke = confirmingRevoke
         self.query = query
         self.onAddActionChanged = onAddActionChanged
+        self.onEdit = onEdit
         self.flows = flows
         self.directory = directory
         self.sceneState = sceneState
@@ -321,6 +325,7 @@ final class SecretsScreen: MenuScrollPage {
         let loadingFlowID: String?
         let flowNotices: [String: String]
         let oneComputer: SecretsOnOneComputer.Drawing
+        let edits: [KeyEditRules.Card?]
         let ages: [String]
     }
 
@@ -329,6 +334,7 @@ final class SecretsScreen: MenuScrollPage {
         let entries = model.entries
         let fleet = model.fleetPage
         let oneComputer = model.oneComputer.drawing
+        let otherCards = model.oneComputer.cards
         let copies: [SecretFleetGrant] = (entries.map(\.name) + (fleet?.onlyElsewhere ?? [])).flatMap { name in
             (fleet?.groups(for: name) ?? []).flatMap(\.copies.grants)
         }
@@ -342,7 +348,7 @@ final class SecretsScreen: MenuScrollPage {
         ages += copies.map { SecretFleetPresentation.details($0, now: now) }
         let reports = model.reports
         ages += reports.flatMap(\.secrets).flatMap(\.grants).map { SecretReport.details($0, now: now) }
-        for card in model.oneComputer.cards {
+        for card in otherCards {
             let copies = card.model.fleetPage?.groups(for: card.entry.name).flatMap(\.copies.grants) ?? []
             ages += (card.entry.fleetGrants + copies).map { SecretFleetPresentation.details($0, now: now) }
         }
@@ -353,7 +359,7 @@ final class SecretsScreen: MenuScrollPage {
             revoking: model.revoking, revokedElsewhere: model.revokedElsewhere, reports: reports,
             revokedReports: model.revokedReports, deleting: model.deleting,
             checkingDelete: model.checkingDelete, loadingFlowID: loadingFlowID, flowNotices: flowNotices,
-            oneComputer: oneComputer, ages: ages))
+            oneComputer: oneComputer, edits: entries.map(model.editCard) + otherCards.map { $0.model.editCard(for: $0.entry) }, ages: ages))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -464,6 +470,9 @@ final class SecretsScreen: MenuScrollPage {
                 },
                 hasChangeUnderWay: oneComputer.sending != nil,
                 offersDelete: { !oneComputer.isOldCopy($0, on: oneComputer.home?.key) },
+                editCard: model.editCard,
+                offerEdit: { [weak self] in !oneComputer.isOldCopy($0, on: oneComputer.home?.key) && self?.onEdit != nil },
+                edit: { [weak self, model] in self?.onEdit?($0, model) },
                 revoke: { [weak self, model, session = model.session] in self?.confirmRevoke($0, in: model, on: session) },
                 delete: { [weak self, model, session = model.session] in self?.confirmDelete($0, in: model, on: session) },
                 openFlow: { [weak self, model, session = model.session] grant, name in
@@ -515,6 +524,9 @@ final class SecretsScreen: MenuScrollPage {
             hasChangeUnderWay: oneComputer.sending != nil,
             offersDelete: { !oneComputer.isOldCopy($0, on: card.place.key) },
             offersActions: card.answers, otherComputerKey: card.place.key,
+            editCard: model.editCard,
+            offerEdit: { [weak self] in !oneComputer.isOldCopy($0, on: card.place.key) && self?.onEdit != nil },
+            edit: { [weak self, model] in self?.onEdit?($0, model) },
             revoke: { [weak self] in self?.confirmRevoke($0, in: model, on: session) },
             delete: { [weak self] in self?.confirmDelete($0, in: model, on: session) },
             openFlow: { [weak self] grant, name in Task { await self?.openFlow(grant, secretName: name, in: model, on: session) } }

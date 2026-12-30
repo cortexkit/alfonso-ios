@@ -11,7 +11,7 @@ import UIKit
 struct ApprovalFolderChoiceTests {
     private func phone(_ story: String = "phone-with", _ change: (inout [String: Any]) -> Void = { _ in }, languages: [String] = ["en"]) throws
         -> ApprovalPageTestsHelpers.Phone {
-        let file = TestFolders.fixtures.appendingPathComponent("folder-choice-v1-pretag/cards.json")
+        let file = TestFolders.fixtures.appendingPathComponent("folder-choice-v1/cards.json")
         let stories = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
         let get = try #require((stories[story] as? [String: Any])?["get"] as? [String: Any])
         var card = try #require((get["reply"] as? [String: Any])?["result"] as? [String: Any])

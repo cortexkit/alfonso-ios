@@ -7,25 +7,6 @@ import UIKit
         /// The Fonso whose creature stands before the name.
         let agentID: String?
         let label: String
-
-        init(_ person: CatalogUses.Person) {
-            agentID = person.kind == .agent ? person.id : nil
-            label = person.label
-        }
-
-        /// Fonsos can have the same name. Those have their id beside it.
-        static func agents(_ ids: [String], name: (String) -> String) -> [Self] {
-            let names = ids.map(name)
-            let counts = Dictionary(grouping: names, by: { $0 }).mapValues(\.count)
-            return zip(ids, names).map { id, name in
-                Self(agentID: id, label: name != id && counts[name, default: 0] > 1 ? "\(name) · \(id)" : name)
-            }
-        }
-
-        private init(agentID: String?, label: String) {
-            self.agentID = agentID
-            self.label = label
-        }
     }
 
     /// How many stand there until the person asks for all of them.
@@ -36,16 +17,15 @@ import UIKit
 
     /// The chips, and the button that shows the rest of a long list. Without a
     /// way to ask for the rest, all of them stand there.
-    func rows(_ users: [User], showAll: (() -> Void)?) -> [MenuBox] {
+    func rows(_ users: [User], showAll: (title: String, perform: () -> Void)?) -> [MenuBox] {
         guard !users.isEmpty else { return [] }
         // A button for one or two more would take as much room as they do.
         let isCut = showAll != nil && users.count > Self.mostAtFirst + 2
         let shown = isCut ? Array(users.prefix(Self.mostAtFirst)) : users
         var rows = [MenuFurnitureLayout.chipFlow(shown.map(chip), width: layout.inside, gap: 6)]
         if isCut, let showAll {
-            let title = String(localized: .Catalog.catUsersAll(count: String(users.count)))
-            rows.append(layout.words(title, width: layout.inside, weight: .semibold, color: PaperPalette.info)
-                .inset(top: 6, bottom: 6).action(title, perform: showAll))
+            rows.append(layout.words(showAll.title, width: layout.inside, weight: .semibold, color: PaperPalette.info)
+                .inset(top: 6, bottom: 6).action(showAll.title, perform: showAll.perform))
         }
         return rows
     }

@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// The names and logos of the Catalog's plugins, for lists that name a plugin
 /// but don't show the Catalog, such as Sign-ins & keys.
@@ -16,7 +17,13 @@ final class CatalogPluginFaces {
         var logoHash: CatalogLogoHash? { logo.flatMap(CatalogLogoHash.init) }
     }
 
-    typealias Read = @Sendable () async -> CatalogBrowseResult
+    /// What one walk through the list has found. A part of it doesn't say that a plugin is gone.
+    struct Found: Sendable {
+        var faces: [String: Face] = [:]
+        var isWhole = false
+    }
+
+    typealias Read = @Sendable () async -> Found
 
     static var shared: CatalogPluginFaces { AppStores.current.catalogPluginFaces }
 
@@ -26,8 +33,8 @@ final class CatalogPluginFaces {
         guard online, ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else {
             return CatalogPluginFaces(read: nil, file: nil, now: { ContinuousClock.now })
         }
-        let reader = CatalogPublicReader(client: CatalogPublicClient())
-        return CatalogPluginFaces(read: { await reader.refresh() }, file: file, now: { ContinuousClock.now })
+        let client = CatalogPublicClient()
+        return CatalogPluginFaces(read: { await found(at: client) }, file: file, now: { ContinuousClock.now })
     }
 
     /// By package name, such as `@cortexkit/plugin-linear`.
@@ -70,17 +77,57 @@ final class CatalogPluginFaces {
         if let file { try? FileManager.default.removeItem(at: file) }
     }
 
-    private func take(_ result: CatalogBrowseResult) {
+    private func take(_ result: Found) {
         reading = nil
-        let found = Dictionary(result.packages.filter { $0.kind == "plugin" }.map {
-            ($0.name, Face(title: $0.displayTitle, logo: $0.logoHash?.text))
-        }, uniquingKeysWith: { first, _ in first })
+        let (found, isWhole) = (result.faces, result.isWhole)
         guard !found.isEmpty else { return }
-        let isWhole = !result.isStale && !result.isPartial
         if isWhole { readAt = now() }
         let next = isWhole ? found : faces.merging(found) { _, new in new }
         guard next != faces else { return }
         faces = next
         if let file, let data = try? JSONEncoder().encode(next) { try? data.write(to: file, options: .atomic) }
+    }
+
+    // MARK: The public list
+
+    private struct Page: Decodable {
+        struct Row: Decodable {
+            struct Icon: Decodable { let sha256: String }
+
+            let kind: String
+            let name: String
+            let title: String?
+            let icon: Icon?
+        }
+
+        /// A row that this version can't read doesn't take the others with it.
+        struct Lenient: Decodable {
+            let row: Row?
+            init(from decoder: any Decoder) throws { row = try? Row(from: decoder) }
+        }
+
+        let schema: String
+        let packages: [Lenient]
+        let cursor: String?
+    }
+
+    /// Goes through the pages of the registry's list, 40 of them at most.
+    nonisolated static func found(at client: CatalogPublicClient) async -> Found {
+        var found = Found(), cursor: String?
+        for _ in 0..<40 {
+            // A plus sign in a cursor would read as a space.
+            let after = cursor.flatMap { $0.addingPercentEncoding(withAllowedCharacters: .alphanumerics) }.map { "&cursor=\($0)" } ?? ""
+            guard case let .answer(status, body) = await client.answer(to: "/v1/browse?limit=50" + after, within: .seconds(60)), status == 200,
+                  let page = try? JSONDecoder().decode(Page.self, from: body), page.schema == "ck-catalog-browse/v1" else { return found }
+            for row in page.packages.compactMap({ $0.row }) where row.kind == "plugin" {
+                found.faces[row.name] = Face(title: CatalogPackageLabel.title(CatalogJSON.title(row.title), for: row.name), logo: row.icon.flatMap { CatalogLogoHash($0.sha256) }?.text)
+            }
+            guard let next = page.cursor, !next.isEmpty else {
+                found.isWhole = true
+                return found
+            }
+            cursor = next
+        }
+        return found
     }
 }

@@ -38,11 +38,14 @@ struct SecretListEntry: Equatable, Sendable, Identifiable {
     let unusableReason: String?
     /// Whether the secret is on this one computer or shared with the others.
     var sharing: SecretSharing
+    /// The vault's metadata for this row, including members only the edit rules read.
+    let vaultRow: Data?
 
     init(
         name: String, kind: String, incarnation: String, state: String, scope: Scope,
         grants: [SecretGrantSummary], flowGrants: [SecretFlowGrantSummary] = [],
-        fleetGrants: [SecretFleetGrant] = [], unusableReason: String? = nil, sharing: SecretSharing = SecretSharing()
+        fleetGrants: [SecretFleetGrant] = [], unusableReason: String? = nil, sharing: SecretSharing = SecretSharing(),
+        vaultRow: Data? = nil
     ) {
         self.name = name
         self.kind = kind
@@ -54,6 +57,14 @@ struct SecretListEntry: Equatable, Sendable, Identifiable {
         self.fleetGrants = fleetGrants
         self.unusableReason = unusableReason
         self.sharing = sharing
+        self.vaultRow = vaultRow
+    }
+
+    // The edit projection reads the original row separately; only the decoded list facts stay in list equality.
+    static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.name == rhs.name && lhs.kind == rhs.kind && lhs.incarnation == rhs.incarnation && lhs.state == rhs.state
+            && lhs.scope == rhs.scope && lhs.grants == rhs.grants && lhs.flowGrants == rhs.flowGrants
+            && lhs.fleetGrants == rhs.fleetGrants && lhs.unusableReason == rhs.unusableReason && lhs.sharing == rhs.sharing
     }
 
     var id: String { name }
@@ -333,7 +344,8 @@ enum SecretReply {
                 name: name, kind: kind, incarnation: incarnation, state: state, scope: scope, grants: grants,
                 flowGrants: (entry["flow_grants"] as? [Any] ?? []).compactMap(flowGrant),
                 fleetGrants: fleet ? try SecretFleetGrant.list(entry["fleet_grants"], field: "secrets[\(index)].fleet_grants") : [],
-                unusableReason: entry["unusable_reason"] as? String, sharing: SecretSharing(row: entry))
+                unusableReason: entry["unusable_reason"] as? String, sharing: SecretSharing(row: entry),
+                vaultRow: try JSONSerialization.data(withJSONObject: entry, options: [.sortedKeys]))
         }
     }
 

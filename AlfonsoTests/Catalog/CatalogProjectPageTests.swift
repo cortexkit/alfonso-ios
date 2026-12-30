@@ -282,8 +282,8 @@ import UIKit
 }
 
 @MainActor @Observable private final class ProjectBinding {
-    var owner: CatalogInstalledStore.Computer?
-    init(_ owner: CatalogInstalledStore.Computer?) { self.owner = owner }
+    var owner: CatalogProjectModel.Computer?
+    init(_ owner: CatalogProjectModel.Computer?) { self.owner = owner }
 }
 
 @MainActor @Observable private final class ProjectComputerNames {

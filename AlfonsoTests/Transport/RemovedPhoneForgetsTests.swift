@@ -41,6 +41,7 @@ struct RemovedPhoneForgetsTests {
         "localNetworkWarmed": (\.localNetworkWarmed, .stays),
         "voiceRecordings": (\.voiceRecordings, .goes),
         "vaultAnswers": (\.vaultAnswers, .goes),
+        "catalogRequests": (\.catalogRequests, .goes),
         "removedComputerKeyLists": (\.removedComputerKeyLists, .goes),
         "recoveryKeys": (\.recoveryKeys, .goes),
         "roomActions": (\.roomActions, .goes),
@@ -54,6 +55,7 @@ struct RemovedPhoneForgetsTests {
         "formerSentPhotos": (\.formerSentPhotos, .goes),
         "avatarGenomes": (\.avatarGenomes, .goes),
         "catalogLogos": (\.catalogLogos, .goes),
+        "catalogLists": (\.catalogLists, .goes),
         "catalogPluginFaces": (\.catalogPluginFaces, .goes),
         "siteIcons": (\.siteIcons, .goes),
         "permissions": (\.permissions, .goes),
@@ -203,7 +205,7 @@ struct RemovedPhoneForgetsTests {
     /// Collected from the source, so that a setting added later has to be put on
     /// one of the two lists.
     private static let settingsThatGo: Set<String> = [
-        "alfonso.account.email", "alfonso.pairing.spent-codes", "asks.documentsOpenedAtMs", "attention.mutedComputers", "avatar.pageGreetings",
+        "alfonso.account.email", "alfonso.pairing.spent-codes", "asks.documentsOpenedAtMs", "attention.mutedComputers", "avatar.pageGreetings", "calls.callableFonsos",
         "chat.thinking.receipt-latencies.v1", "chatLevels.agentDetails", "details.tabByAgent", "fed.app.session.id",
         "fed.computer.ended-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
         "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fleet.failedTurnsSeen", "fonso.move.unanswered-starts",

@@ -169,6 +169,7 @@ final class ConnectionPage: ConnectionsPaperPage {
     private func unavailable(_ layout: ConnectionPageLayout) -> [MenuBox] {
         let message: String
         let retry: Bool
+        var causes: Trouble.Causes?
         switch model.detailState {
         case .loading, .ready: return [layout.spinner()]
         case .unpaired: message = unpairedMessage; retry = false
@@ -176,9 +177,11 @@ final class ConnectionPage: ConnectionsPaperPage {
         case .offline:
             message = pairedComputerName().map(ConnectionPageCopy.offline) ?? unpairedMessage
             retry = true
-        case .unreadable, .unavailable: message = ConnectionPageCopy.policiesFailed; retry = true
+        case .unreadable, .unavailable:
+            (message, causes, retry) = (ConnectionPageCopy.policiesFailed, model.overviews[key.computerID]?.causes, true)
         }
-        return [layout.note(message)] + (retry ? [retryRead(layout)] : [])
+        let note = ConnectionPageCopy.unread(causes, pairedComputerName() ?? "", message)
+        return [layout.note(note)] + (retry ? [retryRead(layout)] : [])
     }
 
     private func retryRead(_ layout: ConnectionPageLayout) -> MenuBox {

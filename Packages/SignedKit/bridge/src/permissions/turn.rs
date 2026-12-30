@@ -74,7 +74,11 @@ impl Live {
             }
             Event::Heard { id, end, now } => {
                 let (id, computer) = self.asks.remove(&id).ok_or(Refusal::BadRequest("id"))?;
-                let taken = self.rules.heard(id, (&end).into(), now);
+                let now = phone_merge::Now {
+                    steady: now.steady,
+                    real: now.real,
+                };
+                let taken = self.rules.heard_at(id, (&end).into(), now);
                 work.unexpected(&computer, "read", taken.unexpected);
                 if taken.list_changed {
                     work.keep.push(computer);

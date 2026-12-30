@@ -313,7 +313,7 @@ struct TransientPreviewTests {
         }
         #expect(card.isPending && card.transientPreview == marker)
         for (name, step) in [("approve-refusals", "another_cards_challenge"), ("approve-refusals", "another_devices_challenge"),
-                             ("two-devices", "phone_replaced_challenge"), ("two-devices", "second_phone_with_phones_challenge")] {
+                             ("two-devices", "second_phone_with_phones_challenge")] {
             guard case let .cardRefused(.changed, card, _) = try outcome(name, step) else { Issue.record("\(name)/\(step)"); continue }
             #expect(card.isPending && card.transientPreview == marker, "\(name)/\(step)")
         }
@@ -324,7 +324,8 @@ struct TransientPreviewTests {
             #expect(card.state == state && card.transientPreview == nil, "\(name)/\(step)")
         }
         // A repeat after settlement returns the settled record.
-        for (name, step) in [("settled-reads", "lost_reply_repeat"), ("two-devices", "phone_repeat_after_settlement"),
+        for (name, step) in [("settled-reads", "lost_reply_repeat"), ("two-devices", "phone_approve_with_first_challenge"),
+                             ("two-devices", "paired_desktop_repeat_after_settlement"),
                              ("approve-refusals", "approve_after_same_text_refile")] {
             #expect(try S.result(name, step)[ElicitationWireKeys.replyAlreadyAnswered] as? Bool != nil)
             guard case let .settled(card) = try outcome(name, step) else { Issue.record("\(name)/\(step)"); continue }

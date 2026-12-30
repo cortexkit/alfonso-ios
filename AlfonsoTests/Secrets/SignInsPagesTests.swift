@@ -540,11 +540,11 @@ private func reply(_ operation: FedOperation, _ group: String, _ name: String) t
         let other = try SignInActionVault(listing: .body(lifecycleList()))
         await client.holdRetryDispatch(retry)
         defer { Task { await retry.release() } }
-        let own = CatalogInstalledStore.Computer(publicKey: SignInsPagesTestsHelpers.work.key, client: client)
-        let neighbor = CatalogInstalledStore.Computer(publicKey: SignInsPagesTestsHelpers.home.key, client: other)
-        let store = CatalogReviewStore()
-        store.setLiveBindings(accountID: "fixture-account", computers: [own, neighbor])
-        let peer = try #require(store.binding(accountID: "fixture-account", computerKey: SignInsPagesTestsHelpers.work.key))
+        let own = PairingLeases.Computer(publicKey: SignInsPagesTestsHelpers.work.key, client: client)
+        let neighbor = PairingLeases.Computer(publicKey: SignInsPagesTestsHelpers.home.key, client: other)
+        let store = PairingLeases()
+        store.set(accountID: "fixture-account", computers: [own, neighbor])
+        let peer = try #require(store.lease(accountID: "fixture-account", computerKey: SignInsPagesTestsHelpers.work.key))
         let model = try boundModel(client, dispatchAllowed: { peer.isLive })
         await model.load()
         let row = try #require(model.row("row"))
@@ -552,12 +552,12 @@ private func reply(_ operation: FedOperation, _ group: String, _ name: String) t
         try await readTestProgress { await client.admissions == 2 }
 
         switch retirement {
-        case "account": store.revokeObsoleteBindings(accountID: "new-account", computers: [own, neighbor])
-        case "pairing": store.revokeObsoleteBindings(accountID: "fixture-account", computers: [neighbor])
-        case "client": store.revokeObsoleteBindings(accountID: "fixture-account", computers: [
+        case "account": store.revokeObsolete(accountID: "new-account", computers: [own, neighbor])
+        case "pairing": store.revokeObsolete(accountID: "fixture-account", computers: [neighbor])
+        case "client": store.revokeObsolete(accountID: "fixture-account", computers: [
             .init(publicKey: SignInsPagesTestsHelpers.work.key, client: other), neighbor,
         ])
-        default: store.revokeObsoleteBindings(accountID: "fixture-account", computers: [own])
+        default: store.revokeObsolete(accountID: "fixture-account", computers: [own])
         }
         await retry.release()
         await write.value
@@ -571,7 +571,7 @@ private func reply(_ operation: FedOperation, _ group: String, _ name: String) t
         let client = try SignInActionVault(listing: .body(lifecycleList()))
         await client.holdReply(held)
         defer { Task { await held.release() } }
-        let lifetime = CatalogReviewLifetime()
+        let lifetime = RevocableLease()
         let model = try boundModel(client, isCurrent: { lifetime.isLive }, dispatchAllowed: { lifetime.isLive })
         await model.load()
         let row = try #require(model.row("row"))

@@ -403,9 +403,9 @@ struct FedManagementClientModuleTests {
     @Test func statusRequestSamplesMatchTheirProducerManifest() throws {
         let directory = FleetStatusSamples.fixtures.appendingPathComponent("fleet-status-v1")
         let manifest = try Data(contentsOf: directory.appendingPathComponent("SHA256SUMS"))
-        #expect(CoreWatchVectors.digest(manifest) == "dbacbd2a996a558a4cd5258e7d19a68b1292c5b408952f61af7325aef79f352b")
+        #expect(CoreWatchVectors.digest(manifest) == "37bb06e1a5b5b3c0951c5977028c41dfcf71b9ce1ed55306dda54706ad1c4ded")
         let rows = String(decoding: manifest, as: UTF8.self).split(separator: "\n")
-        #expect(rows.count == 13)
+        #expect(rows.count == 20)
         var files = Set<String>()
         for row in rows {
             let fields = row.split(whereSeparator: \.isWhitespace)

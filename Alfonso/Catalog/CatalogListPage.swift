@@ -1,38 +1,43 @@
+import SignedKit
 import UIKit
 
-/// Everything in the Catalog, or with `category` only the plugins of one category.
+/// Everything in the Catalog, or with `shelf` only the plugins of one category.
 final class CatalogListPage: MenuScrollPage {
+    typealias Rules = CatalogRules
+
     enum Target: Hashable {
-        case selection(CatalogSessionModel.Selection)
-        case category(CatalogCategory)
+        case package(Rules.PackageKey)
+        case shelf(String)
+        case directory(Int)
     }
 
     /// Opens what the person pressed on this page.
     var onOpen: (Target, UIViewController) -> Void = { _, _ in }
-    private let model: CatalogSessionModel
-    private let category: CatalogCategory?
+    private let driver: CatalogDriver
+    private let directory: CatalogDirectoryModel
+    private let shelf: String?
     private let logoStore: CatalogLogoStore
     private let search = PaperSearchRow(prompt: String(localized: .Catalog.catSearch), style: .paper)
     private let filters = UIScrollView()
     private var filterContent: UIView?
-    private var restoredScroll = false
-    /// The switch drawn for the current tap token. A new token gets a new
-    /// switch whose action carries that token, so a press begun on an earlier
-    /// switch can only send the token it was drawn with, which the model then
-    /// refuses. While the token is unchanged the same switch is reused, and
-    /// VoiceOver focus stays on it.
-    private var autoUpdatesSwitch: UISwitch?
-    private var autoUpdatesSwitchToken: CatalogAutoUpdatesModel.Token?
+    /// The switch as it was drawn for one state of the rules. Another state gets another switch with an action of its own, so a finger that has
+    /// begun on an earlier one can only say what stood there, and the rules refuse that. While nothing has changed VoiceOver stays on it.
+    private var updates: (control: UISwitch, seen: UInt64?)?
+    /// Computers that are only being asked usually answer at once, so nothing is said about them in the first seconds.
+    private var saysWhoIsAsked = false
+    private var patience: Task<Void, Never>?
+    private var laidOut: LaidOut?
 
-    init(model: CatalogSessionModel, category: CatalogCategory? = nil, logoStore: CatalogLogoStore = .shared, onBack: @escaping () -> Void) {
-        self.model = model
-        self.category = category
-        self.logoStore = logoStore
+    init(driver: CatalogDriver, directory: CatalogDirectoryModel, shelf: String? = nil, logoStore: CatalogLogoStore = .shared,
+         onBack: @escaping () -> Void) {
+        (self.driver, self.directory, self.shelf, self.logoStore) = (driver, directory, shelf, logoStore)
         super.init()
         close = onBack
     }
 
     required init?(coder: NSCoder) { nil }
+    isolated deinit { patience?.cancel() }
+
     override var sides: CGFloat { 20 }
     /// The list is long, and each letter of a search draws it again.
     override var reusesTextMeasurements: Bool { true }
@@ -41,149 +46,152 @@ final class CatalogListPage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        setBar(category?.title ?? String(localized: .Catalog.menuCatalog))
+        setBar(String(localized: .Catalog.menuCatalog))
         scroll.rowGap = 12
         scroll.keyboardDismissMode = .onDrag
         filters.showsHorizontalScrollIndicator = false
         filters.contentInsetAdjustmentBehavior = .never
-        search.onQuery = { [weak self] in self?.model.query = $0 }
+        search.onQuery = { [weak self] in self?.driver.look(search: $0) }
+        patience = Task { [weak self] in
+            try? await Task.sleep(for: .seconds(3))
+            guard !Task.isCancelled, let self else { return }
+            saysWhoIsAsked = true
+            refresh()
+        }
     }
 
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        guard category == nil, !restoredScroll, scroll.bounds.width > 0 else { return }
-        restoredScroll = true
-        let limit = max(0, scroll.contentSize.height + scroll.contentInset.bottom - scroll.bounds.height)
-        scroll.setContentOffset(.init(x: 0, y: min(limit, max(0, model.scrollOffset))), animated: false)
-    }
+    override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
+        let layout = HiringLayout(width: width, category: category, scale: max(1, traitCollection.displayScale))
+        let text = CatalogText(layout: layout, text: CauseText(now: .now))
+        guard let list = driver.list else {
+            guard driver.hasFailed else { return [] }
+            let words = MenuBox.text(String(localized: .Catalog.catalogNotOpened), PaperText.font(.subheadline, category: category), PaperPalette.inkSoft,
+                                     width: width, alignment: .center)
+            return [words.inset(top: 24), .capsule(String(localized: .Catalog.tryAgain), font: PaperText.font(.subheadline, category: category, weight: .semibold),
+                                                   width: width) { [weak self] in self?.driver.tryAgain() }]
+        }
+        if let shelf { return renderShelf(shelf, list, text) }
 
-    override func viewWillDisappear(_ animated: Bool) {
-        super.viewWillDisappear(animated)
-        rememberScroll()
-    }
-
-    private func rememberScroll() {
-        if category == nil { model.rememberScroll(scroll.contentOffset.y) }
-    }
-
-    override func render(width: CGFloat, category letters: UIContentSizeCategory) -> [MenuBox] {
-        let layout = HiringLayout(width: width, category: letters, scale: max(1, traitCollection.displayScale))
-        if let category { return renderCategory(category, layout: layout) }
-        let query = model.query
-        let content = model.content
-        let names = model.names
-        let selection = model.selection
-        search.configure(query: query, category: letters)
-        let searchBox = layout.box(search, width: width, height: PaperSearchRow.height(letters))
-            .retainingView(for: "catalog-search")
-        let filterBox = filterStrip(layout, selected: model.filter)
-        let listed = Set(content.packages.filter { $0.listing != nil }.map(\.id))
-        let pendingOnly = model.pendingReviewLinks.filter { !listed.contains($0.package) }
-        let pendingIDs = Set(pendingOnly.map(\.package))
-        let packages = content.visiblePackages(filter: model.filter, query: query).filter { !pendingIDs.contains($0.id) }
-        var boxes = [searchBox]
-        if model.showsAutoUpdates { boxes.append(autoUpdatesPanel(layout)) }
-        boxes.append(filterBox)
-        if let status = content.browseStatus.line {
-            let retry = content.browseStatus.canRetry && !model.refreshingBrowse
-            boxes.append(notice(status, layout: layout, prominent: packages.isEmpty, retry: retry ? { [weak self] in
-                self?.model.refreshBrowse()
-            } : nil))
+        search.configure(query: list.query, category: category)
+        var boxes = [layout.box(search, width: width, height: PaperSearchRow.height(category)).retainingView(for: "catalog-search")]
+        if let updates = list.switch { boxes.append(updatesPanel(updates, text)) }
+        boxes.append(filterStrip(layout, selected: list.filter))
+        let shelves = list.shelves()
+        let isBare = list.rows.isEmpty && shelves.isEmpty
+        boxes += notices(list, text, isBare: isBare)
+        if shelves.isEmpty {
+            if !list.rows.isEmpty { boxes.append(rows(list.rows, text)) }
+        } else {
+            boxes += pluginShelves(shelves, list, text)
         }
-        if content.computerResultsStale {
-            boxes.append(layout.note(String(localized: .Catalog.catComputerStale)))
-        }
-        if content.computerResultsPartial {
-            boxes.append(layout.note(String(localized: .Catalog.catComputerPartial)))
-        }
-        if !pendingOnly.isEmpty {
-            boxes.append(layout.group(pendingOnly.map { link in
-                let target = CatalogSessionModel.Selection.package(link.package)
-                let row = layout.row(link.title, detail: link.package.kindLabel,
-                                     leading: .icon(link.package.symbol, size: 17), trailing: layout.chevron())
-                return tappable(row, title: "\(link.title), \(link.package.kindLabel)", selected: selection == target, target: target)
-            }, ruleStart: 48))
-        }
-        if model.filter == .plugins, query.isEmpty, !packages.isEmpty {
-            boxes += pluginShelves(packages, layout: layout)
-        } else if !packages.isEmpty {
-            boxes.append(rows(packages, layout: layout, place: .list))
-        } else if pendingOnly.isEmpty && content.canShowEmpty {
-            boxes.append(notice(query.isEmpty ? String(localized: .Catalog.catNoPackages) : String(localized: .Catalog.catNoMatch(query: query)),
-                                layout: layout, prominent: true))
-        }
-        if model.canOfferDirectory {
-            boxes += directoryBoxes(layout, query: query, selection: selection)
-        }
+        if let empty = list.empty { boxes.append(notice([empty], text, isProminent: true)) }
+        if directory.canOffer, list.pluginsOnly { boxes += directoryBoxes(layout, query: list.query) }
         return boxes
     }
 
-    /// What is in use, then the categories. They have a count only once the whole Catalog is read.
-    private func pluginShelves(_ packages: [CatalogPackageRow], layout: HiringLayout) -> [MenuBox] {
-        let plugins = CatalogPluginShelves(packages)
-        let counts = model.content.browseStatus == .complete
+    /// How the public list and the computers stand, with the button for another try behind it.
+    private func notices(_ list: Rules.List, _ text: CatalogText, isBare: Bool) -> [MenuBox] {
+        let notes = list.notes.filter { saysWhoIsAsked || !$0.isChecking }.map(\.words)
         var boxes: [MenuBox] = []
-        if !plugins.inUse.isEmpty {
-            boxes += [heading(String(localized: .Catalog.catSectionInUse), layout), rows(plugins.inUse, layout: layout, place: .inUse)]
+        if !list.public.isEmpty { boxes.append(notice(list.public, text, isProminent: isBare && list.empty == nil)) }
+        boxes += notes.map { text.note($0, width: text.layout.width) }
+        if let tryAgain = list.tryAgain {
+            boxes.append(.capsule(text.string(tryAgain), font: PaperText.font(.subheadline, category: text.layout.category, weight: .semibold),
+                                  width: text.layout.width) { [weak self] in self?.driver.tryAgain() }.speaking(tryAgain.language))
         }
-        let shelves = plugins.shelves.map { shelf in
-            let count = SentenceValues().count(shelf.plugins.count)
-            var trailing = [layout.chevron()]
-            if counts { trailing.insert(layout.words(count, width: layout.inside, color: PaperPalette.inkSoft), at: 0) }
-            let icon = MenuBox.icon(shelf.category.symbol, size: 15, color: PaperPalette.ink)
-            // Symbols differ in width. All names start at the same place.
-            let leading = MenuBox.positioned([(icon, CGPoint(x: (Self.iconWidth - icon.size.width) / 2, y: 0))],
-                                             width: Self.iconWidth, height: icon.size.height)
-            let row = layout.row(shelf.category.title, detail: shelf.examples, leading: leading, trailing: .line(trailing, gap: 10))
-            let voice = [shelf.category.title, counts ? count : nil, shelf.examples].compactMap { $0 }.joined(separator: ", ")
-            return row.action(voice) { [weak self] in
-                guard let self else { return }
-                view.endEditing(true)
-                rememberScroll()
-                onOpen(.category(shelf.category), self)
-            }
-        }
-        boxes += [heading(String(localized: .Catalog.catSectionFind), layout),
-                  layout.group(shelves, ruleStart: layout.cardInset + Self.iconWidth + layout.leadingGap)]
         return boxes
     }
+
+    private func notice(_ sentences: [SharedSentence], _ text: CatalogText, isProminent: Bool) -> MenuBox {
+        let lines = sentences.map { sentence in
+            MenuBox.text(text.string(sentence), PaperText.font(.subheadline, category: text.layout.category), PaperPalette.inkSoft,
+                         width: text.layout.width, alignment: isProminent ? .center : .natural).speaking(sentence.language)
+        }
+        return .column(lines, gap: 4, centered: isProminent, width: text.layout.width).inset(top: isProminent ? 24 : 0)
+    }
+
+    // MARK: Plugins by category
 
     private static let iconWidth: CGFloat = 24
 
-    private func renderCategory(_ category: CatalogCategory, layout: HiringLayout) -> [MenuBox] {
-        let plugins = CatalogPluginShelves(model.content.packages).shelves.first { $0.category == category }?.plugins ?? []
-        return plugins.isEmpty ? [] : [rows(plugins, layout: layout, place: .category)]
-    }
-
-    private func heading(_ title: String, _ layout: HiringLayout) -> MenuBox {
-        MenuBox.section(title, width: layout.width - 8, category: layout.category, scales: true, header: true).inset(x: 4, width: layout.width)
-    }
-
-    private func rows(_ packages: [CatalogPackageRow], layout: HiringLayout, place: Place) -> MenuBox {
-        layout.group(packages.map {
-            packageRow($0, layout: layout, names: model.names, selected: model.selection == .package($0.id), place: place)
-        }, ruleStart: 48)
-    }
-
-    /// Where a row stands decides its last line, which leaves out what the place says already.
-    private enum Place { case list, inUse, category }
-
-    private func detail(of row: CatalogPackageRow, names: CatalogUseNames, place: Place) -> String {
-        let use = row.useLine(names: names)
-        if place != .list, row.uses.isUsed, let use { return use }
-        var parts = [row.id.kindLabel]
-        if place == .list, let word = row.listing?.category, CatalogCategory(rawValue: word) != nil {
-            parts.append(row.category.title)
+    /// What is in use, then the categories.
+    private func pluginShelves(_ shelves: [Rules.Shelf], _ list: Rules.List, _ text: CatalogText) -> [MenuBox] {
+        let layout = text.layout
+        var boxes: [MenuBox] = []
+        if !list.inUseRows.isEmpty { boxes += [heading(list.inUse, text), rows(list.inUseRows, text)] }
+        let entries = shelves.map { shelf in
+            let title = text.string(shelf.title), examples = shelf.examples.map(text.string)
+            let count = shelf.count.map { SentenceValues().count($0) }
+            var trailing = [layout.chevron()]
+            if let count { trailing.insert(layout.words(count, width: layout.inside, color: PaperPalette.inkSoft), at: 0) }
+            let icon = MenuBox.icon(CatalogShelfSymbol.name(shelf.code), size: 15, color: PaperPalette.ink)
+            // Symbols differ in width. All names start at the same place.
+            let leading = MenuBox.positioned([(icon, CGPoint(x: (Self.iconWidth - icon.size.width) / 2, y: 0))],
+                                             width: Self.iconWidth, height: icon.size.height)
+            let row = layout.row(title, detail: examples, leading: leading, trailing: .line(trailing, gap: 10))
+            return row.action([title, count, examples].compactMap { $0 }.joined(separator: ", ")) { [weak self] in self?.open(.shelf(shelf.code)) }
         }
-        parts += [row.listing?.memory?.role, use].compactMap { $0 }
-        parts += (row.listing.map(CatalogPublishedContent.tools) ?? []).map { "\($0.label) \($0.value)" }
-        if place == .category, row.listing?.plugin?.toolsFromServer == true { parts.append(String(localized: .Catalog.catToolsFromServer)) }
-        return parts.joined(separator: " · ")
+        boxes += [heading(list.find, text), layout.group(entries, ruleStart: layout.cardInset + Self.iconWidth + layout.leadingGap)]
+        return boxes
     }
 
-    private func filterStrip(_ layout: HiringLayout, selected: CatalogFilter) -> MenuBox {
+    private func renderShelf(_ code: String, _ list: Rules.List, _ text: CatalogText) -> [MenuBox] {
+        if let title = list.shelves().first(where: { $0.code == code })?.title { setBar(text.string(title)) }
+        guard let rows = driver.shelf(code), !rows.isEmpty else { return [] }
+        return [self.rows(rows, text)]
+    }
+
+    private func heading(_ sentence: SharedSentence, _ text: CatalogText) -> MenuBox {
+        MenuBox.section(text.string(sentence), width: text.layout.width - 8, category: text.layout.category, scales: true, header: true)
+            .speaking(sentence.language).inset(x: 4, width: text.layout.width)
+    }
+
+    // MARK: Rows
+
+    /// The rows as they were laid out for one width and text size.
+    private struct LaidOut {
+        let width: CGFloat, category: UIContentSizeCategory
+        var boxes: [Rules.PackageKey: (row: Rules.Row, box: MenuBox)] = [:]
+    }
+
+    /// Each letter of a search draws the page again. A row that looks as before isn't laid out again.
+    private func rows(_ rows: [Rules.Row], _ text: CatalogText) -> MenuBox {
+        let layout = text.layout
+        if laidOut?.width != layout.width || laidOut?.category != layout.category { laidOut = .init(width: layout.width, category: layout.category) }
+        let boxes = rows.map { row in
+            if let known = laidOut?.boxes[row.key], known.row == row { return known.box }
+            let box = self.row(row, text)
+            laidOut?.boxes[row.key] = (row, box)
+            return box
+        }
+        return layout.group(boxes, ruleStart: 48)
+    }
+
+    private func row(_ row: Rules.Row, _ text: CatalogText) -> MenuBox {
+        let layout = text.layout
+        let body = layout.row(leading: .catalogLogo(row.picture.flatMap(CatalogLogoHash.init), symbol: row.key.symbol, size: 17, store: logoStore),
+                              trailing: layout.chevron()) { width in
+            var boxes = [text.words(row.title, width: width, weight: .semibold)]
+            if let by = row.by { boxes.append(text.publisher(by, width: width)) }
+            if let summary = row.summary { boxes.append(text.words(summary, width: width, color: PaperPalette.inkSoft)) }
+            boxes.append(text.note(row.detail, width: width))
+            if let update = row.update { boxes.append(text.words(update, width: width, color: PaperPalette.info)) }
+            return .column(boxes, gap: 3)
+        }
+        let voice = [text.string(row.title), row.by.map(text.string), row.summary.map(text.string), text.string(row.detail), row.update.map(text.string)]
+        return body.action(voice.compactMap { $0 }.joined(separator: ", ")) { [weak self] in self?.open(.package(row.key)) }
+    }
+
+    private func open(_ target: Target) {
+        view.endEditing(true)
+        onOpen(target, self)
+    }
+
+    // MARK: Filters
+
+    private func filterStrip(_ layout: HiringLayout, selected: Rules.Filter) -> MenuBox {
         let font = PaperText.font(.caption1, category: layout.category, weight: .semibold)
-        let chips: [MenuBox] = CatalogFilter.allCases.map { filter in
+        let chips: [MenuBox] = Rules.Filter.shown.map { filter in
             let active = filter == selected
             let label = MenuBox.text(filter.title, font, PaperPalette.inkSoft, width: layout.width - 24, lines: 1)
             let pill = label.inset(x: 12, top: 6, bottom: 6)
@@ -191,8 +199,7 @@ final class CatalogListPage: MenuScrollPage {
                                      border: .init(width: 1, color: PaperPalette.hairline), shadow: nil))
             let vertical = max(0, (44 - pill.size.height) / 2)
             return box.inset(top: vertical, bottom: vertical).action(filter.title, value: active ? String(localized: .Catalog.catSelected) : nil) { [weak self] in
-                guard let self else { return }
-                model.setFilter(filter)
+                self?.driver.look(filter: filter)
             }
         }
         let strip = MenuBox.line(chips, gap: 8)
@@ -205,162 +212,87 @@ final class CatalogListPage: MenuScrollPage {
         return layout.box(filters, width: layout.width, height: strip.size.height).retainingView(for: "catalog-filters")
     }
 
-    static let autoUpdatesTitle = String(localized: .Catalog.catSwitchTitle)
-    static let autoUpdatesScope = String(localized: .Catalog.catSwitchScope)
-    static let autoUpdatesAccess = String(localized: .Catalog.catSwitchAccess)
+    // MARK: Automatic updates
 
-    /// The shared switch between the search field and the filters. Its
-    /// position always follows what the computers report: a tap sends a
-    /// request and puts the switch back until a read confirms the change.
-    private func autoUpdatesPanel(_ layout: HiringLayout) -> MenuBox {
-        let display = model.autoUpdates.display
-        let control: UISwitch
-        if let existing = autoUpdatesSwitch, autoUpdatesSwitchToken == display.token {
-            control = existing
-        } else {
-            control = makeAutoUpdatesSwitch(for: display.token)
-            autoUpdatesSwitch = control
-            autoUpdatesSwitchToken = display.token
-        }
-        let shownOn = display.on ?? false
-        if control.isOn != shownOn {
-            control.setOn(shownOn, animated: control.window != nil)
-        }
-        // An unknown setting hides the switch rather than drawing a false Off.
-        control.isHidden = display.on == nil
-        control.isEnabled = display.token != nil
+    /// The switch between the search field and the filters. It always stands where the computers say: a tap only sends a request.
+    private func updatesPanel(_ updates: Rules.AutomaticUpdates, _ text: CatalogText) -> MenuBox {
+        let layout = text.layout
+        let control = updatesSwitch(updates, title: text.string(updates.title))
         let size = control.intrinsicContentSize
         let box = layout.box(control, width: size.width, height: size.height)
-        let header: MenuBox
-        if layout.category.isAccessibilityCategory {
-            header = .column([layout.words(Self.autoUpdatesTitle, width: layout.inside, weight: .semibold), box], gap: 8)
-        } else {
-            header = layout.row(Self.autoUpdatesTitle, trailing: box)
-        }
-        var lines: [MenuBox] = []
-        if let status = display.status {
-            lines.append(layout.words(status.line, width: layout.inside, color: PaperPalette.inkSoft))
-        }
-        lines += [Self.autoUpdatesScope, Self.autoUpdatesAccess].map {
-            layout.words($0, width: layout.inside, color: PaperPalette.inkSoft)
-        }
-        // Reuse the header view, and the switch inside it, only while the tap
-        // token, width and text size are unchanged.
-        let headerIdentity = AutoUpdatesHeaderIdentity(token: display.token, category: layout.category.rawValue,
-                                                       width: layout.width)
+        let title = text.words(updates.title, weight: .semibold)
+        let header: MenuBox = if layout.category.isAccessibilityCategory { .column([title, box], gap: 8) }
+        else { layout.row(trailing: box) { text.words(updates.title, width: $0, weight: .semibold) } }
+        let lines = [updates.status, updates.scope, updates.access].compactMap { $0 }.map { text.words($0, color: PaperPalette.inkSoft) }
         let pieces = [
-            header.inset(x: layout.cardInset, top: 14, bottom: 0, width: layout.width).retainingView(for: headerIdentity),
+            header.inset(x: layout.cardInset, top: 14, width: layout.width)
+                .retainingView(for: UpdatesHeader(seen: updates.seen, category: layout.category.rawValue, width: layout.width)),
             MenuBox.column(lines, gap: 10).inset(x: layout.cardInset, top: 10, bottom: 16, width: layout.width),
         ]
         return .scrollGroup(pieces, width: layout.width, top: 0, style: .paper)
     }
 
-    private struct AutoUpdatesHeaderIdentity: Hashable {
-        let token: CatalogAutoUpdatesModel.Token?
+    private struct UpdatesHeader: Hashable {
+        let seen: UInt64?
         let category: String
         let width: CGFloat
     }
 
-    /// The action keeps the token this switch was drawn with. The switch goes
-    /// back to the drawn position at once: it moves only when a read confirms
-    /// the change.
-    private func makeAutoUpdatesSwitch(for token: CatalogAutoUpdatesModel.Token?) -> UISwitch {
-        let control = UISwitch()
-        control.accessibilityLabel = Self.autoUpdatesTitle
-        control.accessibilityIdentifier = "catalog-auto-updates"
-        control.addAction(UIAction { [weak self, weak control] _ in
-            guard let self, let control else { return }
-            let wanted = control.isOn
-            control.setOn(!wanted, animated: true)
-            model.autoUpdates.set(wanted, displayed: token)
-        }, for: .valueChanged)
+    private func updatesSwitch(_ updates: Rules.AutomaticUpdates, title: String) -> UISwitch {
+        let control: UISwitch
+        if let kept = self.updates, kept.seen == updates.seen { control = kept.control } else {
+            control = UISwitch()
+            control.accessibilityIdentifier = "catalog-auto-updates"
+            let seen = updates.seen
+            control.addAction(UIAction { [weak self, weak control] _ in
+                guard let self, let control else { return }
+                let wanted = control.isOn
+                control.setOn(!wanted, animated: true)
+                if let seen { driver.setAutomaticUpdates(wanted, seen: seen) }
+            }, for: .valueChanged)
+            self.updates = (control, updates.seen)
+        }
+        control.accessibilityLabel = title
+        let isOn = updates.on ?? false
+        if control.isOn != isOn { control.setOn(isOn, animated: control.window != nil) }
+        // One that looks off would say something that nobody knows.
+        control.isHidden = updates.on == nil
+        control.isEnabled = updates.canTap
         return control
     }
 
-    private func packageRow(_ row: CatalogPackageRow, layout: HiringLayout, names: CatalogUseNames, selected: Bool,
-                            place: Place) -> MenuBox {
-        let detail = detail(of: row, names: names, place: place)
-        let update = row.installations.contains { $0.offeredVersion != nil } ? String(localized: .Catalog.catUpdateAvailable) : nil
-        let title = row.displayTitle
-        let identifier = title == row.id.name ? nil : row.id.name
-        let body = layout.row(leading: .catalogLogo(row.logoHash, symbol: row.id.symbol, size: 17, store: logoStore),
-                              trailing: layout.chevron()) { width in
-            var boxes = [layout.words(title, width: width, weight: .semibold)]
-            if let identifier { boxes.append(layout.note(identifier, width: width)) }
-            if row.listing == nil, let publisher = row.listPublisher { boxes.append(layout.note(publisher, width: width)) }
-            if let summary = row.listing?.summary {
-                boxes.append(layout.words(summary, width: width, color: PaperPalette.inkSoft))
-            }
-            boxes.append(layout.note(detail, width: width))
-            if let update { boxes.append(layout.words(update, width: width, color: PaperPalette.info)) }
-            return .column(boxes, gap: 3)
-        }
-        let voice = [title, identifier, row.listing == nil ? row.listPublisher : nil, row.listing?.summary,
-                     detail, update].compactMap { $0 }
-        return tappable(body, title: voice.joined(separator: ", "), selected: selected, target: .package(row.id))
-    }
+    // MARK: The directory of other services
 
-    private func directoryBoxes(_ layout: HiringLayout, query: String, selection: CatalogSessionModel.Selection?) -> [MenuBox] {
-        let toggle = UISwitch()
-        toggle.isOn = model.directoryEnabled
-        let label = String(localized: .Catalog.catDirectorySwitch)
+    private func directoryBoxes(_ layout: HiringLayout, query: String) -> [MenuBox] {
+        let toggle = UISwitch(), label = String(localized: .Catalog.catDirectorySwitch)
+        toggle.isOn = directory.isOn
         toggle.accessibilityLabel = label
-        toggle.addAction(UIAction { [weak self, weak toggle] _ in
-            guard let toggle else { return }
-            self?.model.setDirectoryEnabled(toggle.isOn)
-        }, for: .valueChanged)
-        let toggleSize = toggle.intrinsicContentSize
-        let control = layout.box(toggle, width: toggleSize.width, height: toggleSize.height)
-        let row: MenuBox
-        if layout.category.isAccessibilityCategory {
-            row = .column([layout.words(label, width: layout.inside, weight: .semibold), control], gap: 8)
-        } else {
-            row = layout.row(label, trailing: control)
-        }
+        toggle.addAction(UIAction { [weak self, weak toggle] _ in if let toggle { self?.directory.turn(toggle.isOn) } }, for: .valueChanged)
+        let size = toggle.intrinsicContentSize
+        let control = layout.box(toggle, width: size.width, height: size.height)
+        let row: MenuBox = if layout.category.isAccessibilityCategory { .column([layout.words(label, width: layout.inside, weight: .semibold), control], gap: 8) }
+        else { layout.row(label, trailing: control) }
         var boxes = [layout.group([row])]
-        guard model.directoryEnabled else { return boxes }
-        boxes.append(CatalogPageLayout.warning(CatalogDirectoryEntry.reviewWarning, layout: layout))
-        switch model.directoryState {
+        guard directory.isOn else { return boxes }
+        boxes.append(CatalogPageLayout.warning(layout) { layout.words(CatalogDirectoryEntry.reviewWarning, width: $0) })
+        switch directory.state {
         case .off: break
         case .loading: boxes.append(layout.note(String(localized: .Catalog.catDirectoryReading)))
         case .failed:
-            boxes.append(notice(String(localized: .Catalog.catDirectoryFailed), layout: layout, prominent: false) { [weak self] in
-                self?.model.retryDirectory()
-            })
-        case .loaded(let entries):
+            boxes.append(layout.words(String(localized: .Catalog.catDirectoryFailed), width: layout.width, color: PaperPalette.inkSoft))
+            boxes.append(.capsule(String(localized: .Catalog.tryAgain), font: PaperText.font(.subheadline, category: layout.category, weight: .semibold),
+                                  width: layout.width) { [weak self] in self?.directory.retry() })
+        case let .loaded(entries):
             let rows = entries.enumerated().compactMap { index, entry -> MenuBox? in
                 let title = entry.name ?? String(localized: .Catalog.catDirectoryEntry)
-                guard query.isEmpty || entry.name.map({ CatalogPublicSearch.matches($0, query: query) }) == true else { return nil }
-                let detail = ([entry.category].compactMap { $0 }
-                              + entry.factsBesideCategory.map { "\($0.label): \($0.value)" })
-                    .joined(separator: " · ")
-                let row = layout.row(title, detail: detail, leading: .icon("puzzlepiece.extension", size: 17), trailing: layout.chevron())
-                return tappable(row, title: "\(title), \(detail)", selected: selection == .directory(index), target: .directory(index))
+                guard query.isEmpty || entry.name?.localizedStandardContains(query) == true else { return nil }
+                let detail = ([entry.category].compactMap { $0 } + entry.factsBesideCategory.map { "\($0.label): \($0.value)" }).joined(separator: " · ")
+                return layout.row(title, detail: detail, leading: .icon("puzzlepiece.extension", size: 17), trailing: layout.chevron())
+                    .action("\(title), \(detail)") { [weak self] in self?.open(.directory(index)) }
             }
             boxes.append(layout.note(String(localized: .Catalog.catDirectory)))
-            if rows.isEmpty { boxes.append(layout.note(String(localized: .Catalog.catDirectoryEmpty))) }
-            else { boxes.append(layout.group(rows, ruleStart: 48)) }
+            boxes.append(rows.isEmpty ? layout.note(String(localized: .Catalog.catDirectoryEmpty)) : layout.group(rows, ruleStart: 48))
         }
         return boxes
-    }
-
-    private func tappable(_ box: MenuBox, title: String, selected: Bool, target: CatalogSessionModel.Selection) -> MenuBox {
-        box.action(title, value: selected ? String(localized: .Catalog.catSelected) : nil) { [weak self] in
-            guard let self, model.select(target) else { return }
-            view.endEditing(true)
-            rememberScroll()
-            onOpen(.selection(target), self)
-        }
-    }
-
-    private func notice(_ text: String, layout: HiringLayout, prominent: Bool, retry: (() -> Void)? = nil) -> MenuBox {
-        let label = MenuBox.text(text, PaperText.font(.subheadline, category: layout.category), PaperPalette.inkSoft,
-                                 width: layout.width, alignment: prominent ? .center : .natural)
-        var boxes = [label]
-        if let retry {
-            boxes.append(.capsule(String(localized: .Catalog.tryAgain), font: PaperText.font(.subheadline, category: layout.category, weight: .semibold),
-                                  width: layout.width, perform: retry))
-        }
-        return .column(boxes, gap: 10, centered: prominent, width: layout.width).inset(top: prominent ? 24 : 0)
     }
 }

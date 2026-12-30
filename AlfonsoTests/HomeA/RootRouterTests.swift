@@ -1094,10 +1094,10 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         let selected = PretendFolders(try PretendFolders.list(workspaces: [PretendFolders.workspace()]), offersApproval: false)
         let other = PretendFolders(try PretendFolders.list(projects: [PretendFolders.project()]))
         let key = PretendFolders.key
-        app.environment.catalogReviews.setLiveBindings(accountID: account, computers: [
+        app.environment.pairingLeases.set(accountID: account, computers: [
             .init(publicKey: "other-computer", client: other), .init(publicKey: key, client: selected),
         ])
-        try #require(app.environment.catalogReviews.binding(accountID: account, computerKey: key)?.client === selected)
+        try #require(app.environment.pairingLeases.lease(accountID: account, computerKey: key)?.client === selected)
         let folders = FolderDriver(languages: ["en"])
         folders.know([.init(key: key, name: "Orchard", client: selected), .init(key: "other-computer", name: "Dune", client: other)])
         app.environment.useFolderDriverForTesting(folders)

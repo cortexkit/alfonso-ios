@@ -79,7 +79,7 @@ struct FlowWatchStateTests {
     /// A watch opened without `changes` sends whole lists.
     @Test func theOlderFormsFramesReadTheSameWay() throws {
         let root = try #require(try JSONSerialization.jsonObject(
-            with: FlowSamples.data("overview-watch.json", in: FlowSamples.next)) as? [String: Any])
+            with: FlowSamples.data("overview-watch.json", in: FlowSamples.folder)) as? [String: Any])
         var state = FlowWatchState()
         for (frame, icon) in [("snapshot", "bell"), ("changed", "eye")] {
             let body = try JSONSerialization.data(withJSONObject: #require(root[frame]))
@@ -293,7 +293,7 @@ struct FlowWatchModelTests {
         await newer.serve(try FlowSamples.served("overview-only-removed.json", method: .flowOverview, in: FlowSamples.watch))
         let older = FlowComputer()
         await older.refuseKeys(["only_removed"])
-        await older.serve(try FlowSamples.served("overview-copies-and-removed.json", method: .flowOverview, in: FlowSamples.next))
+        await older.serve(try FlowSamples.served("overview-copies-and-removed.json", method: .flowOverview, in: FlowSamples.folder))
         let forms = FlowOlderForms()
         let removed = RemovedFlowsModel(computers: [.init(id: "newer", name: "newer", client: newer), .init(id: "older", name: "older", client: older)],
                                         counts: ["newer": 2, "older": 2], older: forms)

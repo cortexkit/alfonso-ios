@@ -4,6 +4,7 @@ import CryptoKit
 import Foundation
 import ImageIO
 import os
+import SignedKit
 import Testing
 import UIKit
 import UniformTypeIdentifiers
@@ -16,77 +17,41 @@ struct CatalogLogoTests {
     nonisolated private static let pinnedHash = "f68d581ed440b1aae9ecccd7e7696c3d3157c81fae0e39e9eccd073af648c73e"
     nonisolated private static let logoURL = "https://catalog.cortexkit.io/v1/connectors/icons/\(pinnedHash)"
 
-    @Test func recordedBrowseKeepsTheRowWithAndTheRowWithoutALogo() throws {
+    @Test func recordedBrowseKeepsTheRowWithAndTheRowWithoutALogo() async throws {
         let fixture = try CatalogFixtures.object(Self.set, "browse-icon.json")
-        let page = try CatalogBrowseDecoder.decode(CatalogFixtures.body(fixture, key: "complete"))
-        #expect(page.packages.map(\.displayTitle) == ["Ink stamp · @vendor", "Plain label · @vendor"])
-        #expect(page.packages.map(\.logoHash?.text) == [Self.pinnedHash, nil])
-        #expect(!page.droppedRow)
-
-        let installed = try catalogInstalledSnapshot([
-            catalogLocalRow(kind: "skill", name: "@vendor/skill-logo-display-sample-art", version: "1.0.0"),
-            catalogLocalRow(kind: "skill", name: "@vendor/not-in-browse", version: "1.0.0"),
-        ])
-        let content = CatalogListContent(browse: .init(packages: page.packages, state: .complete, isStale: false),
-                                         snapshots: ["one": installed], computerKeys: ["one"])
-        let installedRows = content.packages.filter { !$0.installations.isEmpty }
-        #expect(installedRows.map(\.logoHash?.text) == [Self.pinnedHash, nil])
-        #expect(content.logoHashes.count == 1)
+        let body = try CatalogFixtures.body(fixture, key: "complete")
+        let driver = try await withListing(body, count: 2)
+        defer { driver.stop() }
+        let rows = try #require(driver.list?.rows)
+        #expect(rows.map(\.picture) == [Self.pinnedHash, nil])
+        let text = CatalogText(layout: .init(width: 350, category: .large, scale: 3))
+        #expect(rows.map { text.string($0.title) } == ["Ink stamp", "Plain label"])
     }
 
-    @Test func pluginFacesAreReadOnceAnHourAndKeptForTheNextLaunch() async throws {
-        let file = FileManager.default.temporaryDirectory.appending(path: "faces-\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: file) }
-        func plugin(_ name: String, _ title: String, icon: Any) -> [String: Any] {
-            var row = Self.row(name: name, icon: icon)
-            row["kind"] = "plugin"
-            row["title"] = title
-            return row
+    @Test func drawingTheInstalledPackageKeepsItsRegistryLogo() async throws {
+        let fixture = try CatalogFixtures.object(Self.set, "browse-icon.json")
+        let listing = try CatalogFixtures.body(fixture, key: "complete")
+        let key = CatalogRules.PackageKey(kind: "skill", name: "@vendor/skill-logo-display-sample-art")
+        let reply = try #require(PretendCatalog.object(PretendCatalog.installed(4))["result"] as? [String: Any])
+        let rows = try #require(reply["packages"] as? [[String: Any]])
+        var pinned = rows[0]
+        pinned["kind"] = key.kind
+        pinned["name"] = key.name
+        let installed = catalogData(["result": ["packages": [pinned]]])
+        let hands = try PretendCatalog(fetch: { _ in .answer(status: 200, body: listing) }, read: { ask, _ in
+            ask.operation == .installed ? .answer(body: installed) : .noAnswer
+        })
+        let driver = hands.driver(computers: [PretendCatalog.place(.init())])
+        defer { driver.stop() }
+        driver.appears()
+        driver.opens(key)
+        try await readTestProgress("The package did not show its computer and logo") {
+            guard case let .page(page) = driver.package(key) else { return false }
+            return page.computers.count == 1 && page.picture != nil
         }
-        let rows = [plugin("@cortexkit/plugin-linear", "Linear", icon: ["sha256": Self.pinnedHash, "url": Self.logoURL]),
-                    plugin("@cortexkit/plugin-notes", "Notes", icon: NSNull()), Self.row(name: "@cortexkit/a-skill", icon: NSNull())]
-        let packages = try CatalogBrowseDecoder.decode(catalogPage(rows: rows)).packages
-        let reads = OSAllocatedUnfairLock(initialState: 0)
-        var now = ContinuousClock.now
-        let faces = CatalogPluginFaces(read: {
-            // The first walk breaks off after one plugin, the second is whole.
-            let count = reads.withLock { $0 += 1; return $0 }
-            return count == 1 ? .init(packages: Array(packages.prefix(1)), state: .incomplete, isStale: false)
-                : .init(packages: packages, state: .complete, isStale: false)
-        }, file: file, now: { now })
-        #expect(faces["@cortexkit/plugin-linear"] == nil && faces[nil] == nil)
-        await faces.refresh()?.value
-        #expect(faces["@cortexkit/plugin-linear"]?.title == "Linear" && faces["@cortexkit/plugin-notes"] == nil)
-        await faces.refresh()?.value
-        #expect(faces["@cortexkit/plugin-notes"] == .init(title: "Notes", logo: nil))
-        #expect(faces["@cortexkit/plugin-linear"]?.logoHash?.text == Self.pinnedHash)
-        #expect(faces.faces.count == 2, "only plugins")
-        #expect(faces.refresh() == nil, "the list is an hour old at most")
-        now += CatalogPluginFaces.readGap
-        await faces.refresh()?.value
-        #expect(reads.withLock { $0 } == 3)
-
-        let next = CatalogPluginFaces(read: nil, file: file, now: { now })
-        #expect(next.faces == faces.faces)
-    }
-
-    @Test func malformedIconFieldsNeverDropTheirRows() throws {
-        let url = "https://example.com/not-the-catalog"
-        let invalid: [Any] = [
-            NSNull(), "icon.png", [], [:],
-            ["sha256": Self.pinnedHash], ["sha256": Self.pinnedHash, "url": 7], ["sha256": 5, "url": url],
-            ["sha256": Self.pinnedHash.uppercased(), "url": url],
-            ["sha256": String(Self.pinnedHash.dropLast()), "url": url],
-            ["sha256": Self.pinnedHash + "0", "url": url],
-            ["sha256": String(repeating: "g", count: 64), "url": url],
-        ]
-        let rows = invalid.enumerated().map { index, icon in
-            Self.row(name: "@vendor/bad-\(index)", icon: icon)
-        }
-        let page = try CatalogBrowseDecoder.decode(catalogPage(rows: rows))
-        #expect(page.packages.count == invalid.count)
-        #expect(page.packages.allSatisfy { $0.logoHash == nil })
-        #expect(!page.droppedRow)
+        #expect(driver.picture(of: key) == Self.pinnedHash)
+        driver.look(filter: .plugins)
+        #expect(driver.list?.rows.isEmpty == true && driver.picture(of: key) == Self.pinnedHash)
     }
 
     @Test func onlyThePinnedPNGIsAccepted() throws {
@@ -158,13 +123,14 @@ struct CatalogLogoTests {
     }
 
     @Test func redirectIsNotFollowedAndWireURLIsNotRequested() async throws {
-        try await withCatalogNetwork {
+        try await withCatalogNetwork { @MainActor in
             let wireURL = "http://example.com/untrusted-wire-url"
             let target = "https://catalog.cortexkit.io/v1/connectors/icons/redirect-target"
             let row = Self.row(name: "@vendor/logo", icon: ["sha256": Self.pinnedHash, "url": wireURL])
-            let page = try CatalogBrowseDecoder.decode(catalogPage(rows: [row]))
-            let package = try #require(page.packages.first)
-            let hash = try #require(package.logoHash)
+            let driver = try await withListing(catalogPage(rows: [row]), count: 1)
+            defer { driver.stop() }
+            let picture = try #require(driver.list?.rows.first?.picture)
+            let hash = try #require(CatalogLogoHash(picture))
             CatalogURLStub.install([
                 .init(url: Self.logoURL, status: 302, headers: ["Location": target], body: Data()),
                 .init(url: target, body: try Self.bytes("icon.png")),
@@ -221,17 +187,15 @@ struct CatalogLogoTests {
             let hash = try #require(CatalogLogoHash(Self.pinnedHash))
             let icon = ["sha256": hash.text, "url": Self.logoURL]
             let rows = [Self.row(name: "@vendor/one", icon: icon), Self.row(name: "@vendor/two", icon: icon)]
-            CatalogURLStub.install([.init(url: CatalogURLStub.browseURL(cursor: nil), body: catalogPage(rows: rows))])
             let profile = UserProfileStore(computers: { [] }, permitsWrites: false)
-            let model = CatalogSessionModel(accountID: "test", profileStore: profile, readers: .init(publicClient: CatalogURLStub.client()))
-            model.start()
-            defer { model.stop() }
-            try #require(await Self.until { model.browse != nil })
+            let driver = try await withListing(catalogPage(rows: rows), count: rows.count)
+            defer { driver.stop() }
+            let directory = CatalogDirectoryModel(reader: .init(client: CatalogURLStub.client()), profile: profile)
 
             let network = LogoReplies([.received(try Self.bytes("icon.png"))], held: true)
             defer { Task { await network.release() } }
             let store = CatalogLogoStore(source: network, directory: nil)
-            let list = CatalogListPage(model: model, logoStore: store, onBack: {})
+            let list = CatalogListPage(driver: driver, directory: directory, logoStore: store, onBack: {})
             list.loadViewIfNeeded()
             let rowsBox = try #require(list.render(width: 350, category: .large).last)
             let view = rowsBox.make()
@@ -256,6 +220,14 @@ struct CatalogLogoTests {
             #expect(view.frame.height == rowsBox.size.height)
             #expect(await network.requests == [hash])
         }
+    }
+
+    private func withListing(_ body: Data, count: Int) async throws -> CatalogDriver {
+        let hands = try PretendCatalog(fetch: { _ in .answer(status: 200, body: body) }, read: { _, _ in .noAnswer })
+        let driver = hands.driver(computers: [])
+        driver.appears()
+        try await readTestProgress("The Catalog rows did not arrive") { driver.list?.rows.count == count }
+        return driver
     }
 
     nonisolated private static func row(name: String, icon: Any) -> [String: Any] {

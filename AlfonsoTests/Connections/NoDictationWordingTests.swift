@@ -11,7 +11,7 @@ struct NoDictationWordingTests {
         // The key earlier builds stored under, removed at launch.
         "LegacyChatKeySweep.swift": [#""dictation.failures.v1""#],
         // iOS's own keyboard dictation, refused in fields that take a key.
-        "CatalogKeyFields.swift": ["insertDictationResult(_ dictationResult: [UIDictationPhrase])"],
+        "KeyFields.swift": ["insertDictationResult(_ dictationResult: [UIDictationPhrase])"],
         // Dictation on the computer, which its spending rules cover.
         "BudgetsHelpSheet.swift": ["A call or a dictation can't wait for a card.", "Voice messages, dictation and calls don't count."],
     ]

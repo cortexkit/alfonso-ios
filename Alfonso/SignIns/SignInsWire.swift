@@ -28,7 +28,7 @@ enum SignInsWire {
     /// lists them itself (`ManagementClient.listsOperation`).
     static let oneComputerChanges: [FedOperation] = [.manageSetThisComputerOnly, .manageSecretSetThisComputerOnly]
 
-    static let operations = Set(([FedOperation.connectorsList, .planPrices] + changes + oneComputerChanges).map(\.rawValue))
+    static let operations = Set(([FedOperation.connectorsList, .planPrices, .manageSecretEdit] + changes + oneComputerChanges).map(\.rawValue))
 
     /// Model Catalog's module, which serves `plan.prices`.
     static let catalogModuleID = "fusiform"
@@ -48,6 +48,7 @@ enum SignInsWire {
         FedOperation.manageSyncResolve.rawValue: moduleID,
         FedOperation.manageSetThisComputerOnly.rawValue: moduleID,
         FedOperation.manageSecretSetThisComputerOnly.rawValue: moduleID,
+        FedOperation.manageSecretEdit.rawValue: moduleID,
         FedOperation.planPrices.rawValue: catalogModuleID,
     ]
 

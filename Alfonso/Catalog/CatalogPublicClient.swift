@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 enum CatalogPublicClientError: Error, Equatable {
     case invalidResponse
@@ -10,8 +11,6 @@ enum CatalogPublicClientError: Error, Equatable {
 /// cannot become requests through this client.
 final class CatalogPublicClient: @unchecked Sendable {
     static let origin = URL(string: "https://catalog.cortexkit.io")!
-    private static let cursorCharacters = CharacterSet(
-        charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
 
     private let session: URLSession
 
@@ -38,22 +37,17 @@ final class CatalogPublicClient: @unchecked Sendable {
 
     var configuration: URLSessionConfiguration { session.configuration }
 
-    func browsePage(cursor: String? = nil) async throws -> Data {
-        var components = URLComponents(
-            url: Self.origin.appendingPathComponent("v1/browse"), resolvingAgainstBaseURL: false)!
-        components.percentEncodedQuery = "limit=\(CatalogBrowseDecoder.pageLimit)"
-        if let cursor {
-            // A literal plus must survive servers that decode it as a space in query values.
-            guard let encoded = cursor.addingPercentEncoding(withAllowedCharacters: Self.cursorCharacters)
-            else { throw CatalogPublicClientError.invalidResponse }
-            components.percentEncodedQuery?.append("&cursor=\(encoded)")
-        }
-        guard let url = components.url else { throw CatalogPublicClientError.invalidResponse }
-        return try await get(url)
-    }
-
     func directorySnapshot() async throws -> Data {
         try await get(Self.origin.appendingPathComponent("v1/connectors/snapshot"))
+    }
+
+    /// Asks for this path and its query at the registry, and nowhere else. Every status is an answer, also that of a redirect, which isn't
+    /// followed.
+    func answer(to path: String, within time: Duration) async -> CatalogRules.FetchEnd {
+        guard path.hasPrefix("/"), let url = URL(string: Self.origin.absoluteString + path), url.host() == Self.origin.host() else { return .noAnswer }
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalAndRemoteCacheData, timeoutInterval: max(1, time / .seconds(1)))
+        guard let (data, response) = try? await session.data(for: request), let status = (response as? HTTPURLResponse)?.statusCode else { return .noAnswer }
+        return .answer(status: UInt16(clamping: status), body: data)
     }
 
     private func get(_ url: URL) async throws -> Data {
@@ -85,20 +79,5 @@ private final class CatalogPublicSessionDelegate: NSObject, URLSessionTaskDelega
         // Returning no request leaves the original 3xx response for the client,
         // which rejects its status. No redirect target is ever contacted.
         completionHandler(nil)
-    }
-}
-
-/// Owns a fresh public client and its readers for one opening of Catalog.
-/// Reopening Catalog therefore cannot reuse bytes or in-flight reads from an
-/// earlier opening.
-final class CatalogSession: Sendable {
-    let publicClient: CatalogPublicClient
-    let publicReader: CatalogPublicReader
-    let directoryReader: CatalogDirectoryReader
-
-    init(publicClient: CatalogPublicClient = CatalogPublicClient()) {
-        self.publicClient = publicClient
-        self.publicReader = CatalogPublicReader(client: publicClient)
-        self.directoryReader = CatalogDirectoryReader(client: publicClient)
     }
 }

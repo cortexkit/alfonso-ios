@@ -296,7 +296,7 @@ enum Refusal: CaseIterable, Sendable { case withdrawn, trustID, price, outage, u
 
 @Test func aReplacedAccountsLateCheckSendsNothing() async throws {
         let vault = try PriceVault(.body(PlanPriceTrustTestsHelpers.reply(trust: PlanPriceTrustTestsHelpers.first)))
-        let account = CatalogReviewLifetime()
+        let account = RevocableLease()
         let (model, row) = try await opened(vault, isCurrent: { account.isLive })
         let draft = try #require(model.planDraft(for: row))
         let gate = ConnectionLatch()

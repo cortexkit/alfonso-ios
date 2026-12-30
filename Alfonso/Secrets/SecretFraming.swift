@@ -71,6 +71,18 @@ enum SecretFraming {
         return out
     }
 
+    /// Writes field bytes into the buffer that will be sealed and cleared, without first copying them into separate values.
+    static func depositPlaintext(fields: [UnsafeRawBufferPointer]) -> Data {
+        let tag = Data(SecretModule.depositPlaintextTag.utf8)
+        var out = Data(capacity: fields.reduce(8 + tag.count) { $0 + 8 + $1.count })
+        append(field: tag, to: &out)
+        for field in fields {
+            withUnsafeBytes(of: UInt64(field.count).littleEndian) { out.append(contentsOf: $0) }
+            out.append(contentsOf: field)
+        }
+        return out
+    }
+
     /// Writes `field`'s length, then `field`, onto the end of `out`.
     private static func append(field: Data, to out: inout Data) {
         withUnsafeBytes(of: UInt64(field.count).littleEndian) { out.append(contentsOf: $0) }

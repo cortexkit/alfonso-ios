@@ -23,7 +23,7 @@ final class ProjectFolderVisit {
     var name = "Studio"
     let client: PretendFolders
     let peer: ProjectFolderPeer
-    let store = CatalogReviewStore()
+    let store = PairingLeases()
     let driver: FolderDriver
     @ObservationIgnored lazy var projectModel = makeProjectModel()
 
@@ -32,7 +32,7 @@ final class ProjectFolderVisit {
         peer = ProjectFolderPeer(folders: client, projectID: Self.projectID)
         self.holder = holder
         driver = FolderDriver(languages: ["en"])
-        store.setLiveBindings(accountID: Self.account, computers: [.init(publicKey: Self.key, client: peer)])
+        store.set(accountID: Self.account, computers: [.init(publicKey: Self.key, client: peer)])
         driver.know([.init(key: Self.key, name: name, client: client)])
     }
 
@@ -53,7 +53,7 @@ final class ProjectFolderVisit {
                   holder.projectID.utf8.elementsEqual(Self.projectID.utf8) else { return nil }
             return .init(publicKey: Self.key, client: peer)
         }, writeLiveness: { [weak self] computer in
-            guard let binding = self?.store.binding(accountID: Self.account, computerKey: computer.publicKey),
+            guard let binding = self?.store.lease(accountID: Self.account, computerKey: computer.publicKey),
                   binding.client === computer.client else { return nil }
             return { binding.isLive }
         }, folderDriver: { [weak self] _ in

@@ -8,6 +8,8 @@ use std::path::Path;
 use crate::rules_handle::tests::refusal_with_a_reason;
 
 const NOW: i64 = 1_060_000;
+/// The other clock, which began with the app.
+const STEADY: i64 = 5_000;
 const STUDIO: &str = "studio";
 const ALF: &str = "agent-alf";
 
@@ -49,7 +51,7 @@ impl Core {
 
     fn heard(&mut self, turn: &Value, body: &Value) -> Value {
         self.handle(
-            json!({"heard": {"id": turn["asks"][0]["id"], "now": NOW, "end": answer(body)}}),
+            json!({"heard": {"id": turn["asks"][0]["id"], "now": {"steady": STEADY, "real": NOW}, "end": answer(body)}}),
         )
     }
 
@@ -59,7 +61,7 @@ impl Core {
     }
 
     fn page(&mut self) -> Value {
-        self.ask(json!({"page": {"now": NOW}}))
+        self.ask(json!({"page": {"steady": STEADY}}))
     }
     fn asking(&mut self) -> Value {
         self.ask(json!({"asking": {}}))["asking"].take()
@@ -297,7 +299,7 @@ fn no_answer_preserves_the_list_and_a_revoke_in_doubt_accepts_its_late_end() {
     let unknown = core.handle(json!({"ended": {"id": id, "end": {"not_known": {}}}}));
     assert_eq!(unknown["calls"], json!([]));
     let result = core.handle(
-        json!({"heard": {"id": unknown["asks"][0]["id"], "end": {"no_answer": {}}, "now": NOW}}),
+        json!({"heard": {"id": unknown["asks"][0]["id"], "end": {"no_answer": {}}, "now": {"steady": STEADY, "real": NOW}}}),
     );
     assert_eq!(result["keep"], json!([]));
     assert_eq!(core.page()["holders"][0]["count"], 5);
@@ -453,7 +455,7 @@ fn a_computers_reason_stands_beside_what_it_refused() {
     core.handle(computers(&[STUDIO, "laptop"]));
     let (end, causes) = refusal_with_a_reason("store_error");
     let read = core.read("laptop");
-    core.handle(json!({"heard": {"id": read["asks"][0]["id"], "end": end, "now": NOW}}));
+    core.handle(json!({"heard": {"id": read["asks"][0]["id"], "end": end, "now": {"steady": STEADY, "real": NOW}}}));
     let reason = |computer: &str, module: Value| json!([{"causes": causes, "computer": computer, "module": module}]);
     core.list(STUDIO, &permission_list());
     let page = core.page();
@@ -480,7 +482,7 @@ fn a_computers_reason_stands_beside_what_it_refused() {
 
     // A detail that can't be read explains nothing, and the refusal counts all the same.
     let read = core.read("laptop");
-    core.handle(json!({"heard": {"id": read["asks"][0]["id"], "now": NOW,
+    core.handle(json!({"heard": {"id": read["asks"][0]["id"], "now": {"steady": STEADY, "real": NOW},
         "end": {"refused": {"code": "store_error", "detail": STANDARD.encode("{")}}}}));
     assert_eq!(core.page()["notes"][0]["reasons"], json!([]));
 }
@@ -533,6 +535,22 @@ fn unreadable_words_stay_filed_and_went_back_is_acknowledged_once() {
 }
 
 #[test]
+fn a_changed_date_makes_no_list_old() {
+    let checked = |real: i64, later: i64| {
+        let (mut core, _) = Core::new();
+        core.handle(computers(&[STUDIO]));
+        let read = core.read(STUDIO);
+        core.handle(json!({"heard": {"id": read["asks"][0]["id"], "end": answer(&permission_list()),
+            "now": {"steady": STEADY, "real": real}}}));
+        core.ask(json!({"page": {"steady": STEADY + later}}))["checked"].take()
+    };
+    let now = checked(NOW, 0);
+    assert!(now.is_object());
+    assert_eq!(checked(NOW - 31_536_000_000, 0), now);
+    assert_ne!(checked(NOW, 300_000), now);
+}
+
+#[test]
 fn malformed_requests_and_unknown_ids_never_change_state_or_echo_values() {
     let (mut core, _) = Core::new();
     core.handle(computers(&[STUDIO]));
@@ -540,8 +558,8 @@ fn malformed_requests_and_unknown_ids_never_change_state_or_echo_values() {
     let before = core.page();
     let private = "a secret in a request";
     for event in [
-        json!({"heard": {"id": ask["asks"][0]["id"], "end": {"answer": {"body": private}}, "now": NOW}}),
-        json!({"heard": {"id": ask["asks"][0]["id"], "end": {"no_answer": {}}, "now": NOW, private: true}}),
+        json!({"heard": {"id": ask["asks"][0]["id"], "end": {"answer": {"body": private}}, "now": {"steady": STEADY, "real": NOW}}}),
+        json!({"heard": {"id": ask["asks"][0]["id"], "end": {"no_answer": {}}, "now": {"steady": STEADY, "real": NOW}, private: true}}),
         json!({"sign": {"id": 800, "public_key": STANDARD.encode(private), "now": {"ms": NOW, "clock": "computer"}}}),
         json!({"read": {"computers": [private, private]}}),
     ] {
@@ -588,11 +606,11 @@ fn the_page_keeps_every_note_and_their_order() {
     core.handle(computers(&keys));
     let read = core.read("silent");
     core.handle(
-        json!({"heard": {"id": read["asks"][0]["id"], "end": {"no_answer": {}}, "now": NOW}}),
+        json!({"heard": {"id": read["asks"][0]["id"], "end": {"no_answer": {}}, "now": {"steady": STEADY, "real": NOW}}}),
     );
     let read = core.read("not-allowed");
     core.handle(json!({"heard": {"id": read["asks"][0]["id"],
-        "end": {"refused": {"code": "permissions_operator_required"}}, "now": NOW}}));
+        "end": {"refused": {"code": "permissions_operator_required"}}, "now": {"steady": STEADY, "real": NOW}}}));
     core.list(
         "module-off",
         &sample("permissions-last-read-v1/empty.json")["stopped"]["reply"],

@@ -224,7 +224,7 @@ actor DemoComputer: ModuleRoutingClient {
     }
 
     private static func send(_ body: Data, to watch: Watch) {
-        let isVerbatim = FedManagementClient.verbatimReplyOperations.contains(watch.method)
+        let isVerbatim = FedManagementClient.keepsServedKeys(watch.method)
         watch.continuation.yield(.notice(
             FedManagementWatch.normalised(body, verbatim: isVerbatim)))
     }
@@ -557,6 +557,8 @@ struct DemoPlay: Sendable {
         switch (mark, added) {
         case (["count"], _): return Data(String(count).utf8)
         case (["now"], _): return Data(String(world.startsAt + moment).utf8)
+        // The demo's phone never has an account.
+        case (["phone"], _): return Data("null".utf8)
         case (["n"], let added?): return Data(String(added.place).utf8)
         case (["id"], let added?): return Data("\"\(added.id)\"".utf8)
         default:

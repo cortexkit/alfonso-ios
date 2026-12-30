@@ -53,7 +53,7 @@ struct CatalogKeyDepositVectorTests {
         let recordedParams = sample.request.params
         let plaintext = try sample.plaintext.checked()
         let input = try JSONDecoder().decode([String: String].self, from: plaintext)
-        let material: CatalogKeyDeposit.Material
+        let material: SealedKey.Material
         if provider == "openai" {
             material = .apiKey(try #require(input["key"]))
         } else {
@@ -68,7 +68,7 @@ struct CatalogKeyDepositVectorTests {
             keys: [.init(state: "current", keyID: "fixture", publicKey: vault.publicKey.rawRepresentation)]))
         let reference = try #require(provider == "openai" ? recordedParams["connect_ref"] : "install-card:02")
         let label = recordedParams["label"] ?? ""
-        let prepared = try CatalogKeyDeposit.prepare(target: target, provider: provider, label: label,
+        let prepared = try SealedKey.prepare(target: target, provider: provider, label: label,
             connectRef: reference, material: material, sender: sender)
 
         var metadata = recordedParams.filter { $0.key != "enc_b64url" && $0.key != "ciphertext_b64url" }
@@ -104,7 +104,7 @@ struct CatalogKeyDepositVectorTests {
         let target = try SecretDepositTarget(.init(memberID: memberID,
             keys: [.init(state: "current", keyID: "fixture", publicKey: vault.publicKey.rawRepresentation)]))
         func prepare(label: String?, connectRef: String = "catalog:fixture") throws {
-            _ = try CatalogKeyDeposit.prepare(target: target, provider: "openai", label: label, connectRef: connectRef,
+            _ = try SealedKey.prepare(target: target, provider: "openai", label: label, connectRef: connectRef,
                                               material: .apiKey("invented"), sender: sender)
         }
         let longestLabel = String(String(repeating: "Az9.-_", count: 11).prefix(64))
@@ -112,14 +112,14 @@ struct CatalogKeyDepositVectorTests {
             #expect(throws: Never.self, "\(String(describing: label))") { try prepare(label: label) }
         }
         for label in [" ", "\t", " Work", "Work label", "Work:1", "Work/1", "Wörk", longestLabel + "a"] {
-            #expect(throws: CatalogKeyDeposit.Fault.invalidLabel, "\(label.debugDescription)") { try prepare(label: label) }
+            #expect(throws: SealedKey.Fault.invalidLabel, "\(label.debugDescription)") { try prepare(label: label) }
         }
         let longestReference = String(repeating: "catalog:", count: 16)
         for reference in ["a", "catalog:Az9.-_", longestReference] {
             #expect(throws: Never.self, "\(reference.utf8.count) bytes") { try prepare(label: nil, connectRef: reference) }
         }
         for reference in ["", " ", "catalog key", "catalog/key", "catalogé", longestReference + "a"] {
-            #expect(throws: CatalogKeyDeposit.Fault.invalidConnectRef, "\(reference.debugDescription)") {
+            #expect(throws: SealedKey.Fault.invalidConnectRef, "\(reference.debugDescription)") {
                 try prepare(label: nil, connectRef: reference)
             }
         }

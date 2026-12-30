@@ -33,10 +33,13 @@ extension CatalogRules {
     public struct App: Encodable, Equatable, Sendable {
         public let languages: [String]
         public let device: PermissionRules.Device
+        public let check: ApprovalMachine.App.Check
 
-        public init(languages: [String] = Locale.preferredLanguages, device: PermissionRules.Device = .iPhone) {
+        public init(languages: [String] = Locale.preferredLanguages, device: PermissionRules.Device = .iPhone,
+                    check: ApprovalMachine.App.Check = .screenLock) {
             self.languages = languages
             self.device = device
+            self.check = check
         }
     }
 
@@ -73,7 +76,7 @@ extension CatalogRules {
     }
 
     /// The registry's kind and exact name, never a package's display title.
-    public struct PackageKey: Codable, Equatable, ApprovalPayload {
+    public struct PackageKey: Codable, Hashable, ApprovalPayload {
         public let kind: String
         public let name: String
         public init(kind: String, name: String) { self.kind = kind; self.name = name }
@@ -87,6 +90,31 @@ extension CatalogRules {
     public enum Command: Codable, Equatable, ApprovalPayload {
         case button
         case approval(computer: String)
+        case underWay(computer: String, change: InstallChange)
+        case other(String)
+
+        public init(from decoder: any Decoder) throws {
+            let tag = try SendingTag(decoder)
+            switch tag.word {
+            case "button": self = .button
+            case "approval": self = .approval(computer: try tag.contents().field("computer"))
+            case "under_way":
+                let box = try tag.contents()
+                self = .underWay(computer: try box.field("computer"), change: try box.field("change"))
+            default: self = .other(tag.word)
+            }
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            switch self {
+            case .button: try ApprovalFields().tagged("button", to: encoder)
+            case let .approval(computer): try ApprovalFields(("computer", computer)).tagged("approval", to: encoder)
+            case let .underWay(computer, change):
+                try ApprovalFields(("computer", computer), ("change", change)).tagged("under_way", to: encoder)
+            case .other:
+                throw EncodingError.invalidValue(self, .init(codingPath: encoder.codingPath, debugDescription: "Unknown catalog command"))
+            }
+        }
     }
 
     public typealias ReadEnd = PermissionRules.ReadEnd
@@ -120,6 +148,16 @@ extension CatalogRules {
         case packageOpens(key: PackageKey), packageCloses(key: PackageKey)
         case open(key: PackageKey, version: UInt64, command: Command)
         case closeSheet
+        case yes(version: UInt64, choices: UInt64, review: String, digest: String, key: String)
+        case choose(version: UInt64, list: String, choice: String, on: Bool)
+        case tickAccess(version: UInt64, package: String, on: Bool)
+        case rowsWereRead(id: UInt64)
+        case readTicksAgain, checkAgain
+        case openSource(version: UInt64, package: String)
+        case openFiles(version: UInt64, package: String)
+        case readAgain, closeText
+        case signing(computer: String, place: ApprovalMachine.Computers, signing: ApprovalMachine.SigningHere)
+        case signed(id: UInt64, end: ApprovalMachine.SignEnd)
         case found(key: String, bytes: Data?)
         case kept(key: String), notKept(key: String)
         case tick

@@ -42,6 +42,8 @@ package enum SecretModule {
     /// computer (`secret.delete {name, computer, items}`).
     package static let deleteElsewhere = "secret-delete-elsewhere/v1"
 
+    package static let editSavedKey = "secret-edit/v1"
+
     /// The version tag every approval envelope carries.
     package static let envelopeTag = "ck-secret-use-envelope/v1"
 

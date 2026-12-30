@@ -29,11 +29,14 @@ package final class UnsavedForm {
     package func close() {
         guard !isBusy, let page, page.presentedViewController == nil else { return }
         guard isUnsaved() else { return page.dismiss(animated: true) }
+        Self.confirmDiscard(from: page) { [weak page] in page?.dismiss(animated: true) }
+    }
+
+    /// Uses the same question for a form that leaves by going back rather than dismissing a sheet.
+    package static func confirmDiscard(from page: UIViewController, discard: @escaping () -> Void) {
         PaperConfirmationController(.init(
             title: String(localized: .Shared.formDiscardAsk),
             confirmTitle: String(localized: .Shared.makeupDiscardYes),
-            cancelTitle: String(localized: .Shared.makeupKeepEditing))) { [weak page] in
-            page?.dismiss(animated: true)
-        }.present(from: page)
+            cancelTitle: String(localized: .Shared.makeupKeepEditing)), onConfirm: discard).present(from: page)
     }
 }

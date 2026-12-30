@@ -11,6 +11,7 @@ A world is a folder of files: invented computers, and what they answer. An app p
 - A file whose name ends in `.json` is JSON in UTF-8. Marks are filled in, and moments are moved.
 - Any other file is passed on byte for byte. This is for the few operations whose reply isn't JSON, such as `artifact.read_range` on the iPhone.
 - The index names a file by its path in the folder, with `/` between the parts and the same capitals.
+- A file that the index doesn't name is left alone. It's no mistake.
 
 ## The index
 
@@ -50,7 +51,7 @@ A step happens at one `computer`, at the moment `at`, in milliseconds from the s
 | Member | Meaning |
 |---|---|
 | `reachable` | `false`: the computer falls silent, and all its open watches end. `true`: it can be reached. Before the first step that says so, it can't. |
-| `restarts` | Only with `reachable: false`: it has said before that it restarts. |
+| `restarts` | Only with `reachable: false`: it has said before that it restarts. Without it, it's a mistake. |
 | `answers` | Call and file: from now on, this call gets this body. |
 | `opens` | Call and files: from now on, a watch of this call begins with these notices. |
 | `notices` | Call and files: the watches of this call that are open get these notices now, in this order. |
@@ -107,6 +108,7 @@ A mark is a text that stands for a whole value and is replaced, quotation marks 
 |---|---|
 | `"@count"` | How often something has changed at this computer: a number that goes up. |
 | `"@now"` | The present moment of the world in Unix milliseconds. |
+| `"@phone"` | The fingerprint of the phone in the invented account, or null before it has one. |
 | `"@list.name"` | The whole list as a JSON array. |
 | `"@n"` | In a value that is being added: its place in the list, counted from 1. |
 | `"@id"` | In a value that is being added: a new id. |
@@ -114,7 +116,7 @@ A mark is a text that stands for a whole value and is replaced, quotation marks 
 
 - **What is a mark:** a value that as a whole is `@` and names of letters (a to z, A to Z), digits, `_` and `-`, with one dot between two names. `"@oak, look here"` is a text and stays. The name of a member is never a mark.
 - **What was filled in isn't looked at again.** If the person writes `@now`, it stays that.
-- `@count`, `@now` and `@list.name` have this meaning everywhere, also if the call has a parameter of that name. `@n` and `@id` have theirs only in a value that is being added. Elsewhere they're the parameters `n` and `id`.
+- `@count`, `@now`, `@phone` and `@list.name` have this meaning everywhere, also if the call has a parameter of that name. With a second name they're ordinary parameters: `@count.x` is the member `x` of the parameter `count`. `@list` alone is the parameter `list`, and `@list.a.b` is a mistake, because a list's name has no dot. `@n` and `@id` have theirs only in a value that is being added. Elsewhere they're the parameters `n` and `id`.
 - **`@id`** becomes `"demo-1"`, `"demo-2"` and so on. Each computer counts for itself, and each added value that contains `@id` gets one number. If it stands twice in one value, both are the same.
 - **`@count`** goes up by one with each step at this computer, each line of `changes` whose `reply` isn't null, and each entry of a `then`.
 
@@ -151,13 +153,30 @@ What is moved is the value of each member whose name stands in `moments`, also i
 - a whole number, as milliseconds,
 - a text, as RFC 3339. It's written in UTC with `Z` and with as many digits after the seconds as it had before. Digits that don't fit are cut off, not rounded. Without digits it stays without.
 
+A list that stands in such a list isn't touched. Anything else is a mistake, also as one entry of a list: `true`, `1.5`, `"yesterday"`.
+
 `null`, a mark and an object are left alone. Members with other names are never touched, even if they look like a moment.
 
 ## Watches
 
 A watch begins with `opens` and gets all later notices of its call in their order. It ends when the app ends it, when the computer falls silent, or when the demo is over.
 
-`delay` belongs to replies: a player works a reply out at the moment of the call and hands it over `delay` later. Notices come at once.
+`delay` belongs to replies: a player works a reply out at the moment of the call and hands it over `delay` later. If the computer falls silent in between, what a change does has happened, and its reply still arrives. The answer to a call that only reads may be lost. Notices come at once.
+
+## A chat as one list
+
+A chat is read with `session.chat_watch` and `session.chat_read`, and all apps keep it by one shared rule. That rule asks for more than a file can say by itself, so a chat has this form:
+
+- **`names`** has `"session.chat_watch": "session"` and `"session.chat_read": "session"`.
+- **One list for each chat** holds the finished entries. Each has `"rev": "@count"`, a stable `id` and `"place": "@id"`. Places are compared letter by letter, so the numbers of the ids need the same length: a list whose name comes first uses up the numbers with fewer digits.
+- **`opens`** has two files for the chat's watch. The first is `{"log": "demo", "asOf": 0, "after": 0, "view": "full", "entries": "@list.name", "stretches": [{}]}`. The second is a notice with the entry `chat`, which says what the chat is doing, and with a step that is still running. Neither may stand in the list, because a value of a list never changes. `instead` chooses the second file by what has happened.
+- **`asOf` and `after` are 0 everywhere.** The rule takes a notice only if its `after` is the last `asOf`, and no mark names the count of the change before. Only the `rev` of the entries decides what is newer.
+- **Something new** is added to the list, and the watch is told (`tells`). It then gets both files again, which is right at any moment.
+- **A growing reply** comes as `notices` with one entry: always the same `id`, `"state": "writing"`, more words each time, and a place behind all others, such as `z`. The finished entry has the same `id` and is added to the list.
+- **The person's message** has `"id": "@clientMessageId"`. By this name the app finds the message that it has sent.
+- **`session.chat_read`** gets the first file as a reply.
+
+`alfonso/` has three chats of this form.
 
 ## Mistakes
 
@@ -174,4 +193,4 @@ A mistake in a world must show when it's loaded and never while somebody uses th
 
 ## Changing a world
 
-`check/` is written by `make-check.py`. Its own page says what it's for.
+`check/` is written by `make-check.py`, and `alfonso/`, the world that the apps show, by `make-world.py`. Each has a page of its own that says what it's for.

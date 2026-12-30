@@ -158,7 +158,7 @@ struct GrantPhoneRecordingTests {
         let dir = fixtures.appendingPathComponent(set)
         let files = try FileManager.default.contentsOfDirectory(atPath: dir.path).sorted()
         let json = files.filter { $0.hasSuffix(".json") }
-        #expect(json.count == (set == "secret-use-fleet-statements-v1" ? 75 : 14))
+        #expect(json.count == (set == "secret-use-fleet-statements-v1" ? 76 : 14))
         for file in json {
             let raw = try JSONSerialization.jsonObject(with: Data(contentsOf: dir.appendingPathComponent(file)))
             try replaySecretUseCalls(try #require(raw as? Object), file: file)
@@ -172,6 +172,13 @@ struct GrantPhoneRecordingTests {
             return
         }
         let call = sample["answer"] as? Object ?? sample["request"] as? Object ?? sample
+        // Some files hold several calls, each by the name of what had happened.
+        if call["method"] == nil {
+            let named = call.values.compactMap { $0 as? Object }
+            try #require(!named.isEmpty && named.count == call.count, "\(file)")
+            for entry in named { try replaySecretUseCalls(entry, file: file) }
+            return
+        }
         let method = try #require(call["method"] as? String, "\(file)")
         let reply = try object(call, "reply")
         let data = try JSONSerialization.data(withJSONObject: reply)

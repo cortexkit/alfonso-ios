@@ -122,4 +122,28 @@ struct AutomationReviewsTests {
         free.restore = nil
         #expect(FlowPresentation.offered(free, served: Set(FlowAction.allCases)).contains(.resume))
     }
+
+    /// The rows as a computer serves them while its review waits.
+    @Test func aRecordedRowIsHeldInTheListAndOnItsPage() async throws {
+        func recorded(_ name: String) throws -> Data {
+            try Data(contentsOf: TestFolders.fixtures.appendingPathComponent("restore-rows-v1-pretag/\(name).json"))
+        }
+        let computer = PretendRestoreComputer(PretendRestoreComputer.everything)
+        await computer.answer(.flowRestoreStatus, .success(try RestoreSamples.data(RestoreSamples.review("mixed")["status"])))
+        await computer.serve(try recorded("overview"))
+        let model = FlowsModel(computers: [.init(id: "studio", name: "studio", client: computer)], reviews: reviews(computer))
+        model.reviews.setInView(true)
+        await model.refresh()
+        try #require(await eventually { model.reviews.held["studio"]?["restore-review-sample"] != nil })
+        let held = try #require(model.reviews.held["studio"]?["restore-review-sample"])
+        #expect(!held.canGoOn && held.label == "Off since studio was brought back")
+        #expect(held.reason == "The restored computer couldn’t verify this automation.")
+
+        let row = try #require(model.served["studio"]?.overview?.flows.first)
+        let page = try FlowDetails(reply: recorded("details")).flow
+        for flow in [row, page] {
+            #expect(flow.restore != nil)
+            #expect(!FlowPresentation.offered(flow, served: Set(FlowAction.allCases)).contains(.resume))
+        }
+    }
 }

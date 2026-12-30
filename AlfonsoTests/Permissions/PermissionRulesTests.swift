@@ -6,6 +6,7 @@ import Testing
 struct PermissionRulesTests {
     private typealias Rules = PermissionRules
     private static let now: Int64 = 1_060_000
+    private static let clocks = Rules.Clocks(steady: 5_000, real: now)
 
     private struct Fixture: Decodable {
         struct Kept: Decodable { let bytes: Data? }
@@ -47,8 +48,8 @@ struct PermissionRulesTests {
         let read = try rules.handle(.read(computers: ["studio"]))
         #expect(read == replies.turns[2])
         let listing = try #require(read.asks.first)
-        #expect(try rules.handle(.heard(id: listing.id, end: .answer(body: body("list-all-ok.json")), now: Self.now)) == replies.turns[3])
-        #expect(try rules.page(now: Self.now) == replies.pages[0])
+        #expect(try rules.handle(.heard(id: listing.id, end: .answer(body: body("list-all-ok.json")), now: Self.clocks)) == replies.turns[3])
+        #expect(try rules.page(steady: Self.clocks.steady) == replies.pages[0])
         let holder = try rules.holder(.fonso(id: "agent-alf"), now: Self.now)
         #expect(holder == replies.holders[0])
         let search = try rules.search("github.com", now: Self.now)
@@ -57,7 +58,7 @@ struct PermissionRulesTests {
         let pressed = try rules.handle(.press(row: row.key))
         #expect(pressed == replies.turns[4])
         let fresh = try #require(pressed.asks.first)
-        #expect(try rules.handle(.heard(id: fresh.id, end: .answer(body: body("list-all-unchanged.json")), now: Self.now)) == replies.turns[5])
+        #expect(try rules.handle(.heard(id: fresh.id, end: .answer(body: body("list-all-unchanged.json")), now: Self.clocks)) == replies.turns[5])
         let asking = try rules.asking()
         #expect(asking == replies.asking[0])
         guard case .question(let question) = try #require(asking) else {

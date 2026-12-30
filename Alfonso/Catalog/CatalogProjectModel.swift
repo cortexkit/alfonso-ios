@@ -56,17 +56,24 @@ import SignedKit
     ]
 
     private let projectID: String
-    private let owner: () -> CatalogInstalledStore.Computer?
+    /// The project's own computer.
+    struct Computer: Sendable {
+        let publicKey: String
+        let client: any ManagementClient & AnyObject
+        var clientID: ObjectIdentifier { ObjectIdentifier(client) }
+    }
+
+    private let owner: () -> Computer?
     /// The last check before a write's frame is written, which runs off the
     /// main actor. Nil keeps the page read-only.
-    private let writeLiveness: (CatalogInstalledStore.Computer) -> (@Sendable () -> Bool)?
+    private let writeLiveness: (Computer) -> (@Sendable () -> Bool)?
     private let makeRequestKey: () -> String
-    private let folderDriver: ((CatalogInstalledStore.Computer) -> FolderDriver?)?
+    private let folderDriver: ((Computer) -> FolderDriver?)?
     private let markFolderPath: (String) -> [FolderRules.PathStep]
     @ObservationIgnored private var foldersVisible = false
     private(set) var folderApprovals: FolderPageVisit?
     /// The computer whose facts are being read or shown.
-    private var bound: CatalogInstalledStore.Computer?
+    private var bound: Computer?
     @ObservationIgnored private var activeKey: String?
     @ObservationIgnored private var ownerCheck: UInt64 = 0
     @ObservationIgnored private var reading: Task<Void, Never>?
@@ -75,7 +82,7 @@ import SignedKit
     @ObservationIgnored private var readGeneration = 0
     /// Revoked when the decision is cancelled or replaced or loses its owner,
     /// so a write still waiting for its connection is never sent.
-    @ObservationIgnored private var lease: CatalogReviewLifetime?
+    @ObservationIgnored private var lease: RevocableLease?
     @ObservationIgnored private var operation = UUID()
     @ObservationIgnored private var lostReply: LostReply?
 
@@ -93,9 +100,9 @@ import SignedKit
     /// change before a tap arrives.
     private(set) var displayID = UUID()
 
-    init(projectID: String, owner: @escaping () -> CatalogInstalledStore.Computer?,
-         writeLiveness: @escaping (CatalogInstalledStore.Computer) -> (@Sendable () -> Bool)? = { _ in nil },
-         folderDriver: ((CatalogInstalledStore.Computer) -> FolderDriver?)? = nil,
+    init(projectID: String, owner: @escaping () -> Computer?,
+         writeLiveness: @escaping (Computer) -> (@Sendable () -> Bool)? = { _ in nil },
+         folderDriver: ((Computer) -> FolderDriver?)? = nil,
          markFolderPath: @escaping (String) -> [FolderRules.PathStep],
          makeRequestKey: @escaping () -> String = { UUID().uuidString.lowercased() }) {
         self.projectID = projectID
@@ -175,7 +182,7 @@ import SignedKit
         follow(current)
     }
 
-    private func read(_ computer: CatalogInstalledStore.Computer, generation: Int) -> Task<Void, Never> {
+    private func read(_ computer: Computer, generation: Int) -> Task<Void, Never> {
         let reader = CatalogComputerReader(management: computer.client)
         let client = computer.client
         let projectID = projectID
@@ -216,7 +223,7 @@ import SignedKit
 
     /// The computer's operation list can change without a new client, for
     /// example when it grants this phone more operations. Check them again.
-    private func follow(_ computer: CatalogInstalledStore.Computer) {
+    private func follow(_ computer: Computer) {
         following?.cancel()
         following = nil
         guard let source = computer.client as? any ManagementCatalogSource else { return }
@@ -275,7 +282,7 @@ import SignedKit
         Task { [weak self] in self?.checkOwner(on: key, replacing: currentCheck) }
     }
 
-    private func openFolders(on computer: CatalogInstalledStore.Computer) {
+    private func openFolders(on computer: Computer) {
         guard foldersVisible, folderApprovals?.isOpen != true, let driver = folderDriver?(computer) else { return }
         folderApprovals = FolderPageVisit(driver: driver, computer: computer.publicKey, project: projectID)
     }
@@ -340,7 +347,7 @@ extension CatalogProjectModel {
         guard writable([.projectPackChangePreview]) != nil, let packAnswer else { return nil }
         let domain: String? = if case .success(let value)? = self.domain { value } else { nil }
         let choices = CatalogProjectChoices(current: packAnswer, domain: domain, kinds: kinds,
-                                            sameComputerInstalled: installed.map { .init(answer: $0, freshness: .current) })
+                                            installed: installed)
         var rows: [Action.PackChoice] = []
         switch (choices.checked, assignment) {
         case (.followsDefault?, .followsDefault):
@@ -544,7 +551,7 @@ private extension CatalogProjectModel {
         return .explicit(package)
     }
 
-    func liveOwner() -> CatalogInstalledStore.Computer? {
+    func liveOwner() -> Computer? {
         guard let key = activeKey, let bound, let current = owner(), current.publicKey == key,
               current.client === bound.client else { return nil }
         return current
@@ -552,13 +559,13 @@ private extension CatalogProjectModel {
 
     /// The owner, its write binding and the computer's offered operations
     /// must all allow a control.
-    func writable(_ needed: [FedOperation]) -> CatalogInstalledStore.Computer? {
+    func writable(_ needed: [FedOperation]) -> Computer? {
         guard let offered, needed.allSatisfy(offered.contains), let computer = liveOwner(),
               writeLiveness(computer)?() == true else { return nil }
         return computer
     }
 
-    func isCurrent(_ token: UUID, on computer: CatalogInstalledStore.Computer) -> Bool {
+    func isCurrent(_ token: UUID, on computer: Computer) -> Bool {
         operation == token && !Task.isCancelled && liveOwner()?.client === computer.client
     }
 
@@ -575,7 +582,7 @@ private extension CatalogProjectModel {
     /// Starts a decision with its own lease. Nil leaves the step for the caller.
     func begin(_ next: Action.Step?) {
         retire()
-        lease = CatalogReviewLifetime()
+        lease = RevocableLease()
         if let next { show(next) }
     }
 
