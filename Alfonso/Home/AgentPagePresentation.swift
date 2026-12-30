@@ -120,7 +120,8 @@ enum AgentPagePresentation {
     ///
     /// Prefrontal reports whether the agent's head is in a turn (`activity`) and
     /// when that began (`activityAtMs`). A busy agent reads "Working". An idle
-    /// one reads "Idle", with how long ago its last turn ended.
+    /// one reads "Idle", with how long ago its last turn ended. A turn that
+    /// stands still, such as at its account's usage limit, reads "Paused".
     /// When prefrontal can't say, because it doesn't report
     /// activity or has restarted since the agent's last turn, the board's
     /// status words stand in with no time: the row's other time,
@@ -168,7 +169,11 @@ enum AgentPagePresentation {
             break
         }
         if row.saysStoppedByError { return StateLine(text: String(localized: .Home.standingStoppedByError), tone: .fault) }
-        switch row.activity {
+        switch row.activityNow {
+        case "paused":
+            let next = row.paused?.nextMs.map { Date(timeIntervalSince1970: Double($0) / 1_000) }
+            guard let next, next > now else { return StateLine(text: String(localized: .Home.standingPaused), tone: .quiet) }
+            return StateLine(text: String(localized: .Home.standingPausedUntil(time: SentenceValues(now: now).moment(next))), tone: .quiet)
         case "busy":
             return StateLine(text: String(localized: .Home.standingWorking), tone: .working)
         case "idle":

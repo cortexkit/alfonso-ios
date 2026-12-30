@@ -74,6 +74,8 @@ struct AvatarRenderingTests {
                                           computerAnswers: false) == .neutral)
         #expect(AgentCreatureMood.resolve(activity: "busy", activityAtMs: nil, needsYou: true, board: nil, now: now,
                                           computerAnswers: false) == .waiting)
+        // A paused turn rests, unless something waits for the person.
+        #expect(mood("paused", nil, board: blocked) == .sleepy && mood("paused", nil, waiting: true) == .waiting)
         #expect(mood("idle", 0, waiting: true, board: blocked) == .waiting)
         #expect(mood("idle", 0, board: blocked) == .sleepy)
         #expect(mood("idle", nil, board: blocked) == .blocked)

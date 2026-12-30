@@ -2505,7 +2505,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     private func dockItemsWithChatStartLines(_ items: [DockItem], now: Date) -> [DockItem] {
         let lines = Dictionary(latestRows.compactMap { row -> (String, String)? in
-            guard row.agent.chatStartStatus != nil || row.agent.saysStoppedByError else { return nil }
+            guard row.agent.chatStartStatus != nil || row.agent.saysStoppedByError || row.agent.paused != nil else { return nil }
             let state = AgentPagePresentation.stateLine(for: row.agent, now: now, reach: reach(for: row.id))
             return (row.id, state.text)
         }, uniquingKeysWith: { first, _ in first })
@@ -2680,7 +2680,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func currentCreatureMoods(at time: Date) -> [String: Mood] {
         Dictionary(latestRows.map { row in
             (row.id, AgentCreatureMood.resolve(
-                activity: row.agent.activity, activityAtMs: row.agent.activityAtMs,
+                activity: row.agent.activityNow, activityAtMs: row.agent.activityAtMs,
                 needsYou: needsYouByAgent[row.id] != nil, board: moodBoards[row.id], now: time,
                 computerAnswers: reach(for: row.id) == .answering))
         }, uniquingKeysWith: { first, _ in first })
@@ -2689,7 +2689,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     func agentPageRobotInput(for agentID: String) -> AgentPageRobotInput? {
         guard let row = latestRows.first(where: { $0.id == agentID }), let avatar = row.displayAvatar else { return nil }
         return AgentPageRobotInput(avatar: avatar, mood: creatureMoods[agentID] ?? .neutral,
-                                   activity: row.agent.activity,
+                                   activity: row.agent.activityNow,
                                    requests: Set(needsYouByAgent[agentID, default: []].map(\.id)))
     }
 

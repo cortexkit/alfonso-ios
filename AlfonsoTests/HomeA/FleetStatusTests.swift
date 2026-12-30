@@ -88,6 +88,23 @@ struct FleetStatusReducerTests {
         }
     }
 
+    @Test func aPausedFonsoIsReadFromTheRecordedReplyAndAPatchEndsThePause() throws {
+        let reply = try Data(contentsOf: SignedSample.fixtures.appendingPathComponent("fleet-paused-0115-pretag/response.paused.json"))
+        let row = try #require(try JSONDecoder().decode(AgentFleetResidenceReply.self, from: reply).agents?.first)
+        #expect(row.paused?.reason == "account_limit" && row.paused?.nextMs == 1_700_000_060_000)
+
+        var watch = FleetStatusWatch()
+        let agents = try #require(try JSONSerialization.jsonObject(with: reply) as? [String: Any])["agents"] as? [[String: Any]]
+        let first = try watch.apply(FleetStatusSamples.data(["kind": "resync", "cursor": "a", "final": true, "agents": #require(agents)]))
+        #expect(first?.first?.paused == row.paused)
+        let other = try watch.apply(FleetStatusSamples.data(["kind": "changes", "cursor": "b", "final": true,
+                                                             "agents": [["agentId": "agent-a", "activity": "busy"]]]))
+        #expect(other?.first?.paused == row.paused)
+        let ended = try watch.apply(FleetStatusSamples.data(["kind": "changes", "cursor": "c", "final": true,
+                                                             "agents": [["agentId": "agent-a", "paused": NSNull()]]]))
+        #expect(ended?.first?.paused == nil && ended?.first?.activity == "busy")
+    }
+
     @Test func aStateThatThisAppDoesntKnowReadsLikeAWait() throws {
         let data = Data(#"{"agentId":"ada","residence":null,"status":{"state":"later","text":"A reason"}}"#.utf8)
         let status = try #require(try JSONDecoder().decode(AgentFleetCoreRow.self, from: data).chatStartStatus)

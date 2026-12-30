@@ -48,24 +48,24 @@ struct WaitingWorkTests {
         #expect(texts.dropFirst(tab + 1).first == "\(running + 1)", "\(texts.prefix(24))")
     }
 
-    /// The recorded reply as computers send it after Agent Coordination 0.1.13: it also says what is missing.
-    private static func namingWhatIsMissing() throws -> Data {
+    /// The recorded reply as Agent Coordination 0.1.13 and earlier send it: without what is missing.
+    private static func withoutWhatIsMissing() throws -> Data {
         let recorded = String(decoding: try WorkTreeTestsHelpers.agentReply("waiting-launch"), as: UTF8.self)
-        let reason = #""reason":"paid_choice""#
-        try #require(recorded.contains(reason))
-        return Data(recorded.replacingOccurrences(of: reason, with: #"\#(reason),"waits_for":"paid_choice""#).utf8)
+        let missing = #","waits_for":"paid_choice""#
+        try #require(recorded.contains(missing))
+        return Data(recorded.replacingOccurrences(of: missing, with: "").utf8)
     }
 
     /// A computer that doesn't say what is missing sends only the word it has stored, and nobody is asked for a decision because of that.
     @Test func withoutTheMissingThingItSaysOnlyThatItWaits() async throws {
-        let client = WorkTreeSampleClient([try WorkTreeTestsHelpers.agentReply("waiting-launch")])
+        let client = WorkTreeSampleClient([try Self.withoutWhatIsMissing()])
         let entry = try #require(try await AgentDetailsTestPage.source(client: client).details.waiting.first)
         let said = try #require(AgentHistoryPresentation.waitReason(entry, on: "Studio", now: Self.now, languages: ["en"]))
         #expect(said.hasPrefix("Waits for a model. Next try: "), "\(said)")
     }
 
     @Test func itSaysWhyItWaitsAndWhenItIsTriedAgain() async throws {
-        let client = WorkTreeSampleClient([try Self.namingWhatIsMissing()])
+        let client = WorkTreeSampleClient([try WorkTreeTestsHelpers.agentReply("waiting-launch")])
         let entry = try #require(try await AgentDetailsTestPage.source(client: client).details.waiting.first)
         let said = try #require(AgentHistoryPresentation.waitReason(entry, on: "Studio", now: Self.now, languages: ["en"]))
         #expect(said.hasPrefix("Waits for your decision about a pay-per-use key. Next try: "), "\(said)")
@@ -77,7 +77,7 @@ struct WaitingWorkTests {
 
     @Test func pictures() async throws {
         for (name, style) in [("light", UIUserInterfaceStyle.light), ("dark", .dark)] {
-            let source = try await AgentDetailsTestPage.source(client: WorkTreeSampleClient([try Self.namingWhatIsMissing()]), computer: "Studio")
+            let source = try await AgentDetailsTestPage.source(client: WorkTreeSampleClient([try WorkTreeTestsHelpers.agentReply("waiting-launch")]), computer: "Studio")
             let (preferences, forget) = AgentDetailsTestPage.preferences()
             defer { forget() }
             let page = AgentDetailsPageController(source: source, preferences: preferences, now: { Self.now })

@@ -13,7 +13,7 @@ struct ChatListTests {
         let screen: [[String: Any]]
 
         init(_ name: String) throws {
-            let folder = name == "steer" ? "chat-list-steer-pretag" : "chat-list-played-draft-6"
+            let folder = name == "steer" ? "chat-list-steer-pretag" : "chat-list-played-draft-7-pretag"
             let file = TestFolders.fixtures.appendingPathComponent("\(folder)/\(name).json")
             let raw = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
             opened = try JSONSerialization.data(withJSONObject: #require(raw["opened"]))

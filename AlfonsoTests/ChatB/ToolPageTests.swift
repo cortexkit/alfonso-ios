@@ -2129,6 +2129,196 @@ struct ToolPageTests {
         #expect(lines.map(\.number) == [17, 18, 19])
     }
 
+    @Test func publishedGrepFilesOpenFromTheirHeadsAndNumberedLines() throws {
+        let sample = try OpenFileSample("grep-three-files")
+        let (body, taps) = try openFileBlock(sample, .matches)
+        let buttons = descendants(UIButton.self, in: body)
+        #expect(buttons.map(\.accessibilityLabel) == [
+            "Open alder.txt, field-notes, 1 line", "Open birch.txt, field-notes, 1 line", "Open cypress.txt, field-notes, 1 line"
+        ])
+        #expect(descendants(UILabel.self, in: body).filter { $0.text == "Open" }.count == 3)
+        for button in buttons { button.sendActions(for: .primaryActionTriggered) }
+        let paths = ["alder.txt", "birch.txt", "cypress.txt"].map { "/sample/marsh-survey/field-notes/" + $0 }
+        #expect(taps.files.map(\.path) == paths)
+        #expect(taps.files.map(\.line) == [1, 1, 1])
+
+        for source in descendants(ToolPageSourceView.self, in: body) {
+            source.setNeedsLayout()
+            source.layoutIfNeeded()
+            let line = try #require(source.accessibilityElements?.first as? UIAccessibilityElement)
+            #expect(line.accessibilityLabel == "1, waterline near the footpath")
+            #expect(line.accessibilityTraits.contains(.button))
+            #expect(line.accessibilityFrameInContainerSpace.width == source.bounds.width)
+            #expect(line.accessibilityActivate())
+        }
+        #expect(taps.files.map(\.path) == paths + paths)
+        #expect(taps.files.allSatisfy { $0.foundText == "waterline near the footpath" })
+
+        let (multi, chosen) = try openFileBlock(OpenFileSample("grep"), .matches)
+        let head = try #require(descendants(UIButton.self, in: multi).first)
+        #expect(head.accessibilityLabel == "Open display.rs, src, 3 lines")
+        head.sendActions(for: .primaryActionTriggered)
+        let source = try #require(descendants(ToolPageSourceView.self, in: multi).first)
+        let third = try #require(source.accessibilityElements?.last as? UIAccessibilityElement)
+        #expect(third.accessibilityActivate())
+        #expect(chosen.files.map(\.line) == [1, 3])
+        #expect(chosen.files.map(\.foundText) == ["fn publish() {}", "fn retire() {}"])
+    }
+
+    @Test func fileRowsRespectComputerIdentityAndKeepTheNativePath() throws {
+        let outside = try OpenFileSample("read-outside-project")
+        let (body, opened) = try openFileBlock(outside, .rows)
+        let button = try #require(descendants(UIButton.self, in: body).first)
+        button.sendActions(for: .primaryActionTriggered)
+        #expect(opened.files.map(\.path) == ["/sample/shared/field note # %:copy.txt"])
+        #expect(opened.files.first?.line == nil)
+        #expect(opened.files.first?.foundText == nil)
+
+        let (outline, symbols) = try openFileBlock(OpenFileSample("outline"), .rows)
+        for row in descendants(UIButton.self, in: outline) { row.sendActions(for: .primaryActionTriggered) }
+        #expect(symbols.files.map(\.path) == Array(repeating: "/sample/marsh-survey/src/display.rs", count: 3))
+        #expect(symbols.files.map(\.line) == [1, 2, 3])
+        #expect(symbols.files.allSatisfy { $0.foundText == nil })
+
+        let cases: [(OpenFileSample, ToolPageBlock.Kind, String)] = [
+            (try OpenFileSample("read"), .rows, OpenFileSample.machine),
+            (try OpenFileSample("grep-three-files"), .matches, "different-computer")
+        ]
+        for (sample, kind, machine) in cases {
+            let (plain, taps) = try openFileBlock(sample, kind, machine: machine)
+            #expect(descendants(UIButton.self, in: plain).isEmpty)
+            #expect(!texts(in: plain).contains("Open"))
+            #expect(descendants(ToolPageSourceView.self, in: plain).allSatisfy { $0.accessibilityElements == nil })
+            #expect(taps.files.isEmpty)
+        }
+    }
+
+    @Test func filePathUsesDetailBeforeRecordAndNeverLeavesItsRoot() throws {
+        let sample = try OpenFileSample("grep")
+        let details = ToolCallDetailReply(callKey: "sample", detail: #"{"root":"C:\\work\\marsh"}"#)
+        let scope = try #require(sample.scope(detail: details))
+        #expect(scope.file(id: #"file:src\io.rs"#)?.path == #"C:\work\marsh\src\io.rs"#)
+        #expect(scope.file(id: "file:src/sub/../io.rs")?.path == #"C:\work\marsh\src\io.rs"#)
+        #expect(scope.file(id: #"file:src\..\..\elsewhere.rs"#) == nil)
+        #expect(scope.file(id: #"file:.. \elsewhere.rs"#) == nil)
+        #expect(scope.file(id: #"file:\\server\share\src.rs"#) == nil)
+        #expect(scope.file(id: "file:C:drive-relative.txt") == nil)
+        let wrong = ToolCallDetailReply(callKey: "sample", detail: #"{"root_computer":"different-computer"}"#)
+        #expect(sample.scope(detail: wrong) == nil)
+        let late = ToolCallDetailReply(callKey: "another-call", detail: wrong.detail)
+        #expect(sample.scope(detail: late)?.file(id: "file:src/io.rs")?.path == "/sample/marsh-survey/src/io.rs")
+        #expect(sample.scope()?.file(id: "file:../outside.rs") == nil)
+        #expect(sample.scope()?.file(id: #"file:\literal.txt"#)?.path == #"/sample/marsh-survey/\literal.txt"#)
+        let combining = "\u{301}name.txt"
+        let raw = sample.scope()?.file(id: "file:" + combining)?.path
+        #expect(raw.map { Array($0.utf8) } == Array(("/sample/marsh-survey/" + combining).utf8))
+    }
+
+    @Test func foundLineEvidenceIsOnlyForWholeLines() throws {
+        let sample = try OpenFileSample("grep")
+        let view = try #require(RichJSON.parse(#"""
+        {"show":"view","view":{"parts":[{"kind":"matches","files":[{"path":"src/display.rs","lines":[
+          {"number":1,"text":"…cut on the left","cut":true},
+          {"number":2,"text":"ends with an actual ellipsis…"},
+          {"number":3}]}]}]}}
+        """#).flatMap(CallView.init(shown:)))
+        for tool in ["grep", "search"] {
+            let plan = try #require(view.blocks(width: 350, page: ToolPageLayout(fileScope: sample.scope(tool: tool)),
+                                                open: []).first?.block)
+            let sources = plan.elements.compactMap { placement -> ToolPageSource? in
+                if case let .source(source) = placement.element { return source }
+                return nil
+            }
+            let hits = try #require(sources.first).hits
+            #expect(hits.map { $0.file?.line } == [1, 2, 3])
+            #expect(hits.map { $0.file?.foundText } == [nil, tool == "grep" ? "ends with an actual ellipsis…" : nil, nil])
+            #expect(hits[0].file?.path == "/sample/marsh-survey/src/display.rs")
+        }
+        let fields = try #require(RichJSON.parse(#"{"n":22,"text":"cut at the end…","cut":true}"#))
+        let hit = try #require(ToolPageSource.hit(fields))
+        #expect(!hit.comparable)
+    }
+
+    @Test(arguments: [UIUserInterfaceStyle.light, .dark])
+    func openFileHeadsAndLinesFitTheLargestTextSize(_ style: UIUserInterfaceStyle) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.frame = CGRect(x: 0, y: 0, width: 393, height: 740)
+        let category = UIContentSizeCategory.accessibilityExtraExtraExtraLarge
+        window.traitOverrides.preferredContentSizeCategory = category
+        window.overrideUserInterfaceStyle = style
+        let previous = scene.keyWindow
+        defer { window.isHidden = true; previous?.makeKey() }
+        let host = UIViewController()
+        try await AppearanceProbe().show(host, in: window)
+        #expect(host.traitCollection.preferredContentSizeCategory == category)
+        host.view.backgroundColor = RichPalette.paper
+        let (body, _) = try openFileBlock(OpenFileSample("grep-three-files"), .matches, width: 353, category: category)
+        body.frame.origin = CGPoint(x: 20, y: 100)
+        host.view.addSubview(body)
+        window.layoutIfNeeded()
+        let truncations = UIKitComparison.truncations(in: window)
+        #expect(truncations.isEmpty, "\(truncations.map(\.description))")
+        if let folder = try TestRenders.folder("open-a-file") {
+            let capture = try UIKitComparison.capture(window)
+            let name = style == .light ? "matches-light" : "matches-dark"
+            try capture.png.write(to: folder.appendingPathComponent("\(name).png"))
+            try capture.writeAccessibility(to: folder, named: name)
+        }
+    }
+
+    private struct OpenFileSample {
+        static let machine = "0123456789abcdef0123456789abcdef"
+        let sample: RichJSON
+        let recordJSON: String?
+        let detailJSON: String?
+
+        init(_ file: String) throws {
+            let url = TestFolders.fixtures.appendingPathComponent("file-pages-pretag/\(file).json")
+            let text = try String(contentsOf: url, encoding: .utf8)
+            sample = try #require(RichJSON.parse(text))
+            let fields = try #require(ToolCallJSON.decode(text) as? [String: Any])
+            recordJSON = fields["record"].flatMap(ToolCallJSON.encode)
+            detailJSON = fields["detail"].flatMap(ToolCallJSON.encode)
+        }
+
+        func scope(machine: String = OpenFileSample.machine, detail: ToolCallDetailReply? = nil, tool: String? = nil) -> ToolPageFileScope? {
+            let records = ToolCallRecordsReply(calls: ["sample": ToolCallRecord(record: recordJSON,
+                completion: nil, hasDetail: detailJSON != nil)])
+            let detail = detail ?? ToolCallDetailReply(callKey: "sample", detail: detailJSON)
+            return ToolPageFileScope(callKey: "sample", tool: tool ?? sample["tool"]?.string ?? "",
+                                     records: records, detail: detail, machineID: machine)
+        }
+
+        func node(_ kind: ToolPageBlock.Kind) throws -> RichJSON {
+            let component = try #require(sample["page"]?.array?.first { $0["component"]?.string == kind.rawValue })
+            let props = try #require(component["props"])
+            return .object([("c", .string(kind.rawValue)), ("p", Self.templateValue(props))])
+        }
+
+        // The samples record the evaluated page. In the native tree, objects
+        // in a component's list are boxed as template records.
+        private static func templateValue(_ value: RichJSON) -> RichJSON {
+            if let array = value.array {
+                return .array(array.map { $0.members == nil ? templateValue($0) : .object([("record", templateValue($0))]) })
+            }
+            if let fields = value.members { return .object(fields.map { ($0.key, templateValue($0.value)) }) }
+            return value
+        }
+    }
+
+    private final class OpenFileTaps { var files: [ToolPageFile] = [] }
+
+    private func openFileBlock(_ sample: OpenFileSample, _ kind: ToolPageBlock.Kind, machine: String = OpenFileSample.machine,
+                               width: CGFloat = 350, category: UIContentSizeCategory = .large) throws -> (UIView, OpenFileTaps) {
+        let page = ToolPageLayout(category: category, fileScope: sample.scope(machine: machine))
+        let block = ToolPageBlock.measure(kind, node: try sample.node(kind), path: "/0", width: width, page: page)
+        let taps = OpenFileTaps()
+        var context = ToolComponentContext()
+        context.openFile = { file, _ in taps.files.append(file) }
+        return (ToolPageBlockView(box: CGSize(width: width, height: block.height), block: block, context: context), taps)
+    }
+
     @Test func outputCopyNamesEveryGapAndKeepsErrorTextSeparate() throws {
         let node = try #require(RichJSON.parse(#"""
         {"c":"Output","p":{"lines":12,"exitCode":1,"streams":[

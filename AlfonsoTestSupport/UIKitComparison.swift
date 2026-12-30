@@ -503,14 +503,18 @@ enum UIKitComparison {
         return texts.compactMap { $0 } + view.subviews.flatMap { visibleTexts(in: $0) }
     }
 
-    /// An open approval draws its details as a heading, not a control the reader has to open.
+    /// Waits for an approval's details and opens them where they're a closed row, as on an automation's page.
     static func waitForApprovalDetails(in window: UIWindow) async throws {
         try #require(await WatchTestSupport.eventually {
             window.layoutIfNeeded()
-            return accessibility(in: window).contains {
-                $0.label?.caseInsensitiveCompare("Details") == .orderedSame && $0.traits & UIAccessibilityTraits.button.rawValue == 0
-            }
+            return accessibility(in: window).contains { $0.label?.caseInsensitiveCompare("Details") == .orderedSame }
         })
+        func row(in view: UIView) -> UIControl? {
+            if let control = view as? UIControl, control.accessibilityLabel == "Details" { return control }
+            return view.subviews.lazy.compactMap(row).first
+        }
+        row(in: window)?.sendActions(for: .touchUpInside)
+        window.layoutIfNeeded()
     }
 
     static func accessibility(in window: UIWindow) -> [Element] {

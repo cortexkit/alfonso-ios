@@ -90,7 +90,12 @@ struct ConfigurationAbilityPicksTests {
     }
 
     @Test func honoursTheServedLimitWhenThereAreMoreOfferedOptions() throws {
-        let reply = try Self.choices("messages/choices")
+        // The recorded computer takes as many as it offers.
+        let reply = try Self.choices("messages/choices") { choices in
+            var sections = choices["sections"] as? [[String: Any]] ?? []
+            sections[0]["max"] = 64
+            choices["sections"] = sections
+        }
         let section = try #require(reply.sections.first)
         #expect(section.max == 64)
         let people = Array(section.options.dropFirst().prefix(65).map(\.id))

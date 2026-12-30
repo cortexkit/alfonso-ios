@@ -35,6 +35,7 @@ final class AskAttachmentLiteralScroll: UIScrollView {
 
     private let kind: Kind
     private let layout: Layout
+    private let toolFile: Bool
     private let body: AskAttachmentTextView
     private var numbers: UILabel?
     private var note: UILabel?
@@ -43,9 +44,10 @@ final class AskAttachmentLiteralScroll: UIScrollView {
     private var lastViewportSize: CGSize?
 
     /// `language` names the language of code, so that it gets its colors.
-    init(text: String, kind: Kind, layout: Layout = .attachment, language: String? = nil) {
+    init(text: String, kind: Kind, layout: Layout = .attachment, language: String? = nil, toolFile: Bool = false) {
         self.kind = kind
         self.layout = layout
+        self.toolFile = toolFile
         let palette = AgentPagePalette.UIColors.self
         switch kind {
         case .plain:
@@ -58,7 +60,7 @@ final class AskAttachmentLiteralScroll: UIScrollView {
                 body.attributedText = colored
             }
         case .source(let line):
-            let window = SourceWindow(text: text, line: line)
+            let window = SourceWindow(text: text, line: line, toolFile: toolFile)
             let string = window.lines.joined(separator: "\n")
             body = AskAttachmentTextView(text: string, font: Self.mono, color: palette.ink)
             body.exposesFullTextExtent = layout == .chat
@@ -72,6 +74,16 @@ final class AskAttachmentLiteralScroll: UIScrollView {
                 styled.addAttribute(.backgroundColor, value: palette.amberWash,
                     range: NSRange(location: start, length: window.lines[markedIndex].utf16.count))
                 body.attributedText = styled
+                if toolFile, let numbers {
+                    let gutter = NSMutableAttributedString(string: window.numbers, attributes: [
+                        .font: Self.mono, .foregroundColor: palette.inkFaint
+                    ])
+                    let rows = window.numbers.split(separator: "\n")
+                    let offset = rows.prefix(markedIndex).reduce(0) { $0 + $1.utf16.count + 1 }
+                    gutter.addAttribute(.backgroundColor, value: palette.amberWash,
+                        range: NSRange(location: offset, length: rows[markedIndex].utf16.count))
+                    numbers.attributedText = gutter
+                }
             }
         }
         super.init(frame: .zero)
@@ -110,8 +122,10 @@ final class AskAttachmentLiteralScroll: UIScrollView {
         if pendingInitialPosition {
             pendingInitialPosition = false
             if let markedIndex {
-                let desired = CGFloat(max(0, markedIndex - 4)) * Self.mono.lineHeight + (note == nil ? 0 : 24)
-                contentOffset.y = min(desired, contentSize.height - viewport.height)
+                let desired = toolFile
+                    ? body.frame.minY + CGFloat(markedIndex) * Self.mono.lineHeight - viewport.height / 3
+                    : CGFloat(max(0, markedIndex - 4)) * Self.mono.lineHeight + (note == nil ? 0 : 24)
+                contentOffset.y = min(max(0, desired), contentSize.height - viewport.height)
             }
         }
     }

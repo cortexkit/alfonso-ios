@@ -204,10 +204,18 @@ final class FirstUseSignInRig {
         """
     }
 
+    /// How things stood right before the last press, for a page that never came after it.
+    private(set) var lastPress = "none"
+
     func press(_ label: String, in navigation: UINavigationController) async throws {
         let page = try #require(navigation.topViewController?.viewIfLoaded)
         let control = try #require(PairingReferenceTestsHelpers.controls(in: page).first { $0.accessibilityLabel == label }, "Missing \(label)")
-        try #require(control.isEnabled, "Disabled \(label)")
+        try #require(control.isEnabled && control.isUserInteractionEnabled, "Disabled \(label)")
+        let presented = navigation.presentedViewController ?? navigation.topViewController?.presentedViewController
+        lastPress = """
+        "\(label)" with \(presented.map { "\(type(of: $0))" } ?? "nothing") on top, \(navigation.viewControllers.count) pages, \(state(of: navigation)), \
+        scene \(page.window?.windowScene.map { "\($0.activationState.rawValue)" } ?? "none")
+        """
         control.sendActions(for: .touchUpInside)
     }
 

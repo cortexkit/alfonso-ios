@@ -205,6 +205,8 @@ enum AgentCreatureMood {
                         board: BoardFacts?, now: Date, computerAnswers: Bool = true) -> Mood {
         if activity == "busy", computerAnswers { return .working }
         if needsYou { return .waiting }
+        // A turn that stands still until its account may be used again.
+        if activity == "paused", computerAnswers { return .sleepy }
         if let activityAtMs, now > sleepBoundary(activityAtMs: activityAtMs) { return .sleepy }
         if board?.isBlocked == true { return .blocked }
         return .neutral

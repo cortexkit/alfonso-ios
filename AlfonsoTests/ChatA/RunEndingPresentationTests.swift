@@ -814,7 +814,7 @@ extension RunEndingPresentationTests {
             let run = try #require(AgentTranscriptDecoder.lastRun(from: raw))
             #expect(run.resumeNotBeforeMs == 1_790_000_600_000)
             #expect(run.reportingText(now: now, calendar: Self.calendar, locale: Self.locale)
-                    == "Waiting for the Fonso's account. Trying again at 14:23.")
+                    == "Paused: the account's usage limit was reached. Next try: 14:23.")
             #expect(await Self.outcomes(raw) == [.runOutcome(run)])
         }
         #expect(AgentTranscriptDecoder.lastRun(from: completed["lastRun"])?.reportingText == nil)
@@ -823,7 +823,7 @@ extension RunEndingPresentationTests {
         var withoutTime = try #require(details["lastRun"] as? [String: Any])
         withoutTime.removeValue(forKey: "resumeNotBeforeMs")
         let undated = try #require(AgentTranscriptDecoder.lastRun(from: withoutTime))
-        #expect(undated.reportingText == "Waiting for the Fonso's account.")
+        #expect(undated.reportingText == "Paused: the account's usage limit was reached.")
     }
 
     @Test func exportAccountPauseUnderReplyInBothThemes() async throws {

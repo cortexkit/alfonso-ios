@@ -213,9 +213,9 @@ struct UserFacingCopyTests {
     static let everyComputerCopy: [(path: String, text: String)] = [
         // Where words and voices go, asked before the first computer is paired and before the first call.
         (path: "Alfonso/Consent/ProviderConsent.swift",
-         text: "CortexKit doesn’t hear the call. What is said comes back to your computer as text."),
+         text: "Your computer keeps a temporary copy of the call text. The parts that reach the Fonso stay in the chat."),
         (path: "Alfonso/Consent/ProviderConsent.swift",
-         text: "While a call lasts, this phone sends your voice straight to the provider of the voice that you’ve set on your computer. With the camera on, its picture goes there, too."),
+         text: "Your phone sends your voice to %(provider)@, the provider you chose on your computer. If you turn on the camera, it sends video too."),
         (path: "Alfonso/Consent/WhereWordsGoPage.swift",
          text: "To your computers"),
         (path: "Alfonso/Consent/WhereWordsGoPage.swift",

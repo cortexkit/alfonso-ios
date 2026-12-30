@@ -236,15 +236,16 @@ extension ChatFoldDesktopTests {
         #expect(idle.rows.last?.id != "now")
     }
 
-    /// Words that the Fonso writes after a call say that it thinks again,
-    /// until the next call.
-    @Test func wordsBeingWrittenTakeTheCallsNameOffTheLine() throws {
+    /// A turn is mostly thinking. So the line keeps the last step until the next one begins, also while the Fonso thinks or writes.
+    @Test func theLineKeepsTheLastStepUntilTheNextOne() throws {
         let table = try F.table()
         let asked = [F.message("u", .user, "Run them"), F.call("k1", "bash", #"{"description":"Run the tests"}"#)]
         var fold = ChatFold(asked, values: try F.values("conversation", in: table), table: table)
         fold.append([], live: true)
         #expect(fold.rows.last == .now(.doing("Run the tests")))
-        fold.append([], live: true, isWriting: true)
+        fold.append([F.message("r", .reply, "All of them pass.")], live: true)
+        #expect(fold.rows.last == .now(.doing("Run the tests")))
+        fold.append([F.message("u2", .user, "Thanks")], live: true)
         #expect(fold.rows.last == .now(.doing("Thinking")))
         fold.append([], live: false)
         #expect(fold.rows.last?.id != "now")

@@ -184,6 +184,7 @@ extension AlfonChatViewController {
         var layout = context.pageLayout(category: category)
         layout.shellOutputs = [:]
         layout.resultFiles = wholeCall.files(for: call)
+        layout.fileScope = context.fileScope(for: call, records: records, detail: nil)
         guard let prepared = await toolPagePrepare(
             template, input, width, RichTextStyleTable.contentSizeCategory, layout)
         else { return await describedPage(call, wholeCall: wholeCall, records: records, width: width, category: category) }
@@ -208,6 +209,7 @@ extension AlfonChatViewController {
                     else { return nil }
                     var layout = layout
                     layout.resultFiles = whole.files(for: original)
+                    layout.fileScope = context.fileScope(for: original, records: records, detail: detail)
                     return await self.toolPagePrepare(
                         template, input, nextWidth, RichTextStyleTable.contentSizeCategory, layout)
                 },
@@ -230,6 +232,7 @@ extension AlfonChatViewController {
         context.pageTitle = view.title
         var layout = context.pageLayout(category: category)
         layout.resultFiles = wholeCall?.files(for: call) ?? []
+        layout.fileScope = context.fileScope(for: call, records: records, detail: nil)
         let measurement = await ToolRowPreparer.shared.prepare(view, width: width, page: layout)
         let page = ToolPageViewController(
             call: call, wholeCall: wholeCall ?? call, records: records, measurement: measurement,
@@ -240,9 +243,10 @@ extension AlfonChatViewController {
             },
             loadDetail: { [weak self] in await self?.toolDisplay.detail(for: call) },
             prepare: { [weak self] original, whole, records, detail, nextWidth in
-                guard let view = await self?.callView(original, wholeCall: whole, records: records, detail: detail) else { return nil }
+                guard let self, let view = await self.callView(original, wholeCall: whole, records: records, detail: detail) else { return nil }
                 var layout = layout
                 layout.resultFiles = whole.files(for: original)
+                layout.fileScope = context.fileScope(for: original, records: records, detail: detail)
                 return .content(await ToolRowPreparer.shared.prepare(view, width: nextWidth, page: layout))
             },
             openShells: call.name == "bash" && toolShellsModel != nil ? toolShellsAction : nil,

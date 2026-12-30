@@ -16,6 +16,8 @@ enum ChatLoadProblem: Equatable, Sendable {
     case programAway(runner: String?)
     /// The chat is in the backup, and isn't back on the computer yet.
     case restoring(ChatRestoring)
+    /// Only a newer version of CortexKit can read the chat: somebody has undone an update on its computer.
+    case needsUpdate
     /// Neither the computer nor its backup has the chat's messages.
     case notBackedUp
     case unavailable
@@ -96,6 +98,7 @@ enum ChatLoadProblem: Equatable, Sendable {
         switch fields["cause"] {
         case "key_unavailable", "credentials_unavailable": self = .unlockingAfterRestart
         case "runner_away": self = .programAway(runner: fields["runner"])
+        case OlderMessagesMissing.needsUpdateCause: self = .needsUpdate
         case ChatRestoring.code: self = .restoring(ChatRestoring(reason: fields["reason"], path: fields["path"]))
         default: return nil
         }
@@ -122,6 +125,8 @@ enum ChatLoadProblem: Equatable, Sendable {
             return String(localized: .Chat.chatProgramOff(program: runner.flatMap(ModuleNames.knownName)))
         case .restoring(let restoring):
             return restoring.sentence(computerName: computerName)
+        case .needsUpdate:
+            return String(localized: .Chat.chatNeedsUpdate(computer: computerName))
         case .notBackedUp:
             return String(localized: .Chat.chatNoBackup(computer: computerName))
         case .unavailable:

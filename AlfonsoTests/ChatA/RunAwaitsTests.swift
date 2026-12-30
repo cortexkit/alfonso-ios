@@ -20,8 +20,8 @@ struct RunAwaitsTests {
         .init(now: now, calendar: calendar, locale: locale, retryNow: { now })
     }
     private static let samples: [(String, String?)] = [
-        ("01-details-account-limit-floor-passed", "Waiting for the Fonso's account."),
-        ("02-details-account-limit", "Waiting for the Fonso's account. Trying again at 14:13."),
+        ("01-details-account-limit-floor-passed", "Paused: the account's usage limit was reached."),
+        ("02-details-account-limit", "Paused: the account's usage limit was reached. Next try: 14:13."),
         ("03-details-host-retry", "Retrying in 2 s. Attempt 2."),
         ("04-details-held-tool", nil),
         ("05-details-auth-required", "Waiting for you to sign in to “work account”."),
@@ -93,6 +93,47 @@ struct RunAwaitsTests {
         #expect(retry.sinceMs == 1_790_000_000_000)
         #expect(retry.nextMs == 1_790_000_002_000)
         #expect(retry.deadlineMs == 1_790_000_060_000 && retry.attempt == 2)
+    }
+
+    /// The line and `waits` are decided in two places, so each run is asked for both.
+    @Test func aRunWaitsExactlyWhenItsLineSaysSo() throws {
+        var runs = try Self.samples.map { try Self.run($0.0) }
+        for state in ["active", "paused"] {
+            for reason in ["account_limit", "concurrency_full", "spend_limit", "restart", "no_network", "tool_held", "newer"] {
+                runs.append(.init(runID: "r1", state: state, reason: reason, awaits: .init(party: "runner", reason: reason)))
+            }
+            for party in ["person", "caller", "newer"] {
+                runs.append(.init(runID: "r1", state: state, reason: "auth_required", awaits: .init(party: party, reason: "auth_required")))
+            }
+        }
+        for reason in ["account_limit", "auth_required", "restart", "spend_limit", "newer"] {
+            runs.append(.init(runID: "r1", state: "paused", reason: reason))
+        }
+        for run in runs {
+            let isOpen = run.state == "active" || run.state == "paused"
+            #expect(run.waits == (isOpen && run.retryWait == nil && Self.line(run) != nil), "\(run)")
+        }
+        // Both say what is being done, so the work goes on.
+        #expect(try !Self.run("03-details-host-retry").waits)
+        for reason in ["compaction_wait", "context_ceiling_wait"] {
+            let run = TranscriptLastRun(runID: "r1", state: "active", reason: reason, awaits: .init(party: "runner", reason: reason))
+            #expect(!run.waits && Self.line(run) != nil)
+        }
+    }
+
+    @Test func nothingSaysWorkingWhileTheReplyIsPaused() async throws {
+        let paused = try Self.waiting(Self.rawRun("02-details-account-limit"))
+        let computer = ChatListComputer([.person("Please go on.", message: 1), paused])
+        let screen = try ChatScreenSupport.makeScreen(client: computer)
+        defer { screen.window.isHidden = true }
+        let chat = screen.controller
+        func saysWorking() -> Bool { chat.drawnRows.contains { if case .fold(let line) = $0 { line.style == .now && !line.title.isEmpty } else { false } } }
+        func saysWhy() -> Bool { chat.drawnRows.contains { if case .runOutcome = $0 { true } else { false } } }
+        #expect(await ChatScreenSupport.eventually { saysWhy() })
+        #expect(!saysWorking())
+        #expect(chat.isWorking, "Stop and the message field still go by the open run")
+        try computer.put(Self.waiting(Self.rawRun("03-details-host-retry")))
+        #expect(await ChatScreenSupport.eventually { saysWorking() })
     }
 
     @Test func aRetryCountsDownInWholeSeconds() throws {

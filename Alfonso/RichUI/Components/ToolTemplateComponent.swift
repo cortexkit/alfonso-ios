@@ -109,6 +109,7 @@ struct ToolComponentContext {
     var workItemAction: (String) -> (() -> Void)? = { _ in nil }
     var shellAction: (String) -> (() -> Void)? = { _ in nil }
     var peerAction: (String) -> (() -> Void)? = { _ in nil }
+    var openFile: ((ToolPageFile, UIView) -> Void)?
     var selectFileSource: (String, Bool) -> Void = { _, _ in }
     var setExpanded: (String, Bool) -> Void = { _, _ in }
     var copyText: (String) -> Void = { TextCopyDestination().copy($0) }
@@ -141,6 +142,12 @@ struct ToolComponentContext {
         }
         guard links.opens(target, scope: linkScope) else { return nil }
         return { [weak source] in links.open(target, words: "", scope: linkScope, source: source) }
+    }
+
+    func fileScope(for call: AgentToolCall, records: ToolCallRecordsReply, detail: ToolCallDetailReply?) -> ToolPageFileScope? {
+        guard let computer = linkScope?.client.computerID else { return nil }
+        return ToolPageFileScope(callKey: call.callKey, tool: call.name, records: records, detail: detail,
+                                 machineID: ComputerMachineIDs.load()[computer])
     }
 
     static func shellTaskID(_ id: String) -> String? {

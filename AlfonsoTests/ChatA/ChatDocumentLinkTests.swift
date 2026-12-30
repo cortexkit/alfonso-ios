@@ -230,6 +230,92 @@ struct ChatDocumentLinkTests: AsyncPredicateTestWaits {
         #expect(model.reading == .source("one\ntwo\nthree", line: 2))
     }
 
+    @Test func aFoundLineMovesToTheNearestEqualText() {
+        let moved = SourceWindow.locate(in: "zero\r\nnew\r\nmore\r\n  matched \t\r\n", line: 1, foundText: "  matched")
+        #expect(moved.line == 4 && !moved.changed && moved.count == 4)
+        let tie = SourceWindow.locate(in: "start\nsame\nnew\nsame\nend", line: 3, foundText: "same")
+        #expect(tie.line == 2 && !tie.changed)
+        let gone = SourceWindow.locate(in: "one\n  match\nthree", line: 2, foundText: "match")
+        #expect(gone.line == 2 && gone.changed, "leading whitespace must still match")
+        let shorter = SourceWindow.locate(in: "one\ntwo\n", line: 8, foundText: "gone")
+        #expect(shorter.line == 2 && shorter.changed)
+        let notComparable = SourceWindow.locate(in: "one\ntwo\n", line: 8, foundText: nil)
+        #expect(notComparable.line == 2 && !notComparable.changed)
+        let far = String(repeating: "older\n", count: 201) + "match"
+        #expect(SourceWindow.locate(in: far, line: 1, foundText: "match").changed)
+        #expect(SourceWindow.locate(in: far, line: 2, foundText: "match").line == 202)
+    }
+
+    @Test func toolFileChecksTheRawPathAndReportsMissingOrUnanswered() async throws {
+        let path = "/sample/shared/field note # %:copy.txt"
+        let found = ToolPageFile(path: path, machineID: "recorded", line: 2)
+        let computer = LinkComputer()
+        let scope = ChatLinkScope(client: computer, links: ChatLinks())
+        let model = ChatDocumentReaderModel(document: .toolFile(found), scope: scope)
+        await model.load()
+        let page = DocumentReaderPage(model: model, close: {})
+        #expect(UIKitComparison.visibleTexts(in: page.view).contains(String(localized: .Chat.documentMissing)))
+        await computer.failNextCheck()
+        await model.load()
+        try await readTestProgress("reader shows the failed status check") {
+            UIKitComparison.visibleTexts(in: page.view).contains("Couldn't fetch this file.")
+        }
+        #expect(await computer.statusCalls == [[path], [path]])
+        #expect(await computer.readRequests.isEmpty)
+    }
+
+    @Test func toolFileUsesDecodedTextAndDrawsTheChangedNoticeOnlyForComparableLines() async {
+        let path = "/sample/file.txt"
+        let bytes = Data([0xff]) + Data("one\r\ntwo\n".utf8)
+        let computer = LinkComputer(files: [path: .exists(size: bytes.count, modifiedAtMs: 0)], contents: [path: bytes])
+        let scope = ChatLinkScope(client: computer, links: ChatLinks())
+        let found = ToolPageFile(path: path, machineID: "recorded", line: 1)
+        let unchanged = ChatDocumentReaderModel(document: .toolFile(found.at(1, text: "�one")), scope: scope)
+        await unchanged.load()
+        #expect(unchanged.reading == .source("�one\r\ntwo\n", line: 1))
+        #expect(!unchanged.fileChanged)
+
+        for expected in ["removed", nil] as [String?] {
+            let model = ChatDocumentReaderModel(document: .toolFile(found.at(5, text: expected)), scope: scope)
+            await model.load()
+            #expect(model.reading == .source("�one\r\ntwo\n", line: 2))
+            #expect(model.fileChanged == (expected != nil))
+            let page = DocumentReaderPage(model: model, close: {})
+            #expect(UIKitComparison.visibleTexts(in: page.view).contains("This file has changed since.") == (expected != nil))
+        }
+    }
+
+    @Test(arguments: [UIUserInterfaceStyle.light, .dark])
+    func toolFileReaderShowsTheMarkedLineAndChangedNotice(_ style: UIUserInterfaceStyle) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let path = "/sample/crates/harbor/src/gauge.rs"
+        let text = (1...214).map { "let station = \($0);" }.joined(separator: "\n")
+        let bytes = Data(text.utf8)
+        let client = LinkComputer(files: [path: .exists(size: bytes.count, modifiedAtMs: 0)], contents: [path: bytes])
+        let scope = ChatLinkScope(client: client, links: ChatLinks())
+        let found = ToolPageFile(path: path, machineID: "recorded", line: 88, foundText: "fn tide_level() {")
+        let model = ChatDocumentReaderModel(document: .toolFile(found), scope: scope)
+        try await AppearanceProbe.withWindow(in: scene, style: style, make: { DocumentReaderPage(model: model, close: {}) }) { window, controller in
+            try await readTestProgress("the reader did not draw the source around line 88") {
+                controller.view.layoutIfNeeded()
+                return (controller as? DocumentReaderPage)?.bodyView is AskAttachmentLiteralScroll
+            }
+            let scroll = try #require((controller as? DocumentReaderPage)?.bodyView as? AskAttachmentLiteralScroll)
+            let source = try #require(Self.views(of: AskAttachmentTextView.self, in: scroll).first)
+            let expected = 87 * UIFont.monospacedSystemFont(ofSize: 13, weight: .regular).lineHeight
+            let offset = source.frame.minY + expected - scroll.contentOffset.y
+            let viewport = scroll.bounds.inset(by: scroll.adjustedContentInset).height
+            #expect(abs(offset - viewport / 3) < 2)
+            #expect(UIKitComparison.visibleTexts(in: controller.view).contains("This file has changed since."))
+            if let folder = try TestRenders.folder("open-a-file") {
+                let capture = try UIKitComparison.capture(window)
+                let name = style == .light ? "reader-changed-light" : "reader-changed-dark"
+                try capture.png.write(to: folder.appendingPathComponent("\(name).png"))
+                try capture.writeAccessibility(to: folder, named: name)
+            }
+        }
+    }
+
     /// A file opened a second time sends the digest of the first read with
     /// its first request; the computer answers that the file is unchanged,
     /// without bytes, and the reader shows the first read's copy.

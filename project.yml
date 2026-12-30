@@ -19,6 +19,13 @@ settings:
     SWIFT_PACKAGE_NAME: alfonso
 # Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
 samplePins:
+  approval-key-standing-v1:
+    repository: callosum
+    commit: 9357b78efb4c38f7ff2b287d0d25a73b8fca0a09
+    tag: v0.1.13
+    tagObject: 08643e23fb11435aef124d288200a990b5a8d729
+    directory: test-vectors/approval-key-standing-v1
+    fixtures: approval-key-standing-v1
   mc-user-commands-samples-v12:
     repository: magic-context
     commit: 61f7fa628f05b11b920c67026f484502122fe498
@@ -70,79 +77,79 @@ samplePins:
     fixtures: shown-grants-v1
   usage-steps-context-v1:
     repository: astrocyte
-    commit: bb27d18697a10d2d9861d4c96e88fa67004328f3
-    tag: usage-steps-summary-v1
-    tagObject: bb27d18697a10d2d9861d4c96e88fa67004328f3
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-steps-context-v1
     fixtures: usage-steps-context-v1
   paid-extras-v1:
     repository: astrocyte
-    commit: bb27d18697a10d2d9861d4c96e88fa67004328f3
-    tag: usage-steps-summary-v1
-    tagObject: bb27d18697a10d2d9861d4c96e88fa67004328f3
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/paid-extras-v1
     fixtures: paid-extras-v1
   secret-program-input-v1:
     repository: cingulate
-    commit: 20d947deef4c996a08f874b22c5640c04a958dd2
-    tag: cingulate-statements-v0.5.0
-    tagObject: 08fc0103368ee36d0b689ce8f18587bb9036a1bf
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-program-input-v1
     fixtures: secret-program-input-v1
   history-given-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/history-given-v1
     fixtures: history-given-v1
   budget-fleet-v1.6:
     repository: astrocyte
-    commit: fa2a2e8ed1d5ce0efc155b21d7716c35f2336ab2
-    tag: v0.1.1
-    tagObject: 7fa71e23a3a5850fa4e7cbe3465532d4191b689f
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.6
     fixtures: budget-fleet-v1.6
   permissions-linked-rows-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-linked-rows-v1
     fixtures: permissions-linked-rows-v1
   thalamus-harness-switched-off-v1:
     repository: thalamus
-    commit: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
-    tag: v0.1.3
-    tagObject: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
+    commit: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
+    tag: v0.1.4
+    tagObject: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
     directory: crates/thalamus-harness-module/test-vectors/thalamus-harness-switched-off-v1
     fixtures: thalamus-harness-switched-off-v1
   thalamus-harness-install-v1.6:
     repository: thalamus
-    commit: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
-    tag: v0.1.3
-    tagObject: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
+    commit: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
+    tag: v0.1.4
+    tagObject: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
     directory: crates/thalamus-harness-module/test-vectors/thalamus-harness-install-v1.6
     fixtures: thalamus-harness-install-v1.6
   thalamus-harness-install-phone-v1.1:
     repository: thalamus
-    commit: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
-    tag: v0.1.3
-    tagObject: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
+    commit: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
+    tag: v0.1.4
+    tagObject: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
     directory: crates/thalamus-harness-module/test-vectors/thalamus-harness-install-phone-v1.1
     fixtures: thalamus-harness-install-phone-v1.1
   thalamus-causes-health-v1:
     repository: thalamus
-    commit: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
-    tag: v0.1.3
-    tagObject: f110c7e7e6dda793a67c64d4b8af323ca9aa70ca
+    commit: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
+    tag: v0.1.4
+    tagObject: f8655b3a1dcbf642e7295da5e7b794c7e998dd19
     directory: crates/thalamus-harness-module/test-vectors/thalamus-causes-health-v1
     fixtures: thalamus-causes-health-v1
   grant-hour-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-hour-v1
     fixtures: grant-hour-v1
   work-row-v1:
@@ -182,16 +189,16 @@ samplePins:
     fixtures: agent-details-v2
   config-plan-filed-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-filed-v1
     fixtures: config-plan-filed-v1
   answer-history-words-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/answer-history-words-v1
     fixtures: answer-history-words-v1
   local-speech-v1:
@@ -224,9 +231,9 @@ samplePins:
     fixtures: catalog-causes-v1
   permission-words-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/permission-words-v1
     fixtures: permission-words-v1
   flow-decision-phone-v1.6:
@@ -252,9 +259,9 @@ samplePins:
     fixtures: flows-phone-v1-instance-titles
   automation-cards-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/automation-cards-v1
     fixtures: automation-cards-v1
   harness-switch-targets-v2:
@@ -437,43 +444,44 @@ samplePins:
     fixtures: awaited-work-approvals-v1.1
   email-send-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/email-send-v1
     fixtures: email-send-v1
   plugin-access-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/plugin-access-v1
     fixtures: plugin-access-v1
   plugin-review-v2:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/plugin-review-v2
     fixtures: plugin-review-v2
   plugin-review-v3.2:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/plugin-review-v3.2
     fixtures: plugin-review-v3.2
-  ability-access-vectors-9:
+  ability-access-v1:
     repository: cerebellum
-    commit: 8a63f13643a2f7f49c601287abf8711e977b0036
-    tagObject: e0b888360d5ba5e6b4d61142d4e96fcd3634827a
+    commit: c5b019f1054468f650005e9d643f2a4dc2590c89
+    tag: v0.3.2
+    tagObject: d2b2fb10d02333d30f42bf16a79f7ae9cec5f29f
     directory: crates/cerebellum/tests/vectors/ability-access-v1
     fixtures: ability-access-v1
   mail-address-v1:
     repository: cerebellum
-    commit: 3ef827647dc099047b24cd609b1b8f6f8d9ee3eb
-    tag: v0.3.0
-    tagObject: 3ef827647dc099047b24cd609b1b8f6f8d9ee3eb
+    commit: c5b019f1054468f650005e9d643f2a4dc2590c89
+    tag: v0.3.2
+    tagObject: d2b2fb10d02333d30f42bf16a79f7ae9cec5f29f
     directory: crates/cerebellum/tests/vectors/mail-address-v1
     fixtures: mail-address-v1
   ask-keep-for-later-v1:
@@ -680,13 +688,6 @@ samplePins:
     tagObject: 7b27844d66427fdd0b0b4d7dc403d0b30a60c503
     directory: crates/occipital-app-reader/test-vectors/phone-reader-harness-not-installed-v1
     fixtures: phone-reader-harness-not-installed-v1
-  chat-list-played-draft-6:
-    repository: occipital
-    tag: chat-list-draft-12
-    commit: bbdb2302f2a5489bd273d55af45284ed759a26de
-    tagObject: bbdb2302f2a5489bd273d55af45284ed759a26de
-    directory: crates/occipital-app-reader/test-vectors/chat-list-played-draft-6
-    fixtures: chat-list-played-draft-6
   call-view-v1:
     repository: occipital
     tag: chat-list-model-change-v1
@@ -742,6 +743,12 @@ samplePins:
     tagObject: b1e30ac83b7aa730c1de4ea928487379084e129a
     directory: crates/occipital-app-reader/test-vectors/chat-list-spending-unsettled-v1
     fixtures: chat-list-spending-unsettled-v1
+  chat-list-rollback-v1:
+    repository: occipital
+    commit: f7679f49a966510899f1682c879b221f2e11ddb1
+    tagObject: f7679f49a966510899f1682c879b221f2e11ddb1
+    directory: crates/occipital-app-reader/test-vectors/chat-list-rollback-v1
+    fixtures: chat-list-rollback-v1
   chat-list-import-v1:
     repository: occipital
     commit: f4cb1fc8a90cf7108697dd1bc912d1a15529446c
@@ -778,12 +785,6 @@ samplePins:
     tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
     directory: crates/occipital-app-reader/test-vectors/chat-list-vault-wait-v2
     fixtures: chat-list-vault-wait-v2
-  chat-list-stopped-call-v2:
-    repository: occipital
-    commit: 3e7e34f2491b80a42521d1c3850c092d91058702
-    tagObject: 3e7e34f2491b80a42521d1c3850c092d91058702
-    directory: crates/occipital-app-reader/test-vectors/chat-list-stopped-call-v2
-    fixtures: chat-list-stopped-call-v2
   chat-list-switched-v2:
     repository: occipital
     commit: 55310fdb7751ac868dd7e3df3d43d18002f0d548
@@ -846,233 +847,233 @@ samplePins:
     fixtures: phone-reader-send-modes-v1
   flow-card-structure-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-card-structure-v1
     fixtures: flow-card-structure-v1
   cerebellum-agent-permission-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/cerebellum-agent-permission-v1
     fixtures: cerebellum-agent-permission-v1
   consent-card-text-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-text-v1
     fixtures: consent-card-text-v1
   consent-phone-settled-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-phone-settled-v1
     fixtures: consent-phone-settled-v1
   consent-phone-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-phone-v1
     fixtures: consent-phone-v1
   consent-requester-astrocyte-card-wait-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-astrocyte-card-wait-v1
     fixtures: consent-requester-astrocyte-card-wait-v1
   transient-preview-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/transient-preview-v1
     fixtures: transient-preview-v1
   transient-preview-once-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/transient-preview-once-v1
     fixtures: transient-preview-once-v1
   consent-requester-astrocyte-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-astrocyte-v1
     fixtures: consent-requester-astrocyte-v1
   answer-any-device-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/answer-any-device-v1
     fixtures: answer-any-device-v1
   consent-requester-astrocyte-media-v1.3:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-astrocyte-media-v1.3
     fixtures: consent-requester-astrocyte-media-v1.3
   awaited-work-media-v1.1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/awaited-work-media-v1.1
     fixtures: awaited-work-media-v1.1
   consent-session-ended-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-session-ended-v1
     fixtures: consent-session-ended-v1
   danger-option-group-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/danger-option-group-v1
     fixtures: danger-option-group-v1
   flow-decision-phone-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-decision-phone-v1
     fixtures: flow-decision-phone-v1
   flow-install-secrets-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-install-secrets-v1
     fixtures: flow-install-secrets-v1
   flow-install-secrets-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-install-secrets-v2
     fixtures: flow-install-secrets-v2
   flow-install-entry-statements-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-install-entry-statements-v1
     fixtures: flow-install-entry-statements-v1
   secret-use-approval-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-use-approval-v1
     fixtures: secret-use-approval-v1
   secret-use-approval-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-use-approval-v2
     fixtures: secret-use-approval-v2
   consent-card-no-answer-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-no-answer-v1
     fixtures: consent-card-no-answer-v1
   session-cards-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/session-cards-v1
     fixtures: session-cards-v1
   consent-card-applies-to-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-applies-to-v1
     fixtures: consent-card-applies-to-v1
   consent-sign-in-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-sign-in-v1
     fixtures: consent-sign-in-v1
   consent-sign-in-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-sign-in-v2
     fixtures: consent-sign-in-v2
   card-check-setting-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/card-check-setting-v1
     fixtures: card-check-setting-v1
   windows-paths-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/windows-paths-v1
     fixtures: windows-paths-v1
   causes-cingulate-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/causes-cingulate-v1
     fixtures: causes-cingulate-v1
   card-words-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/card-words-v1
     fixtures: card-words-v1
   consent-requester-astrocyte-run-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-astrocyte-run-v1
     fixtures: consent-requester-astrocyte-run-v1
   config-plan-authors-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-authors-v1
     fixtures: config-plan-authors-v1
   secret-rule-port-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-rule-port-v1
     fixtures: secret-rule-port-v1
   secret-hour-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-hour-v1
     fixtures: secret-hour-v1
   secret-card-day-v1:
@@ -1084,9 +1085,9 @@ samplePins:
     fixtures: secret-card-day-v1
   secret-sign-in-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-sign-in-v1
     fixtures: secret-sign-in-v1
   secret-delete-elsewhere-v1:
@@ -1125,72 +1126,72 @@ samplePins:
     fixtures: secret-rule-port-vault-v1
   option-grant-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/option-grant-v1
     fixtures: option-grant-v1
   consent-sign-in-asked-by-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-sign-in-asked-by-v1
     fixtures: consent-sign-in-asked-by-v1
   config-plan-texts-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-texts-v1
     fixtures: config-plan-texts-v1
   permissions-sign-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-sign-v1
     fixtures: permissions-sign-v1
   answer-history-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/answer-history-v1
     fixtures: answer-history-v1
   history-removals-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/history-removals-v1
     fixtures: history-removals-v1
   config-plan-waiting-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-waiting-v1
     fixtures: config-plan-waiting-v1
   consent-requester-prefrontal-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-prefrontal-v1
     fixtures: consent-requester-prefrontal-v1
   permissions-installed-module-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-installed-module-v1
     fixtures: permissions-installed-module-v1
   basal-flow-install-cards-served-v1.2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/basal-flow-install-cards-served-v1.2
     fixtures: basal-flow-install-cards-served-v1.2
   phone-reader-in-place-v1:
@@ -1405,23 +1406,23 @@ samplePins:
     fixtures: phone-reader-view-summary-v1
   local-secret-cards-served-v1.3:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/local-secret-cards-served-v1.3
     fixtures: local-secret-cards-served-v1.3
   sandbox-escape-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/sandbox-escape-v1
     fixtures: sandbox-escape-v1
   local-secret-cards-served-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/local-secret-cards-served-v1
     fixtures: local-secret-cards-served-v1
   secret-basic-auth-vectors-v1:
@@ -1440,69 +1441,79 @@ samplePins:
     fixtures: secret-local-use-vectors-v1.2
   sealed-text-v1.1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/sealed-text-v1.1
     fixtures: sealed-text-v1.1
   usage-cache-causes-v1.1:
     repository: astrocyte
-    commit: 6897c734f0577b26e1af7c56705b044e833b6f45
-    tagObject: 707ef47cd27cb3bc076968596b7f6cc71635b41b
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-cache-causes-v1.1
     fixtures: usage-cache-causes-v1.1
   usage-cache-steps-antigravity-v1:
     repository: astrocyte
-    commit: 1bcd6af1fdba5e9bf8c0f3e4b15fdc1d15267a91
-    tagObject: 1bcd6af1fdba5e9bf8c0f3e4b15fdc1d15267a91
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-antigravity-v1
     fixtures: usage-cache-steps-antigravity-v1
   usage-cache-steps-history-v1:
     repository: astrocyte
-    commit: 9ccc879ea44b4cde9978bde46bbfc8d159d965ba
-    tagObject: cdd044783ab7073765e30a5c70112317d4815001
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-history-v1
     fixtures: usage-cache-steps-history-v1
   usage-steps-estimated-v1:
     repository: astrocyte
-    commit: 4b4df9a0d9778c13dac82b5272e7aa5d1bab6855
-    tagObject: 50372849678196fa145fa6a4bd8414c02152355e
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-steps-estimated-v1
     fixtures: usage-steps-estimated-v1
   budget-fleet-v1.3:
     repository: astrocyte
-    commit: bb303b9a92047fb5dd32d275fb5454343222b18b
-    tagObject: bb303b9a92047fb5dd32d275fb5454343222b18b
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.3
     fixtures: budget-fleet-v1.3
   budget-fleet-v1.4:
     repository: astrocyte
-    commit: eb8aed05ad1b901f2df7fd438f65d676b624117c
-    tagObject: eb8aed05ad1b901f2df7fd438f65d676b624117c
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.4
     fixtures: budget-fleet-v1.4
   budget-card-wait-v1:
     repository: astrocyte
-    commit: 730c9861105f68c76d53714279b9ce3ff6716775
-    tagObject: 730c9861105f68c76d53714279b9ce3ff6716775
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-card-wait-v1
     fixtures: budget-card-wait-v1
   budget-owner-v1.4:
     repository: astrocyte
-    commit: 712a7ded9d1e346bda2d7815b40831b7af3d2699
-    tagObject: 93e88b47352c68f2051f88e23b52296cedeeb0e5
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-owner-v1.4
     fixtures: budget-owner-v1.4
   budget-media-v1.6:
     repository: astrocyte
-    commit: bb303b9a92047fb5dd32d275fb5454343222b18b
-    tagObject: bb303b9a92047fb5dd32d275fb5454343222b18b
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-media-v1.6
     fixtures: budget-media-v1.6
   budget-unknown-payer-v1:
     repository: astrocyte
-    commit: fc5996e981be5ae64ea52d54e02a9026c7e5db19
-    tagObject: fc5996e981be5ae64ea52d54e02a9026c7e5db19
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-unknown-payer-v1
     fixtures: budget-unknown-payer-v1
   usage-cache-causes-v1:
@@ -1625,30 +1636,30 @@ samplePins:
     fixtures: config-consent-v2
   config-plan-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-v1
     fixtures: config-plan-v1
   config-plan-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-v2
     fixtures: config-plan-v2
   config-plan-v4:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-v4
     fixtures: config-plan-v4
   config-plan-local-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-local-v1
     fixtures: config-plan-local-v1.1
   push-plaintext-v1:
@@ -1795,37 +1806,37 @@ samplePins:
     fixtures: voice-handoff-v1
   quota-wire-v3:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v3
     fixtures: quota-phone-v3.1
   quota-wire-v4:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v4
     fixtures: quota-wire-v4
   quota-wire-v5:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v5
     fixtures: quota-wire-v5
   quota-wire-v6:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v6
     fixtures: quota-wire-v6
   quota-wire-v7:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v7
     fixtures: quota-wire-v7
   phone-reader-out-of-credit-v1:
@@ -1988,16 +1999,16 @@ samplePins:
     fixtures: phone-fleet-connect-v1
   vault-access-cards-served-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/vault-access-cards-served-v1
     fixtures: vault-access-cards-served-v1
   vault-recovery-passkey-served-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/vault-recovery-passkey-served-v1
     fixtures: vault-recovery-passkey-served-v1
   phone-attachments-v2:
@@ -2071,51 +2082,51 @@ samplePins:
     fixtures: catalog-flow-view-v2
   consent-card-explanations-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-explanations-v1
     fixtures: consent-card-explanations-v1
   consent-card-picks-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-picks-v1
     fixtures: consent-card-picks-v1
   consent-card-picks-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-picks-v2
     fixtures: consent-card-picks-v2
   consent-card-picks-v3:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-card-picks-v3
     fixtures: consent-card-picks-v3
   consent-requester-engram-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-requester-engram-v1
     fixtures: consent-requester-engram-v1
   gmail-send-card-served-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/gmail-send-card-served-v2
     fixtures: gmail-send-card-served-v2
   tool-permission-v1.1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/tool-permission-v1.1
     fixtures: tool-permission-v1
   phone-fleet-mixed-v1:
@@ -2221,107 +2232,107 @@ samplePins:
     fixtures: phone-reader-claude-code-v1
   permissions-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-v1
     fixtures: permissions-v1
   permissions-fleet-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-fleet-v1
     fixtures: permissions-fleet-v1
   permissions-save-unconfirmed-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-save-unconfirmed-v1
     fixtures: permissions-save-unconfirmed-v1
   permissions-deny-revoke-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-deny-revoke-v1
     fixtures: permissions-deny-revoke-v1
   permissions-email-scope-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-email-scope-v1
     fixtures: permissions-email-scope-v1
   permissions-module-search-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/permissions-v1
     fixtures: PlexusModuleSearch
   connections-app-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/connections-app-v1
     fixtures: connections-app-v1
   connections-missing-scopes-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/connections-missing-scopes-v1
     fixtures: connections-missing-scopes-v1
   plugin-more-access-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/plugin-more-access-v1
     fixtures: plugin-more-access-v1
   person-action-rules-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/person-action-rules-v1
     fixtures: person-action-rules-v1
   rules-prepare-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/rules-prepare-v1
     fixtures: rules-prepare-v1
   reasons-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/reasons-v1
     fixtures: reasons-v1.3
   connections-local-mcp-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/connections-local-mcp-v1
     fixtures: connections-local-mcp-v1
   keep-permissions-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/keep-permissions-v1
     fixtures: keep-permissions-v1
   shared-permissions-writing-v1:
     repository: plexus
-    commit: 2f81743d5805807ded278afd4236a0643f47012a
-    tag: v0.1.20
-    tagObject: 91044b201167a20eb27595fcafba587071dd1872
+    commit: 247ad7a4d1c5e272d82d14a1b10222c242dbb97c
+    tag: v0.1.21
+    tagObject: cd782fb5ebb8beb38e0d4c95fbdf728f0903bd01
     directory: crates/plexus-module/tests/fixtures/shared-permissions-writing-v1
     fixtures: shared-permissions-writing-v1
   room-verified-words-vectors-v1.1:
@@ -2771,9 +2782,9 @@ samplePins:
     fixtures: phone-reader-quick-session-v3
   presence-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: crates/cingulate-vectors/presence-v1
     fixtures: presence-v1
   phone-reader-send-unknown-v1:
@@ -3072,72 +3083,72 @@ samplePins:
     fixtures: chat-levels-v1
   grant-card-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-v1
     fixtures: grant-card-v1
   grant-payload-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-payload-v1
     fixtures: grant-payload-v1
   grant-payload-v2.1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-payload-v2.1
     fixtures: grant-payload-v2.1
   grant-repository-owners-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-repository-owners-v1
     fixtures: grant-repository-owners-v1
   grant-card-v2.1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-v2.1
     fixtures: grant-card-v2.1
   grant-card-v2.3:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-v2.3
     fixtures: grant-card-v2.3
   grant-secrets-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-secrets-v1
     fixtures: grant-secrets-v1
   grant-card-secrets-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-secrets-v1
     fixtures: grant-card-secrets-v1
   grant-card-alternatives-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-alternatives-v1
     fixtures: grant-card-alternatives-v1
   permissions-secret-fleet-served-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-secret-fleet-served-v1
     fixtures: permissions-secret-fleet-served-v1
   grant-card-batch-v1.1:
@@ -3148,100 +3159,100 @@ samplePins:
     fixtures: grant-card-batch-v1
   secret-use-envelope-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-use-envelope-v1
     fixtures: secret-use-envelope-v1
   secret-use-fleet-statements-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/secret-use-fleet-statements-v1
     fixtures: secret-use-fleet-statements-v1
   config-plan-files-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/config-plan-files-v1
     fixtures: config-plan-files-v1
   option-presence-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/option-presence-v1
     fixtures: option-presence-v1
   permissions-last-read-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-last-read-v1
     fixtures: permissions-last-read-v1
   permissions-incomplete-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-incomplete-v1
     fixtures: permissions-incomplete-v1
   permissions-went-back-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/permissions-went-back-v1
     fixtures: permissions-went-back-v1
   bot-grants-served-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/bot-grants-served-v1
     fixtures: bot-grants-served-v1
   deny-words-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/deny-words-v1
     fixtures: deny-words-v1
   grant-card-batch-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/grant-card-batch-v2
     fixtures: grant-card-batch-v2
   flow-install-grants-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-install-grants-v1
     fixtures: flow-install-grants-v1
   flow-install-grants-v2:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/flow-install-grants-v2
     fixtures: flow-install-grants-v2
   phone-ordinary-cards-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/phone-ordinary-cards-v1
     fixtures: phone-ordinary-cards-v1
   served-time-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/served-time-v1
     fixtures: served-time-v1
   cortexkit-fleet-records-v0.2.0:
@@ -3270,16 +3281,16 @@ samplePins:
     fixtures: board-versions-v2
   consent-no-expiry-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-no-expiry-v1
     fixtures: consent-no-expiry-v1
   consent-watch-pending-v1:
     repository: cingulate
-    commit: 2a978227fd331e704cfe77555f0a85cb3a805abd
-    tag: v0.96.0
-    tagObject: 2a978227fd331e704cfe77555f0a85cb3a805abd
+    commit: 123fd48a921cb41ab88aa42828ff7c13c8706707
+    tag: v0.97.0
+    tagObject: 123fd48a921cb41ab88aa42828ff7c13c8706707
     directory: test-vectors/consent-watch-pending-v1
     fixtures: consent-watch-pending-v1
   cortexkit-usage-steps-v0.2.1:
@@ -3346,16 +3357,16 @@ samplePins:
     fixtures: push-seal-v3
   quota-wire-v1:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v1
     fixtures: quota-phone-v1
   quota-wire-v2:
     repository: insula
-    commit: 55bf1f6170f7e8451e869368793a60fa8ae05dd3
-    tag: v0.13.0
-    tagObject: a316406783fd23aec9ba4f833d8c0b036ff49f65
+    commit: 6e264817ae16ac1254b881fd74582df9bdaf9b53
+    tag: v0.14.0
+    tagObject: 147a3a206b78083d5d7ce8b897b159df82319525
     directory: test-vectors/quota-wire-v2
     fixtures: quota-phone-v2.2
   renewal-vectors-v1:
@@ -3393,14 +3404,16 @@ samplePins:
     fixtures: .
   usage-cache-steps-v1:
     repository: astrocyte
-    commit: 6db5f14ddc9116499835745f97331404f733f712
-    tagObject: 5a3a9d856cc3deeda5618790578db3a39f874916
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-v1
     fixtures: usage-cache-steps-v1
   budget-screen-v1:
     repository: astrocyte
-    commit: bb27d18697a10d2d9861d4c96e88fa67004328f3
-    tagObject: bb27d18697a10d2d9861d4c96e88fa67004328f3
+    commit: 3a81425675f6f59ff5c7bd67fa88e1a21fd4ab2b
+    tag: v0.1.4
+    tagObject: 81eecdd21630d1c49859280ebc778fa61e4fef4b
     directory: crates/astrocyte-module/test-vectors/budget-screen-v1
     fixtures: budget-screen-v1
 packages:

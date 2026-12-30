@@ -121,6 +121,11 @@ extension ToolPageBlock.Plan {
             file(part, (part["rows"]?.array ?? []).map { .init(text: $0["text"]?.string ?? "", number: $0.count("number")) })
         case "matches":
             for file in part["files"]?.array ?? [] {
+                if let path = file["path"]?.string, let scope = page.fileScope, scope.root != nil, let target = scope.file(path: path) {
+                    foundFile(path, subtitle: nil, lines: (file["lines"]?.array ?? []).map(\.foundLine),
+                              file: target, comparesHits: scope.comparesHits)
+                    continue
+                }
                 line(file["path"]?.string, style: .monoFootnote, color: RichPalette.inkSoft)
                 source((file["lines"]?.array ?? []).map(\.foundLine), top: y + RichLayout.gapS)
             }
@@ -366,7 +371,8 @@ private extension RichJSON {
     }
 
     var foundLine: ToolPageSource.Line {
-        .init(text: self["text"]?.string ?? "", number: count("number"), marks: marks("spans"))
+        let text = self["text"]?.string
+        return .init(text: text ?? "", number: count("number"), marks: marks("spans"), comparable: text != nil && self["cut"] != .bool(true))
     }
 
     var changedLine: ToolDiff.Line {

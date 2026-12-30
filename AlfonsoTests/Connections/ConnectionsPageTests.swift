@@ -589,7 +589,8 @@ struct ConnectionsPageTests {
         let history = model.history
         Issue.record("""
             \(history.entries.count) entries, loading \(history.isLoading), problem \(String(describing: history.problem)), \
-            next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), reads \(reads)
+            next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), \
+            details \(model.detailState), selected \(model.selectedKey != nil), begun \(history.hasReadPage), reads \(reads)
             """)
     }
 

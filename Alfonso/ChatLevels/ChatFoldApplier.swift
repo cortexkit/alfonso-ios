@@ -114,9 +114,6 @@ enum ChatFoldApplier {
         var wording = ChatCallWording()
         var chosen: [String: Bool] = [:]
         var live = false
-        /// The Fonso writes or thinks, so the working line doesn't name its
-        /// last call.
-        var isWriting = false
         /// The call that runs, or that ran last in this turn. Where a level
         /// leaves out the work, the chat's list has no entry for it.
         var running: ChatFold.Call? = nil

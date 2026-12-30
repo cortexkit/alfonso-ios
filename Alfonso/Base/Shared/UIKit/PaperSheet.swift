@@ -263,6 +263,12 @@ package final class PaperConfirmationContent: UIView {
     }
 
     private static func textSize(_ text: String, font: UIFont, width: CGFloat, lineSpacing: CGFloat) -> CGSize {
+        // A label wraps several paragraphs by itself, and draws no last line that lacks a fraction of a point. So it says how high they are.
+        if text.contains("\n"), lineSpacing == 0 {
+            let label = PaperText.label(text)
+            label.font = font
+            return CGSize(width: width, height: label.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height)
+        }
         var size = PaperText.size(text, font: font, width: width)
         if lineSpacing > 0 {
             let lines = (size.height / PaperText.lineHeight(font)).rounded()

@@ -19,21 +19,35 @@ extension AlfonChatViewController {
 
     func startVoiceCall() {
         guard offersVoiceCall, voiceSession.phase != .recording, voiceSession.phase != .transcribing,
-              let agentID = voiceAgentID, let transport = client.realtimeTransport else { return }
+              callProviderTask == nil, let transport = client.realtimeTransport else { return }
         composerField.resignFirstResponder()
-        // The first call on this phone asks before iOS asks for the microphone.
-        let consent = ProviderConsent.current
-        guard consent.isGiven(.calls) else {
-            guard presentedViewController == nil else { return }
-            PaperConfirmationController(ProviderConsent.callQuestion, regularForm: MenuScrollPage.confirmationForm) { [weak self] in
-                consent.give(.calls)
-                self?.startVoiceCall()
-            }.present(from: self)
-            return
+        // A first call asks before iOS asks for the microphone. Only the computer knows whose voice it would use.
+        guard !ProviderConsent.current.hasVoiceProvider else { return beginVoiceCall(over: transport) }
+        callProviderTask = Task { [weak self] in
+            let selection = await CallSelection.preview(over: transport)
+            guard let self else { return }
+            callProviderTask = nil
+            guard viewIfLoaded?.window != nil, !Task.isCancelled else { return }
+            // Without an answer the call says why. It doesn't get past its own look at the provider either.
+            if let selection { askToCall(selection) } else { beginVoiceCall(over: transport) }
         }
+    }
+
+    /// Asks whether this call's provider may hear the person, and calls after the yes.
+    private func askToCall(_ selection: CallSelection) {
+        guard presentedViewController == nil else { return }
+        PaperConfirmationController(ProviderConsent.callQuestion(for: selection), regularForm: MenuScrollPage.confirmationForm) { [weak self] in
+            ProviderConsent.current.give(.call(to: selection.provider))
+            self?.startVoiceCall()
+        }.present(from: self)
+    }
+
+    private func beginVoiceCall(over transport: any RealtimeTransport) {
+        guard let agentID = voiceAgentID else { return }
         CallCoordinator.shared.start(agentID: agentID, name: agentLabel,
                                      creature: composerIdentityAvatar, avatar: callAvatar, mood: callMood,
-                                     transport: transport, computerName: computerName, openPlace: openPlace, from: self)
+                                     transport: transport, computerName: computerName, openPlace: openPlace,
+                                     askFor: { [weak self] in self?.askToCall($0) }, from: self)
     }
 
     /// Asks once per appearance whether the agent's computer offers a call's

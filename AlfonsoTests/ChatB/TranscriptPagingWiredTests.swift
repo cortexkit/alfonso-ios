@@ -1201,6 +1201,39 @@ struct OlderMessagesScreenTests {
         #expect(await ChatScreenSupport.eventually { !chat.drawnRows.contains(.loadingOlder) })
         #expect(await ChatScreenSupport.eventually { chat.list.drawing.entries.suffix(2).map(\.message.text) == ["Line 4", "Please go on."] })
     }
+
+    /// Somebody has undone an update on the computer, and only the newer version can read what it had written.
+    @Test(arguments: [("tail", OlderMessagesMissing.needsUpdate), ("unknown", .other)])
+    func theFirstLineSaysWhyOlderMessagesCantBeRead(_ recording: String, _ why: OlderMessagesMissing) async throws {
+        func entries(_ name: String) throws -> [ChatListSample] {
+            let file = SignedSample.fixtures.appendingPathComponent("chat-list-rollback-v1/\(name).json")
+            let page = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+            return try #require(page["entries"] as? [[String: Any]]).map(ChatListSample.init)
+        }
+        let computer = ChatListComputer(try entries(recording))
+        let screen = try ChatScreenSupport.makeScreen(client: computer)
+        defer { screen.window.isHidden = true }
+        let chat = screen.controller, expected = why.sentence(computerName: chat.computerName)
+        #expect(await ChatScreenSupport.eventually { chat.drawnRows.first == .olderMissing(expected) && chat.drawnRows.count > 1 },
+                "\(String(describing: chat.drawnRows.first))")
+        #expect(!chat.drawnRows.contains(.loadingOlder))
+        screen.window.layoutIfNeeded()
+        #expect(UIKitComparison.truncations(in: screen.window).isEmpty)
+        // The chat's own entry stops saying it as soon as the messages can be read again.
+        for entry in try entries("reopened") where entry.raw["kind"] as? String == "chat" { computer.put(entry) }
+        #expect(await ChatScreenSupport.eventually { !chat.drawnRows.contains(.olderMissing(expected)) })
+    }
+
+    @Test func aChatOfWhichNothingCanBeReadNamesTheComputerToUpdate() throws {
+        let file = SignedSample.fixtures.appendingPathComponent("chat-list-rollback-v1/unavailable.json")
+        let error = try JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any]
+        let detail = try #require(error?["detail"] as? [String: Any])
+        let problem = ChatLoadProblem(named: detail.compactMapValues { $0 as? String })
+        #expect(problem?.sentence(computerName: "Studio") == "This chat needs a newer version of CortexKit. Update it on Studio to read it.")
+        #expect(OlderMessagesMissing.needsUpdate.sentence(computerName: "Studio")
+            == "Older messages need a newer version of CortexKit. Update it on Studio to read them.")
+        #expect(OlderMessagesMissing.other.sentence(computerName: "Studio") == "Older messages can't be shown right now.")
+    }
 }
 
 /// While a chat on the screen may be out of date, its title says that it is

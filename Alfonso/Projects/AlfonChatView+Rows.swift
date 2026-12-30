@@ -665,7 +665,7 @@ final class TranscriptRowView: UIView {
         case .message(let turn, _): return date(turn.createdAtMs)
         case .ask(let turn, _, _): return date(turn.createdAtMs)
         case .fold(let row): return date(row.time)
-        case .loadingOlder, .runOutcome, .modelNow, .display: return nil
+        case .loadingOlder, .olderMissing, .runOutcome, .modelNow, .display: return nil
         }
     }
 
@@ -874,6 +874,12 @@ final class TranscriptRowView: UIView {
             addWidthMeasured(card) { TranscriptAskCard.height(for: question, width: $0) }
         case .loadingOlder:
             break // The collection draws this entry in its own cell.
+        case .olderMissing(let sentence):
+            stack.alignment = .fill
+            let category = traitCollection.preferredContentSizeCategory
+            addWidthMeasured(OlderMessagesMissingView(sentence, category: category)) {
+                OlderMessagesMissingView.height(for: sentence, width: $0, category: category)
+            }
         case .runOutcome(let outcome):
             stack.alignment = .fill
             let note = TranscriptRunOutcomeView(outcome: outcome, context: linkScope?.runOutcomeContext,
@@ -1840,6 +1846,8 @@ final class TranscriptRowView: UIView {
             }
         case .loadingOlder:
             heights.append(TranscriptPagingIndicatorView.contentHeight)
+        case .olderMissing(let sentence):
+            heights.append(OlderMessagesMissingView.height(for: sentence, width: contentWidth, category: runOutcomeSize))
         case .ask(_, _, let question):
             heights.append(TranscriptAskCard.height(for: question, width: contentWidth))
         case .runOutcome(let outcome):

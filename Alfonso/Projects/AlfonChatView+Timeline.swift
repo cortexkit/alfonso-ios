@@ -12,6 +12,8 @@ enum AlfonChatEntry: Identifiable, Equatable, Sendable {
     case message(AgentTranscriptMessage, TranscriptSpokenMessage)
     case ask(AgentTranscriptMessage, AgentToolCall, TranscriptAskQuestion)
     case loadingOlder
+    /// Why the messages above can't be read, in words.
+    case olderMissing(String)
     case runOutcome(TranscriptLastRun)
     /// From here on the Fonso works with another model (`provider/model`).
     case modelNow(id: String, model: String)
@@ -73,6 +75,8 @@ enum AlfonChatEntry: Identifiable, Equatable, Sendable {
             return "ask:\(Self.turnIdentity(turn)):\(call.partKey ?? call.callID ?? String(call.index))"
         case .loadingOlder:
             return "p:loading-older"
+        case .olderMissing:
+            return "p:older-missing"
         case .runOutcome(let outcome):
             return "outcome:\(outcome.runID ?? "latest")"
         case .modelNow(let id, _), .display(let id, _):
@@ -135,7 +139,7 @@ extension AlfonChatViewController {
             return turn.createdAtMs
         case .fold(let row):
             return row.time
-        case .loadingOlder, .runOutcome, .modelNow, .display:
+        case .loadingOlder, .olderMissing, .runOutcome, .modelNow, .display:
             return nil
         }
     }

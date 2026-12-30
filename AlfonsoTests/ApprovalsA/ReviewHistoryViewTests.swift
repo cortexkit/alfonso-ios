@@ -22,6 +22,23 @@ struct ReviewHistoryViewTests {
             notes: []).versions[0]
     }
 
+    /// A page often holds its pictures as one line of hundreds of kilobytes.
+    @Test func aPictureInsideAPageShowsAsItsSizeAndDigest() throws {
+        func page(_ picture: Data) -> String {
+            "<p>Map</p>\n<img alt=\"Pier\" src=\"data:image/png;base64,\(picture.base64EncodedString())\" width=\"40\">\n<p>End</p>"
+        }
+        let rows = try #require(ReviewHistoryPresentation.changes(from: page(Data(repeating: 1, count: 82_001)), to: page(Data(repeating: 2, count: 82_001))))
+        let lines = rows.compactMap { if case let .line(kind, _, text) = $0, kind != .unchanged { text } else { nil } }
+        #expect(lines.count == 2 && lines[0] != lines[1])
+        for line in lines {
+            #expect(line.hasPrefix("<img alt=\"Pier\" src=\"data:image/png;base64,…(82 KB, ") && line.hasSuffix(")\" width=\"40\">"), "\(line)")
+        }
+        let words = "A long line of plain words stays as it is. " + String(repeating: "word ", count: 80)
+        #expect(ReviewHistoryPresentation.shortened(words) == words)
+        let tiny = String(repeating: "x", count: 200) + "url(data:image/gif;base64,R0lGODlhAQABAAAAACw=)"
+        #expect(ReviewHistoryPresentation.shortened(tiny) == tiny)
+    }
+
     @Test func versionsAreNamedByWhenTheirNotesWereSent() {
         // 24 Oct 2026, 17:16 in London (BST).
         let sent: Int64 = 1_792_858_560_000

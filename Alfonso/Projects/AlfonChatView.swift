@@ -250,6 +250,8 @@ final class AlfonChatViewController: UIViewController {
     /// Whether the agent's computer offers the key a voice call needs.
     var computerOffersCallToken = false
     var callOfferTask: Task<Void, Never>?
+    /// Finds out whose voice a first call would use.
+    var callProviderTask: Task<Void, Never>?
     var onCallOfferChange: (() -> Void)?
     var callAvatar: ResolvedAgentAvatar?
     var callMood: Mood = .neutral

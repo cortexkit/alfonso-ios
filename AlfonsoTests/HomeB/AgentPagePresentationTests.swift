@@ -105,6 +105,26 @@ struct AgentPagePresentationTests {
         #expect(try JSONDecoder().decode(AgentFleetRow.self, from: JSONEncoder().encode(row)).computerMove == nil)
     }
 
+    /// A turn at its account's usage limit is still under way for the computer, but nobody works on it.
+    @Test func aPausedTurnSaysWhenItIsTriedAgainInPlaceOfWorking() throws {
+        func row(_ paused: Any, activity: String = "busy") throws -> AgentFleetRow {
+            try JSONDecoder().decode(AgentFleetRow.self, from: JSONSerialization.data(withJSONObject: [
+                "agentId": "ada", "activity": activity, "paused": paused, "last_turn_failed": ["at_ms": 1_700_000_000_000, "code": "x"],
+                "residence": ["state": "active", "harness": "opencode", "session": "chat"],
+            ]))
+        }
+        let later = now.addingTimeInterval(120), words = SentenceValues(now: now)
+        for activity in ["busy", "unknown"] {
+            let paused = try row(["reason": "account_limit", "since_ms": nowMs, "next_ms": nowMs + 120_000], activity: activity)
+            #expect(stateLine(paused) == "Paused, next try \(words.moment(later))" && tone(paused) == .quiet)
+            // It's still so after the app has read its own copy.
+            #expect(stateLine(try JSONDecoder().decode(AgentFleetRow.self, from: JSONEncoder().encode(paused))) == stateLine(paused))
+        }
+        #expect(stateLine(try row(["reason": "later_reason"])) == "Paused")
+        #expect(stateLine(try row(["reason": "account_limit", "next_ms": nowMs - 1])) == "Paused")
+        #expect(stateLine(try row(NSNull())) == "Working")
+    }
+
     @Test(arguments: ["waiting", "failed"])
     func chatStartComesAfterComputerReachButBeforeOrdinaryAgentState(_ state: String) throws {
         let expected = state == "failed" ? "Chat didn't start" : "Starting its chat"

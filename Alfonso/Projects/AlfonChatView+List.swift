@@ -343,7 +343,13 @@ extension AlfonChatViewController {
         rows = rowsUnderTheCloud(rows)
         version.approvals = ChatApprovalSection.take(
             chatApprovals, wait: chatStartStatus?.admissionReason == nil || readsHaveMoved ? nil : chatStartWords, from: &rows)
-        if start == 0, list.drawing.awaitsOlder, !rows.isEmpty { rows.insert(.loadingOlder, at: 0) }
+        if start == 0, !rows.isEmpty {
+            if list.drawing.awaitsOlder {
+                rows.insert(.loadingOlder, at: 0)
+            } else if let missing = list.drawing.state?.olderMissing {
+                rows.insert(.olderMissing(missing.sentence(computerName: linkScope.computerName)), at: 0)
+            }
+        }
         version.renderWindow = renderWindow
         version.textSize = traitCollection.preferredContentSizeCategory.rawValue
         if rowsChangedFrom == 0, !drawnRows.isEmpty { version.epoch += 1 }

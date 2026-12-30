@@ -1,3 +1,4 @@
+import CryptoKit
 import Observation
 import UIKit
 
@@ -58,7 +59,7 @@ enum ReviewHistoryPresentation {
         var rows: [Row] = []
         for (index, run) in runs.enumerated() {
             let numbers = run.kind == .removed ? run.oldLines : run.newLines
-            let lines = zip(numbers, run.lines).map { Row.line(kind: run.kind, number: $0, text: $1.text) }
+            let lines = zip(numbers, run.lines).map { Row.line(kind: run.kind, number: $0, text: shortened($1.text)) }
             guard let context, run.kind == .unchanged else {
                 rows += lines
                 continue
@@ -77,6 +78,28 @@ enum ReviewHistoryPresentation {
             rows += lines.suffix(keepTail)
         }
         return rows
+    }
+
+    /// A line without the data of the pictures and fonts inside it, which can be megabytes. Their size and the start of their digest stand
+    /// there, so another picture of the same size still shows as a change.
+    static func shortened(_ line: String) -> String {
+        guard line.utf8.count > 200 else { return line }
+        let ends = Array("\"')<>".utf8)
+        var short = "", rest = line[...]
+        while let mark = rest.range(of: ";base64,") {
+            // The data ends where the address ends in the page: at a quote, a bracket or a space.
+            let data = rest.utf8[mark.upperBound...].prefix { $0 > 32 && $0 < 127 && !ends.contains($0) }
+            short += rest[..<mark.upperBound]
+            rest = rest[data.endIndex...]
+            guard data.count > 100 else {
+                short += String(Substring(data))
+                continue
+            }
+            let bytes = data.count / 4 * 3 - data.suffix(2).filter { Unicode.Scalar($0) == "=" }.count
+            let digest = SHA256.hash(data: Data(data)).prefix(3).map { String(format: "%02x", $0) }.joined()
+            short += "…(\(ByteCountFormatter.string(fromByteCount: Int64(bytes), countStyle: .file)), \(digest))"
+        }
+        return short + rest
     }
 
     /// Whether prefrontal recorded a copy of the version that can be read. A stored

@@ -7,9 +7,16 @@ single emergency-off switch and is enabled. Setting it to false hides all call
 buttons; enabling it still requires the normal device and capability checks.
 Simulator builds never offer the button or request a lease.
 
-The first call on a phone waits for one question: the sound goes straight from
-the phone to the provider of the voice, not through a computer. `ProviderConsent`
-(`Alfonso/Consent/`) keeps the yes. Before it the phone asks the computer for no `realtime.token`.
+The sound of a call goes straight from the phone to the provider of the voice,
+not through a computer. So the person agrees to each provider once, by its name.
+Which one it is gets set on the computer, so the phone asks there
+(`CallSelection.preview`) before its first call, and before iOS asks for the
+microphone. `ProviderConsent` (`Alfonso/Consent/`) keeps the yes. The voice can
+be changed later. Therefore `CallSession` looks at the provider of every call
+once more, before it asks the computer for a `realtime.token`: without a yes to
+that one the call ends, and the phone asks (`selectionToAskFor`). The question
+names everything that a call shares. When it comes to name more than before, its
+number (`Question.text`) goes up, and everybody is asked again.
 
 `CallCoordinator` retains the full-screen `CallScreen` and `CallSession` across
 backgrounding. CallKit owns outgoing-call activation and interruption. WebRTC

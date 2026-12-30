@@ -19,56 +19,92 @@
         }
       }
     },
-    "call_goes_back": {
-      "comment": "Second paragraph of the question before the first call.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CortexKit doesn’t hear the call. What is said comes back to your computer as text."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "CortexKit aramayı duymaz. Söylenenler bilgisayarınıza metin olarak döner."
-          }
-        }
-      }
-    },
-    "call_goes_text": {
-      "comment": "First paragraph of the question before the first call. \"The voice that you've set\" is the voice the Fonso speaks with.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "While a call lasts, this phone sends your voice straight to the provider of the voice that you’ve set on your computer. With the camera on, its picture goes there, too."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Arama sürerken bu telefon, sesinizi bilgisayarınızda ayarladığınız sesin sağlayıcısına doğrudan gönderir. Kamera açıksa görüntüsü de oraya gider."
-          }
-        }
-      }
-    },
     "call_goes_title": {
-      "comment": "Title of a question before the first call with a Fonso on this phone.",
+      "comment": "Title of a question before the first call on this phone whose sound goes to this company. provider: the company that runs the voice, such as Google or OpenAI.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Your voice goes to OpenAI or Google"
+            "value": "Your voice goes to %(provider)@"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sesiniz OpenAI’a veya Google’a gider"
+            "value": "Sesiniz %(provider)@ sağlayıcısına gider"
+          }
+        }
+      }
+    },
+    "call_shares_kept": {
+      "comment": "Third paragraph of the question before a call. The Fonso is the AI partner whom the person calls.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your computer keeps a temporary copy of the call text. The parts that reach the Fonso stay in the chat."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarınız arama metninin geçici bir kopyasını saklar. Fonsoya ulaşan kısımlar sohbette kalır."
+          }
+        }
+      }
+    },
+    "call_shares_more": {
+      "comment": "Second paragraph of the question before a call. A Fonso is one of the person's AI partners. The provider is the company whose voice the Fonso speaks with.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The provider can also receive the Fonso’s name, instructions, recent chat messages, work summaries, open board items and answers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sağlayıcıya Fonsonun adı, talimatları, son sohbet mesajları, iş özetleri, panodaki açık maddeler ve cevapları da gidebilir."
+          }
+        }
+      }
+    },
+    "call_shares_updates": {
+      "comment": "Goes on after the second paragraph of the question before a call, only for some providers. provider: such as OpenAI. The board is the Fonso's list of what it works on.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@ can receive chat and board updates during the call."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(provider)@ sağlayıcısına arama sırasında sohbetteki ve panodaki değişiklikler de gidebilir."
+          }
+        }
+      }
+    },
+    "call_shares_voice": {
+      "comment": "First paragraph of the question before a call. provider: the company whose voice the Fonso speaks with, such as Google or OpenAI.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your phone sends your voice to %(provider)@, the provider you chose on your computer. If you turn on the camera, it sends video too."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telefonunuz sesinizi, bilgisayarınızda seçtiğiniz %(provider)@ sağlayıcısına gönderir. Kamerayı açarsanız görüntüyü de gönderir."
           }
         }
       }

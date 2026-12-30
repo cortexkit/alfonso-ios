@@ -30,14 +30,16 @@ extension AlfonChatViewController {
     }
 
     /// Folds the cloud once the chat has something to show of the reply it
-    /// waits for, or once the run has ended without anything. The reply's rows
+    /// waits for, once the run has ended without anything, or while the run itself
+    /// waits, such as for an account at its limit. The reply's rows
     /// come when the cloud is gone (`rowsUnderTheCloud`), and its room stays
     /// for them until then (`takeRoomOfTheCloud`).
     func foldCloudForReply() {
         updateThinkingVisibility()
         guard let wait = thinkingTracker.replyWait else { return }
         if isWorking { thinkingBusyWaitID = wait.id }
-        guard firstRowOfReply(to: wait.id, in: list.drawing.rows) != nil || runEndedWithoutAWord(to: wait) else { return }
+        let standsStill = wait.acceptedAt != nil && seenState.map { $0.activity == .busy && !$0.worksNow } == true
+        guard standsStill || firstRowOfReply(to: wait.id, in: list.drawing.rows) != nil || runEndedWithoutAWord(to: wait) else { return }
         messageBehindCloud = wait.id
         thinkingTracker.firstWords(id: wait.id)
     }
@@ -99,7 +101,7 @@ extension AlfonChatViewController {
                 case .stretch: hasEntryOfReply(to: id)
                 case .arrival, .caption, .now, .ride, .boxTop, .boxEnd: false
                 }
-            case .sent, .heldSend, .loadingOlder, .runOutcome, .modelNow: false
+            case .sent, .heldSend, .loadingOlder, .olderMissing, .runOutcome, .modelNow: false
             }
         }
     }

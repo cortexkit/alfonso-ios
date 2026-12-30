@@ -29,6 +29,8 @@ final class CallSession {
     /// such as `fork_refused`, so the screen can say what the person can do.
     private(set) var unavailableReason: String?
     private(set) var unavailableCause: UnavailableCause?
+    /// What the computer chose, when the person hasn't agreed to that provider. The call ended before the phone asked for a token.
+    private(set) var selectionToAskFor: CallSelection?
     /// Whether this attempt runs on Gemini; the screen's end line depends on it.
     private(set) var isGemini = false
     /// Whether this attempt runs on GPT-Live.
@@ -44,6 +46,7 @@ final class CallSession {
 
     private let transport: any RealtimeTransport
     private let select: @Sendable () async throws -> CallSelection
+    private let mayHear: @MainActor (VoiceProvider) -> Bool
     private let sleep: @Sendable (Duration) async throws -> Void
     private let now: @MainActor () -> TimeInterval
     private let microphone: @MainActor () async -> Bool
@@ -69,6 +72,7 @@ final class CallSession {
     init(
         transport: any RealtimeTransport,
         select: (@Sendable () async throws -> CallSelection)? = nil,
+        mayHear: @escaping @MainActor (VoiceProvider) -> Bool = { _ in true },
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         now: @escaping @MainActor () -> TimeInterval = { Double(clock_gettime_nsec_np(CLOCK_MONOTONIC)) / 1e9 },
         microphone: @escaping @MainActor () async -> Bool = {
@@ -82,6 +86,7 @@ final class CallSession {
     ) {
         self.transport = transport
         self.select = select ?? { try await CallSelection.select(over: transport) }
+        self.mayHear = mayHear
         self.sleep = sleep
         self.now = now
         self.microphone = microphone
@@ -107,6 +112,7 @@ final class CallSession {
         unavailableCause = nil
         serviceCause = nil
         told = nil
+        selectionToAskFor = nil
         callID = nil
         isGemini = false
         isGPTLive = false
@@ -147,6 +153,12 @@ final class CallSession {
                 let selection = try await self.select()
                 try Task.checkCancellation()
                 guard self.leaseIsCurrent(agentID: agentID) else { return }
+                // The computer's voice can have changed since the person agreed.
+                guard self.mayHear(selection.provider) else {
+                    self.selectionToAskFor = selection
+                    self.finish(failed: false, agentID: agentID)
+                    return
+                }
                 // A route this build cannot serve is turned away before any
                 // token is asked for.
                 switch selection.route {

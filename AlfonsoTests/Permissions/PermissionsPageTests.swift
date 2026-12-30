@@ -262,7 +262,9 @@ struct PermissionsPageTests {
         defer { host.close() }
         try host.tap(label: "Allow again…")
         _ = try await signingSheet(on: page, in: input)
-        try await readTestProgress { host.texts().contains("Laptop isn’t answering, so its permissions aren’t listed here.") }
+        try await readTestProgress { host.texts().contains("Laptop isn’t answering") }
+        // What counted there before can count again, and nobody can see from here whether something did.
+        #expect(host.texts().contains("If it has an older permission for this, that permission counts there again without a question."))
         #expect(!host.texts().contains { $0.contains("ask again") })
         if let folder = try TestRenders.folder("permission-sheet") {
             let picture = UIGraphicsImageRenderer(bounds: host.window.bounds).image { _ in host.window.drawHierarchy(in: host.window.bounds, afterScreenUpdates: true) }

@@ -99,7 +99,7 @@ final class GeminiSessionRig {
         let time = time
         let harness = harness
         let live1: @Sendable () async throws -> CallSelection = {
-            CallSelection(decisionID: "synthetic-decision", model: "gemini-live-1", route: .gemini)
+            CallSelection(decisionID: "synthetic-decision", model: "gemini-live-1", route: .gemini, provider: .init(route: "google"))
         }
         return CallSession(
             transport: transport, select: routed ? nil : live1,

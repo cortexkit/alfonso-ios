@@ -11,6 +11,8 @@ final class ChatDocumentReaderModel {
     let document: ChatDocument
     @ObservationIgnored private let scope: ChatLinkScope
     private(set) var reading: DocumentReading = .loading
+    private(set) var fileChanged = false
+    private(set) var fileLineCount: Int?
     @ObservationIgnored private var isLoading = false
     /// The player for a stored video, which streams instead of downloading
     /// whole; nil for every other document.
@@ -40,12 +42,18 @@ final class ChatDocumentReaderModel {
     var mime: String {
         switch document {
         case let .file(path, _, _):
-            if Self.imageExtensions.contains(ComputerPath(path).fileExtension.lowercased()) { "image/*" }
-            else if PDFReading.isNamed(path) { "application/pdf" }
-            else { "text/plain" }
+            Self.fileMIME(path)
+        case let .toolFile(file):
+            Self.fileMIME(file.path)
         case let .artifact(summary):
             Self.artifactMIME(summary)
         }
+    }
+
+    private static func fileMIME(_ path: String) -> String {
+        if imageExtensions.contains(ComputerPath(path).fileExtension.lowercased()) { "image/*" }
+        else if PDFReading.isNamed(path) { "application/pdf" }
+        else { "text/plain" }
     }
 
     /// An untyped artifact can still name a known image format. The regular
@@ -64,6 +72,11 @@ final class ChatDocumentReaderModel {
         switch document {
         case let .file(path, _, size):
             return "\(Self.folder(of: path)) • \(AskDetailView.byteCountText(size))"
+        case let .toolFile(file):
+            let folder = Self.folder(of: file.path)
+            guard let count = fileLineCount else { return folder }
+            let lines = String(localized: .RichUI.stepLines(count: String(count), amount: count))
+            return "\(folder) • \(lines)"
         case let .artifact(summary):
             guard let size = summary.byteCount else { return summary.mime }
             return "\(summary.mime) • \(AskDetailView.byteCountText(size))"
@@ -73,9 +86,13 @@ final class ChatDocumentReaderModel {
     /// Whether the reader page's notices call the document a file, as in
     /// "Couldn't fetch this file."
     var isFile: Bool {
-        if case .file = document { return true }
-        return false
+        switch document {
+        case .file, .toolFile: true
+        case .artifact: false
+        }
     }
+
+    var isToolFile: Bool { if case .toolFile = document { true } else { false } }
 
     /// Fetches the document. For a file this conversation has read before,
     /// the first request sends the SHA-256 digest of that read; when the file
@@ -86,32 +103,25 @@ final class ChatDocumentReaderModel {
         isLoading = true
         defer { isLoading = false }
         reading = .loading
+        fileChanged = false
         do {
             switch document {
             case let .file(path, line, size):
-                guard size <= DocumentRead.largestShown else {
-                    reading = .refused(Self.tooLarge(size))
-                    return
-                }
-                let file = try await DocumentRead.file(
-                    at: path, held: scope.heldFile(at: path), client: scope.client)
-                scope.hold(file, at: path)
-                reading = Self.reading(ofFileAt: path, data: file.data, line: line, digest: digest)
-                if page == nil, case .source = reading, PageViewModel.isHTML(path: path),
-                   let session = scope.pageSession {
-                    let opened = PageViewModel(
-                        path: path, session: session, client: scope.client, computerName: scope.computerName)
-                    page = opened
-                    // An HTML file opens as its page. A link that names a line
-                    // points into the source, so that one opens on the source.
-                    if line == nil { opened.showPage() }
-                }
-                if case let .markdown(text) = reading, let target = scope.reviewTarget,
-                   let computer = scope.client.computerID,
-                   review?.sha256 != file.sha256 {
-                    review = ReviewReaderModel(
-                        path: path, file: text, sha256: file.sha256, computerID: computer,
-                        target: target, client: scope.client, computerName: scope.computerName)
+                try await loadFile(path: path, line: line, size: size)
+            case let .toolFile(file):
+                // Confirm on each tap: the call can outlive the file it found.
+                switch try await scope.client.fileStatuses(paths: [file.path]).first {
+                case let .exists(size, _):
+                    try await loadFile(path: file.path, line: file.line, size: size, found: file)
+                case .missing:
+                    reading = .refused(String(localized: .Chat.documentMissing))
+                case .notARegularFile:
+                    reading = .refused(String(localized: .Chat.documentNotFile))
+                case let .refused(code):
+                    reading = Self.refusal(ManagementCallError(message: "operator.file_status", code: code),
+                                           computerName: scope.computerName) ?? .failed(nil)
+                case .unrecognised, nil:
+                    reading = .failed(nil)
                 }
             case let .artifact(summary):
                 if let size = summary.byteCount, size > DocumentRead.largestShown {
@@ -161,6 +171,33 @@ final class ChatDocumentReaderModel {
         }
     }
 
+    private func loadFile(path: String, line: Int?, size: Int, found: ToolPageFile? = nil) async throws {
+        guard size <= DocumentRead.largestShown else {
+            reading = .refused(Self.tooLarge(size))
+            return
+        }
+        let file = try await DocumentRead.file(at: path, held: scope.heldFile(at: path), client: scope.client)
+        scope.hold(file, at: path)
+        reading = Self.reading(ofFileAt: path, data: file.data, line: line, digest: digest, toolSource: found != nil)
+        if let found, case let .source(text, _) = reading {
+            let location = SourceWindow.locate(in: text, line: found.line, foundText: found.foundText)
+            reading = .source(text, line: location.line)
+            fileChanged = location.changed
+            fileLineCount = location.count
+        }
+        if page == nil, case .source = reading, PageViewModel.isHTML(path: path), let session = scope.pageSession {
+            let opened = PageViewModel(path: path, session: session, client: scope.client, computerName: scope.computerName)
+            page = opened
+            // A line always points into the source, not the rendered page.
+            if line == nil { opened.showPage() }
+        }
+        if case let .markdown(text) = reading, let target = scope.reviewTarget,
+           let computer = scope.client.computerID, review?.sha256 != file.sha256 {
+            review = ReviewReaderModel(path: path, file: text, sha256: file.sha256, computerID: computer,
+                target: target, client: scope.client, computerName: scope.computerName)
+        }
+    }
+
     // MARK: Rules
 
     static let imageExtensions: Set<String> = [
@@ -172,7 +209,8 @@ final class ChatDocumentReaderModel {
     /// (`PDFReading`); text, which is UTF-8 with no zero byte near its start, as
     /// source opened at `line`, or rendered when it is markdown and no line
     /// was named; anything else named by its folder and size.
-    static func reading(ofFileAt path: String, data: Data, line: Int?, digest: String) -> DocumentReading {
+    static func reading(ofFileAt path: String, data: Data, line: Int?, digest: String,
+                        toolSource: Bool = false) -> DocumentReading {
         let fileExtension = ComputerPath(path).fileExtension.lowercased()
         if imageExtensions.contains(fileExtension) {
             return UIImage(data: data) == nil ? .undecodableImage : .image(data)
@@ -180,7 +218,8 @@ final class ChatDocumentReaderModel {
         if PDFReading.isNamed(path), let reading = PDFReading.reading(of: data) {
             return reading
         }
-        guard !data.prefix(8192).contains(0), let text = String(data: data, encoding: .utf8) else {
+        let text = toolSource && line != nil ? String(decoding: data, as: UTF8.self) : String(data: data, encoding: .utf8)
+        guard !data.prefix(8192).contains(0), let text else {
             return .unknown(digest: digest)
         }
         if line == nil, fileExtension == "md" || fileExtension == "markdown" {

@@ -1249,6 +1249,42 @@
         }
       }
     },
+    "chat_needs_update": {
+      "comment": "Instead of a chat of which nothing can be read, because only a newer version of CortexKit can read it. computer: such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs a newer version of CortexKit. Update it on %(computer)@ to read it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti okumak için CortexKit yazılımının daha yeni bir sürümü gerekiyor. Yazılımı %(computer)@ üzerinde güncelleyin."
+          }
+        }
+      }
+    },
+    "chat_needs_update__the_computer": {
+      "comment": "Instead of a chat of which nothing can be read, because only a newer version of CortexKit can read it. The app has no name for that computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This chat needs a newer version of CortexKit. Update it on that computer to read it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu sohbeti okumak için CortexKit yazılımının daha yeni bir sürümü gerekiyor. Yazılımı o bilgisayarda güncelleyin."
+          }
+        }
+      }
+    },
     "chat_no_backup": {
       "comment": "Instead of a chat that can’t be read. Also on the card about a message that wasn’t sent. computer: such as Studio.",
       "extractionState": "manual",
@@ -4395,6 +4431,60 @@
         }
       }
     },
+    "older_need_update": {
+      "comment": "The first line of a chat, in quiet letters above its oldest message that can be read. Somebody undid an update of CortexKit on the computer where the chat lives, and only the newer version can read the messages above. computer: such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older messages need a newer version of CortexKit. Update it on %(computer)@ to read them."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski mesajları okumak için CortexKit yazılımının daha yeni bir sürümü gerekiyor. Yazılımı %(computer)@ üzerinde güncelleyin."
+          }
+        }
+      }
+    },
+    "older_need_update__the_computer": {
+      "comment": "The first line of a chat, in quiet letters above its oldest message that can be read. Somebody undid an update of CortexKit on the computer where the chat lives, and only the newer version can read the messages above. The app has no name for that computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older messages need a newer version of CortexKit. Update it on that computer to read them."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski mesajları okumak için CortexKit yazılımının daha yeni bir sürümü gerekiyor. Yazılımı o bilgisayarda güncelleyin."
+          }
+        }
+      }
+    },
+    "older_unavailable": {
+      "comment": "The first line of a chat, in quiet letters above its oldest message that can be read, when the app doesn't know why the others can't be read.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Older messages can't be shown right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eski mesajlar şu anda gösterilemiyor."
+          }
+        }
+      }
+    },
     "output_withheld": {
       "comment": "Instead of what a tool wrote, in a Fonso’s reply: the computer kept it back. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -4427,6 +4517,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "sonuç paylaşılmadı (%(size)@)"
+          }
+        }
+      }
+    },
+    "paused_account": {
+      "comment": "The quiet line under a chat’s last message. The Fonso’s reply waits because the account that pays for its AI model has reached its usage limit. That can take days, so it mustn’t sound as if somebody were working. It goes on by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the account's usage limit was reached."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: hesapta kullanım sınırına ulaşıldı."
+          }
+        }
+      }
+    },
+    "paused_account_again": {
+      "comment": "The quiet line under a chat’s last message. The Fonso’s reply waits because the account that pays for its AI model has reached its usage limit. time: when CortexKit looks again, such as 23:15 or 2 Jan 23:15. The limit may last longer than that.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the account's usage limit was reached. Next try: %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: hesapta kullanım sınırına ulaşıldı. Sonraki deneme: %(time)@."
           }
         }
       }
@@ -9751,24 +9877,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dosyanın gönderilmesi çok uzun sürdü ve gönderilen bölüm silindi. Mesajı yeniden göndermeyi deneyin."
-          }
-        }
-      }
-    },
-    "wait_account": {
-      "comment": "Below a reply of a Fonso that waits before it goes on. The account is the one with the company of the AI model; its plan has a limit. A Fonso is one of the person’s AI partners.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Waiting for the Fonso's account."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonsonun kullandığı hesap bekleniyor."
           }
         }
       }

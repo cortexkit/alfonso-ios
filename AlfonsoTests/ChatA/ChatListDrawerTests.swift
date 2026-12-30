@@ -215,7 +215,7 @@ struct ChatListDrawerTests {
     ])
     func onlyACallThatRanCanFail(_ runner: String, stored: [String]) async throws {
         let url = TestFolders.fixtures
-            .appendingPathComponent("chat-list-stopped-call-v2/\(runner).json")
+            .appendingPathComponent("chat-list-stopped-call-v3-pretag/\(runner).json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         var held: [String: ChatListSample] = [:]
         func take(_ entries: Any?) throws {

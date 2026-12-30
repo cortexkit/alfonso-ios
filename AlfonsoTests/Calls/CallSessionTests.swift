@@ -449,7 +449,7 @@ struct CallSessionProductionRouteTests {
         computer.answer(CallWire.grant, [.reply(try GeminiSessionRig.grant(callID: "synthetic-call"))])
         computer.answer(CallWire.endLease, [.reply(try CallSamples.body("call-module-end-current", set: "head-reader-v3"))])
         computer.answer(RealtimeWire.Method.select, [.reply(GeminiSessionRig.route(model))])
-        let session = CallCoordinator.makeSession(transport: CallIDEchoTransport(base: computer), microphone: { true })
+        let session = CallCoordinator.makeSession(transport: CallIDEchoTransport(base: computer), mayHear: { _ in true }, microphone: { true })
         session.start(agentID: "synthetic-agent")
         #expect(await realtimeEventually { session.phase != .connecting })
         #expect(session.phase == .unavailable)
@@ -460,5 +460,39 @@ struct CallSessionProductionRouteTests {
         #expect(line == "ALE can't take calls right now.")
         await session.cleanup?.value
         #expect(computer.methods == [CallWire.grant, RealtimeWire.Method.select, CallWire.endLease])
+    }
+
+    /// The voice can be another one than when the person agreed. Then the call ends before the phone asks for a token.
+    @Test func aProviderThatThePersonHasntAgreedToHearsNothing() async throws {
+        let consent = ProviderConsent(settings: try #require(UserDefaults(suiteName: "call-consent-\(UUID())")))
+        consent.give(.call(to: .init(route: "openai-platform")))
+        let computer = RealtimeComputer()
+        computer.answer(CallWire.grant, [.reply(try GeminiSessionRig.grant(callID: "synthetic-call"))])
+        computer.answer(CallWire.endLease, [.reply(try CallSamples.body("call-module-end-current", set: "head-reader-v3"))])
+        computer.answer(RealtimeWire.Method.select, [.reply(GeminiSessionRig.route("gemini-live-1"))])
+        func call() async -> CallSession {
+            let session = CallCoordinator.makeSession(transport: CallIDEchoTransport(base: computer),
+                                                      mayHear: { consent.isGiven(.call(to: $0)) }, microphone: { true })
+            session.start(agentID: "synthetic-agent")
+            #expect(await realtimeEventually { session.phase != .connecting })
+            await session.cleanup?.value
+            return session
+        }
+        let refused = await call()
+        let google = VoiceProvider(route: "google")
+        #expect(refused.phase == .ended && refused.selectionToAskFor?.provider == google && refused.unavailableCause == nil)
+        #expect(computer.methods == [CallWire.grant, RealtimeWire.Method.select, CallWire.endLease])
+
+        consent.give(.call(to: google))
+        #expect(await call().selectionToAskFor == nil)
+    }
+
+    @Test func thePhoneFindsOutWhoWouldHearTheFirstCall() async throws {
+        let computer = RealtimeComputer()
+        computer.answer(RealtimeWire.Method.select, [.reply(GeminiSessionRig.route("gemini-live-1"))])
+        #expect(await CallSelection.preview(over: computer)?.provider == VoiceProvider(route: "google"))
+        #expect(computer.methods == [RealtimeWire.Method.select], "no lease and no token before the person's yes")
+        computer.answer(RealtimeWire.Method.select, [.hang])
+        #expect(await CallSelection.preview(over: computer, within: .milliseconds(20)) == nil)
     }
 }

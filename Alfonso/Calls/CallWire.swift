@@ -64,11 +64,18 @@ enum CallWire {
 }
 
 struct CallSelection: Sendable {
-    enum Route: Sendable { case gemini, gptLive }
+    enum Route: Sendable {
+        case gemini, gptLive
+
+        /// Whether the computer tells the provider during the call what is new in the chat and on the board.
+        var sendsUpdates: Bool { self == .gptLive }
+    }
 
     let decisionID: String
     let model: String
     let route: Route
+    /// Who hears the call.
+    let provider: VoiceProvider
 
     static func select(
         over transport: any RealtimeTransport,
@@ -80,6 +87,19 @@ struct CallSelection: Sendable {
             }
         }
         return try GeminiRouteReader.selection(reply)
+    }
+
+    /// What the computer would choose for a call now, or nil when it doesn't say so soon.
+    static func preview(over transport: any RealtimeTransport, within limit: Duration = .seconds(3)) async -> CallSelection? {
+        let (answers, answer) = AsyncStream.makeStream(of: CallSelection?.self)
+        // Nothing waits for this one after the limit: a question that left the phone can't be taken back.
+        Task { answer.yield(try? await select(over: transport)) }
+        let limit = Task {
+            try? await Task.sleep(for: limit)
+            answer.yield(nil)
+        }
+        defer { limit.cancel() }
+        return await answers.first { _ in true } ?? nil
     }
 }
 

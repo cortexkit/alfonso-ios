@@ -174,8 +174,8 @@ struct ChatFold: Sendable {
     private var newestFinishedIndex: Int?
     private var provisionalCount = 0
     private var queued: [Row] = []
-    /// What the newest call since the last thing said by either side does,
-    /// whatever the level shows of it.
+    /// What the newest call since the person's last message does, whatever the
+    /// level shows of it.
     private var lastDoing: String?
     /// What the library words calls from. Set before each append, so new
     /// calls take the newest records and views.
@@ -209,10 +209,10 @@ struct ChatFold: Sendable {
 extension ChatFold {
     /// Append ordered items from the same transcript. Prepending older pages,
     /// replacing an input or changing values requires a fresh fold.
-    /// While the Fonso writes or thinks (`isWriting`), the line that ends the
-    /// chat doesn't name its last call. `running` is a call that runs, also
-    /// one that isn't among the items.
-    mutating func append(_ items: [Item], live: Bool, isWriting: Bool = false, running: Call? = nil) {
+    /// `running` is the call that runs or ran last, also one that isn't among
+    /// the items. The line that ends the chat keeps it while the Fonso thinks or
+    /// writes: a turn is mostly thinking, so that line would seldom name a step.
+    mutating func append(_ items: [Item], live: Bool, running: Call? = nil) {
         // Only the tail is provisional. The previous newest finished stretch
         // may also have to change how it stands when a newer one gets work.
         rows.removeLast(provisionalCount)
@@ -224,7 +224,7 @@ extension ChatFold {
         rows.append(contentsOf: queued)
         if live {
             if values.hidesStretches {
-                let doing = isWriting ? nil : running.map { doing($0, library: libraryWords(for: $0)) } ?? lastDoing
+                let doing = running.map { doing($0, library: libraryWords(for: $0)) } ?? lastDoing
                 rows.append(.now(.doing(doing ?? thinkingLabel ?? String(localized: .ChatLevels.doingThink))))
             } else {
                 rows.append(.now(.working))
@@ -274,7 +274,7 @@ extension ChatFold {
             }
             finishTail()
             rows.append(row)
-            if kind != .other { lastDoing = nil }
+            if kind == .user { lastDoing = nil }
             return
         case .reasoning: kind = ChatToolKinds.NonTool.thinking.rawValue
         case .commentary: kind = ChatToolKinds.NonTool.commentary.rawValue

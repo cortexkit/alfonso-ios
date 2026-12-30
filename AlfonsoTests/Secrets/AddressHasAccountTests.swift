@@ -488,12 +488,13 @@ struct AddressHasAccountTests {
         case .email: "Sign in with email"
         default: "Sign in with \(method.name)"
         }
-        // The list draws its buttons again after the attempt before has ended.
+        // The list draws its buttons again after the attempt before has ended. Until then the button of that attempt is enabled for its
+        // look, but takes no touch and does nothing.
         try await readTestProgress("Expected \(title) on the list") {
             // The page above it can still show, and nobody can press anything while iOS has something else in front.
             guard navigation.transitionCoordinator == nil, let page = navigation.topViewController?.viewIfLoaded,
                   page.window?.windowScene?.activationState == .foregroundActive else { return false }
-            return PairingReferenceTestsHelpers.controls(in: page).contains { $0.accessibilityLabel == title && $0.isEnabled }
+            return PairingReferenceTestsHelpers.controls(in: page).contains { $0.accessibilityLabel == title && $0.isEnabled && $0.isUserInteractionEnabled }
         }
         guard method == .email else {
             return try await rig.press(title, in: navigation)
@@ -509,7 +510,7 @@ struct AddressHasAccountTests {
         try await readTestProgress(describing: { """
             Expected the page of the refusal; step \(rig.login.step), busy \(rig.login.isBusy), can choose \(rig.login.canChooseMethod), \
             attempts and their ends \(rig.login.signInGeneration), requests \(rig.requests.map(\.path)), pages \(navigation.viewControllers.count), moving \(navigation.transitionCoordinator != nil), \
-            scene \(scene.map { "\($0.activationState.rawValue)" } ?? "none"), message \(String(describing: rig.login.message))
+            scene \(scene.map { "\($0.activationState.rawValue)" } ?? "none"), message \(String(describing: rig.login.message)); the last press: \(rig.lastPress)
             """ }) {
             navigation.viewControllers.count == 2 && navigation.transitionCoordinator == nil && !rig.login.isBusy
                 && rig.labels(in: window).contains(sentence)

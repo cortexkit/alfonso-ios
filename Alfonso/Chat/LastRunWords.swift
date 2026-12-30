@@ -53,12 +53,12 @@ extension TranscriptLastRun {
             if let check = SpendingCheck(code: reason) { return check.waiting }
             if reason == "spend_limit" { return spendLimitText(now: now, calendar: calendar, locale: locale) }
             if reason == "account_limit" {
-                guard let resumeNotBeforeMs else { return String(localized: .Chat.waitAccount) }
+                guard let resumeNotBeforeMs else { return String(localized: .Chat.pausedAccount) }
                 let time = Self.accountTime(Date(timeIntervalSince1970: Double(resumeNotBeforeMs) / 1000),
                                                    now: now, calendar: calendar, locale: locale)
                 // The time is when the runner asks again, which can be well
                 // before the account's own reset, so it is never worded as one.
-                return "\(String(localized: .Chat.waitAccount)) \(String(localized: .Chat.waitTryingAgain(time: time)))"
+                return String(localized: .Chat.pausedAccountAgain(time: time))
             }
             return reason == "auth_required"
                 ? String(localized: .Chat.waitSignInTheProvider)
@@ -162,6 +162,24 @@ extension TranscriptLastRun {
         return " \(String(localized: .Chat.waitGivesUp(time: time)))"
     }
 
+    /// Whether the line under the chat's last message says that this open run waits: for a limit, the person, a restart, the network, or
+    /// somebody whom this app doesn't know. "Working" right below such a line would be untrue, for hours or days.
+    ///
+    /// Two lines say what is being done, and there the work goes on: a short retry and a chat that is being summarized. A pause without a line
+    /// doesn't count either, because then nothing would tell why the chat is busy. The rule is the shared one (`LastRun::waits` in
+    /// alfonso-rules).
+    var waits: Bool {
+        guard state == "active" || state == "paused", retryWait == nil else { return false }
+        if [reason, awaits?.reason].contains(where: { $0 == "spend_limit" || SpendingCheck(code: $0) != nil }) { return true }
+        let isPausedWithLine = state == "paused" && ["account_limit", "auth_required", "restart"].contains(reason ?? "")
+        guard let awaits else { return isPausedWithLine }
+        return switch awaits.party {
+        case "nobody": isPausedWithLine
+        case "runner": !["tool_held", "compaction_wait", "context_ceiling_wait"].contains(awaits.reason ?? "")
+        default: true
+        }
+    }
+
     private func tryingAgain(_ sentence: String, at time: String?) -> String {
         time.map { "\(sentence) \(String(localized: .Chat.waitTryingAgain(time: $0)))" } ?? sentence
     }
@@ -189,7 +207,7 @@ extension TranscriptLastRun {
         if let check = SpendingCheck(code: awaits.reason) { return check.waiting }
         switch awaits.reason {
         case "account_limit":
-            return tryingAgain(String(localized: .Chat.waitAccount), at: time)
+            return String(localized: time.map { .Chat.pausedAccountAgain(time: $0) } ?? .Chat.pausedAccount)
         case "concurrency_full":
             return tryingAgain(String(localized: .Chat.waitAccountBusy), at: time)
         case "provider_retry", "server_busy", "rate_limited":

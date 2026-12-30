@@ -22,6 +22,8 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
     private var agentName = ""
     /// What this phone calls the Fonso's computer, for a reason why the call couldn't start.
     private var computerName: String?
+    /// Asks the person about a provider that they haven't agreed to.
+    private var askFor: ((CallSelection) -> Void)?
     private var screen: CallScreen?
     private weak var presenter: UIViewController?
     private var activated = false
@@ -110,7 +112,7 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
     func start(agentID: String, name: String, creature: UIImage?,
                avatar: ResolvedAgentAvatar? = nil, mood: Mood = .neutral,
                transport: any RealtimeTransport, computerName: String? = nil, openPlace: ((TroublePlace) -> Void)? = nil,
-               from presenter: UIViewController) {
+               askFor: @escaping (CallSelection) -> Void, from presenter: UIViewController) {
         guard !isActive else { showScreen(); return }
         guard !VoiceMicrophoneUse.shared.sendBoxIsBusy else { return }
         // Every earlier call's lease cleanup, not only the last one: a start
@@ -160,13 +162,14 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
             let mood = self.currentMood
             self.closeScreen { self.start(agentID: agentID, name: name, creature: creature,
                                           avatar: avatar, mood: mood, transport: transport, computerName: computerName,
-                                          openPlace: openPlace, from: presenter) }
+                                          openPlace: openPlace, askFor: askFor, from: presenter) }
         }
         if let openPlace {
             // The call screen covers the whole app, so it goes first.
             screen.openPlace = { [weak self] place in self?.closeScreen { openPlace(place) } }
         }
         self.computerName = computerName
+        self.askFor = askFor
         session.onChange = { [weak self] in
             self?.refreshCamera()
             self?.refreshScreen()
@@ -190,9 +193,10 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
     static func makeSession(
         transport: any RealtimeTransport,
         peers: GeminiPeerWatch = GeminiPeerWatch(),
+        mayHear: @escaping @MainActor (VoiceProvider) -> Bool = { ProviderConsent.current.isGiven(.call(to: $0)) },
         microphone: @escaping @MainActor () async -> Bool = { await VoicePermissions.requestMicrophone() }
     ) -> CallSession {
-        CallSession(transport: transport, microphone: microphone,
+        CallSession(transport: transport, mayHear: mayHear, microphone: microphone,
                     gemini: GeminiCallCapabilityFactory.production(for: transport),
                     geminiEnvironment: { peers.watching(.production()) },
                     gptLive: GPTLiveCallCapabilityFactory.production(for: transport))
@@ -335,6 +339,10 @@ final class CallCoordinator: NSObject, @preconcurrency CXProviderDelegate {
         }
         if !endingLocally { id = nil }
         releaseAudio()
+        if let selection = session?.selectionToAskFor {
+            closeScreen { [askFor] in askFor?(selection) }
+            return
+        }
         if screen?.state.closesByItself == true {
             dismissTask = Task { [weak self] in
                 do { try await Task.sleep(for: .seconds(2)) } catch { return }

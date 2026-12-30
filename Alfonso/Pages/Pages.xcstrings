@@ -163,6 +163,24 @@
         }
       }
     },
+    "file_changed_since": {
+      "comment": "Notice under the title of a file opened from a tool result, when its found line no longer appears nearby.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file has changed since."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu dosya o zamandan beri değişti."
+          }
+        }
+      }
+    },
     "file_image_undecodable": {
       "comment": "Heading in place of a picture whose file is damaged or of an unknown format.",
       "extractionState": "manual",

@@ -3,7 +3,7 @@ import SignedKit
 import Testing
 
 enum ApprovalStandingSamples {
-    private static let folder = TestFolders.fixtures.appendingPathComponent("approval-key-standing-v1-pretag")
+    private static let folder = TestFolders.fixtures.appendingPathComponent("approval-key-standing-v1")
 
     private static func recorded(_ caseName: String) throws -> [String: String] {
         let cases = try ConfigConsentSamples.json(folder, "cases.json")

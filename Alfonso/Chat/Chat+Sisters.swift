@@ -42,6 +42,11 @@ nonisolated extension LocalizedStringResource.Chat {
         return chatFailed(computer: computer)
     }
 
+    static func chatNeedsUpdate(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return chatNeedsUpdateTheComputer }
+        return chatNeedsUpdate(computer: computer)
+    }
+
     static func chatNoBackup(computer: String?) -> LocalizedStringResource {
         guard let computer else { return chatNoBackupTheComputer }
         return chatNoBackup(computer: computer)
@@ -115,6 +120,11 @@ nonisolated extension LocalizedStringResource.Chat {
     static func newsRefusesPhone(computer: String?) -> LocalizedStringResource {
         guard let computer else { return newsRefusesPhoneTheComputer }
         return newsRefusesPhone(computer: computer)
+    }
+
+    static func olderNeedUpdate(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return olderNeedUpdateTheComputer }
+        return olderNeedUpdate(computer: computer)
     }
 
     static func replyKeyRefused(computer: String?) -> LocalizedStringResource {

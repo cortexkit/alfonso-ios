@@ -223,10 +223,10 @@ struct SourceWindow: Equatable {
 
     static let limit = 4_000
 
-    init(text: String, line: Int?, limit: Int = SourceWindow.limit) {
-        let all = text.split(separator: "\n", omittingEmptySubsequences: false)
+    init(text: String, line: Int?, limit: Int = SourceWindow.limit, toolFile: Bool = false) {
+        let all = toolFile ? Self.fileLines(text) : text.split(separator: "\n", omittingEmptySubsequences: false)
         let count = all.count
-        let marked = line.flatMap { (1...count).contains($0) ? $0 : nil }
+        let marked = line.flatMap { $0 > 0 && $0 <= count ? $0 : nil }
         guard count > limit else {
             firstLine = 1
             lines = all
@@ -244,6 +244,39 @@ struct SourceWindow: Equatable {
         formatter.numberStyle = .decimal
         func number(_ value: Int) -> String { formatter.string(from: NSNumber(value: value)) ?? String(value) }
         note = String(localized: .Asks.attachmentLineRange(first: number(start), last: number(start + limit - 1), total: number(count)))
+    }
+
+    /// File tools number LF and CRLF lines alike and do not count a line
+    /// ending at EOF as another line.
+    private static func fileLines(_ text: String) -> [Substring] {
+        guard !text.isEmpty else { return [] }
+        let endsLine: (Character) -> Bool = { $0 == "\n" || $0 == "\r\n" }
+        var lines = text.split(omittingEmptySubsequences: false, whereSeparator: endsLine)
+        if let last = text.last, endsLine(last) { lines.removeLast() }
+        return lines
+    }
+
+    static func locate(in text: String, line: Int?, foundText: String?) -> (line: Int?, changed: Bool, count: Int) {
+        let lines = fileLines(text)
+        guard let line, line > 0 else { return (nil, false, lines.count) }
+        let fallback = lines.isEmpty ? nil : min(line, lines.count)
+        guard let foundText else { return (fallback, false, lines.count) }
+        let expected = trimmedEnd(foundText[...]).utf8
+        func matches(_ line: Int) -> Bool {
+            line > 0 && line <= lines.count && trimmedEnd(lines[line - 1]).utf8.elementsEqual(expected)
+        }
+        if matches(line) { return (line, false, lines.count) }
+        for distance in 1...200 {
+            // Read in file order when two copies are equally close.
+            if line > distance, matches(line - distance) { return (line - distance, false, lines.count) }
+            if line <= Int.max - distance, matches(line + distance) { return (line + distance, false, lines.count) }
+        }
+        return (fallback, true, lines.count)
+    }
+
+    private static func trimmedEnd(_ text: Substring) -> Substring {
+        guard let end = text.lastIndex(where: { !$0.isWhitespace }) else { return "" }
+        return text[...end]
     }
 
     /// The line numbers, one per line, right-aligned to the widest.

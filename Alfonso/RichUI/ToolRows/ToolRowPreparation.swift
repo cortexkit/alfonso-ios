@@ -47,6 +47,7 @@ struct ToolPageLayout: Sendable {
     /// Blocks drawn by the app instead of their ShellOutput template children.
     var shellOutputs: [String?: ToolPageShellOutput]?
     var resultFiles: [ToolResultFile] = []
+    var fileScope: ToolPageFileScope?
 
     @MainActor func openable(_ ids: Set<String>) -> Set<String> {
         Set(ids.filter { canOpen($0) })
@@ -302,7 +303,9 @@ actor ToolRowPreparer {
             if case .openItem(let id, _) = ToolTemplateComponent(node: node) { ids.insert(id) }
             if let key = ToolPageBlock.openTargetList(node) {
                 for entry in node["p"]?[key]?.array ?? [] {
-                    if let id = entry["record"]?["open"]?.string { ids.insert(id) }
+                    // File rows and hits carry their resolved path and line in
+                    // the measured block rather than as item IDs.
+                    if let id = entry["record"]?["open"]?.string, !ToolPageFileScope.isFileID(id) { ids.insert(id) }
                 }
             }
             node["k"]?.array?.forEach(visit)

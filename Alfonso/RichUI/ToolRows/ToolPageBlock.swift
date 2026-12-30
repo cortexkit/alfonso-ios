@@ -10,6 +10,7 @@ struct ToolPageBlock: Equatable, Sendable {
         /// `name` stands there for a Fonso that this phone doesn't know.
         case agent(String, name: String? = nil)
         case disclosure(id: String, label: String)
+        case fileButton(ToolPageFile, label: String, pill: CGRect)
         case showAll(path: String, expanded: Bool)
         case source(ToolPageSource)
         case diff(ToolDiff)
@@ -94,7 +95,7 @@ struct ToolPageBlock: Equatable, Sendable {
         case .fileLines, .sparseLines:
             if let props { plan.file(props, sparse: kind == .sparseLines) }
         case .matches:
-            if let props { plan.matches(props) }
+            if let props { plan.matches(props, files: page.fileScope) }
         case .output:
             if let props { plan.output(props) }
         case .hint:
@@ -107,7 +108,7 @@ struct ToolPageBlock: Equatable, Sendable {
             }
         case .rows:
             for row in props?["rows"]?.array ?? [] {
-                if let fields = row["record"] { plan.row(fields) }
+                if let fields = row["record"] { plan.row(fields, files: page.fileScope) }
             }
         case .parties:
             if let from = props?["from"]?.string { plan.agent(from) }
@@ -205,22 +206,50 @@ struct ToolPageBlock: Equatable, Sendable {
                  color: mark?.1.ink ?? RichPalette.inkSoft)
         }
 
-        mutating func row(_ fields: RichJSON) {
+        mutating func row(_ fields: RichJSON, files: ToolPageFileScope?) {
             guard let name = fields["label"]?.string else { return }
             let top = next
             let status = fields["state"]?["record"]
             let detail = fields["detail"]?.string
             let statusText = status?["text"]?.string ?? ""
+            let id = fields["open"]?.string
+            let spoken = [name, detail, statusText].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+            if let file = files?.file(id: id, line: fields.integer("line")) {
+                fileHeader(name, detail: detail, spoken: spoken, file: file) { plan, x, space, top in
+                    plan.state(status, x: x, width: space, top: top)
+                }
+                return
+            }
             let end = ceil(metrics.tw(statusText, style: .subheadline)) + 22
             let inline = !statusText.isEmpty && end + RichLayout.gapM + metrics.tw(name, style: .body) <= width
             let available = inline ? width - end - RichLayout.gapM : width
             line(name, top: top, space: available)
             line(detail, top: y + RichLayout.gapXS, space: available, style: .subheadline, color: RichPalette.inkSoft)
             state(status, x: inline ? width - end : 0, width: inline ? end : width, top: inline ? top : y + RichLayout.gapXS)
-            if let id = fields["open"]?.string {
-                let spoken = [name, detail, statusText].compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: ", ")
+            if let id, !ToolPageFileScope.isFileID(id) {
                 place(.disclosure(id: id, label: spoken), top: top, width: width, height: max(44, y - top))
             }
+        }
+
+        mutating func fileHeader(_ title: String, detail: String?, spoken: String, file: ToolPageFile,
+                                 trailing: ((inout Self, CGFloat, CGFloat, CGFloat) -> Void)? = nil) {
+            let top = next
+            let pad: CGFloat = 12
+            let words = String(localized: .Pages.pageOpen)
+            let pillWidth = min(max(1, width - 2 * pad), ceil(metrics.tw(words, style: .subheadline)) + 2 * pad)
+            let pillHeight = max(30, metrics.l(.subheadline) + 10)
+            let beside = width - pillWidth - 3 * pad
+            let inline = beside >= 72
+            let room = inline ? beside : width - 2 * pad
+            line(title, x: pad, top: top + 8, space: room, style: .headline)
+            line(detail, x: pad, top: y + RichLayout.gapXS, space: room, style: .footnote, color: RichPalette.inkSoft)
+            let trailingTop = y + RichLayout.gapXS
+            trailing?(&self, pad, room, trailingTop)
+            let textHeight = y - top + 8
+            let height = inline ? max(44, textHeight, pillHeight + 12) : max(44, textHeight + pillHeight + 8)
+            let pill = CGRect(x: width - pad - pillWidth, y: inline ? (height - pillHeight) / 2 : textHeight,
+                              width: pillWidth, height: pillHeight)
+            place(.fileButton(file, label: "\(words) \(spoken)", pill: pill), top: top, width: width, height: height)
         }
 
         mutating func fold(_ text: String, markdown: Bool, path: String, page: ToolPageLayout) {
@@ -254,7 +283,32 @@ final class ToolPageBlockView: ToolMeasuredView {
             case .diff(let diff):
                 view = ToolDiffView(box: part.frame.size, diff: diff, scrollByFile: true)
             case .source(let source):
-                view = ToolPageSourceView(size: part.frame.size, source: source)
+                view = ToolPageSourceView(size: part.frame.size, source: source, openFile: context.openFile)
+            case let .fileButton(file, label, pill):
+                guard let open = context.openFile else { continue }
+                let button = UIButton(type: .system)
+                button.accessibilityLabel = label
+                let border = UIView(frame: pill)
+                border.backgroundColor = AgentPagePalette.UIColors.hairline
+                border.layer.cornerRadius = pill.height / 2
+                border.isUserInteractionEnabled = false
+                let title = UILabel(frame: border.bounds.insetBy(dx: 1, dy: 1))
+                title.font = RichTextStyleTable.font(for: .subheadline, typography: .tool)
+                title.text = String(localized: .Pages.pageOpen)
+                title.textAlignment = .center
+                title.textColor = RichPalette.ink
+                title.backgroundColor = AgentPagePalette.UIColors.card
+                title.layer.cornerRadius = title.bounds.height / 2
+                title.layer.masksToBounds = true
+                title.isAccessibilityElement = false
+                border.addSubview(title)
+                button.addSubview(border)
+                button.addAction(UIAction { [weak button] _ in if let button { open(file, button) } }, for: .primaryActionTriggered)
+                for child in subviews.reversed() {
+                    guard child.frame.minY >= part.frame.minY else { break }
+                    child.accessibilityElementsHidden = true
+                }
+                view = button
             case .picture(let file):
                 let picture = ToolPagePictureView(file: file)
                 context.registerPicture?(picture)

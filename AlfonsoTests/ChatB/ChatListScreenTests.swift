@@ -206,6 +206,32 @@ struct ChatListScreenTests {
         #expect(!mixed)
     }
 
+    /// A chat can be opened in the middle of a turn, while no call runs. The line names the turn's last step all the same, keeps the
+    /// newest one while the Fonso thinks, and begins anew with the next run.
+    @Test func theLineAtTheEndNamesTheNewestStepOfTheRun() async throws {
+        func state(_ run: String, _ facts: [String: Any] = [:]) -> ChatListSample {
+            .chat(isWorking: true, ["lastRun": ["runId": run, "state": "active"]].merging(facts) { $1 })
+        }
+        let read: [String: Any] = ["id": "m2#0", "callKey": "s:2", "tool": "read", "startedAtMs": 1_797_940_800_000]
+        let tests: [String: Any] = ["id": "m3#0", "callKey": "s:3", "tool": "bash", "input": ["description": "Run the tests"]]
+        let computer = ChatListComputer([.person("Go.", message: 1), state("r1", ["lastCall": read])])
+        let screen = try Support.makeScreen(client: computer, values: ChatTranscriptFixture.level("conversation"))
+        defer { screen.window.isHidden = true }
+        func line() -> String? {
+            guard case .fold(let line)? = screen.controller.drawnRows.last, line.style == .now else { return nil }
+            return line.title
+        }
+        let reading = ChatToolKinds.doing(tool: "read", input: [:]), thinking = String(localized: .ChatLevels.doingThink)
+        #expect(await Support.eventually { line() == reading }, "\(line() ?? "no line")")
+        computer.put(state("r1", ["running": tests]))
+        #expect(await Support.eventually { line() == "Run the tests" }, "\(line() ?? "no line")")
+        computer.put(.passage("All of them pass.", message: 4, writing: true), state("r1"))
+        #expect(await Support.eventually { Support.inFlightText(in: screen.window)?.isEmpty == false })
+        #expect(line() == "Run the tests")
+        computer.put(.passage("All of them pass.", message: 4), .person("Thanks. Now the docs.", message: 5), state("r2"))
+        #expect(await Support.eventually { line() == thinking }, "\(line() ?? "no line")")
+    }
+
     /// Another level folds the same chat and leaves the message at the top of
     /// the screen where it is.
     @Test func anotherLevelKeepsThePlace() async throws {

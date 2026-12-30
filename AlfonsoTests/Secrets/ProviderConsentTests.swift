@@ -35,7 +35,7 @@ struct ProviderConsentTests {
 
         model.agreeWhereWordsGo()
         #expect(model.state == .pairComputer && consent.isGiven(.words))
-        #expect(!consent.isGiven(.calls), "a call has its own question")
+        #expect(!consent.hasVoiceProvider, "a call has its own question")
         #expect(await setup(consent).state == .pairComputer)
     }
 
@@ -53,9 +53,11 @@ struct ProviderConsentTests {
 
     @Test func theAnswerGoesWithTheAccount() throws {
         let consent = try consent()
-        for question in ProviderConsent.Question.allCases { consent.give(question) }
+        let questions: [ProviderConsent.Question] = [.words, .call(to: .init(route: "google"))]
+        questions.forEach { consent.give($0) }
+        #expect(questions.allSatisfy(consent.isGiven))
         KeptSettings.forgetTheRest(in: consent.settings)
-        #expect(ProviderConsent.Question.allCases.allSatisfy { !consent.isGiven($0) })
+        #expect(!questions.contains(where: consent.isGiven) && !consent.hasVoiceProvider)
     }
 
     /// Both answers can be reached at every text size, and nothing is cut.
@@ -81,10 +83,44 @@ struct ProviderConsentTests {
         try save(window, "where-your-words-go-\(category.isAccessibilityCategory ? "largest" : "default")-\(style == .dark ? "dark" : "light")")
     }
 
-    @Test func theQuestionBeforeACallNamesWhoHearsIt() {
-        let question = ProviderConsent.callQuestion
-        #expect(question.title == "Your voice goes to OpenAI or Google")
+    /// The computer says whose voice a call would use. The last one is a provider that this app has no name for.
+    @Test(arguments: [("google", "Google", CallSelection.Route.gemini), ("openai-platform", "OpenAI", .gptLive), ("acme", "Acme", .gemini)])
+    func theQuestionBeforeACallNamesTheOneWhoHearsIt(id: String, name: String, route: CallSelection.Route) throws {
+        let call = CallSelection(decisionID: "d", model: "m", route: route, provider: .init(route: id))
+        let question = ProviderConsent.callQuestion(for: call)
+        #expect(question.title == "Your voice goes to \(name)")
+        let parts = question.message.components(separatedBy: "\n\n")
+        try #require(parts.count == 3)
+        #expect(parts[0].hasPrefix("Your phone sends your voice to \(name), the provider you chose"))
+        #expect(parts[1].contains("recent chat messages, work summaries, open board items and answers"))
+        #expect(parts[1].hasSuffix("\(name) can receive chat and board updates during the call.") == (route == .gptLive))
         #expect(question.confirmTitle == "Agree and call" && question.cancelTitle == "Not now")
+    }
+
+    @Test(arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge], [UIUserInterfaceStyle.light, .dark])
+    func theWholeQuestionBeforeACallCanBeRead(category: UIContentSizeCategory, style: UIUserInterfaceStyle) async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let call = CallSelection(decisionID: "d", model: "m", route: .gptLive, provider: .init(route: "openai-platform"))
+        try await AppearanceProbe.withWindow(in: scene, style: style, make: { UIViewController() }) { window, page in
+            window.traitOverrides.preferredContentSizeCategory = category
+            page.view.backgroundColor = PaperPalette.paper
+            PaperConfirmationController(ProviderConsent.callQuestion(for: call)) {}.present(from: page)
+            try await readTestProgress("the question didn't come up") {
+                page.presentedViewController?.viewIfLoaded?.window != nil && page.transitionCoordinator == nil
+            }
+            window.layoutIfNeeded()
+            let cuts = UIKitComparison.truncations(in: window)
+            #expect(cuts.isEmpty, "\(cuts.map(\.description))")
+            try save(window, "call-goes-\(category.isAccessibilityCategory ? "largest" : "default")-\(style == .dark ? "dark" : "light")")
+        }
+    }
+
+    @Test func aYesToOneProviderIsNoneToAnother() throws {
+        let consent = try consent()
+        #expect(!consent.hasVoiceProvider)
+        consent.give(.call(to: .init(route: "openai-platform")))
+        #expect(consent.hasVoiceProvider && consent.isGiven(.call(to: .init(route: "openai"))), "two kinds of account at one company")
+        #expect(!consent.isGiven(.call(to: .init(route: "google"))) && !consent.isGiven(.words))
     }
 
     private func control(_ label: String, in view: UIView) -> UIControl? {

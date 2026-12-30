@@ -188,7 +188,7 @@ struct FleetTwoCallSurfaceTests {
         }
         let calls = CallCoordinator.shared
         calls.start(agentID: agentID, name: "Running", creature: fallback, avatar: chat.callAvatar,
-                    transport: RealtimeComputer(), from: presenter)
+                    transport: RealtimeComputer(), askFor: { _ in }, from: presenter)
         let screen = try #require(calls.holdSystemStartForTesting())
         defer {
             screen.onHangup?()

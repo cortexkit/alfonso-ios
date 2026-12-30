@@ -10883,6 +10883,42 @@
         }
       }
     },
+    "standing_paused": {
+      "comment": "State of a Fonso, below its name. A Fonso is one of the person’s AI partners. Its reply stands still, for example because the usage limit of its account was reached, and goes on by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı"
+          }
+        }
+      }
+    },
+    "standing_paused_until": {
+      "comment": "State of a Fonso, below its name. A Fonso is one of the person’s AI partners. Its reply stands still, for example because the usage limit of its account was reached. time: such as 23:15 or 2 January at 23:15, when it is tried again by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused, next try %(time)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı, sonraki deneme %(time)@"
+          }
+        }
+      }
+    },
     "standing_stopped_by_error": {
       "comment": "A Fonso's state, on its page and spoken in the row of Fonsos. Its last reply ended with an error, and the person hasn't opened its chat since. The chat says why.",
       "extractionState": "manual",

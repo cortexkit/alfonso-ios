@@ -36,6 +36,8 @@ struct AgentFleetCoreRow: Codable, Sendable {
     /// When the current activity began: the turn's start while busy, its end
     /// while idle. Nil while the activity is unknown.
     let activityAtMs: Int64?
+    /// Set while its turn stands still. A watch patch removes it with `paused: null`.
+    let paused: AgentFleetPause?
     let quietLayers: [AgentQuietLayer]?
     var work: AgentFleetWork?
     let unavailableGroups: [String]
@@ -59,7 +61,7 @@ struct AgentFleetCoreRow: Codable, Sendable {
     private enum CodingKeys: String, CodingKey {
         case workspace, seat, supervisorAgentId
         case reportsTo = "reports_to"
-        case agentId, project, residence, board, pendingAskCount, unreadNoticeCount, latestActivityMs, activity, activityAtMs, work, unavailableGroups
+        case agentId, project, residence, board, pendingAskCount, unreadNoticeCount, latestActivityMs, activity, activityAtMs, paused, work, unavailableGroups
         case plan
         case releasedHere
         case chatStartStatus = "status"
@@ -89,6 +91,7 @@ struct AgentFleetCoreRow: Codable, Sendable {
         latestActivityMs = try c.decodeIfPresent(Int64.self, forKey: .latestActivityMs)
         activity = try c.decodeIfPresent(String.self, forKey: .activity)
         activityAtMs = try c.decodeIfPresent(Int64.self, forKey: .activityAtMs)
+        paused = try? c.decodeIfPresent(AgentFleetPause.self, forKey: .paused)
         quietLayers = try? c.decodeIfPresent([AgentQuietLayer].self, forKey: .quietLayers)
         work = try c.decodeIfPresent(AgentFleetWork.self, forKey: .work)
         unavailableGroups = try c.decodeIfPresent([String].self, forKey: .unavailableGroups) ?? []

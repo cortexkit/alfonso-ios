@@ -199,6 +199,16 @@ final class ToolPageViewController: UIViewController {
         }
         context.shellAction = afterDismissing(context.shellAction)
         context.workItemAction = afterDismissing(context.workItemAction)
+        if call != nil, let scope = context.linkScope {
+            context.openFile = { [weak self, weak scope] file, source in
+                guard let self, let scope, let call, source.window != nil,
+                      context.fileScope(for: call, records: records, detail: detail)?.machineID == file.machineID else { return }
+                // Cover the call sheet rather than dismissing it, so Back
+                // reveals the same page and the same place in its scroll.
+                ChatDocumentReaderController.open(.toolFile(file), scope: scope, from: source,
+                                                  over: navigationController ?? self)
+            }
+        }
         context.selectFileSource = { [weak self] path, source in
             guard let self else { return }
             if source { self.sourcePaths.insert(path) } else { self.sourcePaths.remove(path) }
@@ -593,7 +603,10 @@ final class ToolPageViewController: UIViewController {
         var page = context.pageLayout(category: view.traitCollection.preferredContentSizeCategory, sourcePaths: sourcePaths)
         page.expanded = expanded
         page.shellOutputs = nativeShellOutputs
-        if let call { page.resultFiles = wholeCall?.files(for: call) ?? [] }
+        if let call {
+            page.resultFiles = wholeCall?.files(for: call) ?? []
+            page.fileScope = context.fileScope(for: call, records: records, detail: detail)
+        }
         guard let next = await ToolRowPreparer.shared.remeasurePage(pageTree, width: contentWidth,
                 textSize: RichTextStyleTable.contentSizeCategory, page: page),
               generation == layoutGeneration, !Task.isCancelled else { return }
@@ -677,9 +690,13 @@ final class ToolPageViewController: UIViewController {
         context.timing = ToolSlotTiming(
             notKept: detailState == .empty,
             waitsIndefinitely: detailState == .waiting)
+        var drawing = context
+        // The detail can name a different root or computer than the record.
+        // Do not offer the record's path while that answer is on the way.
+        if detailState == .waiting { drawing.openFile = nil }
         for (index, node) in measurement.nodes.enumerated() {
             let view = ToolTemplateRowView.make(
-                node, context: context, path: [index], interactive: true)
+                node, context: drawing, path: [index], interactive: true)
             view.frame = node.frame
             content.addSubview(view)
         }

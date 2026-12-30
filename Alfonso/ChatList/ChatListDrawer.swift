@@ -91,8 +91,9 @@ actor ChatListDrawer {
     private var completions: [String: String] = [:]
     private var commands: [String: String] = [:]
     private var arrivals: [AgentTranscriptMessage] = []
-    /// The call that runs or ran last, until the Fonso writes or stops.
+    /// The newest call of the open run, running or done, and that run's id.
     private var running: ChatFold.Call?
+    private var runOfCall: String?
     /// The notices that a newer one replaced.
     private var replaced: Set<String> = []
     /// The entry the screen stands at, and its place in the chat.
@@ -199,23 +200,34 @@ actor ChatListDrawer {
         input.commands = commands
         input.wording = ChatCallWording(summaries: settings.summaries, records: records, starts: starts)
         input.chosen = settings.chosen
-        input.live = last.state?.activity == .busy && !last.missesBelow
+        input.live = last.state?.worksNow == true && !last.missesBelow
         input.waitsForFirstWords = settings.waitsForFirstWords
         input.agentName = settings.agentName
         input.agentID = settings.agentID
         input.agentNames = settings.agentNames
         input.arrivals = arrivals
         let shown = pace.visible
-        if let newest = shown.last(where: { $0.kind.isOfAReply }) {
-            input.isWriting = newest.state == .writing && newest.kind != .call
-        }
-        if !input.live || input.isWriting { running = nil } else if let call = last.state?.running { running = call }
+        keepNewestCall()
         input.running = running
         let made = fold.update(shown, changedFrom: changed, chat: last.missesBelow || pace.isWaiting ? nil : last.state, input: input)
         if made.changedFrom < max(made.rows.count, last.rows.count) || made.rows.count != last.rows.count { last.number += 1 }
         last.rows = made.rows
         last.changedFrom = made.changedFrom
         last.hasMoreToShow = pace.isWaiting
+    }
+
+    /// A new run and the end of a run forget the last one's call. A run that only
+    /// waits, such as for an account at its limit, goes on with it.
+    private func keepNewestCall() {
+        guard let state = last.state, state.activity == .busy else {
+            (running, runOfCall) = (nil, nil)
+            return
+        }
+        let run = state.lastRun?.runID
+        if let run, let runOfCall, run != runOfCall { running = nil }
+        runOfCall = run ?? runOfCall
+        // The chat names the last call for a phone that wasn't there when it ran.
+        if let call = state.running ?? (running == nil ? state.lastCall : nil) { running = call }
     }
 
     /// Notes what the changed calls are worded from, and what came with their

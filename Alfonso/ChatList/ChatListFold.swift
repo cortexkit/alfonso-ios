@@ -68,7 +68,7 @@ struct ChatListFold: Sendable {
             loose.insert(ChatListRows.outcome(run), at: loose.count - notTaken)
         }
         if let stopped { loose.insert(ChatListRows.outcome(.stoppedPart), at: stopped + 1) }
-        fold.append(loose.map(\.item), live: input.live, isWriting: input.isWriting, running: input.running)
+        fold.append(loose.map(\.item), live: input.live, running: input.running)
         let native = ChatFoldApplier.NativeEntries(
             stable: stableNative, tail: Dictionary(uniqueKeysWithValues: loose.map { ($0.item.id, $0.entry) }))
         var same = ends[settledRows]

@@ -84,6 +84,23 @@ struct AgentFleetRelease: Codable, Equatable, Sendable {
     var hasMoved: Bool { ["held_elsewhere", "moved"].contains(reason) }
 }
 
+/// A turn that stands still and goes on by itself, for example when the usage limit of the Fonso's account is over.
+struct AgentFleetPause: Codable, Equatable, Sendable {
+    /// Kept as the wire's word, because more reasons follow.
+    let reason: String?
+    /// When the chat's program looks again. That's no promise that it goes on then.
+    let nextMs: Int64?
+
+    private enum CodingKeys: String, CodingKey { case reason, nextMs = "next_ms" }
+
+    /// Only that it's paused counts. A member that can't be read is left out.
+    init(from decoder: any Decoder) throws {
+        let values = try decoder.container(keyedBy: CodingKeys.self)
+        reason = try? values.decodeIfPresent(String.self, forKey: .reason)
+        nextMs = try? values.decodeIfPresent(Int64.self, forKey: .nextMs)
+    }
+}
+
 /// A runner head's plan change that waits to apply, as prefrontal reports it
 /// on the fleet row (`plan`). Absent while no plan change waits, and absent
 /// for a waiting model change alone, which applies with the next message.
@@ -203,6 +220,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
     let activity: String?
     /// When that activity began (`AgentFleetCoreRow.activityAtMs`).
     let activityAtMs: Int64?
+    let paused: AgentFleetPause?
     var quietLayers: [AgentQuietLayer]
     let work: AgentFleetWork?
     let unavailableGroups: [String]
@@ -214,9 +232,11 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
     var computerMove: AgentComputerMove?
 
     var id: String { agentId }
+    /// `activity`, where a turn that stands still isn't work.
+    var activityNow: String? { paused == nil ? activity : "paused" }
     var isMoving: Bool { harnessMove != nil || computerMove != nil }
     /// A Fonso that is working again says that instead.
-    var saysStoppedByError: Bool { lastTurnFailure != nil && state == .running && activity != "busy" }
+    var saysStoppedByError: Bool { lastTurnFailure != nil && state == .running && activity != "busy" && paused == nil }
     var projectInformation: ProjectInformation? { project?.information }
 
     enum State: String { case running, notRunning = "not_running", unknown }
@@ -251,6 +271,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         latestActivityMs = core?.latestActivityMs
         activity = core?.activity
         activityAtMs = core?.activityAtMs
+        paused = core?.paused
         quietLayers = core?.quietLayers ?? []
         work = core?.work
         unavailableGroups = core?.unavailableGroups ?? []
@@ -278,6 +299,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         case latestActivityMs
         case activity
         case activityAtMs
+        case paused
         case work
         case unavailableGroups
         case plan
@@ -310,6 +332,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         latestActivityMs = Self.lenient(Int64.self, .latestActivityMs, in: container)
         activity = Self.lenient(String.self, .activity, in: container)
         activityAtMs = Self.lenient(Int64.self, .activityAtMs, in: container)
+        paused = Self.lenient(AgentFleetPause.self, .paused, in: container)
         quietLayers = Self.lenient([AgentQuietLayer].self, .quietLayers, in: container) ?? []
         work = Self.lenient(AgentFleetWork.self, .work, in: container)
         unavailableGroups = Self.lenient([String].self, .unavailableGroups, in: container) ?? []
@@ -340,6 +363,7 @@ struct AgentFleetRow: Codable, Equatable, Identifiable, Sendable {
         try container.encodeIfPresent(latestActivityMs, forKey: .latestActivityMs)
         try container.encodeIfPresent(activity, forKey: .activity)
         try container.encodeIfPresent(activityAtMs, forKey: .activityAtMs)
+        try container.encodeIfPresent(paused, forKey: .paused)
         if !quietLayers.isEmpty { try container.encode(quietLayers, forKey: .quietLayers) }
         try container.encodeIfPresent(work, forKey: .work)
         if !unavailableGroups.isEmpty { try container.encode(unavailableGroups, forKey: .unavailableGroups) }

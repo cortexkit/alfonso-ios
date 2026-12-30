@@ -16,6 +16,9 @@ enum ChatDocument: Equatable, Sendable {
     /// A file on the conversation's computer, at the line its link named,
     /// with the size the computer reported when it confirmed the file.
     case file(path: String, line: Int?, size: Int)
+    /// A result's file hasn't been confirmed yet. Its status and contents are
+    /// read inside the reader so a missing file still gives the tap an answer.
+    case toolFile(ToolPageFile)
     /// An artifact (something an agent saved, such as a report), as the
     /// computer running the conversation described it in its reply to
     /// `artifact.get`.
@@ -25,6 +28,7 @@ enum ChatDocument: Equatable, Sendable {
     var title: String {
         switch self {
         case let .file(path, _, _): ComputerPath(path).name
+        case let .toolFile(file): ComputerPath(file.path).name
         case let .artifact(summary): summary.title
         }
     }

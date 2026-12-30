@@ -9,35 +9,64 @@ import Foundation
 /// go with the account, like the app's other settings.
 @MainActor
 struct ProviderConsent {
-    enum Question: String, CaseIterable {
+    enum Question: Hashable {
         /// Before the phone connects to its first computer.
         case words
-        /// Before the first call on this phone, whose sound goes to the
-        /// provider without passing a computer of the person's.
-        case calls
+        /// Before the first call whose sound goes to this provider, without
+        /// passing a computer of the person's.
+        case call(to: VoiceProvider)
 
         var text: Int { 1 }
-        fileprivate var key: String { "consent.provider.\(rawValue).text" }
-        fileprivate var dateKey: String { "consent.provider.\(rawValue).date" }
+        fileprivate var name: String {
+            switch self {
+            case .words: "words"
+            case let .call(provider): "call.\(provider.id)"
+            }
+        }
     }
 
     static var current: ProviderConsent { ProviderConsent(settings: AppStores.current.settings) }
 
     let settings: UserDefaults
+    private static let texts = "consent.provider.texts", dates = "consent.provider.dates"
 
-    func isGiven(_ question: Question) -> Bool { settings.integer(forKey: question.key) >= question.text }
+    private var given: [String: Int] { settings.dictionary(forKey: Self.texts) as? [String: Int] ?? [:] }
+
+    func isGiven(_ question: Question) -> Bool { given[question.name, default: 0] >= question.text }
+
+    /// Whether some provider may hear a call. Until then the phone finds out
+    /// which one it would be before a call begins.
+    var hasVoiceProvider: Bool { given.keys.contains { $0.hasPrefix("call.") } }
 
     func give(_ question: Question, at date: Date = .now) {
-        settings.set(date.timeIntervalSince1970, forKey: question.dateKey)
-        settings.set(question.text, forKey: question.key)
+        var dates = settings.dictionary(forKey: Self.dates) ?? [:]
+        dates[question.name] = date
+        settings.set(dates, forKey: Self.dates)
+        settings.set(given.merging([question.name: question.text]) { $1 }, forKey: Self.texts)
     }
 }
 
+/// The company whose model speaks in a call. Two kinds of account at the same
+/// company are one provider.
+struct VoiceProvider: Hashable, Sendable {
+    let id: String
+
+    /// `route` is the provider's name in the computer's answer to `route.select`.
+    init(route: String) { id = ProviderLogo.vendor(of: route) }
+
+    var name: String { HeadModelPresentation.captionProviderName(id, answer: nil) }
+}
+
 extension ProviderConsent {
-    /// Asked once on each phone, before its first call.
-    static var callQuestion: PaperConfirmationContent.Prompt {
-        .init(title: String(localized: .Consent.callGoesTitle),
-              message: String(localized: .Consent.callGoesText) + "\n\n" + String(localized: .Consent.callGoesBack),
-              confirmTitle: String(localized: .Consent.callGoesAgree), cancelTitle: String(localized: .Consent.notNow), kind: .primary)
+    /// Asked once for each provider, because the person sets on the computer
+    /// whose voice a Fonso has. It names everything that the call shares.
+    static func callQuestion(for call: CallSelection) -> PaperConfirmationContent.Prompt {
+        let name = call.provider.name
+        var more = String(localized: .Consent.callSharesMore)
+        if call.route.sendsUpdates { more += " " + String(localized: .Consent.callSharesUpdates(provider: name)) }
+        return .init(title: String(localized: .Consent.callGoesTitle(provider: name)),
+                     message: [String(localized: .Consent.callSharesVoice(provider: name)), more, String(localized: .Consent.callSharesKept)]
+                         .joined(separator: "\n\n"),
+                     confirmTitle: String(localized: .Consent.callGoesAgree), cancelTitle: String(localized: .Consent.notNow), kind: .primary)
     }
 }

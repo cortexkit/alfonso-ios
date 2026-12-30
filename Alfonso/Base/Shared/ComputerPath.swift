@@ -128,6 +128,39 @@ package struct ComputerPath: Sendable {
 
     private static func isWindowsSeparator(_ scalar: Unicode.Scalar) -> Bool { scalar == "\\" || scalar == "/" }
 
+    /// Resolves a tool's path without giving a URL parser any of its characters.
+    /// An absolute name stands on its own. A relative name cannot climb above
+    /// the advertised folder, even if later components would bring it back.
+    package static func readableFile(_ raw: String, below folder: String?) -> String? {
+        guard !raw.isEmpty, !raw.utf8.contains(0) else { return nil }
+        let path = ComputerPath(raw, beside: folder.map { [$0] } ?? [])
+        if path.isAbsolute { return path.mayBeRead && !path.parts.isEmpty ? raw : nil }
+        guard let folder, !folder.utf8.contains(0) else { return nil }
+        let base = ComputerPath(folder)
+        guard base.isAbsolute, base.mayBeRead else { return nil }
+        // A rooted or drive-relative name depends on a drive's working
+        // directory on Windows. A backslash in a Unix name stays literal.
+        if path.isWindows, !path.mayBeRead || raw.utf8.dropFirst().first == 58 { return nil }
+        var relative: [Substring] = []
+        for part in path.parts {
+            switch part {
+            case ".": continue
+            case "..":
+                guard !relative.isEmpty else { return nil }
+                relative.removeLast()
+            default:
+                // Windows can remove spaces and dots from a component. An
+                // ambiguous dot component cannot establish containment.
+                if path.isWindows, part.utf8.allSatisfy({ $0 == 46 || $0 == 32 }) { return nil }
+                relative.append(part)
+            }
+        }
+        guard !relative.isEmpty else { return nil }
+        let separator = base.isWindows ? "\\" : "/"
+        let join = folder.unicodeScalars.last.map(base.separates) == true ? "" : separator
+        return folder + join + relative.joined(separator: separator)
+    }
+
     /// Where the drive that begins `scalars`, such as `C:\`, ends.
     private static func driveEnd(_ scalars: String.UnicodeScalarView) -> String.Index? {
         let drive = scalars.prefix(3)

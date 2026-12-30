@@ -24,11 +24,13 @@ enum ProviderLogo: Equatable {
     static func assetName(for provider: String) -> String { "provider-\(provider)" }
 
     // API-key accounts of the same vendor; models.dev lists only the vendor.
-    private static let logoIDByProvider = ["anthropic-platform": "anthropic", "openai-platform": "openai"]
+    private static let vendors = ["anthropic-platform": "anthropic", "openai-platform": "openai"]
+
+    static func vendor(of provider: String) -> String { vendors[provider] ?? provider }
 
     /// The logo for `provider`, or its letter mark when none is bundled.
     static func lookup(_ provider: String, in bundle: Bundle = .main) -> ProviderLogo {
-        let logoID = logoIDByProvider[provider] ?? provider
+        let logoID = vendor(of: provider)
         if !logoID.isEmpty,
            let image = UIImage(named: assetName(for: logoID), in: bundle, compatibleWith: nil) {
             return .logo(image.withRenderingMode(.alwaysTemplate))

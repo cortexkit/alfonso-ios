@@ -7,6 +7,13 @@ struct ToolPageSource: Equatable, Sendable {
         let text: String
         var number: Int?
         var marks: [NSRange] = []
+        var comparable = true
+    }
+
+    struct Hit: Equatable, Sendable {
+        let rows: Range<Int>
+        let label: String
+        let file: ToolPageFile?
     }
 
     let text: String
@@ -14,12 +21,14 @@ struct ToolPageSource: Equatable, Sendable {
     let numbers: [NSRange]
     let height: CGFloat
     let error: Bool
+    let hits: [Hit]
 
-    init(_ lines: [Line], gaps: Bool = false, error: Bool = false) {
+    init(_ lines: [Line], gaps: Bool = false, error: Bool = false, file: ToolPageFile? = nil, comparesHits: Bool = false) {
         self.error = error
         let gutter = lines.compactMap(\.number).map { String($0).count }.max() ?? 0
         var text = "", marks: [NSRange] = [], numbers: [NSRange] = []
         var count = 0, offset = 0, previous: Int?
+        var hits: [Hit] = []
         for line in lines {
             if count > 0 { text += "\n"; offset += 1 }
             if gaps, let previous, let number = line.number, previous == Int.max || number != previous + 1 {
@@ -35,11 +44,19 @@ struct ToolPageSource: Equatable, Sendable {
             marks += line.marks.map { NSRange(location: $0.location + offset, length: $0.length) }
             text += line.text
             offset += line.text.utf16.count
-            count += 1
+            let height = 1 + (file == nil ? 0 : line.text.utf8.count { $0 == 10 })
+            if let file {
+                let number = line.number.flatMap { $0 > 0 ? $0 : nil }
+                let label = [number.map(String.init), line.text].compactMap { $0 }.joined(separator: ", ")
+                let target = number.map { file.at($0, text: comparesHits && line.comparable ? line.text : nil) }
+                hits.append(Hit(rows: count..<(count + height), label: label, file: target))
+            }
+            count += height
         }
         self.text = text
         self.numbers = numbers
         self.marks = marks
+        self.hits = hits
         height = CGFloat(count) * RichLayout.lineHeight(.mono) + 2 * RichLayout.codePad
     }
 
@@ -63,11 +80,11 @@ struct ToolPageSource: Equatable, Sendable {
                   start >= 0, end > start else { return nil }
             return ReviewableSourceView.textRange(bytes: start..<end, file: text)
         }
-        return Line(text: text, number: fields.integer("n"), marks: marks)
+        return Line(text: text, number: fields.integer("n"), marks: marks, comparable: fields["cut"] != .bool(true))
     }
 }
 
-private extension RichJSON {
+extension RichJSON {
     func integer(_ key: String) -> Int? {
         ToolRowLeafView.scalar(self[key]).flatMap(Int.init)
     }
@@ -106,21 +123,44 @@ extension ToolPageBlock.Plan {
         source(lines)
     }
 
-    mutating func matches(_ props: RichJSON) {
+    mutating func matches(_ props: RichJSON, files: ToolPageFileScope?) {
         for group in props["groups"]?.array ?? [] {
             guard let fields = group["record"], let title = fields["title"]?.string else { continue }
+            let lines = (fields["lines"]?.array ?? []).compactMap { $0["record"].flatMap(ToolPageSource.hit) }
+            let subtitle = fields["subtitle"]?.string
+            let id = fields["open"]?.string
+            if let files, let file = files.file(id: id) {
+                foundFile(title, subtitle: subtitle, lines: lines, file: file, comparesHits: files.comparesHits)
+                continue
+            }
             let top = next
             line(title, style: .headline)
             line(fields["subtitle"]?.string, top: y + RichLayout.gapXS, style: .footnote, color: RichPalette.inkSoft)
-            if let id = fields["open"]?.string {
+            if let id, !ToolPageFileScope.isFileID(id) {
                 place(.disclosure(id: id, label: [title, fields["subtitle"]?.string].compactMap { $0 }.joined(separator: ", ")),
                       top: top, width: width, height: max(44, y - top))
             }
-            source((fields["lines"]?.array ?? []).compactMap { $0["record"].flatMap(ToolPageSource.hit) })
+            source(lines)
         }
         if let shown = props.integer("shown"), let total = props.integer("total") {
             line(String(localized: .RichUI.cardShowing(shown: String(shown), total: String(total))), style: .footnote, color: RichPalette.inkSoft)
         }
+    }
+
+    mutating func foundFile(_ title: String, subtitle: String?, lines: [ToolPageSource.Line], file: ToolPageFile,
+                           comparesHits: Bool) {
+        let shown = ComputerPath(title, beside: [file.path])
+        let folder = subtitle ?? shown.folder
+        let name = shown.name
+        let count = Self.lineCount(lines.count)
+        let detail = [folder, count].filter { !$0.isEmpty }
+        let body = ToolPageSource(lines, file: file, comparesHits: comparesHits)
+        let top = next
+        let card = parts.count
+        fileHeader(name, detail: detail.joined(separator: " · "), spoken: ([name] + detail).joined(separator: ", "),
+                   file: body.hits.first { $0.file != nil }?.file ?? file)
+        if !lines.isEmpty { place(.source(body), top: y, width: width, height: body.height) }
+        parts.insert(.init(element: .card, frame: CGRect(x: 0, y: top, width: width, height: y - top)), at: card)
     }
 
     mutating func output(_ props: RichJSON) {
@@ -166,15 +206,40 @@ extension ToolPageBlock.Plan {
 }
 
 @MainActor
-final class ToolPageSourceView: ToolSourceScroller {
-    init(size: CGSize, source: ToolPageSource, insideCodeBlock: Bool = false) {
+final class ToolPageSourceView: ToolSourceScroller, UIGestureRecognizerDelegate {
+    private let hits: [ToolPageSource.Hit]
+    private let openFile: ((ToolPageFile, UIView) -> Void)?
+    private var lineElements: [LineElement] = []
+
+    init(size: CGSize, source: ToolPageSource, insideCodeBlock: Bool = false,
+         openFile: ((ToolPageFile, UIView) -> Void)? = nil) {
+        hits = source.hits
+        self.openFile = openFile
         super.init(frame: CGRect(origin: .zero, size: size))
         contentInsetAdjustmentBehavior = .never
         showsVerticalScrollIndicator = false
         isDirectionalLockEnabled = true
-        if !insideCodeBlock {
+        if !insideCodeBlock, hits.isEmpty {
             backgroundColor = source.error ? RichTone.danger.wash : RichPalette.bubble
             layer.cornerRadius = AgentCodeBlockScrollView.cornerRadius
+        }
+        if let openFile, !hits.isEmpty {
+            let tap = UITapGestureRecognizer(target: self, action: #selector(openHit(_:)))
+            tap.delegate = self
+            tap.cancelsTouchesInView = false
+            addGestureRecognizer(tap)
+            lineElements = hits.map { hit in
+                let element = LineElement(accessibilityContainer: self)
+                element.accessibilityLabel = hit.label
+                if let file = hit.file {
+                    element.accessibilityTraits = .button
+                    element.open = { [weak self] in if let self { openFile(file, self) } }
+                } else {
+                    element.accessibilityTraits = .staticText
+                }
+                return element
+            }
+            accessibilityElements = lineElements
         }
         let pitch = RichLayout.lineHeight(.mono)
         let paragraph = NSMutableParagraphStyle()
@@ -211,6 +276,40 @@ final class ToolPageSourceView: ToolSourceScroller {
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { nil }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        let pitch = RichLayout.lineHeight(.mono)
+        for (hit, element) in zip(hits, lineElements) {
+            element.accessibilityFrameInContainerSpace = CGRect(x: bounds.minX,
+                y: RichLayout.codePad + CGFloat(hit.rows.lowerBound) * pitch,
+                width: bounds.width, height: CGFloat(hit.rows.count) * pitch)
+        }
+    }
+
+    @objc private func openHit(_ tap: UITapGestureRecognizer) {
+        let y = tap.location(in: self).y - RichLayout.codePad
+        guard y >= 0 else { return }
+        let row = Int(y / RichLayout.lineHeight(.mono))
+        if let file = hits.first(where: { $0.rows.contains(row) })?.file { openFile?(file, self) }
+    }
+
+    func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRequireFailureOf other: UIGestureRecognizer) -> Bool {
+        // Both the excerpt's sideways pan and the page's vertical pan win
+        // over a tap. A drag ending on a different row never opens that row.
+        guard let scroll = other.view as? UIScrollView, other === scroll.panGestureRecognizer else { return false }
+        return isDescendant(of: scroll) || scroll === self
+    }
+
+    private final class LineElement: UIAccessibilityElement {
+        var open: (() -> Void)?
+
+        override func accessibilityActivate() -> Bool {
+            guard let open else { return false }
+            open()
+            return true
+        }
+    }
 }
 
 /// A tool page scrolls vertically. A source excerpt inside it scrolls horizontally.

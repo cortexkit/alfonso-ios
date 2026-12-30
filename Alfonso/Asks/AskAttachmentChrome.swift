@@ -6,16 +6,21 @@ final class AskAttachmentHeader: UIView {
     private let position = AskPageUI.text("", AskPageFonts.meta, AgentPagePalette.UIColors.inkSoft)
     private let icon = UIImageView()
     private let close: AskPageButton
+    private let backToCall: Bool
 
-    init(close: @escaping () -> Void) {
+    init(backToCall: Bool = false, close: @escaping () -> Void) {
+        self.backToCall = backToCall
         let size = CGSize(width: 38, height: 38)
-        let mark = AskPageUI.symbol("xmark", font: .systemFont(ofSize: 15, weight: .semibold), color: AgentPagePalette.UIColors.ink)
+        let mark = AskPageUI.symbol(backToCall ? "chevron.backward" : "xmark",
+            font: .systemFont(ofSize: 15, weight: .semibold), color: AgentPagePalette.UIColors.ink)
         let circle = AskPageCard(mark, radius: 19, fill: AgentPagePalette.UIColors.card,
             stroke: AgentPagePalette.UIColors.hairline, inset: 0, castsShadow: false, isCapsule: true)
-        self.close = AskPageButton(String(localized: .Asks.attachmentClose), content: circle, size: size, action: close)
+        let label = backToCall ? PaperPageTopBar.backLabel : String(localized: .Asks.attachmentClose)
+        self.close = AskPageButton(label, content: circle, size: size, action: close)
         super.init(frame: .zero)
         icon.tintColor = AgentPagePalette.UIColors.inkSoft
         icon.contentMode = .center
+        icon.isHidden = backToCall
         for label in [title, digest, position] {
             label.numberOfLines = 1
             label.lineBreakMode = .byTruncatingMiddle
@@ -44,7 +49,8 @@ final class AskAttachmentHeader: UIView {
             if current.index > 0 { actions.append(UIAccessibilityCustomAction(name: String(localized: .Asks.attachmentPrevious)) { _ in move(-1) }) }
             if current.index + 1 < current.count { actions.append(UIAccessibilityCustomAction(name: String(localized: .Asks.attachmentNext)) { _ in move(1) }) }
         }
-        let leaves: [UIView] = current == nil ? [self.title, self.digest, close] : [self.title, position, self.digest, close]
+        let leaves: [UIView] = backToCall ? [close, self.title, self.digest]
+            : current == nil ? [self.title, self.digest, close] : [self.title, position, self.digest, close]
         for leaf in leaves { leaf.accessibilityCustomActions = actions }
         accessibilityElements = leaves
         setNeedsLayout()
@@ -52,21 +58,26 @@ final class AskAttachmentHeader: UIView {
 
     override func layoutSubviews() {
         super.layoutSubviews()
-        close.frame = CGRect(x: bounds.width - 56, y: 10, width: 38, height: 38)
+        close.frame = CGRect(x: backToCall ? 16 : bounds.width - 56, y: 10, width: 38, height: 38)
         let iconWidth = icon.image?.size.width ?? 0
         icon.frame = CGRect(x: 18, y: 0, width: iconWidth, height: bounds.height)
-        let x = icon.frame.maxX + 10
+        let x = (backToCall ? close.frame.maxX : icon.frame.maxX) + 10
         let positionSize = position.isHidden ? CGSize.zero : position.intrinsicContentSize
         position.frame = CGRect(x: close.frame.minX - 10 - positionSize.width,
                                 y: (bounds.height - positionSize.height) / 2,
                                 width: positionSize.width, height: positionSize.height)
-        let end = position.isHidden ? close.frame.minX : position.frame.minX
+        let end = backToCall ? bounds.width : position.isHidden ? close.frame.minX : position.frame.minX
         let maxWidth = max(0, end - 18 - x)
         let titleSize = title.intrinsicContentSize
         let digestSize = digest.intrinsicContentSize
         let top = (bounds.height - titleSize.height - digestSize.height - 1) / 2
         title.frame = CGRect(x: x, y: top, width: min(maxWidth, titleSize.width), height: titleSize.height)
         digest.frame = CGRect(x: x, y: title.frame.maxY + 1, width: min(maxWidth, digestSize.width), height: digestSize.height)
+    }
+
+    func setDigest(_ text: String) {
+        digest.text = text
+        setNeedsLayout()
     }
 }
 

@@ -25,7 +25,7 @@ enum GeminiRouteReader {
             }
             guard case let .string(decisionID)? = object["decision_id"], !decisionID.isEmpty,
                   case .integer? = object["expires_at_ms"] else { throw CallsStrictReply.malformed }
-            return CallSelection(decisionID: decisionID, model: model, route: .gemini)
+            return CallSelection(decisionID: decisionID, model: model, route: .gemini, provider: .init(route: provider))
         }
 
         // The phone can call exactly one GPT-Live model. Every other engine is
@@ -37,7 +37,7 @@ enum GeminiRouteReader {
         }
         guard case let .string(decisionID)? = object["decision_id"], !decisionID.isEmpty,
               case .integer? = object["expires_at_ms"] else { throw CallsStrictReply.malformed }
-        return CallSelection(decisionID: decisionID, model: model, route: .gptLive)
+        return CallSelection(decisionID: decisionID, model: model, route: .gptLive, provider: .init(route: GPTLiveCallWire.routeProvider))
     }
 }
 
