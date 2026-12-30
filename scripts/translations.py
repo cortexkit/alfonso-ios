@@ -158,10 +158,10 @@ def take(folder, language):
     memory = read_all(folder, language)
     taken, missing, problems = 0, 0, []
     for path in catalogs():
-        data = words.load(path)
+        data, own = words.load(path), area(path)
         for key, item in data["strings"].items():
             source = english(key, item)
-            fitting = [entry["is"] for _, entry in sorted(memory.get(key, []), key=lambda x: x[0] != area(path)) if entry.get("en") == source and entry.get("is")]
+            fitting = [entry["is"] for _, entry in sorted(memory.get(key, []), key=lambda x: x[0] != own) if entry.get("en") == source and entry.get("is")]
             item["localizations"].pop(language, None)
             if not fitting:
                 missing += 1

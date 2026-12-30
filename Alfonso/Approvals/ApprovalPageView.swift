@@ -15,6 +15,8 @@ final class ApprovalPageView: UIScrollView {
         var tell: (Rules.Event) -> Void
         var openRequest: (_ id: String) -> Void = { _ in }
         var openPermissions: () -> Void = {}
+        var openComputer: () -> Void = {}
+        var close: () -> Void = {}
         /// Shows everything that this answer allows, with the answer at its end.
         var showRows: (_ option: String) -> Void = { _ in }
     }
@@ -204,9 +206,35 @@ final class ApprovalPageView: UIScrollView {
         blocks += zip(page.sections, words.sections).map { sectionBlock($0, $1, page: page) }
         if let ticks = ticksBlock(page, words) { blocks.append(ticks) }
         blocks += signedBlocks(page, words)
+        if let note = words.keyNote, page.keyNote != nil { blocks.append(keyNoteBlock(note)) }
+        if case .open(without: .keyNotListed) = page.state {
+            let close = String(localized: .Presence.verifyClose)
+            blocks.append(Block(id: "key-close", says: [close]) { [unowned self] in
+                ApprovalUI.capsule(close, traits: traitCollection, action: actions.close)
+            })
+            return blocks
+        }
         // What a signature allows stands on the page, so its answers are plain buttons.
         blocks += page.signed.map { signedAnswers(page, $0, words) } ?? answerBlocks(page, words)
         return blocks
+    }
+
+    private func keyNoteBlock(_ words: ApprovalWords.KeyNote) -> Block {
+        let title = Drawn(plain(words.note.title), language: words.note.title.language)
+        let line = words.note.line.map { Drawn(plain($0), language: $0.language) }
+        let link = words.openComputer.map { Drawn(plain($0), language: $0.language) }
+        return Block(id: "key-note", says: [title.says, line?.says ?? "", link?.says ?? ""]) { [unowned self] in
+            let heading = title.speaking(ApprovalUI.text(title.string, ApprovalUI.scaledFont(.subheadline, traitCollection, weight: .semibold), Palette.amber))
+            heading.accessibilityTraits.insert(.header)
+            let note = ApprovalUI.header(ApprovalUI.column([heading] + (line.map {
+                [$0.speaking(ApprovalUI.text($0.string, valueFont))]
+            } ?? []), gap: 5))
+            note.accessibilityIdentifier = "approval.key-standing"
+            guard let link else { return note }
+            let label = ApprovalUI.text(link.string, ApprovalUI.scaledFont(.subheadline, traitCollection, weight: .semibold), tintColor)
+            let button = AskPageButton(link.string, content: ApprovalUI.padded(label, horizontally: 5), traits: .link, action: actions.openComputer)
+            return ApprovalUI.column([note, link.speaking(button)])
+        }
     }
 
     func plain(_ sentence: SharedSentence) -> String { ApprovalText(now: now()).plain(sentence) }
@@ -423,9 +451,11 @@ final class ApprovalPageView: UIScrollView {
     // MARK: What it's about
 
     /// As long as there can be an answer, everything that a yes allows stands here unfolded: what isn't seen because it's folded up would be
-    /// allowed by nobody.
+    /// allowed by nobody. Only an automation's program is behind a row that opens it, because hundreds of its lines would push the answers
+    /// and what it may do out of sight.
     private func whatBlocks(_ what: Rules.What, _ words: ApprovalWords.Page, isOver: Bool) -> [Block] {
         var blocks: [Block] = []
+        if let leftOut = leftOutBlock(words.leftOut) { blocks.append(leftOut) }
         if let command = what.command { blocks.append(commandBlock(command, words)) }
         if let media = words.media { blocks += mediaBlocks(media) }
         if let comparison = what.comparison, let said = words.details.comparison { blocks.append(comparisonBlock(comparison, said)) }
@@ -442,10 +472,12 @@ final class ApprovalPageView: UIScrollView {
         }
         if let preview = what.preview { blocks.append(labeledBlock("preview", preview)) }
         if let trial = what.dryRun { blocks.append(trialBlock(trial, title: words.details.trial.map(plain))) }
-        if let source = what.source { blocks.append(sourceBlock(source, title: words.details.source, isFolded: isOver)) }
-        if let leftOut = leftOutBlock(what, title: words.details.inTheirWords.map(plain)) { blocks.append(leftOut) }
+        if let source = what.source { blocks.append(sourceBlock(source, title: words.details.source)) }
+        if let note = noteBlock(what, title: words.details.inTheirWords.map(plain)) { blocks.append(note) }
         if !what.facts.isEmpty {
-            blocks.append(isOver ? foldedFacts(what.facts) : factsBlock("facts", String(localized: .Approvals.details), what.facts))
+            // What an automation may do, or what its update changes, stands above already.
+            let isSaidAbove = what.comparison != nil || !what.capabilities.isEmpty
+            blocks.append(isOver || isSaidAbove ? foldedFacts(what.facts) : factsBlock("facts", String(localized: .Approvals.details), what.facts))
         }
         if let signIn = words.details.signIn { blocks.append(signInBlock(signIn)) }
         if let part = words.head.filedBy {
@@ -455,20 +487,23 @@ final class ApprovalPageView: UIScrollView {
         return blocks
     }
 
-    /// The facts nearly always name what a tool wants to do and what a Fonso has written to a request that it passed on. Whatever they leave out
-    /// stands here, because a yes would allow it unseen.
-    private func leftOutBlock(_ what: Rules.What, title: String?) -> Block? {
-        let said = what.facts.map(\.value.text)
-        // A folder's path also stands in that of every file in it, so only a whole line names it.
-        let lines = Set(said.flatMap { $0.split(whereSeparator: \.isNewline).map { $0.trimmingCharacters(in: .whitespaces) } })
-        let tool = [what.tool?.command, what.tool?.covers].compactMap { $0 }.filter { !said.contains($0.text) }.map(draw)
-            + (what.tool?.paths ?? []).filter { !lines.contains($0.text) }.map(draw)
-        let note = what.note.flatMap { said.contains($0.text) ? nil : draw($0) }
-        guard !tool.isEmpty || note != nil else { return nil }
-        return Block(id: "left-out", says: tool.map(\.says) + ["|", title ?? "", note?.says ?? ""]) { [unowned self] in
-            var rows = tool.isEmpty ? [] : [ApprovalUI.block(nil, tool.map { $0.speaking(ApprovalUI.selectable($0.string, valueFont)) }, gap: 6)]
-            if let note { rows.append(ApprovalUI.block(title, [note.speaking(ApprovalUI.selectable(note.string))])) }
-            return ApprovalUI.column(rows, gap: 18)
+    /// What a yes would allow and no sentence of the page names, as it was filed. Nothing of it may be shortened.
+    private func leftOutBlock(_ leftOut: ApprovalWords.LeftOut) -> Block? {
+        // The lines of a command stay lines. In a path, the sign for a new line shows as a code.
+        let command = leftOut.command.map { $0.components(separatedBy: "\n").map(VisibleCodes.display).joined(separator: "\n") }
+        let lines = [command].compactMap { $0 } + (leftOut.paths + [leftOut.pattern].compactMap { $0 }).map(VisibleCodes.display)
+        guard !lines.isEmpty else { return nil }
+        return Block(id: "left-out", says: lines) { [unowned self] in
+            ApprovalUI.block(nil, lines.map { ApprovalLiteralText(exact: $0, font: valueFont, ink: Palette.ink) }, gap: 6)
+        }
+    }
+
+    /// What a Fonso has written to a request that it passed on, unless a fact says it already.
+    private func noteBlock(_ what: Rules.What, title: String?) -> Block? {
+        guard let filed = what.note, !what.facts.contains(where: { $0.value.text == filed.text }) else { return nil }
+        let note = draw(filed)
+        return Block(id: "note", says: [title ?? "", note.says]) {
+            ApprovalUI.block(title, [note.speaking(ApprovalUI.selectable(note.string))])
         }
     }
 
@@ -537,10 +572,8 @@ final class ApprovalPageView: UIScrollView {
         }
     }
 
-    func sourceBlock(_ source: Rules.Source, title: SharedSentence?, isFolded: Bool) -> Block {
-        let title = title.map(plain) ?? source.language, body = { ApprovalHorizontalSource(source.text.text) }
-        return isFolded ? foldedBlock("source", title, says: [source.text.text], body: body)
-            : Block(id: "source", says: [title, source.text.text]) { ApprovalUI.block(title, [body()]) }
+    func sourceBlock(_ source: Rules.Source, title: SharedSentence?) -> Block {
+        foldedBlock("source", title.map(plain) ?? source.language, says: [source.text.text]) { ApprovalHorizontalSource(source.text.text) }
     }
 
     func trialBlock(_ trial: Rules.DryRun, title: String?) -> Block {
@@ -776,10 +809,19 @@ final class ApprovalPageView: UIScrollView {
         guard !page.options.isEmpty else { return blocks }
         let offers = Array(zip(page.options, words.options))
         let above = words.media?.mayCostMore.map(plain), below = [words.media?.onlyThisOne.map { Drawn(plain($0)) }, silence(page, words)].compactMap { $0 }
-        let regular = offers.filter { !$0.0.isDangerous }, danger = offers.filter(\.0.isDangerous)
-        blocks.append(Block(id: "answers", says: [above ?? ""] + below.map(\.says) + ["|"] + regular.map { says($0, $1, page) }) { [unowned self] in
+        let folders = words.folderChoice
+        let regular = offers.filter { !$0.0.isDangerous || folders != nil && $0.1.inFolderChoice }
+        let danger = offers.filter { $0.0.isDangerous && !(folders != nil && $0.1.inFolderChoice) }
+        let folderSays = folders.map { says($0, page) } ?? []
+        blocks.append(Block(id: "answers", says: [above ?? ""] + below.map(\.says) + ["|"] + regular.map { says($0, $1, page) } + ["|"] + folderSays) { [unowned self] in
             var rows: [UIView] = above.map { [ApprovalUI.padded(ApprovalUI.text($0, valueFont), horizontally: 4)] } ?? []
-            rows += regular.map { optionButton($0, $1, page) }
+            var isGroupDrawn = false
+            for (offer, said) in regular {
+                guard let folders, said.inFolderChoice else { rows.append(optionButton(offer, said, page)); continue }
+                // The group stands where the first of its options would.
+                if !isGroupDrawn { rows += folderRows(folders, regular, page) }
+                isGroupDrawn = true
+            }
             rows += below.map { ApprovalUI.padded($0.speaking(ApprovalUI.text($0.string, noteFont, Palette.inkSoft)), horizontally: 4) }
             return ApprovalUI.column(rows, gap: 8)
         })
@@ -795,6 +837,32 @@ final class ApprovalPageView: UIScrollView {
             })
         }
         return blocks
+    }
+
+    // MARK: The choice of a folder
+
+    private func says(_ folders: ApprovalWords.FolderChoice, _ page: Rules.Page) -> [String] {
+        [plain(folders.title), plain(folders.covers), plain(folders.button), folders.option, "\(canChooseFolder(page))"]
+            + folders.parts.flatMap { [$0.name, $0.folder, $0.option ?? "", "\($0.isChosen) \($0.isOnPath)"] }
+    }
+
+    /// A tap on a folder answers nothing, so it can be chosen while the computer is away, too.
+    private func canChooseFolder(_ page: Rules.Page) -> Bool {
+        if case .away = page.state { true } else { page.state.isOpen }
+    }
+
+    /// The path with its folders, and below it the button that answers for the chosen one.
+    private func folderRows(_ folders: ApprovalWords.FolderChoice, _ offers: [(Rules.Offer, ApprovalWords.Option)], _ page: Rules.Page) -> [UIView] {
+        let isOn = canChooseFolder(page), version = page.version
+        let parts = folders.parts.map { part in
+            ApprovalFolderPart(part, isEnabled: isOn, font: ApprovalUI.scaledFont(.footnote, traitCollection, weight: part.isChosen ? .bold : .regular, monospaced: true)) { [weak self] option in
+                self?.actions.tell(.chooseFolder(version: version, option: option))
+            }
+        }
+        let title = ApprovalUI.text(plain(folders.title), UIFontMetrics(forTextStyle: .body).scaledFont(for: AskPageFonts.option, compatibleWith: traitCollection))
+        let group = AskPageCard(ApprovalUI.column([title, ApprovalFolderPath(parts), text(folders.covers, valueFont, Palette.inkSoft)], gap: 10), radius: 16)
+        let button = offers.first { $0.0.id == folders.option }.map { optionButton($0.0, $0.1, page, title: Drawn(plain(folders.button))) }
+        return [group] + [button].compactMap { $0 }
     }
 
     /// What happens without an answer: the request's own words, or the app's.
@@ -815,8 +883,8 @@ final class ApprovalPageView: UIScrollView {
             "\(offer.isArmed) \(offer.needsCheck)", "\(page.state.isAbout(offer.id)) \(offer.signs?.rows?.onASheet == true && offer.waitsForTheEnd)"]).joined(separator: "\u{1}")
     }
 
-    private func optionButton(_ offer: Rules.Offer, _ words: ApprovalWords.Option, _ page: Rules.Page) -> UIView {
-        let title = optionTitle(offer, words), detail = offer.detail.map(draw)
+    private func optionButton(_ offer: Rules.Offer, _ words: ApprovalWords.Option, _ page: Rules.Page, title own: Drawn? = nil) -> UIView {
+        let title = own ?? optionTitle(offer, words), detail = offer.detail.map(draw)
         let opensSheet = offer.signs?.rows?.onASheet == true && offer.waitsForTheEnd && part == .request
         let isDark = !offer.allows || offer.isDangerous
         let ink = isDark ? Palette.brick : Palette.ink

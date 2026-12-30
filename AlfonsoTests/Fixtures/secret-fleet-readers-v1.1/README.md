@@ -12,10 +12,14 @@ In the approval, removal and switch recordings, the vault's member remains
 [connect-flow-v2.1](../connect-flow-v2.1/README.md) for the fleet connection cases that
 supersede the fleet v1 connection cases.
 
+In `card-answers.json`, `after.use` is the status of the next `secret.use`, or its refusal
+code. After `decline` that is `pending_limit`: for 60 seconds the vault files no new card
+for the same Fonso and secret.
+
 Regenerate the samples and pin their checksums:
 
 ```sh
-CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module --features credentials-core/test-support --bin ck-claustrum reader_samples
+CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p claustrum-daemon --features credentials-core/test-support --lib reader_samples
 (cd crates/credentials-module/tests/fixtures/secret-fleet-readers-v1.1 &&
   sha256sum approve-envelopes.json card-answers.json flow-requests.json removals.json switch-cards.json > SHA256SUMS)
 ```

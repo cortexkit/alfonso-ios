@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import LocalAuthentication
+import SignedKit
 import SubcFed
 import Testing
 import UIKit
@@ -247,6 +248,65 @@ struct PresenceReviewSheetTests {
         }
     }
 
+    @Test func aWaitingKeyClosesAnOpenOwnerCheckWithoutAnswering() async throws {
+        let signer = try RecordingPresenceSigner(hold: true)
+        defer { Task { await signer.release() } }
+        let owner = ApprovalStandingOwner()
+        let counts = try ApprovalStandingSamples.reply("counts")
+        let waits = try ApprovalStandingSamples.reply("waits")
+        var body = counts
+        var reads = 0
+        owner.use(.init(session: { 1 }, call: { method, params, session, mayLeave in
+            #expect(method == .approvalKeyStanding && params.isEmpty && session == 1 && mayLeave())
+            reads += 1
+            return body
+        }, register: { _, _, _ in
+            Issue.record("A presence sheet should not register the approval key")
+            return .refused
+        }))
+        owner.sessionIs(try ApprovalStandingSamples.session())
+        try await withRig(signer: signer, standingOwner: owner) { rig in
+            let page = try await rig.show(Fixture.object("any_approve", "notice"))
+            try #require(await WatchTestSupport.eventually { owner.standing == .counts })
+            try #require(button(VerificationWords.approve, in: page)).sendActions(for: .touchUpInside)
+            try #require(await WatchTestSupport.eventually { await signer.signingIsHeld })
+            let context = try await contextUsed(by: signer)
+            body = waits
+            owner.frontIs(nil)
+            owner.frontIs(.verify(request: page.prompt.request.id))
+            try await readTestProgress("The new standing did not close the check") {
+                rig.window.layoutIfNeeded()
+                return context.wasInvalidated && button(VerificationWords.approve, in: page) == nil
+                    && button("Close", in: page)?.isEnabled == true
+            }
+            #expect(button("Decline", in: page) == nil)
+            #expect(reads == 2)
+            await signer.release()
+            try #require(await WatchTestSupport.eventually { await signer.finishedCancelled })
+            #expect(await rig.computer.attempts == 0)
+        }
+    }
+
+    @Test func theTurkishVerificationNoteFitsAtTheLargestTextSize() async throws {
+        let category = UIContentSizeCategory.accessibilityExtraExtraExtraLarge
+        try await withRig(category: category) { rig in
+            let page = try await rig.show(Fixture.object("any_approve", "notice"))
+            let words = try ApprovalStanding.verify(.waits, words: .onThisDevice(computer: "Studio", languages: ["tr"]))
+            let heading = try #require(words.words)
+            page.prompt.keyStanding = words
+            page.refresh()
+            rig.window.layoutIfNeeded()
+            scrollToEnd(page, in: rig.window)
+            #expect(heading.title.language == "tr")
+            let visible = descendants(page.scroll).compactMap { ($0 as? UILabel)?.text }
+            let sentence = CauseText(now: .now)
+            #expect(visible.contains(sentence.string(heading.title)))
+            let note = [heading.title, heading.line].compactMap { $0 }.map(sentence.string)
+            #expect(!UIKitComparison.truncations(in: rig.window).contains { note.contains($0.text) })
+            #expect(button(VerificationWords.approve, in: page) == nil)
+        }
+    }
+
     enum SigningCancellation: CaseIterable { case replacement, withdrawal, sessionEnd, background }
 
     @Test(arguments: SigningCancellation.allCases)
@@ -444,7 +504,7 @@ struct PresenceReviewSheetTests {
     }
 
     private func withRig(style: UIUserInterfaceStyle = .light, category: UIContentSizeCategory = .large,
-                         signer: RecordingPresenceSigner? = nil,
+                         signer: RecordingPresenceSigner? = nil, standingOwner: ApprovalStandingOwner? = nil,
                          run: (Rig) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let signer = try signer ?? RecordingPresenceSigner()
@@ -459,8 +519,9 @@ struct PresenceReviewSheetTests {
             let approval = ConfigConsentKeyRegistry.Registration(facts: facts, keyFingerprint: "test", session: 1)
             let approvals = OperatorPresenceService.Approvals(current: { _ in approval }, facts: { _, _ in facts },
                 signer: { _ in signer }, setUp: { _ in }, makeReviewContext: { ReviewAuthenticationProbe() })
+            let standings = standingOwner.map { ApprovalStandings(owners: [computer.computer().id: $0]) }
             let presentation = OperatorPresencePresentation(root: root, approvals: approvals, closedDefaults: defaults,
-                timing: clock.timing, machineIDs: { [:] }, computers: { [computer.computer()] })
+                timing: clock.timing, machineIDs: { [:] }, standings: standings, computers: { [computer.computer()] })
             defer { presentation.stop() }
             presentation.updateState(.foregroundActive)
             try #require(await WatchTestSupport.eventually { await computer.watches.first != nil })

@@ -122,6 +122,10 @@ final class TurnedClock: Sendable {
 
     var isWaitedFor: Bool { state.withLock { !$0.sleepers.isEmpty } }
 
+    /// Whether somebody waits for a moment that is at most this far away. A test that turns the clock to the next try has to ask for this one:
+    /// as long as a refusal hasn't been read, the outbox waits for a later moment, and the next try would then be counted from the turned time.
+    func isWaitedFor(within milliseconds: Int64) -> Bool { state.withLock { state in state.sleepers.values.contains { $0.until <= state.now + milliseconds } } }
+
     func turn(by milliseconds: Int64) {
         state.withLock { state -> [CheckedContinuation<Void, any Error>] in
             state.now += milliseconds

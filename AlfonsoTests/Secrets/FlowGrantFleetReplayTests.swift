@@ -47,7 +47,7 @@ struct FlowGrantFleetReplayTests {
         #expect(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)) == ["README.md", "SHA256SUMS", "cases.json"])
         #expect(F.sha256(sums) == "72be05e69fe76d41eb0f69ca975a0fd94a4dcd4843247b09ef52979e4b513405")
         #expect(String(decoding: sums, as: UTF8.self) == "\(F.sha256(cases))  cases.json\n")
-        #expect(F.sha256(readme) == "322e84f927aca592066d223cee0054adf21c83baad5c680bc756af809a8bc71d")
+        #expect(F.sha256(readme) == "79a811992aa6c708dfea9c27571e6454ee2c5069301a74d0964df42bec443882")
     }
 
     @Test func correctedGrantRepliesKeepMemberAndMachineSeparate() throws {

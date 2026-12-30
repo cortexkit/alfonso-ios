@@ -149,6 +149,15 @@ void rules_folders_handle(RulesFolders *rules, const uint8_t *request, size_t le
 void rules_folders_ask(RulesFolders *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_folders_free(RulesFolders *rules);
 
+// Catalog and installation rules. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesCatalog RulesCatalog;
+// Returns NULL on refusal. See the `catalog` module for the request and reply formats.
+RulesCatalog *rules_catalog_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_catalog_handle(RulesCatalog *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_catalog_ask(RulesCatalog *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_catalog_to_store(RulesCatalog *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_catalog_free(RulesCatalog *rules);
+
 // One restore page. Serialize access and free each reply with signed_kit_free_reply.
 typedef struct RulesReturn RulesReturn;
 RulesReturn *rules_return_new(const uint8_t *request, size_t len, SignedKitReply *reply);
@@ -169,6 +178,14 @@ void rules_removal_ask(RulesRemoval *rules, const uint8_t *request, size_t len, 
 void rules_removal_free(RulesRemoval *rules);
 void rules_removal_info(const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_removal_key_list(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// Approval key standing at one paired computer. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesApprovalStanding RulesApprovalStanding;
+RulesApprovalStanding *rules_approval_standing_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_approval_standing_handle(RulesApprovalStanding *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_approval_standing_ask(RulesApprovalStanding *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_approval_standing_free(RulesApprovalStanding *rules);
+void rules_approval_standing_info(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // One automation review per paired computer. Serialize access and free each reply with signed_kit_free_reply.
 typedef struct RulesAutomationReview RulesAutomationReview;

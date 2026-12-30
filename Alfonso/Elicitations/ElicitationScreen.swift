@@ -290,6 +290,11 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         .init(tell: { [store] in store.desk.tell($0) },
               openRequest: { [weak self] in self?.openRequest($0) },
               openPermissions: { [navigator] in navigator?.open(.permissions(.holders)) },
+              openComputer: { [weak self] in
+                  guard let self, let computer = store.desk.showing.needsStanding else { return }
+                  navigator?.open(.computer(.computer(computerKey: computer)))
+              },
+              close: { [weak self] in self?.close() },
               showRows: { [weak self] in self?.showRows(for: $0) })
     }
 

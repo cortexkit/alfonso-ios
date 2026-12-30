@@ -2372,7 +2372,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse cihazın erişimi kesilecek. En erken kesilme zamanı: %(time)@"
+            "value": "Kaldırma iptal edilmezse cihazın erişimi kesilecek. En erken kesilme zamanı: %(time)@"
           }
         }
       }
@@ -2390,7 +2390,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse cihazın erişimi yakında kesilecek. Planlanan zaman: %(time)@"
+            "value": "Kaldırma iptal edilmezse cihazın erişimi yakında kesilecek. Planlanan zaman: %(time)@"
           }
         }
       }
@@ -2408,7 +2408,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse bu telefonun erişimi kesilecek. En erken kesilme zamanı: %(time)@"
+            "value": "Kaldırma iptal edilmezse bu telefonun erişimi kesilecek. En erken kesilme zamanı: %(time)@"
           }
         }
       }
@@ -2426,7 +2426,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse bu telefonun erişimi yakında kesilecek. Planlanan zaman: %(time)@"
+            "value": "Kaldırma iptal edilmezse bu telefonun erişimi yakında kesilecek. Planlanan zaman: %(time)@"
           }
         }
       }
@@ -2444,7 +2444,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse bu telefonun erişimi kesilecek: %(time)@"
+            "value": "Kaldırma iptal edilmezse bu telefonun erişimi kesilecek: %(time)@"
           }
         }
       }
@@ -2462,7 +2462,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İptal edilmezse cihazın erişimi kesilecek: %(time)@"
+            "value": "Kaldırma iptal edilmezse cihazın erişimi kesilecek: %(time)@"
           }
         }
       }

@@ -26,6 +26,7 @@ actor ApprovalDriver {
         var text: ReadableText?
         /// The rules have failed on this request, so nothing can be answered here.
         var isBroken = false
+        var needsStanding: String?
     }
 
     /// It has the rules' own form of a private value, so neither a log nor a debugger's dump can show the text.
@@ -59,6 +60,7 @@ actor ApprovalDriver {
     /// What was said before a request was opened and still counts, for the rules that take the place of broken ones.
     private var isInFront = true
     private var proofs: [String: Rules.AppProof] = [:]
+    private var standings: [String: ApprovalStanding.Standing] = [:]
     private var app: Rules.App?
     private var opened: Card?
     /// The requests that the rules have failed on. They aren't tried again before the app's next start.
@@ -143,6 +145,7 @@ actor ApprovalDriver {
         case .close: (opened, showing.opened) = (nil, nil)
         case let .inFront(value): isInFront = value
         case let .appProof(computer, proof): proofs[computer] = proof
+        case let .standing(computer, standing): standings[computer] = standing == .notKnown ? nil : standing
         case let .checked(number, _, _): promptEnded(.check(number), isThePerson: event.isThePerson)
         case let .signed(id, _, _): promptEnded(.signature(id), isThePerson: event.isThePerson)
         case let .answered(number, _): answering[number] = nil
@@ -178,6 +181,7 @@ actor ApprovalDriver {
         followSigner(reply)
         if isBroken { return }
         if !reply.isSamePage { (showing.page, showing.words) = (reply.page, reply.words) }
+        showing.needsStanding = reply.needsStanding
         if showing.text?.number != showing.page?.text?.numberHere { showing.text = nil }
         showing.isBroken = false
         show(showing)
@@ -235,6 +239,7 @@ actor ApprovalDriver {
         if let app { _ = try started.know(app) }
         if !isInFront { _ = try started.handle(.inFront(isInFront: false), now: now) }
         for (computer, proof) in proofs { _ = try started.handle(.appProof(computer: computer, proof: proof), now: now) }
+        for (computer, standing) in standings { _ = try started.handle(.standing(computer: computer, standing: standing), now: now) }
         for news in atVaults.values { _ = try started.handle(.vault(news), now: now) }
         rules = started
         starts += 1
@@ -360,7 +365,7 @@ private extension ApprovalMachine.Event {
     /// It says something that isn't about the open request, or that it's gone.
     var isForAllRequests: Bool {
         switch self {
-        case .close, .inFront, .appProof, .vault, .tick: true
+        case .close, .inFront, .appProof, .standing, .vault, .tick: true
         default: false
         }
     }

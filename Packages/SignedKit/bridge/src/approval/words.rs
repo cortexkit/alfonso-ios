@@ -5,6 +5,7 @@
 
 use std::collections::BTreeMap;
 
+use approval_words::standing::NoteWords;
 use approval_words::*;
 use phone_approval::PageReading;
 use sentences::Language;
@@ -117,8 +118,9 @@ impl Say for CardParagraph {
 }
 
 structs! {
-    Shown { head, state, settled, line, question, end, continue_until, silence, details, media, spends_for, lookalikes, field, sections, ticks,
-            to_read, programs, options, only_decline, danger, signed, try_again, send_again, open_permissions, card }
+    Shown { head, state, settled, line, question, left_out, end, continue_until, silence, details, media, spends_for, lookalikes, field, sections, ticks,
+            to_read, programs, folder_choice, options, only_decline, danger, signed, try_again, send_again, open_permissions, card, key_note }
+    NoteWords { note, open_computer }
     Heading { title, line, spoken }
     Head { title, work, place, asked_on, filed_by }
     SettledWords { at, always_allowed, replaced, open_newer }
@@ -131,7 +133,10 @@ structs! {
     PermissionWords { computers, replaces }
     TextWords { label, status }
     ProgramWords { title, project, programs, worktrees, note }
-    OptionWords { title, hint, pale, then_a_tap, waits, permission }
+    LeftOut { command, paths, pattern }
+    FolderWords { title, parts, covers, button, option }
+    FolderPart { name, folder, option, is_chosen, is_on_path }
+    OptionWords { title, hint, pale, then_a_tap, waits, permission, in_folder_choice }
     CheckWords { title, line }
     MediaWords { kind, model, cost, project, asked_by, crossed_title, crossed, may_cost_more, only_this_one }
     LabelledWords { label, value }

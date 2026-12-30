@@ -68,15 +68,21 @@ private func recordedCommand() throws -> Data {
                 if let prompt = page.what?.prompt?.text, words.question == nil {
                     #expect(drawn.contains(prompt) || drawn.contains(page.what?.title?.text ?? prompt), "\(card.name): the question is missing")
                 }
-                for (offer, said) in zip(page.options, words.options) where !offer.isDangerous {
+                for (offer, said) in zip(page.options, words.options) where !offer.isDangerous && !said.inFolderChoice {
                     let title = said.title.map { ApprovalText(now: phone.now).plain($0) } ?? offer.label.text
                     #expect(buttons(phone).contains { $0.accessibilityLabel?.hasPrefix(title) == true }, "\(card.name): no button for \(offer.id)")
                 }
-                // Nobody can allow what they can't see, so nothing that a yes allows is folded up.
+                // Nobody can allow what they can't see, so nothing that a yes allows is folded up, except for an automation's program and
+                // what stands above it already. A row opens each.
                 let readable = drawn + all(UITextView.self, in: phone.view).map(\.text).joined(separator: "\n")
-                let allowed = (page.what?.facts.map(\.value.text) ?? []) + [page.what?.explanation?.text.text, page.what?.source?.text.text,
-                    page.what?.tool?.command?.text, page.what?.tool?.covers?.text].compactMap { $0 } + (page.what?.tool?.paths.map(\.text) ?? [])
-                for text in allowed where !text.isEmpty { #expect(readable.contains(text), "\(card.name): “\(text.prefix(60))” isn't on the page") }
+                // Which commands and paths the sentences leave out is the shared rules' to say; here it's whether those stand on the page.
+                let hasProgram = page.what?.source != nil
+                let isSaidAbove = page.what?.comparison != nil || page.what?.capabilities.isEmpty == false
+                #expect(buttons(phone).contains { $0.accessibilityLabel?.hasPrefix("Source") == true } == hasProgram, "\(card.name)")
+                #expect(buttons(phone).contains { $0.accessibilityLabel == "Details" } == (isSaidAbove && page.what?.facts.isEmpty == false), "\(card.name)")
+                let allowed = (isSaidAbove ? [] : page.what?.facts.map(\.value.text) ?? []) + words.leftOut.paths
+                    + [page.what?.explanation?.text.text, words.leftOut.command, words.leftOut.pattern].compactMap { $0 }
+                for text in allowed where !text.isEmpty { #expect(readable.contains(text) || readable.contains(VisibleCodes.display(text)), "\(card.name): “\(text.prefix(60))” isn't on the page") }
                 window.layoutIfNeeded()
                 let cut = UIKitComparison.truncations(in: window)
                 #expect(cut.isEmpty, "\(card.name): \(cut.map(\.text))")
@@ -85,6 +91,23 @@ private func recordedCommand() throws -> Data {
                     try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(UIKitComparison.capture(window).png, named: name)
                 }
             }
+        }
+    }
+
+    /// Hundreds of lines of a program would push the answers out of sight.
+    @Test func anAutomationsProgramAndItsDetailsOpenFromClosedRows() async throws {
+        let file = "basal-flow-install-cards-served-v1.2/agent-update-v2-phone-get.json"
+        let phone = try ApprovalPageTestsHelpers.Phone(#require(try RecordedApprovalCards.cards(in: file, isSigned: true).first).data)
+        let what = try #require(phone.page?.what), program = try #require(what.source?.text.text), hash = try #require(what.facts.first?.value.text)
+        try await onScreen(phone) { window in
+            @MainActor func isShown(_ text: String) -> Bool { texts(phone).contains { $0.contains(text) } }
+            #expect(!isShown(program) && !isShown(hash))
+            #expect(isShown(try #require(what.comparison?.note?.text)))
+            for row in ["Source", "Details"] {
+                try button(row, on: phone).sendActions(for: .touchUpInside)
+                window.layoutIfNeeded()
+            }
+            try await readTestProgress { isShown(program) && isShown(hash) }
         }
     }
 
@@ -358,7 +381,7 @@ private func recordedCommand() throws -> Data {
         try await onScreen(bare) { _ in
             let shown = texts(bare)
             #expect(shown.contains(note))
-            #expect(shown.contains(path))
+            #expect(shown.contains { $0.contains(path) }, "a sentence can name it, too")
         }
     }
 

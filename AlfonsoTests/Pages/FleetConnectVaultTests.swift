@@ -19,7 +19,7 @@ struct FleetConnectVaultTests {
         let readme = try Data(contentsOf: Pretag.folder.appendingPathComponent("README.md"))
         let data = try Data(contentsOf: Pretag.folder.appendingPathComponent("cases.json"))
         #expect(S.sha256(sums) == "095e9e1253cc64c28b629f8a3924cf45100c08cac44c99c8efcf10cb8482aac8")
-        #expect(S.sha256(readme) == "58ad819c7c2346c8fbe41fb85f7a2078f9f609996417640c7e8ef64d5f76bc24")
+        #expect(S.sha256(readme) == "71bd41de7db20c42dd4c819b4c813bf87f7d6b7db054ee1213524242925f3119")
         #expect(String(decoding: sums, as: UTF8.self) == "\(S.sha256(data))  cases.json\n")
         #expect(Set(try FileManager.default.contentsOfDirectory(atPath: Pretag.folder.path)) == ["README.md", "SHA256SUMS", "cases.json"])
     }

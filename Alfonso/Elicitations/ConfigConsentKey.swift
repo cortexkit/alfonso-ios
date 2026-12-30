@@ -3,6 +3,7 @@ import Foundation
 import LocalAuthentication
 import Observation
 import Security
+import SignedKit
 
 /// Whether this build may make, register or sign with the consent key.
 ///
@@ -304,6 +305,7 @@ final class ConfigConsentKeyRegistry {
     /// This phone's tap key and its registrations. Each is made over the
     /// session that confirmed the consent key.
     @ObservationIgnored let tapKeys: TapKeyRegistry?
+    @ObservationIgnored let approvalStandings = ApprovalStandings()
     /// False on simulator builds, which never make, register or sign.
     let isEnabled: Bool
     private(set) var registrations: [String: Registration] = [:]
@@ -315,6 +317,8 @@ final class ConfigConsentKeyRegistry {
     /// so a read that a newer read or an ended session overtook can't store
     /// facts.
     @ObservationIgnored private var reads: [String: UInt64] = [:]
+    private struct RegistrationLane: Hashable { let computer: String; let session: UInt64 }
+    @ObservationIgnored private var registrationWaiters: [RegistrationLane: [CheckedContinuation<Void, Never>]] = [:]
 
     init(keys: ConfigConsentKeyStore, enabled: Bool, phoneFingerprint: @escaping @Sendable () async -> String?,
          log: ConnectionLog = .app,
@@ -390,11 +394,14 @@ final class ConfigConsentKeyRegistry {
         stopped.remove(computerID)
         replaceRegistration(nil, computerID: computerID)
         tapKeys?.sessionEnded(computerID: computerID)
+        approvalStandings.owners[computerID]?.sessionIs(nil)
     }
 
     /// Drops what was read for every computer.
     func forgetAll() {
-        for computerID in Set(reads.keys).union(registrations.keys) { sessionEnded(computerID: computerID) }
+        for computerID in Set(reads.keys).union(registrations.keys).union(approvalStandings.owners.keys) {
+            sessionEnded(computerID: computerID)
+        }
     }
 
     func needsRegistration(computerID: String) -> Bool {
@@ -412,6 +419,7 @@ final class ConfigConsentKeyRegistry {
                 guard await self.isEnabled else { return }
                 for await _ in client.catalogsChanged {
                     guard !Task.isCancelled else { break }
+                    await self.refreshStanding(computerID, client: client)
                     if await !self.needsRegistration(computerID: computerID),
                        await self.current(computerID: computerID, client: client) != nil {
                         await self.tapKeys?.sessionReady(computerID: computerID, client: client)
@@ -425,12 +433,14 @@ final class ConfigConsentKeyRegistry {
                 for await _ in client.sessionsEnded {
                     guard !Task.isCancelled else { break }
                     await self.clearEndedSession(computerID: computerID, client: client)
+                    await self.refreshStanding(computerID, client: client)
                 }
             }
             for await _ in client.sessionsInstalled {
                 guard !Task.isCancelled else { break }
                 group.addTask { await onInstall() }
                 group.addTask {
+                    await self.refreshStanding(computerID, client: client)
                     await self.sessionReady(computerID: computerID, client: client)
                     await self.tapKeys?.sessionReady(computerID: computerID, client: client)
                 }
@@ -456,13 +466,23 @@ final class ConfigConsentKeyRegistry {
     /// one goes to the connection log, so a phone that never registers can be
     /// told apart from one that does.
     func sessionReady(computerID: String, client: any ManagementClient) async {
+        guard isEnabled, let sessions = client as? any ConfigConsentSessions,
+              let session = await sessions.liveSessionSerial(), !Task.isCancelled else { return }
+        let lane = RegistrationLane(computer: computerID, session: session)
+        await enterRegistration(lane)
+        defer { leaveRegistration(lane) }
+        guard await sessions.liveSessionSerial() == session, !Task.isCancelled else { return }
+        await readRegistration(computerID: computerID, client: client, sessions: sessions, session: session)
+        await refreshStanding(computerID, client: sessions)
+    }
+
+    private func readRegistration(computerID: String, client: any ManagementClient,
+                                  sessions: any ConfigConsentSessions, session: UInt64) async {
         guard isEnabled, !Task.isCancelled else { return }
         let read = reads[computerID, default: 0] + 1
         reads[computerID] = read
         stopped.remove(computerID)
         replaceRegistration(nil, computerID: computerID)
-        guard let sessions = client as? any ConfigConsentSessions,
-              let session = await sessions.liveSessionSerial(), !Task.isCancelled else { return }
         guard await client.isOperationAvailable(FedOperation.consentKeyStatus.rawValue) else {
             return note(.notOffered, computerID: computerID)
         }
@@ -502,6 +522,52 @@ final class ConfigConsentKeyRegistry {
         guard await sessions.liveSessionSerial() == session, reads[computerID] == read else { return }
         replaceRegistration(Registration(facts: reply.facts, keyFingerprint: mine, session: session), computerID: computerID)
         note(held ? .held : .registered, computerID: computerID)
+    }
+
+    private func refreshStanding(_ computer: String, client: any ConfigConsentSessions) async {
+        await approvalStandings.refresh(computer, client: client) {
+            self.approvalPublicKey().map(ConfigConsentKeyStore.fingerprint(publicKey:))
+        }
+    }
+
+    private func approvalPublicKey() -> Data? {
+        guard isEnabled else { return nil }
+        return try? keys.load()?.publicKeyX963()
+    }
+
+    // Both paths use the same lane. Otherwise the automatic read could see the old key while a tap is putting it back.
+    private func enterRegistration(_ lane: RegistrationLane) async {
+        if registrationWaiters[lane] != nil {
+            await withCheckedContinuation { registrationWaiters[lane, default: []].append($0) }
+        } else { registrationWaiters[lane] = [] }
+    }
+
+    private func leaveRegistration(_ lane: RegistrationLane) {
+        if registrationWaiters[lane]?.isEmpty == false { registrationWaiters[lane]?.removeFirst().resume() }
+        else { registrationWaiters[lane] = nil }
+    }
+
+    func askAgain(computerID: String, client: FedManagementClient, session: UInt64, key: String,
+                  mayLeave: @escaping @Sendable () -> Bool) async -> ApprovalStanding.End {
+        let lane = RegistrationLane(computer: computerID, session: session)
+        await enterRegistration(lane)
+        defer { leaveRegistration(lane) }
+        guard client.presenceSessionSerial() == session, let publicKey = approvalPublicKey(),
+              ConfigConsentKeyStore.fingerprint(publicKey: publicKey) == key, mayLeave(), !Task.isCancelled else { return .refused }
+        do {
+            let body = try await client.consentSessionCall(.consentKeyRegister,
+                params: ["public_key": Base64URL.encode(publicKey)], session: session, mayLeave: mayLeave)
+            guard let reply = ConfigConsentKeyReply(data: body), reply.keyFingerprint == key else { return .unknown }
+            // This writes the same key. Keep the existing registration and its last-write check so a signature awaiting Face ID can still use them.
+            return switch reply.state {
+            case "registered", "already_registered": .sent
+            case "none": .refused
+            default: .unknown
+            }
+        } catch {
+            let underlying = (error as? ManagementTrackedCallError)?.underlying ?? error
+            return underlying is UndispatchedCallError || underlying.managementCode != nil ? .refused : .unknown
+        }
     }
 
     private func note(_ step: ConnectionLog.ApprovalKeyStep, computerID: String, reason: String? = nil) {

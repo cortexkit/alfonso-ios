@@ -1,15 +1,15 @@
 # secret-fleet-readers-v1
 
 Readers-first samples for fleet secret permissions. Every reply was recorded from the
-daemon's real handlers; nothing here was written by hand. Readers: Approvals (CINGU), the
-phone (CKIOS), Desktop (CKDESK) and Automations (BASAL). None of these samples carries a
+daemon's real handlers; nothing here was written by hand. Readers: Approvals, the
+phone app, the desktop app and Automations. None of these samples carries a
 secret value: each recording test refuses one that does.
 
 Record again with `CK_EMIT_SECRET_VECTORS=1` and the test named under each file, then
 review the diff:
 
 ```
-CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module --bin ck-claustrum reader_samples
+CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p claustrum-daemon --lib reader_samples
 ```
 
 Ids, clocks, digests and signatures change on every recording, so the tests compare
@@ -66,6 +66,8 @@ status, and whether that call filed a fresh card.
 
 ## flow-requests.json
 
+The fleet connection cases are superseded by [connect-flow-v2](../connect-flow-v2/README.md).
+
 `secret.request_flow_approval` for Automations
 (`flow_request_reader_samples_from_real_handlers`). Each case names the vault's mode.
 
@@ -111,6 +113,10 @@ The secrets switch's re-approval card as the filing pass sends it
 (`switch_card_reader_samples_from_the_filing_pass`): `batch` carries `grant.records`
 (behind `grant-card-batch/v1`) for two mapped permissions; `single-record` is the
 ordinary card when one permission maps.
+
+These two cards are superseded: their payloads say `decision:"use"`, but the vault now
+files `decision:"keep_existing"`. Use the
+[v1.1 cards](../secret-fleet-readers-v1.1/switch-cards.json).
 
 ## Not here
 

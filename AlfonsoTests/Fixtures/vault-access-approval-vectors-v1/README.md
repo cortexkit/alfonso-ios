@@ -10,16 +10,17 @@ login id. The contract is `docs/wire-contract-v1.md`, sections 16a, 20a and 21.
 | `cases.json` | Recorded from the vault's real handlers. |
 | `contract-fixtures.json` | Labelled fixtures, not recordings: the Cingulate replies the vault's stand-in serves. |
 | `decoder-only.json` | One synthetic statement no vault mints. |
-| `SHA256SUMS` | SHA-256 of the three JSON files. |
+| `login-providers.gateway.json` | Current `login.providers` reply with the gateway form choices; the original catalog case in `cases.json` is unchanged. |
+| `SHA256SUMS` | SHA-256 of the four JSON files. |
 
-All four are written by
+These files are written by
 `access_approval_samples_tests::vault_access_approval_samples_regenerate_byte_for_byte`
-(`crates/credentials-module/src/access_approval_samples_tests.rs`), which fails
+(`crates/claustrum-daemon/src/access_approval_samples_tests.rs`), which fails
 when a file differs from what the handlers produce. Never edit them by hand;
 regenerate with:
 
 ```sh
-CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module --features test-support --bin ck-claustrum access_approval_samples_tests::vault_access_approval_samples_regenerate_byte_for_byte -- --exact
+CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p claustrum-daemon --features test-support --lib access_approval_samples_tests::vault_access_approval_samples_regenerate_byte_for_byte -- --exact
 ```
 
 ## `cases.json`
@@ -42,7 +43,8 @@ CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module --features te
   frame's JSON `body` exactly as sent. Routes are `alfonso-desktop` (the stamped
   desktop), `alfonso-desktop (development approvals on)` (the development
   `access.approve` route) and `fed-phone:<fingerprint> (<build>)` (the phone route
-  with the paired build it reported).
+  with the paired build it reported). The `unstamped direct` route yields the
+  `operator_carrier_required` Error for request, status and approval.
   The phone and development resend cases replay the same approval 10 minutes later.
 - `outgoing`: the params the vault sent to Cingulate: `consent.request` for a
   filing, `consent.answers` for the first poll and its continuation,
@@ -53,6 +55,9 @@ Two values are replaced after recording, both random and in no signed byte: the
 `login.start` `session` (32 zeros). Request ids are fixed per sample through a
 test-only seam, so statements, envelopes, digests and signatures are the real
 bytes.
+
+An approval dated up to 120,000 ms before its request is accepted, because the approving
+device's clock may be behind the vault's. Until v1.1, a case showed such an approval refused.
 
 Case groups, by name prefix:
 

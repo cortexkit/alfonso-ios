@@ -1,10 +1,13 @@
 import Observation
+import SignedKit
 import UIKit
 
 @MainActor
 final class OperatorPresencePresentation {
     private let computers: () -> [OperatorPresenceService.Computer]
     private let approvals: OperatorPresenceService.Approvals
+    private let standings: ApprovalStandings?
+    private let standingPage = UUID()
     private weak var root: UIViewController?
     private var phase: UIScene.ActivationState = .unattached
     private var running = true
@@ -20,13 +23,14 @@ final class OperatorPresencePresentation {
     private let confirmationTaps: PendingLink<ConfirmationTap>?
     private let machineIDs: () -> [String: String]
     private lazy var service = OperatorPresenceService(approvals: approvals, timing: timing, closedDefaults: closedDefaults,
-                                                       machineIDs: machineIDs) { [weak self] in
+                                                       machineIDs: machineIDs, standingOwner: { [weak self] in self?.standings?.owners[$0] }) { [weak self] in
         self?.showToast($0)
     }
 
     convenience init(environment: AppEnvironment, root: UIViewController,
                      confirmationTaps: PendingLink<ConfirmationTap>? = nil) {
-        self.init(root: root, approvals: .registry(.shared), confirmationTaps: confirmationTaps, computers: {
+        self.init(root: root, approvals: .registry(.shared), confirmationTaps: confirmationTaps,
+                  standings: ConfigConsentKeyRegistry.shared.approvalStandings, computers: {
             environment.computerClients.map(OperatorPresenceService.Computer.init)
         })
     }
@@ -35,12 +39,14 @@ final class OperatorPresencePresentation {
          timing: OperatorPresenceService.Timing = .init(),
          confirmationTaps: PendingLink<ConfirmationTap>? = nil,
          machineIDs: @escaping () -> [String: String] = { ComputerMachineIDs.load() },
+         standings: ApprovalStandings? = nil,
          computers: @escaping () -> [OperatorPresenceService.Computer]) {
         self.closedDefaults = closedDefaults
         self.timing = timing
         self.machineIDs = machineIDs
         self.computers = computers
         self.approvals = approvals
+        self.standings = standings
         self.root = root
         self.confirmationTaps = confirmationTaps
         // A withdrawal can arrive while a tap still waits in the link.
@@ -56,6 +62,7 @@ final class OperatorPresencePresentation {
             // Do not leave a request in the system's background snapshot.
             sheet?.viewIfLoaded?.isHidden = true
             sheet?.stopCountdown()
+            standings?.front(standingPage)
             retry?.cancel()
             retry = nil
             toasts.dismiss()
@@ -75,8 +82,12 @@ final class OperatorPresencePresentation {
 
     private func observe() {
         guard running else { return }
+        var update: (OperatorPresencePrompt, ApprovalStanding.Standing, String)?
         let visibleComputers = withObservationTracking {
-            if service.current != nil { _ = machineIDs() }
+            if let prompt = service.current {
+                _ = machineIDs()
+                update = (prompt, standings?.owners[prompt.computer.id]?.standing ?? .notKnown, prompt.computerName)
+            }
             _ = service.notCounted
             return computers()
         } onChange: { [weak self] in
@@ -86,6 +97,10 @@ final class OperatorPresencePresentation {
             }
         }
         service.setComputers(visibleComputers)
+        if let (prompt, standing, name) = update {
+            service.updateStanding(standing, on: prompt, words: .onThisDevice(computer: name))
+            sheet?.refresh()
+        }
     }
 
     /// Hands this scene's newest verified alert tap to the service. The tap
@@ -110,8 +125,10 @@ final class OperatorPresencePresentation {
         if let sheet {
             if current === sheet.prompt, sheet.presentingViewController != nil {
                 sheet.viewIfLoaded?.isHidden = false
+                showStanding(for: sheet.prompt)
                 return
             }
+            standings?.front(standingPage)
             guard sheet.presentingViewController != nil else {
                 self.sheet = nil
                 refresh()
@@ -138,6 +155,7 @@ final class OperatorPresencePresentation {
         retry = nil
         guard let current else { return showNotCounted(over: presenter) }
         current.wasPresented = true
+        showStanding(for: current)
         let sheet = OperatorPresenceSheet(prompt: current, category: presenter.traitCollection.preferredContentSizeCategory,
                                           window: presenter.view.window) { [weak self, weak current] in
             guard let current else { return }
@@ -149,6 +167,14 @@ final class OperatorPresencePresentation {
             self?.transitioning = false
             self?.refresh()
         }
+    }
+
+    private func showStanding(for prompt: OperatorPresencePrompt) {
+        guard let standings else { return }
+        // Face ID makes this scene inactive, but the sheet is still in front.
+        standings.front(standingPage, computer: prompt.computer.id, page: .verify(request: prompt.request.id))
+        service.updateStanding(standings.owners[prompt.computer.id]?.standing ?? .notKnown, on: prompt,
+                               words: .onThisDevice(computer: prompt.computerName))
     }
 
     /// An open question goes first: it has little time, and this waits for the person.

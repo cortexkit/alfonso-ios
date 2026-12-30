@@ -104,7 +104,7 @@ impl Walk {
         };
         Self {
             wire: Wire::new(now),
-            direct: Approval::with_transfer_attempts(now, Ok(vec![])).unwrap(),
+            direct: Approval::with_transfer_attempts_and_draws(now, Ok(vec![]), DRAWS).unwrap(),
             now,
             previous_page: None,
             ids: Ids::default(),
@@ -493,5 +493,5 @@ fn panics(wire: &Wire) -> Value {
 #[test]
 fn features_are_the_crates_own_in_order() {
     let reply = c_reply(|reply| unsafe { rules_approval_client_features(reply) });
-    assert_eq!(reply, json!({"ok": phone_approval::CLIENT_FEATURES}));
+    assert_eq!(reply, json!({"ok": phone_approval::client_features(DRAWS)}));
 }

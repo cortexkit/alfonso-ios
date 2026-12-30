@@ -18,6 +18,8 @@ public enum ApprovalWords {
         public let line: SharedSentence?
         /// The app's own question, where the request's own don't stand.
         public let question: Heading?
+        /// What a yes would allow and no sentence of the page names. It stands right below the question.
+        public let leftOut: LeftOut
         public let end: SharedSentence?
         public let continueUntil: SharedSentence?
         public let silence: SharedSentence?
@@ -32,6 +34,8 @@ public enum ApprovalWords {
         public let ticks: Ticks?
         public let toRead: ToRead?
         public let programs: Programs?
+        /// It takes the place of the options that are marked with `inFolderChoice`.
+        public let folderChoice: FolderChoice?
         /// Beside each of the page's options, in the same order.
         public let options: [Option]
         public let onlyDecline: SharedSentence?
@@ -40,8 +44,14 @@ public enum ApprovalWords {
         public let tryAgain: SharedSentence?
         public let sendAgain: SharedSentence?
         public let openPermissions: SharedSentence?
+        public let keyNote: KeyNote?
         /// Translated card text by path, in paragraphs of sentence lines. Nil when the card's words cannot be used as a whole.
         public let card: [String: [[SharedSentence]]]?
+    }
+
+    public struct KeyNote: Decodable, Equatable, ApprovalPayload {
+        public let note: Heading
+        public let openComputer: SharedSentence?
     }
 
     public struct Head: Decodable, Equatable, ApprovalPayload {
@@ -136,6 +146,40 @@ public enum ApprovalWords {
         public let thenATap: SharedSentence?
         public let waits: SharedSentence?
         public let permission: Permission?
+        /// The group of folders stands for this option, so it has no button of its own.
+        public let inFolderChoice: Bool
+    }
+
+    /// Raw text of the request, as it was filed.
+    public struct LeftOut: Decodable, Equatable, ApprovalPayload {
+        public let command: String?
+        public let paths: [String]
+        /// The pattern of a lasting yes.
+        public let pattern: String?
+    }
+
+    /// The path to the file. Which of its folders a lasting yes counts for is the person's choice.
+    public struct FolderChoice: Decodable, Equatable, ApprovalPayload {
+        public let title: SharedSentence
+        /// From the start of the path down to the narrowest folder.
+        public let parts: [Part]
+        public let covers: SharedSentence
+        /// The words of the button that answers.
+        public let button: SharedSentence
+        /// The option that this button answers with.
+        public let option: String
+
+        public struct Part: Decodable, Equatable, ApprovalPayload {
+            /// The folder's name, whole, with all its spaces.
+            public let name: String
+            /// The whole path, as it was filed.
+            public let folder: String
+            /// Missing for a folder that can't be chosen.
+            public let option: String?
+            public let isChosen: Bool
+            /// The chosen folder itself, or one on the way to it.
+            public let isOnPath: Bool
+        }
     }
 
     /// What the system's prompt says.

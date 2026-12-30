@@ -376,6 +376,19 @@ fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
     };
     Ok(match name.as_str() {
         "open" => Event::Open(Opening::read(value, "open")?),
+        "standing" => {
+            #[derive(serde::Deserialize)]
+            #[serde(deny_unknown_fields)]
+            struct Standing {
+                computer: String,
+                standing: crate::approval_standing::Standing,
+            }
+            let update: Standing = plain(value, "standing")?;
+            Event::Standing {
+                computer: update.computer,
+                standing: update.standing.into(),
+            }
+        }
         "close" => {
             fields!(value, "close";);
             Event::Close
@@ -430,6 +443,13 @@ fn event_from(raw: &RawValue, ids: &Ids, page: Option<&Page>) -> Result<Event> {
             Event::Length {
                 version: page_version(version)?,
                 length,
+            }
+        }
+        "choose_folder" => {
+            fields!(value, "choose_folder"; version, option);
+            Event::ChooseFolder {
+                version: page_version(version)?,
+                option,
             }
         }
         "worktrees" => {

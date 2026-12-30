@@ -292,7 +292,7 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
     private static func text(_ words: SharedSentence) -> String { PermissionSays(now: Date())(words).text }
 
     private static func recorded(_ name: String) throws -> String {
-        let file = TestFolders.fixtures.appendingPathComponent("secret-copies-v1-pretag/cases.jsonl")
+        let file = TestFolders.fixtures.appendingPathComponent("secret-copies-v1/cases.jsonl")
         let prefix = #"{"case":"\#(name)","reply":"#
         let lines = try String(contentsOf: file, encoding: .utf8).split(separator: "\n")
         let line = try #require(lines.first { $0.hasPrefix(prefix) })

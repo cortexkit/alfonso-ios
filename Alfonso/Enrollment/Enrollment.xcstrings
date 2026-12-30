@@ -1178,7 +1178,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İstek onaylanmaz ve iptal edilmezse telefon kendiliğinden katılacak: %(time)@."
+            "value": "İstek onaylanmaz ve iptal edilmezse bu telefon hesaba kendiliğinden katılacak: %(time)@."
           }
         }
       }
@@ -1196,7 +1196,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "İstek onaylanmaz ve iptal edilmezse telefon kendiliğinden katılacak. En erken: %(time)@."
+            "value": "İstek onaylanmaz ve iptal edilmezse bu telefon hesaba kendiliğinden katılacak. En erken: %(time)@."
           }
         }
       }
@@ -1244,13 +1244,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't check that your account's key comes from CortexKit."
+            "value": "Couldn't check that your account's signing key comes from CortexKit."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesabınızın anahtarının CortexKit kaynaklı olduğu doğrulanamadı."
+            "value": "Hesabınızın imza anahtarının CortexKit kaynaklı olduğu doğrulanamadı."
           }
         }
       }
@@ -1262,13 +1262,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This phone couldn't check that your account's key comes from CortexKit, so it didn't join. Update the app or try again later."
+            "value": "This phone couldn't check that your account's signing key comes from CortexKit, so it didn't join. Update the app or try again later."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu telefon, hesabınızın anahtarının CortexKit kaynaklı olduğunu doğrulayamadı, bu yüzden hesaba katılmadı. Uygulamayı güncelleyin veya daha sonra yeniden deneyin."
+            "value": "Bu telefon, hesabınızın imza anahtarının CortexKit kaynaklı olduğunu doğrulayamadı, bu yüzden hesaba katılmadı. Uygulamayı güncelleyin veya daha sonra yeniden deneyin."
           }
         }
       }

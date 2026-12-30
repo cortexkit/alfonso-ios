@@ -18,6 +18,7 @@ enum ApprovalPageTestsHelpers {
         private(set) var told: [Rules.Event] = []
         private(set) var asked: [Rules.Action] = []
         private(set) var signsFor: Rules.SignsFor?
+        private(set) var needsStanding: String?
         private let openText: (Rules.Call) -> Rules.TextEnd?
         var readCard: ((Rules.Call) -> Rules.Reading)?
         var respondsToReadActions = true
@@ -122,6 +123,7 @@ enum ApprovalPageTestsHelpers {
             do {
                 let reply = try machine.handle(event, now: now)
                 signsFor = reply.signsFor
+                needsStanding = reply.needsStanding
                 if !reply.isSamePage { (showing.page, showing.words) = (reply.page, reply.words) }
                 asked += reply.actions
                 for case let .showText(number, paragraphs) in reply.actions { showing.text = .init(number: number, paragraphs: paragraphs) }

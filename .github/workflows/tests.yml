@@ -13,10 +13,10 @@ on:
 permissions:
   contents: read
 
-# A newer commit on the same branch makes the older run useless.
+# A newer commit on the same branch makes the older run useless. The daily run has no newer commit, so it waits for the one under way.
 concurrency:
   group: tests-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name != 'schedule' }}
 
 jobs:
   checks:

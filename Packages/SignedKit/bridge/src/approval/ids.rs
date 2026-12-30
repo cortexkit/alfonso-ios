@@ -133,6 +133,10 @@ impl Ids {
                 length: _,
             }
             | Event::Worktrees { version: _, on: _ }
+            | Event::ChooseFolder {
+                version: _,
+                option: _,
+            }
             | Event::Listed(_)
             | Event::Came(_)
             | Event::LookAgain
@@ -147,6 +151,7 @@ impl Ids {
             }
             | Event::Signing(_)
             | Event::Vault(_)
+            | Event::Standing { .. }
             | Event::Tick => End::Nothing,
         }
     }

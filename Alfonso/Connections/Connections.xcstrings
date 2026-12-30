@@ -2515,40 +2515,16 @@
       "comment": "After the rule was saved on one computer but the app could not confirm that it was shared. computer: a computer's name, such as Studio.",
       "extractionState": "manual",
       "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Die Regel gilt auf %(computer)@. Deine anderen Computer haben sie noch nicht erhalten."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "The rule counts on %(computer)@. It hasn't reached your other computers yet."
           }
         },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La regla se aplica en %(computer)@. Aún no ha llegado a tus otros ordenadores."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "La règle s’applique sur %(computer)@. Elle n’est pas encore arrivée sur vos autres ordinateurs."
-          }
-        },
         "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "Kural %(computer)@ bilgisayarında geçerli. Diğer bilgisayarlarınıza henüz ulaşmadı."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这条规则已在%(computer)@上生效，尚未同步到您的其他电脑。"
           }
         }
       }

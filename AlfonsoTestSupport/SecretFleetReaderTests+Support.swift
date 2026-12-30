@@ -14,10 +14,10 @@ enum SecretFleetReaderSamples {
     static let vaultMemberID = "fed-computer:0000000000000000000000000000000a"
     /// Each tagged file's digest. The vault published these with the tag.
     static let inventory: [String: String] = [
-        "README.md": "afb6a2b028d1a37146b0d2ad2d16f6e4034da8b23f716d7116bcea442799cea2",
+        "README.md": "8ce94228e155a429c3fce3ad6f035178657a12512d8ff382e8d693adb086d1e3",
         "approve-envelopes.json": "3d0976c45747a2eb545aaf6fd8ad068ba323005de101bb7edd98b54f95835042",
         "card-answers.json": "8143724d8f9f9b0f629f6db2e27bd33820ba97519ca881eba24fdffd5b3b7b06",
-        "check.rs": "64e52443753ae7c484de8324e86b78c9880e9fb9007ee867e4e776453c0829ec",
+        "check.rs": "6def38191dff5f8302b66d9227163adb82cb0a5cfbbfe62ffc4cd4d30052e184",
         "flow-requests.json": "4bcdd8d407e6af22ff794a6623079c5e5fc697c2239a6961cd6e902750e25179",
         "removals.json": "22d19cd146e3f33d1d950da1ca60fea2685cb8e24eb5eb6d7bfe92de6913e3dc",
         "switch-cards.json": "3741bfff40612a38288bb3dcb7b37eb3ba0b057b09f93f0f4d75387fdf41f8f4",

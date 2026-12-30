@@ -314,13 +314,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Deletion starts 48 hours from now."
+            "value": "Deletion starts in 48 hours at the earliest."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silme işlemi 48 saat sonra başlayacak."
+            "value": "Silme işlemi en erken 48 saat sonra başlayacak."
           }
         }
       }
@@ -440,13 +440,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone."
+            "value": "It starts no earlier than 48 hours after you confirm. Every device gets a notice, and you can cancel from any device or from the email. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days. An email tells you when your account is gone."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silme, onayınızdan 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan veya size gelen e-postadan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir. Hesabınız silinince size e-posta göndeririz."
+            "value": "Silme, onayınızdan en erken 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan veya size gelen e-postadan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir. Hesabınız silinince size e-posta göndeririz."
           }
         }
       }
@@ -512,13 +512,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It starts 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
+            "value": "It starts no earlier than 48 hours after you confirm. Every device gets a notice, and you can cancel from any device. Once it starts, it can't be undone. Most of it is gone within minutes, and all of it within 30 days."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silme, onayınızdan 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir."
+            "value": "Silme, onayınızdan en erken 48 saat sonra başlar. Her cihaza duyuru gelir. Silmeyi herhangi bir cihazdan durdurabilirsiniz. Silme başlayınca geri alınamaz. Hesap verilerinin çoğu dakikalar içinde, tamamı 30 gün içinde silinir."
           }
         }
       }

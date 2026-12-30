@@ -679,7 +679,8 @@ fn a_yes_to_a_recovery_key_names_the_entry_for_the_disk_until_its_end() {
     let mut later = Walk::new(1_900_000_100_000);
     later.wire = Wire::start(later.now, json!([entry])).unwrap();
     let kept = later.direct_attempt(&entry);
-    later.direct = Approval::with_transfer_attempts(later.now, Ok(vec![kept])).unwrap();
+    later.direct =
+        Approval::with_transfer_attempts_and_draws(later.now, Ok(vec![kept]), DRAWS).unwrap();
     open_recovery_key(&mut later, &card, &key);
     let page = later.previous_page.as_ref().unwrap();
     assert!(

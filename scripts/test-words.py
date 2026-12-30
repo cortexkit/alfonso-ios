@@ -106,6 +106,13 @@ class WordsTests(unittest.TestCase):
         self.assertIn("unknown Asks symbol retry", errors)
         self.assertIn("unused key old_retry", errors)
 
+    def test_one_sentence_in_another_language_is_refused(self):
+        self.write_catalog('let a = String(localized: .Asks.retry)', retry="Try again")
+        catalog = words.load(self.table)
+        catalog["strings"]["retry"]["localizations"]["fr"] = words.unit("Réessayer")
+        words.save(self.table, catalog)
+        self.assertIn("the app isn't offered in fr", self.check())
+
     def test_a_type_may_have_the_name_of_an_area(self):
         self.write_catalog('let a = Wire.Asks.self; let b = LocalizedStringResource.Asks.retry', retry="Try again")
         self.assertEqual(self.check(), "")

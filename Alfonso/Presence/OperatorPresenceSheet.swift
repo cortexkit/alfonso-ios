@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 @MainActor
@@ -142,7 +143,7 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
     private func updateDetent(_ category: UIContentSizeCategory) {
         guard formTransition == nil else { return }
         let next: Detent = if prompt.isReview || category.isAccessibilityCategory { .large }
-        else if prompt.refusal != nil || prompt.setup == .missing || prompt.stage == .awaitingEnd || prompt.request.isShared { .failure }
+        else if prompt.keyStanding?.note != nil || prompt.refusal != nil || prompt.setup == .missing || prompt.stage == .awaitingEnd || prompt.request.isShared { .failure }
         else { .medium }
         guard detent != next else { return }
         let height: UISheetPresentationController.Detent = switch next {
@@ -185,6 +186,9 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         }
         var rows = [heading, requester.inset(top: roomy ? 12 : 7), summaryBox.inset(top: roomy ? 14 : 9),
                     expires.inset(top: roomy ? 11 : 7)]
+        if let note = prompt.keyStanding, !note.maySayYes {
+            return rows + standingRows(note.words, width: width, category: category)
+        }
         if prompt.stage == .awaitingEnd {
             rows.append(label(String(localized: .Presence.verifyMaybeArrived), supporting, width: width)
                 .inset(top: 12))
@@ -265,6 +269,10 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
         rows.append(label(countdownText(seconds), foot, width: width, color: PaperPalette.inkSoft) { [weak self] in
             self?.countdown = $0
         }.inset(top: roomy ? 11 : 7))
+        if let note = prompt.keyStanding, !note.maySayYes {
+            setReviewFooter(nil)
+            return rows + standingRows(note.words, width: width, category: category)
+        }
         if prompt.stage == .awaitingEnd {
             rows.append(label(String(localized: .Presence.verifyMaybeArrived), supporting, width: width)
                 .inset(top: 12))
@@ -315,6 +323,27 @@ final class OperatorPresenceSheet: MenuScrollPage, UIScrollViewDelegate {
             rows.append(label(text, foot, width: width, color: PaperPalette.inkSoft, alignment: .center)
                 .inset(top: roomy ? 12 : 8))
         }
+        return rows
+    }
+
+    private func standingRows(_ note: ApprovalWords.Heading?, width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
+        var rows: [MenuBox] = []
+        if let note {
+            let palette = AgentPagePalette.UIColors.self
+            let inner = max(1, width - 24)
+            let title = PaperText.font(.subheadline, category: category, weight: .semibold)
+            let sentence = CauseText(now: .now)
+            var words = [label(sentence.string(note.title), title, width: inner, color: palette.amber, header: true).speaking(note.title.language)]
+            if let line = note.line {
+                words.append(label(sentence.string(line), PaperText.font(.subheadline, category: category), width: inner).speaking(line.language))
+            }
+            rows.append(MenuBox.column(words, gap: 5, width: inner)
+                .inset(x: 12, top: 12, bottom: 12, width: width)
+                .card(.init(radius: 18, fill: palette.amberWash, border: .init(width: 1, color: palette.amberLine), shadow: nil))
+                .inset(top: 12))
+        }
+        rows.append(button(String(localized: .Presence.verifyClose), width: width, category: category, enabled: true, action: .close)
+            .inset(top: 12))
         return rows
     }
 

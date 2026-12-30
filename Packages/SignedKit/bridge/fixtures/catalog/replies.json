@@ -1,0 +1,2028 @@
+{
+  "switch": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 1,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 2,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30002,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.auto_updates_set",
+            "params": "{\"on\":true,\"expect_log_position\":0,\"request_key\":\"terminal-on\"}",
+            "longest_ms": 300000
+          }
+        ],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30002,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30002,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 6,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10007,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30007,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [
+          {
+            "id": 8,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.auto_updates_set",
+            "params": "{\"on\":false,\"expect_log_position\":7,\"request_key\":\"terminal-off\"}",
+            "longest_ms": 300000
+          }
+        ],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30007,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 9,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 11,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10012,
+        "unexpected": []
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "seen"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "end"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ],
+    "questions": [
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Catalog\"}}]},\"search\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Search the catalog\"}}]},\"in_use\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"In use\"}}]},\"find\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Find a plugin\"}}]},\"switch\":{\"on\":false,\"can_tap\":true,\"seen\":4,\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Automatic package updates\"}}]},\"status\":null,\"scope\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Applies to all computers. Updates can install 24 hours after publication.\"}}]},\"access\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"CortexKit updates can add access. Other publishers’ updates need prior approval on that computer and can’t add access.\"}}]}},\"empty\":null,\"public\":[{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Reading the catalog…\"}}]}],\"notes\":[],\"try_again\":null,\"rows\":[],\"top\":null,\"is_reading\":true,\"plugins_only\":false,\"filter\":\"all\",\"query\":\"\",\"in_use_rows\":[],\"shelves\":[]}}"
+      },
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Catalog\"}}]},\"search\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Search the catalog\"}}]},\"in_use\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"In use\"}}]},\"find\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Find a plugin\"}}]},\"switch\":{\"on\":true,\"can_tap\":false,\"seen\":null,\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Automatic package updates\"}}]},\"status\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Checking the setting…\"}}]},\"scope\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Applies to all computers. Updates can install 24 hours after publication.\"}}]},\"access\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"CortexKit updates can add access. Other publishers’ updates need prior approval on that computer and can’t add access.\"}}]}},\"empty\":null,\"public\":[{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Reading the catalog…\"}}]}],\"notes\":[],\"try_again\":null,\"rows\":[],\"top\":null,\"is_reading\":true,\"plugins_only\":false,\"filter\":\"all\",\"query\":\"\",\"in_use_rows\":[],\"shelves\":[]}}"
+      }
+    ]
+  },
+  "packages": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 1,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "public"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 2,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "skill",
+            "name": "@vendor/skill-title-third-party"
+          }
+        ],
+        "wake_at": 30003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "plugin",
+            "name": "@vendor/skill-title-third-party"
+          }
+        ],
+        "wake_at": 30003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 6,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list",
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "skill",
+            "name": "@vendor/skill-title-third-party"
+          }
+        ],
+        "wake_at": 30010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "skill",
+            "name": "@vendor/skill-title-third-party"
+          }
+        ],
+        "wake_at": 30010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 8,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.review_prepare",
+            "params": "{\"change\":{\"add\":{\"name\":\"@vendor/skill-title-third-party\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "longest_ms": 120000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 30010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30010,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "skill",
+            "name": "@vendor/skill-title-third-party"
+          }
+        ],
+        "wake_at": 30010,
+        "unexpected": []
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "key"
+          }
+        }
+      }
+    ],
+    "questions": [
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"skill\",\"name\":\"@vendor/skill-title-third-party\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Board tidy\"}},\"name\":{\"own\":{\"text\":\"@vendor/skill-title-third-party\"}},\"kind\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Skill\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Version \"}},{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]},\"summary\":{\"own\":{\"text\":\"A third-party skill.\"}},\"outside\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not from CortexKit. \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" published this package and wrote what it says about itself. CortexKit hasn’t reviewed it.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Publisher\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Latest version\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\", published \"}},{\"time\":{\"at\":1917680400000,\"form\":\"day\"}}]}}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Here\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not installed\"}}]}}}]}],\"tools\":null,\"button\":{\"review\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Review installation…\"}}]},\"tap\":{\"version\":4,\"command\":{\"button\":{}}}}},\"on_computers\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"On your computers\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not installed\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not selected\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":null,\"remove\":null}}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/skill-title-third-party\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Board tidy\"}},\"name\":{\"own\":{\"text\":\"@vendor/skill-title-third-party\"}},\"kind\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Version \"}},{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]},\"summary\":{\"own\":{\"text\":\"A third-party skill.\"}},\"outside\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not from CortexKit. \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" published this package and wrote what it says about itself. CortexKit hasn’t reviewed it.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Publisher\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Latest version\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\", published \"}},{\"time\":{\"at\":1917680400000,\"form\":\"day\"}}]}}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Here\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not installed\"}}]}}}]}],\"tools\":null,\"button\":{\"review\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Review installation…\"}}]},\"tap\":{\"version\":5,\"command\":{\"button\":{}}}}},\"on_computers\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"On your computers\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not installed\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not selected\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":null,\"remove\":null}}}"
+      }
+    ]
+  },
+  "restored": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.review_status",
+            "params": "{\"request_key\":\"skill-apply\"}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 2,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          },
+          {
+            "id": 6,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          },
+          {
+            "id": 5,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-attic"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 7,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          },
+          {
+            "id": 8,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [
+          "skill-apply"
+        ],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10008,
+        "unexpected": []
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "unpaired": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.review_status",
+            "params": "{\"request_key\":\"studio-request\"}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 2,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.review_status",
+            "params": "{\"request_key\":\"attic-request\"}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 3,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          },
+          {
+            "id": 7,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          },
+          {
+            "id": 6,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 8,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          },
+          {
+            "id": 9,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [
+          5,
+          7
+        ],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list",
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [
+          4
+        ],
+        "forget": [
+          1
+        ],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [
+          "studio-request"
+        ],
+        "changed": [
+          "list",
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list",
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 11,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 10,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [
+          "attic-request"
+        ],
+        "changed": [
+          "sheet"
+        ],
+        "packages": [],
+        "wake_at": 10003,
+        "unexpected": []
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "drawing_en": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 1,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "public"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 2,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 5,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 4,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "plugin",
+            "name": "@vendor/unknown"
+          }
+        ],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      }
+    ],
+    "refusals": [],
+    "questions": [
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Catalog\"}}]},\"search\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Search the catalog\"}}]},\"in_use\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"In use\"}}]},\"find\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Find a plugin\"}}]},\"switch\":{\"on\":null,\"can_tap\":false,\"seen\":null,\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Automatic package updates\"}}]},\"status\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Setting unavailable\"}}]},\"scope\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Applies to all computers. Updates can install 24 hours after publication.\"}}]},\"access\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"CortexKit updates can add access. Other publishers’ updates need prior approval on that computer and can’t add access.\"}}]}},\"empty\":null,\"public\":[],\"notes\":[{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}},{\"words\":{\"text\":\" doesn’t answer.\"}}]},\"is_checking\":false}],\"try_again\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Try again\"}}]},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/no-category\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"No category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Code · Used by at least \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Data · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/calendar\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Calendar plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Calendar · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":null,\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null}],\"top\":null,\"is_reading\":false,\"plugins_only\":true,\"filter\":\"plugins\",\"query\":\"\",\"in_use_rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Used by at least \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso\"}}]},\"update\":null}],\"shelves\":[{\"code\":\"calendar\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Calendar\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Calendar plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/calendar\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Calendar plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null}]},{\"code\":\"code\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Code\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Code plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Used by at least \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso\"}}]},\"update\":null}]},{\"code\":\"data\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Data\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Data plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null}]},{\"code\":\"other\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Other\"}}]},\"count\":null,\"examples\":{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Unknown category\",\"of\":\"plugin\",\"id\":null}},{\"words\":{\"text\":\", \"}},{\"name\":{\"text\":\"No category\",\"of\":\"plugin\",\"id\":null}}]}}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/no-category\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"No category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":null,\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null}]}]}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"name\":{\"own\":{\"text\":\"@vendor/unknown\"}},\"kind\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Version \"}},{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"outside\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not from CortexKit. \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" published this package and wrote what it says about itself. CortexKit hasn’t reviewed it.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Publisher\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Latest version\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]}}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Here\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Use unknown\"}}]}}}]}],\"tools\":null,\"button\":{\"review\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Review installation…\"}}]},\"tap\":{\"version\":6,\"command\":{\"button\":{}}}}},\"on_computers\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"On your computers\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not installed\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not selected\"}}]},\"versions\":[],\"check\":[]},{\"key\":\"attic\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Offline\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"It isn’t known which version is chosen\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":{\"button\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Turn on for a Fonso…\"}}]},\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Turn on for a Fonso\"}}]}},\"remove\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Remove it in Alfonso on a computer.\"}}]}}}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"name\":{\"own\":{\"text\":\"@vendor/installed-only\"}},\"kind\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":null,\"summary\":null,\"outside\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Not from CortexKit. \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" published this package and wrote what it says about itself. CortexKit hasn’t reviewed it.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Publisher\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Here\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Use unknown\"}}]}}}]}],\"tools\":null,\"button\":{\"not\":{\"words\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"This package isn’t in the catalog anymore.\"}}]}}},\"on_computers\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"On your computers\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Ready to use\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":null,\"versions\":[{\"version\":{\"own\":{\"text\":\"1.0.0\"}},\"title\":null,\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"selection\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Selection not reported\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Ready to use\"}}]},\"update\":[{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"It isn’t known whether there’s a newer version\"}}]}],\"came_by_itself\":null,\"needed\":null,\"memory\":[],\"github\":[],\"users\":null}],\"check\":[]},{\"key\":\"attic\",\"name\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}}]},\"state\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Offline\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"It isn’t known which version is chosen\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":{\"button\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Turn on for a Fonso…\"}}]},\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Turn on for a Fonso\"}}]}},\"remove\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Remove it in Alfonso on a computer.\"}}]}}}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"missing\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/nowhere\"},\"words\":[{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Package details are unavailable.\"}}]}]}}}"
+      },
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Catalog\"}}]},\"search\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Search the catalog\"}}]},\"in_use\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"In use\"}}]},\"find\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Find a plugin\"}}]},\"switch\":{\"on\":null,\"can_tap\":false,\"seen\":null,\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Automatic package updates\"}}]},\"status\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Setting unavailable\"}}]},\"scope\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Applies to all computers. Updates can install 24 hours after publication.\"}}]},\"access\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"CortexKit updates can add access. Other publishers’ updates need prior approval on that computer and can’t add access.\"}}]}},\"empty\":null,\"public\":[],\"notes\":[{\"words\":{\"language\":\"en\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}},{\"words\":{\"text\":\" doesn’t answer.\"}}]},\"is_checking\":false}],\"try_again\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Try again\"}}]},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Data · Use unknown\"}}]},\"update\":null}],\"top\":null,\"is_reading\":false,\"plugins_only\":true,\"filter\":\"plugins\",\"query\":\"data\",\"in_use_rows\":[],\"shelves\":[{\"code\":\"data\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Data\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Data plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Plugin · Use unknown\"}}]},\"update\":null}]}]}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":null}}"
+      }
+    ]
+  },
+  "drawing_tr": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [
+          {
+            "id": 1,
+            "path": "/v1/browse?limit=50",
+            "longest_ms": 30000
+          }
+        ],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "public"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 30001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 2,
+            "computer": "studio",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [
+          {
+            "id": 5,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed",
+            "params": "{}",
+            "longest_ms": 30000
+          }
+        ],
+        "calls": [],
+        "open": [
+          {
+            "id": 4,
+            "computer": "attic",
+            "service": "entorhinal",
+            "operation": "catalog.installed_watch",
+            "params": "{}"
+          }
+        ],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [
+          {
+            "name": "computer-studio"
+          }
+        ],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 10001,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "package"
+        ],
+        "packages": [
+          {
+            "kind": "plugin",
+            "name": "@vendor/unknown"
+          }
+        ],
+        "wake_at": 5008,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "list"
+        ],
+        "packages": [],
+        "wake_at": 5008,
+        "unexpected": []
+      }
+    ],
+    "refusals": [],
+    "questions": [
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Katalog\"}}]},\"search\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Katalogda ara\"}}]},\"in_use\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanılıyor\"}}]},\"find\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti bulun\"}}]},\"switch\":{\"on\":null,\"can_tap\":false,\"seen\":null,\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Otomatik paket güncellemeleri\"}}]},\"status\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Ayar okunamıyor\"}}]},\"scope\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Tüm bilgisayarlar için geçerlidir. Güncellemeler, yayınlandıktan 24 saat sonra yüklenebilir.\"}}]},\"access\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"CortexKit güncellemeleri erişimi genişletebilir. Diğer yayıncıların güncellemeleri erişimi genişletemez ve o bilgisayarda önceden onay ister.\"}}]}},\"empty\":null,\"public\":[],\"notes\":[{\"words\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}},{\"words\":{\"text\":\" yanıt vermiyor.\"}}]},\"is_checking\":false}],\"try_again\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yeniden dene\"}}]},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/no-category\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"No category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kod · En az \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso kullanıyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Veriler · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/calendar\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Calendar plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Takvim · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":null,\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null}],\"top\":null,\"is_reading\":false,\"plugins_only\":true,\"filter\":\"plugins\",\"query\":\"\",\"in_use_rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"En az \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso kullanıyor\"}}]},\"update\":null}],\"shelves\":[{\"code\":\"calendar\",\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Takvim\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Calendar plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/calendar\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Calendar plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null}]},{\"code\":\"code\",\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kod\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Code plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/code\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Code plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"En az \"}},{\"count\":{\"count\":1}},{\"words\":{\"text\":\" Fonso kullanıyor\"}}]},\"update\":null}]},{\"code\":\"data\",\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Veriler\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Data plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null}]},{\"code\":\"other\",\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Diğer\"}}]},\"count\":null,\"examples\":{\"ours\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Unknown category\",\"of\":\"plugin\",\"id\":null}},{\"words\":{\"text\":\", \"}},{\"name\":{\"text\":\"No category\",\"of\":\"plugin\",\"id\":null}}]}}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/no-category\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"No category\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null},{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":null,\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null}]}]}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/unknown\"},\"picture\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"title\":{\"own\":{\"text\":\"Unknown category\"}},\"name\":{\"own\":{\"text\":\"@vendor/unknown\"}},\"kind\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Sürüm \"}},{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"outside\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bu bir CortexKit paketi değil. Paketi \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" yayınladı, tanıtımını da kendisi yazdı. CortexKit bu paketi incelemedi.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yayıncı\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"En yeni sürüm\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"1.0.0\",\"of\":\"address\",\"id\":null}}]}}}]},{\"label\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Burada\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanımı bilinmiyor\"}}]}}}]}],\"tools\":null,\"button\":{\"review\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yüklemeyi incele…\"}}]},\"tap\":{\"version\":6,\"command\":{\"button\":{}}}}},\"on_computers\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bilgisayarlarınızda\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yüklü değil\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Seçili değil\"}}]},\"versions\":[],\"check\":[]},{\"key\":\"attic\",\"name\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}}]},\"state\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Çevrimdışı\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Hangi sürümün seçili olduğu bilinmiyor\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":{\"button\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir Fonso için aç…\"}}]},\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir Fonso için aç\"}}]}},\"remove\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir bilgisayardaki Alfonso uygulamasında kaldırın.\"}}]}}}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"page\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/installed-only\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Installed only\"}},\"name\":{\"own\":{\"text\":\"@vendor/installed-only\"}},\"kind\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti\"}}]},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"version\":null,\"summary\":null,\"outside\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bu bir CortexKit paketi değil. Paketi \"}},{\"name\":{\"text\":\"@vendor\",\"of\":\"address\",\"id\":null}},{\"words\":{\"text\":\" yayınladı, tanıtımını da kendisi yazdı. CortexKit bu paketi incelemedi.\"}}]},\"public\":[],\"facts\":[{\"label\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yayıncı\"}}]},\"values\":[{\"own\":{\"text\":\"@vendor\"}}]},{\"label\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Burada\"}}]},\"values\":[{\"ours\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanımı bilinmiyor\"}}]}}}]}],\"tools\":null,\"button\":{\"not\":{\"words\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bu paket artık katalogda yok.\"}}]}}},\"on_computers\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bilgisayarlarınızda\"}}]},\"computers\":[{\"key\":\"studio\",\"name\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Studio\",\"of\":\"computer\",\"id\":\"studio\"}}]},\"state\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanıma hazır\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":null,\"versions\":[{\"version\":{\"own\":{\"text\":\"1.0.0\"}},\"title\":null,\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"selection\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Seçim durumu bildirilmedi\"}}]},\"state\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanıma hazır\"}}]},\"update\":[{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Daha yeni bir sürüm olup olmadığı bilinmiyor\"}}]}],\"came_by_itself\":null,\"needed\":null,\"memory\":[],\"github\":[],\"users\":null}],\"check\":[]},{\"key\":\"attic\",\"name\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}}]},\"state\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Çevrimdışı\"}}]},\"seen\":null,\"trouble\":null,\"review\":null,\"tap\":null,\"chosen\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Hangi sürümün seçili olduğu bilinmiyor\"}}]},\"versions\":[],\"check\":[]}],\"users\":null,\"turn_on\":{\"button\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir Fonso için aç…\"}}]},\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir Fonso için aç\"}}]}},\"remove\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Bir bilgisayardaki Alfonso uygulamasında kaldırın.\"}}]}}}}"
+      },
+      {
+        "kind": "package",
+        "reply_bytes": "{\"ok\":{\"missing\":{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/nowhere\"},\"words\":[{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Paketin ayrıntıları gösterilemiyor.\"}}]}]}}}"
+      },
+      {
+        "kind": "list",
+        "reply_bytes": "{\"ok\":{\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Katalog\"}}]},\"search\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Katalogda ara\"}}]},\"in_use\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Kullanılıyor\"}}]},\"find\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti bulun\"}}]},\"switch\":{\"on\":null,\"can_tap\":false,\"seen\":null,\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Otomatik paket güncellemeleri\"}}]},\"status\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Ayar okunamıyor\"}}]},\"scope\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Tüm bilgisayarlar için geçerlidir. Güncellemeler, yayınlandıktan 24 saat sonra yüklenebilir.\"}}]},\"access\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"CortexKit güncellemeleri erişimi genişletebilir. Diğer yayıncıların güncellemeleri erişimi genişletemez ve o bilgisayarda önceden onay ister.\"}}]}},\"empty\":null,\"public\":[],\"notes\":[{\"words\":{\"language\":\"tr\",\"pieces\":[{\"name\":{\"text\":\"Attic\",\"of\":\"computer\",\"id\":\"attic\"}},{\"words\":{\"text\":\" yanıt vermiyor.\"}}]},\"is_checking\":false}],\"try_again\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Yeniden dene\"}}]},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Veriler · Kullanımı bilinmiyor\"}}]},\"update\":null}],\"top\":null,\"is_reading\":false,\"plugins_only\":true,\"filter\":\"plugins\",\"query\":\"data\",\"in_use_rows\":[],\"shelves\":[{\"code\":\"data\",\"title\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Veriler\"}}]},\"count\":null,\"examples\":{\"own\":{\"text\":\"Data plugin\"}},\"rows\":[{\"key\":{\"kind\":\"plugin\",\"name\":\"@vendor/data\"},\"picture\":null,\"title\":{\"own\":{\"text\":\"Data plugin\"}},\"by\":{\"name\":{\"own\":{\"text\":\"@vendor\"}},\"certified\":null},\"summary\":{\"own\":{\"text\":\"Publisher **plain** words.\"}},\"detail\":{\"language\":\"tr\",\"pieces\":[{\"words\":{\"text\":\"Eklenti · Kullanımı bilinmiyor\"}}]},\"update\":null}]}]}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":null}}"
+      }
+    ]
+  },
+  "text": {
+    "turns": [
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "fetches": [],
+        "asks": [],
+        "calls": [],
+        "open": [],
+        "close": [],
+        "forget": [],
+        "store": [],
+        "records": [],
+        "unseal": [],
+        "drop": [],
+        "changed": [
+          "text"
+        ],
+        "packages": [],
+        "wake_at": null,
+        "unexpected": []
+      }
+    ],
+    "refusals": [],
+    "questions": [
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":{\"id\":7,\"information\":{\"kind\":\"source\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Source code\"}}]},\"package\":{\"own\":{\"text\":\"@vendor/flow\"}},\"state\":null,\"loaded\":null,\"try_again\":null,\"language\":{\"own\":{\"text\":\"plain\"}},\"cut\":null,\"files_title\":null,\"files\":[],\"used_by\":null},\"lines\":[{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 0\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 1\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 2\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 3\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 4\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 5\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 6\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 7\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 8\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 9\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 10\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 11\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 12\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 13\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 14\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 15\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 16\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 17\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 18\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 19\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 20\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 21\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 22\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 23\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 24\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 25\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 26\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 27\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 28\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 29\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 30\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 31\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 32\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 33\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 34\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 35\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 36\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 37\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 38\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 39\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 40\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 41\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 42\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 43\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 44\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 45\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 46\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 47\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 48\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 49\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 50\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 51\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 52\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 53\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 54\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 55\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 56\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 57\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 58\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 59\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 60\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 61\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 62\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 63\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 64\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 65\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 66\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 67\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 68\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 69\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 70\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 71\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 72\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 73\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 74\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 75\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 76\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 77\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 78\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 79\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 80\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 81\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 82\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 83\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 84\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 85\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 86\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 87\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 88\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 89\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 90\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 91\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 92\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 93\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 94\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 95\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 96\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 97\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 98\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 99\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 100\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 101\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 102\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 103\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 104\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 105\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 106\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 107\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 108\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 109\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 110\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 111\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 112\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 113\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 114\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 115\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 116\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 117\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 118\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 119\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 120\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 121\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 122\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 123\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 124\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 125\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 126\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 127\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 128\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 129\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 130\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 131\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 132\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 133\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 134\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 135\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 136\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 137\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 138\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 139\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 140\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 141\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 142\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 143\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 144\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 145\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 146\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 147\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 148\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 149\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 150\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 151\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 152\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 153\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 154\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 155\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 156\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 157\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 158\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 159\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 160\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 161\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 162\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 163\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 164\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 165\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 166\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 167\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 168\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 169\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 170\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 171\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 172\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 173\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 174\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 175\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 176\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 177\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 178\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 179\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 180\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 181\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 182\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 183\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 184\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 185\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 186\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 187\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 188\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 189\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 190\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 191\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 192\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 193\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 194\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 195\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 196\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 197\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 198\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 199\"}}]}}],\"next_offset\":200}}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":{\"id\":7,\"information\":{\"kind\":\"source\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Source code\"}}]},\"package\":{\"own\":{\"text\":\"@vendor/flow\"}},\"state\":null,\"loaded\":null,\"try_again\":null,\"language\":{\"own\":{\"text\":\"plain\"}},\"cut\":null,\"files_title\":null,\"files\":[],\"used_by\":null},\"lines\":[{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 200\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 201\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 202\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 203\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 204\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 205\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 206\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 207\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 208\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 209\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 210\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 211\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 212\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 213\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 214\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 215\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 216\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 217\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 218\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 219\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 220\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 221\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 222\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 223\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 224\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 225\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 226\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 227\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 228\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 229\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 230\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 231\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 232\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 233\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 234\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 235\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 236\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 237\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 238\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 239\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 240\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 241\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 242\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 243\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 244\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 245\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 246\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 247\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 248\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 249\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 250\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 251\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 252\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 253\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 254\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 255\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 256\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 257\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 258\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 259\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 260\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 261\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 262\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 263\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 264\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 265\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 266\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 267\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 268\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 269\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 270\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 271\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 272\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 273\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 274\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 275\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 276\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 277\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 278\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 279\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 280\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 281\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 282\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 283\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 284\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 285\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 286\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 287\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 288\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 289\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 290\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 291\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 292\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 293\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 294\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 295\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 296\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 297\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 298\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 299\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 300\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 301\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 302\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 303\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 304\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 305\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 306\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 307\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 308\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 309\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 310\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 311\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 312\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 313\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 314\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 315\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 316\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 317\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 318\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 319\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 320\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 321\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 322\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 323\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 324\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 325\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 326\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 327\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 328\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 329\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 330\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 331\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 332\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 333\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 334\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 335\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 336\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 337\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 338\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 339\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 340\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 341\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 342\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 343\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 344\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 345\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 346\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 347\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 348\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 349\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 350\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 351\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 352\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 353\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 354\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 355\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 356\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 357\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 358\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 359\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 360\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 361\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 362\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 363\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 364\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 365\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 366\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 367\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 368\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 369\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 370\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 371\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 372\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 373\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 374\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 375\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 376\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 377\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 378\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 379\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 380\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 381\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 382\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 383\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 384\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 385\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 386\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 387\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 388\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 389\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 390\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 391\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 392\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 393\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 394\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 395\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 396\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 397\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 398\"}}]}},{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 399\"}}]}}],\"next_offset\":400}}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":{\"id\":7,\"information\":{\"kind\":\"source\",\"title\":{\"language\":\"en\",\"pieces\":[{\"words\":{\"text\":\"Source code\"}}]},\"package\":{\"own\":{\"text\":\"@vendor/flow\"}},\"state\":null,\"loaded\":null,\"try_again\":null,\"language\":{\"own\":{\"text\":\"plain\"}},\"cut\":null,\"files_title\":null,\"files\":[],\"used_by\":null},\"lines\":[{\"file\":null,\"line\":{\"parts\":[{\"words\":{\"text\":\"line 400\"}}]}}],\"next_offset\":null}}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":null}}"
+      },
+      {
+        "kind": "text",
+        "reply_bytes": "{\"ok\":{\"text\":null}}"
+      }
+    ]
+  }
+}

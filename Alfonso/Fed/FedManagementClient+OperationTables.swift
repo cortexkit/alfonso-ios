@@ -53,6 +53,7 @@ extension FedManagementClient {
         FedOperation.permissionsWentBackSeen.rawValue: "cingulate",
         // Callosum keeps the phone's consent key for settings-change approvals.
         FedOperation.consentKeyStatus.rawValue: "callosum",
+        FedOperation.approvalKeyStanding.rawValue: "callosum",
         FedOperation.consentKeyRegister.rawValue: "callosum",
         FedOperation.tapKeyStatus.rawValue: "callosum",
         FedOperation.tapKeyRegister.rawValue: "callosum",
@@ -240,6 +241,7 @@ extension FedManagementClient {
         // Callosum's consent key replies are snake_case (`device_fingerprint`,
         // `pairing_id`), read as its `config-consent-v3` samples spell them.
         FedOperation.consentKeyStatus.rawValue,
+        FedOperation.approvalKeyStanding.rawValue,
         FedOperation.consentKeyRegister.rawValue,
         // The tap key's replies have the same members.
         FedOperation.tapKeyStatus.rawValue,
@@ -529,6 +531,7 @@ extension FedManagementClient {
         // `{public_key}` and refuse anything else; Callosum knows the phone
         // from the session it checked with App Attest, not from the body.
         FedOperation.consentKeyStatus.rawValue,
+        FedOperation.approvalKeyStanding.rawValue,
         FedOperation.consentKeyRegister.rawValue,
         // The tap key's take exactly `{}` and `{statement, signature}`.
         FedOperation.tapKeyStatus.rawValue,

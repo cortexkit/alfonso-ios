@@ -64,7 +64,7 @@ struct FleetStatusReducerTests {
 
     /// The recorded states of a Fonso that takes no messages after a restore, or after another computer took this one's place.
     @Test func aFonsoThatIsNotConfirmedHereSaysSoInTheFleetAndInItsDetails() throws {
-        let folder = ServedSampleFolder(name: "not-confirmed-here-0111-pretag", manifest: "38d080797fe3fcf71af9cda0d11e8e2631acaf5f6764fe791eb84b8426f36f5a")
+        let folder = ServedSampleFolder(name: "not-confirmed-here-v1", manifest: "01f7e1824d8e48ba32b905111a15ef02334de91f87248ac742dfdcd86f35fd37")
         try folder.checkManifest()
         let expected: [(name: String, agent: Int, state: AgentChatStartStatus.State?, code: String?, line: String?)] = [
             ("computer-replaced", 0, .failed, "computer_replaced", "Can't take messages"),

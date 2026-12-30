@@ -1086,9 +1086,25 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         try await attemptTracked(method, [:], nil, dispatchAllowed, resendable: false, installed: preparation)
     }
 
+    func consentSessionOffers(_ method: FedOperation, session: UInt64) async -> Bool {
+        guard liveSession == session, let client,
+              let target = try? target(for: method.rawValue),
+              let operation = try? await lookupOperation(method.rawValue, target: target, on: client) else { return false }
+        return liveSession == session && self.client === client && !operation.confirm
+    }
+
+    func consentSessionCall(_ method: FedOperation, params: [String: any Sendable], session: UInt64,
+                            mayLeave: @escaping @Sendable () -> Bool) async throws -> Data {
+        let reply = try await attemptTracked(method.rawValue, params, nil, { [weak self] in
+            self?.presenceSessionSerial() == session && self?.pairingLifetime.isCurrent == true && mayLeave()
+        }, resendable: false, consentSession: session)
+        return reply.body
+    }
+
     private func attemptTracked(
         _ method: String, _ params: [String: any Sendable], _ module: String?,
-        _ dispatchAllowed: (@Sendable () -> Bool)?, resendable: Bool, installed: GeminiTrackedPreparation? = nil
+        _ dispatchAllowed: (@Sendable () -> Bool)?, resendable: Bool, installed: GeminiTrackedPreparation? = nil,
+        consentSession: UInt64? = nil
     ) async throws -> ManagementTrackedReply {
         let wait = DispatchTime.now()
         var dialID: UInt64?
@@ -1117,8 +1133,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                 fedParams = try Self.wireParams(try installed.makeParams(), harness: harness,
                                                sessionID: sessionID, callerDirectory: callerDirectory, method: method)
             } else {
-                client = try await ensureClient(caller: Self.logCaller(method, fallback: .send), waitForRelay: false) {
-                    dialID = $0
+                if let consentSession {
+                    // This call belongs to a rules action for one installed session, not a future connection.
+                    guard liveSession == consentSession, let live = self.client else { throw ManagementDispatchVeto() }
+                    client = live
+                } else {
+                    client = try await ensureClient(caller: Self.logCaller(method, fallback: .send), waitForRelay: false) {
+                        dialID = $0
+                    }
                 }
                 // The device-page check is a one-use permit. Only the part
                 // that writes the request may ask for it, after all waits.

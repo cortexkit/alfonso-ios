@@ -24,11 +24,11 @@ struct SecretFleetStatementTests {
         let held = try FileManager.default.contentsOfDirectory(atPath: F.folder.path)
         #expect(Set(held) == Set(files + ["SHA256SUMS", "README.md", "check.rs"]))
         let sums = try F.data("SHA256SUMS")
-        #expect(F.sha256(sums) == "19b1aad4fad52d68b7bf6a01c917a25c3be7bc6a1bbb25f5a16588f88991729a")
+        #expect(F.sha256(sums) == "6a63262e185145f0e8420efe3f91cdc386853d9c6ec47c6f926b95ab99adb357")
         let expected = try files.map { "\(F.sha256(try F.data($0)))  \($0)\n" }.joined()
         #expect(String(decoding: sums, as: UTF8.self) == expected)
-        #expect(F.sha256(try F.data("README.md")) == "8a2a7beb62a6955d55f32c0d9336ce37fc75c0bb2abd51a9249da009fff53903")
-        #expect(F.sha256(try F.data("check.rs")) == "ace83be0f3cc97ff5416ccc8ccdccbfa855d228c20236d501c65f8b10dfd4dc6")
+        #expect(F.sha256(try F.data("README.md")) == "75557e822649db7a9e402a15a8281077a47ce07cfe52c2891aab110a2ce7fdd2")
+        #expect(F.sha256(try F.data("check.rs")) == "af923ad2c8fdcc091cc08bbdca1ece1d710c7fb19e27df9f00d3e6dff0b00318")
     }
 
     /// Every statement the fleet vault filed reads, with the fields the

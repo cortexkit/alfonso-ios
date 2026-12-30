@@ -490,8 +490,9 @@ struct AddressHasAccountTests {
         }
         // The list draws its buttons again after the attempt before has ended.
         try await readTestProgress("Expected \(title) on the list") {
+            // The page above it can still show, and nobody can press anything while iOS has something else in front.
             guard navigation.transitionCoordinator == nil, let page = navigation.topViewController?.viewIfLoaded,
-                  page.window != nil else { return false } // or the page above it still shows, and this one takes no press
+                  page.window?.windowScene?.activationState == .foregroundActive else { return false }
             return PairingReferenceTestsHelpers.controls(in: page).contains { $0.accessibilityLabel == title && $0.isEnabled }
         }
         guard method == .email else {
@@ -507,7 +508,7 @@ struct AddressHasAccountTests {
         let scene = window.windowScene
         try await readTestProgress(describing: { """
             Expected the page of the refusal; step \(rig.login.step), busy \(rig.login.isBusy), can choose \(rig.login.canChooseMethod), \
-            requests \(rig.requests.map(\.path)), pages \(navigation.viewControllers.count), moving \(navigation.transitionCoordinator != nil), \
+            attempts and their ends \(rig.login.signInGeneration), requests \(rig.requests.map(\.path)), pages \(navigation.viewControllers.count), moving \(navigation.transitionCoordinator != nil), \
             scene \(scene.map { "\($0.activationState.rawValue)" } ?? "none"), message \(String(describing: rig.login.message))
             """ }) {
             navigation.viewControllers.count == 2 && navigation.transitionCoordinator == nil && !rig.login.isBusy

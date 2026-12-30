@@ -101,22 +101,26 @@ struct FlowTroubleTests {
 
     // MARK: What the app decides
 
-    /// Undoing a restore ends a reminder that may have gone out already. Its row in the history says so, and offers nothing.
-    @Test(arguments: ["reminder_skipped_by_undo", "a_code_of_a_later_version"])
-    func aRemovedReminderSaysWhyItEnded(_ code: String) throws {
-        let words = "This reminder came due while a restored copy of the data was in use. It may already have been sent, so it was not sent again."
-        func row(_ extra: [String: Any]) throws -> FlowSummary {
-            let object = ["flow_id": "reminder", "title": "Call the florist", "state": "removed"].merging(extra) { $1 }
-            return try JSONDecoder().decode(FlowSummary.self, from: JSONSerialization.data(withJSONObject: object))
+    /// Undoing a restore ends what may have happened already. Its row in the history says so, and offers nothing.
+    @Test(arguments: [("phone-undo-reminder", "may already have been sent"), ("phone-undo-automation", "may already have run")])
+    func whatAnUndoEndedSaysWhy(_ file: String, _ said: String) throws {
+        func answer(_ name: String, change: (inout [String: Any]) -> Void = { _ in }) throws -> Data {
+            let recorded = SignedSample.fixtures.appendingPathComponent("flows-causes-undo-v1-pretag/\(file).json")
+            let all = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: recorded)) as? [String: [String: Any]])
+            var object = try #require(all[name])
+            change(&object)
+            return try FlowCauseSamples.data(object)
         }
-        let causes: [[String: Any]] = [["code": code, "group": "other"]]
-        let ended = try row(["over_reason": words, "causes": causes])
-        let said = try #require(ended.endedBecause(on: "studio"))
-        #expect(said.contains("may already have been sent"))
-        #expect(ended.trouble(on: "studio") == nil)
+        let listed = try #require(try JSONDecoder().decode(FlowOverview.self, from: answer("overview")).flows.first)
+        // A cause that a later version adds shows the computer's own words.
+        let later = try FlowDetails(reply: answer("details") { $0["causes"] = [["code": "a_code_of_a_later_version", "group": "other"]] })
+        for ended in [listed, try FlowDetails(reply: answer("details")).flow, later.flow] {
+            #expect(try #require(ended.endedBecause(on: "studio")).contains(said))
+            #expect(ended.trouble(on: "studio") == nil)
+        }
         // Somebody has removed this one, and the row stays as it was.
-        #expect(try row(["causes": causes]).endedBecause(on: "studio") == nil)
-        #expect(try row([:]).endedBecause(on: "studio") == nil)
+        let removed = try FlowDetails(reply: answer("details") { $0["over_reason"] = nil }).flow
+        #expect(removed.endedBecause(on: "studio") == nil)
     }
 
     @Test func aCauseNeverChangesWhatTheAppDoesWithAFlow() throws {

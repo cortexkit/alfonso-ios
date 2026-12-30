@@ -717,11 +717,21 @@ final class AppEnvironment {
     private func publishConnectionsComputers(transportReplaced: Bool = false) {
         let accountID = pairingAccount()
         let sources = !deletionGate.isDeleted && accountID == connectionsAccountID ? computerClients : []
+        let paired = Set(PairedComputerList.load().map(\.id))
+        bindApprovalStandings(sources.filter { paired.contains($0.computer.id) }, account: accountID)
         revokeObsoleteCatalogBindings(accountID: accountID, computers: sources)
         connections.updateComputers(sources.map {
             PermissionsComputer(id: $0.computer.id, name: $0.computer.name, client: $0.client)
         }, accountID: accountID, reread: transportReplaced)
         syncCatalogReviews()
+    }
+
+    private func bindApprovalStandings(_ sources: [ComputerClient], account: String) {
+        let clients = Dictionary(uniqueKeysWithValues: sources.compactMap { source in
+            (source.client as? FedManagementClient).map { (source.computer.id, $0) }
+        })
+        let registry = stores.configConsentKeys
+        registry.approvalStandings.bind(clients, account: account, registry: registry)
     }
 
     /// Revokes the Catalog bindings a coming change makes obsolete. A pending
@@ -806,6 +816,9 @@ final class AppEnvironment {
         // Remove the old pairing before changing the pins. Its client can
         // stay in memory while the other computers disconnect.
         let keys = Set(saved.filter(\.isComplete).map(\.id))
+        let account = pairingAccount()
+        bindApprovalStandings(account == connectionsAccountID && !deletionGate.isDeleted
+            ? computerClients.filter { keys.contains($0.computer.id) } : [], account: account)
         revokeObsoleteCatalogBindings(accountID: pairingAccount(),
             computers: computerClients.filter { keys.contains($0.computer.id) })
         #if DEBUG
@@ -965,6 +978,7 @@ final class AppEnvironment {
 
     func quiesceDeletedAccount() async {
         guard deletionGate.isDeleted else { return }
+        bindApprovalStandings([], account: "")
         revokeObsoleteCatalogBindings(accountID: nil, computers: [])
         if let quiescingDeletedAccount { await quiescingDeletedAccount.value; return }
         let task = Task {

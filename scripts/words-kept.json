@@ -9352,6 +9352,12 @@
       "count": 2
     },
     {
+      "file": "Alfonso/Approvals/ApprovalFolderPath.swift",
+      "literal": "\"Not used\"",
+      "reason": "Programmer diagnostic for an unavailable initializer.",
+      "count": 2
+    },
+    {
       "file": "Alfonso/Approvals/ApprovalPageView.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",

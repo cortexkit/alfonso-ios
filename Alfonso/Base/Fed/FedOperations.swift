@@ -52,6 +52,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// to a phone whose session passed App Attest.
     case consentKeyStatus = "callosum.consent_key_status"
     case consentKeyRegister = "callosum.consent_key_register"
+    case approvalKeyStanding = "callosum.approval_key_standing"
     /// The phone's tap key on a computer (`TapKeyRegistry`): the status read
     /// (`{}`) and the registration (`{statement, signature}`), offered to the
     /// same sessions as the consent key's. An older Callosum has neither.
@@ -481,7 +482,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
             return .mutation
 
         case .noticeList, .askListPendingForUser, .askGet, .askAttachmentContent,
-             .consentListPending, .consentGet, .consentPreviewOpen, .consentPickedGrants, .consentHistory, .consentKeyStatus, .tapKeyStatus, .permissionsListAll, .permissionsPrepare,
+             .consentListPending, .consentGet, .consentPreviewOpen, .consentPickedGrants, .consentHistory, .consentKeyStatus, .approvalKeyStanding, .tapKeyStatus, .permissionsListAll, .permissionsPrepare,
              .ownDeclaredOperationsRead, .ownProofRead, .restoreRead, .presenceRequestStatus,
              .computerPageRead,
              .sessionMedia, .sessionTranscriptPage, .sessionChatRead, .sessionDetails,

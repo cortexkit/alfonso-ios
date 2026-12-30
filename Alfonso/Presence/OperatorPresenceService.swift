@@ -57,6 +57,7 @@ final class OperatorPresencePrompt {
     var pastDeadline = false
     var signatureRefused = false
     var reviewDeclineAvailable = false
+    var keyStanding: ApprovalStanding.Verify?
     @ObservationIgnored var reviewEndSeen = false
     @ObservationIgnored var reviewExpiredDuringAuthentication = false
     /// Set once a sheet has shown this prompt. A tap never moves another
@@ -103,7 +104,8 @@ final class OperatorPresencePrompt {
     }
 
     var canClose: Bool {
-        switch stage {
+        if keyStanding?.maySayYes == false { return true }
+        return switch stage {
         case .choosing: isReview || request.isShared || setup == .missing || refusal != nil
         case .settingUp, .awaitingEnd: true
         case .authenticating, .approving, .declining: false
@@ -218,6 +220,7 @@ final class OperatorPresenceService {
     private let timing: Timing
     private let toast: (String) -> Void
     private let machineIDs: () -> [String: String]
+    private let standingOwner: (String) -> ApprovalStandingOwner?
     @ObservationIgnored private var computers: [Computer] = []
     @ObservationIgnored private var runs: [String: WatchRun] = [:]
     @ObservationIgnored private var retired: [String: WatchRun] = [:]
@@ -268,11 +271,13 @@ final class OperatorPresenceService {
 
     init(approvals: Approvals, timing: Timing = Timing(), closedDefaults: UserDefaults? = nil,
          machineIDs: @escaping () -> [String: String] = { ComputerMachineIDs.load() },
+         standingOwner: @escaping (String) -> ApprovalStandingOwner? = { _ in nil },
          toast: @escaping (String) -> Void) {
         self.approvals = approvals
         self.timing = timing
         self.closedDefaults = closedDefaults
         self.machineIDs = machineIDs
+        self.standingOwner = standingOwner
         self.toast = toast
         tapSettlement = ConfirmationTapSettlement(timing: timing, toast: toast)
         ConfirmationWithdrawals.shared.register(self)
@@ -735,6 +740,22 @@ final class OperatorPresenceService {
         registrationTask = nil
     }
 
+    func updateStanding(_ standing: ApprovalStanding.Standing, on prompt: OperatorPresencePrompt,
+                        words: ApprovalStanding.Words) {
+        guard current === prompt else { return }
+        let next = try? ApprovalStanding.verify(standing, words: words)
+        guard next != prompt.keyStanding else { return }
+        prompt.keyStanding = next
+        if next?.maySayYes == false, prompt.stage != .awaitingEnd, answerTask != nil {
+            // Invalidate the write before dismissing the check, even if the signer is about to return.
+            fence?.close()
+            fence = nil
+            answerTask?.cancel()
+            answerTask = nil
+            prompt.stage = .choosing
+        }
+    }
+
     private func checkRegistration() {
         guard let prompt = current, prompt.setup == .checking, !prompt.pastDeadline, registrationTask == nil else { return }
         registrationTask = Task { [weak self, weak prompt] in
@@ -764,6 +785,10 @@ final class OperatorPresenceService {
     func perform(_ action: Action, on prompt: OperatorPresencePrompt) {
         // Closing sends nothing and must work even when the session check is
         // exactly what failed. It cannot stand in for a verified Decline.
+        let owner = standingOwner(prompt.computer.id)
+        if case .close = action {} else {
+            guard prompt.keyStanding?.maySayYes != false, owner?.allowsPresenceAnswer() != false else { return }
+        }
         switch action {
         case .close: close(prompt); return
         case .approve: guard prompt.canSign, !prompt.isReview || prompt.reviewEndSeen else { return }
@@ -777,7 +802,7 @@ final class OperatorPresenceService {
         }
         let timing = self.timing
         let lifetime = prompt.lifetime
-        let fence = DispatchFence(isOpen: { lifetime.deadline.isOpen(at: timing.moment) },
+        let fence = DispatchFence(isOpen: { lifetime.deadline.isOpen(at: timing.moment) && owner?.allowsPresenceAnswer() != false },
                                   liveSession: prompt.computer.liveSession, session: prompt.session)
         self.fence = fence
         answerTask = Task { [weak self, weak prompt] in

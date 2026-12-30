@@ -58,7 +58,7 @@ struct ChatHistorySearchRenderTests {
         await empty.search("unmatched")
         var gaps: [ChatHistorySearch] = []
         for (name, session) in [("hits", "s-hits"), ("no-hits", "s-hits")] {
-            let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1-pretag/\(name).json")
+            let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1/\(name).json")
             let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
             let lost = MagicContextFakeClient()
             lost.script(.contextSearch, [.reply(try JSONSerialization.data(withJSONObject: #require(sample["response"])))])

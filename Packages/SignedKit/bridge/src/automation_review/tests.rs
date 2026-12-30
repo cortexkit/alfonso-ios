@@ -219,8 +219,9 @@ fn details() -> Value {
     let count = shown["count"].as_u64().unwrap();
     assert_eq!(ready["card"]["can_go_on"]["count"], count);
     let mut not_listed = |listed: u64| {
-        core.ask(json!({"not_listed": {"listed": listed, "count": count, "words": restore_words()}}))
-            ["not_listed"]
+        core.ask(
+            json!({"not_listed": {"listed": listed, "count": count, "words": restore_words()}}),
+        )["not_listed"]
             .take()
     };
     assert!(not_listed(count).is_null() && not_listed(count - 1).is_object());

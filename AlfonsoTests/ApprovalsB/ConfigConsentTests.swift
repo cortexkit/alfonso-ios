@@ -483,7 +483,7 @@ struct ConfigConsentKeyTests {
         #expect(environment.contains("ConfigConsentKeyRegistry.shared.followSessions(computerID: computerID, client: client)"))
         let registry = try String(contentsOf: root.appendingPathComponent("Alfonso/Elicitations/ConfigConsentKey.swift"), encoding: .utf8)
             .split(whereSeparator: \.isWhitespace).joined(separator: " ")
-        #expect(registry.contains("for await _ in client.sessionsEnded { guard !Task.isCancelled else { break } await self.clearEndedSession(computerID: computerID, client: client) }"))
+        #expect(registry.contains("for await _ in client.sessionsEnded { guard !Task.isCancelled else { break } await self.clearEndedSession(computerID: computerID, client: client) "))
         #expect(environment.contains("for computer in computerClients { await computer.client.disconnect(initiator: pairingChanged ? .pairing : .settings, cause: pairingChanged ? .pairingChanged : .settingsChanged) } // Every session just ended,"))
         #expect(environment.contains("ConfigConsentKeyRegistry.shared.forgetAll()"))
         let client = try String(contentsOf: root.appendingPathComponent("Alfonso/Fed/FedManagementClient.swift"), encoding: .utf8)

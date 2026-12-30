@@ -160,7 +160,7 @@ struct ChatHistorySearchTests {
     /// A stored part of the chat is damaged. The search goes on without it, and says so on every page.
     @Test(arguments: [("hits", 1, false), ("no-hits", 0, false), ("page-1", 50, true), ("page-2", 7, false)])
     func aSearchThatCanNotReachSomeMessagesSaysSo(name: String, hits: Int, hasMore: Bool) async throws {
-        let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1-pretag/\(name).json")
+        let url = TestFolders.fixtures.appendingPathComponent("mc-app-read-search-messages-lost-v1/\(name).json")
         let sample = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let params = try #require((sample["request"] as? [String: Any])?["params"] as? [String: Any])
         let chat = try #require((params["scope"] as? [String: Any])?["session"] as? [String: String])

@@ -98,7 +98,7 @@ extension ApprovalPageView {
     }
 
     /// It's no reason for a yes, so it stands after all that is signed.
-    func ownWordsBlocks(_ itself: Rules.SaysItself, _ words: ApprovalWords.Install, isOver: Bool) -> [Block] {
+    func ownWordsBlocks(_ itself: Rules.SaysItself, _ words: ApprovalWords.Install) -> [Block] {
         var blocks: [Block] = []
         let title = itself.title.map(draw), warnings = itself.warnings.map(draw), facts = itself.facts.map { (draw($0.label), draw($0.value)) }
         if title?.string.isEmpty == false || !warnings.isEmpty || !facts.isEmpty {
@@ -112,7 +112,7 @@ extension ApprovalPageView {
         if let comparison = itself.comparison, let said = words.comparison { blocks.append(comparisonBlock(comparison, said)) }
         if !itself.capabilities.isEmpty { blocks.append(factsBlock("capabilities", words.capabilities.map(plain), itself.capabilities)) }
         if let trial = itself.dryRun { blocks.append(trialBlock(trial, title: words.trial.map(plain))) }
-        if let source = itself.source { blocks.append(sourceBlock(source, title: words.source, isFolded: isOver)) }
+        if let source = itself.source { blocks.append(sourceBlock(source, title: words.source)) }
         guard !blocks.isEmpty, let heading = words.saysItself.map(plain) else { return blocks }
         return [headingBlock("says-itself", heading)] + blocks
     }

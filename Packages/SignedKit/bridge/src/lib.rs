@@ -60,8 +60,10 @@ use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
 mod answers;
 mod approval;
+mod approval_standing;
 mod automation_review;
 mod bytes;
+mod catalog;
 mod causes;
 mod comeback;
 mod device_rules;

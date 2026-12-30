@@ -12,7 +12,7 @@ struct MessageAgeTests {
         rig.studio.comes()
         let letter = SendingRig.letter("Hello")
         #expect(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
-        try #require(await rig.eventually { rig.studio.asked(enqueue).count == 1 && rig.clock.isWaitedFor })
+        try #require(await rig.eventually { rig.studio.asked(enqueue).count == 1 && rig.clock.isWaitedFor(within: 5_000) })
         #expect(rig.studio.asked(enqueue).first?["ageMs"] as? Int == 0)
 
         rig.clock.turn(by: 5_000)

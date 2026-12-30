@@ -4497,7 +4497,7 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 <a id="license-text-107"></a>
 
@@ -6023,7 +6023,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -6055,7 +6055,7 @@ SOFTWARE.
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -6063,7 +6063,15 @@ SOFTWARE.
 
 ### MIT
 
-- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -6654,7 +6662,7 @@ LICENSE\_CC0
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -7437,6 +7445,19 @@ Mara bleibt bei Claude Code
 --- on that computer
 Mara bleibt bei Claude Code
     Der Wechsel von Claude Code zu OpenCode wurde abgebrochen. OpenCode kann die älteren Nachrichten des Fonsos noch nicht lesen. Aktualisiere CortexKit und versuch es dann noch einmal.
+
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara bleibt bei Claude Code
+    Der Wechsel von Claude Code zu OpenCode wurde abgebrochen. Auf diesem Computer ist nicht genug Speicherplatz frei. Gib etwas Speicherplatz frei und versuch es dann noch einmal.
+
+--- on a phone, from Studio
+Mara bleibt bei Claude Code
+    Der Wechsel von Claude Code zu OpenCode wurde abgebrochen. Auf Studio ist nicht genug Speicherplatz frei. Gib etwas Speicherplatz frei und versuch es dann noch einmal.
+
+--- on a phone, from a computer without a name
+Mara bleibt bei Claude Code
+    Der Wechsel von Claude Code zu OpenCode wurde abgebrochen. Auf einem deiner Computer ist nicht genug Speicherplatz frei. Gib etwas Speicherplatz frei und versuch es dann noch einmal.
 
 === change-not-possible-memory-left-behind
 --- on that computer
@@ -8666,6 +8687,19 @@ Mara stays on Claude Code.
 Mara stays on Claude Code.
     The change from Claude Code to OpenCode was given up. OpenCode can’t read the Fonso’s older messages yet. Update CortexKit, then try again.
 
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara stays on Claude Code.
+    The change from Claude Code to OpenCode was given up. This computer doesn’t have enough free disk space. Free some, then try again.
+
+--- on a phone, from Studio
+Mara stays on Claude Code.
+    The change from Claude Code to OpenCode was given up. Studio doesn’t have enough free disk space. Free some, then try again.
+
+--- on a phone, from a computer without a name
+Mara stays on Claude Code.
+    The change from Claude Code to OpenCode was given up. One of your computers doesn’t have enough free disk space. Free some, then try again.
+
 === change-not-possible-memory-left-behind
 --- on that computer
 Mara stays on Claude Code.
@@ -9894,6 +9928,19 @@ Mara sigue en Claude Code
 Mara sigue en Claude Code
     Se abandonó el cambio de Claude Code a OpenCode. OpenCode aún no puede leer los mensajes antiguos del Fonso. Actualiza CortexKit y vuelve a intentarlo.
 
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara sigue en Claude Code
+    Se abandonó el cambio de Claude Code a OpenCode. Este equipo no tiene suficiente espacio libre en el disco. Libera espacio y vuelve a intentarlo.
+
+--- on a phone, from Studio
+Mara sigue en Claude Code
+    Se abandonó el cambio de Claude Code a OpenCode. Studio no tiene suficiente espacio libre en el disco. Libera espacio y vuelve a intentarlo.
+
+--- on a phone, from a computer without a name
+Mara sigue en Claude Code
+    Se abandonó el cambio de Claude Code a OpenCode. Uno de tus equipos no tiene suficiente espacio libre en el disco. Libera espacio y vuelve a intentarlo.
+
 === change-not-possible-memory-left-behind
 --- on that computer
 Mara sigue en Claude Code
@@ -10799,7 +10846,7 @@ Mara reste sur OpenCode 2
 === change-not-possible
 --- on that computer
 Mara reste sur OpenCode 2
-    OpenCode 2 reste en place, car le passage à Claude Code a été abandonné. La liste des anciens messages du Fonso ne correspond pas à celle de son dernier changement. Réessayer ne servira à rien avant une mise à jour.
+    Le changement de programme (OpenCode 2 → Claude Code) a été abandonné. La liste des anciens messages du Fonso ne correspond pas à celle de son dernier changement. Réessayer ne servira à rien avant une mise à jour.
 
 === message-not-delivered-offline
 --- on that computer
@@ -11050,87 +11097,100 @@ Impossible d’enregistrer certains fichiers propres à Mara sur le nouvel ordin
 === change-not-possible-unknown-chat
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. « Gestionnaire de contexte et de mémoire » ne connaît pas la discussion du Fonso, donc sa mémoire ne peut pas suivre.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. « Gestionnaire de contexte et de mémoire » ne connaît pas la discussion du Fonso, donc sa mémoire ne peut pas suivre.
 
 === change-not-possible-memory-moving
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La mémoire du Fonso est déjà en cours de transfert.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La mémoire du Fonso est déjà en cours de transfert.
 
 === change-not-possible-memory-moved
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La mémoire du Fonso a déjà été transférée ailleurs.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La mémoire du Fonso a déjà été transférée ailleurs.
 
 === change-not-possible-busy
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La discussion du Fonso était occupée par un autre travail. Réessayez plus tard.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La discussion du Fonso était occupée par un autre travail. Réessayez plus tard.
 
 === change-not-possible-needs-an-answer
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Le Fonso doit répondre une fois dans sa discussion avant que sa mémoire puisse suivre. Envoyez-lui un message, puis réessayez.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Le Fonso doit répondre une fois dans sa discussion avant que sa mémoire puisse suivre. Envoyez-lui un message, puis réessayez.
 
 === change-not-possible-memory-behind
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Les messages les plus récents du Fonso ne sont pas encore dans sa mémoire. Réessayez dans quelques minutes.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Les messages les plus récents du Fonso ne sont pas encore dans sa mémoire. Réessayez dans quelques minutes.
 
 === change-not-possible-summaries-off
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Les résumés sont désactivés pour la discussion du Fonso, donc sa mémoire ne peut pas suivre.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Les résumés sont désactivés pour la discussion du Fonso, donc sa mémoire ne peut pas suivre.
 
 === change-not-possible-other-change-open
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Un autre changement est déjà ouvert pour la discussion du Fonso.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Un autre changement est déjà ouvert pour la discussion du Fonso.
 
 === change-not-possible-no-cut
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Pour l’instant, l’historique du Fonso ne peut pas être divisé sans risque. Réessayez après sa prochaine réponse.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Pour l’instant, l’historique du Fonso ne peut pas être divisé sans risque. Réessayez après sa prochaine réponse.
 
 === change-not-possible-no-history
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La discussion du Fonso n’a pas encore d’historique, donc il n’y a rien à transférer.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La discussion du Fonso n’a pas encore d’historique, donc il n’y a rien à transférer.
 
 === change-not-possible-memory-not-ready
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La mémoire du Fonso n’était pas prête au bout de 15 minutes. Réessayez plus tard.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La mémoire du Fonso n’était pas prête au bout de 15 minutes. Réessayez plus tard.
 
 === change-not-possible-memory-refused
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. « Gestionnaire de contexte et de mémoire » a trouvé dans la mémoire du Fonso quelque chose qui ne peut pas encore suivre.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. « Gestionnaire de contexte et de mémoire » a trouvé dans la mémoire du Fonso quelque chose qui ne peut pas encore suivre.
 
 === change-not-possible-older-messages-differ
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. La liste des anciens messages du Fonso ne correspond pas à celle de son dernier changement. Réessayer ne servira à rien avant une mise à jour.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. La liste des anciens messages du Fonso ne correspond pas à celle de son dernier changement. Réessayer ne servira à rien avant une mise à jour.
 
 === change-not-possible-older-messages-not-saved
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Claude Code ne peut pas encore enregistrer les anciens messages du Fonso pour OpenCode.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Claude Code ne peut pas encore enregistrer les anciens messages du Fonso pour OpenCode.
 
 === change-not-possible-older-messages-not-read
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. OpenCode ne peut pas encore lire les anciens messages du Fonso. Mettez CortexKit à jour, puis réessayez.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. OpenCode ne peut pas encore lire les anciens messages du Fonso. Mettez CortexKit à jour, puis réessayez.
+
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara reste sur Claude Code
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Cet ordinateur n’a pas assez d’espace libre sur le disque. Libérez de l’espace, puis réessayez.
+
+--- on a phone, from Studio
+Mara reste sur Claude Code
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Studio n’a pas assez d’espace libre sur le disque. Libérez de l’espace, puis réessayez.
+
+--- on a phone, from a computer without a name
+Mara reste sur Claude Code
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. L’un de vos ordinateurs n’a pas assez d’espace libre sur le disque. Libérez de l’espace, puis réessayez.
 
 === change-not-possible-memory-left-behind
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. OpenCode n’a pas reçu la mémoire du Fonso. Réessayez. Si cela s’arrête encore à cet endroit, Claude Code a besoin d’une mise à jour.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. OpenCode n’a pas reçu la mémoire du Fonso. Réessayez. Si cela s’arrête encore à cet endroit, Claude Code a besoin d’une mise à jour.
 
 === change-not-possible-other
 --- on that computer
 Mara reste sur Claude Code
-    Claude Code reste en place, car le passage à OpenCode a été abandonné. Rien n’a été transféré. La page du Fonso en dit plus.
+    Le changement de programme (Claude Code → OpenCode) a été abandonné. Rien n’a été transféré. La page du Fonso en dit plus.
 
 === change-part-refused
 --- on that computer
@@ -12349,6 +12409,19 @@ Mara, Claude Code programında kalıyor
 --- on that computer
 Mara, Claude Code programında kalıyor
     Claude Code programından OpenCode programına geçişten vazgeçildi. OpenCode, eski mesajları henüz okuyamıyor. CortexKit yazılımını güncelleyip yeniden deneyin.
+
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara, Claude Code programında kalıyor
+    Claude Code programından OpenCode programına geçişten vazgeçildi. Bu bilgisayarda yeterli boş disk alanı yok. Biraz yer açıp yeniden deneyin.
+
+--- on a phone, from Studio
+Mara, Claude Code programında kalıyor
+    Claude Code programından OpenCode programına geçişten vazgeçildi. Studio bilgisayarında yeterli boş disk alanı yok. Biraz yer açıp yeniden deneyin.
+
+--- on a phone, from a computer without a name
+Mara, Claude Code programında kalıyor
+    Claude Code programından OpenCode programına geçişten vazgeçildi. Bilgisayarlarınızdan birinde yeterli boş disk alanı yok. Biraz yer açıp yeniden deneyin.
 
 === change-not-possible-memory-left-behind
 --- on that computer
@@ -13578,6 +13651,19 @@ Mara 继续使用 Claude Code
 Mara 继续使用 Claude Code
     已放弃从 Claude Code 更换到 OpenCode。OpenCode 还不能读取这个 Fonso 的旧消息。请更新 CortexKit，然后重试。
 
+=== change-not-possible-not-enough-space
+--- on that computer
+Mara 继续使用 Claude Code
+    已放弃从 Claude Code 更换到 OpenCode。这台电脑没有足够的可用磁盘空间。请腾出一些空间，然后重试。
+
+--- on a phone, from Studio
+Mara 继续使用 Claude Code
+    已放弃从 Claude Code 更换到 OpenCode。Studio 没有足够的可用磁盘空间。请腾出一些空间，然后重试。
+
+--- on a phone, from a computer without a name
+Mara 继续使用 Claude Code
+    已放弃从 Claude Code 更换到 OpenCode。你的一台电脑没有足够的可用磁盘空间。请腾出一些空间，然后重试。
+
 === change-not-possible-memory-left-behind
 --- on that computer
 Mara 继续使用 Claude Code
@@ -14030,7 +14116,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14038,7 +14124,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14046,7 +14132,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14054,7 +14140,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14321,7 +14407,7 @@ LICENSE.txt
 
 ### MIT
 
-- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14405,7 +14491,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### MIT
 
-- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14748,7 +14834,7 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 LICENSE-MPL-2.0
 
@@ -14756,7 +14842,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [model-change](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [model-change](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14764,7 +14850,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14772,7 +14858,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [package-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14780,7 +14866,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14788,7 +14874,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14796,7 +14882,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14804,7 +14890,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14812,7 +14898,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14820,7 +14906,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14828,7 +14914,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14836,7 +14922,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14844,7 +14930,39 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.42.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.42.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.42.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.42.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14884,7 +15002,7 @@ SOFTWARE.
 
 ### MIT
 
-- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14892,7 +15010,7 @@ SOFTWARE.
 
 ### MIT
 
-- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -14900,7 +15018,7 @@ SOFTWARE.
 
 ### MIT
 
-- [review-news](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [review-news](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15248,7 +15366,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15256,7 +15374,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15264,7 +15382,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15290,7 +15408,7 @@ option.
 
 ### MIT
 
-- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15298,7 +15416,7 @@ option.
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 
@@ -15306,7 +15424,7 @@ option.
 
 ### MIT
 
-- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.40.0
+- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.42.0
 
 ../../LICENSE
 

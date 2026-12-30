@@ -21,6 +21,7 @@ final class ComputerScreen: MenuScrollPage {
         let showsProofCommand: Bool
         let comingBack: ComputerReturn?
         let devices: DeviceRules.Section?
+        let askAgain: ApprovalStanding.AskAgain?
         let devicePending: ComputerDevicesVisit.Row?
         let deviceOutcome: ComputerDevicesVisit.Banner?
         let deviceQuestion: ComputerDevicesVisit.Confirmation?
@@ -59,6 +60,8 @@ final class ComputerScreen: MenuScrollPage {
     private let canRemoveFromAccount: () -> Bool
     private let openRemoval: OpenComputerRemoval?
     private let devices: ComputerDevicesVisit?
+    private let standings: ApprovalStandings?
+    private let standingPage = UUID()
     private let removalMessage: (String) -> Void
     private var removingFromPhone = false
     private var leftPage = false
@@ -99,6 +102,7 @@ final class ComputerScreen: MenuScrollPage {
                   openPlace: openPlace, showsAlerts: pages.phone,
                   canRemoveFromAccount: { RemoveComputerOffer.allowed(in: environment) }, openRemoval: openRemoval,
                   devices: environment.devicesVisit(for: computerKey, name: name ?? HiringWords.unnamedComputer),
+                  standings: ConfigConsentKeyRegistry.shared.approvalStandings,
                   removalMessage: { environment.toasts.show($0) })
     }
 
@@ -118,7 +122,8 @@ final class ComputerScreen: MenuScrollPage {
          hasNewIdentity: (() -> Bool)? = nil,
          copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }, showsAlerts: Bool = true,
          canRemoveFromAccount: @escaping () -> Bool = { false }, openRemoval: OpenComputerRemoval? = nil,
-         devices: ComputerDevicesVisit? = nil, removalMessage: @escaping (String) -> Void = { _ in }) {
+         devices: ComputerDevicesVisit? = nil, standings: ApprovalStandings? = nil,
+         removalMessage: @escaping (String) -> Void = { _ in }) {
         self.computerKey = computerKey
         self.model = model
         self.attention = attention
@@ -144,6 +149,7 @@ final class ComputerScreen: MenuScrollPage {
         self.canRemoveFromAccount = canRemoveFromAccount
         self.openRemoval = openRemoval
         self.devices = devices
+        self.standings = standings
         self.removalMessage = removalMessage
         super.init(clock: clock, cadence: .periodic(60))
         self.close = close
@@ -167,6 +173,7 @@ final class ComputerScreen: MenuScrollPage {
         proof?.appear(self)
         comingBack?.appear(self)
         devices?.appear(self)
+        standings?.front(standingPage, computer: computerKey, page: .computer)
         loadFingerprintIfNeeded()
     }
 
@@ -187,6 +194,7 @@ final class ComputerScreen: MenuScrollPage {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        standings?.front(standingPage)
         if presentedViewController == nil || isMovingFromParent {
             leftPage = true
             devices?.disappear(self)
@@ -212,6 +220,7 @@ final class ComputerScreen: MenuScrollPage {
             operationsSummary: PhoneOperationsCopy.summary(operations?.answer),
             proofState: proof?.answer?.state, phoneFingerprint: phoneFingerprint,
             showsProofCommand: showsProofCommand, comingBack: comingBack?.page, devices: devices?.section,
+            askAgain: standings?.owners[computerKey]?.askAgain,
             devicePending: devices?.pendingRow, deviceOutcome: devices?.outcome, deviceQuestion: devices?.confirmation,
             isRemoving: removingFromPhone)
     }
@@ -273,6 +282,12 @@ final class ComputerScreen: MenuScrollPage {
         let statusCard = card(status)
         let statusBlock = status.count == 1 ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
+        if let asks = copy.askAgain, let words = try? ApprovalStanding.onItsPage(asks, words: .onThisDevice(computer: copy.name ?? "")) {
+            result.append(Self.approvalStandingCard(asks, words: words, width: width, category: category) { [weak self] in
+                guard let self, !leftPage else { return }
+                standings?.owners[computerKey]?.pressAskAgain()
+            })
+        }
         if let page = copy.comingBack {
             let layout = ComputerReturnLayout(width: width, category: category)
             if let run = page.run { result.append(layout.card(run) { [weak self] in self?.openParts() }) }
@@ -319,6 +334,29 @@ final class ComputerScreen: MenuScrollPage {
             }
         }
         return result
+    }
+
+    static func approvalStandingCard(_ asks: ApprovalStanding.AskAgain, words: ApprovalStanding.AskAgainWords,
+                                    width: CGFloat, category: UIContentSizeCategory, press: @escaping () -> Void) -> MenuBox {
+        let inside = max(1, width - 32)
+        let headline = PaperText.font(.subheadline, category: category, weight: .semibold, design: .rounded)
+        let detail = PaperText.font(.footnote, category: category)
+        let sentence = CauseText(now: .now)
+        func text(_ line: SharedSentence) -> MenuBox {
+            .text(sentence.string(line), detail, PaperPalette.inkSoft, width: inside, bodyLeading: true).speaking(line.language)
+        }
+        let heading = MenuBox.text(sentence.string(words.note.title), headline, PaperPalette.ink, width: inside, header: true)
+            .speaking(words.note.title.language)
+        var rows = [heading]
+        if let line = words.note.line { rows.append(text(line)) }
+        let button = sentence.string(words.askAgain)
+        let label = MenuBox.text(button, headline, PaperPalette.paper, width: inside - 28, alignment: .center)
+            .inset(x: 14, top: 10, bottom: 10)
+        rows.append(label.card(.init(radius: label.size.height / 2, fill: PaperPalette.ink, border: .init(width: 0, color: .clear)))
+            .action(button, enabled: asks.canPress, perform: press)
+            .waiting(asks.isUnderWay).speaking(words.askAgain.language))
+        if let failure = words.failed { rows.append(text(failure)) }
+        return MenuBox.column(rows, gap: 12).inset(x: 16, top: 16, bottom: 16, width: width).card(.warm(radius: 18))
     }
 
     private func pressDevice(_ key: UInt64, row: ComputerDevicesVisit.Row, rename: DeviceRules.Rename?) {

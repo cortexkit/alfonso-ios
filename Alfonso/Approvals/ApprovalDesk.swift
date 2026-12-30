@@ -70,6 +70,8 @@ final class ApprovalDesk {
     /// Brings signed answers and signed records on their way. There's only this one, because it goes on with what the disk has.
     @ObservationIgnored let answers: VaultAnswers?
     @ObservationIgnored private let running = Running()
+    @ObservationIgnored private let standings: ApprovalStandings?
+    @ObservationIgnored private let standingPage = UUID()
 
     /// Ends the tasks with the desk.
     private final class Running {
@@ -95,13 +97,15 @@ final class ApprovalDesk {
         let answers = VaultAnswers(hands: AppVaultAnswerHands(calls: calls, keys: keys, moment: now), store: kept, computers: Set(byID.keys))
         self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers, recoveryKeys: recoveryKeys,
                                                                canCheckOwner: canCheckOwner, now: now), field: field,
-                  answers: answers, names: names, now: now, fingerprint: fingerprint)
+                  answers: answers, names: names, now: now, fingerprint: fingerprint, standings: registry.approvalStandings)
     }
 
     init(computers: [Computer], hands: any ApprovalHands, field: ApprovalField = ApprovalField(), answers: VaultAnswers? = nil, names: @escaping () -> Names,
-         now: @escaping @Sendable () -> Rules.Now = { AppApprovalHands.moment() }, fingerprint: @escaping @Sendable () async -> String?) {
+         now: @escaping @Sendable () -> Rules.Now = { AppApprovalHands.moment() }, fingerprint: @escaping @Sendable () async -> String?,
+         standings: ApprovalStandings? = nil) {
         (self.computers, self.names, self.fingerprint, self.field) = (computers, names, fingerprint, field)
         (self.now, self.answers) = (now, answers)
+        self.standings = standings
         driver = ApprovalDriver(hands: hands)
         running.tasks = [
             Task { [driver] in await driver.run() },
@@ -121,6 +125,20 @@ final class ApprovalDesk {
                 Task { await answers.run() },
                 Task { [driver] in for await news in answers.news { driver.tell(.vault(news)) } },
             ]
+        }
+        if let standings {
+            let ids = Set(computers.map(\.id))
+            running.tasks.append(Task { [driver] in
+                var previous: [String: ApprovalStanding.Standing] = [:]
+                for await current in Observations({
+                    Dictionary(uniqueKeysWithValues: ids.map { ($0, standings.owners[$0]?.standing ?? .notKnown) })
+                }) {
+                    for (computer, standing) in current where (previous[computer] ?? .notKnown) != standing {
+                        driver.tell(.standing(computer: computer, standing: standing))
+                    }
+                    previous = current
+                }
+            })
         }
         // The check of the person makes the app inactive for a moment, which doesn't count as leaving it. Both are told while the notification
         // is posted: a task for each could run after the app was asleep, and then in the wrong order.
@@ -147,6 +165,7 @@ final class ApprovalDesk {
         guard let computer = computers.first(where: { $0.id == request.computer }) else { return }
         field.entry = entry
         settled.remove(request)
+        standings?.front(standingPage)
         (open, asked, showing) = (request, request, ApprovalDriver.Showing())
         sayNames()
         sayProof(of: computer)
@@ -168,6 +187,7 @@ final class ApprovalDesk {
         entry.wipe()
         guard field.entry === entry else { return }
         field.entry = nil
+        standings?.front(standingPage)
         (open, asked, showing) = (nil, nil, ApprovalDriver.Showing())
         driver.tell(.close)
     }
@@ -190,6 +210,9 @@ final class ApprovalDesk {
         guard let open, let asked, showing.opened == .init(computer: asked.computer, id: asked.id) else { return }
         let before = self.showing.page
         self.showing = showing
+        if let computer = showing.needsStanding, let card = showing.page?.id {
+            standings?.front(standingPage, computer: computer, page: .settings(card: card))
+        } else { standings?.front(standingPage) }
         guard let page = showing.page else { return }
         if let before, before.id == page.id, let pattern = Self.feedback(from: before.state, to: page.state) { Haptics.play(pattern) }
         let request = Request(computer: open.computer, id: page.id)

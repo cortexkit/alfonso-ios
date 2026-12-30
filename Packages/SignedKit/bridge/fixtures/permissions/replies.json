@@ -1956,7 +1956,16 @@
                 }
               ]
             },
-            "text": null,
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "If it has an older permission for this, that permission counts there again without a question."
+                  }
+                }
+              ]
+            },
             "reasons": []
           }
         ],

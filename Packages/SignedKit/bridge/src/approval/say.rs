@@ -69,7 +69,9 @@ impl Say for str {
 structs! {
     CardText { text, at }
     Page { id, version, choices, state, place, who, filed_by, what, end, continue_until, silence,
-           sections, ticks_allow, text, programs, has_lookalikes, options, only_decline, signed, line }
+           sections, ticks_allow, text, programs, has_lookalikes, folder_choice, options, only_decline, signed, line, key_note }
+    FolderChoice { chosen, offered }
+    ChosenFolder { id, folder }
     Settled { how, by, at, lasting, outcome, replaced_by }
     Fonso { id, name, needs_id }
     Choosing { section, chosen, rows, fits }
@@ -88,7 +90,7 @@ structs! {
     Target { kind, label, id }
     Command { text, folder, shell, marked, level, keeps_running, reason, note }
     CommandParts { lines, folder, shell }
-    Tool { command, paths, covers }
+    Tool { command, paths, covers, operation, home, suggested_is, has_lasting_yes }
     Fact { label, value }
     Labeled { label, text }
     Comparison { against, note, rows }
@@ -137,7 +139,7 @@ impl Say for Section {
 words! {
     NoDoes { PutsBack => "puts_back", LeavesTheFile => "leaves_the_file", NotSaid => "not_said", NotKnown => "not_known", }
     AtVault { Asking => "asking", Unsure => "unsure", Telling => "telling", NotHeard => "not_heard", MayBeAllowed => "may_be_allowed", }
-    Without { OnlyInforms => "only_informs", Elsewhere => "elsewhere", }
+    Without { OnlyInforms => "only_informs", Elsewhere => "elsewhere", KeyNotListed => "key_not_listed", }
     Gone { NotThere => "not_there", FonsoDecides => "fonso_decides", }
     Mark { Off => "off", Partly => "partly", On => "on", Through => "through", }
     By { ThisPhone => "this_phone", AnotherDevice => "another_device", Somebody => "somebody", Fonso => "fonso", Nobody => "nobody", }

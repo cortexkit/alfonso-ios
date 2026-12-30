@@ -138,8 +138,9 @@ extension UserCommandWireTests {
     /// The next version of Magic Context leaves out facts that are 0 and has a new one. The card draws what comes, without a gap.
     @MainActor @Test func everyFlushPreviewOfTheNextVersionStandsOnTheCardAsItCame() throws {
         let command = try #require(UserCommandList.decode(PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)).first)
-        let folder = TestFolders.fixtures.appendingPathComponent("mc-user-commands-samples-v12-pretag")
-        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "json" }
+        let folder = TestFolders.fixtures.appendingPathComponent("mc-user-commands-samples-v12")
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
+            .filter { $0.lastPathComponent.hasPrefix("flush-preview-") }
         let previews = try files.map { (name: $0.lastPathComponent, preview: try UserCommandPreview.decode(Data(contentsOf: $0))) }
         #expect(previews.count == 13 && previews.count { $0.preview.available } == 8)
         #expect(previews.contains { $0.preview.facts.map(CommandFactLine.init).contains { $0.label == "Summaries replace" && $0.text == "about 200 tokens" } })

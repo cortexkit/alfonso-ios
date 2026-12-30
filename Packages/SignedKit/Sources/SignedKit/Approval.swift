@@ -157,6 +157,7 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         /// When `signsFor` is non-nil and this is false, send `Signing` even if `signsFor` has not changed.
         public let knowsWhoSigns: Bool
         public let couldTakeATap: Bool
+        public let needsStanding: String?
         public let unknown: [String]
     }
 
@@ -248,6 +249,8 @@ extension ApprovalMachine {
         case `switch`(version: UInt64, thing: String, on: Bool)
         case length(version: UInt64, length: String)
         case worktrees(version: UInt64, on: Bool)
+        /// The person picks a folder of the group. Nothing is answered by it.
+        case chooseFolder(version: UInt64, option: String)
         case listed(Listed)
         case came(Came)
         case read(number: UInt64, end: Reading)
@@ -259,6 +262,7 @@ extension ApprovalMachine {
         case connectionEnded
         case names(Names)
         case appProof(computer: String, proof: AppProof)
+        case standing(computer: String, standing: ApprovalStanding.Standing)
         case signing(Signing)
         case signed(id: UInt64, end: SignEnd, at: Int64)
         case introduced(id: UInt64, end: Introduced)
@@ -289,6 +293,8 @@ extension ApprovalMachine {
                 try ApprovalFields(("version", version), ("length", length)).tagged("length", to: encoder)
             case .worktrees(let version, let on):
                 try ApprovalFields(("version", version), ("on", on)).tagged("worktrees", to: encoder)
+            case .chooseFolder(let version, let option):
+                try ApprovalFields(("version", version), ("option", option)).tagged("choose_folder", to: encoder)
             case .listed(let value): try ApprovalFields.tagged("listed", value, to: encoder)
             case .came(let value): try ApprovalFields.tagged("came", value, to: encoder)
             case .read(let number, let end):
@@ -303,6 +309,8 @@ extension ApprovalMachine {
             case .names(let value): try ApprovalFields.tagged("names", value, to: encoder)
             case .appProof(let computer, let proof):
                 try ApprovalFields(("computer", computer), ("proof", proof)).tagged("app_proof", to: encoder)
+            case .standing(let computer, let standing):
+                try ApprovalFields(("computer", computer), ("standing", standing)).tagged("standing", to: encoder)
             case .signing(let value): try ApprovalFields.tagged("signing", value, to: encoder)
             case .signed(let id, let end, let at): try ApprovalFields(("id", id), ("end", end), ("at", at)).tagged("signed", to: encoder)
             case .introduced(let id, let end): try ApprovalFields(("id", id), ("end", end)).tagged("introduced", to: encoder)
@@ -698,6 +706,7 @@ extension ApprovalMachine {
         public let onlyDecline: OnlyDecline?
         public let signed: Signed?
         public let line: Line?
+        public let keyNote: ApprovalStanding.Note?
     }
 
     public enum State: Decodable, ApprovalPayload {
@@ -727,6 +736,7 @@ extension ApprovalMachine {
     public enum Without: String, Decodable, ApprovalPayload {
         case onlyInforms = "only_informs"
         case elsewhere
+        case keyNotListed = "key_not_listed"
     }
 
     public enum Gone: String, Decodable, ApprovalPayload {

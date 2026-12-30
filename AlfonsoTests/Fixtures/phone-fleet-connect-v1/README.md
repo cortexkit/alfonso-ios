@@ -1,6 +1,6 @@
 # Phone samples: a connection item on a fleet vault, v1
 
-`cases.json` records the phone (CKIOS) answering a connection item of a grants-form install
+`cases.json` records the phone answering a connection item of a grants-form install
 card on a vault whose secret permissions are in `fleet` mode, and, for contrast, on a vault
 that has not switched. Every reply comes from the daemon's real handlers:
 `secret.request_flow_approval` as Automations calls it, and `secret.approve` and
@@ -56,13 +56,4 @@ from a fixed counter, the clock is fixed at `at_ms`, the vault's master key and 
 phone's two keys come from fixed seeds, and P-256 signatures are deterministic (RFC 6979), so
 every recording gives the same bytes.
 
-## Regenerating
-
-From the repository root, regenerate `cases.json` and `SHA256SUMS` with:
-
-```sh
-CK_EMIT_SECRET_VECTORS=1 cargo test --locked -p credentials-module --bin ck-claustrum phone_fleet_connect_samples_are_pinned
-```
-
-Without the environment variable, the same test records the cases again, checks each reply,
-and compares both files byte for byte.
+Superseded by [connect-flow-v2](../connect-flow-v2/README.md) for fleet vaults; the home case is unchanged.

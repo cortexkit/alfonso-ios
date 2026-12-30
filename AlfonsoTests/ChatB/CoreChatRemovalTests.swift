@@ -135,7 +135,7 @@ extension CoreChatRemovalTests {
         let place = SendingRig.Rules.Place.at(chat: .init(computer: "studio", harness: "opencode2", session: "ses_1"))
         rig.fonsos["mila"] = place
         rig.driver.tell(.fonso(id: "mila", place: place))
-        try #require(await rig.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 && rig.clock.isWaitedFor })
+        try #require(await rig.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 && rig.clock.isWaitedFor(within: 5_000) })
         rig.clock.turn(by: 5_000)
         try #require(await rig.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 2 })
         #expect(rig.studio.asked(InstantSendTests.enqueue).compactMap { $0["clientMessageId"] as? String } == [letter.id, letter.id])

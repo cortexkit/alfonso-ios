@@ -24,6 +24,8 @@ SHARED = "Shared"
 LOWEST = ROOT / "Alfonso" / "Base"
 # The folders of the app and of its two extensions.
 TARGETS = ("Alfonso", "AlfonsoShare", "AlfonsoNotificationService")
+# The languages that iOS offers for the app. A new one comes when all of its sentences are there.
+APP_LANGUAGES = {"en", "tr"}
 # The catalogs of the texts in an Info.plist, which iOS reads by itself.
 INFO_PLISTS = {"Alfonso": "Alfonso/Resources/InfoPlist.xcstrings", "AlfonsoShare": "AlfonsoShare/InfoPlist.xcstrings"}
 PRODUCTS = {"Alfonso", "CortexKit", "Fonso", "GitHub", "iPhone", "iPad"}
@@ -380,6 +382,12 @@ def translator_comment_error(key, comment):
     return None
 
 
+def unfinished_languages(catalog):
+    """A single translated sentence is enough for iOS to offer the whole app in that language."""
+    found = {language for item in load(catalog)["strings"].values() for language in item["localizations"]} - APP_LANGUAGES
+    return [f"{catalog.relative_to(ROOT)}: the app isn't offered in {language}, but a sentence has it" for language in sorted(found)]
+
+
 def catalog_entries(catalog):
     data = load(catalog)
     if data["sourceLanguage"] != "en":
@@ -691,6 +699,7 @@ def check(catalogs, base, rules_path, unchecked=None):
     codes = {}  # Each file without its comments and texts, which most catalogs need.
     for catalog in catalogs:
         entries = catalog_entries(catalog)
+        errors += unfinished_languages(catalog)
         generated = catalog.with_name(f"{catalog.stem}+Sisters.swift")
         expected = sister_source(catalog, entries)
         symbols = {swift_name(key): key for key in entries}

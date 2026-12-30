@@ -18,7 +18,7 @@ extension ApprovalPageView {
         case nil: []
         }
         blocks += lengthBlocks(signed, said, page)
-        if let itself = signed.saysItself, let words = said.install { blocks += ownWordsBlocks(itself, words, isOver: page.state.isSettled) }
+        if let itself = signed.saysItself, let words = said.install { blocks += ownWordsBlocks(itself, words) }
         return blocks
     }
 

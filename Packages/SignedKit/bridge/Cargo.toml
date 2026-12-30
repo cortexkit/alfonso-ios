@@ -10,6 +10,7 @@ publish.workspace = true
 crate-type = ["staticlib", "rlib"]
 
 [dependencies]
+approval-standing = { workspace = true }
 approval-words = { workspace = true }
 automation-review = { workspace = true }
 base64 = "0.22"
@@ -24,10 +25,13 @@ link-words = { workspace = true }
 speech-hints = { workspace = true }
 model-change = { workspace = true }
 outbox-words = { workspace = true }
+package-words = { workspace = true }
 permission-words = { workspace = true }
 phone-approval = { workspace = true }
+phone-catalog = { workspace = true }
 phone-folders = { workspace = true }
 phone-history = { workspace = true }
+phone-install = { workspace = true }
 phone-merge = { workspace = true }
 phone-permissions = { workspace = true }
 phone-restore = { workspace = true }

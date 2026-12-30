@@ -118,6 +118,7 @@ impl Live {
             "signs_for": self.machine.signs_for().say(),
             "knows_who_signs": self.machine.knows_who_signs(),
             "could_take_a_tap": self.machine.could_take_a_tap(),
+            "needs_standing": self.machine.needs_standing(),
             "unknown": self.machine.unknown(),
         }))
     }
@@ -178,6 +179,11 @@ fn success(value: Value) -> Reply {
     Reply::new(json!({"ok": value}).to_string())
 }
 
+/// The optional parts of a request that the iPhone draws. The machine and the declared features have to agree about them.
+pub(crate) const DRAWS: phone_approval::Draws = phone_approval::Draws {
+    folder_choice: true,
+};
+
 /// Makes one machine from the times and the complete log of recovery keys that this phone has said yes to and whose end isn't known.
 /// It returns NULL if either can't be read, or if two entries of the log contradict each other. Then nothing may be answered.
 ///
@@ -189,7 +195,7 @@ pub unsafe extern "C" fn rules_approval_new(start: *const u8, len: usize) -> *mu
     let start = unsafe { input(start, len) };
     let begin = || {
         let (now, attempts) = read::start(start)?;
-        Approval::with_transfer_attempts(now, Ok(attempts))
+        Approval::with_transfer_attempts_and_draws(now, Ok(attempts), DRAWS)
             .map_err(|_| Refusal::BadRequest("transfers"))
     };
     match private_turn(begin) {
@@ -295,7 +301,7 @@ pub unsafe extern "C" fn rules_approval_may_leave(
 /// `reply` points to writable memory for a [`Reply`].
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn rules_approval_client_features(reply: *mut Reply) {
-    let says = private_turn(|| success(phone_approval::CLIENT_FEATURES.as_slice().say()))
+    let says = private_turn(|| success(phone_approval::client_features(DRAWS).say()))
         .unwrap_or_else(|_| Refusal::Panicked.reply());
     // SAFETY: the caller promises the output pointer.
     unsafe { reply.write(says) };

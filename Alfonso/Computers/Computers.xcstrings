@@ -364,30 +364,6 @@
             "state": "translated",
             "value": "%(device)@ ile %(computer)@ arasındaki eşleştirmeyi kaldır"
           }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(device)@ von %(computer)@ trennen"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desvincular %(device)@ de %(computer)@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dissocier %(device)@ de %(computer)@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "取消配对 %(device)@ 和 %(computer)@"
-          }
         }
       }
     },
