@@ -6,6 +6,7 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
     private struct Layout: Equatable {
         let width: CGFloat
         let category: UIContentSizeCategory
+        let isLastApprover: Bool
     }
 
     private let losses: AccountLosses
@@ -15,6 +16,11 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
     private let scroll = UIScrollView()
     private let topFade = PaperScrollFade(edge: .top, color: PaperPalette.paper)
     private let bottomFade = PaperScrollFade(edge: .bottom, color: PaperPalette.paper)
+    /// Asks the account. Until it has answered, or for five seconds at most, the button that removes waits.
+    private let askLastApprover: (() async -> Bool)?
+    private let spinner = UIActivityIndicatorView(style: .medium)
+    private(set) var isAsking: Bool
+    private var isLastApprover = false
     private var finishing = false
     private var current: Layout?
     private var headingSize = CGSize.zero
@@ -29,8 +35,10 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
         self?.finish(self?.keep)
     }
 
-    init(losses: AccountLosses = AccountLosses(), confirm: @escaping () -> Void, keep: @escaping () -> Void = {}) {
+    init(losses: AccountLosses = AccountLosses(), isLastApprover: (() async -> Bool)? = nil, confirm: @escaping () -> Void, keep: @escaping () -> Void = {}) {
         self.losses = losses
+        askLastApprover = isLastApprover
+        isAsking = isLastApprover != nil
         self.confirm = confirm
         self.keep = keep
         super.init(nibName: nil, bundle: nil)
@@ -54,7 +62,37 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
         view.addSubview(bottomFade)
         view.addSubview(confirmButton)
         view.addSubview(keepButton)
+        confirmButton.addSubview(spinner)
+        spinner.isUserInteractionEnabled = false
+        spinner.isAccessibilityElement = false
+        spinner.color = PaperPalette.brick
+        confirmButton.setTitleColor(.clear, for: .disabled)
+        ask()
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (sheet: Self, _) in sheet.view.setNeedsLayout() }
+    }
+
+    private func ask() {
+        confirmButton.isEnabled = !isAsking
+        guard let askLastApprover else { return }
+        spinner.startAnimating()
+        let answer = Task { await askLastApprover() }
+        Task { [weak self] in
+            let last = await answer.value
+            guard let self else { return }
+            isLastApprover = last
+            stopAsking()
+        }
+        Task { [weak self] in
+            try? await Task.sleep(for: .seconds(5))
+            self?.stopAsking()
+        }
+    }
+
+    private func stopAsking() {
+        isAsking = false
+        confirmButton.isEnabled = true
+        spinner.stopAnimating()
+        view.setNeedsLayout()
     }
 
     override func viewDidLayoutSubviews() {
@@ -63,13 +101,14 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
         let w = max(1, safe.width - 40)
         let x = safe.minX + 20
         let top = safe.minY + 28
-        let layout = Layout(width: w, category: traitCollection.preferredContentSizeCategory)
+        let layout = Layout(width: w, category: traitCollection.preferredContentSizeCategory, isLastApprover: isLastApprover)
         if layout != current {
             current = layout
             draw(layout)
         }
         keepButton.frame = CGRect(x: x, y: safe.maxY - 16 - buttonHeight, width: w, height: buttonHeight)
         confirmButton.frame = keepButton.frame.offsetBy(dx: 0, dy: -buttonHeight - 10)
+        spinner.center = CGPoint(x: confirmButton.bounds.midX, y: confirmButton.bounds.midY)
         heading.frame = CGRect(origin: CGPoint(x: x, y: top), size: headingSize)
         let listTop = headingSize.height > 0 ? heading.frame.maxY + 16 : top
         scroll.setFrameKeepingBounce(CGRect(x: x, y: listTop, width: w, height: max(0, confirmButton.frame.minY - 16 - listTop)))
@@ -143,6 +182,9 @@ final class RemoveThisPhoneSheet: UIViewController, UIScrollViewDelegate {
         }
         if let line = RemovedPhonePresentation.onTheWayLine(losses) {
             boxes.append(MenuBox.text(line, meta, PaperPalette.inkSoft, width: width))
+        }
+        if isLastApprover {
+            boxes.append(MenuBox.text(DeviceApprovalRemovePhonePresentation.lastApprover, action, PaperPalette.warning, width: width))
         }
         return boxes
     }

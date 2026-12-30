@@ -77,135 +77,65 @@ struct ReasonOnChatTests {
     }
 }
 
-/// The card beside a message that was refused or waits.
+@MainActor
 struct ReasonOnMessageTests {
-    private let now = Date(timeIntervalSince1970: 1_800_000_000)
-    private let runner = #""runnerCode":"account_limit_exhausted","class":"transient""#
-
-    private func problem(_ code: String, _ detail: FedJSONValue, triesEnd: Date? = nil) -> SendProblem {
-        SendProblem.forError(FedFailure.moduleError(code: code, message: "the computer's own words", detail: detail), phoneIsOnline: true,
-                             at: now, computerName: "studio", triesEnd: triesEnd)
+    @Test func aWaitingCardRendersTheSharedRetryDeadline() async throws {
+        let rig = SendingRig()
+        rig.driver.hands.around = { _ in .init(languages: ["en"]) }
+        rig.studio.answers("session.enqueue_user_message", .refused("runner_refused", detail: #"{"runnerCode":"busy","class":"transient"}"#))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Is it ready?")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try await rig.showsWaits(after: "session.enqueue_user_message")
+        try #require(await rig.eventually {
+            if case .waiting(what: .refusal, _, _)? = rig.driver.message(letter.id)?.state { true } else { false }
+        })
+        let message = try #require(rig.driver.message(letter.id))
+        let sentence = try #require(message.says.text)
+        let time = try #require(sentence.pieces.first { if case .time = $0 { true } else { false } })
+        let now = Date(timeIntervalSince1970: Double(TurnedClock.begin) / 1_000 + 7)
+        let words = CauseText(now: now)
+        let displayedTime = words.string(.init(language: sentence.language, pieces: [time]))
+        let trouble = try #require(message.trouble(words: words))
+        let card = SendProblemCard(trouble: trouble, actions: [])
+        card.frame.size = card.sizeThatFits(.zero)
+        card.layoutIfNeeded()
+        #expect(!displayedTime.isEmpty)
+        #expect(UIKitComparison.visibleTexts(in: card).contains { $0.contains(displayedTime) })
     }
 
-    private func without(_ detail: FedJSONValue) throws -> FedJSONValue {
-        guard case let .object(members) = detail else { throw URLError(.cannotParseResponse) }
-        return .object(FedJSONObject(members.dictionary.filter { $0.key != "causes" }))
+    private func sent(_ rig: SendingRig, refusedWith code: String, _ detail: FedJSONValue) async throws -> String {
+        let json = String(decoding: try JSONEncoder().encode(detail), as: UTF8.self)
+        rig.driver.hands.around = { _ in .init(languages: ["en"]) }
+        rig.studio.answers("session.enqueue_user_message", .refused(code, detail: json))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Is it ready?")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        return letter.id
     }
 
-    /// The title, the kind, what the outbox does and the app's own words don't depend on the reason.
-    @Test(arguments: [("runner_refused", #""runnerCode":"other","class":"permanent""#), ("runner_refused", #""runnerCode":"busy","class":"transient""#),
-                      ("runner_refused", #""runnerCode":"account_limit_exhausted","class":"transient","retryAfterMs":60000"#),
-                      ("runner_refused", #""runnerCode":"run_paused","class":"transient","cause":"auth_required""#),
-                      ("invalid_request", ""), ("fed_target_unavailable", ""), ("a_later_code", "")])
-    func aReasonChangesNothingButItsSentence(_ code: String, _ members: String) throws {
-        let detail = try ReasonSamples.detail(members, causes: ReasonSamples.stopping), end = now.addingTimeInterval(600)
-        let with = problem(code, detail, triesEnd: end), today = try problem(code, without(detail), triesEnd: end)
-        #expect(with.told != nil && today.told == nil)
-        var bare = with
-        bare.told = nil
-        #expect(bare == today)
-        #expect(today.worded(on: "studio") == today)
-        let shown = with.worded(on: "studio", now: now)
-        #expect(shown.kind == today.kind && shown.title == today.title && shown.detail == today.detail)
-        #expect(shown.explanation.hasPrefix("Chat Views is stopping.") && shown.explanation != today.explanation)
-        let error = FedFailure.moduleError(code: code, message: "", detail: detail)
-        let plain = try FedFailure.moduleError(code: code, message: "", detail: without(detail))
-        var refusal = error.transientRunnerRefusal(on: .occipital)
-        refusal?.told = nil
-        #expect(refusal == plain.transientRunnerRefusal(on: .occipital))
+    /// A key that only the person can save has to stand on the card, before what the app promises.
+    @Test func aWaitingMessageSaysTheComputersOwnReason() async throws {
+        let rig = SendingRig()
+        let detail = try ReasonSamples.detail(#""runnerCode":"account_limit_exhausted","class":"transient""#, causes: ReasonSamples.keyRefused)
+        let id = try await sent(rig, refusedWith: "runner_refused", detail)
+        try await rig.showsWaits(after: "session.enqueue_user_message")
+        try #require(await rig.eventually { rig.driver.message(id)?.trouble() != nil })
+        let trouble = try #require(rig.driver.message(id)?.trouble())
+        #expect(trouble.text.hasPrefix("The provider doesn’t accept the saved key. Save a new key. Alfonso keeps trying until "))
+        #expect(trouble.help == .step(.openSignIns) && trouble.detail == nil)
     }
 
-    @Test func aRefusedMessageSaysTheReasonAndWhatToDo() throws {
-        let detail = try ReasonSamples.detail(causes: ReasonSamples.stopping)
-        #expect(problem("a_later_code", detail).explanation == "studio refused this message.")
-        #expect(problem("a_later_code", detail).worded(on: "studio").explanation == "Chat Views is stopping. Try again when it starts.")
-        #expect(problem("a_later_code", detail).namingAgent("Ada").worded(on: "studio").title == "Couldn't be sent")
-    }
-
-    /// The promise says what happens next, so "Try again when it starts." would only contradict it.
-    @Test func aWaitingMessageKeepsThePromiseOfTheAppWordForWord() throws {
-        let end = now.addingTimeInterval(600), until = SendProblem.accountTime(end, now: now)
-        let busy = try ReasonSamples.detail(#""runnerCode":"busy","class":"transient""#, causes: ReasonSamples.stopping)
-        #expect(problem("runner_refused", busy, triesEnd: end).worded(on: "studio", now: now).explanation
-            == "Chat Views is stopping. The app keeps trying to send this message until \(until).")
-        let limit = try ReasonSamples.detail(runner + #","retryAfterMs":60000"#, causes: ReasonSamples.stopping)
-        let goesOut = SendProblem.accountTime(now.addingTimeInterval(60), now: now)
-        #expect(problem("runner_refused", limit, triesEnd: end).worded(on: "studio", now: now).explanation
-            == "Chat Views is stopping. Next try: \(goesOut).")
-        let starting = try ReasonSamples.detail(causes: ReasonSamples.stopping)
-        #expect(problem("fed_target_unavailable", starting).worded(on: "studio", now: now).explanation
-            == "Chat Views is stopping. The message sends when it's ready.")
-        let paused = try ReasonSamples.detail(#""runnerCode":"run_paused","class":"transient","cause":"auth_required""#, causes: ReasonSamples.stopping)
-        #expect(problem("runner_refused", paused).worded(on: "studio", now: now).explanation
-            == "Chat Views is stopping. This message goes out when the reply goes on and Alfonso is open.")
-    }
-
-    /// A key that only the person can save has to stand there, before the promise.
-    @Test func aWaitForThePersonSaysWhatToDo() throws {
-        let end = now.addingTimeInterval(600)
-        let detail = try ReasonSamples.detail(runner, causes: ReasonSamples.keyRefused)
-        #expect(problem("runner_refused", detail, triesEnd: end).worded(on: "studio", now: now).explanation
-            == "The provider doesn’t accept the saved key. Save a new key. The app keeps trying to send this message until \(SendProblem.accountTime(end, now: now)).")
-    }
-
-    /// These sentences name what the person can do in this app, and a reason only says that something is missing.
-    @Test(arguments: [#""runnerCode":"harness_not_installed","harness":"claude-code","class":"permanent""#,
-                      #""runnerCode":"x","cause":"workdir_missing","path":"/home/ada","class":"permanent""#,
-                      #""runnerCode":"model_unknown","class":"permanent""#])
-    func theAppsExactSentencesStay(_ members: String) throws {
-        let detail = try ReasonSamples.detail(members, causes: ReasonSamples.stopping)
-        let exact = problem("runner_refused", detail)
-        #expect(exact.told == nil && exact.worded(on: "studio") == exact)
-    }
-
-    @Test func anUnknownCodeStandsUnderDetailsToBeCopied() throws {
-        let shown = problem("a_later_code", try ReasonSamples.detail(causes: ReasonSamples.unknownPermission)).worded(on: "studio")
-        #expect(shown.explanation == "Chat Views is missing a permission.")
-        for part in ["a_later_code", "moon_is_full", "Computer: studio", "the computer's own words"] {
-            #expect(shown.detail?.contains(part) == true, "\(part) is missing in \(shown.detail ?? "")")
+    @Test func aReasonThatTheWordsDoNotKnowCanBeCopiedAlsoAfterARestart() async throws {
+        let rig = SendingRig()
+        let id = try await sent(rig, refusedWith: "a_later_code", ReasonSamples.detail(causes: ReasonSamples.unknownPermission))
+        try #require(await rig.eventually { rig.driver.message(id)?.hasStopped == true })
+        for _ in 0..<2 {
+            let trouble = try #require(rig.driver.message(id)?.trouble())
+            #expect(trouble.text == "Chat Views is missing a permission.")
+            #expect(trouble.detail?.hasPrefix("a_later_code\n") == true && trouble.detail?.contains("moon_is_full") == true)
+            await rig.endAndOpenAgain()
+            rig.driver.hands.around = { _ in .init(languages: ["en"]) }
         }
-    }
-
-    /// The reason is kept, not its sentence: another name of the computer or another language changes it later.
-    @Test func aSavedMessageKeepsTheReasonAndAnOlderOneOpensAsBefore() throws {
-        let refused = problem("a_later_code", try ReasonSamples.detail(causes: ReasonSamples.stopping))
-        let saved = try JSONEncoder().encode(refused)
-        #expect(!String(decoding: saved, as: UTF8.self).contains("Chat Views is stopping"))
-        let read = try JSONDecoder().decode(SendProblem.self, from: saved)
-        #expect(read == refused && read.worded(on: "studio").explanation == refused.worded(on: "studio").explanation)
-        #expect(refused.worded(on: "studio", languages: ["de"]).explanation != refused.worded(on: "studio", languages: ["en"]).explanation)
-
-        var older = try #require(JSONSerialization.jsonObject(with: saved) as? [String: Any])
-        older["told"] = nil
-        let opened = try JSONDecoder().decode(SendProblem.self, from: JSONSerialization.data(withJSONObject: older))
-        #expect(opened.told == nil && opened.worded(on: "studio").explanation == "studio refused this message.")
-    }
-
-    /// Once the outbox has stopped trying, the card says the reason of the last refusal, also after a restart of the app.
-    @Test func aMessageWhoseTriesEndedSaysTheLastReason() throws {
-        func refusal(_ causes: String) throws -> RunnerRefusal {
-            let detail = try ReasonSamples.detail(runner, causes: causes)
-            return try #require(FedFailure.moduleError(code: "runner_refused", message: "", detail: detail).transientRunnerRefusal(on: .occipital))
-        }
-        var wait = RunnerRefusalWait(try refusal(ReasonSamples.keyRefused), at: now)
-        let end = wait.end
-        wait.note(try refusal(ReasonSamples.stopping), at: now)
-        #expect(wait.end == end)
-        let read = try JSONDecoder().decode(RunnerRefusalWait.self, from: JSONEncoder().encode(wait))
-        let ended = SendProblem.triesEnded(read, since: now, computerName: "studio")
-        #expect(ended.explanation == "The Fonso's account is at its usage limit.")
-        #expect(ended.namingAgent("Ada").worded(on: "studio").explanation == "Chat Views is stopping. Try again when it starts.")
-    }
-
-    /// An answer to a message can be a refusal, too, with the same detail.
-    @Test func aRefusingAnswerBringsItsReason() throws {
-        let reply: [String: Any] = ["ok": false, "code": "not_delivered", "reason": "host_refused", "cause": "host_policy_refused",
-                                    "detail": ["causes": [["code": "module_stopping", "group": "wait"]]]]
-        let host = try #require(SendProblem.forOutcome(EnqueueMessageOutcome(reply: reply), at: now, computerName: "studio"))
-        #expect(host.isHostRefused && host.explanation == "A policy on the Fonso's host doesn't allow this message.")
-        #expect(host.worded(on: "studio").explanation == "Chat Views is stopping. Try again when it starts.")
-        let other = EnqueueMessageOutcome(reply: ["code": "task_paused", "detail": ["causes": [["code": "module_stopping", "group": "wait"]]]])
-        #expect(SendProblem.forOutcome(other, at: now)?.kind == .refused)
-        #expect(SendProblem.forOutcome(other, at: now)?.worded(on: nil).explanation == "Chat Views is stopping. Try again when it starts.")
     }
 }

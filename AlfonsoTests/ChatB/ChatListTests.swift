@@ -13,8 +13,8 @@ struct ChatListTests {
         let screen: [[String: Any]]
 
         init(_ name: String) throws {
-            let file = TestFolders.fixtures
-                .appendingPathComponent("chat-list-played-draft-6/\(name).json")
+            let folder = name == "steer" ? "chat-list-steer-pretag" : "chat-list-played-draft-6"
+            let file = TestFolders.fixtures.appendingPathComponent("\(folder)/\(name).json")
             let raw = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
             opened = try JSONSerialization.data(withJSONObject: #require(raw["opened"]))
             notices = try #require(raw["notices"] as? [Any]).map { try JSONSerialization.data(withJSONObject: $0) }
@@ -64,8 +64,9 @@ struct ChatListTests {
         return Dictionary(uniqueKeysWithValues: try raw.map { (try #require($0["id"] as? String), try #require(ChatListEntry($0))) })
     }
 
+    /// In "steer" the person writes while a command runs, and the message joins the turn after it.
     private static let recordings = ["anthropic", "antigravity", "claude-code", "gemini", "openai-chat", "openai-responses",
-                                     "openai-responses-no-summary", "opencode2", "pi"]
+                                     "openai-responses-no-summary", "opencode2", "pi", "steer"]
 
     private static func input(_ level: ChatLevelsTable.Level, in table: ChatLevelsTable) -> ChatFoldApplier.Inputs {
         ChatFoldApplier.Inputs(table: table, values: level.values, agentName: "Sable", agentID: nil)
@@ -351,8 +352,10 @@ struct ChatListTests {
         #expect(entry.waits && entry.state == .waiting && entry.words.isEmpty)
         #expect(entry.id == AlfonChatEntry.sentID("c-1"), "the row the outbox drew")
         #expect(entry.message.text == "And the hour before that?")
-        let queued = try #require(entry.queued)
-        #expect(queued.clientMessageId == "c-1" && queued.state == "queued" && queued.held?.untilMs == 1_797_941_400_000)
+        let queued = try #require(entry.unplaced)
+        #expect(queued["state"] == .text("queued"))
+        guard case let .object(held)? = queued["held"] else { Issue.record("Missing the held receipt"); return }
+        #expect(held["untilMs"] == .integer(1_797_941_400_000))
     }
 
     @Test func theChatsOwnStateIsRead() throws {

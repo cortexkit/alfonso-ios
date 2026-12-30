@@ -1,26 +1,21 @@
+import SignedKit
 import UIKit
 
-/// Asks before one computer's history is deleted, and stays until it's known
-/// what became of it.
+/// Draws the rules' question and progress. The driver owns the check and the deletion, not the sheet.
 final class DeleteHistorySheet: MenuScrollPage {
-    private enum Stage: Equatable {
-        case asking(notice: TroubleNote?)
-        case verifying, deleting
+    private let driver: HistoryDriver
+    private var question: HistoryRules.QuestionWords
+    private var shown: Snapshot?
+    private var measuredHeight: CGFloat = 400
+    private var closing = false
+
+    private enum Snapshot: Equatable {
+        case question(HistoryRules.QuestionWords)
+        case working(HistoryRules.Heading)
     }
 
-    private let history: AnswerHistoryModel
-    private let computer: PermissionsComputer
-    private let ownerCheck: DeviceOwnerCheck
-    private let confirmOwner: (String) async -> Bool
-    private var stage = Stage.asking(notice: nil)
-    private var measuredHeight: CGFloat = 400
-
-    init(history: AnswerHistoryModel, computer: PermissionsComputer, ownerCheck: DeviceOwnerCheck = .current(),
-         confirmOwner: @escaping (String) async -> Bool = CommandOwnerCheck.confirm(reason:)) {
-        self.history = history
-        self.computer = computer
-        self.ownerCheck = ownerCheck
-        self.confirmOwner = confirmOwner
+    init(driver: HistoryDriver, question: HistoryRules.QuestionWords) {
+        (self.driver, self.question) = (driver, question)
         super.init()
     }
 
@@ -31,20 +26,29 @@ final class DeleteHistorySheet: MenuScrollPage {
     override var scrollsUnderBottomSafeArea: Bool { false }
 
     func present(from presenter: UIViewController) {
-        PaperSheetStyle.apply(to: self, detents: [PaperSheetStyle.fittedDetent { [weak self] in self?.measuredHeight ?? 400 }])
-        // A form in a regular width, where a sheet's own height doesn't count.
-        modalPresentationStyle = .formSheet
-        preferredContentSize = CGSize(width: Self.confirmationForm.width, height: measuredHeight)
+        PaperSheetStyle.applyFittedForm(to: self, width: Self.confirmationForm.width) { [weak self] in self?.measuredHeight ?? 400 }
         presenter.present(self, animated: true)
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         scroll.alwaysBounceVertical = false
+        // The question stands alone, also for VoiceOver and on an iPad, where the page stays in sight behind the form.
+        view.accessibilityViewIsModal = true
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if driver.question()?.id == question.id { driver.tell(.dismiss) }
     }
 
     override func refresh() {
         super.refresh()
+        if shown == nil, !closing {
+            // The final result is still on the list, even if the sheet or the page was closed meanwhile.
+            closing = true
+            dismiss(animated: true)
+        }
         let height = scroll.contentSize.height
         guard height > 0, abs(height - measuredHeight) > 0.5 else { return }
         measuredHeight = height
@@ -52,77 +56,67 @@ final class DeleteHistorySheet: MenuScrollPage {
         sheetPresentationController?.invalidateDetents()
     }
 
-    private var name: String? { history.names.computer(computer.id) }
+    override func renderToken() -> MenuRenderToken {
+        if let latest = driver.question(), latest.computer == question.computer {
+            question = latest
+            shown = .question(latest)
+        } else if let status = driver.page()?.deletions.first(where: { $0.computer == question.computer && !$0.isOver }) {
+            shown = .working(status.words)
+        } else {
+            shown = nil
+        }
+        return MenuRenderToken(shown)
+    }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
+        guard let shown else { return [] }
+        let says = PermissionSays(now: now)
         let body = PaperText.font(.subheadline, category: category)
         let strong = PaperText.font(.subheadline, category: category, weight: .semibold)
         let buttonFont = PaperText.font(.body, category: category, weight: .semibold)
-        var result = [
-            MenuBox.text(String(localized: .Permissions.answersDeleteTitle(computer: name)), PaperSheetStyle.titleFont(category), PaperPalette.ink, width: width, header: true),
-            AnswerHistoryLayout.runs([(String(localized: .Permissions.answersDeleteWhat(computer: name)) + " ", body, PaperPalette.inkSoft),
-                                      (String(localized: .Permissions.answersDeletePermissionsStay), strong, PaperPalette.ink)], width: width).inset(top: 10),
-            MenuBox.text(String(localized: .Permissions.answersDeleteBackups), body, PaperPalette.inkSoft, width: width)
-                .inset(top: 12),
-        ]
-        if case let .asking(notice?) = stage {
-            result.append(notice.box(.subheadline, PaperPalette.brick, weight: .semibold, width: width, category: category) {
-                .text($0, strong, PaperPalette.brick, width: width)
-            }.inset(top: 12))
+        let title = says(question.title)
+        var result = [MenuBox.text(title.text, PaperSheetStyle.titleFont(category), PaperPalette.ink, width: width, header: true).speaking(title.language)]
+        let lines = question.paragraphs.map { says($0) }
+        if let first = lines.first {
+            let lead = Array(lines.prefix(2))
+            let runs = [(first.text, body, PaperPalette.inkSoft)] + lead.dropFirst().map { (" " + $0.text, strong, PaperPalette.ink) }
+            result.append(AnswerHistoryLayout.runs(runs, width: width).speaking(label: lead, separator: " ").inset(top: 10))
+            result += lines.dropFirst(2).map { MenuBox.text($0.text, body, PaperPalette.inkSoft, width: width).speaking($0.language).inset(top: 12) }
         }
-        let waits: Bool = if case .asking = stage { false } else { true }
-        isModalInPresentation = waits
-        result.append(deleteButton(width: width, font: buttonFont, category: category).inset(top: 20))
-        result.append(MenuBox.capsule(String(localized: .Permissions.cancel), font: buttonFont, width: width, fullWidth: true, enabled: !waits) { [weak self] in
-            self?.dismiss(animated: true)
-        }.inset(top: 10))
+        switch shown {
+        case let .question(question):
+            isModalInPresentation = false
+            let words = says(question.button)
+            result.append(deleteButton(words, width: width, font: buttonFont, category: category) { [driver] in
+                driver.tell(.confirm(id: question.id))
+            }.inset(top: 20))
+            result.append(MenuBox.capsule(String(localized: .Permissions.cancel), font: buttonFont, width: width, fullWidth: true) { [weak self] in
+                self?.dismiss(animated: true)
+            }.inset(top: 10))
+        case let .working(status):
+            isModalInPresentation = true
+            result.append(deleteButton(says(status.title), width: width, font: buttonFont, category: category, perform: nil).inset(top: 20))
+            if let text = status.text {
+                let words = says(text)
+                result.append(MenuBox.text(words.text, body, PaperPalette.inkSoft, width: width).speaking(words.language).inset(top: 10))
+            }
+        }
         return result
     }
 
-    private func deleteButton(width: CGFloat, font: UIFont, category: UIContentSizeCategory) -> MenuBox {
-        // White on the light theme's red, and the reverse on the dark theme's paler one.
+    private func deleteButton(_ label: PermissionText, width: CGFloat, font: UIFont, category: UIContentSizeCategory,
+                              perform: (() -> Void)?) -> MenuBox {
         let ink = PaperPalette.onAmber
         let words: MenuBox
-        let title: String
-        switch stage {
-        case .asking:
-            title = String(localized: .Permissions.answersDeleteButton(check: ownerCheck.biometry))
-            words = .text(title, font, ink, width: width - 36, alignment: .center)
-        case .verifying, .deleting:
-            title = stage == .verifying ? VerificationWords.waiting : String(localized: .Permissions.answersDeleting)
+        if perform != nil {
+            words = .text(label.text, font, ink, width: width - 36, alignment: .center)
+        } else {
             let spinner = MenuBox.spinner(ink, category: category)
-            words = .line([spinner, .text(title, font, ink, width: width - 36 - spinner.size.width - 8)], gap: 8)
+            words = .line([spinner, .text(label.text, font, ink, width: width - 36 - spinner.size.width - 8)], gap: 8)
         }
         let content = words.inset(top: 14, bottom: 14, width: width, centered: true)
         let button = content.card(.init(radius: content.size.height / 2, fill: PaperPalette.brick, border: .init(width: 0, color: .clear), shadow: nil))
-        guard case .asking = stage else { return button.combined(title) }
-        return button.action(title) { [weak self] in Task { await self?.delete() } }
-    }
-
-    private func show(_ stage: Stage) {
-        self.stage = stage
-        refresh()
-    }
-
-    func delete() async {
-        guard case .asking = stage else { return }
-        show(.verifying)
-        guard await confirmOwner(String(localized: .Permissions.answersDeleteReason(computer: name))) else {
-            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersNotDeleted(why: VerificationWords.incomplete)))))
-            return
-        }
-        show(.deleting)
-        switch await history.delete(on: computer) {
-        case .deleted:
-            dismiss(animated: true)
-        case .refused:
-            show(.asking(notice: PermissionNotes.note(
-                String(localized: .Permissions.answersDeleteRefused(computer: name)), history.deletionCauses,
-                after: String(localized: .Permissions.answersDeletionRefused) + " ", changes: true, on: name)))
-        case .notSent:
-            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersDeleteNotSent(computer: name)))))
-        case .unconfirmed:
-            show(.asking(notice: TroubleNote(String(localized: .Permissions.answersDeleteUnsure(computer: name)))))
-        }
+        let box = perform.map { button.action(label.text, perform: $0) } ?? button.combined(label.text)
+        return box.speaking(label.language)
     }
 }

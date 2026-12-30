@@ -101,7 +101,7 @@ import UIKit
         #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
         phone.tell(.checked(number: number, end: .verified, at: phone.now.steady))
         let calls: [(UInt64, ApprovalPageTestsHelpers.Rules.Call)] = phone.asked.compactMap { action in
-            if case let .answer(number, call, _, _, _) = action { return (number, call) }
+            if case let .answer(number, call, _, _, _, _) = action { return (number, call) }
             return nil
         }
         let (answer, call) = try #require(calls.first)

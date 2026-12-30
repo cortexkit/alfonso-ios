@@ -321,7 +321,7 @@
         40
       ]
     ],
-    "label" : "Commentary",
+    "label" : "Work notes",
     "readingOrder" : 16,
     "traits" : 1,
     "value" : "Shown"
@@ -341,7 +341,7 @@
         21
       ]
     ],
-    "label" : "Group: Commentary",
+    "label" : "Group: Work notes",
     "readingOrder" : 17,
     "traits" : 9007199254740993,
     "value" : "1"
@@ -361,7 +361,7 @@
         21
       ]
     ],
-    "label" : "Collapse: Commentary",
+    "label" : "Collapse: Work notes",
     "readingOrder" : 18,
     "traits" : 9007199254740993,
     "value" : "1"

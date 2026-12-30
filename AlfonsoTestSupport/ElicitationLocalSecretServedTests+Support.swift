@@ -54,7 +54,7 @@ enum LocalSecretServedSamples {
         #expect(key == input.publicKey)
         let value = try #require(box.seal(to: key, info: info, maxBytes: maxBytes))
         phone.tell(.sealed(version: version, sealed: value))
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else {
             Issue.record("The recorded card did not send the sealed value"); return
         }
         let now = phone.now

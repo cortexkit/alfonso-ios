@@ -432,7 +432,7 @@ final class LoginModel {
     }
 
     private var presentation = UUID()
-    private var signInGeneration = 0
+    private(set) var signInGeneration = 0
     private var committedEnrollment: UUID?
     private var outstandingClear: String?
     private(set) var codeFieldVersion = 0
@@ -1215,8 +1215,10 @@ final class LoginModel {
     private func adoptApprovalWait(_ record: PendingEnrollment, token: String) -> Bool {
         guard !client.deletionGate.isDeleted, record.enrollmentID != outstandingClear else { return false }
         let generation = signInGeneration
+        var pollingClient = client
+        pollingClient.enrollmentStatusAccount = record.expectedAccountID
         let calls = JoiningEnrollmentCalls(
-            transport: client, keyStore: client.deviceKeyStore ?? client.keychain.phoneKeys())
+            transport: pollingClient, keyStore: client.deviceKeyStore ?? client.keychain.phoneKeys())
         // The baseline belongs to this saved wait, not to an individual poll
         // or to the Diagnostics screen that happens to be displaying it.
         let handover = savedHandover?.enrollmentID == record.enrollmentID ? savedHandover : nil

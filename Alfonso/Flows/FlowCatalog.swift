@@ -5,9 +5,13 @@ import Observation
 final class FlowCatalog {
     enum Entry: Equatable {
         case available([FlowTemplate])
+        /// The computer has none to offer.
         case unavailable
+        /// They couldn't be read, now or before.
+        case failed
     }
 
+    /// Nothing about a computer that is still being asked for the first time.
     private(set) var entries: [String: Entry] = [:]
     @ObservationIgnored private var reading: Set<String> = []
 
@@ -39,17 +43,15 @@ final class FlowCatalog {
                 if entries[computer.id] == nil { entries[computer.id] = .unavailable }
             } else if error.managementCode != nil {
                 entries[computer.id] = .unavailable
+            } else if entries[computer.id] == nil {
+                entries[computer.id] = .failed
             }
         }
     }
 
-    /// An absent or refused template operation is relevant only on a computer
-    /// that has actually served a Flows overview.
-    func unavailableNames(computers: [FlowsModel.Computer], answered: Set<String>) -> [String] {
-        computers.compactMap { computer in
-            guard entries[computer.id] == .unavailable, answered.contains(computer.id) else { return nil }
-            return computer.name
-        }
+    /// The computers with this entry. It matters only for one that has actually served a Flows overview.
+    func names(_ entry: Entry?, computers: [FlowsModel.Computer], answered: Set<String>) -> [String] {
+        computers.filter { answered.contains($0.id) && entries[$0.id] == entry }.map(\.name)
     }
 
     func index(computers: [FlowsModel.Computer]) -> FlowCatalogIndex {

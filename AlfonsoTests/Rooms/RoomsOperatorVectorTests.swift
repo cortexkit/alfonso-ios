@@ -353,11 +353,11 @@ struct RoomsOperatorVectorTests {
     }
 
     private static func channelWithScout(
-        _ client: RecordedRoomClient, creatures: AgentCreatureDirectory? = nil
+        _ client: RecordedRoomClient, creatures: AgentCreatureDirectory? = nil, outbox: OutboxDriver = .scratch()
     ) async throws -> RoomsViewModel {
         client.reads = [try channelRead(seatingScout: true)]
         let model = RoomsViewModel(
-            client: client, creatures: creatures ?? directory(scoutSession: "ses_vector_scout"))
+            client: client, creatures: creatures ?? directory(scoutSession: "ses_vector_scout"), outbox: outbox)
         await model.openRoom("rm_operator_vector_channel")
         return model
     }
@@ -410,73 +410,24 @@ struct RoomsOperatorVectorTests {
         #expect(ids.count == 2 && ids[0] != nil && ids[0] == ids[1], "the repeat got a new sendId")
     }
 
-    /// The outbox wakes on network recovery without changing the saved request id.
-    @Test func aLostPostIsRepeatedUnderTheSameSendId() async throws {
-        let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        let model = try await Self.channelWithScout(client)
-        client.sends = [.failure(FedFailure.indeterminateMutation)]
-        model.composerText = "Ship it"
-        await model.post()
-        #expect(model.composerText.isEmpty)
-        #expect(model.postOutbox.posts(in: "rm_operator_vector_channel").first?.phase == .waiting)
-        model.postOutbox.networkPathChanged(satisfied: true)
-        try #require(await WatchTestSupport.eventually { client.sendIds.count == 2 && model.pendingPosts.first?.local == false })
-        #expect(client.sendIds.count == 2 && client.sendIds[0] != nil && client.sendIds[0] == client.sendIds[1],
-                "the repeat got a new sendId")
-
-        // The next post is a new request.
-        model.composerText = "Next"
-        await model.post()
-        #expect(client.sendIds.count == 3 && client.sendIds[2] != client.sendIds[0])
-    }
-
-    @Test func aReceiptlessPostStaysUnconfirmedAndRetriesWithTheSameSendId() async throws {
-        let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        client.sends = [.success(Data(#"{"events":[]}"#.utf8))]
-        let model = RoomsViewModel(client: client)
-        await model.openRoom("rm_operator_vector_channel")
-        model.composerText = "Ship it"
-        await model.post()
-        #expect(model.composerText.isEmpty)
-        #expect(model.postOutbox.posts(in: "rm_operator_vector_channel").first?.phase == .waiting)
-        model.postOutbox.retryAllNow()
-        try #require(await WatchTestSupport.eventually { model.pendingPosts.first?.local == false })
-        #expect(model.pendingPosts.first?.write.state == .committed)
-        let first = try #require(client.sendIds.first ?? nil)
-        #expect(client.sendIds == [first, first])
-    }
 
     /// A draft changed after a lost answer is a different post, so it gets
     /// its own `sendId`; reusing the old one would be refused as a different
     /// request under the same id.
     @Test func aChangedDraftIsANewPost() async throws {
         let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        let model = try await Self.channelWithScout(client)
+        let sending = RoomSendingFixture([client])
+        let model = try await Self.channelWithScout(client, outbox: sending.outbox)
         client.sends = [.failure(FedFailure.disconnected)]
         model.composerText = "Ship it"
         await model.post()
+        try #require(await WatchTestSupport.eventually { client.sendIds.count == 1 })
+        let first = try #require(client.sendIds.first ?? nil)
         model.composerText = "Ship it today"
         await model.post()
-        #expect(client.sendIds.count == 1)
-        model.postOutbox.retryAllNow()
-        try #require(await WatchTestSupport.eventually { client.sendIds.count == 3 })
-        #expect(client.sendIds[0] == client.sendIds[1] && client.sendIds[1] != client.sendIds[2])
-    }
-
-    /// Editing a definite refusal makes a new request, without retrying the old one.
-    @Test func aRefusedPostIsANewRequestNextTime() async throws {
-        let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        let model = try await Self.channelWithScout(client)
-        client.sends = [.failure(FedFailure.moduleError(code: "rate_limited", message: "slow down"))]
-        model.composerText = "Ship it"
-        await model.post()
-        let post = try #require(model.pendingPosts.first)
-        #expect(post.problem?.kind == .refused)
-        await model.dismissPost(post, edit: true)
-        #expect(model.composerText == "Ship it")
-        await model.post()
-        #expect(client.sendIds.count == 2 && client.sendIds[0] != client.sendIds[1],
-                "a refused post's sendId was reused")
+        let second = try #require(sending.outbox.messages().first { $0.text == "Ship it today" })
+        #expect(second.id != first)
+        #expect(sending.outbox.message(first)?.text == "Ship it")
     }
 
     /// An unanswered signal keeps its `sendId`; agreeing on a different post does not reuse it.
@@ -761,7 +712,7 @@ struct RoomsOperatorVectorTests {
     /// read.
     @Test func anActiveChannelTakesPostsAgreementAndAcks() async throws {
         let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
 
         await model.openRoom("rm_operator_vector_channel")
         #expect(model.postAvailability.isPermitted)
@@ -774,7 +725,7 @@ struct RoomsOperatorVectorTests {
         await model.post()
         client.reads = [try Self.reply("channel-read.json")]
         await model.signal("ACK_AGREE")
-        #expect(client.postCalls == 1)
+        #expect(await WatchTestSupport.eventually { client.postCalls == 1 })
         #expect(client.signalCalls == 1)
         #expect(model.status.message == nil)
     }
@@ -783,7 +734,7 @@ struct RoomsOperatorVectorTests {
     /// marks its posts read, so its unread count can clear.
     @Test func anAdjournedChannelTakesAcksButNotPostsOrAgreement() async throws {
         let client = RecordedRoomClient(reads: [try Self.reply("adjourned-channel-read.json")])
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
 
         await model.openRoom("rm_operator_vector_adjourned")
         #expect(model.postAvailability == .notInThisRoom)
@@ -841,7 +792,7 @@ struct RoomsOperatorVectorTests {
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
 
         let client = RecordedRoomClient(reads: [try Self.reply("channel-read.json")])
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         let screen = RoomScreenController(model: model, roomId: "rm_operator_vector_channel")
         let window = UIWindow(windowScene: scene)
         window.frame = scene.screen.bounds

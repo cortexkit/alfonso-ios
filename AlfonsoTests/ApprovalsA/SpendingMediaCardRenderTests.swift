@@ -179,7 +179,7 @@ struct SpendingMediaCardRenderTests {
     /// The bell's Approvals tab with a media card that reserves more than its
     /// estimate, one with a fixed cost, one that can only be declined and one
     /// with nothing to offer. The readable rows show the card's typed title
-    /// and cost; the unreadable ones keep their served prompts.
+    /// and cost; the unreadable ones show nothing that the computer wrote.
     @Test func bellRowsShowTheTypedTitleAndCost() async throws {
         let directory = AgentCreatureDirectory()
         directory.update([.init(agentID: "example-agent", name: "CMO", harness: "claude", session: "s1", creature: nil)])
@@ -192,8 +192,8 @@ struct SpendingMediaCardRenderTests {
             ElicitationRecord(wire: SpendingMediaCardTestsHelpers.damaged(.defaultAsk, id: "el-media-none", deny: false)),
         ]
         let items = AgentPagePresentation.attentionApprovals(consents: records, unreadable: [], directory: directory)
-        let headlines = ["Estimate: $1.12 · To reserve: $1.68 · CMO: one 10-second video",
-                         "Cost: $1.12 · CMO: one 10-second video"]
+        let headlines = ["Estimate: $1.12 · To reserve: $1.68 · CMO: “one 10-second video”",
+                         "Cost: $1.12 · CMO: “one 10-second video”"]
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let previous = scene.keyWindow
         let window = UIWindow(windowScene: scene)
@@ -216,9 +216,9 @@ struct SpendingMediaCardRenderTests {
             for headline in headlines {
                 #expect(labels.contains { $0.contains(headline) }, "missing \(headline)")
             }
-            // Only the two cards that can't be read show the served words.
             let served = [records[0].prompt, records[0].title ?? records[0].prompt]
-            #expect(labels.filter { label in served.contains { label.contains($0) } }.count == 2)
+            #expect(!labels.contains { label in served.contains { label.contains($0) } })
+            #expect(labels.filter { $0.contains("This version of Alfonso can’t read this request.") }.count == 2)
             #expect(!labels.contains { $0.contains("at most") })
             let cuts = UIKitComparison.truncations(in: window)
             #expect(cuts.isEmpty, "\(cuts.map(\.description))")

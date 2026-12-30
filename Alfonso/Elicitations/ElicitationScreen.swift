@@ -200,20 +200,25 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         let revision = observationRevision
         let input = withObservationTracking {
             let record = store.record(id: cardKey, verifiedComputerID: verifiedComputerID)
-            return (record, record.map(asker))
+            // The recovery-passkey page resolves its computer with the current pairing when it redraws.
+            if record?.isRecoveryPasskeyPhone == true { _ = computerNames }
+            return record
         } onChange: { [weak self] in
             Task { @MainActor in
                 guard let self, self.appeared, self.observationRevision == revision else { return }
                 self.refreshContent()
             }
         }
-        if input.0 == nil, recoveryPasskeyBody?.preservesOutcome == true { return }
-        header.show(input.1)
-        let tint = input.1?.tint ?? .neutral
-        if paper.tint != tint { paper.tint = tint }
-        if let record = input.0 {
+        if input == nil, recoveryPasskeyBody?.preservesOutcome == true { return }
+        // The request to make a recovery passkey file has its own page. The shared rules draw every other header.
+        header.show(input?.isRecoveryPasskeyPhone == true
+            ? AskAsker(title: String(localized: .Elicitations.approvalNeeded), creature: nil, tint: .neutral) : nil)
+        if paper.tint != .neutral { paper.tint = .neutral }
+        if let record = input {
             // Preserve the generic card's navigation title without adding titles to other cards.
-            navigationItem.title = Kind(record) == .generic ? (record.title ?? String(localized: .Elicitations.consentTitle)) : nil
+            let hasTitle = !record.isGrantCard && !record.isSandboxEscape && !record.isVaultAccess && !record.isRecoveryPasskeyPhone
+                && (record.inputsUnreadable || (!record.isConfigPlan && !record.isSecretUse && !record.isFlowInstallSecrets))
+            navigationItem.title = hasTitle ? (record.title ?? String(localized: .Elicitations.consentTitle)) : nil
             if let recoveryPasskeyBody, record.isRecoveryPasskeyPhone, recoveryPasskeyBody.record.id == record.id {
                 recoveryPasskeyBody.update(record)
             } else {
@@ -337,11 +342,7 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
     }
 
     private func asker(_ page: ApprovalMachine.Page, _ words: ApprovalWords.Page) -> AskAsker {
-        let fonso: String? = switch page.who {
-        case let .fonso(fonso), let .worker(fonso, _): fonso.id
-        case .quickSession, .program, .notNamed, nil: nil
-        }
-        let entry = directory.entry(agentID: fonso)
+        let entry = Self.creatureEntry(page.who, directory: directory)
         let asker = AskAsker(title: ApprovalText(now: store.desk.now()).plain(words.head.title), creature: entry?.creature, tint: entry?.tint ?? .neutral)
         if paper.tint != asker.tint { paper.tint = asker.tint }
         return asker
@@ -376,90 +377,37 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         }
     }
 
-    private func asker(_ record: ElicitationRecord) -> AskAsker {
-        Self.asker(record, directory: directory, members: store.secretVaultMembers,
-                   computerNames: computerNames, forHeader: true)
-    }
-
-    private static func asker(_ record: ElicitationRecord, directory: AgentCreatureDirectory,
-                              members: SecretVaultMembers, computerNames: [String], forHeader: Bool = false) -> AskAsker {
-        if let card = record.permissionCard, card.offersLengths { return card.secretAsker { directory.entry(agentID: $0) } }
-        if record.isGrantCard {
-            // The grant may apply to several computers. The issuer, not the
-            // computer serving this copy, is the one named above the list.
-            let issuer = record.permissionCard?.says.first.flatMap { ModuleNames.knownName(for: $0.issuer) }
-            return AskAsker(title: issuer.map { String(localized: .Elicitations.whoAsks(name: $0)) } ?? String(localized: .Elicitations.approvalNeeded), creature: nil, tint: .neutral)
-        }
-        if record.isVaultAccess || record.isRecoveryPasskeyPhone {
-            return AskAsker(title: String(localized: .Elicitations.approvalNeeded), creature: nil, tint: .neutral)
-        }
-        if record.isConfigPlan {
-            return AskAsker(title: ConfigPlanCard.fromLine(computer: computerName(record, in: computerNames)), creature: nil, tint: .neutral)
-        }
-        if record.isSecretUse {
-            return SecretUseCard.asker(record, members: members) { directory.entry(agentID: $0) }
-        }
-        // Plain cards show the computer on its own wrapping line in the body.
-        let separateLine = forHeader && Kind(record) == .generic && !record.hasStructuredSections
-        let asker = AskAsker.resolve(record, in: directory, computerNames: separateLine ? [] : computerNames)
-        if forHeader && record.isSandboxEscape {
-            return AskAsker(title: record.askingSession ?? SandboxEscapeCard.headerAgentLine(record.subject, name: record.subject.shownName(in: directory)),
-                            creature: asker.creature, tint: asker.tint)
-        }
-        return asker
-    }
-
-    private static func computerName(_ record: ElicitationRecord, in names: [String]) -> String? {
-        RecordOpenProblem.name(record.computer, in: names)
-    }
-
-    static func attentionSummary(_ record: ElicitationRecord, directory: AgentCreatureDirectory,
-                                 members: SecretVaultMembers, computerNames: [String])
+    static func attentionSummary(_ glance: ApprovalGlance, outerExpiry: Int64?, showsComputer: Bool, now: ApprovalMachine.Now)
         -> (asker: String, title: String, question: ApprovalQuestion?, expiresAtMs: Int64?) {
-        let computer = computerName(record, in: computerNames)
-        let asker = Self.asker(record, directory: directory, members: members, computerNames: computerNames).title
-        let deadline = record.expiresAtMs
-        switch Kind(record) {
-        case .grant:
-            return (asker, record.permissionCard?.attentionLine ?? String(localized: .Elicitations.requestUnreadable), nil, deadline)
-        case .secretGrant:
-            return (asker, record.permissionCard?.secretsHeading ?? SecretUseCard.heading(itemCount: 1), nil, deadline)
-        case .generic:
-            let target = computerNames.count > 1
-                ? ElicitationCardPresentation.targetComputer(record, names: computerNames, includesModuleByline: true) : nil
-            let byline = target.map { "\(asker) · \($0)" } ?? asker
-            // A readable media card's bell row shows the card's own typed
-            // title and cost, never the served prompt or title.
-            if let media = record.spendingMedia {
-                let words = SpendingMediaCardWords(card: media, names: BudgetNames(), directory: directory)
-                return (byline, words.attentionHeadline, nil, deadline)
+        let words = ApprovalText(now: now)
+        let above = words.plain(glance.above)
+        // A change that a computer itself reports already begins with the computer's name.
+        let isFromComputer = if case .computer = glance.asker { true } else { false }
+        let asker = showsComputer && !isFromComputer ? "\(above) · \(words.plain(glance.askedOn ?? glance.place))" : above
+        let deadline = glance.expiresAtMs ?? outerExpiry
+        switch glance.line {
+        case .app(let text): return (asker, words.plain(text), nil, deadline)
+        case .card(let text):
+            let question: String
+            if case let .card(path) = text.at, let paragraphs = glance.card?[path] {
+                question = paragraphs.map { $0.map(words.plain).joined(separator: "\n") }.joined(separator: "\n\n")
+            } else {
+                question = text.text
             }
-            return (byline, record.prompt, ApprovalQuestion(record), deadline)
-        case .sandbox:
-            return (asker, SandboxEscapeCard.title, nil, deadline)
-        case .settings:
-            return (asker, ConfigPlanCard.heading(computer: computer), nil, deadline)
-        case .secret:
-            let items = SecretUseCard.items(record, members: members)
-            return (asker, SecretUseCard.heading(record, items: items, computer: computer), nil, SecretUseCard.earliestExpiry(items) ?? deadline)
-        case .flow:
-            let summary = FlowSecretsCard.summary(record, members: members)
-            return (asker, FlowSecretsCard.heading(summary?.flow), nil, summary?.expiresAtMs ?? deadline)
-        case .vaultAccess:
-            let statement = VaultAccessCardPresentation.statement(record)
-            let title = statement.map { VaultAccessCardPresentation.title($0).text } ?? VaultAccessCardPresentation.unreadable
-            return (asker, title, nil, statement?.expiresAtMillis ?? deadline)
-        case .recoveryPasskey:
-            let statement = record.recoveryPasskeyPhone
-            let name = RecoveryPasskeyPhoneCard.computer(statement, members: members, names: computerNames)
-            return (RecoveryPasskeyPhoneCard.sender(name), RecoveryPasskeyPhoneCard.title, nil, statement?.expiresAtMillis ?? deadline)
+            return (asker, question, ApprovalQuestion(prompt: question, title: nil, isStructured: false, isSealed: false), deadline)
         }
     }
 
-    /// The picture of who asks, for the bell's one line about a card (`attentionSummary`), which names the same one.
-    static func attentionCreature(_ record: ElicitationRecord, directory: AgentCreatureDirectory,
-                                  members: SecretVaultMembers) -> UIImage? {
-        asker(record, directory: directory, members: members, computerNames: []).creature
+    static func attentionCreature(_ glance: ApprovalGlance, directory: AgentCreatureDirectory) -> UIImage? {
+        guard case let .person(who) = glance.asker else { return nil }
+        return creatureEntry(who, directory: directory)?.creature
+    }
+
+    private static func creatureEntry(_ who: ApprovalMachine.Who?, directory: AgentCreatureDirectory) -> AgentCreatureDirectory.Entry? {
+        switch who {
+        case let .fonso(fonso), let .worker(fonso, _): directory.entry(agentID: fonso.id)
+        case .quickSession, .program, .notNamed, nil: nil
+        }
     }
 
     static func isFinal(_ record: ElicitationRecord) -> Bool {
@@ -475,20 +423,4 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         }
     }
 
-    private enum Kind {
-        case sandbox, generic, settings, secret, flow, vaultAccess, recoveryPasskey, grant, secretGrant
-
-        init(_ record: ElicitationRecord) {
-            if record.permissionCard?.offersLengths == true { self = .secretGrant }
-            else if record.isGrantCard { self = .grant }
-            else if record.isSandboxEscape { self = .sandbox }
-            else if record.isVaultAccess { self = .vaultAccess }
-            else if record.isRecoveryPasskeyPhone { self = .recoveryPasskey }
-            else if record.inputsUnreadable { self = .generic }
-            else if record.isConfigPlan { self = .settings }
-            else if record.isSecretUse { self = .secret }
-            else if record.isFlowInstallSecrets { self = .flow }
-            else { self = .generic }
-        }
-    }
 }

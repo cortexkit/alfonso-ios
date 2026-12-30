@@ -49,11 +49,15 @@ are sent in the order of this table, for one and the same open card:
 
 Replies to calls are `tool-result/v1` bodies; `structuredContent` is the error a
 code program gets. Fixed values replace what each run draws anew: `request_id`,
-`grant_instance`, `reservation_id`, `asked_at_ms`, `month_starts_again_ms` and
+`dedup_key`, `grant_instance`, `reservation_id`, `asked_at_ms`, `month_starts_again_ms` and
 the overview's `digest` (all zeros here, so it isn't the hash of the sample).
+
+A card's `dedup_key` names the connection, so there is at most one open card for each. Its
+`scope` also has the `request_id`: a store that was restored from a backup can have
+forgotten its request, and then its new card takes the place of the old one.
 
 To write the samples again, run this, then update `SHA256SUMS`:
 
 ```sh
-PLEXUS_REGENERATE_MORE_ACCESS_FIXTURES=1 cargo test --locked -p plexus-module --lib more_access::
+PLEXUS_REGENERATE_MORE_ACCESS_FIXTURES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib more_access::
 ```

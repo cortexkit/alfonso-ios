@@ -1,0 +1,449 @@
+{
+  "first": {
+    "actions": [],
+    "changed": [],
+    "chats": [],
+    "progress": [],
+    "wake_at": null
+  },
+  "online": {
+    "actions": [],
+    "changed": [],
+    "chats": [],
+    "progress": [],
+    "wake_at": null
+  },
+  "tap": {
+    "actions": [
+      {
+        "write": {
+          "of": "messages",
+          "number": 1,
+          "changes": [
+            {
+              "begin": {
+                "id": "m1",
+                "record": "AXsibWVzc2FnZSI6eyJ0byI6eyJjaGF0Ijp7ImNoYXQiOnsiY29tcHV0ZXIiOiJkZXNrIiwiaGFybmVzcyI6Im9wZW5jb2RlMiIsInNlc3Npb24iOiJjaGF0In0sIm1vZGUiOm51bGx9fSwidGV4dCI6IkEgdGVzdCBtZXNzYWdlIiwiZmlsZXMiOnsiaWRzIjpbInBob3RvIl0sImdpdmVuIjpbXSwic3BlbnQiOltdLCJpbnRvX3Byb2plY3QiOm51bGwsIm5lZWRzX25ld19pZCI6ZmFsc2UsImxvc3QiOjB9LCJ3cml0dGVuIjoxODAwMDAwMDAwMDAwLCJhZ2UiOnsiYXQiOjE4MDAwMDAwMDAwMDAsIm1zIjowfSwicGxhY2UiOjAsImhvbWUiOiJkZXNrIiwic3RlcCI6eyJ3YWl0aW5nIjp7InVudGlsIjp7ImF0IjoxODAwNjA0ODAwMDAwLCJnaXZlbiI6NjA0ODAwMDAwfSwibGVmdCI6bnVsbCwicmVmdXNlZCI6bnVsbCwibW92aW5nIjpudWxsLCJzaW5jZSI6MTgwMDAwMDAwMDAwMH19fX0=",
+                "files": [
+                  "photo"
+                ],
+                "from": null
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "changed": [],
+    "chats": [],
+    "progress": [],
+    "wake_at": null
+  },
+  "stored": {
+    "actions": [
+      {
+        "reply": {
+          "id": "m1",
+          "command": "send",
+          "answer": {
+            "done": {
+              "id": "m1"
+            }
+          }
+        }
+      },
+      {
+        "call": {
+          "number": 2,
+          "computer": "desk",
+          "service": "occipital",
+          "operation": "upload.begin",
+          "params": "{\"session\":\"chat\",\"harness\":\"opencode2\",\"name\":\"photo.jpg\",\"mime\":\"image/jpeg\",\"size\":34,\"sha256\":\"3c79e8e94bef7d64d2f194644ec221237379b47ec8d44306cd4fe3764f9f0239\",\"prompt\":true}",
+          "piece": null
+        }
+      }
+    ],
+    "changed": [
+      "m1"
+    ],
+    "chats": [],
+    "progress": [
+      "m1"
+    ],
+    "wake_at": 6000
+  },
+  "steps": [
+    {
+      "event": {
+        "ended": {
+          "of": "file",
+          "number": 2,
+          "end": {
+            "answered": {
+              "body": "eyJyZXN1bHQiOnsidXBsb2FkX2lkIjoidXAxIiwiY2h1bmtfYnl0ZXMiOjEwNDg1NzYsInBsYWNlbWVudF9jaGVja3NfZm9sZGVyIjp0cnVlLCJkZXN0aW5hdGlvbiI6InByb21wdCIsIm1lZGlhX29ubHkiOnRydWV9fQ=="
+            }
+          }
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "write": {
+              "of": "files",
+              "number": 3,
+              "changes": [
+                {
+                  "upload": {
+                    "file": "photo",
+                    "record": "AXsidXBsb2FkIjp7InRvIjp7ImNoYXQiOnsiY29tcHV0ZXIiOiJkZXNrIiwiaGFybmVzcyI6Im9wZW5jb2RlMiIsInNlc3Npb24iOiJjaGF0In19LCJpZCI6InVwMSIsImNodW5rX2J5dGVzIjoxMDQ4NTc2LCJtZWRpYV9vbmx5Ijp0cnVlLCJtYXhfaW1hZ2VfYnl0ZXMiOm51bGwsIm1heF9pbWFnZV9zaWRlIjpudWxsLCJjaGVja3NfZm9sZGVyIjp0cnVlLCJlbmQiOm51bGx9LCJkYW1hZ2VkIjowLCJpc19zbWFsbF9mb3IiOm51bGx9"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "stored": {
+          "of": "files",
+          "number": 3
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "call": {
+              "number": 4,
+              "computer": "desk",
+              "service": "occipital",
+              "operation": "upload.chunk",
+              "params": "{\"upload_id\":\"up1\",\"offset\":0}",
+              "piece": {
+                "stored_as": "photo.jpg",
+                "offset": 0,
+                "length": 34
+              }
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "ended": {
+          "of": "file",
+          "number": 4,
+          "end": {
+            "answered": {
+              "body": "eyJjb21taXR0ZWQiOjM0fQ=="
+            }
+          }
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "call": {
+              "number": 5,
+              "computer": "desk",
+              "service": "occipital",
+              "operation": "upload.finish",
+              "params": "{\"upload_id\":\"up1\"}",
+              "piece": null
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [
+          "m1"
+        ],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "ended": {
+          "of": "file",
+          "number": 5,
+          "end": {
+            "answered": {
+              "body": "eyJhdHRhY2htZW50X2lkIjoidXAxIiwic2l6ZSI6MzR9"
+            }
+          }
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "write": {
+              "of": "files",
+              "number": 6,
+              "changes": [
+                {
+                  "upload": {
+                    "file": "photo",
+                    "record": "AXsidXBsb2FkIjp7InRvIjp7ImNoYXQiOnsiY29tcHV0ZXIiOiJkZXNrIiwiaGFybmVzcyI6Im9wZW5jb2RlMiIsInNlc3Npb24iOiJjaGF0In19LCJpZCI6InVwMSIsImNodW5rX2J5dGVzIjoxMDQ4NTc2LCJtZWRpYV9vbmx5Ijp0cnVlLCJtYXhfaW1hZ2VfYnl0ZXMiOm51bGwsIm1heF9pbWFnZV9zaWRlIjpudWxsLCJjaGVja3NfZm9sZGVyIjp0cnVlLCJlbmQiOnsiYXR0YWNobWVudCI6InVwMSJ9fSwiZGFtYWdlZCI6MCwiaXNfc21hbGxfZm9yIjpudWxsfQ=="
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "stored": {
+          "of": "files",
+          "number": 6
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "write": {
+              "of": "messages",
+              "number": 7,
+              "changes": [
+                {
+                  "keep": {
+                    "id": "m1",
+                    "record": "AXsibWVzc2FnZSI6eyJ0byI6eyJjaGF0Ijp7ImNoYXQiOnsiY29tcHV0ZXIiOiJkZXNrIiwiaGFybmVzcyI6Im9wZW5jb2RlMiIsInNlc3Npb24iOiJjaGF0In0sIm1vZGUiOm51bGx9fSwidGV4dCI6IkEgdGVzdCBtZXNzYWdlIiwiZmlsZXMiOnsiaWRzIjpbInBob3RvIl0sImdpdmVuIjpbeyJhdHRhY2htZW50Ijp7ImlkIjoidXAxIiwibmFtZSI6InBob3RvLmpwZyIsIm1pbWUiOiJpbWFnZS9qcGVnIn19XSwic3BlbnQiOltdLCJpbnRvX3Byb2plY3QiOm51bGwsIm5lZWRzX25ld19pZCI6ZmFsc2UsImxvc3QiOjB9LCJ3cml0dGVuIjoxODAwMDAwMDAwMDAwLCJhZ2UiOnsiYXQiOjE4MDAwMDAwMDAwMDAsIm1zIjowfSwicGxhY2UiOjAsImhvbWUiOiJkZXNrIiwiaGFzX3RyaWVkIjp0cnVlLCJzdGVwIjp7IndhaXRpbmciOnsidW50aWwiOnsiYXQiOjE4MDA2MDQ4MDAwMDAsImdpdmVuIjo2MDQ4MDAwMDB9LCJsZWZ0Ijp7ImRvb3IiOnsiY2hhdCI6eyJjb21wdXRlciI6ImRlc2siLCJoYXJuZXNzIjoib3BlbmNvZGUyIiwic2Vzc2lvbiI6ImNoYXQifX0sInVudGlsIjp7ImF0IjoxODAwMTY5MjAwMDAwLCJnaXZlbiI6MTY5MjAwMDAwfX0sInJlZnVzZWQiOm51bGwsIm1vdmluZyI6bnVsbCwic2luY2UiOjE4MDAwMDAwMDAwMDB9fX19"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [
+          "m1"
+        ],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "stored": {
+          "of": "messages",
+          "number": 7
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "send": {
+              "number": 8,
+              "computer": "desk",
+              "door": {
+                "chat": {
+                  "computer": "desk",
+                  "harness": "opencode2",
+                  "session": "chat"
+                }
+              },
+              "service": "occipital",
+              "operation": "session.enqueue_user_message",
+              "params": "{\"clientMessageId\":\"m1\",\"harness\":\"opencode2\",\"session\":\"chat\",\"ageMs\":0,\"text\":\"A test message\",\"parts\":[{\"type\":\"file\",\"attachment_id\":\"up1\",\"filename\":\"photo.jpg\",\"mime\":\"image/jpeg\"}]}",
+              "first_try": "m1"
+            }
+          }
+        ],
+        "changed": [],
+        "chats": [],
+        "progress": [],
+        "wake_at": 6000
+      }
+    },
+    {
+      "event": {
+        "ended": {
+          "of": "message",
+          "number": 8,
+          "end": {
+            "answered": {
+              "body": "eyJvayI6dHJ1ZSwiY2xpZW50TWVzc2FnZUlkIjoibTEifQ=="
+            }
+          }
+        }
+      },
+      "turn": {
+        "actions": [
+          {
+            "write": {
+              "of": "messages",
+              "number": 9,
+              "changes": [
+                {
+                  "keep": {
+                    "id": "m1",
+                    "record": "AXsibWVzc2FnZSI6eyJ0byI6eyJjaGF0Ijp7ImNoYXQiOnsiY29tcHV0ZXIiOiJkZXNrIiwiaGFybmVzcyI6Im9wZW5jb2RlMiIsInNlc3Npb24iOiJjaGF0In0sIm1vZGUiOm51bGx9fSwidGV4dCI6IkEgdGVzdCBtZXNzYWdlIiwiZmlsZXMiOnsiaWRzIjpbInBob3RvIl0sImdpdmVuIjpbeyJhdHRhY2htZW50Ijp7ImlkIjoidXAxIiwibmFtZSI6InBob3RvLmpwZyIsIm1pbWUiOiJpbWFnZS9qcGVnIn19XSwic3BlbnQiOltdLCJpbnRvX3Byb2plY3QiOm51bGwsIm5lZWRzX25ld19pZCI6ZmFsc2UsImxvc3QiOjB9LCJ3cml0dGVuIjoxODAwMDAwMDAwMDAwLCJhZ2UiOnsiYXQiOjE4MDAwMDAwMDAwMDAsIm1zIjowfSwicGxhY2UiOjAsImhvbWUiOiJkZXNrIiwiaGFzX3RyaWVkIjp0cnVlLCJzdGVwIjp7InRha2VuIjp7ImRvb3IiOnsiY2hhdCI6eyJjb21wdXRlciI6ImRlc2siLCJoYXJuZXNzIjoib3BlbmNvZGUyIiwic2Vzc2lvbiI6ImNoYXQifX0sImF0IjoxODAwMDAwMDAwMDAwLCJ1bnRpbCI6eyJhdCI6MTgwMjU5MjAwMDAwMCwiZ2l2ZW4iOjI1OTIwMDAwMDB9LCJldmVudCI6bnVsbCwibGlzdGVkIjpudWxsfX19fQ=="
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "changed": [
+          "m1"
+        ],
+        "chats": [],
+        "progress": [],
+        "wake_at": 2592000000
+      }
+    },
+    {
+      "event": {
+        "stored": {
+          "of": "messages",
+          "number": 9
+        }
+      },
+      "turn": {
+        "actions": [],
+        "changed": [],
+        "chats": [],
+        "progress": [],
+        "wake_at": 2592000000
+      }
+    }
+  ],
+  "taken": {
+    "id": "m1",
+    "first_id": "m1",
+    "to": {
+      "chat": {
+        "chat": {
+          "computer": "desk",
+          "harness": "opencode2",
+          "session": "chat"
+        },
+        "mode": null
+      }
+    },
+    "went_to": {
+      "computer": "desk",
+      "harness": "opencode2",
+      "session": "chat"
+    },
+    "refused_by": null,
+    "text": "A test message",
+    "files": [
+      "photo"
+    ],
+    "written": 1800000000000,
+    "state": {
+      "taken": {
+        "awaits": null
+      }
+    },
+    "has_left_unanswered": false,
+    "taking_back": null,
+    "offers": {
+      "try_now": false,
+      "send_again": false,
+      "edit": false,
+      "delete": false,
+      "agree": false
+    },
+    "says": {
+      "title": null,
+      "text": null,
+      "help": null,
+      "details": null,
+      "buttons": []
+    }
+  },
+  "words": {
+    "stopped": {
+      "title": {
+        "language": "en",
+        "filled": true,
+        "names": []
+      },
+      "text": {
+        "language": "en",
+        "filled": true,
+        "names": [
+          {
+            "text": "Claude Code",
+            "of": "program",
+            "id": "claude-code"
+          },
+          {
+            "text": "Fixture Computer",
+            "of": "computer",
+            "id": "desk"
+          }
+        ]
+      },
+      "help": {
+        "install_program": {
+          "program": "claude-code"
+        }
+      },
+      "buttons": [
+        {
+          "command": "send_again",
+          "label": {
+            "language": "en",
+            "filled": true,
+            "names": []
+          }
+        },
+        {
+          "command": "edit",
+          "label": {
+            "language": "en",
+            "filled": true,
+            "names": []
+          }
+        },
+        {
+          "command": "delete",
+          "label": {
+            "language": "en",
+            "filled": true,
+            "names": []
+          }
+        }
+      ]
+    },
+    "waiting": {
+      "title": {
+        "language": "en",
+        "filled": true,
+        "names": [
+          {
+            "text": "Fixture Fonso",
+            "of": "fonso",
+            "id": "mila"
+          }
+        ]
+      },
+      "text": null,
+      "help": {
+        "step": {
+          "step": "open_fonsos"
+        }
+      },
+      "buttons": []
+    }
+  }
+}

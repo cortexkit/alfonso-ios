@@ -65,13 +65,18 @@ struct SteerStoredSampleTests {
 
     /// A pending copy waiting in `queuedSends` stops drawing once its stored
     /// row is held, wherever in the chat that row is.
-    @Test func aStoredSteerEndsItsPendingCopy() throws {
-        let stored = Set(try Self.messages("01-page").filter(\.isOwnMessage).compactMap(\.clientMessageID))
-        let pending = TranscriptQueuedSends.decode(["queuedSends": [
-            ["clientMessageId": "client-steer-1", "effectId": "e1", "acceptedAtMs": 1, "state": "queued",
-             "held": ["sinceMs": 1, "untilMs": 2]],
-        ]])
-        #expect(pending.presentation(for: "client-steer-1", agentName: "Lark", storedIDs: [], retried: []) != nil)
-        #expect(pending.presentation(for: "client-steer-1", agentName: "Lark", storedIDs: stored, retried: []) == nil)
+    @MainActor @Test func aStoredSteerEndsItsPendingCopy() async throws {
+        let id = "client-steer-1"
+        let entries = ChatListSample.entries(try Self.messages("01-page"))
+        let computer = ChatListComputer([.waiting("Steer while it works", id: id), .chat(isWorking: true)])
+        let screen = try ChatScreenSupport.makeScreen(client: computer)
+        defer { screen.controller.invalidateSessionRoute(); screen.window.isHidden = true }
+        let chat = screen.controller
+        let row = AlfonChatEntry.sentID(id)
+        try #require(await ChatScreenSupport.eventually { chat.waitingEntries[id] != nil && chat.drawnRows.contains { $0.id == row } })
+        computer.put(entries)
+        #expect(await ChatScreenSupport.eventually {
+            chat.waitingEntries[id] == nil && chat.drawnRows.filter { $0.id == row }.count == 1
+        })
     }
 }

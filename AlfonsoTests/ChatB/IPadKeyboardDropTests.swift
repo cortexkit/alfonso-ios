@@ -134,10 +134,10 @@ struct IPadKeyboardDropTests {
     @Test func commandReturnSendsANonEmptyDraftButNotAnEmptyOne() async throws {
         let fixture = InstantSendTests()
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let sender = InstantSendTestsHelpers.Sender()
+        let rig = SendingRig()
         let screen = try await fixture.screen(
             session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
+            store: SentMessageStore(directory: directory), rig: rig)
         defer {
             fixture.finish(screen)
             try? FileManager.default.removeItem(at: directory)
@@ -150,25 +150,25 @@ struct IPadKeyboardDropTests {
         _ = screen.controller.perform(send.action)
         #expect(screen.controller.draft.isEmpty)
         #expect(screen.controller.sentMessages.last?.text == "Instant words")
-        let entered = await fixture.eventually { await sender.calls == 1 }
+        let entered = await fixture.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 }
         try #require(entered)
-        await sender.finish(.delivered)
+        rig.studio.letGo()
         let finished = await fixture.eventually { !screen.controller.isSending }
         try #require(finished)
 
         let sentCount = screen.controller.sentMessages.count
         _ = screen.controller.perform(send.action)
         #expect(screen.controller.sentMessages.count == sentCount)
-        #expect(await sender.calls == 1)
+        #expect(rig.studio.asked(InstantSendTests.enqueue).count == 1)
     }
 
     @Test func droppedPhotoUsesThePickerPipelineAndItsLimitMessage() async throws {
         let fixture = InstantSendTests()
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let sender = InstantSendTestsHelpers.Sender()
+        let rig = SendingRig()
         let screen = try await fixture.screen(
             session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
+            store: SentMessageStore(directory: directory), rig: rig)
         defer {
             fixture.finish(screen)
             try? FileManager.default.removeItem(at: directory)
@@ -200,10 +200,10 @@ struct IPadKeyboardDropTests {
     @Test func contentTypedFileDropUsesFilesPipelineAndOwnsItsBytes() async throws {
         let fixture = InstantSendTests()
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        let sender = InstantSendTestsHelpers.Sender()
+        let rig = SendingRig()
         let screen = try await fixture.screen(
             session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
+            store: SentMessageStore(directory: directory), rig: rig)
         defer {
             fixture.finish(screen)
             try? FileManager.default.removeItem(at: directory)
@@ -340,6 +340,8 @@ struct IPadKeyboardDropTests {
                 waitingCount: index == 3 ? 1 : 0, isBlocking: index == 3)
         }
         pages.prepare(items: items)
+        // The page provider reuses the chat it creates here when the desk opens it.
+        withIsolatedChatStores { _ = pages.chatController(for: "agent-0") }
         let pad = PadShellViewController(
             pageProvider: pages, attention: pages.attention, openAsk: { _ in })
         pad.chrome.summaries = pages.summaries
@@ -356,7 +358,6 @@ struct IPadKeyboardDropTests {
         pad.beginAppearanceTransition(true, animated: false)
         pad.endAppearanceTransition()
         defer {
-            ChatCompositionCache.shared.removeComposition(for: "pad-fixture-agent-0")
             pad.beginAppearanceTransition(false, animated: false)
             pad.endAppearanceTransition()
             pad.releasePages()

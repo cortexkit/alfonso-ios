@@ -11,22 +11,42 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 approval-words = { workspace = true }
+automation-review = { workspace = true }
 base64 = "0.22"
 card-words = { workspace = true }
 cause-words = { workspace = true }
+chat-files = { workspace = true }
+chat-outbox = { workspace = true }
+chat-own = { workspace = true }
+computer-devices = { workspace = true }
+devices-page = { workspace = true }
 link-words = { workspace = true }
+speech-hints = { workspace = true }
 model-change = { workspace = true }
+outbox-words = { workspace = true }
+permission-words = { workspace = true }
 phone-approval = { workspace = true }
+phone-folders = { workspace = true }
+phone-history = { workspace = true }
+phone-merge = { workspace = true }
+phone-permissions = { workspace = true }
+phone-restore = { workspace = true }
 phone-signed = { workspace = true }
 phone-worker = { workspace = true }
+presence-results = { workspace = true }
+remove-computer = { workspace = true }
+review-news = { workspace = true }
+restore-words = { workspace = true }
 sentences = { workspace = true }
 serde = { workspace = true }
+serde_ignored = "0.1"
 serde_json = { workspace = true, features = ["raw_value"] }
 service-answers = { workspace = true }
 signed-answers = { workspace = true }
 tick-list = { workspace = true }
 
 [dev-dependencies]
+chat-files-fakes = { workspace = true }
 p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 # Has the recorded cards of the shared reader.
 phone-signed-fakes = { workspace = true }

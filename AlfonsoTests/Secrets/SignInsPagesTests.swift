@@ -815,7 +815,7 @@ private func write(_ window: UIWindow, _ name: String) throws {
         let source = UnifiedSignInsModel.Source(computer: SignInsPagesTestsHelpers.work, client: client)
         environment.connections.updateComputers([.init(id: SignInsPagesTestsHelpers.work.key, name: SignInsPagesTestsHelpers.work.name, client: client)], accountID: account)
         let row = try #require(try SignInList.decode(lifecycleList()).rows.first)
-        let scope = UnifiedSignInsModel.Scope.Identity(account: account, accountVisit: ObjectIdentifier(environment.connections.removals),
+        let scope = UnifiedSignInsModel.Scope.Identity(account: account, accountVisit: ObjectIdentifier(environment.connections.accountVisit),
                                                       sources: [source.identity])
         let binding = UnifiedSignInsModel.RowBinding(scope: scope, row: .init(computerKey: SignInsPagesTestsHelpers.work.key, row: row))
         router.startHome()

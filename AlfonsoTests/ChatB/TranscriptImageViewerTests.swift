@@ -217,8 +217,8 @@ struct TranscriptImageViewerTests {
         let client = PendingFullResolutionViewerClient()
         let controller = AlfonChatViewController(
             agentLabel: "Full image fixture", session: "ses_full",
-            sender: ViewerFixtureSender(), client: client,
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client,
+            harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         let fullBytes = imageData(size: CGSize(width: 6400, height: 3600), color: .systemIndigo)
         let reference = TranscriptAttachmentThumbnailReference.mediaDigest(AttachmentUploadPlan.digestHex(of: fullBytes))
@@ -266,8 +266,8 @@ struct TranscriptImageViewerTests {
         let client = PendingFullResolutionViewerClient()
         let controller = AlfonChatViewController(
             agentLabel: "Refusal fixture", session: "ses_refused",
-            sender: ViewerFixtureSender(), client: client,
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client,
+            harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         let source = try #require(TranscriptImageSource(
             identity: .attachment(.mediaDigest("att_refused")),
@@ -330,8 +330,8 @@ struct TranscriptImageViewerTests {
         let client = PendingFullResolutionViewerClient()
         let controller = AlfonChatViewController(
             agentLabel: "Local fixture", session: "ses_local",
-            sender: ViewerFixtureSender(), client: client,
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client,
+            harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         let selection = TranscriptImageSelection(
             source: controller.imageSourceForViewer(source),
@@ -362,8 +362,8 @@ struct TranscriptImageViewerTests {
         let client = PendingFullResolutionViewerClient()
         let controller = AlfonChatViewController(
             agentLabel: "Pending fixture", session: "ses_pending",
-            sender: ViewerFixtureSender(), client: client,
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client,
+            harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         // The viewer wrapper leaves non-attachment identities untouched, so no
         // fetch task exists to run.
@@ -378,8 +378,8 @@ struct TranscriptImageViewerTests {
         let client = PendingFullResolutionViewerClient()
         let controller = AlfonChatViewController(
             agentLabel: "Cancellation fixture", session: "ses_cancel",
-            sender: ViewerFixtureSender(), client: client,
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client,
+            harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         let source = try #require(TranscriptImageSource(
             identity: .attachment(.mediaDigest("att_cancel")),
@@ -580,16 +580,6 @@ private actor PendingFullResolutionViewerClient: ManagementClient {
         pending.resume(throwing: CancellationError())
     }
 
-}
-
-private actor ViewerFixtureSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        .delivered
-    }
 }
 
 private actor ViewerFixtureClient: ManagementClient {

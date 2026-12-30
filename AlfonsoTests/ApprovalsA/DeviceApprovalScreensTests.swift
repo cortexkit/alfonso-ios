@@ -77,6 +77,17 @@ struct DeviceApprovalCardPresentationTests {
         #expect(shown.note == "Another device has to approve this phone. If you didn't ask for this, cancel it.")
     }
 
+    /// The account service lets a cancelled device ask again only a day later. Whoever cancels by mistake should have read that before.
+    @Test func whereARequestToJoinCanBeCancelledTheCardSaysWhatThatCosts() throws {
+        let sentence = "If you cancel, this device can ask again only after 24 hours."
+        #expect(S.present(try S.enrollment()).cancelNote == sentence)
+        #expect(S.present(try S.enrollment(thisPhone: true)).cancelNote == sentence)
+        #expect(S.present(try S.enrollment(), key: .successorRequired).cancelNote == nil)
+        #expect(S.present(try S.enrollment(), outcome: .outcomeUnknown).cancelNote == nil)
+        #expect(S.present(try S.removal()).cancelNote == nil)
+        #expect(S.present(try S.merge()).cancelNote == nil)
+    }
+
     @Test func aPredecessorIsNamedWhenTheRegistryVouchesForIt() throws {
         // The predecessor carries the fingerprint of the sample target's own
         // keys, so a registry row with those keys can lend it its name.
@@ -307,7 +318,8 @@ struct DeviceApprovalCardPresentationTests {
         #expect(check.code == nil)
         #expect(check.matches(card.comparisonCode))
         #expect(check.lead == "Type the code shown on \u{201C}Office computer\u{201D}.")
-        #expect(check.warning == "Only approve if you asked to add this device. If you didn't, cancel the request.")
+        #expect(check.warning == "Only approve if you asked to add this device. If you didn't, cancel the request. "
+            + "If you cancel, this device can ask again only after 24 hours.")
         #expect(check.confirmTitle == "Verify it’s you to approve")
         #expect(!check.isDestructive)
         #expect(check.otherCancelsRequest)

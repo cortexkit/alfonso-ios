@@ -9,8 +9,8 @@ import Foundation
 /// call, over the same connection: a second client would open a second
 /// connection, and a computer keeps only one per phone.
 protocol ModuleRoutingClient: ManagementClient {
+    /// Upload calls do not add ambient caller fields; chunks carry a raw framed body.
     func uploadCall(method: String, params: [String: any Sendable], payload: Data?, module: String, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data
-    func uploadPayloadLimit(module: String) async throws -> Int
     func call(method: String, params: [String: any Sendable], module: String) async throws -> Data
     /// `callTracked` sent to `module`, so a lost reply can be read back by its
     /// effect id (`ManagementClient.settledOutcome`).
@@ -34,10 +34,6 @@ extension ModuleRoutingClient {
     }
 
     func uploadCall(method: String, params: [String: any Sendable], payload: Data?, module: String, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
-        throw UndispatchedCallError(ManagementCallError(message: "Project uploads are unavailable."))
-    }
-
-    func uploadPayloadLimit(module: String) async throws -> Int {
         throw UndispatchedCallError(ManagementCallError(message: "Project uploads are unavailable."))
     }
 
@@ -92,6 +88,7 @@ struct ModuleRoutedClient: ManagementClient {
         FedOperation.sessionEnqueueUserMessage.rawValue,
         FedOperation.sessionStop.rawValue,
         FedOperation.sessionChatTakeBack.rawValue,
+        FedOperation.sessionRetryUnsent.rawValue,
     ]
 
     /// The relay operations of the commands a person runs on a head chat's
@@ -153,20 +150,6 @@ struct ModuleRoutedClient: ManagementClient {
             return try await base.settledOutcome(ofEffect: effect, method: method, timeout: timeout, module: module)
         }
         return try await base.settledOutcome(ofEffect: effect, method: method, timeout: timeout)
-    }
-
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
-        guard operations.contains(method), Self.uploadOperations.contains(method) else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        return try await base.uploadCall(method: method, params: params, payload: payload, module: module, dispatchAllowed: dispatchAllowed)
-    }
-
-    func uploadPayloadLimit() async throws -> Int {
-        guard Self.uploadOperations.isSubset(of: operations) else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        return try await base.uploadPayloadLimit(module: module)
     }
 
     func watch(method: String, params: [String: any Sendable]) async throws -> any ManagementWatch {

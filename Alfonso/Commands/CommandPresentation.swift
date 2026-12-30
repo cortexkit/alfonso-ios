@@ -95,6 +95,8 @@ enum CommandWording {
         // Nothing started: the module hasn't read the chat yet, or the chat
         // must run once more first. Trying again later works.
         case "not_ready": return String(localized: .Commands.commandNotReady)
+        // Summaries end only between two finished turns, and there is none yet.
+        case "no_safe_boundary": return String(localized: .Commands.commandNoBoundary)
         case "not_applied": return String(localized: .Commands.commandNothingChanged)
         // The facts beside it say how much was stopped and how much may still run.
         case "stop_incomplete": return String(localized: .Commands.commandStopIncomplete)

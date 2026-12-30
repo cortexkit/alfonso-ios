@@ -19,6 +19,11 @@ enum SecretHomeProbe {
     /// waiting out a longer transport dial for a computer that cannot be reached.
     static let computerTimeout: Duration = .seconds(15)
     typealias Deadline = @Sendable (String) async throws -> Void
+    /// How long the computer whose list the page already showed may take to
+    /// answer before another one that answered sooner takes its place. Without
+    /// it, each refresh could move the page to another vault's list, and what
+    /// it had just said about a change would be gone.
+    static let headStart: Duration = .milliseconds(1_500)
 
     static func waitForDeadline(_ computerKey: String) async throws {
         try await Task.sleep(for: computerTimeout)
@@ -40,16 +45,20 @@ enum SecretHomeProbe {
     /// unanswered. Returns the final reading after every computer has settled.
     static func resolve(
         _ computers: [SecretHomeComputer], remembered: SecretHome.Home?,
-        deadline: @escaping Deadline = waitForDeadline,
+        deadline: @escaping Deadline = waitForDeadline, headStart: Duration = headStart,
         progress: @escaping @Sendable (SecretHome.Resolution, Reading) async -> Void = { _, _ in }
     ) async -> (resolution: SecretHome.Resolution, reading: Reading) {
         // The home an earlier reading of this check found. Switched vaults are
         // equivalent, so a later answer from another one never moves the page
         // off a home it may already be reading from.
         var held: SecretHome.Home?
-        let reading = await read(computers, deadline: deadline) { reading in
+        let reading = await read(computers, deadline: deadline, headStart: remembered == nil ? nil : headStart) { reading, isEarly in
             let resolution = resolve(reading, remembered: remembered, held: held)
-            if case let .found(home, _) = resolution { held = home }
+            if case let .found(home, _) = resolution {
+                if isEarly, held == nil, let remembered, home.computerKey != remembered.computerKey,
+                   reading.pending.contains(where: { $0.computerKey == remembered.computerKey }) { return }
+                held = home
+            }
             await progress(resolution, reading)
         }
         return (resolve(reading, remembered: remembered, held: held), reading)
@@ -65,12 +74,14 @@ enum SecretHomeProbe {
     }
 
     /// Each computer checks its own catalog and then answers independently.
-    /// `progress` runs after each answer, one at a time, before this returns.
+    /// `progress` runs after each answer and once `headStart` is over, one at a
+    /// time, before this returns; its flag is true during the head start.
     static func read(
-        _ computers: [SecretHomeComputer], deadline: @escaping Deadline = waitForDeadline,
-        progress: (Reading) async -> Void = { _ in }
+        _ computers: [SecretHomeComputer], deadline: @escaping Deadline = waitForDeadline, headStart: Duration? = nil,
+        progress: (Reading, Bool) async -> Void = { _, _ in }
     ) async -> Reading {
-        let (events, continuation) = AsyncStream.makeStream(of: (Int, ComputerAnswer).self)
+        // An event without an answer is the end of the head start.
+        let (events, continuation) = AsyncStream.makeStream(of: (Int, ComputerAnswer)?.self)
         var workers: [Task<Void, Never>] = []
         for (index, computer) in computers.enumerated() {
             workers.append(Task {
@@ -85,6 +96,12 @@ enum SecretHomeProbe {
                 }
             })
         }
+        if let headStart {
+            workers.append(Task {
+                do { try await Task.sleep(for: headStart) } catch { return }
+                continuation.yield(nil)
+            })
+        }
         // A cancelled connection may not return promptly. Finishing the stream
         // bounds this check without waiting for that connection to cooperate.
         defer {
@@ -93,14 +110,20 @@ enum SecretHomeProbe {
         }
         var answers: [Int: ComputerAnswer] = [:]
         var reading = Self.reading(computers, answers: answers)
+        var isEarly = headStart != nil
         guard !computers.isEmpty else { return reading }
-        for await (index, answer) in events {
+        for await event in events {
+            guard let (index, answer) = event else {
+                isEarly = false
+                await progress(reading, isEarly)
+                continue
+            }
             guard answers[index] == nil else { continue }
             answers[index] = answer
             workers[index * 2].cancel()
             workers[index * 2 + 1].cancel()
             reading = Self.reading(computers, answers: answers)
-            await progress(reading)
+            await progress(reading, isEarly)
             if answers.count == computers.count { break }
         }
         return reading

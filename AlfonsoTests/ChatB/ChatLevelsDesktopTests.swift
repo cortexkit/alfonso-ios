@@ -100,7 +100,7 @@ struct ChatLevelsDesktopTests {
             everything.kinds[kind.id]?.show == true && everything.kinds[kind.id]?.short == false
         })
         let apart = table.kinds.map(\.id).filter { everything.kinds[$0]?.group == false }
-        #expect(apart == ["sent", "arrivals"])
+        #expect(apart == ["commentary", "sent", "arrivals"])
     }
 
     private func values(_ level: String, in table: ChatLevelsTable) throws -> ChatLevelsTable.Values {

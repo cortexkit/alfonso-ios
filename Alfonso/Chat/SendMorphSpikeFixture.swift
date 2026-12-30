@@ -1,4 +1,5 @@
 #if DEBUG
+import SignedKit
 import UIKit
 
 /// An offline chat for recording the send effect on a simulator.
@@ -20,8 +21,6 @@ import UIKit
 ///   the sent message back as the user's own turn this long after the send,
 ///   so the sent row is replaced by the transcript's row, as on a phone
 ///   talking to a real computer.
-/// - `ALFONSO_SEND_MORPH_DELAY=<seconds>`: the computer confirms the send
-///   this long after it, instead of at once.
 /// - `ALFONSO_SEND_MORPH_STEPPED=1`: frame by frame (`SendMorph.SteppedClock`).
 /// - `ALFONSO_SEND_MORPH_SLOW=<factor>`: slow motion (`SendMorph.SlowMotionClock`).
 ///
@@ -31,7 +30,7 @@ import UIKit
 enum SendMorphSpikeFixture {
     /// The sent message, for the transcript to read back as the user's turn.
     private actor Echo {
-        static let shared = Echo()
+        nonisolated static let shared = Echo()
         private var sent: (text: String, clientMessageID: String, due: Date)?
 
         func note(text: String, clientMessageID: String, after seconds: TimeInterval) {
@@ -73,24 +72,28 @@ enum SendMorphSpikeFixture {
         }
     }
 
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            let environment = ProcessInfo.processInfo.environment
-            // Both waits count the effect's time, which a slowed recording
-            // stretches by its factor.
-            let slowing = max(1, Double(environment["ALFONSO_SEND_MORPH_SLOW"] ?? "") ?? 1)
-            if let echo = TimeInterval(environment["ALFONSO_SEND_MORPH_ECHO"] ?? "") {
-                await Echo.shared.note(text: message, clientMessageID: clientMessageID, after: echo * slowing)
+    static let words = "Testing the send effect"
+
+    /// Keeps what is sent here apart from the messages of the app, and has no computer to send it to.
+    private static func makeOutbox() -> OutboxDriver {
+        let store = WrittenStore(directory: FileManager.default.temporaryDirectory.appending(path: "send-morph-\(UUID().uuidString)"))
+        let outbox = OutboxDriver(store: store, drafts: .shared, computers: SendingComputers())
+        // The effect's time counts, too, which a slowed recording stretches by its factor.
+        let environment = ProcessInfo.processInfo.environment
+        let slowing = max(1, Double(environment["ALFONSO_SEND_MORPH_SLOW"] ?? "") ?? 1)
+        if let echo = TimeInterval(environment["ALFONSO_SEND_MORPH_ECHO"] ?? "") {
+            _ = outbox.observe { [weak outbox] news in
+                for message in outbox?.messages() ?? [] where news.messages.contains(message.id) {
+                    let text = message.text, id = message.id
+                    Task { await Echo.shared.note(text: text, clientMessageID: id, after: echo * slowing) }
+                }
             }
-            if let delay = Double(environment["ALFONSO_SEND_MORPH_DELAY"] ?? ""), delay > 0 {
-                try? await Task.sleep(for: .seconds(delay * slowing))
-            }
-            return .delivered
         }
+        Task { await outbox.start() }
+        return outbox
     }
 
-    static let words = "Testing the send effect"
+    private static let outbox = makeOutbox()
 
     /// Notes, on the effect's clock, when a finger goes down and comes up,
     /// for the recording script to hold the press an exact number of frames.
@@ -130,7 +133,7 @@ enum SendMorphSpikeFixture {
         let environment = ProcessInfo.processInfo.environment
         let controller = AlfonChatViewController(
             agentLabel: "Alfonso", session: "send-morph-spike-\(UUID().uuidString)",
-            sender: Sender(), client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil),
+            client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil), outbox: outbox,
             // The thinking bubble shows only on a screen in the foreground; the
             // fixture reports foreground only when ALFONSO_SEND_MORPH_THINKING is 1.
             isForeground: { environment["ALFONSO_SEND_MORPH_THINKING"] == "1" })

@@ -198,7 +198,10 @@ fn sealed_field() -> Vec<Value> {
     let number = sent["number"].as_u64().unwrap();
     assert_eq!(sent["sealed"], true);
     assert_eq!(params(sent)["inputs"], request["params"]["inputs"]);
-    assert_eq!(walk.wire.may_leave(number), json!({"ok": true}));
+    assert_eq!(
+        walk.wire.may_leave(number, walk.now.steady),
+        json!({"ok": true})
+    );
     let repeated = answer(
         &mut walk,
         &outgoing,
@@ -209,7 +212,10 @@ fn sealed_field() -> Vec<Value> {
     assert_eq!(sent["call"]["params"], repeat["call"]["params"]);
     assert_eq!(sent["until"], repeat["until"]);
     assert_ne!(sent["number"], repeat["number"]);
-    assert_eq!(walk.wire.may_leave(number), json!({"ok": false}));
+    assert_eq!(
+        walk.wire.may_leave(number, walk.now.steady),
+        json!({"ok": false})
+    );
     let end = recorded("sealed-text-v1.2/approve-repeat-reply.json");
     answer_from_computer(&mut walk, &repeated, &end);
     assert!(matches!(
@@ -592,6 +598,125 @@ fn shared_replies_match_fixture() {
             "bridge replies changed; review and regenerate with WRITE_APPROVAL_FIXTURES=1"
         );
     }
+}
+
+fn recovery_key(case: &str) -> Value {
+    let sample =
+        recorded("../../phone-signed/fixtures/vault-recovery-transfer-served-v1/phone-wins.json");
+    let cases = sample["cases"].as_array().unwrap();
+    let case = cases.iter().find(|one| one["case"] == case).unwrap();
+    case["reply"]["result"].clone()
+}
+
+const GIVING_VAULT: &str = "fed-computer:9a1b770246dc582398a10d395abc782d";
+
+/// Opens the card and reads it until the yes is offered. The rules want the computer's time from a reading that began after they knew
+/// who signs.
+fn open_recovery_key(walk: &mut Walk, card: &Value, key: &SigningKey) -> Value {
+    let opened = walk.open(card, Some(GIVING_VAULT));
+    let shown = opened.clone();
+    signing(walk, key, SecondKey::Not);
+    let again = walk.read_card(&opened, card);
+    if walk
+        .previous_page
+        .as_ref()
+        .unwrap()
+        .signed
+        .as_ref()
+        .unwrap()
+        .yes
+        .is_none()
+    {
+        walk.read_card(&again, card);
+    }
+    walk.passes(1_000);
+    shown
+}
+
+/// What stands on the page comes from the statement of the vault.
+#[test]
+fn a_recovery_key_for_another_computer_is_shown_with_four_lines() {
+    let card = recovery_key("phone-get");
+    let mut walk = Walk::new(1_900_000_000_000);
+    let reply = walk.open(&card, Some(GIVING_VAULT));
+    let (page, words) = (&reply["page"], &reply["words"]);
+    assert_eq!(page["what"]["kind"], json!({"recovery_transfer": {}}));
+    assert_eq!(page["signed"]["facts"], json!({"recovery_transfer": {}}));
+    let signed = &words["signed"];
+    assert!(signed["yes"].is_null() && !signed["no_yes"].as_array().unwrap().is_empty());
+    let rows = signed["transfer"]["rows"].as_array().unwrap();
+    assert_eq!(rows.len(), 4);
+    assert!(
+        rows.iter()
+            .all(|row| !row["title"].is_null() && !row["line"].is_null())
+    );
+}
+
+/// The app has to write the entry down before the answer leaves, and may only forget it when these rules name it.
+#[test]
+fn a_yes_to_a_recovery_key_names_the_entry_for_the_disk_until_its_end() {
+    let (card, key) = (recovery_key("phone-get"), key(7));
+    let mut walk = Walk::new(1_900_000_000_000);
+    open_recovery_key(&mut walk, &card, &key);
+    let sign = sign_request(&mut walk);
+    // The signature is followed by one more look at the card, and only then something leaves.
+    let checks = sign_end(&mut walk, &sign, "sign", &key);
+    let sent = walk.read_card(&checks, &card);
+    let sent = action(&sent, "answer").clone();
+    let (number, entry) = (sent["number"].as_u64().unwrap(), sent["transfer"].clone());
+    assert_eq!(
+        (&entry["computer"], &entry["id"]),
+        (&json!(COMPUTER), &card["elicitationId"])
+    );
+    assert_eq!(entry["pairing"], "11111111111111111111111111111111");
+    let start = walk.now.steady;
+    assert_eq!(walk.wire.may_leave(number, start), json!({"ok": true}));
+    // An end that the rules haven't heard of yet counts as well.
+    let end = walk.direct.wake_at().unwrap();
+    assert_eq!(walk.wire.may_leave(number, end), json!({"ok": false}));
+
+    // The app ends before an answer comes. With the entry the next start offers nothing, and without the whole log there's no start.
+    let mut later = Walk::new(1_900_000_100_000);
+    later.wire = Wire::start(later.now, json!([entry])).unwrap();
+    let kept = later.direct_attempt(&entry);
+    later.direct = Approval::with_transfer_attempts(later.now, Ok(vec![kept])).unwrap();
+    open_recovery_key(&mut later, &card, &key);
+    let page = later.previous_page.as_ref().unwrap();
+    assert!(
+        page.options.is_empty()
+            && page
+                .signed
+                .as_ref()
+                .is_none_or(|signed| signed.yes.is_none())
+    );
+    let mut other = entry.clone();
+    other["envelope_sha256"] = json!("0".repeat(64));
+    let mut broken = entry.clone();
+    broken["pairing"] = json!("");
+    for log in [
+        json!([entry, other]),
+        json!([broken]),
+        json!(null),
+        json!([{}]),
+    ] {
+        assert!(Wire::start(later.now, log).is_none());
+    }
+
+    // Its own end lets it go. The recorded one has another envelope, because another key signed it.
+    let mut won = recovery_key("phone-allow-wins");
+    won["elicitation"]["vaultRecoveryTransfer"]["envelope_sha256"] =
+        entry["envelope_sha256"].clone();
+    won["elicitation"]["answeredDevice"] = entry["pairing"].clone();
+    let settled = answer_from_computer(
+        &mut walk,
+        &json!({"actions": [{"answer": sent}]}),
+        &json!({"result": won}),
+    );
+    assert_eq!(settled["settled_transfers"], json!([entry]));
+    let State::Settled(how) = &walk.previous_page.as_ref().unwrap().state else {
+        panic!("it has an end");
+    };
+    assert_eq!(how.how, Ending::ApprovalRecorded);
 }
 
 /// The person ticks something and taps the no before the page is drawn again, so the tap names the ticks from before.

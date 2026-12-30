@@ -7,7 +7,7 @@ use std::{
 
 use cause_words::{
     Asked, Causes, Names, Quote, Reader, Step, Told, Where, command_title, details, link_title,
-    on_computer, tell,
+    next_try, on_computer, tell,
 };
 use sentences::{Language, Of, Sentence};
 use serde::Deserialize;
@@ -184,6 +184,7 @@ words! {
         OpenFonsos => "open_fonsos",
         RepairRoom => "repair_room",
         OpenAutomations => "open_automations",
+        OpenComputers => "open_computers",
     }
 }
 
@@ -239,6 +240,31 @@ pub unsafe extern "C" fn rules_causes(request: *const u8, len: usize, reply: *mu
         .unwrap_or_else(|_| json!({"refused": {"panicked": {}}}));
     // SAFETY: the caller promises the output pointer.
     unsafe { reply.write(Reply::new(says.to_string())) };
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct NextTry {
+    /// Both in Unix milliseconds of one clock.
+    at: i64,
+    now: i64,
+    languages: Vec<String>,
+}
+
+/// When something that waits is tried again. `request` is `{at, now, languages}`, and the reply is a sentence, or null once that time has passed.
+///
+/// # Safety
+/// `request` is NULL or points to `len` readable bytes for the call, and `reply` points to writable memory for a [`Reply`].
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rules_next_try(request: *const u8, len: usize, reply: *mut Reply) {
+    // SAFETY: the caller promises the bytes.
+    let request = unsafe { input(request, len) };
+    let (_, says) = crate::rules_handle::start(request, |asked: NextTry| {
+        let language = Language::choose(&asked.languages);
+        ((), next_try(language, Some(asked.at), asked.now).say())
+    });
+    // SAFETY: the caller promises the output pointer.
+    unsafe { reply.write(says) };
 }
 
 #[cfg(test)]

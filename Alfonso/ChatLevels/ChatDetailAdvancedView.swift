@@ -42,7 +42,7 @@ final class ChatDetailAdvancedView: UIStackView {
         let stretchCard = Self.card()
         for stretch in table.stretches {
             var config = UIButton.Configuration.plain()
-            config.title = stretch.label
+            config.title = stretch.title
             config.titleLineBreakMode = .byWordWrapping
             config.imagePadding = 12
             config.contentInsets = .init(top: 6, leading: 12, bottom: 6, trailing: 12)
@@ -113,7 +113,7 @@ final class ChatDetailAdvancedView: UIStackView {
         for kind in kinds { kind.useLargeTextLayout(large) }
         let font = ChatDetailUI.font(.subheadline, maximum: 30, traits: traitCollection)
         for (stretch, button) in stretches {
-            button.configuration?.attributedTitle = ChatDetailUI.title(stretch.label, font: font)
+            button.configuration?.attributedTitle = ChatDetailUI.title(stretch.title, font: font)
         }
     }
 
@@ -176,13 +176,13 @@ final class ChatDetailAdvancedView: UIStackView {
         init(kind: ChatLevelsTable.Kind, change: @escaping (WritableKeyPath<ChatLevelsTable.KindValues, Bool>, Bool) -> Void) {
             self.kind = kind
             let prefix = "chat-detail.kind.\(kind.id)"
-            let group = KindControl(title: String(localized: .ChatLevels.detailGroup), name: kind.label, id: "\(prefix).group", supported: kind.canStandApart) {
+            let group = KindControl(title: String(localized: .ChatLevels.detailGroup), name: kind.title, id: "\(prefix).group", supported: kind.canStandApart) {
                 change(\.group, $0)
             }
-            let collapse = KindControl(title: String(localized: .ChatLevels.detailCollapse), name: kind.label, id: "\(prefix).collapse", supported: kind.shortForm != nil) {
+            let collapse = KindControl(title: String(localized: .ChatLevels.detailCollapse), name: kind.title, id: "\(prefix).collapse", supported: kind.shortTitle != nil) {
                 change(\.short, $0)
             }
-            collapse.toggle?.accessibilityHint = kind.shortForm
+            collapse.toggle?.accessibilityHint = kind.shortTitle
             controls = [group, collapse]
             super.init(frame: .zero)
             axis = .vertical
@@ -190,10 +190,10 @@ final class ChatDetailAdvancedView: UIStackView {
             directionalLayoutMargins = .init(top: 1, leading: 0, bottom: 1, trailing: Self.margin)
             tuning.spacing = Self.columnGap
             for control in controls { tuning.addArrangedSubview(control.stack) }
-            name.text = kind.label
+            name.text = kind.title
             name.isAccessibilityElement = false
             name.adjustsFontForContentSizeCategory = false
-            eye.accessibilityLabel = kind.label
+            eye.accessibilityLabel = kind.title
             eye.accessibilityIdentifier = "\(prefix).show"
             eye.addAction(UIAction { [weak self] _ in
                 guard let self else { return }
@@ -242,7 +242,7 @@ final class ChatDetailAdvancedView: UIStackView {
             let columns = usesLargeText ? 0 : 2 * Self.columnWidth + Self.columnGap + Self.labelGap
             let available = bounds.width - eyeWidth.constant - Self.margin - columns
             let preferred = ChatDetailUI.font(usesLargeText ? .body : .subheadline, maximum: 47, traits: traitCollection)
-            let widest = kind.label.split(whereSeparator: \.isWhitespace).map {
+            let widest = kind.title.split(whereSeparator: \.isWhitespace).map {
                 (String($0) as NSString).size(withAttributes: [.font: preferred]).width
             }.max() ?? 0
             let font = available > 1 && widest > available

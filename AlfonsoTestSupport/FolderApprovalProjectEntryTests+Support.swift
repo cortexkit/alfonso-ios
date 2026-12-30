@@ -6,12 +6,11 @@ import UIKit
 
 @MainActor @Observable
 final class ProjectFolderVisit {
-    typealias Inventory = FolderApprovalInventoryFixtures
     nonisolated static let routeRoot = "/Old/Field Notes"
-    static let path = "/Users/lee/Writing/Field Notes"
+    static let path = "/work/Field Notes"
     static let archive = "/Volumes/Archive/Field Notes"
-    static let key = FolderApprovalScenario.key
-    static let account = FolderApprovalScenario.account
+    static let key = PretendFolders.key
+    static let account = PretendFolders.account
     static let projectID = "pj-one"
     static let agentID = "fonso"
 
@@ -22,37 +21,30 @@ final class ProjectFolderVisit {
 
     var holder: Holder?
     var name = "Studio"
-    let client: FolderApprovalDispatchClient
+    let client: PretendFolders
     let peer: ProjectFolderPeer
     let store = CatalogReviewStore()
-    let coordinator: FolderApprovalCoordinator
+    let driver: FolderDriver
     @ObservationIgnored lazy var projectModel = makeProjectModel()
 
     init(inventory: Data? = nil, holder: Holder? = .init()) throws {
-        client = try FolderApprovalDispatchClient(inventory: inventory ?? Self.inventory())
+        client = try PretendFolders(inventory ?? Self.inventory())
         peer = ProjectFolderPeer(folders: client, projectID: Self.projectID)
         self.holder = holder
-        coordinator = FolderApprovalCoordinator(resolveBinding: store.binding)
+        driver = FolderDriver(languages: ["en"])
         store.setLiveBindings(accountID: Self.account, computers: [.init(publicKey: Self.key, client: peer)])
+        driver.know([.init(key: Self.key, name: name, client: client)])
     }
 
-    static func inventory(approved: Bool = false, identity: String = "bound", includeUnsafe: Bool = false,
-                          replacement: Bool = false) throws -> Data {
-        let unsafe = "/should not speak\u{202e}"
-        var roots = [path]
-        var records = [Inventory.record(root: path, identity: identity,
-                                        epoch: replacement ? FolderApprovalScenario.newEpoch : Inventory.epoch,
-                                        state: approved ? "approved" : "unapproved")]
-        if includeUnsafe {
-            roots.append(unsafe)
-            records.append(Inventory.record(root: unsafe))
-        } else if identity == "bound" {
-            roots.append(archive)
-            records.append(Inventory.record(root: archive, state: "approved"))
-        }
-        let project = Inventory.project(id: projectID, roots: roots, records: records)
-        let outside = Inventory.project(id: "other", roots: ["/not-this-project"], records: replacement ? [] : nil)
-        return try Inventory.data(projects: [outside, project], workspaces: [Inventory.workspace()])
+    static func inventory(approved: Bool = false) throws -> Data {
+        var project = PretendFolders.project(projectID, name: "Field Notes", root: path, state: approved ? "approved" : "unapproved")
+        let archive = PretendFolders.project(projectID, name: "Field Notes", root: Self.archive, state: "approved")
+        let first = try #require(project["rootRecords"] as? [[String: Any]])
+        let second = try #require(archive["rootRecords"] as? [[String: Any]])
+        project["roots"] = [path, Self.archive]
+        project["rootRecords"] = first + second
+        let outside = PretendFolders.project("pj-birch", name: "Birch", root: "/work/birch")
+        return try PretendFolders.list(projects: [outside, project], workspaces: [PretendFolders.workspace()])
     }
 
     func makeProjectModel() -> CatalogProjectModel {
@@ -64,16 +56,9 @@ final class ProjectFolderVisit {
             guard let binding = self?.store.binding(accountID: Self.account, computerKey: computer.publicKey),
                   binding.client === computer.client else { return nil }
             return { binding.isLive }
-        }, makeFolderModel: { [weak self] _ in
-            self?.makeFolders(scope: .project(fonsoID: Data(Self.agentID.utf8), projectID: Data(Self.projectID.utf8)))
-        })
-    }
-
-    func makeFolders(scope: FolderApprovalScope = .computer) -> FolderApprovalModel? {
-        guard let binding = store.binding(accountID: Self.account, computerKey: Self.key) else { return nil }
-        let client = client
-        return FolderApprovalModel(binding: binding, coordinator: coordinator, computerLabel: name, scope: scope,
-            offerCheck: { _, operation in await client.offer(operation) }, sessionSerial: { client.session.current })
+        }, folderDriver: { [weak self] _ in
+            self?.driver
+        }, markFolderPath: { [weak self] in self?.driver.path($0) ?? [] })
     }
 
     func projectPage(model: CatalogProjectModel? = nil, roots: [String] = [ProjectFolderVisit.routeRoot],

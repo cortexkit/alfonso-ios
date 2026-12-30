@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 import Testing
 
 enum UserFacingCopyTestsHelpers {
@@ -22,13 +23,35 @@ enum UserFacingCopyTestsHelpers {
 
     /// Only what the file takes from the catalogs.
     static func catalogLiterals(in file: URL) throws -> [Literal] {
-        let source = try String(contentsOf: file, encoding: .utf8)
+        let source = try String(contentsOf: file, encoding: .utf8) as NSString
+        // Where the file first names each symbol, by the symbol.
+        var uses: [String: Int] = [:]
+        for match in symbols.matches(in: source as String, range: NSRange(location: 0, length: source.length)) {
+            let symbol = source.substring(with: match.range)
+            if uses[symbol] == nil { uses[symbol] = match.range.location }
+        }
+        guard !uses.isEmpty else { return [] }
         return try catalogCopy(for: file).flatMap { entry -> [Literal] in
-            let references = entry.references.map { "\(NSRegularExpression.escapedPattern(for: $0))\\b" }
-            guard let use = source.range(of: references.joined(separator: "|"), options: .regularExpression) else { return [] }
-            let line = source[..<use.lowerBound].reduce(1) { $1.isNewline ? $0 + 1 : $0 }
+            guard let use = entry.references.compactMap({ uses[$0] }).min() else { return [] }
+            let line = source.substring(to: use).utf8.count { $0 == UInt8(ascii: "\n") } + 1
             return entry.values.map { Literal(line: line, text: $0) }
         }
+    }
+
+    private static let symbols = try! NSRegularExpression(pattern: #"\.[A-Z]\w*\.[a-z]\w*"#)
+
+    /// The literals of every file of the app and its extensions, read once for all the tests that look through them.
+    private static let ofTheApp = Result {
+        try Dictionary(uniqueKeysWithValues: sourceFiles(includingShareExtension: true).map { ($0.path, try readCopyLiterals(in: $0)) })
+    }
+
+    /// The file's own literals and the catalogs' texts that it uses.
+    static func copyLiterals(in file: URL) throws -> [Literal] {
+        try ofTheApp.get()[file.path] ?? readCopyLiterals(in: file)
+    }
+
+    private static func readCopyLiterals(in file: URL) throws -> [Literal] {
+        try stringLiterals(in: String(contentsOf: file, encoding: .utf8)) + catalogLiterals(in: file)
     }
 
     /// A test that checks a specific call site sometimes needs the literal there.
@@ -85,7 +108,17 @@ enum UserFacingCopyTestsHelpers {
         }
     }
 
+    private static let readCatalogs = Mutex<[String: [(symbol: String, references: [String], values: [String])]]>([:])
+
+    /// Each catalog is read once: hundreds of files use the same one.
     static func catalogCopy(in directory: URL) throws -> [(symbol: String, references: [String], values: [String])] {
+        if let known = readCatalogs.withLock({ $0[directory.path] }) { return known }
+        let read = try readCatalog(in: directory)
+        readCatalogs.withLock { $0[directory.path] = read }
+        return read
+    }
+
+    private static func readCatalog(in directory: URL) throws -> [(symbol: String, references: [String], values: [String])] {
         let table = directory.lastPathComponent
         let catalog = directory.appendingPathComponent("\(table).xcstrings")
         let decoded = try JSONDecoder().decode(CatalogCopy.self, from: Data(contentsOf: catalog))

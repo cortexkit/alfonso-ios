@@ -8,10 +8,10 @@ final class AnswerHistoryMoreButton: UIButton {
         let title: String
     }
 
-    private let choose: (PermissionsComputer) -> Void
+    private let choose: (String) -> Void
     private var shown: [Computer] = []
 
-    init(choose: @escaping (PermissionsComputer) -> Void) {
+    init(choose: @escaping (String) -> Void) {
         self.choose = choose
         super.init(frame: .zero)
         var style = UIButton.Configuration.glass()
@@ -28,23 +28,13 @@ final class AnswerHistoryMoreButton: UIButton {
 
     required init?(coder: NSCoder) { nil }
 
-    /// With several computers each line names its own.
-    static func computers(of history: AnswerHistoryModel) -> [Computer] {
-        let names = history.names
-        return history.computers.filter { history.deletable.contains($0.id) }.map { computer in
-            Computer(id: computer.id, title: history.computers.count > 1
-                ? String(localized: .Permissions.answersDeleteMenuOn(computer: names.computer(computer.id))) : String(localized: .Permissions.answersDeleteMenu))
-        }
-    }
-
     /// The bar belongs to the page's base, which knows no menus, so the button
     /// is laid over the place where a bar's own trailing button stands.
-    func show(_ computers: [Computer], among paired: [PermissionsComputer], on view: UIView) {
+    func show(_ computers: [Computer], on view: UIView) {
         guard computers != shown || (superview == nil && !computers.isEmpty) else { return }
         shown = computers
-        menu = UIMenu(children: computers.compactMap { row in
-            guard let computer = paired.first(where: { $0.id == row.id }) else { return nil }
-            return UIAction(title: row.title, image: UIImage(systemName: "trash"), attributes: .destructive) { [choose] _ in choose(computer) }
+        menu = UIMenu(children: computers.map { row in
+            UIAction(title: row.title, image: UIImage(systemName: "trash"), attributes: .destructive) { [choose] _ in choose(row.id) }
         })
         isHidden = computers.isEmpty
         if superview == nil { view.addSubview(self) }

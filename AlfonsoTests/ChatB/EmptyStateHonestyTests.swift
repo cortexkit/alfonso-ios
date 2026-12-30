@@ -73,15 +73,16 @@ struct EmptyStateHonestyTests {
     /// own message alone and in silence, which reads as a Fonso that never
     /// replied rather than a chat that couldn't be read.
     @MainActor @Test func aChatThatCannotBeReadSaysSoAboveThePersonsOwnMessage() async throws {
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        let session = UUID().uuidString
-        // The computer took it, and the chat hasn't been read since.
-        var own = SentMessage(id: "own", text: "Are you there?")
-        own.awaitsList = true
-        _ = await store.append(own, forSession: session)
+        let rig = SendingRig()
+        rig.studio.comes()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: "ses_1"))
+        let letter = SendingRig.letter("Are you there?")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await rig.eventually { if case .taken? = rig.driver.message(letter.id)?.state { true } else { false } })
         let computer = ChatListComputer()
         computer.refuse("timeout")
-        let screen = try ChatScreenSupport.makeScreen(client: computer, session: session, store: store)
+        rig.studio.chat = computer
+        let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         defer { screen.window.isHidden = true }
         try #require(await ChatScreenSupport.eventually { ChatScreenSupport.rowTexts(in: screen.window).joined(separator: "\n").contains("Are you there?") })
         let sentence = ChatLoadProblem.notReachable.sentence(computerName: nil)

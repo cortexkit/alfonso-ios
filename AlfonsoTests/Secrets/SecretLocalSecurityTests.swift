@@ -21,7 +21,6 @@ extension SecretLocalUseTests {
         for (index, destination) in ["alice@[2001:db8::1]:2222", "alice@[2001:db8::1:2222]"].enumerated() {
             var object = try SecretLocalVectors.statement(2); object["target"] = targets[index]
             let use = try #require(try SecretUseStatement(bytes: SecretLocalVectors.canonical(object)).localUse)
-            #expect(use.title(computer: "Studio") == "Log in to \(destination) with the ssh key?")
             #expect(use.factLines.contains("Target: \(destination)"))
         }
     }
@@ -34,9 +33,6 @@ extension SecretLocalUseTests {
             var statement = try SecretLocalVectors.statement(2)
             var key = try SecretLocalVectors.object(statement["key"]); key["credential_id"] = id; statement["key"] = key
             #expect(throws: SecretReplyFault.self) { try SecretUseStatement(bytes: SecretLocalVectors.canonical(statement)) }
-            let requestID = try #require(statement["request_id"] as? String)
-            let record = try SecretLocalVectors.record(bytes: SecretLocalVectors.canonical(statement), requestID: requestID)
-            #expect(SecretUseCard.items(record, members: SecretLocalVectors.members).first?.readable == nil)
             var bad = good; bad["credential_id"] = id
             var listing = original; listing["ssh_keys"] = [good, bad]
             let inventory = try SecretReply.inventory(from: SecretLocalVectors.canonical(listing))

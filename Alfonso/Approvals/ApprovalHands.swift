@@ -29,6 +29,12 @@ protocol ApprovalHands: Sendable {
     /// Whether this phone may sign there, now and after every change, until the calling task ends. `couldTakeATap` says that a second key
     /// would be of use for this request, so it's worth making one.
     func signing(for about: ApprovalMachine.SignsFor, couldTakeATap: Bool) -> AsyncStream<ApprovalMachine.Signing>
+    /// Every yes to a recovery key whose end isn't known yet. It throws if one can't be read, and then nothing may be answered.
+    func unsettledRecoveryKeys() throws -> [ApprovalMachine.TransferAttempt]
+    /// Returns once the entry stands on the disk.
+    func keep(_ entry: ApprovalMachine.TransferAttempt) throws
+    /// Deletes this very entry, and not a newer one for the same request.
+    func forget(_ entry: ApprovalMachine.TransferAttempt) throws
     /// Hands over a signed yes that goes to a vault first. `handed` says once whether it's on its way.
     func bringToAVault(_ yes: SignedYes, handed: @escaping @Sendable (ApprovalMachine.Handed) -> Void)
     /// Seals what stands in the page's field, or gives nil. The text itself never gets to the rules.

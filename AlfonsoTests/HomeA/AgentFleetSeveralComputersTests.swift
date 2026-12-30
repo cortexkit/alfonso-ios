@@ -5,16 +5,86 @@ import Testing
 
 /// The agent list read from several paired computers. Each computer's agent
 /// directory and prefrontal are read, every computer is asked where the agents run,
-/// and the answers merge by `AgentFleetMerge`'s rules.
+/// and the shared rules make one list of the answers (`JoinedLists`).
 struct AgentFleetSeveralComputersTests {
-    /// With one computer, that computer holds every agent it lists, so it is
-    /// never asked where its agents run.
-    @Test func oneComputerIsNeverAskedWhereAgentsRun() async throws {
-        let studio = FleetComputer(agents: ["ada", "lin"], running: ["ada": "ses_ada"])
-        let snapshot = try await AgentFleetStore(clients: [studio]).fetch()
+    /// The only computer has every agent it lists. It's asked where they are all the same: one can have moved to a computer that this phone
+    /// isn't paired with.
+    @Test func theOnlyComputerCanSayThatAnAgentHasMovedAway() async throws {
+        let studio = FleetComputer(agents: ["ada", "lin"], running: ["ada": "ses_ada"], held: ["ada", "lin"], holderBox: "box-far")
+        let store = AgentFleetStore(clients: [studio], machineIDs: { ["": "box-studio"] })
+        let snapshot = try await store.fetch()
         #expect(snapshot.rows.map(\.agentId) == ["ada", "lin"])
         #expect(snapshot.holders == ["ada": 0, "lin": 0])
-        #expect(await studio.calls.contains(FedOperation.agentWhereMany.rawValue) == false)
+
+        await studio.serveClaims(status: "held_elsewhere", epoch: 2)
+        let moved = try await store.fetch()
+        #expect(moved.holders.isEmpty)
+        #expect(moved.rows.map(\.state) == [.unknown, .unknown], "what it still says about them is old")
+        #expect(await store.absence(of: "ada") == .onUnpairedComputer)
+    }
+
+    /// A computer that takes over from a lost one answers, but its lists are held until they are back. It is neither away nor empty.
+    @Test @MainActor func aComputerOnItsWayBackSaysSo() async throws {
+        let studio = FleetComputer(agents: ["ada"], running: ["ada": "ses_ada"], held: ["ada"], computerID: "key-studio")
+        let store = AgentFleetStore(clients: [studio])
+        func line() -> String? {
+            ComputerStatus.statuses(computers: [(key: "key-studio", name: "studio")], polled: true, unreachable: store.unreachable,
+                                    comingBack: store.comingBack, lastAnswered: [:], holders: store.snapshot?.holders ?? [:])
+                .first?.line(alertsOff: false, now: Date())
+        }
+        await studio.comeBack(true)
+        _ = try? await store.fetch()
+        #expect(line() == "Being brought back")
+
+        await studio.comeBack(false)
+        _ = try await store.fetch()
+        #expect(store.comingBack.isEmpty)
+        #expect(line() == "Connected · 1 Fonso")
+
+        await studio.comeBack(true)
+        _ = try? await store.fetch()
+        #expect(line() == "Being brought back · 1 Fonso", "the phone still holds what it knew")
+    }
+
+    /// After a start, an agent has its place back before any computer has answered, also one that has never moved.
+    @Test(arguments: ["held_here", "unclaimed"]) @MainActor func anAgentHasItsPlaceAtOnceAfterAStart(status: String) async throws {
+        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: directory) }
+        let studio = FleetComputer(agents: ["ada"], running: ["ada": "ses_ada"], held: ["ada"], computerID: "key-studio")
+        let vm = FleetComputer(agents: ["ada"], computerID: "key-vm")
+        await studio.serveClaims(status: status)
+        await vm.serveClaims(status: status == "held_here" ? "held_elsewhere" : status)
+        func store() -> AgentFleetStore {
+            AgentFleetStore(clients: [studio, vm], disk: AgentFleetDiskCache(file: directory.appendingPathComponent("fleet.json")),
+                            joined: JoinedLists(clients: [studio, vm], disk: .init(file: directory.appendingPathComponent("joined.json"))))
+        }
+        #expect(try await store().fetch().holders == ["ada": 0])
+        let restored = try #require(store().restore())
+        #expect(restored.holders == ["ada": 0])
+        #expect(restored.rows.first?.residence?.session == "ses_ada")
+        #expect(restored.staleSources == [.identity, .residence, .location])
+    }
+
+    /// Messages for an agent stop at once when no paired computer has it, so nothing less than certainty is enough.
+    @Test func anAgentIsAbsentOnlyWhenThatIsCertain() async throws {
+        func absence(_ status: String, epoch: Int64 = 2, stale: Bool = false, box: String? = "box-far",
+                     ids: [String: String] = ["key-studio": "box-studio", "key-vm": "box-vm"]) async throws -> AgentAbsence? {
+            let studio = FleetComputer(agents: ["ada"], held: ["ada"], computerID: "key-studio", holderBox: box)
+            let vm = FleetComputer(agents: ["ada"], computerID: "key-vm")
+            await studio.serveClaims(status: status, epoch: epoch, stale: stale)
+            await vm.stopAnswering()
+            let store = AgentFleetStore(clients: [studio, vm], machineIDs: { ids })
+            _ = try await store.fetch()
+            return await store.absence(of: "ada")
+        }
+        #expect(try await absence("held_elsewhere") == .onUnpairedComputer)
+        #expect(try await absence("archived") == .archived)
+        #expect(try await absence("held_here") == nil)
+        #expect(try await absence("held_elsewhere", box: "box-vm") == nil, "that one is paired, and only silent")
+        #expect(try await absence("held_elsewhere", box: nil) == nil)
+        #expect(try await absence("held_elsewhere", ids: ["key-studio": "box-studio"]) == nil, "the silent one could be it")
+        #expect(try await absence("held_elsewhere", stale: true) == nil)
+        #expect(try await absence("archived", stale: true) == nil)
     }
 
     @Test func aDirectoryReportingAStaleClaimKeepsTheConfirmedComputer() async throws {
@@ -170,6 +240,7 @@ private actor FleetComputer: ManagementClient {
     private let holderBox: String?
     nonisolated let computerID: String?
     private var answering = true
+    private var isComingBack = false
     private var claimStatus: String?
     private var claimEpoch: Int64 = 1
     private var claimStale = false
@@ -188,6 +259,7 @@ private actor FleetComputer: ManagementClient {
     }
 
     func stopAnswering() { answering = false }
+    func comeBack(_ isUnderWay: Bool) { isComingBack = isUnderWay }
 
     func serveClaims(status: String? = nil, epoch: Int64 = 1, stale: Bool = false) {
         claimStatus = status
@@ -198,6 +270,9 @@ private actor FleetComputer: ManagementClient {
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         calls.append(method)
         guard answering else { throw ManagementCallError(message: "unreachable") }
+        if isComingBack {
+            throw ManagementCallError(message: "on its way from the backup", code: "fed_target_unavailable", computerIsComingBack: true)
+        }
         switch method {
         case FedOperation.agentFleetIdentity.rawValue:
             return FleetTestReplies.data([

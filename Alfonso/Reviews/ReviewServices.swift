@@ -42,6 +42,8 @@ final class ReviewServices {
     let reads: ReviewReadStore?
     /// When each review was last open in a reader here.
     let viewed: ReviewViewedStore
+    /// What is new on the documents of the questions that wait.
+    let news: AskReviewNews
     let outbox: ReviewRoundOutbox?
     private let resolver: Resolver
     private var runner: Task<Void, Never>?
@@ -56,7 +58,9 @@ final class ReviewServices {
         var findHolder: ReviewRoundOutbox.FindHolder = { _, _ in nil }
     }
 
-    init(drafts: ReviewDraftStore?, reads: ReviewReadStore?, viewed: ReviewViewedStore = .standard) {
+    init(drafts: ReviewDraftStore?, reads: ReviewReadStore?, viewed: ReviewViewedStore = .standard,
+         settings: UserDefaults = AppStores.current.settings) {
+        news = AskReviewNews(viewed: viewed, settings: settings)
         self.drafts = drafts
         self.reads = reads
         self.viewed = viewed

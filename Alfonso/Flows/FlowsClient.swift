@@ -126,6 +126,10 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
     var disabled: FlowDisable?
     /// Why the flow waits or needs the person, only to say it. A disable has its own.
     var causes: Trouble.Causes?
+    /// Why a removed flow ended although nobody removed it, in basal's English words. Only such a flow has it, with ``causes`` beside it.
+    var overReason: String?
+    /// What a review after a restore holds back, for the shared rules to read (`AutomationReviews`). Nil for every other flow.
+    var restore: Data?
     /// What the computer lets an app offer for this flow, without the words
     /// this build doesn't know. Null when the member is missing, as an older
     /// basal sends it.
@@ -174,7 +178,8 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
          params: [String: JSONValue]? = nil, madeBy: FlowMaker? = nil, managedBy: FlowManagedBy? = nil,
          updatePending: FlowPendingUpdate? = nil, when: FlowTrigger? = nil, ends: String? = nil,
           projected: Bool? = nil, waitingOn: String? = nil, installDeclineReason: String? = nil,
-          connectNeeded: [FlowKeyNeed]? = nil, allowedActions: Set<FlowAction>? = nil, causes: Trouble.Causes? = nil) {
+          connectNeeded: [FlowKeyNeed]? = nil, allowedActions: Set<FlowAction>? = nil, causes: Trouble.Causes? = nil,
+          overReason: String? = nil, restore: Data? = nil) {
         self.flowId = flowId
         self.title = title ?? flowId
         self.purpose = purpose
@@ -189,6 +194,8 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         self.state = state
         self.disabled = disabled
         self.causes = causes
+        self.overReason = overReason
+        self.restore = restore
         self.installHold = installHold
         self.trigger = trigger
         self.when = when
@@ -222,6 +229,8 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         state = try container.decode(String.self, forKey: .state)
         disabled = try container.decodeIfPresent(FlowDisable.self, forKey: .disabled)
         causes = try? container.decodeIfPresent(Trouble.Causes.self, forKey: .causes)
+        overReason = try? container.decodeIfPresent(String.self, forKey: .overReason)
+        restore = try? container.decodeIfPresent(KeptJSON.self, forKey: .restore)?.data()
         installHold = try container.decodeIfPresent(FlowInstallHold.self, forKey: .installHold)
         trigger = try container.decodeIfPresent(String.self, forKey: .trigger)
         // A new trigger format must not hide an installed flow or its controls.
@@ -244,13 +253,13 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case flowId = "flow_id", title, purpose, version, owner, audience, state, disabled, causes, trigger
+        case flowId = "flow_id", title, purpose, version, owner, audience, state, disabled, causes, restore, trigger
         case when, ends
         case updatePending = "update_pending"
         case projected, waitingOn = "waiting_on", installDeclineReason = "install_decline_reason"
         case connectNeeded = "connect_needed"
         case lastRun = "last_run", template, expiresAtMs = "expires_at_ms"
-        case installHold = "install_hold", allowedActions = "allowed_actions"
+        case overReason = "over_reason", installHold = "install_hold", allowedActions = "allowed_actions"
         case icon, name, persona, params, madeBy = "made_by", managedBy = "managed_by"
     }
 }

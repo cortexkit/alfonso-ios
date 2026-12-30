@@ -162,9 +162,9 @@ struct ParkForLaterTests {
         ]))
         let index = AgentPagePresentation.AttentionIndex(rows: [row], asks: [ask], consents: [])
         let dock = HomeFleetAssembler.assemble(rows: [row], pendingAsks: [ask], attentionIndex: index,
-            activeID: "agent", filter: FleetFilter(), face: { _ in nil })
+            order: nil, filter: FleetFilter(), face: { _ in nil })
         #expect(dock.dockItems.first?.waitingCount == 0, "A known parked ask must not revive the fleet fallback count")
-        let item = try #require(index.needsYou(agentID: "agent")?.first)
+        let item = try #require(index.needsYou(agentID: "agent", approvals: [:])?.first)
         #expect(item.parkMark?.listNote == "Your note: Waits on the pricing decision.")
         let open = AgentPagePresentation.NeedsYouItem(source: .ask(requestID: "open"), question: "Can we ship?", options: [],
             isBlocking: false, isHardToUndo: false, raisedAtMs: 1_700_000_000_000)

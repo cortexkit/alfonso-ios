@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        388.25,
-        186
+        36,
+        190
       ],
       [
-        43.5,
-        43.5
+        369.5,
+        38.5
       ]
     ],
+    "label" : "Studio hasn’t answered yet",
     "readingOrder" : 3,
-    "traits" : 512,
-    "value" : "1"
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -77,16 +77,106 @@
     ],
     "frame" : [
       [
-        252.75,
-        241.5
+        36,
+        276.5
       ],
       [
-        314.5,
-        39.5
+        305.5,
+        38.5
       ]
     ],
     "label" : "Reading permissions…",
     "readingOrder" : 4,
     "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        351.00000000000006
+      ],
+      [
+        91,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 5,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        399.3333333333333
+      ],
+      [
+        780,
+        89.5
+      ]
+    ],
+    "label" : "Services of CortexKit",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        488.8333333333333
+      ],
+      [
+        780,
+        89.49999999999994
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        578.3333333333333
+      ],
+      [
+        780,
+        89.5
+      ]
+    ],
+    "label" : "Automations",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        667.8333333333333
+      ],
+      [
+        780,
+        89
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 9,
+    "traits" : 1
   }
 ]

@@ -8,6 +8,7 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
     let model: UnifiedSignInsModel
     private let entryID: UnifiedSignInsModel.EntryID?
     private let navigator: ScreenNavigator
+    private let keyLists: RemovedComputerKeyLists?
     private var scopeTask: Task<Void, Never>?
     private var readTask: Task<Void, Never>?
     private let faces: CatalogPluginFaces
@@ -21,12 +22,13 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
     private let installingLabels = NSMapTable<ProgramInstallingLabel, ProgramWatch>.weakToWeakObjects()
 
     init(model: UnifiedSignInsModel, entryID: UnifiedSignInsModel.EntryID? = nil, foreground: Bool = true,
-         faces: CatalogPluginFaces = .shared, navigator: ScreenNavigator) {
+         faces: CatalogPluginFaces = .shared, keyLists: RemovedComputerKeyLists? = nil, navigator: ScreenNavigator) {
         self.model = model
         self.entryID = entryID
         self.navigator = navigator
         self.foreground = foreground
         self.faces = faces
+        self.keyLists = keyLists
         super.init()
         close = navigator.close
     }
@@ -136,12 +138,27 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
         if let entryID { return detail(entryID, width: width, category: category) }
         let revision = model.revision
         let scope = model.scope
-        guard !scope.sources.isEmpty else {
-            return [SignInsLayout.note(String(localized: .SignIns.connNoComputers), width: width, category: category)]
-        }
         var boxes: [MenuBox] = []
         let services = model.projection.standaloneServices
-        if model.isCurrent, !model.projection.entries.isEmpty || !services.isEmpty {
+        let lists = keyLists?.cards(languages: Bundle.main.preferredLocalizations) ?? []
+        let hasServices = !scope.sources.isEmpty && model.isCurrent && (!model.projection.entries.isEmpty || !services.isEmpty)
+        if hasServices || !lists.isEmpty {
+            search.configure(query: query, category: category)
+            boxes.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category))) { [search] in search }
+                .retainingView(for: "sign-ins-search"))
+        }
+        if query.isEmpty {
+            let drawing = RemovedComputerKeyDrawing(category: category)
+            boxes += lists.map { card in
+                drawing.overviewCard(card, width: width) { [navigator] in
+                    navigator.open(.removedComputerKeys(.init(computerKey: card.id)))
+                }.inset(top: 10)
+            }
+        }
+        guard !scope.sources.isEmpty else {
+            return boxes + [SignInsLayout.note(String(localized: .SignIns.connNoComputers), width: width, category: category)]
+        }
+        if hasServices {
             let paired = model.projection.snapshots.map(\.computer)
             var sections: [(heading: String, rows: [ListRow])] = SignInGroup.allCases.map { group in
                 (SignInsWords.heading(group), model.projection.entries.filter { Self.group($0) == group }.map {
@@ -154,9 +171,7 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
             sections.append((SignInsWords.otherServices, services.filter { $0.signIn != .notNeeded }.map {
                 listRow($0.source, revision: revision, category: category)
             }))
-            search.configure(query: query, category: category)
-            boxes.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category))) { [search] in search }
-                .retainingView(for: "sign-ins-search"))
+            let beforeSections = boxes.count
             for section in sections {
                 let rows = Self.matching(query, heading: section.heading, rows: section.rows)
                 guard !rows.isEmpty else { continue }
@@ -171,7 +186,7 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
                         }
                 }, gap: 0, width: width).card(SignInsLayout.card))
             }
-            if boxes.count == 1 {
+            if boxes.count == beforeSections {
                 boxes.append(PaperSearchRow.emptyResult(SignInsWords.nothingMatches(query), width: width, category: category)
                     .inset(top: 16))
             }

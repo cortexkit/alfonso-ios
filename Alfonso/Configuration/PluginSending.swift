@@ -35,7 +35,7 @@ final class PluginSending: RecordSigning {
          phone: PluginSigning.Phone, page: PluginSigning.Page) {
         (self.signature, self.fonso, self.phone, self.page) = (signature, fonso, phone, page)
         going = signature.packages.filter(asked.contains)
-        super.init(.turnOn, on: computer, keys: phone.keys, prepared: signature.prepared, signed: signature.signed)
+        super.init(on: computer, keys: phone.keys, prepared: signature.prepared, signed: signature.signed)
     }
 
     /// What became of each of them.
@@ -93,7 +93,7 @@ final class PluginSending: RecordSigning {
         for place in places where signature.packages.indices.contains(place) && going.contains(signature.packages[place]) {
             let package = signature.packages[place], sent = publish.containers[place]
             guard isPermission(sent, for: package) else { continue }
-            let stays = PermissionsPrepare.stays(for: publish.ids[place], body)
+            let stays = RecordPublishing.stays(for: publish.ids[place], body)
             // The computer may keep the same permission that somebody has signed before, but no other one.
             if let stays, Self.payload(of: stays) != Self.payload(of: sent) { continue }
             results[package] = .taken(container: stays ?? sent)

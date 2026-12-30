@@ -11,7 +11,7 @@ import UIKit
 struct ConfigPlanWaitingSamplesTests {
     private typealias Samples = ServedSampleFolder
     private static let samples = Samples(name: "config-plan-waiting-v1",
-                                         manifest: "7dd9cddfa153e37155090576b6ee5f5106e676dc86dc2dc5155b01336cb031b1")
+                                         manifest: "e9a1df1e4ed3f6940bc812d05da3bf2f812124bf249f9ba0f0ff930302bfb051")
 
     @Test func theSamplesAreTheRecordedOnes() throws { try Self.samples.checkManifest() }
 

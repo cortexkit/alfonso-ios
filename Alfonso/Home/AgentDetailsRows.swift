@@ -8,6 +8,7 @@ struct AgentDetailsInput: Equatable, @unchecked Sendable {
         let entries: [AgentWorkEntry]
         let running: [AgentWorkEntry]?
         let paused: [AgentWorkEntry]?
+        var waiting: [AgentWorkEntry] = []
         let parents: [AgentWorkEntry]
         let kinds: [String]
         let filter: String
@@ -71,7 +72,7 @@ struct AgentDetailsRow: Equatable, @unchecked Sendable {
         case older(AgentHistoryTab)
     }
 
-    enum WorkSection: Hashable, Sendable { case running, paused, finished }
+    enum WorkSection: Hashable, Sendable { case running, waiting, paused, finished }
 
     enum Action: Equatable {
         case tab(AgentHistoryTab), workFilter(String), shellFilter(ShellsFilter), older(AgentHistoryTab)
@@ -523,7 +524,7 @@ extension AgentDetailsRowPreparer {
 extension AgentDetailsRowPreparer {
     func work(_ work: AgentDetailsInput.Work, input: AgentDetailsInput, now: Date) -> [Row] {
         let w = input.width
-        let sections = History.workSections(loaded: work.entries, running: work.running, paused: work.paused, kind: work.filter)
+        let sections = History.workSections(loaded: work.entries, running: work.running, paused: work.paused, waiting: work.waiting, kind: work.filter)
         var result: [Row] = []
         if work.kinds.count > 1 {
             result.append(chips(.workFilters, ([AgentHistoryPreferences.allKinds] + work.kinds).map { kind in
@@ -531,17 +532,23 @@ extension AgentDetailsRowPreparer {
                      count: History.chipCount(kind: kind, counts: work.counts), selected: work.filter == kind, action: .workFilter(kind))
             }, width: w))
         }
-        if sections.running.isEmpty && sections.paused.isEmpty && sections.finished.isEmpty {
+        if sections.running.isEmpty && sections.waiting.isEmpty && sections.paused.isEmpty && sections.finished.isEmpty {
             result.append(message("no-work", work.switching ? History.readingLine(work.filter) : String(localized: .Home.detailsNoWork),
                                   width: w, before: result.isEmpty ? 0 : 18, loading: work.switching))
             return result
         }
-        let parents = AgentWorkTree.merging(work.entries + (work.running ?? []) + (work.paused ?? []), into: work.parents)
+        let parents = AgentWorkTree.merging(work.entries + (work.running ?? []) + (work.paused ?? []) + work.waiting, into: work.parents)
         if !sections.running.isEmpty {
             let tree = AgentWorkTree(sections.running, parents: parents, running: true)
             result.append(heading(.heading("running"), String(localized: .Home.detailsRunning), width: w, before: result.isEmpty ? 0 : 18, count: sections.running.count))
             result += tree.rows.map { liveWork($0, section: .running, width: w, owner: input.agent.displayName, now: now,
                                              canOpen: work.transcripts.contains($0.id)) }
+        }
+        if !sections.waiting.isEmpty {
+            let tree = AgentWorkTree(sections.waiting, parents: parents, running: true)
+            result.append(heading(.heading("waiting"), String(localized: .Home.workWaits), width: w, before: result.isEmpty ? 0 : 18, count: sections.waiting.count))
+            result += tree.rows.map { liveWork($0, section: .waiting, width: w, owner: input.agent.displayName, now: now, canOpen: false,
+                                             on: input.scopeComputer ?? input.computer) }
         }
         if !sections.paused.isEmpty {
             let tree = AgentWorkTree(sections.paused, parents: parents, paused: true)
@@ -578,7 +585,7 @@ extension AgentDetailsRowPreparer {
     }
 
     private func liveWork(_ work: AgentWorkTree.Row, section: Row.WorkSection, width w: CGFloat, owner: String?,
-                          now: Date, canOpen: Bool) -> Row {
+                          now: Date, canOpen: Bool, on computer: String? = nil) -> Row {
         let depth = CGFloat(work.indent) * 16
         let entry = work.entry
         let activity = History.activity(of: entry)
@@ -620,8 +627,8 @@ extension AgentDetailsRowPreparer {
             pieces.append(label(model, .workModel, .soft, x + 7, y + 3, modelWidth - 14))
         }
         y += metaHeight
-        if let reason = History.pausedReason(entry) {
-            let line = label(reason, .meta, .soft, textX, y + 7, textWidth, lines: 2)
+        if let reason = History.pausedReason(entry) ?? History.waitReason(entry, on: computer, now: now) {
+            let line = label(reason, .meta, .soft, textX, y + 7, textWidth, lines: entry.wait == nil ? 2 : 0)
             pieces.append(line)
             y = line.frame.maxY
         }

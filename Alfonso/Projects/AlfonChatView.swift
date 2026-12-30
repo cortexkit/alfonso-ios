@@ -1,14 +1,14 @@
 import AvatarKit
 import PhotosUI
+import SignedKit
 import SubcChatAskSupport
 import UIKit
 import UniformTypeIdentifiers
 
-/// Everything the screen's message bar works with, in one object: the
-/// sender, the draft and its staged attachments, and the bar.
+/// Everything the screen's message bar works with, in one object: the draft
+/// and its staged attachments, and the bar.
 @MainActor
 final class AlfonComposerCapability {
-    let sender: any AlfonChatSender
     var draft: String
     var quoteDocument: [ChatComposerPart]?
     var stagedAttachments: [StagedComposerAttachment]
@@ -45,10 +45,8 @@ final class AlfonComposerCapability {
 
     init(
         composition: ChatCompositionCache.Composition,
-        sender: any AlfonChatSender,
         photoPreparation: @escaping PhotoAttachmentPreparation
     ) {
-        self.sender = sender
         self.photoPreparation = photoPreparation
         draft = composition.draft
         quoteDocument = composition.quoteDocument
@@ -86,7 +84,14 @@ final class AlfonChatViewController: UIViewController {
     func setChatStartStatus(_ status: AgentChatStartStatus?) {
         guard chatStartStatus != status else { return }
         chatStartStatus = status
-        if isViewLoaded, !emptyStateView.isHidden { configureEmptyTranscript() }
+        guard isViewLoaded else { return }
+        if !emptyStateView.isHidden { configureEmptyTranscript() }
+        refreshScreen()
+    }
+
+    /// Why the chat hasn't started, or why its Fonso takes no messages.
+    var chatStartWords: ChatStartWords? {
+        chatStartStatus.map { ChatStartWords($0, on: .init(name: computerName, key: client.computerID)) }
     }
 
     let agentLabel: String
@@ -117,9 +122,9 @@ final class AlfonChatViewController: UIViewController {
     let isReadOnly: Bool
     let composer: AlfonComposerCapability
     let store: SentMessageStore
-    /// Sends what the reader writes here and keeps trying what hasn't got
-    /// through, whether or not this screen stays open.
-    let outbox: MessageOutbox
+    /// What the person has sent from here. It goes on whether or not this
+    /// screen stays open.
+    let own: ChatOwnMessages
     /// What is written here and not sent yet.
     let compositions: ChatCompositionCache
     /// The open send-problem card's delegate, held here because a popover holds
@@ -127,7 +132,6 @@ final class AlfonChatViewController: UIViewController {
     var sendProblemPopoverDelegate: SendProblemPopoverDelegate?
     /// Set while the card of a message is open whose chat needs a program that its computer lacks.
     var missingProgramWatch: MissingProgramWatch?
-    var movedSendDestination: (() -> (canSend: Bool, computerName: String?))?
     var openComputerMove: (() -> AgentComputerMove?)?
     /// The chats kept on this phone.
     let copies: ChatListCopies
@@ -252,8 +256,9 @@ final class AlfonChatViewController: UIViewController {
 
     /// The agent's word list, fetched when the chat opens.
     var voiceWordList: VoiceWordList?
+    /// What the message bar quoted when the recording began.
+    var voiceRead: [String] = []
     var voiceWordListTask: Task<Void, Never>?
-    var sentReadTask: Task<Void, Never>?
     var agentMessageRouteTask: Task<Void, Never>?
     var routeIsActive: Bool { routeLifetime?.isActive != false }
     var chatNotReadable: Bool { routeLifetime?.chatNotReadable == true }
@@ -352,18 +357,9 @@ final class AlfonChatViewController: UIViewController {
     var seenCalls = 0
     var listed: (number: Int, ids: Set<String>) = (-1, [])
     var waiting: (number: Int, entries: [String: ChatListEntry]) = (-1, [:])
-    /// The list, its opening and the records that the outbox was last told of.
-    var settledSends: (list: Int, opening: Int, records: Int) = (-1, -1, -1)
+    /// The list and its opening as the person's own messages last heard of them.
+    var listTold: (list: Int, opening: Int) = (-1, -1)
     var entryPlaces: (number: Int, places: [String: Int]) = (-1, [:])
-    /// Messages written on this screen, or that the computer took while it was
-    /// open, until the list has them.
-    var sentHere: Set<String> = []
-    /// Takes back messages of the person's, on every device.
-    private(set) lazy var takeBack: ChatTakeBack = {
-        let takeBack = ChatTakeBack(client: client, session: session, harness: harness)
-        takeBack.onChange = { [weak self] in self?.refreshScreen() }
-        return takeBack
-    }()
     /// Tells the person something for a moment, beside the chat.
     var onShortNote: ((String) -> Void)?
     /// The Fonso moved, so this chat isn't read any more.
@@ -432,24 +428,9 @@ final class AlfonChatViewController: UIViewController {
     /// lifecycle notifications other tests post. The default asks the real
     /// state; a fixture supplies its own.
     let isForeground: @MainActor () -> Bool
-    /// Messages sent from this device to this alfonso.
-    ///
-    /// A sent message becomes a user turn in the alfonso's session and comes
-    /// back in the transcript — but not instantly, so this record covers the
-    /// window in between. Without it, a message that provably landed leaves no
-    /// trace on the screen that sent it.
-    ///
-    /// Drawn optimistically on the tap, then persisted before dispatch and marked
-    /// confirmed only after the daemon accepts delivery.
-    var sentMessages: [SentMessage] = []
-    /// The undelivered messages for which the outbox was asked whether they are this phone's.
-    var soughtUndelivered: Set<String> = []
-    /// Screen content version for optimistic edits and adopted store mutations.
-    /// Count and newest ID cannot reveal an in-place delivery-state change.
-    var sentStoreRevision = 0
     var availableLibraryVideos: Set<String> = []
-    var memoryOnlySent: [String: SentMessage] = [:]
-    lazy var thinkingTracker = ThinkingSendTracker.session(session, computer: client.computerID, outbox: outbox)
+    var findLibraryVideos: @MainActor (Set<String>) -> Set<String> = AlfonChatViewController.libraryVideos
+    lazy var thinkingTracker = ThinkingSendTracker.session(session, computer: client.computerID, outbox: own.outbox)
     var thinkingClearance: CGFloat = 0
     var thinkingSliding = false
     var thinkingSlideGeneration = 0
@@ -458,7 +439,6 @@ final class AlfonChatViewController: UIViewController {
     /// The last run at the moment a message was sent.
     var thinkingRunAtSend: (message: String, run: String?)?
     var thinkingPageVisible = false
-    var hasShownOptimisticSend = false
     var sendBubbleDiagnostic = SendBubbleDiagnostics.shared
     /// The placeholder stays out of the cleared field until its flight ends,
     /// and the jump arrow stays off (`showJumpButton`).
@@ -492,12 +472,7 @@ final class AlfonChatViewController: UIViewController {
         return true
     }
 
-    func adoptStoredSent(_ stored: [SentMessage]) {
-        let storedIDs = Set(stored.map(\.id))
-        sentMessages = stored + sentMessages.filter { memoryOnlySent[$0.id] != nil && !storedIDs.contains($0.id) }
-        sentStoreRevision &+= 1
-        refreshLibraryVideoAvailability()
-    }
+
     /// Whether the bar wears its editing appearance: wide while the field is
     /// being edited, narrow at rest.
     ///
@@ -610,7 +585,6 @@ final class AlfonChatViewController: UIViewController {
     let jumpButton = ComposerControlStyle.jumpToNewestButton(
         accessibilityLabel: String(localized: .Projects.chatJump))
 
-    var sender: any AlfonChatSender { composer.sender }
     var draft: String {
         get { composer.draft }
         set {
@@ -700,13 +674,13 @@ final class AlfonChatViewController: UIViewController {
     init(
         agentLabel: String,
         session: String,
-        sender: any AlfonChatSender,
+        fonso: String? = nil,
         client: any ManagementClient,
         harness: String,
         levelWiring: ChatLevelWiring,
         computerName: String? = nil,
         store: SentMessageStore = .shared,
-        outbox: MessageOutbox = .shared,
+        outbox: OutboxDriver = AppStores.current.outbox,
         compositions: ChatCompositionCache = .shared,
         copies: ChatListCopies = AppStores.current.chatCopies,
         designs: ToolDesignCopies = AppStores.current.toolDesigns,
@@ -741,10 +715,11 @@ final class AlfonChatViewController: UIViewController {
         self.opensSessionDetailsWhenReadOnly = opensSessionDetailsWhenReadOnly
         let composer = AlfonComposerCapability(
             composition: compositions.composition(for: session, on: client.computerID),
-            sender: sender, photoPreparation: photoPreparation)
+            photoPreparation: photoPreparation)
         self.composer = composer
         self.store = store
-        self.outbox = outbox
+        own = ChatOwnMessages(outbox: outbox, store: store,
+                              chat: .init(computer: client.computerID ?? "", harness: harness, session: session), fonso: fonso)
         self.compositions = compositions
         self.copies = copies
         self.designs = designs
@@ -761,9 +736,6 @@ final class AlfonChatViewController: UIViewController {
         super.init(nibName: nil, bundle: nil)
         routed.lifetime.onChatNotReadable = { [weak self] in self?.showChatNotReadable() }
         routed.lifetime.onWatchesResumed = { [weak self] in self?.reopenList() }
-        if let sessionRoute {
-            outbox.register(sender: sender, session: session, computer: client.computerID, route: sessionRoute)
-        }
     }
 
     @available(*, unavailable)
@@ -789,16 +761,18 @@ final class AlfonChatViewController: UIViewController {
         if !isReadOnly { observeModelFallback() }
         if !isReadOnly || opensSessionDetailsWhenReadOnly { sessionStop.open() }
         observeScenePhase()
-        observeOutbox()
+        followOwnMessages()
         observeChatLevel()
         collectionController.onToggleStretch = { [weak self] in self?.toggleChatStretch($0, open: $1) }
         collectionController.onChatApproval = { [weak self] in self?.openChatApproval?($0) }
+        collectionController.onOpenPlace = { [weak self] in self?.openPlace?($0) }
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self, UITraitHorizontalSizeClass.self]) {
             (chat: AlfonChatViewController, _) in
             chat.look.keepsPlace = true
             chat.refreshScreen()
         }
-        readSentMessages()
+        refreshAvailability()
+        Task { [weak self] in await self?.refreshThinkingConnection() }
         openList()
     }
 

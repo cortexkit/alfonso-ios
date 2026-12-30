@@ -49,7 +49,7 @@
         16
       ]
     ],
-    "label" : "Checked 3 min ago",
+    "label" : "Checked just now",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -144,7 +144,7 @@
     "label" : "Cedar",
     "readingOrder" : 7,
     "traits" : 1,
-    "value" : "5 permissions"
+    "value" : "7 permissions"
   },
   {
     "customActions" : [

@@ -970,7 +970,7 @@ final class ConfigurationModel {
         let request = pluginRemovalSerial
         pluginRemovals[id] = .init(request: request, permissionID: target, sentAfterRead: pluginReadTicket)
         onChange?()
-        var scope: PermissionRevokeScope?
+        var everywhere: PermissionEverywhere?
         if planned.shared {
             // The page has said that it turns off on all computers. If this computer can't do that, nothing is sent: a removal here
             // alone would leave the plugin on for the others.
@@ -980,15 +980,15 @@ final class ConfigurationModel {
             guard case let .success(.everywhere(all)) = reach else {
                 pluginRemovals[id] = nil
                 pluginErrors[id] = switch reach {
-                case .success(.onlyHere): PermissionRevokeWords.refusal("scope_unsupported", on: computer)
+                case .success(.onlyHere): PermissionNotes.refusal("scope_unsupported", on: computer)
                 case .failure(let error) where error.managementCode == nil: PermissionSigningWords.notSent(computer)
-                default: PermissionRevokeWords.refusal("grant_id_required", on: computer)
+                default: PermissionNotes.refusal("grant_id_required", on: computer)
                 }
                 return false
             }
-            scope = all
+            everywhere = all
         }
-        let attempt = await client.revokePlugin(permissionID: target, scope: scope)
+        let attempt = await client.revokePlugin(permissionID: target, everywhere: everywhere)
         guard targetIsCurrent(), pluginRemovals[id]?.request == request else { return false }
         pluginRemovals[id]?.effect = attempt.effect
         var answer: PermissionRevokeOutcome?
@@ -1040,7 +1040,7 @@ final class ConfigurationModel {
         switch outcome {
         case .refused(let code):
             pluginRemovals[id] = nil
-            pluginErrors[id] = PermissionRevokeWords.refusal(code, on: computer) ?? PermissionsViewModel.notice(for: outcome)
+            pluginErrors[id] = PermissionNotes.refusal(code, on: computer) ?? PermissionNotes.notice(for: outcome)
             return false
         case .revoked, .revokedMore, .alreadyGone, .stopping: pluginRemovals[id]?.phase = .confirming(outcome)
         case .pending(let message):
@@ -1075,7 +1075,7 @@ final class ConfigurationModel {
             let title = soleRow(id)?.title ?? Self.pluginTitle(id)
             pluginErrors[id] = ConfigurationWords.pluginRefusal(error, title: title, on: false, computer: computer)
         } else {
-            pluginErrors[id] = PermissionsViewModel.notice(forRevokeError: error)
+            pluginErrors[id] = PermissionNotes.notice(forRevokeError: error)
         }
     }
 
@@ -1122,7 +1122,7 @@ final class ConfigurationModel {
             let matching = list.plugins.filter { $0.package == package }
             if list.unreadableRows == 0, matching.count == 1, matching[0].fullyRemoved {
                 pluginRemovals[package] = nil
-                if removal.phase == .confirming(.stopping) { pluginErrors[package] = PermissionsViewModel.notice(for: .stopping) }
+                if removal.phase == .confirming(.stopping) { pluginErrors[package] = PermissionNotes.notice(for: .stopping) }
             } else if case .confirming = removal.phase {
                 // Approvals said it was done, but the list still shows otherwise.
                 pluginRemovals[package]?.phase = .unconfirmed
@@ -1192,13 +1192,11 @@ final class ConfigurationModel {
         }
         let watched = pluginRemovals.filter { shown($0.key, $0.value) }
         guard !watched.isEmpty else { return }
-        let reply = try? await client.management.permissionsListAll()
-        guard epoch == pluginRecheckEpoch, case let .inventory(_, modules, _)? = reply,
-              let reading = modules.first(where: { $0.module == Wire.pluginModule }),
-              case let .listed(grants, 0) = reading.state else { return }
+        let reply = try? await client.management.pluginPermissions()
+        guard epoch == pluginRecheckEpoch, let listed = reply ?? nil, listed.isComplete else { return }
         for (package, removal) in watched {
             guard let current = pluginRemovals[package], current.request == removal.request, shown(package, current) else { continue }
-            let rows = grants.filter { $0.module == Wire.pluginModule && Wire.Plugin.sameID($0.id, current.permissionID) }
+            let rows = listed.permissions.filter { Wire.Plugin.sameID($0.id, current.permissionID) }
             guard rows.count == 1 else { continue }
             if rows[0].revokePending {
                 pluginRemovals[package]?.phase = .pending

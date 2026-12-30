@@ -92,17 +92,19 @@ after seven days, so the phone drops a removal after six.
 
 ## Posts on their way
 
-`RoomPostOutbox` keeps each post until its computer takes it. A computer that is
-only away is tried again every few seconds. When the computer isn't in the
-phone's list any more (`PairedComputerList`), the post is held as "Computer no
-longer paired", the way a chat message is, with Edit, Copy and Delete. The phone
-never sends it over another computer by itself, since the removed computer may
-have passed it on and the post could then appear twice.
+Posts go through the app's one outbox, by the same shared rules as messages to a
+Fonso (see [Sending](chat.md#sending)). A post stays in its room, with what it
+waits for, until the room's log has it. When the computer it was written for
+isn't paired any more, it stops, with Edit and Delete. The phone never sends it
+over another computer by itself, since the removed computer may have passed it
+on and the post could then appear twice.
 
 Every computer's copy of a shared room has the same posts with the same
 `sendId`. When a read from any computer shows the reader's own post with the
-`sendId` of a waiting or held one, the post arrived, and the phone's copy goes.
-`RoomPostsOfRemovedComputersTests` covers this.
+`sendId` of a waiting or stopped one, the post arrived, and the phone's copy goes.
+
+An open room keeps the words of its field itself, so the words of a post that
+the person edits come straight to it (`RoomsViewModel.restoreDraft`).
 
 ## Samples
 

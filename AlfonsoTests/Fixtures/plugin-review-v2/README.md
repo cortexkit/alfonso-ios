@@ -16,8 +16,7 @@ and guide bytes; no connector code is run.
   Linear lists its tools after sign-in.
 - `api-key.json`: the `@cortexkit/plugin-api-key` Exa check: a reviewed API-key
   plugin with explicit `reads` and `writes` counts and a provider-only `needs`
-  entry (`exa`, no `resource`). The legacy reply without `review` lives at
-  `../catalog-consumer-plexus-check/plugin-check-api-key.json`.
+  entry (`exa`, no `resource`).
 - `from-server-resource.json`: a new `from_server` plugin whose exact,
   unnormalized MCP address is both the connector URL and OAuth resource. Action
   counts are absent because the server has not been contacted.
@@ -53,9 +52,9 @@ create action rows.
   checked fact has `connector: null` and empty needs, warnings, and choices.
   The test also checks that replacing an installed connector with this package
   adds a `removed` connector row.
-- `old-mode.json`: a request without `review`, byte-identical to
-  `../catalog-consumer-plexus-check/plugin-check-linear.json`. The test also
-  checks that unknown and non-string `review` values retain these bytes.
+- `old-mode.json`: the reply for the Linear plugin to a request without
+  `review`. The test also checks that unknown and non-string `review` values
+  retain these bytes.
 - `review-too-large.json`: the refusal for a compact reply exceeding 1 MiB of
   canonical JSON. The size test separately checks that exactly 1 MiB is
   accepted.
@@ -108,7 +107,7 @@ one row per action, and a sign-in row is added if the connector requires it.
 Regenerate the replies from the repository root:
 
 ```
-PLEXUS_REGENERATE_PLUGIN_REVIEW_V2_REPLIES=1 cargo test --locked -p plexus-module --lib catalog_consumer::tests::review_v2::
+PLEXUS_REGENERATE_PLUGIN_REVIEW_V2_REPLIES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib catalog_consumer::tests::review_v2::
 ```
 
 Then run `shasum -a 256 README.md *.json > SHA256SUMS` in this directory.

@@ -37,9 +37,6 @@ struct SecretFleetFlatStatementTests {
             #expect(statement.use == use, "\(name): read as \(statement.use)")
             #expect(statement.durations == [.once, .session], "\(name)")
 
-            let items = SecretUseCard.items(record, members: S.members)
-            #expect(items.count == 1 && items[0].readable?.vaultComputer == 0, "\(name): the card isn't readable")
-
             // The computer's settled answer and the requester's later read
             // name the same statement.
             guard case let .settled(receipt) = try ElicitationReplyParser.answerOutcome(
@@ -71,17 +68,12 @@ struct SecretFleetFlatStatementTests {
             let record = try S.record(file)
             let statement = try SecretUseStatement(bytes: S.servedStatement(record))
             #expect(statement.memberID == computer["member_id"] as? String, "\(file)")
-            let items = SecretUseCard.items(record, members: S.members)
             if file == "unmatched-member-get.json" {
                 #expect(computer["machine_id"] == nil && computer["name_source"] as? String == "unknown")
-                #expect(items.count == 1 && items.first?.readable == nil)
             } else {
                 let machine = try #require(computer["machine_id"] as? String, "\(file)")
                 #expect(computer["name_source"] as? String == "paired", "\(file)")
                 #expect(statement.memberID == S.vaultMemberID && statement.memberID != "fed-computer:\(machine)", "\(file)")
-                #expect(items.count == 1 && items.first?.readable?.vaultComputer == 0, "\(file)")
-                let usingMachine = SecretVaultMembers(memberIDs: ["fed-computer:\(machine)"])
-                #expect(SecretUseCard.items(record, members: usingMachine).first?.readable == nil, "\(file)")
             }
         }
         #expect(served == 14)
@@ -107,8 +99,6 @@ struct SecretFleetFlatStatementTests {
             // The statement the case names is the one it filed, byte for byte.
             #expect(SecretCanonicalJSON.encode(try F.object(refusal["statement"])) == filed, "\(name)")
             #expect(throws: SecretReplyFault.self, "\(name) was read") { try SecretUseStatement(bytes: filed) }
-            let items = SecretUseCard.items(try S.record("v4-flat-host-get.json", carrying: filed), members: S.members)
-            #expect(items.count == 1 && items.allSatisfy { $0.readable == nil }, "\(name): the card was read")
         }
     }
 

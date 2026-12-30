@@ -6,7 +6,7 @@
     "frame" : [
       [
         34,
-        95.99999999999999
+        96
       ],
       [
         262,
@@ -24,11 +24,11 @@
     "frame" : [
       [
         34,
-        127.33333333333331
+        127.33333333333333
       ],
       [
         328,
-        36
+        35.999999999999986
       ]
     ],
     "label" : "Calls itself “A very long device name that someone typed to look official, Approved by CortexKit Security Team”",
@@ -178,5 +178,23 @@
     "label" : "Approve",
     "readingOrder" : 9,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        344.66666666666663
+      ],
+      [
+        334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "If you cancel, this device can ask again only after 24 hours.",
+    "readingOrder" : 10,
+    "traits" : 64
   }
 ]

@@ -358,8 +358,8 @@ final class TapKeyRegistry {
 
     private struct UnusableReply: Error { let outcome: Outcome }
 
-    /// A reply that has exactly the contract's members and names the computer,
-    /// the phone and the pairing of the consent key's registration.
+    /// A reply that names the computer, the phone and the pairing of the consent
+    /// key's registration.
     private static func read(
         _ body: Data, states: Set<String>, approval: Approval
     ) -> Result<ConfigConsentKeyReply, UnusableReply> {
@@ -370,10 +370,6 @@ final class TapKeyRegistry {
         let reply: ConfigConsentKeyReply
         do { reply = try ConfigConsentKeyReply(reading: body) } catch { return unusable(unreadable, error.check) }
         guard states.contains(reply.state) else { return unusable(unreadable, "state") }
-        // The consent key's status can also say whether that key counts for
-        // fleet records. The tap key's never does.
-        let members = (try? JSONSerialization.jsonObject(with: body) as? [String: Any])?.count
-        guard members == (reply.keyFingerprint == nil ? 4 : 5) else { return unusable(unreadable, "members") }
         if reply.facts.computer != approval.facts.computer { return unusable(.otherComputer) }
         if reply.facts.deviceFingerprint != approval.facts.deviceFingerprint { return unusable(.otherPhone) }
         if reply.facts.pairingID != approval.facts.pairingID { return unusable(.otherPairing) }

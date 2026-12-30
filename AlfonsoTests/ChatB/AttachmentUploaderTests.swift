@@ -159,7 +159,7 @@ struct AttachmentUploaderTests {
             Issue.record("the upload succeeded")
         } catch {
             #expect((error is AttachmentUploadError) == false, "a commit that never ran became \(error)")
-            #expect(SendProblem.forError(error, phoneIsOnline: true, at: Date()).kind == .waiting)
+            #expect(error.provedNotSent)
         }
 
         let refusing = StagingDouble(chunkBytes: 49_152)

@@ -98,7 +98,7 @@ struct ApprovalMachineTests {
 
     @Test func liveHandleEncodesNullableFieldsAndRefusesUnknownNumbers() throws {
         let now = Machine.Now(steady: 73, real: 1_800_000_000_000)
-        let machine = try Machine(now: now)
+        let machine = try Machine(now: now, transfers: [])
         let names = Machine.Names(computer: "Garden studio", vaults: [], computers: .init(
             thisComputer: .notKnown, thisVault: nil,
             ownNames: [.init(machineID: "22222222222222222222222222222222", name: "Garden studio")],
@@ -111,7 +111,7 @@ struct ApprovalMachineTests {
         #expect(throws: Machine.Failure.badRequest(part: "number")) {
             try machine.handle(.read(number: .max, end: .failed), now: now)
         }
-        #expect(try !machine.mayLeave(answer: .max))
+        #expect(try !machine.mayLeave(answer: .max, at: 0))
         #expect(try Machine.clientFeatures.contains("option-group"))
     }
 
@@ -169,7 +169,7 @@ struct ApprovalMachineTests {
         for stage in stages { events.append((.vault(.init(computer: "garden-computer", id: "approval-1", round: 1, stage: stage)), nil)) }
 
         for (index, (event, refusedPart)) in events.enumerated() {
-            let machine = try Machine(now: now)
+            let machine = try Machine(now: now, transfers: [])
             _ = try machine.handle(.open(.init(computer: "garden-computer", id: "approval-1", card: nil, names: names, ownDevice: nil)), now: now)
             do {
                 _ = try machine.handle(event, now: .init(steady: 80, real: 1_800_000_000_007))

@@ -258,6 +258,8 @@ struct HiringPhoneFormRenderTests {
         try await Task.sleep(for: .milliseconds(420))
         // The system keyboard is in a separate window. A simulator screenshot
         // captures it together with the app; drawHierarchy captures only the app.
+        // So a script may take the screenshot while the form stands here. Other
+        // runs with pictures have nobody who does, and go on without this one.
         let png = output.appendingPathComponent("05-form-typing.png")
         let ready = png.deletingPathExtension().appendingPathExtension("ready")
         if FileManager.default.fileExists(atPath: png.path) { try FileManager.default.removeItem(at: png) }
@@ -270,7 +272,6 @@ struct HiringPhoneFormRenderTests {
             }
             try await Task.sleep(for: .milliseconds(100))
         }
-        Issue.record("Capture the claimed simulator when 05-form-typing.ready appears.")
     }
 }
 

@@ -1,4 +1,5 @@
 import CryptoKit
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -8,97 +9,38 @@ import UIKit
 struct FolderApprovalProjectEntryUITests {
     typealias Visit = ProjectFolderVisit
 
-    @Test(arguments: [false, true])
-    func mountedEntriesHandOffTheUnresolvedAttemptAfterReplacingTheProject(independentComputerTap: Bool) async throws {
-        let visit = try Visit()
-        let client = visit.client
-        let effect = "fixture-folder-effect"
-        await client.setWrite(.failure(ManagementTrackedCallError(effect: effect, underlying: FolderApprovalDispatchClient.Failure.synthetic)))
-        try await withNavigation { firstWindow, firstNavigation in
-            let old = pushProject(visit, in: firstNavigation)
-            try await readTestProgress { control("Approve…", in: old.view, path: Visit.path) != nil }
-            await client.hold(.frame(1))
-            defer { Task { await client.release(.frame(1)); await client.release(.frame(2)) } }
-            try tap("Approve…", on: old, in: firstWindow, path: Visit.path)
-            await client.waitFor(.frame(1))
-            old.stop()
-            visit.holder = nil
-            let rebuilt = visit.makeProjectModel()
-            let newPage = projectPage(visit, model: rebuilt, in: firstNavigation)
-            firstNavigation.setViewControllers([firstNavigation.viewControllers[0], newPage], animated: false)
-            defer { newPage.stop() }
-            await client.release(.frame(1))
-            #expect(rebuilt.folderApprovals == nil)
-            #expect(await client.frames.isEmpty)
+    @Test(arguments: ["move", "project", "disappear"])
+    func aChangedHolderClosesAnUnconfirmedFolderSheet(_ change: String) async throws {
+        let visit = try Visit(holder: nil)
+        try await withNavigation { _, navigation in
+            let page = pushProject(visit, in: navigation)
+            let model = visit.projectModel
+            #expect(model.folderApprovals == nil)
+            #expect(await visit.client.reads == 0)
             visit.holder = .init()
-            try await readTestProgress { control("Approve…", in: newPage.view, path: Visit.path)?.isEnabled == true }
-
-            try await withNavigation { secondWindow, secondNavigation in
-                let computer = try pushComputer(visit, in: secondNavigation)
-                try await readTestProgress { control("Approve…", in: computer.view, path: Visit.path)?.isEnabled == true }
-                let sender: MenuScrollPage = independentComputerTap ? computer : newPage
-                let recipient: MenuScrollPage = independentComputerTap ? newPage : computer
-                let sendingWindow = independentComputerTap ? secondWindow : firstWindow
-                let receivingWindow = independentComputerTap ? firstWindow : secondWindow
-                sendingWindow.makeKey()
-                await client.hold(.frame(2))
-                await client.hold(.reply(2))
-                defer { Task { await client.release(.reply(2)) } }
-                try tap("Approve…", on: sender, in: sendingWindow, path: Visit.path)
-                await client.waitFor(.frame(2))
-
-                let folders = try #require(rebuilt.folderApprovals)
-                let reads = await client.readCount
-                visit.name = "Workbench"
-                try await readTestProgress {
-                    labels(on: newPage).contains("Workbench") && labels(on: computer).contains("Workbench")
-                }
-                #expect(rebuilt.folderApprovals === folders)
-                #expect(await client.readCount == reads)
-                await client.release(.frame(2))
-                await client.waitFor(.reply(2))
-                #expect(await client.frames == [.init(method: "approve_root_confirmed", params: [
-                    "root": Data(Visit.path.utf8), "expected_registration_epoch": Data(Visit.Inventory.epoch.utf8),
-                ])])
-                await client.setInventory(try Visit.inventory(replacement: true))
-                await client.release(.reply(2))
-
-                receivingWindow.makeKey()
-                try await readTestProgress { find("Check status", on: recipient, path: Visit.path) != nil }
-                #expect(find("Approve…", on: recipient, path: Visit.path) == nil)
-                let lookup = FolderApprovalDispatchClient.EffectLookup(effect: effect, method: "approve_root_confirmed",
-                                                                        timeout: SettledMutation.lookupTimeout)
-                #expect(await client.lookups == [lookup])
-
-                await client.setInventory(try Visit.Inventory.data(projects: [Visit.Inventory.project(roots: [])]))
-                await client.catalogChanged()
-                let empty = independentComputerTap ? "No folders for this project." : "No folders."
-                try await readTestProgress {
-                    recipient.scroll.contentOffset.y = 0
-                    return labels(on: recipient).contains(empty)
-                }
-                #expect(find("Check status", on: recipient, path: Visit.path) != nil)
-                #expect(find("Approve…", on: recipient, path: Visit.path) == nil)
-
-                await client.setInventory(nil)
-                try tap("Check status", on: recipient, in: receivingWindow, path: Visit.path)
-                try await readTestProgress { find("Try again", on: recipient) != nil }
-                #expect(find("Check status", on: recipient, path: Visit.path) != nil)
-                #expect(find("Approve…", on: recipient, path: Visit.path) == nil)
-
-                await client.setInventory(try Visit.inventory(approved: true))
-                try tap("Check status", on: recipient, in: receivingWindow, path: Visit.path)
-                try await readTestProgress {
-                    find("Check status", on: recipient, path: Visit.path) == nil && labels(on: recipient).contains {
-                        $0.hasSuffix("\(Visit.path), Approved")
-                    }
-                }
-                #expect(await client.lookups == [lookup, lookup, lookup])
-                #expect(await client.entered == ["approve_root_confirmed", "approve_root_confirmed"])
-                #expect(await client.frames.count == 1)
+            try await readTestProgress { find("Approve…", on: page, path: Visit.path) != nil }
+            let approve = try #require(find("Approve…", on: page, path: Visit.path))
+            approve.sendActions(for: .touchUpInside)
+            try await readTestProgress { model.folderApprovals?.page?.sheet?.approve != nil }
+            let folders = try #require(model.folderApprovals)
+            let sheet = try #require(folders.page?.sheet)
+            model.projectHolderWillChange()
+            visit.holder = switch change {
+            case "move": .init(key: "other-computer")
+            case "project": .init(projectID: "pj-birch")
+            default: nil
             }
+            // A tap on the former sheet cannot act after its visit has been closed.
+            folders.approve(sheet.id)
+            try await readTestProgress { page.presentedViewController == nil }
+            #expect(model.folderApprovals == nil)
+            #expect(await visit.client.calls == 0)
+            visit.holder = .init()
+            try await readTestProgress { model.folderApprovals?.page?.projects.count == 2 }
+            #expect(folders.page == nil)
         }
     }
+
 
     @Test func backCancelsAnInterruptedReadAndReopenUsesTheNewListing() async throws {
         let visit = try Visit()
@@ -107,7 +49,7 @@ struct FolderApprovalProjectEntryUITests {
             await client.hold(.read(1))
             defer { Task { await client.release(.read(1)) } }
             let old = pushProject(visit, in: navigation)
-            await client.waitFor(.read(1))
+            try await readTestProgress { await client.reached.contains(.read(1)) }
             #expect(labels(on: old).contains { $0.hasSuffix("\(Visit.routeRoot), Checking…") })
             old.close?()
             #expect(navigation.topViewController !== old)
@@ -134,7 +76,7 @@ struct FolderApprovalProjectEntryUITests {
             }
             await WatchTestSupport.settle()
             let shown = labels(on: page)
-            let reads = await client.readCount
+            let reads = await client.reads
             let back = CatalogKeyInteractiveBack()
             navigation.delegate = back
             defer { navigation.delegate = nil }
@@ -148,7 +90,7 @@ struct FolderApprovalProjectEntryUITests {
             try await readTestProgress { navigation.topViewController === page && navigation.transitionCoordinator == nil }
             await WatchTestSupport.settle()
             #expect(labels(on: page) == shown)
-            #expect(await client.readCount == reads)
+            #expect(await client.reads == reads)
 
             navigation.delegate = nil
             navigation.popViewController(animated: false)
@@ -180,13 +122,13 @@ struct FolderApprovalProjectEntryUITests {
         let peer = visit.peer
         let prompt = ProjectFolderPrompt()
         let refusal = independentlyApproved ? "write_not_permitted" : "operator_declined"
-        await client.setWrite(.failure(ManagementCallError(message: "Internal test refusal", code: refusal)))
+        await client.setReply(.failure(ManagementCallError(message: "Internal test refusal", code: refusal)))
         await client.hold(.reply(1))
         defer { Task { await client.release(.reply(1)) } }
         let maker = SoftwareApprovalKeyMaker()
         let signingKey = try maker.makeKey()
         let signer = maker.signer(keyData: signingKey.keyData, publicKey: signingKey.publicKey)
-        let registration = ConfigConsentKeyRegistry.Registration(facts: prompt.facts, keyFingerprint: "test", session: 1)
+        let registration = ConfigConsentKeyRegistry.Registration(facts: prompt.facts, keyFingerprint: "test", session: 7)
         let approvals = OperatorPresenceService.Approvals(current: { _ in registration }, facts: { _, _ in prompt.facts },
             signer: { _ in signer }, setUp: { _ in Issue.record("Unexpected owner check setup") })
         let defaultsName = "project-folder-confirmation.\(UUID())"
@@ -200,23 +142,27 @@ struct FolderApprovalProjectEntryUITests {
                 machineIDs: { [:] }, computers: { [peer.presenceComputer(key: Visit.key)] })
             defer { presence.stop() }
             try await readTestProgress("The confirmed paths and controls did not reach the rendered Project page") {
-                visit.projectModel.folderApprovals?.state == .loaded && visit.projectModel.packChoices != nil
+                visit.projectModel.folderApprovals?.page?.projects.count == 2 && visit.projectModel.packChoices != nil
                     && find("Approve…", on: page, path: Visit.path)?.isEnabled == true
             }
             try capture?(window, page)
 
             presence.updateState(.foregroundActive)
             try await readTestProgress { await peer.watchCount == 1 }
-            let before = try rowFrames(on: page, path: Visit.path)
             try tap("Approve…", on: page, in: window, path: Visit.path)
-            await client.waitFor(.reply(1))
-            try await readTestProgress { find("Approve…", on: page, path: Visit.path)?.isEnabled == false }
-            #expect(try rowFrames(on: page, path: Visit.path) == before)
-            #expect(before[2].minY > before[1].minY)
+            try await readTestProgress {
+                guard let confirmation = page.presentedViewController as? MenuScrollPage,
+                      confirmation.transitionCoordinator == nil else { return false }
+                return find("Approve", on: confirmation)?.isEnabled == true
+            }
+            let confirmation = try #require(page.presentedViewController as? MenuScrollPage)
+            try tap("Approve", on: confirmation, in: window)
+            try await readTestProgress { await client.reached.contains(.reply(1)) && page.presentedViewController == nil }
+            #expect(find("Approve…", on: page, path: Visit.path) == nil)
             #expect(root.presentedViewController == nil)
             #expect(maker.signatures == 0)
-            #expect(await client.frames == [.init(method: "approve_root_confirmed", params: [
-                "root": Data(Visit.path.utf8), "expected_registration_epoch": Data(Visit.Inventory.epoch.utf8),
+            #expect(await client.frames == [.init(session: 7, method: "approve_root_confirmed", params: [
+                "root": Data(Visit.path.utf8), "expected_registration_epoch": Data(PretendFolders.epoch.utf8),
             ])])
 
             peer.watch.send(.notice(try prompt.notice()))
@@ -245,17 +191,19 @@ struct FolderApprovalProjectEntryUITests {
                 #expect(answer["answer"] == "decline")
             }
             await client.release(.reply(1))
-            let notice = independentlyApproved ? "The computer refused the folder approval." : "The folder approval was declined or expired."
-            try await readTestProgress { visit.projectModel.folderApprovals?.notice?.message == notice }
+            try await readTestProgress {
+                guard let row = visit.projectModel.folderApprovals?.page?.projects.first else { return false }
+                return independentlyApproved ? row.status.map { CauseText().string($0) } == "Approved"
+                    : row.why.map { CauseText().string($0) } == "You didn’t approve it."
+            }
             #expect(navigation.topViewController === page)
-            #expect(await client.readCount == 3)
-            #expect(await client.entered == ["approve_root_confirmed"])
+            #expect(await client.reads == 3)
             #expect(await client.frames.count == 1)
             #expect(await peer.watchCount == 1)
             #expect(maker.signatures == (independentlyApproved ? 1 : 0))
-            let current = try #require(visit.projectModel.folderApprovals?.scopedProjectRows)
-            #expect(current.first?.showsApproved == independentlyApproved)
-            #expect(current.last?.showsApproved == true)
+            let current = try #require(visit.projectModel.folderApprovals?.page?.projects)
+            #expect((current.first?.status.map { CauseText().string($0) } == "Approved") == independentlyApproved)
+            #expect(current.last?.status.map { CauseText().string($0) } == "Approved")
             #expect((find("Approve…", on: page, path: Visit.path) == nil) == independentlyApproved)
             #expect(await peer.answers.count == 1)
         }
@@ -289,16 +237,6 @@ struct FolderApprovalProjectEntryUITests {
     private func pushProject(_ visit: Visit, model: CatalogProjectModel? = nil,
                              in navigation: UINavigationController) -> CatalogProjectPage {
         let page = projectPage(visit, model: model, in: navigation)
-        navigation.pushViewController(page, animated: false)
-        return page
-    }
-
-    private func pushComputer(_ visit: Visit, in navigation: UINavigationController) throws -> FolderApprovalsPage {
-        let model = try #require(visit.makeFolders())
-        let page = FolderApprovalsPage(model: model, computerLabel: { visit.name }, sceneState: .foregroundActive,
-            navigator: ScreenNavigator(open: { _ in }, close: { [weak navigation] in
-                navigation?.popViewController(animated: false)
-            }))
         navigation.pushViewController(page, animated: false)
         return page
     }
@@ -352,18 +290,6 @@ struct FolderApprovalProjectEntryUITests {
         button.sendActions(for: .touchUpInside)
     }
 
-    private func rowFrames(on page: CatalogProjectPage, path: String) throws -> [CGRect] {
-        let accessory = try #require(find("Approve…", on: page, path: path))
-        func label(_ text: String, in view: UIView) -> UILabel? {
-            if let label = view as? UILabel, label.text == text { return label }
-            return view.subviews.lazy.compactMap { label(text, in: $0) }.first
-        }
-        let heading = try #require(label("Folders", in: page.view))
-        let root = try #require(label(path, in: page.view))
-        let next = try #require(label(Visit.archive, in: page.view))
-        return [heading, root, accessory, next].map { $0.convert($0.bounds, to: page.scroll) }
-    }
-
     private func save(_ window: UIWindow, page: MenuScrollPage, in folder: URL, name: String) throws {
         let scroll = page.scroll
         let original = scroll.contentOffset
@@ -387,7 +313,7 @@ private struct ProjectFolderPrompt {
     /// One line, in the form Agents and Projects writes (see the recorded prompts
     /// in Fixtures/projects-place-v1.17/paired-approval-prompts.json). The
     /// daemon refuses a summary that contains a line feed.
-    let summary = "Approve for project \"Field Notes\": \"/Users/lee/Writing/Field Notes\"; on ‹Studio›, asked from ‹iPhone›"
+    let summary = "Approve for project \"Field Notes\": \"/work/Field Notes\"; on ‹Studio›, asked from ‹iPhone›"
 
     func notice() throws -> Data {
         let hash = SHA256.hash(data: Data(summary.utf8)).map { String(format: "%02x", $0) }.joined()

@@ -109,9 +109,9 @@ final class SessionStop {
 
     private struct StopReply: Decodable { let state: String }
 
+    /// The computer has refused a message's files, so what it takes has changed.
     func refreshDetails() {
-        guard !detailsReadsEnded else { return }
-        guard route == .occipital else { return }
+        guard !detailsReadsEnded, route == .occipital else { return }
         if detailsTask != nil {
             // A refusal may arrive while an older details read is in flight.
             detailsNeedRefresh = true
@@ -164,8 +164,6 @@ final class SessionStop {
                 interrupt = details.sender?.interrupt == true
                 onMessageTool?(details.messageTool)
                 attachmentLimits = details.attachments ?? .fallback
-                await ChatAttachmentLimitsStore.shared.set(
-                    attachmentLimits, computer: client.computerID, session: session, harness: harness)
                 refused = false
                 message = nil
                 // An older details reply must not resurrect a run a newer

@@ -40,7 +40,7 @@ struct GrantHourTests {
         }
         let (id, bytes) = try #require(signature(), "nobody asked for a signature")
         phone.tell(.signed(id: id, end: .signature(bytes: try key.signature(for: bytes).derRepresentation), at: phone.now.steady))
-        let answers = phone.asked.dropFirst(before).compactMap { if case let .answer(number, call, _, _, _) = $0 { (number, call) } else { nil } }
+        let answers = phone.asked.dropFirst(before).compactMap { if case let .answer(number, call, _, _, _, _) = $0 { (number, call) } else { nil } }
         let (number, call) = try #require(answers.last, "nothing was sent")
         return (number, try #require(try JSONSerialization.jsonObject(with: Data(call.params.utf8)) as? [String: Any]), bytes)
     }

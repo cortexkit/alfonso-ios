@@ -449,11 +449,12 @@ struct ChatFoldDrawingTests {
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let stores = ChatLevelWiring.Stores(table: table, defaults: defaults, tuningFile: scratch.appendingPathComponent("tuning"))
         let client = ChatListComputer(Self.harbour)
-        let screen = ConversationScreenController(label: "CORAL", session: domain,
-            sender: LiveAlfonChatSender(client: client, session: domain), client: client, harness: "pi",
-            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
-            copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
-            readOnly: true, levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] }), stores: stores))
+        let screen = makeIsolatedConversationScreen {
+            ConversationScreenController(label: "CORAL", session: domain, client: client, harness: "pi",
+                store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+                copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
+                readOnly: true, levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] }), stores: stores))
+        }
         screen.chat.levelWiring.resolveAgentID("render")
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)

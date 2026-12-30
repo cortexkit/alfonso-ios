@@ -209,15 +209,15 @@ enum SecretPresentation {
     }
 
     /// A missing agent id comes from an older vault, whose scope ref cannot
-    /// name an agent. Explicit null and unknown ids use the approval card's words.
+    /// name an agent. Explicit null and unknown ids get different labels.
     static func agent(
         _ grant: SecretGrantSummary, lookup: (String) -> AgentCreatureDirectory.Entry?
     ) -> SecretUseAgent? {
         switch grant.agentID {
         case .missing: return nil
-        case .unnamed: return SecretUseCard.agent(agentID: nil, lookup: lookup)
+        case .unnamed: return SecretUseAgent.resolve(agentID: nil, lookup: lookup)
         case let .named(id):
-            return SecretUseCard.agent(
+            return SecretUseAgent.resolve(
                 agentID: id, isWorker: grant.scope.kind == "worker" && grant.coverage != "agent_and_workers",
                 lookup: lookup)
         }

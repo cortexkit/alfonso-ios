@@ -140,7 +140,7 @@ struct UnreadableOnHomeTests {
 
         let assembly = HomeFleetAssembler.assemble(
             rows: rows, pendingAsks: [], unreadableAsks: asks, unreadableConsents: cards,
-            activeID: nil, filter: FleetFilter(), face: { _ in nil })
+            order: nil, filter: FleetFilter(), face: { _ in nil })
         let waiting = Dictionary(uniqueKeysWithValues: assembly.dockItems.map { ($0.agentID, $0.waitingCount) })
 
         #expect(waiting["agt_counted"] == 1, "the row's count and the unreadable ask are the same ask")

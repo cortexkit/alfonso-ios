@@ -274,9 +274,13 @@ struct AskAttachmentMarkdownDiagramTests {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         guard scene.traitCollection.userInterfaceIdiom == .phone else { return }
         for (name, source) in [("flow", AskAttachmentMarkdownDiagramTestsHelpers.rolloutFlow), ("sequence", AskAttachmentMarkdownDiagramTestsHelpers.rolloutSequence)] {
-            let client = DiagramCaptureTranscript(markdown: "Here is the rollout diagram:\n\n" + fence(source))
-            let chat = ConversationScreenController(label: "Update rollout", session: "diagram-\(UUID().uuidString)",
-                sender: DiagramCaptureSender(), client: client, levelWiring: .fixture(level: nil))
+            let client = ChatListComputer([
+                .passage("Here is the rollout diagram:\n\n" + fence(source), message: 1), .chat(isWorking: false),
+            ])
+            let chat = makeIsolatedConversationScreen {
+                ConversationScreenController(label: "Update rollout", session: "diagram-\(UUID().uuidString)",
+                    client: client, levelWiring: .fixture(level: nil))
+            }
             try await AppearanceProbe.withWindow(in: scene, style: .light, category: .large, make: { chat }) { window, _ in
                 try await readTestProgress("The chat did not draw the rollout diagram") {
                     window.layoutIfNeeded()
@@ -385,29 +389,5 @@ private func code(in scroll: AskAttachmentMarkdownScroll) -> [String] {
             .filter { $0 !== scroll && !($0 is UITextView) }
             .sorted { $0.convert(.zero, to: scroll).y < $1.convert(.zero, to: scroll).y }
             .flatMap { $0.subviews.compactMap { ($0 as? AskAttachmentTextView)?.text } }
-    }
-}
-
-private struct DiagramCaptureTranscript: ManagementClient {
-    let markdown: String
-
-    func call(method: String, params _: [String: any Sendable]) async throws -> Data {
-        guard method == FedOperation.sessionTranscriptPage.rawValue else { return Data("{}".utf8) }
-        let now = Int64(Date().timeIntervalSince1970 * 1000)
-        let turn: [String: Any] = [
-            "ordinal": 1, "role": "assistant", "messageId": "rollout-diagram", "replyMethod": "text",
-            "text": markdown, "blockSummaries": [], "createdAtMs": now, "completedAtMs": now,
-        ]
-        return try JSONSerialization.data(withJSONObject: ["messages": [turn], "reachedStart": true])
-    }
-
-    func isOperationAvailable(_ method: String) async -> Bool { true }
-}
-
-private actor DiagramCaptureSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        .delivered
     }
 }

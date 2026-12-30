@@ -79,15 +79,6 @@ package struct ComputerDisplayNames: Equatable {
 
     package func label(for key: String) -> String? { labels[key] }
 
-    /// Labels for the machine IDs that a sentence stored with a permission record may name. An ambiguous ID names neither pairing.
-    package var labelsByMachineID: [String: String] {
-        var result: [String: String] = [:]
-        for id in Set(machineIDs.values) {
-            if case let .paired(key) = match(machineID: id) { result[id] = labels[key] }
-        }
-        return result
-    }
-
     package func match(machineID: String) -> MachineMatch {
         guard Self.nonblank(machineID) != nil else { return .unpaired }
         let matches = machineIDs.filter { $0.value.utf8.elementsEqual(machineID.utf8) }

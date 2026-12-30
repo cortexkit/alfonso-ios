@@ -27,9 +27,13 @@ final class ElicitationStore {
     /// The first paired computer's cards first, then each other computer's in
     /// the saved order. Within a computer, cards retain the order served by
     /// Cingulate, the approval-card service.
-    private(set) var pending: [ElicitationRecord] = []
+    private(set) var pending: [ElicitationRecord] = [] {
+        didSet { if pending != oldValue { handIn() } }
+    }
     /// Rows the last successful read could not decode.
-    private(set) var unreadable: [UnreadableElicitationRow] = []
+    private(set) var unreadable: [UnreadableElicitationRow] = [] {
+        didSet { if unreadable != oldValue { handIn() } }
+    }
     /// Whether the list has been read successfully at least once. Until then an
     /// empty list means "not known yet", not "nothing pending".
     private(set) var everLoaded = false
@@ -98,6 +102,8 @@ final class ElicitationStore {
     /// Every paired computer's client, in the saved order. A card's
     /// `computer` is an index into it.
     private let clients: [any ManagementClient]
+    /// The common list of all computers, where the cards count for their Fonsos.
+    @ObservationIgnored private let joined: JoinedLists
     @ObservationIgnored var pairedDisplayNames: (() -> ComputerDisplayNames?)?
 
     /// Keep the card's original source ordering. Resolve its computer through
@@ -168,7 +174,7 @@ final class ElicitationStore {
     /// `noticeReadGap` is the shortest time between two reads that card
     /// notices start on one computer. It defaults to the regular poll's
     /// interval (`NoticeReadPacer`).
-    init(clients: [any ManagementClient],
+    init(clients: [any ManagementClient], joined: JoinedLists? = nil,
          now: @escaping @Sendable () -> Date = { Date() },
          dispatchNow: @escaping @Sendable () -> ContinuousClock.Instant = { ContinuousClock.now },
          readSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
@@ -183,6 +189,7 @@ final class ElicitationStore {
         self.machineIDs = machineIDs
         noticeReads = NoticeReadPacer(gap: noticeReadGap)
         self.clients = clients
+        self.joined = joined ?? JoinedLists(clients: clients)
         self.now = now
         self.dispatchNow = dispatchNow
         servedClocks = clients.map { _ in ServedClock(steadyNow: dispatchNow) }
@@ -208,7 +215,7 @@ final class ElicitationStore {
         }
         let canUsePhoneKeys = stores.canUsePhoneKeys
         let desk = ApprovalDesk(computers: computers, registry: configConsent, names: { [weak self] in self?.deskNames() ?? .init() }, date: now,
-                                kept: stores.vaultAnswers, canCheckOwner: canUsePhoneKeys,
+                                kept: stores.vaultAnswers, recoveryKeys: stores.recoveryKeys, canCheckOwner: canUsePhoneKeys,
                                 fingerprint: { [keychain = stores.keychain] in
                                     guard canUsePhoneKeys else { return nil }
                                     return await SecretVaultSession.thisPhoneFingerprint(in: keychain)
@@ -219,14 +226,29 @@ final class ElicitationStore {
         return desk
     }
 
+    /// The clock of that computer, by its key.
+    func clock(of computer: String) -> ServedClock? { clients.indices.first { deskComputer($0) == computer }.map { servedClocks[$0] } }
+
     /// The key of the computer, or its place for one without a key.
     private func deskComputer(_ index: Int) -> String { clients[index].computerID ?? "computer-\(index)" }
 
     func deskRequest(for record: ElicitationRecord) -> ApprovalDesk.Request { .init(computer: deskComputer(record.computer), id: record.elicitationID) }
 
-    private func deskNames() -> ApprovalDesk.Names {
-        let shown = displayComputerNames(fixtureNames: fixtureComputerNames), machines = machineIDs()
-        var names = ApprovalDesk.Names(fonsos: (creatures ?? .shared).namesByAgentID)
+    func glanceFacts(computerNames: [String], directory: AgentCreatureDirectory) -> [Int: ApprovalGlance.Facts] {
+        let names = deskNames(computerNames: computerNames, directory: directory)
+        let keys = clients.indices.map(deskComputer)
+        let vaultIDs = Dictionary(zip(keys, clients).compactMap { key, client in client.vaultMemberID.map { (key, $0) } },
+                                  uniquingKeysWith: { first, _ in first })
+        let app = ApprovalDesk.appWords(names, vaultIDs: vaultIDs, computerKeys: keys)
+        return Dictionary(uniqueKeysWithValues: keys.enumerated().map { index, key in
+            let rules = ApprovalDesk.ruleNames(for: key, names: names, vaultIDs: vaultIDs, computerKeys: keys)
+            return (index, ApprovalGlance.Facts(names: rules, app: app))
+        })
+    }
+
+    private func deskNames(computerNames: [String]? = nil, directory: AgentCreatureDirectory? = nil) -> ApprovalDesk.Names {
+        let shown = computerNames ?? displayComputerNames(fixtureNames: fixtureComputerNames), machines = machineIDs()
+        var names = ApprovalDesk.Names(fonsos: (directory ?? creatures ?? .shared).namesByAgentID)
         for index in clients.indices {
             let id = deskComputer(index)
             if shown.indices.contains(index), !shown[index].isEmpty { names.computers[id] = shown[index] }
@@ -325,6 +347,7 @@ final class ElicitationStore {
             return read
         }, receive: { [weak self] computer, reply in
             guard let self else { return }
+            defer { self.joined.wasRead(.approvals, of: computer) }
             switch reply {
             case let .success(read):
                 self.consecutivePollFailures[computer] = 0
@@ -556,6 +579,19 @@ final class ElicitationStore {
             $0.elicitationID == nil || records[$0.id] == nil || awaitingFresh[$0.id]?.reason == .unreadable
         }
         everLoaded = true
+        handIn()
+    }
+
+    /// Tells the common list which cards wait for the person.
+    private func handIn() {
+        let cards = Dictionary(grouping: pending, by: \.computer), damaged = Dictionary(grouping: unreadable, by: \.computer)
+        var answers: [(computer: Int, part: OneList.Said.Part)] = []
+        for index in clients.indices where computerPages[index] != nil {
+            var rows = (cards[index] ?? []).map(OneList.Approval.init)
+            rows += (damaged[index] ?? []).map(OneList.Approval.init)
+            answers.append((index, .approvals(rows)))
+        }
+        joined.hears(answers)
     }
 
     /// Closes a card that the read started at `began` shows is no longer
@@ -1106,5 +1142,16 @@ private extension ElicitationListPage {
                 row.computer = computer
                 return row
             }, served: served)
+    }
+}
+
+private extension OneList.Approval {
+    init(_ card: ElicitationRecord) {
+        self.init(id: card.elicitationID, round: Int64(clamping: card.round), fonso: card.subject.headAgentID,
+                  stops: card.blockUntilMs != nil, readable: true, counts: true)
+    }
+
+    init(_ card: UnreadableElicitationRow) {
+        self.init(id: card.id, round: nil, fonso: card.headAgentID, stops: false, readable: false, counts: true)
     }
 }

@@ -13,11 +13,14 @@ enum StorageRow: String, CaseIterable, Sendable {
 struct StorageUsage: Sendable {
     private let read: @Sendable (StorageRow) async -> Int64
     private let erase: @Sendable (StorageRow) async -> Void
+    let bytesWithoutRow: @Sendable () -> Int64
 
     init(bytes: @escaping @Sendable (StorageRow) async -> Int64,
-         clear: @escaping @Sendable (StorageRow) async -> Void) {
+         clear: @escaping @Sendable (StorageRow) async -> Void,
+         bytesWithoutRow: @escaping @Sendable () -> Int64 = { 0 }) {
         read = bytes
         erase = clear
+        self.bytesWithoutRow = bytesWithoutRow
     }
 
     func bytes(for row: StorageRow) async -> Int64 { await read(row) }
@@ -32,11 +35,12 @@ struct StorageUsage: Sendable {
 
     /// The Settings menu uses the same accounting and formatting as the detail page.
     static func totalSize() async -> String {
+        let usage = live
         let total = await withTaskGroup(of: Int64.self) { group in
             for row in StorageRow.allCases {
-                group.addTask { await live.bytes(for: row) }
+                group.addTask { await usage.bytes(for: row) }
             }
-            return await group.reduce(0, +)
+            return await group.reduce(usage.bytesWithoutRow(), +)
         }
         return format(total)
     }
@@ -47,7 +51,8 @@ struct StorageUsage: Sendable {
 
     static var live: StorageUsage {
         let stores = AppStores.current
-        return StorageUsage(bytes: { await stores.storage.bytes(for: $0) }, clear: { await stores.storage.clear($0) })
+        return StorageUsage(bytes: { await stores.storage.bytes(for: $0) }, clear: { await stores.storage.clear($0) },
+                            bytesWithoutRow: { stores.removedComputerKeyListBytes })
     }
 }
 
@@ -64,7 +69,8 @@ struct StorageStores: Sendable {
     let waitingLocations: [URL]
 
     static func waitingLocations(in places: AppPlaces) -> [URL] {
-        var directories = [places.outbox, places.unsentDrafts, places.chatUploads, places.voiceRecordings]
+        var directories = [places.outbox, places.unsentDrafts, places.written, places.chatUploads, places.voiceRecordings]
+        directories += (try? WrittenStore.recoveredDirectories(for: places.written)) ?? []
         if let share = ShareFolder.folder(in: places.group()) {
             // ShareFile keeps documents apart from photos; FedShareLedger keeps upload records and payloads.
             directories += [ShareInboxItem.folder(in: share), SharePending.folder(in: share), SharePhoto.folder(share),

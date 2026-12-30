@@ -18,7 +18,4 @@ extension ConfigPlanCard {
         return id
     }
 
-    /// The line above the card, naming the computer it came from.
-    static func fromLine(computer: String?) -> String { String(localized: .Elicitations.bellApprovalFrom(computer: computer)) }
-    static func heading(computer: String?) -> String { String(localized: .Elicitations.settingsOn(computer: computer)) }
 }

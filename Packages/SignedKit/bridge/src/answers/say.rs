@@ -3,8 +3,8 @@
 use base64::{Engine as _, engine::general_purpose::STANDARD};
 use serde_json::{Value, json};
 use signed_answers::{
-    Action, Answer, Call, Card, CardEnd, Key, Line, NotGranted, Outcome, Receipt, Said,
-    StorageTrouble, VaultEnd, VaultState,
+    Action, Answer, Call, Card, CardEnd, Key, Line, NotGranted, Outcome, Receipt, RecordsState,
+    Said, StorageTrouble, VaultEnd, VaultState,
 };
 
 use super::Ids;
@@ -25,7 +25,9 @@ impl Ids {
             Key::Yes(key) => json!({"yes": {"key": key.0}}),
             Key::Vault(card) => json!({"vault": {"card": self.card(card)}}),
             Key::Card(card) => json!({"card": {"card": self.card(card)}}),
-            Key::Records(..) => no_records(),
+            Key::Records(computer, key) => {
+                json!({"records": {"computer": self.name(*computer), "key": key}})
+            }
         }
     }
 
@@ -33,7 +35,7 @@ impl Ids {
         match line {
             Line::Yes(line) => json!({"yes": {"line": self.say_vault_line(line)}}),
             Line::Card(line) => json!({"card": {"line": self.say_card_line(line)}}),
-            Line::Records(_) => no_records(),
+            Line::Records(line) => json!({"records": {"line": self.say_records_line(line)}}),
         }
     }
 
@@ -76,14 +78,16 @@ impl Ids {
             Action::NotMine(change, outcome) => {
                 json!({"not_mine": {"change": change.0, "outcome": outcome.say()}})
             }
-            Action::Records { .. } => no_records(),
+            Action::Records {
+                computer,
+                key,
+                about,
+                state,
+            } => json!({
+                "records": {"computer": self.name(*computer), "key": key, "about": about, "state": state.say()},
+            }),
         }
     }
-}
-
-fn no_records() -> ! {
-    // No bridge event can load or submit a record. Stop the handle if the crate ever emits record work anyway.
-    panic!("unexpected record action");
 }
 
 structs! {
@@ -112,6 +116,14 @@ enums! {
         Outcome::DidNotRun { updating } => "did_not_run"(updating),
         Outcome::Unknown => "unknown"(),
         Outcome::LeftOut => "left_out"(),
+    }
+    RecordsState {
+        RecordsState::UnderWay => "under_way"(),
+        RecordsState::Unsure => "unsure"(),
+        RecordsState::Taken => "taken"(),
+        RecordsState::Refused(code) => "refused"(code),
+        RecordsState::NotSent => "not_sent"(),
+        RecordsState::MaybeSent => "maybe_sent"(),
     }
     Said {
         Said::Code(code) => "code"(code),

@@ -568,8 +568,23 @@ final class ApprovalLiteralText: UITextView {
         isAccessibilityElement = true
     }
 
+    /// A path, an argument or an address: its parts keep their written order, and it breaks wherever the line ends.
+    convenience init(exact value: String, font: UIFont, ink: UIColor) {
+        self.init(value, font: font, ink: ink, wraps: true)
+        let paragraph = NSMutableParagraphStyle()
+        paragraph.baseWritingDirection = .leftToRight
+        paragraph.lineBreakMode = .byCharWrapping
+        attributedText = NSAttributedString(string: VisibleCodes.inWrittenOrder(value), attributes: [.font: font, .foregroundColor: ink, .paragraphStyle: paragraph])
+        textContainer.lineBreakMode = .byCharWrapping
+    }
+
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("Not used") }
+
+    override func copy(_ sender: Any?) {
+        guard let selectedTextRange, let picked = text(in: selectedTextRange), VisibleCodes.withoutOrderMarks(picked) != picked else { return super.copy(sender) }
+        TextCopyDestination().copy(VisibleCodes.withoutOrderMarks(picked))
+    }
 
     override var accessibilityValue: String? {
         get { nil }

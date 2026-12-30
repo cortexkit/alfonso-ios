@@ -60,23 +60,42 @@ use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
 mod answers;
 mod approval;
+mod automation_review;
 mod bytes;
 mod causes;
+mod comeback;
+mod device_rules;
+mod folders;
 mod fonsos;
+mod history;
 mod links;
 mod model_change;
+mod news;
 mod notices;
+mod one_list;
 mod permission_words;
+mod permissions;
+mod presence;
 mod records;
+mod removal;
 mod review;
+mod rules_handle;
 mod say;
+mod sending;
 mod sentence;
+mod speech;
 mod ticks;
 mod worker;
 
 pub use answers::RulesAnswers;
 pub use approval::RulesApproval;
+pub use automation_review::RulesAutomationReview;
+pub use comeback::RulesReturn;
 pub use model_change::RulesModelChange;
+pub use permissions::RulesPermissions;
+pub use presence::RulesPresence;
+pub use removal::RulesRemoval;
+pub use sending::RulesSending;
 pub use worker::RulesWorker;
 
 /// One reading of one card.

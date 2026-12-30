@@ -1,0 +1,260 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        541.6001396775246,
+        47.833333333333336
+      ],
+      [
+        96.79972064495087,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Permissions",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        110
+      ],
+      [
+        1140,
+        39.5
+      ]
+    ],
+    "label" : "Checked just now",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        230
+      ],
+      [
+        1036,
+        96
+      ]
+    ],
+    "label" : "The permissions on Studio were restored from December 20. Some that you revoked since then may be back.",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        338
+      ],
+      [
+        164,
+        67
+      ]
+    ],
+    "label" : "Dismiss",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        88.83000000000004,
+        435.5
+      ],
+      [
+        1057.17,
+        43
+      ]
+    ],
+    "readingOrder" : 5,
+    "traits" : 0,
+    "value" : "Search permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        501
+      ],
+      [
+        114,
+        38.33333333333337
+      ]
+    ],
+    "label" : "Fonsos",
+    "readingOrder" : 6,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        549.3333333333333
+      ],
+      [
+        1140,
+        129
+      ]
+    ],
+    "label" : "Alder",
+    "readingOrder" : 7,
+    "traits" : 1,
+    "value" : "2 permissions"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        678.3333333333333
+      ],
+      [
+        1140,
+        167.5
+      ]
+    ],
+    "label" : "a Fonso",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "1 permission\nagent-dune"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        865.8333333333333
+      ],
+      [
+        91,
+        38.33333333333337
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 9,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        914.1666666666666
+      ],
+      [
+        1140,
+        116.99999999999989
+      ]
+    ],
+    "label" : "Services of CortexKit",
+    "readingOrder" : 10,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1031.1666666666665
+      ],
+      [
+        1140,
+        117
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1148.1666666666665
+      ],
+      [
+        1140,
+        117
+      ]
+    ],
+    "label" : "Automations",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1265.1666666666665
+      ],
+      [
+        1140,
+        116.5
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 13,
+    "traits" : 1,
+    "value" : "0"
+  }
+]

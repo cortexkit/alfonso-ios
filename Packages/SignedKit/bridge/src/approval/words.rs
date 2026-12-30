@@ -120,7 +120,7 @@ structs! {
     Shown { head, state, settled, line, question, end, continue_until, silence, details, media, spends_for, lookalikes, field, sections, ticks,
             to_read, programs, options, only_decline, danger, signed, try_again, send_again, open_permissions, card }
     Heading { title, line, spoken }
-    Head { title, work, place, asked_on, calls_itself, filed_by }
+    Head { title, work, place, asked_on, filed_by }
     SettledWords { at, always_allowed, replaced, open_newer }
     Details { in_their_words, keeps_running, source, trial, sign_in, comparison, capabilities }
     ComparisonWords { title, rows, rest }
@@ -147,14 +147,16 @@ structs! {
     StartWords { title, note, programs }
     RollbackWords { title, approved_then, on_disk_now }
     SignedWords { question, asker_note, requests, lengths, lengths_title, reach, covers, lasts_long, yes, no_yes, open_settings,
-                  permissions, settings, install, vault }
-    RequestWords { unreadable, switch, destination, undoable, why, expects, asked_from, signs_in }
+                  permissions, settings, install, vault, transfer }
+    RequestWords { unreadable, switch, destination, undoable, why, expects, asked_from, signs_in, program }
+    RequestProgramWords { path, file, arguments, folder, computer, computer_name }
     DestinationWords { title, key_place }
     SignedPermission { rows, computers, lasts, replaces }
     PermissionRow { holder, subject, unnamed, resource, effects, methods, destination, signs_in }
     InstallWords { runs_on, version, allows, requests, says_itself, source, trial, comparison, capabilities }
     InstallRequestWords { subject, destination, methods, lasts }
     VaultWords { grants, asked_name, lasts }
+    RecoveryTransferWords { title, rows }
 }
 
 enums! {

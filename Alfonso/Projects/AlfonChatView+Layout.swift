@@ -86,17 +86,9 @@ extension AlfonChatViewController {
             self.warmRowsAboveWindow()
         }
         controller.onSightChanged = { [weak self] in self?.tellListWhatIsInSight() }
-        controller.removalTitle = { [weak self] record in
-            guard let self else { return nil }
-            if canTakeBack(record) { return isReadOnly ? nil : String(localized: .Projects.chatDelete) }
-            // A message the computer has is a part of the chat.
-            return listedSends.contains(record.clientMessageID ?? record.id) ? nil : String(localized: .Projects.chatRemoveHere)
-        }
-        controller.waitingActions = { [weak self] in self?.waitingActions(for: $0) }
+        controller.menuCommands = { [weak self] in self?.menuCommands(for: $0) ?? [] }
+        controller.onMenuCommand = { [weak self] in self?.carryOut($0, on: $1) }
         controller.onQuoteMessage = { [weak self] in self?.linkScope.quoteSelection?($0) }
-        controller.onRemoveMessage = { [weak self] record in
-            Task { await self?.deleteUnsent(record) }
-        }
         controller.onSelectCall = { [weak self] call in
             self?.selectToolCall(call)
         }
@@ -108,8 +100,8 @@ extension AlfonChatViewController {
             self?.presentImageViewer(selection)
         }
         controller.onMessagesSeen = { SeenInApp.shared.note(messages: $0) }
-        controller.onSelectSendProblem = { [weak self] record, mark in
-            self?.presentSendProblem(for: record, from: mark)
+        controller.onSelectTrouble = { [weak self] record, mark in
+            self?.presentTrouble(of: record, from: mark)
         }
         controller.onRequestThumbnail = { [weak self] reference in
             self?.requestThumbnail(reference)

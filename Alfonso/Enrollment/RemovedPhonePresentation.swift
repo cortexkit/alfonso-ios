@@ -99,6 +99,7 @@ enum RemovedPhonePresentation {
         case .answer: String(localized: .Enrollment.pendingAnswer)
         case .question: String(localized: .Enrollment.pendingQuestion)
         case .parking: String(localized: .Enrollment.pendingParking)
+        case .openingAgain: String(localized: .Enrollment.pendingOpeningAgain)
         case .dismissal: String(localized: .Enrollment.pendingDismissal)
         case .notes(let name, let count): String(localized: .Enrollment.pendingNotes(count: count, name: fonso(name)))
         case .stoppingReply: String(localized: .Enrollment.pendingStoppingReply)

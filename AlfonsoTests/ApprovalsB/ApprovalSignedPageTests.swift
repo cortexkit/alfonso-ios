@@ -98,6 +98,8 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
                 case let .secret(name, _, goesTo): [name] + places(goesTo)
                 // The sentences of the question name the user of a single command.
                 case let .sudo(name, _, _, command, folder, purpose, expects, _): [name, command, folder, purpose, expects]
+                case let .program(name, _, program, path, file, arguments, folder, purpose, expects, _):
+                    [name, program, path, folder, purpose, expects] + arguments + [file].compactMap(\.self)
                 case let .ssh(_, _, fingerprint, user, host, port, command, folder): ["\(user)@\(host):\(port)", fingerprint, command, folder]
                 }
             }
@@ -113,7 +115,40 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
         case let .vaultAccess(access):
             let name = switch access.who { case let .plugin(name), let .module(name): name }
             return [name] + (said?.vault?.grants ?? []).map { ApprovalText(now: .init(steady: 0, real: 0)).plain($0) }
+        case .recoveryTransfer:
+            let rows = said?.transfer?.rows ?? []
+            return rows.flatMap { [$0.title] + [$0.line].compactMap(\.self) }.map { ApprovalText(now: .init(steady: 0, real: 0)).plain($0) }
         }
+    }
+
+    /// One of the recorded arguments is a Hebrew word. It begins at the left like all others.
+    @Test func anArgumentInAnotherScriptStandsBelowTheOthers() async throws {
+        let card = try #require(try RecordedApprovalCards.cards(in: "secret-program-input-v1/routes.json", isSigned: true).first)
+        let phone = try ApprovalSignedPageTestsHelpers.open(card.data)
+        try await onScreen(phone) { _ in
+            let word = try #require(all(ApprovalLiteralText.self, in: phone.view).first { $0.accessibilityLabel == "\u{5E9}\u{5DC}\u{5D5}\u{5DD}" })
+            #expect(Self.left(of: 3, in: word) < 5, "its last letter")
+        }
+    }
+
+    /// Two Hebrew folders beside each other. The first stands left of the second, and each name still reads from right to left.
+    @Test func foldersKeepTheirOrderAndNamesReadNormally() {
+        let path = "/root/\u{5D0}\u{5D1}/\u{5D2}\u{5D3}/file"
+        let view = ApprovalLiteralText(exact: path, font: .monospacedSystemFont(ofSize: 15, weight: .regular), ink: .black)
+        view.frame = CGRect(x: 0, y: 0, width: 360, height: 40)
+        view.layoutIfNeeded()
+        let shown = view.text ?? ""
+        func x(_ letter: Character) -> CGFloat { Self.left(of: shown.utf16.distance(from: shown.startIndex, to: shown.firstIndex(of: letter) ?? shown.startIndex), in: view) }
+        #expect(x("\u{5D0}") < x("\u{5D2}"), "the folders")
+        #expect(x("\u{5D0}") > x("\u{5D1}") && x("\u{5D2}") > x("\u{5D3}"), "the letters of each name")
+        #expect(x("\u{5D2}") < x("f"))
+        #expect(view.accessibilityLabel == path && VisibleCodes.withoutOrderMarks(shown) == path)
+    }
+
+    private static func left(of offset: Int, in view: UITextView) -> CGFloat {
+        guard let start = view.position(from: view.beginningOfDocument, offset: offset), let end = view.position(from: start, offset: 1),
+              let range = view.textRange(from: start, to: end) else { return .nan }
+        return view.firstRect(for: range).minX
     }
 
 @Test(arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge])
@@ -129,6 +164,7 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
             case .secretUse: kinds["use", default: 0] += 1
             case .install: kinds["install", default: 0] += 1
             case .vaultAccess: kinds["access", default: 0] += 1
+            case .recoveryTransfer: kinds["recovery key", default: 0] += 1
             }
             try await onScreen(phone, category: category) { window in
                 let text = drawn(phone).replacingOccurrences(of: "\u{200B}", with: "")
@@ -173,6 +209,30 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
         #expect(page.changes.contains { $0.changedBy?.others == true } && page.changes.contains { $0.changedBy?.authors.first?.byCommand == true })
     }
 
+    /// Both computers stand there with the names that the vault has signed, before a yes that can't be taken back and beside a no.
+    @Test(arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge])
+    func aRecoveryKeyForAnotherComputerNamesBothBeforeItsYes(category: UIContentSizeCategory) async throws {
+        let file = "vault-recovery-transfer-served-v1/phone-wins.json"
+        let card = try #require(try RecordedApprovalCards.cards(in: file, isSigned: true).first).data
+        let phone = try ApprovalSignedPageTestsHelpers.open(card, vault: "fed-computer:9a1b770246dc582398a10d395abc782d")
+        phone.advance(1_000)
+        let page = try #require(phone.page), signed = try #require(page.signed), words = try #require(phone.words?.signed)
+        #expect({ if case .recoveryTransfer? = page.what?.kind { true } else { false } }())
+        #expect(page.options.map(\.id) == ["decline"] && signed.yes?.choice.id == "allow" && signed.lengths.isEmpty)
+        try await onScreen(phone, category: category) { window in
+            let text = drawn(phone).replacingOccurrences(of: "\u{200B}", with: "")
+            let rows = allowed(by: try #require(signed.facts), signed, words)
+            #expect(rows.count == 8)
+            for one in rows { #expect(text.contains(one), "“\(one)” isn't on the page") }
+            let buttons = all(AskPageButton.self, in: phone.view).filter(\.isEnabled).compactMap(\.accessibilityLabel)
+            #expect(buttons.contains { $0.hasPrefix("Give") } && buttons.contains { $0.hasPrefix("Don") || $0 == "Decline" }, "\(buttons)")
+            if let folder = try TestRenders.folder("approval-signed") {
+                let name = "recovery-transfer-\(category == .large ? "large" : "axxxl")"
+                try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(UIKitComparison.capture(window).png, named: name)
+            }
+        }
+    }
+
     // MARK: What a tap says
 
     /// A yes that needs a second tap says so on its button, and only the second one asks for the signature.
@@ -197,6 +257,36 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
                     phone.advance(1_000)
                 }
                 #expect(signs(), "\(file): the rules didn't ask for a signature")
+            }
+        }
+    }
+
+    /// An hour that begins with the yes stands picked on the page, with who gets it and where, before anybody is asked for a signature.
+    @Test(arguments: ["key-card", "login-card-in-its-last-hour"])
+    func anHourFromTheYesIsPickedOnThePageBeforeItIsSigned(_ name: String) async throws {
+        let card = try #require(try RecordedApprovalCards.cards(in: "grant-hour-v1/\(name).json", isSigned: true).first).data
+        let phone = try ApprovalSignedPageTestsHelpers.open(card)
+        let hour = "For an hour after you allow it"
+        func picked() -> [String] { all(AskPageButton.self, in: phone.view).filter { $0.accessibilityTraits.contains(.selected) }.compactMap(\.accessibilityLabel) }
+        func signs() -> Bool { phone.asked.contains { if case .sign = $0 { true } else { false } } }
+        try await onScreen(phone) { window in
+            #expect(!picked().contains(hour))
+            phone.advance(1_000)
+            _ = try #require(all(AskPageButton.self, in: phone.view).first { $0.accessibilityLabel == hour }).accessibilityActivate()
+            phone.advance(1_000)
+            window.layoutIfNeeded()
+            #expect(picked() == [hour] && !signs())
+            let words = try #require(phone.words?.signed), text = ApprovalText(now: phone.now), page = drawn(phone).replacingOccurrences(of: "\u{200B}", with: "")
+            let facts = try #require(phone.page?.signed?.facts), signed = try #require(phone.page?.signed)
+            let beside: [String] = words.covers.map(text.plain) + [words.reach].compactMap { $0.map(text.plain) }
+            for one in allowed(by: facts, signed, words) + beside where !one.isEmpty {
+                #expect(page.contains(VisibleCodes.display(one)), "\(one) isn't on the page")
+            }
+            let yes = try #require(signed.yes), title = text.plain(try #require(words.yes))
+            #expect(yes.choice.id == signed.lengths.first { $0.lasts == .hourFromNow }?.id)
+            #expect(all(AskPageButton.self, in: phone.view).contains { $0.accessibilityLabel?.hasPrefix(title) == true }, "no “\(title)”")
+            if let folder = try TestRenders.folder("approval-signed") {
+                try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(UIKitComparison.capture(window).png, named: "an-hour-\(name)")
             }
         }
     }
@@ -233,7 +323,7 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
         }
         let (id, bytes) = try #require(signature(), "nobody asked for a signature")
         phone.tell(.signed(id: id, end: .signature(bytes: try key.signature(for: bytes).derRepresentation), at: phone.now.steady))
-        let calls = phone.asked.compactMap { if case let .answer(_, call, _, _, _) = $0 { call } else { nil } }
+        let calls = phone.asked.compactMap { if case let .answer(_, call, _, _, _, _) = $0 { call } else { nil } }
         let call = try #require(calls.last, "nothing was sent")
         #expect(call.operation == "consent.answer", "\(call)")
         return (try #require(try JSONSerialization.jsonObject(with: Data(call.params.utf8)) as? [String: Any]), bytes)

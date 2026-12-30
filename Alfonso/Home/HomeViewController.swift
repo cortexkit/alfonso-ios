@@ -351,6 +351,8 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     /// Invoked after the screen switches to another section.
     var onSectionChanged: ((HomeSection) -> Void)?
     var onChatMounted: ((String) -> Void)?
+    /// A finger has come to the dock, or the dock rests again.
+    var onDockTouched: ((Bool) -> Void)?
     var onPresenceChatChanged: ((String?) -> Void)?
     var onChatLeft: ((String) -> Void)?
     private var shownChat: String?
@@ -681,6 +683,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     }
 
     func dockDidSettle(_ dock: AlfonsoDockView) {
+        onDockTouched?(false)
         mountBoard(for: dock.focusedAgentID)
         // The heavy half: the chat is built only once the strip has rested a
         // moment. Building it takes enough main-thread time to make a flick
@@ -691,6 +694,7 @@ final class HomeViewController: UIViewController, AlfonsoDockViewDelegate, UIScr
     }
 
     func dockWillBeginDragging(_ dock: AlfonsoDockView) {
+        onDockTouched?(true)
         sidePageMountTask?.cancel()
         sidePageMountTask = nil
         boardPreparationTask?.cancel()

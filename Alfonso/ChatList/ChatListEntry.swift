@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// One thing in a chat, as Chat Views serves it: a message, a passage, a
 /// thought, a call. The list names it once, so nothing here looks at a
@@ -53,7 +54,7 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     /// The name of that call.
     let rodeCall: String?
     /// What is known of a message of the person's that waits or was refused.
-    let queued: TranscriptQueuedSend?
+    let unplaced: [String: SendingRules.JSON]?
     /// The model that this step was asked of, as `provider/model`. Nil when nobody knows it, as while the step is still being written.
     let askedModel: String?
 
@@ -100,8 +101,9 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
         askedModel = message.modelFallback?.requested ?? (model?["model"] as? String).flatMap { name in
             (model?["provider"] as? String).map { ModelNames.id(model: name, provider: $0) }
         }
-        queued = kind == .person && state != .settled
-            ? .read(content.merging(["clientMessageId": name]) { own, _ in own }) : nil
+        unplaced = kind == .person && state != .settled
+            ? (try? JSONSerialization.data(withJSONObject: content)).flatMap { try? JSONDecoder().decode([String: SendingRules.JSON].self, from: $0) } ?? [:]
+            : nil
     }
 
     /// The id of the row that an entry of this name has.
@@ -130,7 +132,7 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     var step: String? { kind.isOfAReply || kind == .file || kind == .empty || rode != nil ? message.messageID : nil }
 
     /// Whether a step of a reply wrote it, also when nothing of it is drawn.
-    var isOfAStep: Bool { kind.isOfAReply || [.file, .empty, .closing].contains(kind) }
+    var isOfAStep: Bool { kind.isOfAReply || [.file, .closing].contains(kind) }
 
     /// Whether the list holds only the beginning of its words.
     let isCut: Bool

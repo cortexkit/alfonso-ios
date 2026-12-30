@@ -312,10 +312,12 @@ extension ManagementClient {
         return try AskReplies.dismissOutcome(reply.body)
     }
 
-    func changeAskParking(requestID: String, change: AskParkingChange,
+    /// `revision` is the one the person saw, for a computer that checks it.
+    func changeAskParking(requestID: String, change: AskParkingChange, revision: Int? = nil,
                           sleep: (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) async throws -> AskParkingReply {
         var params = change.params
         params["id"] = requestID
+        if let revision { params["revision"] = revision }
         let reply = try await callAskChange(method: FedOperation.askKeepForLater.rawValue, params: params, sleep: sleep)
         return try AskReplies.parking(reply.body, requestID: requestID)
     }

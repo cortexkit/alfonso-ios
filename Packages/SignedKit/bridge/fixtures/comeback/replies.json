@@ -1,0 +1,5220 @@
+{
+  "watching": {
+    "turns": [
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": 1,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": 16000,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": 16000,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": 2,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": 1
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      }
+    ],
+    "pages": [
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Bringing back "
+                }
+              },
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "phase": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Downloading"
+                }
+              }
+            ]
+          },
+          "progress": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "size": {
+                    "bytes": 262144
+                  }
+                },
+                {
+                  "words": {
+                    "text": " of "
+                  }
+                },
+                {
+                  "size": {
+                    "bytes": 1048576
+                  }
+                }
+              ]
+            },
+            "bytes": {
+              "done": 262144,
+              "total": 1048576
+            }
+          },
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It goes on by itself."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Bringing back "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Fern Study",
+                    "of": "computer",
+                    "id": null
+                  }
+                }
+              ]
+            },
+            "chats": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You can’t write in "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": null
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s chats until it’s done."
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Downloading"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "preparing",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 262144
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 262144,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 262144,
+                  "total": 1048576
+                },
+                "causes": []
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "waiting",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "running",
+          "phase_fact": "prepare",
+          "alive": true,
+          "bytes": {
+            "done": 262144,
+            "total": 1048576
+          }
+        },
+        "checklist": null,
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": null,
+                "state_fact": "other",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 3,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": null,
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 3,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " is back"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": null,
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [],
+          "parts": null,
+          "state": "done",
+          "phase_fact": null,
+          "alive": null,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 3,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "refused": {
+    "turns": [
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 1,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [
+          {
+            "number": 3,
+            "params": "{\"id\":\"todo_1\",\"done\":true}"
+          }
+        ],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 4,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": 3
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      }
+    ],
+    "pages": [
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": {
+          "kind": "refused",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "The computer didn’t accept your checklist change."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          }
+        },
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": {
+          "kind": "refused",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "The computer didn’t accept your checklist change."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          }
+        },
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "uncertain": {
+    "turns": [
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 1,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [
+          {
+            "number": 3,
+            "params": "{\"id\":\"todo_1\",\"done\":true}"
+          }
+        ],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 4,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": 3
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      }
+    ],
+    "pages": [
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": {
+          "kind": "may_have_run",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your checklist change may have reached the computer."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          }
+        },
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "not_sent": {
+    "turns": [
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 1,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [
+          {
+            "number": 3,
+            "params": "{\"id\":\"todo_1\",\"done\":true}"
+          }
+        ],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 4,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": 3
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      }
+    ],
+    "pages": [
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": {
+          "kind": "not_sent",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your checklist change wasn’t sent."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          }
+        },
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": {
+          "kind": "not_sent",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your checklist change wasn’t sent."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          }
+        },
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "answered": {
+    "turns": [
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 1,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [
+          {
+            "number": 3,
+            "params": "{\"id\":\"todo_1\",\"done\":true}"
+          }
+        ],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": 4,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": 3
+      },
+      {
+        "read": null,
+        "watch": null,
+        "stop": false,
+        "ticks": [],
+        "wake_at": null,
+        "unexpected": null
+      }
+    ],
+    "pages": [
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": true,
+              "pending": true,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "run": {
+          "id": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Only part of the backup was restored"
+                }
+              }
+            ]
+          },
+          "phase": null,
+          "progress": null,
+          "continuation": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "You can go on with it in Alfonso on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": "."
+                }
+              }
+            ]
+          },
+          "unchanged": null,
+          "lost_removed": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Fern Study",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " has already left your account."
+                }
+              }
+            ]
+          },
+          "causes": [
+            {
+              "text": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "example",
+                      "of": "module",
+                      "id": "example"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has a problem with an old version or an unfinished update."
+                    }
+                  }
+                ]
+              },
+              "advice": null,
+              "step": null
+            }
+          ],
+          "parts": {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Only part of the backup was restored"
+                  }
+                }
+              ]
+            },
+            "chats": null,
+            "rows": [
+              {
+                "id": "example",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Part of the backup"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Waiting"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "held",
+                "progress": {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " of "
+                        }
+                      },
+                      {
+                        "size": {
+                          "bytes": 1048576
+                        }
+                      }
+                    ]
+                  },
+                  "bytes": {
+                    "done": 1048576,
+                    "total": 1048576
+                  }
+                },
+                "bytes": {
+                  "done": 1048576,
+                  "total": 1048576
+                },
+                "causes": [
+                  {
+                    "text": {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "example",
+                            "of": "module",
+                            "id": "example"
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": " has a problem with an old version or an unfinished update."
+                          }
+                        }
+                      ]
+                    },
+                    "advice": null,
+                    "step": null
+                  }
+                ]
+              },
+              {
+                "id": "astrocyte",
+                "title": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                },
+                "state": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Back"
+                      }
+                    }
+                  ]
+                },
+                "state_fact": "back",
+                "progress": null,
+                "bytes": null,
+                "causes": []
+              }
+            ]
+          },
+          "state": "partial",
+          "phase_fact": null,
+          "alive": false,
+          "bytes": null
+        },
+        "checklist": {
+          "run": "rr_9da95001c17845e88500869270afb3aa",
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What’s left to do"
+                }
+              }
+            ]
+          },
+          "rows": [
+            {
+              "id": "todo_1",
+              "key": 2,
+              "can_tick": true,
+              "done": false,
+              "pending": false,
+              "causes": [
+                {
+                  "text": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "example",
+                          "of": "module",
+                          "id": "example"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has a problem with a setting."
+                        }
+                      }
+                    ]
+                  },
+                  "advice": null,
+                  "step": null
+                }
+              ]
+            }
+          ]
+        },
+        "notice": null,
+        "list_label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Being brought back"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

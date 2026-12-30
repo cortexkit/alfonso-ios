@@ -2245,24 +2245,6 @@
         }
       }
     },
-    "post_copy": {
-      "comment": "Button on the card about a message that was not sent: copies its text.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copy"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kopyala"
-          }
-        }
-      }
-    },
     "post_delete": {
       "comment": "Button on the card about a message that was not sent: throws it away.",
       "extractionState": "manual",
@@ -2277,42 +2259,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sil"
-          }
-        }
-      }
-    },
-    "post_dropped": {
-      "comment": "Title of the card about a message in a room that is not confirmed yet: the connection broke while it was sent.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connection dropped"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bağlantı koptu"
-          }
-        }
-      }
-    },
-    "post_dropped_room": {
-      "comment": "Under the title “Connection dropped”; post means the reader's message in a room.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The connection dropped while this post was sending. Your phone keeps trying, and the post won't appear twice."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu mesaj gönderilirken bağlantı koptu. Telefonunuz göndermeyi yeniden deniyor. Mesaj odada iki kez görünmez."
           }
         }
       }
@@ -4785,120 +4731,6 @@
         }
       }
     },
-    "share_delete": {
-      "comment": "Button on the card about a share: throws the text away.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Delete"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sil"
-          }
-        }
-      }
-    },
-    "share_edit": {
-      "comment": "Button on the card about a share: puts its text into the text field so that the reader can change it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Edit"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Düzenle"
-          }
-        }
-      }
-    },
-    "share_unknown": {
-      "comment": "Title of a card in a room about text that the reader sent there with the share sheet of the iPhone; share is a noun.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A share may already be posted"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaştığınız metin zaten gönderilmiş olabilir"
-          }
-        }
-      }
-    },
-    "share_unknown_explained": {
-      "comment": "Under the title “A share may already be posted”; it: the shared text.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "The share sheet couldn't confirm it reached the room. Check the room before posting it again."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaşım ekranı metnin odaya ulaştığını doğrulayamadı. Yeniden göndermeden önce odayı kontrol edin."
-          }
-        }
-      }
-    },
-    "shares_more": {
-      "comment": "Beside the title of the card about a share: how many more shares wait for the same decision.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "+%(count)lld more"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "+%(count)lld more"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "+%(count)lld paylaşım daha"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "+%(count)lld paylaşım daha"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "stop_not_in_room": {
       "comment": "Why the computer or the hub refused what the reader did in a room: they are not a member any more.",
       "extractionState": "manual",
@@ -5021,24 +4853,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeniden dene"
-          }
-        }
-      }
-    },
-    "try_now": {
-      "comment": "Button on the card about a message that waits to be sent: sends it at once instead of waiting.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try now"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şimdi dene"
           }
         }
       }

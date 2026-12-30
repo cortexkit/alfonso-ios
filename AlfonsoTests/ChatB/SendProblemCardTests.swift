@@ -1,5 +1,5 @@
 import Foundation
-import SwiftUI
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -12,23 +12,23 @@ import UIKit
 /// the mark.
 @MainActor @Suite struct SendProblemCardTests {
     private static let card = SendProblemCard(
-        problem: SendProblem(
-            kind: .waiting, title: "Can't reach home-mac",
-            explanation: "The phone can't connect to home-mac right now. It keeps trying.",
-            detail: "no dialable candidates", since: Date()),
-        note: nil,
+        trouble: MessageTrouble(title: "Can't reach Studio",
+            text: "The phone can't connect to Studio right now. It keeps trying.",
+            detail: "no dialable candidates", isStopped: false),
         actions: [
             .init(id: "try", title: "Try now", role: nil, isProminent: true) {},
             .init(id: "delete", title: "Delete", role: .destructive, isProminent: false) {},
         ])
 
-    @Test func unknownRefusalCardRendersWithDetailsOpen() throws {
-        let problem = try #require(SendProblem.forOutcome(.terminalFailure(
-            code: "conversation_sealed", message: "This conversation is sealed."), at: .distantPast))
-        let card = SendProblemCard(problem: problem, note: nil, actions: [
-            .init(id: "edit", title: "Edit", role: nil, isProminent: true) {},
-            .init(id: "delete", title: "Delete", role: .destructive, isProminent: false) {},
-        ])
+    @Test func unknownRefusalCardRendersWithDetailsOpen() async throws {
+        let rig = SendingRig(), operation = "session.enqueue_user_message"
+        rig.studio.answers(operation, .body(#"{"ok":false,"code":"conversation_sealed","message":"This conversation is sealed.","terminal":true}"#))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Is it ready?")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+        let trouble = try #require(rig.driver.message(letter.id)?.trouble())
+        let card = SendProblemCard(trouble: trouble, actions: [])
         let disclosure = try #require(descendants(of: card).compactMap { $0 as? UIControl }
             .first { $0.accessibilityLabel == "Details" })
         disclosure.sendActions(for: .touchUpInside)
@@ -39,40 +39,15 @@ import UIKit
         host.view.backgroundColor = .secondarySystemBackground
         host.view.layer.cornerRadius = 16
         host.view.clipsToBounds = true
+        host.view.layoutIfNeeded()
+        let detail = try #require(descendants(of: card).compactMap { $0 as? UITextView }.first)
+        #expect(detail.text == "conversation_sealed")
+        #expect(!detail.isHidden && card.bounds.contains(detail.convert(detail.bounds, to: card)))
+        #expect(!UIKitComparison.visibleTexts(in: card).contains { $0.contains("This conversation is sealed.") })
         let image = ComponentSnapshots.render(host.view, style: .light, margin: 12, scale: 3)
         let data = try #require(image.pngData())
         if let folder = try TestRenders.folder("send-refusal") {
             try data.write(to: folder.appendingPathComponent("card.png"))
-        }
-    }
-
-    @Test func codedSendFailuresKeepTheTitleAndPutOnlyTheCodeInDetails() throws {
-        let words = "COMPUTER WORDS"
-        let replyCode = "attachment_expired"
-        let errorCode = "fed_target_unavailable"
-        let reply = try #require(SendProblem.forOutcome(.terminalFailure(code: replyCode, message: words), at: .distantPast))
-        let error = SendProblem.forError(ManagementCallError(message: words, code: errorCode),
-                                         phoneIsOnline: true, at: .distantPast)
-        for (problem, title, code) in [(reply, "Upload interrupted", replyCode), (error, "The computer isn't ready", errorCode)] {
-            let card = SendProblemCard(problem: problem, note: nil, actions: [])
-            func layout() {
-                card.frame.size = card.measuredSize(category: .large)
-                card.layoutIfNeeded()
-            }
-            layout()
-            let closed = UIKitComparison.visibleTexts(in: card)
-            #expect(closed.contains(title))
-            #expect(!closed.contains { $0.contains(words) || $0.contains(code) })
-
-            let disclosure = try #require(descendants(of: card).compactMap { $0 as? UIControl }
-                .first { $0.accessibilityLabel == "Details" })
-            disclosure.sendActions(for: .touchUpInside)
-            layout()
-            #expect(card.showsDetail)
-            let open = UIKitComparison.visibleTexts(in: card)
-            #expect(open.contains(title))
-            #expect(open.contains(code))
-            #expect(!open.contains { $0.contains(words) })
         }
     }
 
@@ -154,7 +129,7 @@ import UIKit
             .init(id: "edit", title: "Edit", role: nil, isProminent: true) { performed.append("edit") },
             .init(id: "delete", title: "Delete", role: .destructive, isProminent: true) { performed.append("delete") },
         ]
-        let card = SendProblemCard(problem: Self.card.problem, note: nil, actions: actions)
+        let card = SendProblemCard(trouble: Self.card.trouble, actions: actions)
         root.view.addSubview(card)
         card.frame = CGRect(origin: CGPoint(x: 16, y: 96), size: card.measuredSize(category: .large))
         window.layoutIfNeeded()
@@ -177,17 +152,16 @@ import UIKit
     }
 
     @Test func theMarkAndSymbolUseTheSameProblemColour() throws {
-        let kinds: [(SendProblem.Kind, UIColor)] = [
-            (.refused, PaperPalette.brick), (.waiting, PaperPalette.amber), (.notDelivered, PaperPalette.amber),
-            (.agentMoving, PaperPalette.amber), (.agentMoved, PaperPalette.amber), (.uncertain, PaperPalette.amber),
+        let states: [(stopped: Bool, mayHaveArrived: Bool, color: UIColor)] = [
+            (true, false, PaperPalette.brick), (false, false, PaperPalette.amber), (true, true, PaperPalette.amber),
         ]
-        for (kind, expected) in kinds {
-            let problem = SendProblem(kind: kind, title: "Couldn't be sent", explanation: "The message was not confirmed.",
-                                      detail: nil, since: .distantPast)
-            let card = SendProblemCard(problem: problem, note: nil, actions: [])
+        for (stopped, mayHaveArrived, expected) in states {
+            var trouble = MessageTrouble(title: "Couldn't be sent", text: "The message was not confirmed.", isStopped: stopped)
+            trouble.mayHaveArrived = mayHaveArrived
+            let card = SendProblemCard(trouble: trouble, actions: [])
             card.frame.size = card.sizeThatFits(.zero)
             card.layoutIfNeeded()
-            let mark = SendProblemMarkButton(problem: problem)
+            let mark = SendProblemMarkButton(trouble: trouble)
             let symbol = try #require(descendants(of: card).compactMap { $0 as? UIImageView }.first { !$0.frame.isEmpty })
             for style in [UIUserInterfaceStyle.light, .dark] {
                 let traits = UITraitCollection(userInterfaceStyle: style)
@@ -208,62 +182,58 @@ import UIKit
         defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey() }
         let categories: [UIContentSizeCategory] = [.accessibilityMedium, .accessibilityLarge, .accessibilityExtraLarge,
             .accessibilityExtraExtraLarge, .accessibilityExtraExtraExtraLarge]
-        let problems: [(SendProblem.Kind, String)] = [
-            (.waiting, "Waiting for the Fonso"), (.refused, "Couldn't be sent"), (.notDelivered, "Didn't reach Ada"),
-            (.agentMoving, "Couldn't be sent"), (.agentMoved, "Couldn't be sent"), (.uncertain, "May have arrived"),
+        let offers: [(String, [String])] = [
+            ("Waiting for the Fonso", ["Try now", "Delete"]), ("Couldn't be sent", ["Edit", "Delete"]),
+            ("Didn't reach Ada", ["Send again", "Edit", "Delete"]), ("May have arrived", ["Delete"]),
         ]
         let contentWidth = SendProblemCard.width - 32
         for category in categories {
             window.traitOverrides.preferredContentSizeCategory = category
-            for (kind, title) in problems {
-                let problem = SendProblem(kind: kind, title: title, explanation: "The message was not confirmed.",
-                                          detail: "Confirmation was not returned.", since: .distantPast)
-                for sendingAgainAllowed in [false, true] {
-                    let actions = SendProblemCard.ActionKind.offered(for: kind, sendingAgainAllowed: sendingAgainAllowed).map { action in
-                        let label = switch action { case .tryNow: "Try now"; case .edit: "Edit"; case .sendAgain: "Send again"; case .delete: "Delete" }
-                        return SendProblemCard.Action(id: label, title: label, role: action == .delete ? .destructive : nil,
-                                                      isProminent: action == .tryNow || action == .edit) {}
-                    }
-                    for expanded in [false, true] {
-                        let context = "\(category.rawValue), \(kind), resend: \(sendingAgainAllowed), expanded: \(expanded)"
-                        let note = "Check before sending again."
-                        let card = SendProblemCard(problem: problem, note: note, actions: actions)
-                        root.view.addSubview(card)
-                        defer { card.removeFromSuperview() }
-                        window.layoutIfNeeded()
-                        try #require(card.traitCollection.preferredContentSizeCategory == category)
-                        let views = descendants(of: card)
-                        let details = try #require(views.compactMap { $0 as? UIControl }.first { $0.accessibilityLabel == "Details" })
-                        if expanded { details.sendActions(for: .touchUpInside) }
-                        let height = SendProblemCard.height(problem: problem, note: note, actions: actions,
-                                                            expanded: expanded, category: category)
-                        card.frame.size = card.sizeThatFits(.zero)
-                        card.layoutIfNeeded()
-                        #expect(card.bounds.height == height, "\(context)")
+            for (title, labels) in offers {
+                let trouble = MessageTrouble(title: title, text: "The message was not confirmed.",
+                                             detail: "Confirmation was not returned.", isStopped: false)
+                let actions = labels.map { label in
+                    SendProblemCard.Action(id: label, title: label, role: label == "Delete" ? .destructive : nil,
+                                           isProminent: label != "Delete") {}
+                }
+                for expanded in [false, true] {
+                    let context = "\(category.rawValue), \(title), expanded: \(expanded)"
+                    let card = SendProblemCard(trouble: trouble, actions: actions)
+                    root.view.addSubview(card)
+                    defer { card.removeFromSuperview() }
+                    window.layoutIfNeeded()
+                    try #require(card.traitCollection.preferredContentSizeCategory == category)
+                    let views = descendants(of: card)
+                    let details = try #require(views.compactMap { $0 as? UIControl }.first { $0.accessibilityLabel == "Details" })
+                    if expanded { details.sendActions(for: .touchUpInside) }
+                    let height = SendProblemCard.height(trouble: trouble, actions: actions,
+                                                        expanded: expanded, category: category)
+                    card.frame.size = card.sizeThatFits(.zero)
+                    card.layoutIfNeeded()
+                    #expect(card.bounds.height == height, "\(context)")
 
-                        let titleLabel = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == title })
-                        let mark = try #require(views.compactMap { $0 as? UIImageView }.first { $0.superview === titleLabel.superview })
-                        let markSide = titleLabel.font.pointSize * 1.18
-                        #expect(abs(mark.frame.minX - 16) < 0.001 && abs(mark.frame.minY - 16) < 0.001, "\(context): mark origin")
-                        #expect(mark.frame.size == CGSize(width: markSide, height: markSide), "\(context): mark size")
-                        #expect(titleLabel.frame.minX == 16 && titleLabel.frame.width == contentWidth, "\(context): title frame \(titleLabel.frame)")
-                        #expect(abs(titleLabel.frame.minY - (mark.frame.maxY + 8)) < 0.001, "\(context): title below mark")
-                        expectWordsToFit(title, font: titleLabel.font, width: titleLabel.bounds.width, context: context)
+                    let titleLabel = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == title })
+                    let mark = try #require(views.compactMap { $0 as? UIImageView }.first { $0.superview === titleLabel.superview })
+                    let markSide = titleLabel.font.pointSize * 1.18
+                    #expect(abs(mark.frame.minX - 16) < 0.001 && abs(mark.frame.minY - 16) < 0.001, "\(context): mark origin")
+                    #expect(mark.frame.size == CGSize(width: markSide, height: markSide), "\(context): mark size")
+                    #expect(titleLabel.frame.minX == 16 && titleLabel.frame.width == contentWidth, "\(context): title frame \(titleLabel.frame)")
+                    #expect(abs(titleLabel.frame.minY - (mark.frame.maxY + 8)) < 0.001, "\(context): title below mark")
+                    expectWordsToFit(title, font: titleLabel.font, width: titleLabel.bounds.width, context: context)
 
-                        let noteLabel = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == note })
-                        let buttons = views.compactMap { $0 as? PaperButton }
-                        #expect(buttons.map(\.title) == actions.map(\.title), "\(context)")
-                        var rowY = noteLabel.frame.maxY + 12
-                        for button in buttons {
-                            let font = PaperButton.font(category, style: button.style)
-                            let width = button.bounds.width - 2 * button.style.horizontal
-                            expectWordsToFit(button.title, font: font, width: width, context: context)
-                            #expect(button.frame.minX == 16 && button.frame.width == contentWidth,
-                                    "\(context): \(button.title) frame \(button.frame)")
-                            #expect(abs(button.frame.minY - rowY) < 0.001,
-                                    "\(context): \(button.title) starts at \(button.frame.minY), expected \(rowY)")
-                            rowY = button.frame.maxY + 8
-                        }
+                    let noteLabel = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == trouble.text })
+                    let buttons = views.compactMap { $0 as? PaperButton }
+                    #expect(buttons.map(\.title) == actions.map(\.title), "\(context)")
+                    var rowY = noteLabel.frame.maxY + 12
+                    for button in buttons {
+                        let font = PaperButton.font(category, style: button.style)
+                        let width = button.bounds.width - 2 * button.style.horizontal
+                        expectWordsToFit(button.title, font: font, width: width, context: context)
+                        #expect(button.frame.minX == 16 && button.frame.width == contentWidth,
+                                "\(context): \(button.title) frame \(button.frame)")
+                        #expect(abs(button.frame.minY - rowY) < 0.001,
+                                "\(context): \(button.title) starts at \(button.frame.minY), expected \(rowY)")
+                        rowY = button.frame.maxY + 8
                     }
                 }
             }

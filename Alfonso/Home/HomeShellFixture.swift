@@ -22,43 +22,30 @@ struct HomeShellFixtureHost {
             .systemTeal, .systemIndigo, .systemOrange, .systemPink,
             .systemGreen, .systemBrown, .systemPurple, .systemCyan,
         ]
-        let inputs = (0..<12).map { index in
-            AttentionInput(
-                agentID: "agent-\(index)",
-                blockingAskCount: index == 3 ? 1 : 0,
-                pendingAskCount: index % 4 == 0 ? index / 4 : 0,
-                isBlocked: index == 7,
-                isWorking: index % 3 == 0,
-                lastActivityMs: 1_000_000 - index)
-        }
-        let (arranged, activeIndex) = AttentionOrder.arrange(
-            activeID: "agent-0", rows: inputs)
-        let items = arranged.enumerated().map { index, input in
+        // The first Fonso in the middle, and the ones that wait for the person beside it.
+        let order = [10, 2, 9, 7, 8, 0, 3, 4, 6, 1, 5, 11]
+        let items = order.enumerated().map { place, index in
             DockItem(
-                agentID: input.agentID,
-                displayName: "Alfonso \(input.agentID.dropFirst("agent-".count))",
-                avatar: Self.face(
-                    color: palette[index % palette.count]),
-                waitingCount: input.pendingAskCount + input.blockingAskCount,
-                isBlocking: input.blockingAskCount > 0)
+                agentID: "agent-\(index)", displayName: "Alfonso \(index)", avatar: Self.face(color: palette[place % palette.count]),
+                waitingCount: [3: 1, 4: 1, 8: 2][index] ?? 0, isBlocking: index == 3)
         }
         provider.prepare(items: items)
         if let pad = controller as? PadShellViewController {
             pad.chrome.summaries = provider.summaries
             pad.setAttention(count: 2, showsBell: true)
         }
-        let filteredIDs = Set(provider.filter.apply(to: filterRows(for: inputs)).map(\.agentID))
+        let filterRows = Self.filterRows
+        let filteredIDs = Set(provider.filter.apply(to: filterRows).map(\.agentID))
         let visible = items.filter { filteredIDs.contains($0.agentID) }
         controller.setFleet(
             visible,
-            focusedID: selection?.agentID ?? arranged[activeIndex].agentID,
+            focusedID: selection?.agentID ?? "agent-0",
             mainAgentID: "agent-0")
         if let selection { controller.restoreSelection(selection) }
 
         // Drawer wiring: the fixture owns the presenter and filter state so
         // the shell controller stays a pure surface.
         let presenter = HomeDrawerPresenter(host: controller)
-        let filterRows = filterRows(for: inputs)
         let faces = Dictionary(uniqueKeysWithValues: items.map { ($0.agentID, $0.avatar ?? UIImage()) })
         // The presenter keeps this closure, so it holds the presenter weakly:
         // a strong reference back would keep both alive forever.
@@ -90,10 +77,10 @@ struct HomeShellFixtureHost {
         controller.onFilter = { presenter.present(makeFilter(), from: .trailing) }
     }
 
-    private func filterRows(for inputs: [AttentionInput]) -> [FleetFilterRow] {
-        inputs.enumerated().map { index, input in
+    private static var filterRows: [FleetFilterRow] {
+        (0..<12).map { index in
             FleetFilterRow(
-                agentID: input.agentID,
+                agentID: "agent-\(index)",
                 workspace: index < 8 ? "cortexkit" : "sandbox",
                 project: ["alfonso-ios", "prefrontal", "subconscious"][index % 3],
                 harness: index % 4 == 1 ? "broca" : "opencode",

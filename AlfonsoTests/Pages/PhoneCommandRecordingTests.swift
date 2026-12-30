@@ -135,6 +135,39 @@ extension UserCommandWireTests {
         }
     }
 
+    /// The next version of Magic Context leaves out facts that are 0 and has a new one. The card draws what comes, without a gap.
+    @MainActor @Test func everyFlushPreviewOfTheNextVersionStandsOnTheCardAsItCame() throws {
+        let command = try #require(UserCommandList.decode(PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)).first)
+        let folder = TestFolders.fixtures.appendingPathComponent("mc-user-commands-samples-v12-pretag")
+        let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil).filter { $0.pathExtension == "json" }
+        let previews = try files.map { (name: $0.lastPathComponent, preview: try UserCommandPreview.decode(Data(contentsOf: $0))) }
+        #expect(previews.count == 13 && previews.count { $0.preview.available } == 8)
+        #expect(previews.contains { $0.preview.facts.map(CommandFactLine.init).contains { $0.label == "Summaries replace" && $0.text == "about 200 tokens" } })
+        for (name, preview) in previews where preview.available {
+            let facts = preview.facts.map(CommandFactLine.init), figure = try CommandFactLine.figure(#require(preview.figure))
+            #expect(facts.last?.label == "Rewrites once" && facts.allSatisfy { !$0.refused && !$0.text.isEmpty }, "\(name)")
+            let content = CommandOverlayContent.preview(CommandPreviewCard(
+                command: command, body: .available(effect: preview.effect, facts: facts, figure: figure, table: nil),
+                waitingForApproval: false, notice: nil, tableExpanded: false))
+            for width: CGFloat in [320, 393] {
+                let height = CommandOverlayLayout.height(of: content, width: width)
+                let view = CommandOverlayView(frame: CGRect(x: 0, y: 0, width: width, height: height))
+                view.show(content, width: width)
+                view.layoutIfNeeded()
+                let labels = commandDescendants(view).compactMap { $0 as? UILabel }
+                let texts = labels.compactMap(\.text)
+                #expect(facts.allSatisfy { texts.contains($0.label) && texts.contains($0.text) }, "\(name) lost a fact")
+                let effect = try #require(labels.first { $0.text == preview.effect })
+                #expect(effect.bounds.height >= ceil(effect.sizeThatFits(CGSize(width: effect.bounds.width, height: .greatestFiniteMagnitude)).height))
+                #expect(height < CommandOverlayMetrics.maximumCardHeight, "\(name) has to be scrolled")
+                if width == 393, let folder = try TestRenders.folder("flush-previews") {
+                    let picture = UIGraphicsImageRenderer(bounds: view.bounds).image { view.layer.render(in: $0.cgContext) }
+                    try picture.pngData()?.write(to: folder.appendingPathComponent(name + ".png"))
+                }
+            }
+        }
+    }
+
     @MainActor @Test func longPreviewScrollsWithoutGrowingPastTheCardLimit() throws {
         let command = try #require(UserCommandList.decode(
             PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)).first)

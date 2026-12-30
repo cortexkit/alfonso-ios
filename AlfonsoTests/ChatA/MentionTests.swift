@@ -225,30 +225,27 @@ struct MentionInputTests {
 
     // MARK: The chat
 
-    private actor Sender: AlfonChatSender {
-        private(set) var sent: [String] = []
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            sent.append(text)
-            return .delivered
-        }
-    }
-
 private struct Chat {
         let controller: AlfonChatViewController
         let window: UIWindow
         let field: ComposerTextField
         let session: String
+        let rig: SendingRig
+        let compositions: ChatCompositionCache
     }
 
-private func openChat(sender: Sender = Sender(), session: String = "ses_mentions_\(UUID().uuidString)") async throws -> Chat {
+private func openChat(session: String = "ses_mentions_\(UUID().uuidString)",
+                      compositions: ChatCompositionCache = ChatCompositionCache()) async throws -> Chat {
         let scratch = FileManager.default.temporaryDirectory
             .appendingPathComponent("mention-tests-\(UUID().uuidString)", isDirectory: true)
-        let host = MentionRenderTestsHelpers.chat([("user", "Hello")], other: try CommandHost(previews: []))
+        let rig = SendingRig()
+        rig.studio.chat = ChatListComputer([.person("Hello", message: 1), .chat(isWorking: false)])
+        rig.studio.comes()
         let controller = AlfonChatViewController(
-            agentLabel: "ALFONSO", session: session, sender: sender, client: host,
+            agentLabel: "ALFONSO", session: session, client: rig.studio,
             harness: "opencode2", levelWiring: .fixture(), computerName: "studio",
             store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+            outbox: rig.driver, compositions: compositions,
             copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
             isForeground: { true }, sessionRoute: .occipital)
         controller.mentionSource = Self.source
@@ -259,14 +256,13 @@ private func openChat(sender: Sender = Sender(), session: String = "ses_mentions
         let field = try #require(MentionRenderTestsHelpers.descendants(controller.view).compactMap { $0 as? ComposerTextField }.first)
         _ = await eventually { field.isEditable && controller.list.hasAnswered }
         controller.textViewDidBeginEditing(field)
-        return Chat(controller: controller, window: window, field: field, session: session)
+        return Chat(controller: controller, window: window, field: field, session: session, rig: rig, compositions: compositions)
     }
 
 private func close(_ chat: Chat) {
         chat.controller.invalidateSessionRoute()
         chat.window.isHidden = true
         chat.window.rootViewController = nil
-        ChatCompositionCache.shared.removeComposition(for: chat.session)
     }
 
     /// Types `text` at the caret, as the keyboard does.
@@ -287,7 +283,7 @@ private func close(_ chat: Chat) {
         chat.controller.pickMentionForTesting("SUKI")
         #expect(MentionDraft.chips(in: chat.field.textStorage).map(\.name) == ["SUKI"])
         #expect(chat.controller.mentionNamesForTesting.isEmpty, "the names stayed up after a pick")
-        #expect(ChatCompositionCache.shared.composition(for: chat.session).draft == "Ask @SUKI ")
+        #expect(chat.compositions.composition(for: chat.session, on: "studio").draft == "Ask @SUKI ")
     }
 
     /// "a@b" in the chat's bar opens nothing.
@@ -306,12 +302,12 @@ private func close(_ chat: Chat) {
         type("Ping @al", into: first)
         first.controller.pickMentionForTesting("ALE")
         type("please", into: first)
-        #expect(ChatCompositionCache.shared.composition(for: session).draft == "Ping @ALE please")
+        #expect(first.compositions.composition(for: session, on: "studio").draft == "Ping @ALE please")
         first.controller.invalidateSessionRoute()
         first.window.isHidden = true
         first.window.rootViewController = nil
 
-        let second = try await openChat(session: session)
+        let second = try await openChat(session: session, compositions: first.compositions)
         defer { close(second) }
         #expect(second.field.text == "Ping @ALE please")
         #expect(MentionDraft.chips(in: second.field.textStorage).isEmpty, "a restored draft drew chips")
@@ -320,8 +316,7 @@ private func close(_ chat: Chat) {
     /// The message sent for a draft with two chips among punctuation is the
     /// plain text, each chip as "@" and its registry name.
     @Test func theChatSendsChipsAsPlainNames() async throws {
-        let sender = Sender()
-        let chat = try await openChat(sender: sender)
+        let chat = try await openChat()
         defer { close(chat) }
         type("Can (@al", into: chat)
         chat.controller.pickMentionForTesting("ALE")
@@ -334,8 +329,8 @@ private func close(_ chat: Chat) {
         let send = try #require(MentionRenderTestsHelpers.descendants(chat.controller.view).compactMap { $0 as? UIButton }
             .first { $0.accessibilityIdentifier == "message-composer-send" })
         send.sendActions(for: .touchUpInside)
-        #expect(await eventually { await !sender.sent.isEmpty }, "nothing was sent")
-        #expect(await sender.sent == ["Can (@ALE, @SUKI) check?"])
+        #expect(await eventually { !chat.rig.studio.asked("session.enqueue_user_message").isEmpty }, "nothing was sent")
+        #expect(chat.rig.studio.asked("session.enqueue_user_message").map { $0["text"] as? String } == ["Can (@ALE, @SUKI) check?"])
     }
 
     /// Edits the field as the keyboard does: asks the chat first, so the
@@ -354,8 +349,7 @@ private func close(_ chat: Chat) {
     /// so the message is sent with its microphone mark and the span still
     /// covers exactly the spoken words.
     @Test func aChipBeforeTranscribedTextKeepsTheMicrophoneMark() async throws {
-        let sender = Sender()
-        let chat = try await openChat(sender: sender)
+        let chat = try await openChat()
         defer { close(chat) }
         chat.controller.insertTranscribedTextForTesting("open the project.")
         #expect(chat.controller.spokenTextForTesting == ["open the project."])
@@ -370,12 +364,9 @@ private func close(_ chat: Chat) {
         let send = try #require(MentionRenderTestsHelpers.descendants(chat.controller.view).compactMap { $0 as? UIButton }
             .first { $0.accessibilityIdentifier == "message-composer-send" })
         send.sendActions(for: .touchUpInside)
-        #expect(await eventually { await !sender.sent.isEmpty }, "nothing was sent")
-        #expect(await sender.sent == ["Ask @SUKI open the project."])
-        let store = chat.controller.sentStoreForTesting
-        let session = chat.session
-        #expect(await eventually { await !store.messages(forSession: session).isEmpty }, "nothing was recorded")
-        let record = await store.messages(forSession: session).last
+        #expect(await eventually { !chat.rig.studio.asked("session.enqueue_user_message").isEmpty }, "nothing was sent")
+        #expect(chat.rig.studio.asked("session.enqueue_user_message").map { $0["text"] as? String } == ["Ask @SUKI open the project."])
+        let record = chat.controller.sentMessages.last
         #expect(record?.text == "Ask @SUKI open the project.")
         #expect(record?.fromRecording == true, "the spoken message lost its microphone mark")
     }

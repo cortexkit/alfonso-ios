@@ -7,13 +7,6 @@ import UIKit
 @Suite("Tool pages", .serialized)
 @MainActor
 struct ToolPageTests {
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(
-            _ message: String, _ attachments: [MessageAttachment], clientMessageID: String
-        ) async throws -> EnqueueMessageOutcome { .delivered }
-    }
-
     @MainActor
     private final class Recorder {
         var presentations: [ToolPagePresentation] = []
@@ -103,8 +96,8 @@ struct ToolPageTests {
         detailsAvailable: Bool = false, session: String = "session"
     ) throws -> AlfonChatViewController {
         let chat = AlfonChatViewController(
-            agentLabel: "ALE", session: session, sender: Sender(),
-            client: client ?? ToolDisplayFake(), harness: "opencode2", levelWiring: .fixture(), copies: .scratch,
+            agentLabel: "ALE", session: session,
+            client: client ?? ToolDisplayFake(), harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), copies: .scratch,
             designs: Self.designs(), isForeground: { true })
         let view: ToolDisplayView
         var templates: [String: String] = [:]
@@ -438,8 +431,8 @@ struct ToolPageTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let client = ToolDisplayFake()
-        let chat = AlfonChatViewController(agentLabel: "Alfonso", session: "alfonso:head", sender: Sender(),
-            client: client, harness: "broca", levelWiring: .fixture(),
+        let chat = AlfonChatViewController(agentLabel: "Alfonso", session: "alfonso:head",
+            client: client, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             copies: ChatListCopies(directory: directory.appendingPathComponent("chat")),
             isForeground: { false })
         chat.toolPageThumbnailStore = OccipitalThumbnailStore(directory: directory)
@@ -640,8 +633,8 @@ struct ToolPageTests {
 
     @Test func recordedBashPageUsesTheExactFinishWhenOnlyTheTappedRowStillSaysRunning() async throws {
         let client = ToolDisplayFake()
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head", sender: Sender(),
-            client: client, harness: "broca", levelWiring: .fixture(), isForeground: { false })
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head",
+            client: client, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), isForeground: { false })
         var selected = try decodeStoredBash(recordedBashData("04-page-step-stored-call-running"))
         selected.phase = .running
         let pin = try #require(selected.schemaPin)
@@ -688,8 +681,8 @@ struct ToolPageTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let computer = ChatListComputer([.chat(isWorking: true)])
         let client = ToolDisplayFake(chat: computer)
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head", sender: Sender(),
-            client: client, harness: "broca", levelWiring: .fixture(),
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head",
+            client: client, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             copies: ChatListCopies(directory: directory), designs: Self.designs(), isForeground: { false })
         chat.loadViewIfNeeded()
         let call = try await receiveRecordedBash("03-watch-notice", from: computer, in: chat)
@@ -973,8 +966,8 @@ struct ToolPageTests {
         let body = try FedManagementClient.decodeReply(body: data, method: FedOperation.sessionTranscriptPage.rawValue)
         let transcript = AgentTranscriptDecoder.decode(try ToolDisplayWire.object(body))
         let call = try #require(transcript.messages.flatMap(\.toolCalls).first { $0.callKey == key })
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: Self.providerBashSession, sender: Sender(),
-            client: client, harness: "opencode2", levelWiring: .fixture(), copies: .scratch, designs: Self.designs(),
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: Self.providerBashSession,
+            client: client, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), copies: .scratch, designs: Self.designs(),
             isForeground: { false })
         chat.loadViewIfNeeded()
         chat.toolDisplay.restore(try providerBashCache())
@@ -1004,8 +997,8 @@ struct ToolPageTests {
     }
 
     private func makeRecordedBashChat(_ client: ToolDisplayFake) throws -> AlfonChatViewController {
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head", sender: Sender(),
-            client: client, harness: "broca", levelWiring: .fixture(), copies: .scratch, designs: Self.designs(),
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: "alfonso:head",
+            client: client, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), copies: .scratch, designs: Self.designs(),
             isForeground: { false })
         // The recording does not include a template, so admit the ShellOutput test page for its pin.
         let pin = "tp2:bash:fece043c76d6486032df9f269966407e71193edcbcfd98012d037f2aee526eb4:2"
@@ -1058,8 +1051,8 @@ struct ToolPageTests {
     }
 
     private func makeRunningBashChat(_ client: ToolDisplayFake) throws -> (AlfonChatViewController, String) {
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: "ses_head", sender: Sender(),
-            client: client, harness: "opencode2", levelWiring: .fixture(), copies: .scratch, designs: Self.designs(),
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: "ses_head",
+            client: client, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), copies: .scratch, designs: Self.designs(),
             isForeground: { false })
         let bash = try #require(ToolDisplaySamples.calls().first { $0.name == "bash" })
         let pin = try #require(bash.schemaPin)

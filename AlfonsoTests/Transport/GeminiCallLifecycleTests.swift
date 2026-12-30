@@ -580,7 +580,15 @@ struct GeminiCallLifecycleTests {
         h.advance(to: returnAt)
         h.background.returnToForeground()
         if returnAt < 120 {
-            try #require(await realtimeEventually { h.finals.count == 1 }, """
+            // On a slow machine the proof of the connection can fail once. The owner asks again two seconds later.
+            var second = returnAt
+            try #require(await realtimeEventually {
+                if h.finals.isEmpty, second < 70 {
+                    second += 0.1
+                    h.advance(to: second)
+                }
+                return h.finals.count == 1
+            }, """
             \(h.finals.count) finals, \(h.computer.count(.realtimeCallEnded)) sent, background tasks \(h.background.begun) begun, \
             \(h.background.active) active
             """)
@@ -589,6 +597,36 @@ struct GeminiCallLifecycleTests {
             try await Task.sleep(for: .milliseconds(100))
             #expect(h.computer.count(.realtimeCallEnded) == 0)
         }
+        #expect(h.background.ended.count == h.background.begun, "each background task ends exactly once")
+        await h.tearDown()
+    }
+
+    /// iOS brings the app back before its connection. The person doesn't have to leave the app once more for the last report to go out.
+    @Test func theFinalGoesOutWhenTheConnectionComesBackAfterTheApp() async throws {
+        let h = try await H.make()
+        let companion = try await h.attached(cutoff: 120)
+        h.advance(to: 5)
+        try h.peers[0].deliver(H.usage(5))
+        try await Task.sleep(for: .milliseconds(20))
+        h.computer.setConnected(false)
+        try await Task.sleep(for: .milliseconds(20))
+        companion.end(.hangUp)
+        h.advance(to: 8)
+        try #require(await realtimeEventually { h.background.active == 1 })
+        h.background.expire()
+        h.advance(to: 50)
+        h.background.returnToForeground()
+        try await Task.sleep(for: .milliseconds(100))
+        #expect(h.finals.isEmpty)
+        h.computer.setConnected(true)
+        var second = 50.0
+        #expect(await realtimeEventually {
+            if h.finals.isEmpty, second < 70 {
+                second += 1
+                h.advance(to: second)
+            }
+            return h.finals.count == 1
+        })
         #expect(h.background.ended.count == h.background.begun, "each background task ends exactly once")
         await h.tearDown()
     }

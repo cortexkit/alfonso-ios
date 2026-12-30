@@ -76,7 +76,7 @@ final class SettingsDiagnosticsFixture {
             return scenario == .failure ? .inactive : populated ? .confirmed : .unconfirmed
         })
         let local = DiagnosticsLocalFacts(approval: { populated ? .ready : .status(.notChecked) }, messages: {
-            populated ? .init(timeToAppearMilliseconds: .recorded(18), sendHistoryBytes: .recorded(136_000),
+            populated ? .init(timeToAppearMilliseconds: .recorded(18),
                 refreshInterval: .recorded(.seconds(5)), attachmentRefusals: [.init(kind: .photo, reason: .tooLarge, count: 2)])
                 : DiagnosticsLocalFacts.messageSnapshot(send: nil, interval: nil, refusals: [])
         }, avatarFailures: { populated ? [time] : [] }, notifications: {

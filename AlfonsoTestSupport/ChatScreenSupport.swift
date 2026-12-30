@@ -194,26 +194,20 @@ enum ChatScreenSupport {
         let controller: AlfonChatViewController
     }
 
-    actor SilentSender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(
-            _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-        ) async throws -> EnqueueMessageOutcome { .delivered }
-    }
-
     /// A chat with stores of its own. `paced` words come at a reading pace, as
-    /// on a phone; without it an answer stands at once.
+    /// on a phone; without it an answer stands at once. What it sends goes
+    /// nowhere without the `outbox` of a ``SendingRig``.
     static func makeScreen(
-        client: any ManagementClient, session: String = UUID().uuidString, sender: any AlfonChatSender = SilentSender(),
+        client: any ManagementClient, session: String = UUID().uuidString, fonso: String? = nil,
         paced: Bool = false, values: ChatLevelsTable.Values? = nil, levelWiring: ChatLevelWiring? = nil,
-        store: SentMessageStore? = nil, outbox: MessageOutbox = .shared, copies: ChatListCopies? = nil,
+        store: SentMessageStore? = nil, outbox: OutboxDriver? = nil, copies: ChatListCopies? = nil,
         width: CGFloat = 390, height: CGFloat = 844
     ) throws -> Screen {
         func folder() -> URL { FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString) }
         let controller = AlfonChatViewController(
-            agentLabel: "Sable", session: session, sender: sender, client: client, harness: ConversationHarness.chat,
+            agentLabel: "Sable", session: session, fonso: fonso, client: client, harness: ConversationHarness.chat,
             levelWiring: levelWiring ?? .fixture(values: values ?? ChatTranscriptFixture.everything),
-            store: store ?? SentMessageStore(directory: folder()), outbox: outbox,
+            store: store ?? SentMessageStore(directory: folder()), outbox: outbox ?? .scratch(),
             copies: copies ?? ChatListCopies(directory: folder()), isForeground: { true }, pacesWords: paced)
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first, "no window scene to show the chat in")
@@ -226,20 +220,26 @@ enum ChatScreenSupport {
     }
 
     /// The rows that the chat's screen draws for `entries` on the phone that
-    /// sent `records` in this chat, without the empty line at the chat's end.
-    static func drawnRows(_ entries: [ChatListSample], sent records: [SentMessage]) async throws -> [AlfonChatEntry] {
+    /// sent `records` in this chat, without the empty line at the chat's end. It waits until `condition` holds: a row can stand
+    /// there before the rules have said what became of its message.
+    static func drawnRows(
+        _ entries: [ChatListSample], sent records: [SentMessage], until condition: ([AlfonChatEntry]) -> Bool = { _ in true }
+    ) async throws -> [AlfonChatEntry] {
         let session = UUID().uuidString
         let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        for record in records { _ = await store.append(record, forSession: session) }
+        for record in records { await store.keep(record, forSession: session) }
         let screen = try makeScreen(client: ChatListComputer(entries + [.chat(isWorking: false)]), session: session, store: store)
         defer {
             screen.window.isHidden = true
             screen.window.rootViewController = nil
         }
         let chat = screen.controller
-        await chat.sentReadTask?.value
-        try #require(await eventually { chat.list.hasAnswered && !chat.drawnRows.isEmpty && !chat.isPreparingRows })
-        chat.refreshScreen()
+        await chat.own.reading?.value
+        try #require(await eventually {
+            guard chat.list.hasAnswered, !chat.drawnRows.isEmpty, !chat.isPreparingRows else { return false }
+            chat.refreshScreen()
+            return condition(chat.drawnRows)
+        })
         return chat.drawnRows.filter { $0 != ChatFoldApplier.nowLine("") }
     }
 
@@ -284,13 +284,6 @@ extension ChatTranscriptFixture {
             return .waiting(text, id: id, sentAtMs: acceptedAtMs, state: state, receipt)
         }
     }
-
-    /// The receipts above, read through the chat list entry's own decoding.
-    static func queuedSends(from object: [String: Any]) -> TranscriptQueuedSends {
-        TranscriptQueuedSends(
-            entries: ChatListSample.read(waitingSamples(from: object)).compactMap(\.queued),
-            truncated: object["queuedSendsTruncated"] as? Bool ?? false)
-    }
 }
 
 extension ChatScreenSupport {
@@ -298,22 +291,23 @@ extension ChatScreenSupport {
     /// this phone sent, once `condition` holds of the settled screen. `outbox`
     /// holds what is still on its way.
     @MainActor static func drawnRows(
-        _ entries: [ChatListSample], sent records: [SentMessage], outbox: MessageOutbox,
-        session: String = UUID().uuidString,
+        _ entries: [ChatListSample], sent records: [SentMessage], outbox: OutboxDriver,
+        session: String = UUID().uuidString, fonso: String? = nil, client: ((ChatListComputer) -> any ManagementClient)? = nil,
         until condition: @MainActor (AlfonChatViewController) -> Bool = { _ in true }
     ) async throws -> [AlfonChatEntry] {
         let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let store = SentMessageStore(directory: folder)
-        for record in records { _ = await store.append(record, forSession: session) }
+        for record in records { await store.keep(record, forSession: session) }
         let samples = entries.contains { $0.id == "chat" } ? entries : entries + [.chat(isWorking: false)]
-        let screen = try makeScreen(client: ChatListComputer(samples), session: session, store: store, outbox: outbox)
+        let chatComputer = ChatListComputer(samples)
+        let screen = try makeScreen(client: client?(chatComputer) ?? chatComputer, session: session, fonso: fonso, store: store, outbox: outbox)
         defer {
             screen.controller.invalidateSessionRoute()
             screen.window.isHidden = true
             screen.window.rootViewController = nil
         }
         let chat = screen.controller
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await eventually {
             guard chat.list.hasAnswered, !chat.isPreparingRows else { return false }
             chat.refreshScreen()

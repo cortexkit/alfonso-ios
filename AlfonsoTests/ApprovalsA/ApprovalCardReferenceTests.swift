@@ -118,9 +118,10 @@ struct ApprovalCardReferenceTests {
             let labels = notes.compactMap(\.accessibilityLabel)
             #expect(labels.contains("Approval needed, Allow interaction with this app?, Hard to undo"))
             #expect(labels.contains("ALF asks, Allow reading this documentation page?, Hard to undo, Expires in 1 min"))
-            #expect(labels.contains("Automations asks, host-flow was disabled, Expires in 24 h"))
+            let flowLine = "basal disabled host-flow at 2026-05-01 00:00 UTC: it reached its limit of 1 call per 60-second window in 1 window in a row."
+            #expect(labels.contains("Automations asks, \(flowLine), Expires in 24 h"))
             let headline = notes.flatMap { descendants(of: $0, type: BellProseLabel.self) }
-                .first { $0.attributedText?.string == "host-flow was disabled" }
+                .first { $0.attributedText?.string == flowLine }
             #expect(headline?.numberOfLines == 2)
         }
     }

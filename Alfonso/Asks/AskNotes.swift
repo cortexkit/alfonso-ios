@@ -30,6 +30,8 @@ struct AskDocumentNotes: Equatable {
     /// The person chose to answer without some of them after a failed try.
     var leftOut = false
     var phase = Phase.waiting
+    /// What the Fonso did with the documents since they were last open here.
+    var news = AskReviewNews.Lines.none
 
     static let sendingText = String(localized: .Asks.notesSending)
     static let unreachableText = String(localized: .Asks.notesSendFailed)
@@ -153,8 +155,13 @@ extension AskListViewModel {
     /// The unsent notes on this question's documents, counted over all of them.
     func documentNotes(for requestID: String) -> AskDocumentNotes {
         let send = noteSends[requestID]
-        if let shown = send?.shown { return shown }
-        var notes = AskDocumentNotes()
+        let record = liveRecord(for: requestID) ?? asks.first { $0.requestID == requestID }
+        let news = record.map { reviews.news.lines(for: $0, on: attachmentClient(for: requestID).computerID) } ?? .none
+        if var shown = send?.shown {
+            shown.news = news
+            return shown
+        }
+        var notes = AskDocumentNotes(news: news)
         for document in documentsWithNotes(for: requestID) {
             if let current = document.replacedBy {
                 if document.count > 0 { notes.earlier[current, default: 0] += document.count }

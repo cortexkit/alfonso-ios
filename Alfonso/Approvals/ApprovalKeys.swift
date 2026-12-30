@@ -132,6 +132,9 @@ final class ApprovalKeys {
         }
     }
 
+    /// Whether that computer has this phone's key in the session that is open now. It gets the key first if it doesn't.
+    func isKnown(on computer: String) async -> Bool { await approvalKey(on: computer) != nil }
+
     /// The vault has said that it doesn't know this phone's key.
     func registerAgain(on computer: String) async { await vaults.session(computer)?.registerAgain() }
 

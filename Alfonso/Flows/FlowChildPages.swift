@@ -26,7 +26,7 @@ struct FlowBrowserData {
         model.computers.flatMap { computer -> [LocatedFlow] in
             let overview = unfiltered ? model.unfilteredOverviews[computer.id] : model.served[computer.id]?.overview
             return (overview?.flows ?? []).map {
-                LocatedFlow(flow: $0, computerID: computer.id, computerName: computer.name)
+                LocatedFlow(flow: $0, computerID: computer.id, computerName: computer.name, held: model.reviews.held[computer.id]?[$0.flowId])
             }
         }
     }

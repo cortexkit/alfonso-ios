@@ -81,11 +81,11 @@
         294.3333333333333
       ],
       [
-        348.67,
-        36
+        360.33666666666664,
+        54
       ]
     ],
-    "label" : "Only approve if you asked to add this device. If you didn't, cancel the request.",
+    "label" : "Only approve if you asked to add this device. If you didn't, cancel the request. If you cancel, this device can ask again only after 24 hours.",
     "readingOrder" : 4,
     "traits" : 64
   },

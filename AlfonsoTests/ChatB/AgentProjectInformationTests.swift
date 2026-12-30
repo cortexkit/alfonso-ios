@@ -134,9 +134,11 @@ struct AgentProjectInformationTests {
 
     @MainActor @Test func chatChoosesTheConversationAgent() async throws {
         let directory = try Self.directory()
-        let screen = ConversationScreenController(label: "Agent", session: "ses_project_00",
-            sender: ScriptedSender([]), client: LinkComputer(), harness: "broca",
-            levelWiring: .fixture(), referenceDirectory: directory)
+        let screen = withIsolatedChatStores {
+            ConversationScreenController(label: "Agent", session: "ses_project_00",
+                client: LinkComputer(), harness: "broca",
+                levelWiring: .fixture(), referenceDirectory: directory)
+        }
         #expect(screen.referenceProject == (try Self.sample("github").details.project))
         #expect(screen.referenceProject != directory.projectsByAgentID["other"])
         #expect(screen.chat.linkScope.projectInformation == screen.referenceProject)

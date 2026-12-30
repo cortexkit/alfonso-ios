@@ -117,16 +117,12 @@ struct HostRefusalHintTests {
         }
     }
 
-    /// Bringing a computer back can take hours, so neither the page nor a waiting message calls it unreachable.
-    @Test func aComputerThatIsBeingBroughtBackSaysSoAndKeepsTheMessage() throws {
+    @Test func aRestoringHostRefusalHasItsOwnTemporaryReason() throws {
         let vector = try #require(try Self.loadVectors().first { $0.name == "restoring_from_a_backup" })
         let failure = Self.failure(for: vector)
         #expect(FedManagementClient.hostRefusalError(failure)?.message == "The computer is being brought back from a backup.")
         let refused = try #require(FedManagementClient.hostRefusalError(failure, computerName: "Studio"))
         #expect(refused.message == "Studio is being brought back from a backup." && !refused.isPermanent)
-        let problem = SendProblem.forError(refused, phoneIsOnline: true, at: Date(), computerName: "Studio")
-        #expect(problem.kind == .waiting && problem.title == "Studio is being brought back")
-        #expect(problem.explanation == "Your message goes out when that's done.")
         for local in vector.absent { #expect(!refused.message.contains(local)) }
     }
 

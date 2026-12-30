@@ -12,7 +12,8 @@ struct HeldSendRenderTests {
     private func entry(_ state: String) -> AlfonChatEntry {
         let sent = SentMessage(id: "render-held-send", text: "Could you check the release notes?")
         switch state {
-        case "unsent": return .heldSend(sent, .init(text: "Didn't reach Ada", canSendAgain: true, isUnsent: true))
+        case "unsent": return .heldSend(sent, .init(.init(title: "Didn't reach Ada",
+            buttons: [.init(command: .sendAgain, title: "Send again")], isStopped: true)))
         default: return .turn(AgentTranscriptMessage(ordinal: 1, role: "user", clientMessageID: sent.id, text: sent.text, blockSummaries: []))
         }
     }
@@ -61,13 +62,13 @@ struct HeldSendRenderTests {
     func wrappedReceiptLinesDrawAtTheirMeasuredHeightAndOnlyTapActs(_ width: CGFloat) {
         let sent = SentMessage(text: "Please check this")
         for unsent in [true] {
-            let presentation = HeldSendPresentation(
-                text: "Didn't reach A very long agent name that wraps", canSendAgain: unsent, isUnsent: unsent)
+            let presentation = HeldSendPresentation(.init(title: "Didn't reach A very long agent name that wraps",
+                buttons: [.init(command: .sendAgain, title: "Send again")], isStopped: unsent))
             let entry = AlfonChatEntry.heldSend(sent, presentation)
             let promised = TranscriptRowView.height(entry: entry, width: width)
             let row = TranscriptRowView(frame: CGRect(x: 0, y: 0, width: width, height: promised))
             var choices = 0
-            row.render(entry: entry, onSelectSendProblem: { _, _ in choices += 1 }) { _ in }
+            row.render(entry: entry, onSelectTrouble: { _, _ in choices += 1 }, onSelectCall: { _ in })
             row.layoutIfNeeded()
             row.layoutIfNeeded()
             let actual = row.systemLayoutSizeFitting(CGSize(width: width, height: 0),

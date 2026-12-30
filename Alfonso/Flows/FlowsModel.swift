@@ -78,6 +78,8 @@ final class FlowsModel {
     /// The computers whose list an open watch keeps current.
     private(set) var watched: Set<String> = []
     let actions = FlowActions()
+    /// What waits for the person's choice after a computer was brought back.
+    let reviews: AutomationReviews
     /// What the computers don't know, shared with the page of removed flows.
     @ObservationIgnored let older = FlowOlderForms()
     /// The flow whose uninstall is waiting for its reply.
@@ -108,8 +110,9 @@ final class FlowsModel {
     /// before the list is read.
     @ObservationIgnored var changePatience: Duration = .seconds(10)
 
-    init(computers: [Computer]) {
+    init(computers: [Computer], reviews: AutomationReviews? = nil) {
         self.computers = computers
+        self.reviews = reviews ?? AutomationReviews(computers: computers)
     }
 
     /// The computers the current filter reads.
@@ -158,6 +161,7 @@ final class FlowsModel {
                 guard let now = self?.served[computerID], now.overview != nil else { return opened }
                 return now.serves
             },
+            held: { [reviews] in reviews.held[computerID]?[flowID] },
             change: { [weak self] in await self?.change($0, flowID: flowID, computerID: computerID) })
     }
 
@@ -168,6 +172,7 @@ final class FlowsModel {
 
     func setInView(_ inView: Bool, page: ObjectIdentifier? = nil) {
         if inView { pagesInView.insert(page) } else { pagesInView.remove(page) }
+        reviews.setInView(!pagesInView.isEmpty)
         updateLoop()
     }
 
@@ -314,6 +319,7 @@ final class FlowsModel {
         answeredComputers.insert(computer.id)
         guard query.agentID == nil && query.workspaceID == nil else { return }
         if !query.includeRemoved { unfilteredOverviews[computer.id] = overview }
+        reviews.listed(overview.flows, on: computer.id)
         workspacesSeen[computer.id] = Self.workspaces(in: overview.flows)
         workspaces = Self.merged(computers.compactMap { workspacesSeen[$0.id] })
     }

@@ -45,7 +45,7 @@ import UIKit
         defer { router.stop() }
         await client.respond(.connectorsList, .body(keyList(incarnation: "old")))
         await other.respond(.connectorsList, .body(ConnectionsFixture.data(["rows": []])))
-        let scope = UnifiedSignInsModel.Scope(account: "signed-in", accountVisit: ObjectIdentifier(environment.connections.removals),
+        let scope = UnifiedSignInsModel.Scope(account: "signed-in", accountVisit: ObjectIdentifier(environment.connections.accountVisit),
             sources: [.init(computer: .init(key: client.id, name: "Home"), client: client),
                       .init(computer: .init(key: other.id, name: "Studio"), client: other)])
         var current = scope
@@ -471,6 +471,8 @@ import UIKit
         await other.respond(.connectionsOverview, .body(ConnectionsFixture.overview([mail])))
         await other.agents([("colliding-id", "Foreign Alfonso")])
         let (environment, router) = makeRouter([other.source, selected.source])
+        let driver = ConnectionsFixture.permissionDriver(selected)
+        router.usePermissionsForTesting(driver)
         let model = environment.connections
         let navigation = router.navigation
         let host = try ConnectionsPageHost(navigation)
@@ -508,7 +510,7 @@ import UIKit
         try host.tap(label: "Gmail")
         let page = try #require(navigation.topViewController as? ConnectionPage)
         try await readTestProgress {
-            model.policies.value != nil && model.inventory.value != nil && model.roster.value != nil &&
+            model.policies.value != nil && driver.page()?.checked != nil && model.roster.value != nil &&
                 model.recent.hasReadPage && !model.isCheckingEditOperations
         }
         try await settle(navigation)
@@ -532,7 +534,10 @@ import UIKit
         try host.tap("connection-rule-deny")
         try host.choose("Any Fonso", on: "connection-rule-who")
         try host.tap("connection-rule-submit")
-        try await readTestProgress { page.presentedViewController == nil && model.feedback == .saved && model.inventory.value != nil }
+        try await readTestProgress {
+            guard case .offered? = model.removals["rule"] else { return false }
+            return page.presentedViewController == nil && model.feedback == .saved
+        }
         let add = try #require(await selected.writes.last)
         #expect(add.method == FedOperation.rulesAdd.rawValue)
         #expect(add.params["connection_id"] as? String == "connection")
@@ -541,18 +546,25 @@ import UIKit
 
         page.revealedRule = "rule"
         try host.tap("connection-rule-remove-0")
-        try await readTestProgress { self.isPresented(page.presentedViewController) }
-        #expect(host.texts().contains("Remove this refusal?"))
-        #expect(host.texts().contains { $0.contains("Removing this refusal on Studio may allow this action. The other settings and rules still apply.") })
+        try await readTestProgress {
+            guard case .question? = driver.asking() else { return false }
+            return self.isPresented(page.presentedViewController)
+        }
+        #expect(host.texts().contains("Allow this again?"))
         let held = ConnectionLatch()
         defer { Task { await held.release() } }
         await selected.holdReply(held)
-        try host.tap(label: "Remove")
+        guard case let .question(question) = driver.asking() else {
+            Issue.record("Expected the shared revoke question")
+            return
+        }
+        let choice = try #require(question.choices.first)
+        try host.tap(label: PermissionSays(now: .now)(choice.button).text)
         try await readTestProgress { await selected.writes.count == 3 }
         await selected.respond(.permissionsListAll, .body(try permissionInventory(pending: true)))
         await held.release()
         try await readTestProgress("the selected computer did not receive the confirmed removal") {
-            model.inventory.value?.first?.revokePending == true && page.presentedViewController == nil &&
+            model.removals["rule"] == .pending && page.presentedViewController == nil &&
                 host.texts().contains("Removal pending. The refusal may still apply.")
         }
         #expect(await selected.writes.map(\.method) == [FedOperation.policiesSet.rawValue, FedOperation.rulesAdd.rawValue,
@@ -647,13 +659,12 @@ import UIKit
     }
 
     private func permissionInventory(pending: Bool) throws -> Data {
-        var grant = RemovalInventoryFixture.row()
+        var grant = ConnectionsFixture.permissionRow()
         grant["effect"] = "deny"
         grant["card_ref"] = "from-card"
         grant["scope_label"] = "To x@example.test"
         if pending { grant["revoke_pending"] = ["requested_at_ms": 1_000_100] }
-        return try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list([grant]),
-                                                   method: FedOperation.permissionsListAll.rawValue)
+        return ConnectionsFixture.permissionList([grant], version: pending ? "pending" : "standing")
     }
 
     private func configure(_ client: ConnectionsFixtureClient) async throws {

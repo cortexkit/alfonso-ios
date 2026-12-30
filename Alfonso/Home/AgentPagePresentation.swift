@@ -1,4 +1,5 @@
 import SubcChatAskSupport
+import SignedKit
 import UIKit
 
 /// The rules behind the agent page of the home screen (`Alfonso/Home/`), kept
@@ -72,12 +73,13 @@ enum AgentPagePresentation {
             }
         }
 
+        /// `approvals` has the notes for all cards of the index, from `pageApprovals`.
         @MainActor
-        func needsYou(agentID: String) -> [NeedsYouItem]? {
+        func needsYou(agentID: String, approvals: [String: NeedsYouItem]) -> [NeedsYouItem]? {
             let items = (asksByAgent[agentID] ?? []).map { note(for: $0, mark: parkedAsks[$0.requestID]) }
-                + (consentsByAgent[agentID] ?? []).map { note(for: $0) }
+                + (consentsByAgent[agentID] ?? []).compactMap { approvals[$0.id] }
                 + (unreadableAsksByAgent[agentID] ?? []).map { note(forUnreadable: $0.1, at: $0.0) }
-                + (unreadableConsentsByAgent[agentID] ?? []).map { note(forUnreadable: $0.1, at: $0.0) }
+                + (unreadableConsentsByAgent[agentID] ?? []).compactMap { approvals[unreadableApprovalID($0.1, at: $0.0)] }
             return items.isEmpty ? nil : ordered(items)
         }
     }
@@ -145,6 +147,8 @@ enum AgentPagePresentation {
         if let move = row.computerMove { return StateLine(text: FonsoMoveWords.state(move), tone: .quiet) }
         if showingChatStart, let status = row.chatStartStatus {
             switch status.state {
+            case .failed where status.admissionReason != nil: return StateLine(text: String(localized: .Home.standingNoMessages), tone: .fault)
+            case .waiting where status.admissionReason != nil: return StateLine(text: String(localized: .Home.standingNoMessagesYet), tone: .quiet)
             case .failed: return StateLine(text: String(localized: .Home.standingChatFailed), tone: .fault)
             case .waiting:
                 return StateLine(text: status.waitsForAPermission ? String(localized: .Home.standingChatPermission) : String(localized: .Home.standingChatStarting), tone: .quiet)
@@ -159,12 +163,7 @@ enum AgentPagePresentation {
                 return StateLine(text: String(localized: .Home.standingNotRunning), tone: .away)
             }
             let age = BoardTime.relative(release.atMs, now: now)
-            switch release.reason {
-            case "held_elsewhere", "moved":
-                return StateLine(text: String(localized: .Home.standingMoved(age: age)), tone: .away)
-            default:
-                return StateLine(text: String(localized: .Home.standingNotRunningSince(age: age)), tone: .away)
-            }
+            return StateLine(text: String(localized: release.hasMoved ? .Home.standingMoved(age: age) : .Home.standingNotRunningSince(age: age)), tone: .away)
         case .running:
             break
         }
@@ -383,6 +382,8 @@ enum AgentPagePresentation {
         /// notes are all that agent's. A bell approval uses its page's fallback.
         var byline: String? = nil
         var parkMark: AskParkMark? = nil
+        /// What the Fonso did with the question's documents since the person last looked at them, such as "Ada answered your notes".
+        var news: PermissionText? = nil
         /// The Fonso that a bell approval's line names, when this phone knows it.
         var creature: UIImage? = nil
         var approvalSymbol: String? = nil
@@ -392,6 +393,15 @@ enum AgentPagePresentation {
         /// a tag. The note never carries the text or its size: the text is
         /// shown only on the card's own page while it is open.
         var previewLabel: String? = nil
+
+        /// Whether it's an approval card. Its line is shown as it's written, because a name in it could look like a link.
+        var isApproval: Bool {
+            switch source {
+            case .ask: false
+            case .consent: true
+            case let .unreadable(key): key.hasPrefix("consent:")
+            }
+        }
 
         var countsAsWaiting: Bool { parkMark == nil }
         var showsTag: Bool { !countsAsWaiting || isBlocking || isHardToUndo || previewLabel != nil }
@@ -517,16 +527,17 @@ enum AgentPagePresentation {
     ) -> [NeedsYouItem]? {
         // An unreadable row is keyed by its position in the list the computer
         // returned, so its index is taken before the agent's rows are picked.
+        let approvals = pageApprovals(consents: consents, unreadable: unreadableConsents)
         let items = asks.filter {
             Self.ask($0, belongsTo: agentID, session: session, fleetAgentIDs: fleetAgentIDs)
         }.map { note(for: $0, mark: $0.appParkMark) }
-            + consents.filter { Self.consent($0, belongsTo: agentID) }.map { note(for: $0) }
+            + consents.filter { Self.consent($0, belongsTo: agentID) }.compactMap { approvals[$0.id] }
             + unreadableAsks.enumerated()
                 .filter { Self.unreadableAsk($0.element, belongsTo: agentID, session: session) }
                 .map { note(forUnreadable: $0.element, at: $0.offset) }
             + unreadableConsents.enumerated()
                 .filter { Self.unreadableConsent($0.element, belongsTo: agentID) }
-                .map { note(forUnreadable: $0.element, at: $0.offset) }
+                .compactMap { approvals[unreadableApprovalID($0.element, at: $0.offset)] }
         guard !items.isEmpty else { return nil }
         return ordered(items)
     }
@@ -558,8 +569,9 @@ enum AgentPagePresentation {
         let index = AttentionIndex(rows: rows, asks: asks, consents: consents,
                                    unreadableAsks: unreadableAsks, unreadableConsents: unreadableConsents,
                                    didVisitRequest: didVisitRequest)
+        let approvals = pageApprovals(consents: consents, unreadable: unreadableConsents)
         let groups = HomeFleetAssembler.uniqueByAgent(rows).compactMap { row -> NeedsYouGroup? in
-            guard let items = index.needsYou(agentID: row.agentId)
+            guard let items = index.needsYou(agentID: row.agentId, approvals: approvals)
             else { return nil }
             return NeedsYouGroup(agentID: row.agentId, name: row.displayName ?? String(localized: .Home.fonso), items: items)
         }
@@ -574,18 +586,86 @@ enum AgentPagePresentation {
     static func attentionApprovals(
         consents: [ElicitationRecord], unreadable: [UnreadableElicitationRow],
         directory: AgentCreatureDirectory = .shared, members: SecretVaultMembers = .init(memberIDs: []),
-        computerNames: [String] = []
+        computerNames: [String] = [], facts: [Int: ApprovalGlance.Facts]? = nil, cache: ApprovalGlanceCache = ApprovalGlanceCache()
     ) -> [NeedsYouItem] {
+        ordered(approvalRows(consents: consents, unreadable: unreadable, directory: directory, members: members, computerNames: computerNames,
+                             facts: facts, cache: cache, onFonsosPage: false))
+    }
+
+    /// The same cards for the pages of their Fonsos, by the key of their record. The page already says whose it is, and it doesn't show the time left.
+    @MainActor
+    static func pageApprovals(
+        consents: [ElicitationRecord], unreadable: [UnreadableElicitationRow],
+        directory: AgentCreatureDirectory = .shared, members: SecretVaultMembers = .init(memberIDs: []),
+        computerNames: [String] = [], facts: [Int: ApprovalGlance.Facts]? = nil, cache: ApprovalGlanceCache = ApprovalGlanceCache()
+    ) -> [String: NeedsYouItem] {
+        let rows = approvalRows(consents: consents, unreadable: unreadable, directory: directory, members: members, computerNames: computerNames,
+                                facts: facts, cache: cache, onFonsosPage: true)
+        return Dictionary(rows.compactMap { row in
+            switch row.source {
+            case let .consent(key), let .unreadable(key): (key, row)
+            case .ask: nil
+            }
+        }, uniquingKeysWith: { first, _ in first })
+    }
+
+    @MainActor
+    private static func approvalRows(
+        consents: [ElicitationRecord], unreadable: [UnreadableElicitationRow], directory: AgentCreatureDirectory, members: SecretVaultMembers,
+        computerNames: [String], facts: [Int: ApprovalGlance.Facts]?, cache: ApprovalGlanceCache, onFonsosPage: Bool
+    ) -> [NeedsYouItem] {
+        let facts = facts ?? approvalFacts(members: members, computerNames: computerNames, directory: directory,
+                                         sources: Set(consents.map(\.computer) + unreadable.map(\.computer)))
+        cache.know(facts)
+        let showsComputer = max(computerNames.count, facts.count) > 1
+        let now = AppApprovalHands.moment()
+        func summary(_ glance: ApprovalGlance?, expiry: Int64?)
+            -> (asker: String?, title: String, question: ApprovalQuestion?, expiresAtMs: Int64?) {
+            guard let glance else { return (nil, unreadableConsentQuestion, nil, expiry) }
+            let summary = ElicitationScreen.attentionSummary(glance, outerExpiry: expiry, showsComputer: showsComputer, now: now)
+            return (summary.asker, summary.title, summary.question, summary.expiresAtMs)
+        }
         let readable = consents.map { record in
-            let summary = ElicitationScreen.attentionSummary(record, directory: directory, members: members, computerNames: computerNames)
-            var item = note(for: record, question: summary.title)
-            item.byline = summary.asker
-            item.creature = ElicitationScreen.attentionCreature(record, directory: directory, members: members)
-            item.approvalExpiry = summary.expiresAtMs
+            let glance = cache.glance(id: record.id, computer: record.computer, card: record.served?.json)
+            let summary = summary(glance, expiry: record.expiresAtMs)
+            var item = note(for: record, question: summary.title, includesFiledDetail: glance?.protected == false)
             item.approvalQuestion = summary.question
+            if onFonsosPage { return item }
+            item.byline = summary.asker
+            item.creature = glance.flatMap { ElicitationScreen.attentionCreature($0, directory: directory) }
+            item.approvalExpiry = summary.expiresAtMs
             return item
         }
-        return ordered(readable + unreadable.enumerated().map { note(forUnreadable: $0.element, at: $0.offset) })
+        let unopenable = unreadable.enumerated().map { index, row in
+            let id = unreadableApprovalID(row, at: index)
+            let glance = cache.glance(id: id, computer: row.computer, card: row.card)
+            let summary = summary(glance, expiry: row.expiresAtMs)
+            var item = NeedsYouItem(source: .unreadable(key: id), question: summary.title, options: [],
+                                   isBlocking: false, isHardToUndo: false, raisedAtMs: nil)
+            item.approvalQuestion = summary.question
+            if onFonsosPage { return item }
+            item.byline = summary.asker
+            item.creature = glance.flatMap { ElicitationScreen.attentionCreature($0, directory: directory) }
+            item.approvalExpiry = summary.expiresAtMs
+            return item
+        }
+        cache.retain(Set(consents.map(\.id) + unreadable.enumerated().map { unreadableApprovalID($0.element, at: $0.offset) }))
+        return readable + unopenable
+    }
+
+    @MainActor
+    private static func approvalFacts(members: SecretVaultMembers, computerNames: [String], directory: AgentCreatureDirectory,
+                                      sources: Set<Int>) -> [Int: ApprovalGlance.Facts] {
+        guard !sources.isEmpty else { return [:] }
+        let names = ApprovalDesk.Names(computers: Dictionary(uniqueKeysWithValues: computerNames.enumerated().map { (String($0.offset), $0.element) }),
+                                       fonsos: directory.namesByAgentID)
+        let vaultIDs = Dictionary(uniqueKeysWithValues: members.memberIDs.enumerated().compactMap { index, id in id.map { (String(index), $0) } })
+        let keys = (0..<max(computerNames.count, members.memberIDs.count)).map(String.init)
+        let app = ApprovalDesk.appWords(names, vaultIDs: vaultIDs, computerKeys: keys)
+        return Dictionary(uniqueKeysWithValues: sources.map { index in
+            let rules = ApprovalDesk.ruleNames(for: String(index), names: names, vaultIDs: vaultIDs, computerKeys: keys)
+            return (index, ApprovalGlance.Facts(names: rules, app: app))
+        })
     }
 
     /// The asks for the attention list's "Other requests": those no agent's
@@ -605,20 +685,22 @@ enum AgentPagePresentation {
             options: (ask.options ?? []).map(\.label),
             isBlocking: AskDetailView.isBlocking(ask),
             isHardToUndo: AskDetailView.isHardToUndo(ask),
-            raisedAtMs: ask.askedAt, parkMark: mark)
+            raisedAtMs: ask.askedAt, parkMark: mark, news: ReviewServices.shared.news.lines(for: ask).row)
     }
 
-    private static func note(for record: ElicitationRecord, question: String? = nil) -> NeedsYouItem {
+    /// `question` is worded from the signed parts of a card. The card's other text is unsigned, so a protected card shows none of it:
+    /// `includesFiledDetail` is false for those.
+    private static func note(for record: ElicitationRecord, question: String, includesFiledDetail: Bool) -> NeedsYouItem {
         if record.isRecoveryPasskeyPhone {
             let statement = record.recoveryPasskeyPhone
-            return NeedsYouItem(source: .consent(cardKey: record.id), question: RecoveryPasskeyPhoneCard.title,
+            return NeedsYouItem(source: .consent(cardKey: record.id), question: question,
                                 options: [], isBlocking: false, isHardToUndo: false, raisedAtMs: statement?.issuedAtMillis,
                                 approvalSymbol: RecoveryPasskeyPhoneCard.symbol, approvalExpiry: statement?.expiresAtMillis)
         }
         return NeedsYouItem(
             source: .consent(cardKey: record.id),
-            question: question ?? (record.isSandboxEscape ? SandboxEscapeCard.title : record.prompt),
-            options: record.offeredLabels,
+            question: question,
+            options: includesFiledDetail ? record.offeredLabels : [],
             // `blockUntilMs` is set only while the agent's tool call is still
             // paused waiting for this answer.
             isBlocking: record.blockUntilMs != nil,
@@ -627,8 +709,8 @@ enum AgentPagePresentation {
             // `materialDamage`, so that flag stands in for "hard to undo".
             isHardToUndo: record.materialDamage == true,
             raisedAtMs: record.createdAtMs,
-            byline: record.isSandboxEscape ? record.askingSession ?? SandboxEscapeCard.agentLine(record.subject) : nil,
-            previewLabel: record.transientPreview?.label)
+            byline: includesFiledDetail && record.isSandboxEscape ? record.askingSession ?? SandboxEscapeCard.agentLine(record.subject) : nil,
+            previewLabel: includesFiledDetail ? record.transientPreview?.label : nil)
     }
 
     /// Unreadable asks and cards carry no time they were raised, so they sort
@@ -641,11 +723,8 @@ enum AgentPagePresentation {
             options: [], isBlocking: false, isHardToUndo: false, raisedAtMs: nil)
     }
 
-    private static func note(forUnreadable row: UnreadableElicitationRow, at index: Int) -> NeedsYouItem {
-        NeedsYouItem(
-            source: .unreadable(key: "consent:" + (row.elicitationID == nil ? "#\(index)" : row.id)),
-            question: row.prompt ?? Self.unreadableConsentQuestion,
-            options: [], isBlocking: false, isHardToUndo: false, raisedAtMs: nil)
+    private static func unreadableApprovalID(_ row: UnreadableElicitationRow, at index: Int) -> String {
+        "consent:" + (row.elicitationID == nil ? "#\(index)" : row.id)
     }
 
     /// The order the bell's list shows its notes in, chosen by the reader.

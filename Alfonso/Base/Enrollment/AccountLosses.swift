@@ -66,7 +66,7 @@ package enum ThingOnTheWay: Hashable, Sendable {
     case approval
     case message(to: String?)
     case post
-    case answer, question, parking, dismissal
+    case answer, question, parking, openingAgain, dismissal
     case notes(to: String?, count: Int)
     case stoppingReply
     case doNotDisturb(on: Bool)
@@ -85,6 +85,7 @@ package enum ThingOnTheWay: Hashable, Sendable {
         case .askPersistAnswer: self = .answer
         case .askRequestClarification: self = .question
         case .askKeepForLater: self = .parking
+        case .askReopen: self = .openingAgain
         case .askResolveUserAskChecked: self = .dismissal
         case .sessionStop: self = .stoppingReply
         case .dndSet: self = .doNotDisturb(on: true)
@@ -127,24 +128,25 @@ package enum ThingOnTheWay: Hashable, Sendable {
         case .answer: 3
         case .question: 4
         case .parking: 5
-        case .dismissal: 6
-        case .notes: 7
-        case .stoppingReply: 8
-        case .doNotDisturb(let on): on ? 9 : 10
-        case .creatingRoom: 11
-        case .invitingToRoom: 12
-        case .removingFromRoom: 13
-        case .leavingRoom: 14
-        case .endingRoom: 15
-        case .agreeingToPost: 16
-        case .unmutingNotices: 17
-        case .command: 18
-        case .permission: 19
-        case .savedReset: 20
-        case .plan: 21
-        case .harnessMove: 22
-        case .stoppingHarnessMove: 23
-        case .somethingElse: 24
+        case .openingAgain: 6
+        case .dismissal: 7
+        case .notes: 8
+        case .stoppingReply: 9
+        case .doNotDisturb(let on): on ? 10 : 11
+        case .creatingRoom: 12
+        case .invitingToRoom: 13
+        case .removingFromRoom: 14
+        case .leavingRoom: 15
+        case .endingRoom: 16
+        case .agreeingToPost: 17
+        case .unmutingNotices: 18
+        case .command: 19
+        case .permission: 20
+        case .savedReset: 21
+        case .plan: 22
+        case .harnessMove: 23
+        case .stoppingHarnessMove: 24
+        case .somethingElse: 25
         }
     }
 }

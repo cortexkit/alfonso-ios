@@ -1,3 +1,4 @@
+import SignedKit
 import SubcFed
 import SwiftUI
 import Testing
@@ -154,6 +155,68 @@ private final class RootRouterHarness: AsyncPredicateTestWaits {
 @MainActor
 @Suite(.serialized)
 struct RootRouterTests: AsyncPredicateTestWaits {
+    @Test(arguments: [true, false])
+    func onlyTheAccountRemovalEndSurvivesRemovingTheLastPairing(keepsRemovalEnd: Bool) async throws {
+        try await withTemporaryFolder { folder in
+            try await withOwnStoresInUse {
+                AppStores.use(AppStores(temporaryFolder: folder))
+                let device = PairedComputer(peerPublicKeyHex: RemoveComputerSamples.laptop, name: RemoveComputerSamples.name)
+                PairedComputerList.save([device])
+                let gate = AccountDeletionGate(defaults: MemorySettings())
+                let link = PhoneLink(stateStoreNamespace: FedSettings.legacyPeerLabel, deletionGate: gate)
+                let client = try FedManagementClient(computer: device, account: FedSettings(), dialOverride: { throw FedFailure.disconnected },
+                    handshakePacer: HandshakePacer(), link: link, connectionLog: OwnProofTestsHelpers.quietLog())
+                let environment = AppEnvironment(managementClient: client, transportDescription: device.name,
+                    enrollmentService: FixtureEnrollmentService(scenario: .enrolled), localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(),
+                    pairingStateStore: DevProvisionedPairingStateStore(), computerClients: [.init(computer: device, client: client)],
+                    link: link, deletionGate: gate)
+                environment.clearCopies = {}
+                let root = RootViewController(environment: environment, activity: UserActivityMonitor(), sceneState: .foregroundInactive)
+                let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+                let previous = scene.keyWindow
+                let window = UIWindow(windowScene: scene)
+                window.rootViewController = root
+                window.makeKeyAndVisible()
+                defer { root.dismantle(); window.isHidden = true; previous?.makeKey() }
+                try #require(await eventually { root.hasAppearedForTesting && root.router.home != nil })
+
+                let removeLocal: () async -> Void = {
+                    await PhoneAppAttestKeys.$injected.withValue(MemoryPhoneAppAttestKeys()) {
+                        await environment.removePairedComputer(key: device.id)
+                    }
+                }
+                let sheet: RemoveComputerSheet?
+                if keepsRemovalEnd {
+                    let ask = try RemoveComputerSamples.row("phone (off): challenge").reply.came
+                    let send = try RemoveComputerSamples.row("phone (off): decide").reply.came
+                    let visit = try RemoveComputerVisit(target: .init(id: device.id, name: device.name), languages: ["en"],
+                        work: .init(request: { operation, _ in operation == .ask ? ask : send },
+                            sign: { _, _ in .body(body: "signed bytes") }, removed: { _ in await removeLocal(); return [] }))
+                    let question = RemoveComputerSheet(visit: visit, canOpenKeys: { !environment.computerClients.isEmpty })
+                    sheet = question
+                    root.presentComputerRemoval(question)
+                    try #require(await eventually { root.presentedViewController === question && visit.turn.page.button?.works == true })
+                    visit.press()
+                } else {
+                    sheet = nil
+                    root.showConnectionSettings()
+                    try #require(await eventually { root.coverage.connectionSettings })
+                    await removeLocal()
+                }
+                try #require(await eventually { root.children.contains { $0 is PairingFlowController } && root.router.home == nil })
+                #expect(PairedComputerList.load().isEmpty)
+                if let sheet {
+                    #expect(root.presentedViewController === sheet && sheet.visit.turn.removed != nil)
+                    #expect(WindowAccessibilityTree.contains(label: "Done", in: window))
+                    #expect(!WindowAccessibilityTree.contains(label: "Open Sign-ins & keys", in: window))
+                    #expect(sheet.accessibilityPerformEscape())
+                }
+                try #require(await eventually { root.presentedViewController == nil && root.currentCover == nil })
+                #expect(root.children.contains { $0 is PairingFlowController })
+            }
+        }
+    }
+
     @Test func quotasFromBudgetsRevealsHomeWithoutTheDrawerThatOpenedBudgets() async throws {
         let app = RootRouterHarness()
         defer { app.tearDown() }
@@ -873,6 +936,14 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         UIView.setAnimationsEnabled(false)
         defer { UIView.setAnimationsEnabled(animationsWereEnabled) }
         let visit = PhoneOperationsVisit(computerName: "home-mac", client: nil, answer: PhoneOperationsPictureFixture.answer())
+        let history = HistoryFixture.driver([AnswerHistoryComputer("orchard", [
+            AnswerHistoryComputer.entry("garden", at: AnswerHistoryComputer.servedAt, title: "Water the garden"),
+        ])])
+        history.open()
+        try #require(await eventually { history.page()?.rows.count == 1 }, "\(String(describing: history.page()))")
+        let historyRow = try #require(history.page()?.rows.first)
+        history.tell(.openAnswer(row: historyRow.key))
+        root.router.useHistoryForTesting(history)
         let routes: [(route: RootRoute, hidesBar: Bool, name: String, labels: [String])] = [
             (.ask(AskRoute(requestID: "ask_a1")), true, "ask", ["Alpha decision one?"]),
             (.elicitation(ElicitationRoute(elicitationID: "eli_a1")), true, "elicitation",
@@ -899,10 +970,9 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             (.lookAndFeel, true, "look-and-feel", ["Appearance"]),
             (.appPermissions, true, "app-permissions", ["Local network"]),
             (.permissions(.holders), true, "permissions", ["Permissions"]),
-            (.permissions(.holder(.modules)), true, "permission-holder", ["Modules"]),
-            (.permissions(.workers(.agent("cedar"))), true, "permission-workers", ["Workers' access"]),
-            (.answeredRequest(.init(answer: .init(computerID: "home", entry: .init(id: "1", answeredAtMs: 0, kind: "consent",
-                summary: "Water the garden", title: "Water the garden")), names: .init())), true, "answered-request", ["Water the garden"]),
+            (.permissions(.holder(.modules)), true, "permission-holder", ["Services of CortexKit"]),
+            (.permissions(.row(.modules, "not-listed")), true, "permission-row", ["Services of CortexKit"]),
+            (.answeredRequest(.init(key: historyRow.key)), true, "answered-request", ["Water the garden"]),
             (.settings(.diagnostics), true, "diagnostics", ["Diagnostics"]),
             (.storage, true, "storage", ["Saved chats"]),
             (.personalization, true, "personalization", ["Your name", "What you know"]),
@@ -1013,7 +1083,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
 
     @Test func computerDisclosureOpensThatComputersReadOnlyFoldersWithoutAFonso() async throws {
         let app = RootRouterHarness()
-        let account = FolderApprovalScenario.account
+        let account = PretendFolders.account
         let router = RootRouter(environment: app.environment, activity: UserActivityMonitor(), sceneState: .foregroundActive,
             pushReport: app.report, pendingAgentCall: PendingLink<String>(), homeCover: HomeCover(), projectsPollSleep: nil,
             catalogAccountID: { account }, onAddComputer: {}, onUncoverHome: {}, onRevealCallHome: {},
@@ -1021,13 +1091,16 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         router.startHome()
         defer { router.stop(); app.tearDown() }
-        let selected = FolderApprovalDispatchClient(inventory: try FolderApprovalScenario.workspace())
-        let other = FolderApprovalDispatchClient(inventory: try FolderApprovalScenario.project())
-        let key = FolderApprovalScenario.key
+        let selected = PretendFolders(try PretendFolders.list(workspaces: [PretendFolders.workspace()]), offersApproval: false)
+        let other = PretendFolders(try PretendFolders.list(projects: [PretendFolders.project()]))
+        let key = PretendFolders.key
         app.environment.catalogReviews.setLiveBindings(accountID: account, computers: [
             .init(publicKey: "other-computer", client: other), .init(publicKey: key, client: selected),
         ])
         try #require(app.environment.catalogReviews.binding(accountID: account, computerKey: key)?.client === selected)
+        let folders = FolderDriver(languages: ["en"])
+        folders.know([.init(key: key, name: "Orchard", client: selected), .init(key: "other-computer", name: "Dune", client: other)])
+        app.environment.useFolderDriverForTesting(folders)
         let animations = UIView.areAnimationsEnabled
         UIView.setAnimationsEnabled(false)
         defer { UIView.setAnimationsEnabled(animations) }
@@ -1047,14 +1120,14 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             try await readTestProgress("The workspace on the selected computer was not displayed") {
                 window.layoutIfNeeded()
                 let labels = WindowAccessibilityTree.elements(in: window).compactMap(\.accessibilityLabel)
-                return labels.contains("Workspaces") && labels.contains { $0.contains("/fixture/workspace") }
+                return labels.contains("Workspaces") && labels.contains { $0.contains("/work/fern") }
             }
             let labels = WindowAccessibilityTree.elements(in: window).compactMap(\.accessibilityLabel)
-            #expect(labels.contains { $0.contains("Approval isn’t available.") })
+            #expect(labels.contains { $0.contains("Approve it on") && $0.contains("Orchard") })
             #expect(!labels.contains("Approve…"))
             #expect(!labels.contains("Projects"))
-            #expect(await other.readCount == 0)
-            #expect(await selected.entered.isEmpty)
+            #expect(await other.reads == 0)
+            #expect(await selected.calls == 0)
             let back = try #require(app.control(named: "Back", in: page.view))
             back.sendActions(for: .touchUpInside)
             #expect(router.navigation.topViewController === computer)
@@ -1067,20 +1140,15 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         let client = ConnectionsFixtureClient("studio")
         let connections = app.environment.connections
         connections.updateComputers([client.source], accountID: "first")
-        let removals = connections.removals
-        let sample = try ConfigurationSamples.dictionary("permissions-email-scope-v1/served-list-new-reader.json")
-        let bytes = try JSONSerialization.data(withJSONObject: ["result": #require(sample["reply"])])
-        let body = try FedManagementClient.decodeReply(body: bytes, method: FedOperation.permissionsListAll.rawValue)
-        await client.respond(.permissionsListAll, .body(body))
-        let inventory = PermissionsFleetViewModel(computers: [client.source], resolveAgentNames: { _ in [:] }, ruleRemoval: removals)
-        await inventory.reload()
-        let row = try #require(inventory.sections.flatMap(\.grants).first { $0.grant.id == "apple-mail-personal" })
+        let visit = connections.accountVisit
+        let body = try PretendPermissions.recorded("permissions-email-scope-v1/served-list-new-reader.json", "reply")
+        let input = await PermissionsDesignFixture.recorded(body, now: Date(timeIntervalSince1970: 1_060))
         try app.mount()
         try await app.waitForHome()
         let root = try #require(app.root)
         let window = try #require(app.window)
-        root.router.usePermissionsInventoryForTesting(inventory)
-        UIView.performWithoutAnimation { root.router.open(.permissions(.holder(.agent("agent-alf")))) }
+        root.router.usePermissionsForTesting(input.driver)
+        UIView.performWithoutAnimation { root.router.open(.permissions(.holder(.fonso(id: "agent-alf")))) }
         let oldPage = try #require(root.router.navigation.topViewController as? PermissionsScreen)
         func showsSender() -> Bool {
             window.layoutIfNeeded()
@@ -1089,24 +1157,24 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             }
         }
         try #require(await eventually { showsSender() && root.router.navigation.transitionCoordinator == nil })
-        try #require(inventory.canRevoke(row))
         // Replace only the account. The same computer and management client
-        // remain, so this must exercise observation of the removal coordinator.
+        // remain, so changing accounts must replace the page.
         connections.updateComputers([client.source], accountID: "second")
         try #require(await eventually {
             let current = root.router.navigation.topViewController
             return current is PermissionsScreen && current !== oldPage && !showsSender()
         })
-        #expect(removals.isRetired && connections.removals !== removals)
-        #expect(!inventory.canRevoke(row))
-        await inventory.revoke(row)
+        #expect(connections.accountVisit !== visit)
+        let current = try #require(root.router.navigation.topViewController as? PermissionsScreen)
+        let driver = try #require(Mirror(reflecting: current).children.first { $0.label == "driver" }?.value as? PermissionDriver)
+        #expect(driver !== input.driver)
         #expect(await client.writes.isEmpty)
     }
 
-    @Test func permissionsOpensFromMenuAndDrillsIntoHoldersAndWorkers() async throws {
+    @Test func permissionsOpensFromMenuAndShowsWorkersOnTheirFonsosPage() async throws {
         let app = RootRouterHarness()
         let input = try await PermissionsDesignFixture.make()
-        defer { app.tearDown(); try? FileManager.default.removeItem(at: input.folder) }
+        defer { app.tearDown() }
         try app.mount()
         try await app.waitForHome()
         let root = try #require(app.root)
@@ -1115,7 +1183,8 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         let animations = UIView.areAnimationsEnabled
         UIView.setAnimationsEnabled(false)
         defer { UIView.setAnimationsEnabled(animations) }
-        root.router.usePermissionsInventoryForTesting(input.model)
+        root.router.permissionsFleet.publish(input.fleet.agents)
+        root.router.usePermissionsForTesting(input.driver)
         window.overrideUserInterfaceStyle = .light
 
         func capture(_ name: String) throws {
@@ -1153,14 +1222,14 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             menu.tableView(menu.tableView, didSelectRowAt: index)
         }
         printMeasurement(holders, for: "holders")
-        #expect(input.model.sections.filter { if case .agent = $0.holder { return true }; return false }.count == 38)
-        #expect(WindowAccessibilityTree.contains(label: "Checked 3 min ago", in: window))
+        #expect(input.driver.page()?.holders.compactMap(\.fonso).count == 38)
+        #expect(WindowAccessibilityTree.contains(label: "Checked just now", in: window))
         try capture("holders")
         let page = try #require(root.router.navigation.topViewController as? PermissionsScreen)
         let end = page.scroll.contentSize.height + page.scroll.adjustedContentInset.bottom - page.scroll.bounds.height
         page.scroll.setContentOffset(CGPoint(x: 0, y: end), animated: false)
         window.layoutIfNeeded()
-        #expect(WindowAccessibilityTree.contains(label: "Modules", in: window))
+        #expect(WindowAccessibilityTree.contains(label: "Services of CortexKit", in: window))
         #expect(WindowAccessibilityTree.contains(label: "Yours", in: window))
         try capture("holders-bottom")
         page.scroll.setContentOffset(.zero, animated: false)
@@ -1179,22 +1248,14 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         try capture("holder-cedar-axxxl")
         window.traitOverrides.preferredContentSizeCategory = .large
 
-        let worker = try await ScreenOpenProbe.measure(in: window, contentLabel: "Read files") {
-            do { try tap("Workers' access · 2") } catch { tapError = error }
-        }
-        if let tapError { throw tapError }
-        printMeasurement(worker, for: "workers")
-        try capture("workers")
-        try tap("Back")
-        await input.studio.stopAnswering()
-        await input.model.reload()
-        try #require(await eventually {
-            WindowAccessibilityTree.elements(in: window).contains { $0.accessibilityLabel?.hasPrefix("Not checked since ") == true }
-        })
-        // The page that Back leaves has two Revoke buttons of its own until it is gone.
-        try #require(await eventually {
-            WindowAccessibilityTree.elements(in: window).filter { $0.accessibilityLabel == "Revoke" }.count == 4
-        })
+        let cedar = try #require(input.driver.holder(.fonso(id: "cedar")))
+        let says = PermissionSays(now: input.hands.now)
+        #expect(cedar.rows.map { says.whole($0.title).text }.contains("Read files"))
+        input.hands.change { $0.lists["studio"] = .noAnswer }
+        await input.driver.readForTest()
+        let after = try #require(input.driver.holder(.fonso(id: "cedar")))
+        #expect(after.rows.map(\.key) == cedar.rows.map(\.key))
+        #expect(!after.notes.isEmpty)
         try capture("holder-not-answering")
         let leavingView = root.router.navigation.topViewController?.viewIfLoaded
         try tap("Back")
@@ -1211,9 +1272,10 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         let point = search.convert(CGPoint(x: search.bounds.midX, y: search.bounds.midY), to: window)
         try #require(window.hitTest(point, with: nil)?.isDescendant(of: search) == true)
         try #require(search.becomeFirstResponder())
-        search.insertText("calendar")
+        // The service's name counts, too, and here each permission is of the service "calendar".
+        search.insertText("calendar events")
         search.resignFirstResponder()
-        #expect(WindowAccessibilityTree.contains(label: "Read the shared calendar", in: window))
+        #expect(WindowAccessibilityTree.contains(label: "Read calendar events", in: window))
         #expect(WindowAccessibilityTree.contains(label: "Create calendar events", in: window))
         #expect(!WindowAccessibilityTree.contains(label: "Read reminders", in: window))
         try capture("search")
@@ -1348,6 +1410,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             case .addComputer: root.showAddComputer()
             case .securityNotice: root.showSecurityNotice()
             case .bell: root.router.attentionList.isPresented = true
+            case .removeComputer: Issue.record("Removal is tested with its own question and end"); continue
             }
             try #require(await eventually { root.currentCover == cover && root.presentedViewController != nil })
 
@@ -2172,8 +2235,7 @@ struct HostedNavigationSourceTests {
         #expect(!secrets.contains("ScreenNavigator"))
         let router = try source("Alfonso/Navigation/RootRouter.swift")
         #expect(router.contains("verifiedComputerID: route.verifiedComputerID"))
-        for path in ["Alfonso/Computers/ComputerScreen.swift", "Alfonso/Permissions/PermissionsScreen.swift",
-                     "Alfonso/Secrets/SecretsScreen.swift"] {
+        for path in ["Alfonso/Computers/ComputerScreen.swift", "Alfonso/Secrets/SecretsScreen.swift"] {
             let native = try source(path)
             #expect(native.contains("PaperConfirmationController(prompt, regularForm: Self.confirmationForm)"))
             #expect(!native.contains("UIHostingController"))

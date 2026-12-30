@@ -14,7 +14,7 @@ use super::*;
 
 thread_local! {
     /// How many handles and replies this thread has made and not freed. Each test runs on threads of its own.
-    static ALIVE: Cell<isize> = const { Cell::new(0) };
+    pub(super) static ALIVE: Cell<isize> = const { Cell::new(0) };
 }
 
 pub(super) fn alive(change: isize) {

@@ -25,13 +25,6 @@ struct ComposerSlotTests {
 @MainActor
 @Suite(.serialized)
 struct ComposerSlotChatTests {
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
-    }
-
     /// Tapping into an empty field brings no control to the send button's
     /// place, and no room for one, even on a chat with a known Fonso whose
     /// computer offers a call's key. The arrow comes with the first words.
@@ -41,9 +34,9 @@ struct ComposerSlotChatTests {
         let session = "ses_composer_slot_\(UUID().uuidString)"
         let host = MentionRenderTestsHelpers.chat([("user", "Open the project")], other: try CommandHost(previews: []))
         let controller = AlfonChatViewController(
-            agentLabel: "ALFONSO", session: session, sender: Sender(), client: host,
+            agentLabel: "ALFONSO", session: session, client: host,
             harness: "opencode2", levelWiring: .fixture(), computerName: "studio",
-            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(), compositions: ChatCompositionCache(),
             copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
             isForeground: { true }, sessionRoute: .occipital)
         controller.linkScope.reviewTarget = ReviewTarget(agentID: "example-agent", agentName: "ALFONSO")
@@ -56,7 +49,6 @@ struct ComposerSlotChatTests {
             controller.invalidateSessionRoute()
             window.isHidden = true
             window.rootViewController = nil
-            ChatCompositionCache.shared.removeComposition(for: session)
         }
         controller.view.layoutIfNeeded()
         let bar = controller.composerContainer

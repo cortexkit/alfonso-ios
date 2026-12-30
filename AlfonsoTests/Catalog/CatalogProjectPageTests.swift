@@ -157,7 +157,7 @@ import UIKit
         ], holdsPack: true)
         let other = ProjectReadProbe([.projectGetPack: pack()])
         let binding = ProjectBinding(.init(publicKey: "paired-owner", client: client))
-        let model = CatalogProjectModel(projectID: "project", owner: { binding.owner })
+        let model = CatalogProjectModel(projectID: "project", owner: { binding.owner }, markFolderPath: FolderPathMarks.steps)
         let task = try #require(model.start(on: "paired-owner"))
         defer { Task { await client.releasePack() } }
         try #require(await WatchTestSupport.eventually {
@@ -175,7 +175,7 @@ import UIKit
     @Test func anOpenProjectRelabelsWithoutReadingFromAnotherComputer() async throws {
         let names = ProjectComputerNames()
         let client = ProjectReadProbe([.projectGetPack: pack()])
-        let model = CatalogProjectModel(projectID: "project", owner: { .init(publicKey: "paired-owner", client: client) })
+        let model = CatalogProjectModel(projectID: "project", owner: { .init(publicKey: "paired-owner", client: client) }, markFolderPath: FolderPathMarks.steps)
         let route = CatalogProjectRoute(computerKey: "paired-owner", agentID: "head", projectID: "project", name: "Reef",
                                         roots: ["/projects/reef"], members: [])
         let page = CatalogProjectPage(route: route, model: model, computerName: {
@@ -207,7 +207,7 @@ import UIKit
         let model = CatalogProjectModel(projectID: "project", owner: {
             checks += 1
             return binding.owner
-        })
+        }, markFolderPath: FolderPathMarks.steps)
         defer { model.stop() }
         #expect(model.start(on: "paired-owner") == nil)
         #expect(checks == 1)
@@ -230,7 +230,7 @@ import UIKit
             .projectGetPack: pack(),
         ])
         let binding = ProjectBinding(nil)
-        let model = CatalogProjectModel(projectID: "project", owner: { binding.owner })
+        let model = CatalogProjectModel(projectID: "project", owner: { binding.owner }, markFolderPath: FolderPathMarks.steps)
         defer { model.stop() }
         #expect(model.start(on: "paired-owner") == nil)
         let other = ProjectReadProbe([.projectGetPack: pack()])
@@ -256,15 +256,15 @@ import UIKit
 
     @Test func noReadStartsForAnUnknownOrDifferentPairedKey() async {
         let client = ProjectReadProbe([.projectGetPack: pack()])
-        let unknown = CatalogProjectModel(projectID: "project", owner: { nil })
-        let different = CatalogProjectModel(projectID: "project", owner: { .init(publicKey: "other", client: client) })
+        let unknown = CatalogProjectModel(projectID: "project", owner: { nil }, markFolderPath: FolderPathMarks.steps)
+        let different = CatalogProjectModel(projectID: "project", owner: { .init(publicKey: "other", client: client) }, markFolderPath: FolderPathMarks.steps)
         #expect(unknown.start(on: "paired-owner") == nil)
         #expect(different.start(on: "paired-owner") == nil)
         #expect(await client.requests.isEmpty)
     }
 
     private func read(_ client: ProjectReadProbe, project: String = "project") async -> CatalogProjectModel {
-        let model = CatalogProjectModel(projectID: project, owner: { .init(publicKey: "paired-owner", client: client) })
+        let model = CatalogProjectModel(projectID: project, owner: { .init(publicKey: "paired-owner", client: client) }, markFolderPath: FolderPathMarks.steps)
         await model.start(on: "paired-owner")?.value
         return model
     }

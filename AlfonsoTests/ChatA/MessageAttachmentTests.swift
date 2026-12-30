@@ -113,11 +113,13 @@ struct MessageAttachmentTests {
     /// An absent `parts` means "text only" to the daemon, which is what every caller
     /// did before attachments existed — sending an empty array instead would be a new
     /// shape for the unchanged case.
-    @Test func aPlainMessageSendsNoPartsKey() async throws {
-        let client = RecordingEnqueueClient()
-        _ = try await occipitalTestSender(client).enqueueUserMessage(session: "s", text: "hello", harness: "broca")
-
-        let params = try #require(client.lastParams)
+    @MainActor @Test func aPlainMessageSendsNoPartsKey() async throws {
+        let rig = SendingRig()
+        rig.studio.comes()
+        let letter = SendingRig.letter("hello")
+        #expect(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await rig.eventually { rig.studio.asked("session.enqueue_user_message").count == 1 })
+        let params = try #require(rig.studio.asked("session.enqueue_user_message").first)
         #expect(params["text"] as? String == "hello")
         #expect(params["parts"] == nil, "an empty parts array was sent for a plain message")
     }
@@ -995,16 +997,13 @@ struct SentThumbnailWiringTests {
 @MainActor
 struct PreviewHandoverTests {
     private func sentPhoto(_ preview: Data, sentUnder id: String) -> SentMessage {
-        var message = SentMessage(
-            text: "", sentAt: Date(timeIntervalSince1970: 1_797_940_800),
+        SentMessage(
+            id: id, text: "", sentAt: Date(timeIntervalSince1970: 1_797_940_800),
             attachments: [
                 SentAttachment(
                     MessageAttachment(mime: "image/png", filename: "shot.png", data: Data()),
                     thumbnail: preview)
             ])
-        message.clientMessageID = id
-        message.deliveredAt = message.sentAt
-        return message
     }
 
     private func storedPhoto(message: Int, id: String? = nil) -> ChatListSample {
@@ -1074,7 +1073,7 @@ struct PreviewBudgetTests {
     @Test func keptPreviewsStayWithinBudget() {
         // 60 photos at 50 KB is 3 MB, comfortably past the budget.
         let messages = (0..<60).map { photoMessage($0, previewBytes: 50 * 1024) }
-        let trimmed = SentMessageStore.withinPreviewBudget(messages)
+        let trimmed = SentMessageStore.withinLimits(messages)
 
         #expect(keptBytes(trimmed) <= 2 * 1_048_576, """
             \(keptBytes(trimmed) / 1024) KB of previews survived a 2 MB budget, so a \
@@ -1088,7 +1087,7 @@ struct PreviewBudgetTests {
     /// photo they sent has disappeared from the conversation entirely.
     @Test func recordsSurviveWhenPreviewsAreReleased() throws {
         let messages = (0..<60).map { photoMessage($0, previewBytes: 50 * 1024) }
-        let trimmed = SentMessageStore.withinPreviewBudget(messages)
+        let trimmed = SentMessageStore.withinLimits(messages)
 
         #expect(trimmed.count == messages.count, "a record was dropped, not just its preview")
         let oldest = try #require(trimmed.first)
@@ -1104,7 +1103,7 @@ struct PreviewBudgetTests {
     /// transcript describing it, so recency is exactly what makes one worth keeping.
     @Test func thenewestPreviewsAreTheOnesKept() throws {
         let messages = (0..<60).map { photoMessage($0, previewBytes: 50 * 1024) }
-        let trimmed = SentMessageStore.withinPreviewBudget(messages)
+        let trimmed = SentMessageStore.withinLimits(messages)
 
         // Found by IDENTITY rather than by position. A rule that keeps the wrong
         // end also reorders the result, so `last` would quietly refer to a
@@ -1123,7 +1122,7 @@ struct PreviewBudgetTests {
     /// A conversation inside the budget keeps everything.
     @Test func asmallConversationIsUntouched() {
         let messages = (0..<4).map { photoMessage($0, previewBytes: 50 * 1024) }
-        let trimmed = SentMessageStore.withinPreviewBudget(messages)
+        let trimmed = SentMessageStore.withinLimits(messages)
 
         #expect(keptBytes(trimmed) == keptBytes(messages),
                 "previews were released from a conversation that fits the budget")
@@ -1157,8 +1156,8 @@ struct PreviewBudgetWiringTests {
                 ])
         }
         let seeded = Array(messages.prefix(59))
-        #expect(SentMessageStore.previewBytes(seeded) <= 2 * 1_048_576)
-        #expect(SentMessageStore.previewBytes(messages) > 2 * 1_048_576)
+        #expect(previewBytes(seeded) <= 2 * 1_048_576)
+        #expect(previewBytes(messages) > 2 * 1_048_576)
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -1167,7 +1166,7 @@ struct PreviewBudgetWiringTests {
         let file = directory.appendingPathComponent("\(name).json")
         try encoder.encode(seeded).write(to: file, options: .atomic)
 
-        await store.append(messages[59], forSession: "ses_budget")
+        await store.keep(messages[59], forSession: "ses_budget")
 
         // Decode the file directly: reading through the store could repair a
         // missing append-time trim and hide the failure this test must catch.
@@ -1196,6 +1195,10 @@ struct PreviewBudgetWiringTests {
 /// A budget applied only when a message is stored never reaches a conversation the
 /// reader does not write to again — which is precisely the population that already
 /// holds oversized records. Reading is the only event guaranteed to happen.
+private func previewBytes(_ messages: [SentMessage]) -> Int {
+    messages.flatMap(\.attachments).reduce(0) { $0 + ($1.thumbnail?.count ?? 0) }
+}
+
 @MainActor
 struct PreviewBudgetMigrationTests {
 
@@ -1219,7 +1222,7 @@ struct PreviewBudgetMigrationTests {
         let digest = SHA256.hash(data: Data(session.utf8))
         let name = digest.prefix(16).map { String(format: "%02x", $0) }.joined()
         try data.write(to: directory.appendingPathComponent("\(name).json"))
-        return SentMessageStore.previewBytes(messages)
+        return previewBytes(messages)
     }
 
     /// Reading an oversized store returns records within the budget.
@@ -1235,54 +1238,9 @@ struct PreviewBudgetMigrationTests {
         let read = await store.messages(forSession: "ses_old")
 
         #expect(read.count == 60, "records were dropped rather than their previews")
-        #expect(SentMessageStore.previewBytes(read) <= 2 * 1_048_576, """
-            reading returned \(SentMessageStore.previewBytes(read) / 1024) KB of \
-            previews: a store written before the budget stays oversized forever \
-            unless the reader writes to it again
-            """)
+        #expect(previewBytes(read) <= 2 * 1_048_576)
     }
 
-    /// The bytes are RELEASED, not merely hidden from the returned view.
-    ///
-    /// Trimming in memory alone would leave the file as large as it was, so the
-    /// phone keeps spending the storage while the app reports it does not.
-    @Test func thebytesAreReleasedFromDisk() async throws {
-        let directory = URL(fileURLWithPath: NSTemporaryDirectory())
-            .appendingPathComponent("budget-release-\(UUID().uuidString)", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        _ = try oversizedFile(at: directory, session: "ses_old", photos: 60)
-
-        let path = try #require(
-            FileManager.default.contentsOfDirectory(atPath: directory.path).first)
-        let before = try #require(
-            try FileManager.default.attributesOfItem(
-                atPath: directory.appendingPathComponent(path).path)[.size] as? Int)
-
-        let store = SentMessageStore(directory: directory)
-        _ = await store.messages(forSession: "ses_old")
-
-        let after = try #require(
-            try FileManager.default.attributesOfItem(
-                atPath: directory.appendingPathComponent(path).path)[.size] as? Int)
-        #expect(after < before, """
-            the file is still \(after / 1024) KB: the previews were hidden from the \
-            returned view rather than released from disk
-            """)
-
-        // The decisive check, and the one that does not depend on encoding: read the
-        // file back FRESH and confirm what it now holds is inside the budget. File
-        // size alone cannot express this, since JSON stores previews base64-encoded
-        // and so runs about a third larger than the bytes the budget bounds.
-        let raw = try Data(contentsOf: directory.appendingPathComponent(path))
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        let onDisk = try decoder.decode([SentMessage].self, from: raw)
-        #expect(SentMessageStore.previewBytes(onDisk) <= 2 * 1_048_576, """
-            the file holds \(SentMessageStore.previewBytes(onDisk) / 1024) KB of \
-            previews after a read, so the trim was never persisted
-            """)
-        #expect(onDisk.count == 60, "records were lost from disk, not just previews")
-    }
 
     /// A store already inside the budget is left alone.
     ///

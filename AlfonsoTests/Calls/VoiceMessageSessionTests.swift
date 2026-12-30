@@ -308,12 +308,6 @@ struct VoiceMessageLeavingTests {
         var answers = 0
     }
 
-    private struct Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws
-            -> EnqueueMessageOutcome { .delivered }
-    }
-
     private final class LeavingProbe: UIViewController {
         var appeared = false
         var movingFromParent: [Bool] = []
@@ -396,12 +390,12 @@ struct VoiceMessageLeavingTests {
         otherScreen.isSendBox = true
 
         let conversation = "ses_voice_leaving_\(UUID().uuidString)"
-        defer { ChatCompositionCache.shared.removeComposition(for: conversation) }
         let computer = MentionRenderTestsHelpers.chat([("user", "Open the project")], other: try CommandHost(previews: []))
         let chat = AlfonChatViewController(
-            agentLabel: "Ada", session: conversation, sender: Sender(), client: computer,
+            agentLabel: "Ada", session: conversation, client: computer,
             harness: "opencode2", levelWiring: .fixture(),
-            store: SentMessageStore(directory: folder.appendingPathComponent("sent")),
+            store: SentMessageStore(directory: folder.appendingPathComponent("sent")), outbox: .scratch(),
+            compositions: ChatCompositionCache(),
             copies: ChatListCopies(directory: folder.appendingPathComponent("conversation")),
             isForeground: { true }, sessionRoute: .occipital)
         chat.voiceSession = session

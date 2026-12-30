@@ -189,7 +189,7 @@ private func recordedCommand() throws -> Data {
             try #require(choices.count == 1)
             try #require(choices.first).sendActions(for: .touchUpInside)
             let calls: [ApprovalPageTestsHelpers.Rules.Call] = phone.asked.compactMap {
-                if case let .answer(_, call, _, _, _) = $0 { return call }
+                if case let .answer(_, call, _, _, _, _) = $0 { return call }
                 return nil
             }
             try #require(calls.count == 1)

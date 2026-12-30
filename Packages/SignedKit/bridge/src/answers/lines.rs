@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize, de::DeserializeOwned};
 use serde_json::{Value, json};
-use signed_answers::{Card, CardLine, NotGranted, VaultLine, YesKey};
+use signed_answers::{Card, CardLine, NotGranted, RecordsLine, VaultLine, YesKey};
 
 use super::{
     Ids, Refusal, Result,
@@ -139,7 +139,57 @@ impl CardText {
     }
 }
 
+/// Signed records for one computer. Without a readable content the crate deletes the line: nobody can send them any more.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct RecordsText {
+    computer: String,
+    key: String,
+    content: String,
+}
+
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct KeptRecords {
+    computer: String,
+    key: String,
+    content: String,
+}
+
+impl RecordsText {
+    pub(super) fn open(self, ids: &mut Ids) -> RecordsLine {
+        let Self {
+            computer,
+            key,
+            content,
+        } = self;
+        let content = readable::<KeptRecords>(&content)
+            .filter(|kept| kept.computer == computer && kept.key == key)
+            .map_or_else(String::new, |kept| kept.content);
+        RecordsLine {
+            computer: ids.intern(computer),
+            key,
+            content,
+        }
+    }
+}
+
 impl Ids {
+    pub(super) fn say_records_line(&self, line: &RecordsLine) -> Value {
+        let RecordsLine {
+            computer,
+            key,
+            content,
+        } = line;
+        let computer = self.name(*computer);
+        let content = sealable(KeptRecords {
+            computer: computer.to_owned(),
+            key: key.clone(),
+            content: content.clone(),
+        });
+        json!({"computer": computer, "key": key, "content": content})
+    }
+
     fn card_name(&self, card: &Card) -> CardName {
         let Card {
             computer,

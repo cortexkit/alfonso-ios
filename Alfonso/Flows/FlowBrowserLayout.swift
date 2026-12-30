@@ -146,10 +146,10 @@ struct FlowBrowserLayout {
             runLine = FlowPresentation.cardRun(run, now: now)
         }
         let words = CauseText(now: now)
-        let reason = FlowPresentation.isOff(flow) ? flow.trouble(on: row.computerName)?.short : nil
+        let reason = row.held == nil && FlowPresentation.isOff(flow) ? flow.trouble(on: row.computerName)?.short : nil
         let stateLine = AgentNameLine.write(agentName: lookup.agentName) { names in
             let audience = FlowPresentation.audience(of: flow, agentName: names.name)
-            let state = FlowPresentation.cardStatus(flow, audience: audience.title, agentName: names.name)
+            let state = row.held?.label ?? FlowPresentation.cardStatus(flow, audience: audience.title, agentName: names.name)
             var status = [FlowPresentation.statusWithVersion(state, for: flow)]
             if style != .preview && style != .removed && flow.persona?.off != true {
                 status.append(audience.reaches)
@@ -157,10 +157,11 @@ struct FlowBrowserLayout {
             if update == nil, let runLine { status.append(runLine) }
             // It ends with a full stop, so nothing follows it.
             if let reason { status.append(words.string(reason)) }
+            else if let reason = row.held?.reason ?? flow.endedBecause(on: row.computerName, words: words) { status.append(reason) }
             return status.joined(separator: " · ")
         }
         let tone: FlowPresentation.Tone = if flow.state == FlowState.removed { .removed }
-            else if flow.persona?.off == true { .paused }
+            else if flow.persona?.off == true || row.held != nil { .paused }
             else if FlowPresentation.isFailed(flow) { .problem }
             else if FlowPresentation.isWaiting(flow) { .attention }
             else { FlowPresentation.tone(flow) }

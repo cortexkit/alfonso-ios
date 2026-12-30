@@ -117,10 +117,9 @@ struct DiagnosticsRemainingPagesTests {
         let send = SendBubbleDiagnostics()
         send.begin(id: "private-message-id")
         send.bubbleBecameVisible(id: "private-message-id", milliseconds: 18)
-        send.recordStoreSize(id: "private-message-id", bytes: 136_000)
         let session = Pages(messages: {
             reads += 1
-            return .init(timeToAppearMilliseconds: .init(send.latest?.milliseconds), sendHistoryBytes: .init(send.latest?.storeBytes),
+            return .init(timeToAppearMilliseconds: .init(send.latest?.milliseconds),
                 refreshInterval: .recorded(interval), attachmentRefusals: [
                     .init(kind: .photo, reason: .tooLarge, count: 2),
                     .init(kind: .file, reason: .wrongType, count: 1),
@@ -132,7 +131,6 @@ struct DiagnosticsRemainingPagesTests {
         defer { window.isHidden = true }
         try await waitFor { self.spoken(in: page).contains("Refresh interval, 5 seconds") }
         #expect(spoken(in: page).contains("Time to appear, 18 ms"))
-        #expect(spoken(in: page).contains("Send history size, 136 KB"))
         #expect(spoken(in: page).contains("Photo too large, 2"))
         #expect(spoken(in: page).contains("Unsupported file type, 1"))
         #expect(spoken(in: page).contains("Video too large, 1"))
@@ -149,7 +147,6 @@ struct DiagnosticsRemainingPagesTests {
         defer { window.isHidden = true }
         try await waitFor { self.text(in: page).contains("No failures recorded") }
         #expect(spoken(in: page).contains("Time to appear, Not recorded"))
-        #expect(spoken(in: page).contains("Send history size, Not recorded"))
         #expect(spoken(in: page).contains("Refresh interval, Not recorded"))
         let explanation = try #require(views(in: page.view).compactMap { $0 as? UILabel }.first {
             $0.text?.hasPrefix("This measures how soon") == true
@@ -510,7 +507,7 @@ private struct Pages {
     }, openSettings: { Issue.record("Unexpected settings open") }),
          sceneNotifications: NotificationCenter = NotificationCenter(),
          messages: @escaping () async -> DiagnosticsMessageFacts = {
-             .init(timeToAppearMilliseconds: .notRecorded, sendHistoryBytes: .notRecorded, refreshInterval: .notRecorded,
+             .init(timeToAppearMilliseconds: .notRecorded, refreshInterval: .notRecorded,
                    attachmentRefusals: [])
          }, avatars: @escaping () async -> [Date] = { [] },
          log: DiagnosticsConnectionLogAccess = .init(build: { Issue.record("Unexpected report build"); return .failed },

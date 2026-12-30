@@ -5,13 +5,128 @@ use super::*;
 use crate::records::{
     Input, Records, Signing, signed_kit_free_records, signed_kit_free_signing,
     signed_kit_is_same_records, signed_kit_plugin_access, signed_kit_publish,
-    signed_kit_records_timing, signed_kit_sign_records,
+    signed_kit_records_timing, signed_kit_rule_access, signed_kit_sign_records,
 };
 
 const FONSO: &str = "agent_0000000000000001";
 const NOTES: &str = "@example/plugin-notes";
 const OLD: &str = "@example/plugin-old";
 const STUDIO: &str = "0000000000000000000000000000000a";
+
+fn rule_sample(name: &str) -> Value {
+    let folder = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../AlfonsoTests/Fixtures/rules-prepare-v1");
+    serde_json::from_slice(&fs::read(folder.join(name)).unwrap()).unwrap()
+}
+
+fn asked_rule() -> Value {
+    json!({
+        "fonso": "agent_cedar", "subject": "@example/plugin-mail", "tool": "save_note",
+        "place": {"this_computer": STUDIO, "own_names": [], "fonsos": {"known": []}},
+    })
+}
+
+fn c_rule_access(body: &Value, request: &Value) -> (*mut Records, Value) {
+    let body = body.to_string();
+    let request = request.to_string();
+    let (records, says) = reply(|reply| unsafe {
+        signed_kit_rule_access(
+            body.as_ptr(),
+            body.len(),
+            request.as_ptr(),
+            request.len(),
+            reply,
+        )
+    });
+    (records, says.unwrap())
+}
+
+#[test]
+fn recorded_tool_rule_signs_what_it_shows() {
+    let body = rule_sample("prepare-tool.json")["reply"]["result"].take();
+    let (records, says) = c_rule_access(&body, &asked_rule());
+    let grant = &says["shared"]["grant"];
+    assert!(
+        grant["lines"][0]["text"]
+            .as_str()
+            .unwrap()
+            .contains("save_note")
+    );
+    assert_eq!(
+        grant["permission"]["computers"].as_array().unwrap().len(),
+        2
+    );
+    let (signing, bytes) = c_sign(records, FILED);
+    unsafe { signed_kit_free_records(records) };
+    let published = c_publish(signing, &bytes.unwrap());
+    unsafe { signed_kit_free_signing(signing) };
+    assert_eq!(
+        published["ids"],
+        json!(["00000000000000000000000000000001"])
+    );
+    let params: Value = serde_json::from_str(published["params"].as_str().unwrap()).unwrap();
+    assert_eq!(params["subject_names"], body["subject_names"]);
+}
+
+#[test]
+fn a_rule_for_another_fonso_subject_tool_or_computer_cannot_be_signed() {
+    let body = &rule_sample("prepare-tool.json")["reply"]["result"];
+    for (field, other, part) in [
+        ("fonso", "agent_birch", "holder"),
+        ("subject", "@example/plugin-notes", "subject"),
+        ("tool", "read_note", "action"),
+        ("computer", "0000000000000000000000000000000c", "computers"),
+    ] {
+        let mut asked = asked_rule();
+        if field == "computer" {
+            asked["place"]["this_computer"] = json!(other);
+        } else {
+            asked[field] = json!(other);
+        }
+        let (records, says) = c_rule_access(body, &asked);
+        assert_eq!(
+            says,
+            json!({"only_no": {"why": {"contradiction": {"part": part}}}})
+        );
+        assert_eq!(
+            c_sign(records, FILED).1,
+            Err(json!({"not_offered": {"nothing_on": null}}))
+        );
+        unsafe { signed_kit_free_records(records) };
+    }
+}
+
+#[test]
+fn a_second_signed_row_cannot_be_hidden_behind_the_first() {
+    use phone_signed_fakes::computer::{canonical, sha256};
+
+    let mut body = rule_sample("prepare-tool.json")["reply"]["result"].take();
+    let served = &mut body["records"][0];
+    let decoded = |key| {
+        let bytes = URL_SAFE_NO_PAD
+            .decode(served[key].as_str().unwrap())
+            .unwrap();
+        serde_json::from_slice::<Value>(&bytes).unwrap()
+    };
+    let (mut record, mut payload) = (decoded("record_b64url"), decoded("payload_b64url"));
+    let mut second = payload["rows"][0].clone();
+    second["holder"]["agent_id"] = json!("agent_zinnia");
+    payload["rows"].as_array_mut().unwrap().push(second);
+    let payload = canonical(&payload);
+    record["payload_digest"] = json!(sha256(&payload));
+    served["record_b64url"] = json!(URL_SAFE_NO_PAD.encode(canonical(&record)));
+    served["payload_b64url"] = json!(URL_SAFE_NO_PAD.encode(payload));
+    let (records, says) = c_rule_access(&body, &asked_rule());
+    assert_eq!(
+        says,
+        json!({"only_no": {"why": {"contradiction": {"part": "rows"}}}})
+    );
+    assert_eq!(
+        c_sign(records, FILED).1,
+        Err(json!({"not_offered": {"nothing_on": null}}))
+    );
+    unsafe { signed_kit_free_records(records) };
+}
 
 fn recorded(name: &str) -> Value {
     let folder =

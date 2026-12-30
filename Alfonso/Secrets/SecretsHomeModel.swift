@@ -51,6 +51,7 @@ final class SecretsHomeModel {
         self.makeSession = nil
         self.fixedHome = home
         self.deadline = SecretHomeProbe.waitForDeadline
+        headStart = SecretHomeProbe.headStart
         self.session = session
         self.sessionComputerKey = home.computerKey
         phase = .found(home)
@@ -85,6 +86,7 @@ final class SecretsHomeModel {
     private let fixedHome: SecretHome.Home?
     @ObservationIgnored private var checkInFlight: Task<SecretHome.Home?, Never>?
     private let deadline: SecretHomeProbe.Deadline
+    private let headStart: Duration
     /// The computers whose answer the running check still waits for.
     private(set) var pendingKeys: Set<String> = []
 
@@ -93,12 +95,14 @@ final class SecretsHomeModel {
     init(
         computers: [SecretHomeComputer],
         deadline: @escaping SecretHomeProbe.Deadline = SecretHomeProbe.waitForDeadline,
+        headStart: Duration = SecretHomeProbe.headStart,
         makeSession: @escaping @MainActor (any ManagementClient) -> SecretVaultSession
     ) {
         self.computers = computers
         self.makeSession = makeSession
         self.fixedHome = nil
         self.deadline = deadline
+        self.headStart = headStart
     }
 
 
@@ -181,7 +185,7 @@ final class SecretsHomeModel {
             }
         }
         let (resolution, reading) = await SecretHomeProbe.resolve(
-            computers, remembered: previous, deadline: deadline
+            computers, remembered: previous, deadline: deadline, headStart: headStart
         ) { resolution, reading in
             await publish(resolution, reading)
         }

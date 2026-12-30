@@ -43,8 +43,10 @@ struct ChatSearchPolishTests {
     private final class Pages: HomePageProviding {
         let chat: AlfonChatViewController
         init(client: MagicContextFakeClient) {
-            chat = AlfonChatViewController(agentLabel: "OC2TEST", session: "search-polish", sender: ReadOnlyChatSender(),
-                                           client: client, harness: "pi", levelWiring: .fixture())
+            chat = AlfonChatViewController(agentLabel: "OC2TEST", session: "search-polish",
+                client: client, harness: "pi", levelWiring: .fixture(),
+                store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                outbox: .scratch())
         }
         func boardController(for agentID: String) -> UIViewController { UIViewController() }
         func chatController(for agentID: String) -> UIViewController { chat }

@@ -366,34 +366,16 @@
     ],
     "frame" : [
       [
-        16,
-        555.3333333333333
+        34,
+        523.3333333333333
       ],
       [
-        38,
+        334,
         14.333333333333371
       ]
     ],
-    "label" : "ASKS",
+    "label" : "If you cancel, this device can ask again only after 24 hours.",
     "readingOrder" : 20,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        60,
-        555.3333333333333
-      ],
-      [
-        7.666666666666671,
-        14.333333333333371
-      ]
-    ],
-    "label" : "1",
-    "readingOrder" : 21,
     "traits" : 64
   },
   {
@@ -406,12 +388,48 @@
         581.6666666666666
       ],
       [
+        38,
+        14.333333333333371
+      ]
+    ],
+    "label" : "ASKS",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        60,
+        581.6666666666666
+      ],
+      [
+        7.666666666666671,
+        14.333333333333371
+      ]
+    ],
+    "label" : "1",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        16,
+        608
+      ],
+      [
         111.33333333333333,
         19.33333333333337
       ]
     ],
     "label" : "Other requests",
-    "readingOrder" : 22,
+    "readingOrder" : 23,
     "traits" : 65600
   },
   {
@@ -421,7 +439,7 @@
     "frame" : [
       [
         16,
-        611
+        637.3333333333333
       ],
       [
         370,
@@ -429,7 +447,7 @@
       ]
     ],
     "label" : "Ship the release notes as drafted?, 30m",
-    "readingOrder" : 23,
+    "readingOrder" : 24,
     "traits" : 65
   }
 ]

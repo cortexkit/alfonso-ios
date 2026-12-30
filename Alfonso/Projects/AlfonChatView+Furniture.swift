@@ -9,6 +9,14 @@ import UniformTypeIdentifiers
 final class ChatStartNoticeView: UIScrollView {
     private let titleLabel = UILabel()
     private let reasonLabel = UILabel()
+    private let button = UIButton(configuration: .plain())
+    /// Without a button the reason is the last thing on the page.
+    private lazy var reasonIsLast = reasonLabel.bottomAnchor.constraint(lessThanOrEqualTo: contentLayoutGuide.bottomAnchor, constant: -16)
+    private lazy var buttonIsLast = [
+        button.topAnchor.constraint(equalTo: reasonLabel.bottomAnchor, constant: 4),
+        button.bottomAnchor.constraint(lessThanOrEqualTo: contentLayoutGuide.bottomAnchor, constant: -16),
+    ]
+    private var words: ChatStartWords?
 
     private init(traits: UITraitCollection) {
         super.init(frame: .zero)
@@ -23,6 +31,10 @@ final class ChatStartNoticeView: UIScrollView {
             addSubview(label)
         }
         reasonLabel.isAccessibilityElement = false
+        button.titleLabel?.adjustsFontForContentSizeCategory = true
+        button.isHidden = true
+        button.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(button)
         let area = contentLayoutGuide
         let height = area.heightAnchor.constraint(equalTo: frameLayoutGuide.heightAnchor)
         // Fit the viewport before centering, but let long text grow beyond it and scroll.
@@ -37,7 +49,10 @@ final class ChatStartNoticeView: UIScrollView {
             titleLabel.leadingAnchor.constraint(equalTo: area.leadingAnchor, constant: 16),
             titleLabel.trailingAnchor.constraint(equalTo: area.trailingAnchor, constant: -16),
             reasonLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 6),
-            reasonLabel.bottomAnchor.constraint(lessThanOrEqualTo: area.bottomAnchor, constant: -16),
+            reasonIsLast,
+            button.centerXAnchor.constraint(equalTo: area.centerXAnchor),
+            button.widthAnchor.constraint(lessThanOrEqualTo: area.widthAnchor, constant: -32),
+            button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             reasonLabel.centerXAnchor.constraint(equalTo: area.centerXAnchor),
             reasonLabel.widthAnchor.constraint(lessThanOrEqualToConstant: 320), reasonWidth,
         ])
@@ -46,7 +61,8 @@ final class ChatStartNoticeView: UIScrollView {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("not from a nib") }
 
-    static func show(_ status: AgentChatStartStatus, in host: UIView, reusing existing: ChatStartNoticeView?) -> ChatStartNoticeView {
+    static func show(_ words: ChatStartWords, in host: UIView, reusing existing: ChatStartNoticeView?,
+                     open: ((TroublePlace) -> Void)?) -> ChatStartNoticeView {
         let notice = existing ?? ChatStartNoticeView(traits: host.traitCollection)
         if existing == nil {
             let safe = host.safeAreaLayoutGuide
@@ -59,16 +75,26 @@ final class ChatStartNoticeView: UIScrollView {
                 notice.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
             ])
         }
-        let title = status.state == .failed ? String(localized: .Projects.chatStartFailed)
-            : status.waitsForAPermission ? String(localized: .Projects.chatStartPermission) : String(localized: .Projects.chatStarting)
-        if notice.titleLabel.text != title || notice.reasonLabel.text != status.text {
-            notice.titleLabel.text = title
-            notice.titleLabel.accessibilityLabel = "\(title). \(status.text)"
-            notice.reasonLabel.text = status.text
-            notice.setContentOffset(.zero, animated: false)
-        }
+        notice.show(words, open: open)
         notice.isHidden = false
         return notice
+    }
+
+    private func show(_ next: ChatStartWords, open: ((TroublePlace) -> Void)?) {
+        guard next != words else { return }
+        words = next
+        titleLabel.text = next.title
+        titleLabel.accessibilityLabel = next.title.hasSuffix(".") ? "\(next.title) \(next.text)" : "\(next.title). \(next.text)"
+        reasonLabel.text = next.text
+        let way = open == nil ? nil : next.way
+        button.isHidden = way == nil
+        button.configuration?.title = way?.title
+        button.configuration?.baseForegroundColor = PaperPalette.info
+        button.removeAction(identifiedBy: .init("way"), for: .touchUpInside)
+        if let way, let open { button.addAction(UIAction(identifier: .init("way")) { _ in open(way.place) }, for: .touchUpInside) }
+        NSLayoutConstraint.deactivate(way == nil ? buttonIsLast : [reasonIsLast])
+        NSLayoutConstraint.activate(way == nil ? [reasonIsLast] : buttonIsLast)
+        setContentOffset(.zero, animated: false)
     }
 }
 
@@ -199,11 +225,11 @@ final class TranscriptEmptyStateView: UIView {
 
     private static let failureSymbol = "wifi.exclamationmark"
 
-    func showChatStartStatus(_ status: AgentChatStartStatus) {
+    func showChatStart(_ words: ChatStartWords) {
         reasonView?.isHidden = true
         spinner.stopAnimating()
         content.isHidden = true
-        startNotice = ChatStartNoticeView.show(status, in: self, reusing: startNotice)
+        startNotice = ChatStartNoticeView.show(words, in: self, reusing: startNotice) { [weak self] in self?.openPlace?($0) }
     }
 }
 

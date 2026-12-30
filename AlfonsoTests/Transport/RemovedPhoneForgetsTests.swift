@@ -19,6 +19,7 @@ struct RemovedPhoneForgetsTests {
     private static let fates: [String: (place: KeyPath<AppPlaces, URL>, fate: Fate)] = [
         "own": (\.own, .stays),
         "unsentDrafts": (\.unsentDrafts, .goes),
+        "written": (\.written, .goes),
         "outbox": (\.outbox, .goes),
         "chatUploads": (\.chatUploads, .goes),
         "roomPostOutbox": (\.roomPostOutbox, .goes),
@@ -28,6 +29,7 @@ struct RemovedPhoneForgetsTests {
         "sentPhotos": (\.sentPhotos, .goes),
         "sessionRoutes": (\.sessionRoutes, .goes),
         "agentFleet": (\.agentFleet, .goes),
+        "joinedLists": (\.joinedLists, .goes),
         "formerFleet": (\.formerFleet, .goes),
         "modelPicker": (\.modelPicker, .goes),
         "askDrafts": (\.askDrafts, .goes),
@@ -39,6 +41,8 @@ struct RemovedPhoneForgetsTests {
         "localNetworkWarmed": (\.localNetworkWarmed, .stays),
         "voiceRecordings": (\.voiceRecordings, .goes),
         "vaultAnswers": (\.vaultAnswers, .goes),
+        "removedComputerKeyLists": (\.removedComputerKeyLists, .goes),
+        "recoveryKeys": (\.recoveryKeys, .goes),
         "roomActions": (\.roomActions, .goes),
         "reviewDrafts": (\.reviewDrafts, .goes),
         "reviewReads": (\.reviewReads, .goes),
@@ -117,21 +121,21 @@ struct RemovedPhoneForgetsTests {
         try await withRemovedPhone(latchedFirst: false) { stores in
             AppStoresSwapTests().pairComputer()
             let attention = AttentionModel(defaults: stores.settings)
-            let posts = RoomPostOutbox(directory: stores.places.roomPostOutbox) { _ in nil }
-            await stores.messageOutbox.start(persistence: stores.outboxPersistence, makeSender: { _, _ in nil })
             let choices = HeadModelChoicesStore(client: FixtureManagementClient(),
                                                 file: ModelPickerCache.file(computer: "computer", name: "choices"))
             stores.headModelChoices["computer"] = choices
 
-            try await use(stores, attention, posts, choices, "zzold")
+            try await use(stores, attention, choices, "zzold")
             #expect(try text(in: stores).contains("zzold-"), "the stores wrote nothing to forget")
             stores.accountDeletionGate.reportRemoved(.removedHere)
             try await stores.forgetAccount(alsoPins: true)
             #expect(try !text(in: stores).contains("zzold-"))
 
             #expect(stores.compositions.composition(for: "zzold-session", on: "computer").draft.isEmpty)
-            #expect(stores.askDrafts.all.isEmpty && stores.unknownRoomShares.all.isEmpty && posts.all.isEmpty)
-            #expect(stores.messageOutbox.unsent.isEmpty)
+            #expect(stores.askDrafts.all.isEmpty)
+            let reopened = AppStores(relaunching: stores)
+            await reopened.outbox.start()
+            #expect(reopened.outbox.messages().isEmpty)
             #expect(await stores.sentMessages.messages(forSession: "zzold-session").isEmpty)
             #expect(await stores.pushWakes.all().isEmpty)
             #expect(await stores.avatarFailures.all().isEmpty)
@@ -141,27 +145,29 @@ struct RemovedPhoneForgetsTests {
 
             stores.accountDeletionGate.finishSigningOut()
             AppStoresSwapTests().pairComputer()
-            try await use(stores, attention, posts, choices, "zznew")
+            try await use(stores, attention, choices, "zznew")
             let written = try text(in: stores)
             #expect(written.contains("zznew-"))
             #expect(!written.contains("zzold-"), "\(written.ranges(of: "zzold-").count) places hold something of the old account")
         }
     }
 
-    private func use(_ stores: AppStores, _ attention: AttentionModel, _ posts: RoomPostOutbox,
+    private func use(_ stores: AppStores, _ attention: AttentionModel,
                      _ choices: HeadModelChoicesStore, _ mark: String) async throws {
         stores.compositions.setDraft("\(mark)-draft", for: "\(mark)-session", on: "computer")
         await stores.unsentDrafts.settledForTesting()
         stores.askDrafts.save(PreservedDraft(question: "\(mark)-question", answer: "\(mark)-answer"),
                               for: .init(computerID: "computer", requestID: "\(mark)-ask"))
-        try stores.unknownRoomShares.add(.init(
-            shareId: "\(mark)-share", roomId: "\(mark)-room", computer: "computer", text: "\(mark)-text", sendId: "\(mark)-share",
-            sharedAt: Date(), problem: .shareMayHaveArrived(since: Date())))
-        _ = try posts.enqueue(.init(destination: .init(computer: "computer", roomId: "\(mark)-room"), sendId: UUID().uuidString,
-                                    text: "\(mark)-post", urgent: false))
-        #expect(await stores.messageOutbox.adoptUnknownShare(
-            record: SentMessage(id: "\(mark)-message", text: "\(mark)-words"), session: "\(mark)-session", computer: "computer",
-            store: stores.sentMessages))
+        await stores.outbox.start()
+        let written = Int64(Date().timeIntervalSince1970 * 1000)
+        let postID = OutboxDriver.newID()
+        let post = await stores.outbox.send(.init(id: postID, to: .room(
+            room: .init(computer: "computer", room: "\(mark)-room"), urgent: false, answers: nil),
+            text: "\(mark)-post", files: [], written: written), from: .init())
+        let letter = SendingRig.letter("\(mark)-words", written: written)
+        let message = await stores.outbox.send(letter, from: .init())
+        try #require(post == .done(id: postID) && message == .done(id: letter.id))
+        await stores.sentMessages.keep(SentMessage(id: "\(mark)-sent", text: "\(mark)-sent"), forSession: "\(mark)-session")
         await stores.pushWakes.record(.noMatch, askID: "\(mark)-ask")
         await stores.avatarFailures.record("\(mark)-detail")
         let drafts = try #require(stores.reviews.drafts)
@@ -197,7 +203,7 @@ struct RemovedPhoneForgetsTests {
     /// Collected from the source, so that a setting added later has to be put on
     /// one of the two lists.
     private static let settingsThatGo: Set<String> = [
-        "alfonso.account.email", "alfonso.pairing.spent-codes", "attention.mutedComputers", "avatar.pageGreetings",
+        "alfonso.account.email", "alfonso.pairing.spent-codes", "asks.documentsOpenedAtMs", "attention.mutedComputers", "avatar.pageGreetings",
         "chat.thinking.receipt-latencies.v1", "chatLevels.agentDetails", "details.tabByAgent", "fed.app.session.id",
         "fed.computer.ended-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
         "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fleet.failedTurnsSeen", "fonso.move.unanswered-starts",
@@ -251,7 +257,8 @@ struct RemovedPhoneForgetsTests {
 
             let left = Set(stores.settings.dictionaryRepresentation().keys)
             #expect(left == [
-                "agentDetails.tab", "chat.sendEffect.isOn", "avatar.robotsOnAgentPages", "tapKeyDeletionOwed", AccountKeyProof.savedListKey,
+                "agentDetails.tab", "chat.sendEffect.isOn", "avatar.robotsOnAgentPages", "chatLevels.workNotesInPlace",
+                "tapKeyDeletionOwed", AccountKeyProof.savedListKey,
                 "account-deletion.terminal", "account-deletion.deleted-ids", "account-deletion.last-latched-at",
                 "account-removal.reason", "account-removal.losses",
             ])

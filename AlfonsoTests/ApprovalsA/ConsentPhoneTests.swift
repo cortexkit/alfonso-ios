@@ -487,7 +487,7 @@ struct FlowDecisionPhoneVectorTests {
             phone.advance(1_000)
             try phone.tap(option.id)
             let answers: [ApprovalPageTestsHelpers.Rules.Call] = phone.asked.compactMap {
-                if case let .answer(_, call, _, _, _) = $0 { return call }
+                if case let .answer(_, call, _, _, _, _) = $0 { return call }
                 return nil
             }
             try #require(answers.count == 1)
@@ -1287,7 +1287,7 @@ struct DangerOptionGroupTests {
         let phone = try ApprovalPageTestsHelpers.Phone(record)
         phone.respondsToReadActions = false
         try phone.press(danger.id)
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("The double tap didn't send"); return }
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else { Issue.record("The double tap didn't send"); return }
         let now = phone.now
         let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
         phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))
@@ -2006,7 +2006,7 @@ struct SpendingTrackerConsentTests {
         guard case let .check(second, _)? = phone.asked.last else { Issue.record("No new owner check"); return }
         #expect(first != second)
         phone.tell(.checked(number: second, end: .verified, at: phone.now.steady))
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("The check did not send the approval"); return }
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else { Issue.record("The check did not send the approval"); return }
         let now = phone.now
         let adapter = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
         phone.tell(.answered(number: number, end: await adapter.answer(call, mayLeave: { true })))

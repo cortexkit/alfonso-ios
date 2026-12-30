@@ -172,7 +172,7 @@ struct SealedTextTests {
         try phone.tap(grant.id)
         #expect(!phone.asked.contains { if case .seal = $0 { true } else { false } })
         let answers = phone.asked.compactMap { action -> ApprovalPageTestsHelpers.Rules.Call? in
-            if case let .answer(_, call, _, _, _) = action { return call }
+            if case let .answer(_, call, _, _, _, _) = action { return call }
             return nil
         }
         try #require(answers.count == 1)
@@ -190,7 +190,7 @@ struct SealedTextTests {
         #expect(phone.asked.allSatisfy { if case .answer = $0 { false } else { true } })
         if let decline {
             try phone.tap(decline)
-            guard case let .answer(_, call, _, _, _)? = phone.asked.last else { Issue.record("No plain decline"); return }
+            guard case let .answer(_, call, _, _, _, _)? = phone.asked.last else { Issue.record("No plain decline"); return }
             let sent = try #require(JSONSerialization.jsonObject(with: Data(call.params.utf8)) as? [String: Any])
             #expect(sent["choiceId"] as? String == decline && sent["inputs"] == nil)
         } else {
@@ -311,7 +311,7 @@ struct SealedTextTests {
                 phone.tell(.fieldChanged(version: input.version, bytes: UInt(entry.text.utf8.count)))
                 try phone.tap(choice)
             }
-            guard case let .answer(number, call, _, _, _)? = phone.asked.last else { Issue.record("No answer was sent"); continue }
+            guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else { Issue.record("No answer was sent"); continue }
             let now = phone.now
             let calls = ApprovalCalls(client: { _ in client }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
             phone.tell(.answered(number: number, end: await calls.answer(call, mayLeave: { true })))
@@ -382,7 +382,7 @@ struct SealedTextTests {
         box.entry = entry
         let (version, key, info, maxBytes) = try phone.requestSeal(bytes: entry.text.utf8.count)
         phone.tell(.sealed(version: version, sealed: box.seal(to: key, info: info, maxBytes: maxBytes)))
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else {
             Issue.record("No action sent the sealed answer")
             throw CocoaError(.coderInvalidValue)
         }

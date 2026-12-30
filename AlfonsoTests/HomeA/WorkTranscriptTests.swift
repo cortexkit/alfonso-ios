@@ -269,10 +269,10 @@ struct WorkTranscriptScreenTests {
     private func makeScreen(readOnly: Bool) throws -> Screen {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let controller = AlfonChatViewController(
-            agentLabel: "Build it", session: "alfonso:bg_\(UUID().uuidString)", sender: ReadOnlyChatSender(),
+            agentLabel: "Build it", session: "alfonso:bg_\(UUID().uuidString)",
             client: Self.work, harness: "broca", levelWiring: .fixture(),
             store: SentMessageStore(directory: directory.appendingPathComponent("sent")),
-            copies: ChatListCopies(directory: directory.appendingPathComponent("cache")),
+            outbox: .scratch(), copies: ChatListCopies(directory: directory.appendingPathComponent("cache")),
             readOnly: readOnly)
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,

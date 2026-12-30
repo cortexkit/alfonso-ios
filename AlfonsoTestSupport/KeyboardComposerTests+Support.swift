@@ -20,20 +20,14 @@ struct ComposerScreenFixture {
         func isOperationAvailable(_ method: String) async -> Bool { true }
     }
 
-    private actor SilentSender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(
-            _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-        ) async throws -> EnqueueMessageOutcome { .delivered }
-    }
-
     init() throws {
         controller = AlfonChatViewController(
             agentLabel: "Test agent", session: "ses_accessory_\(UUID().uuidString)",
-            sender: SilentSender(), client: NeverRepliesClient(),
+            client: NeverRepliesClient(),
             harness: ConversationHarness.chat, levelWiring: .fixture(),
             store: SentMessageStore(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)),
+            outbox: .scratch(),
             copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)))
         let scene = try #require(

@@ -286,6 +286,18 @@ enum AgentHistoryPresentation {
         return reason
     }
 
+    /// Why it hasn't started yet, and when a start is tried again.
+    static func waitReason(_ entry: AgentWorkEntry, on computer: String?, now: Date, languages: [String] = Bundle.main.preferredLocalizations) -> String? {
+        guard let wait = entry.wait else { return nil }
+        let text = CauseText(now: now)
+        let reason = Trouble(wait.causes, module: "prefrontal", on: computer, languages: languages)?.first.says
+        let next = wait.nextTryAtMs.flatMap { at in
+            WorkerRunState.milliseconds(sinceEpoch: now).flatMap { CauseWords.nextTry(at: at, now: $0, languages: languages) }
+        }
+        let said = [reason, next].compactMap { $0.map(text.string) }
+        return said.isEmpty ? nil : said.joined(separator: " ")
+    }
+
     /// Why it failed, for its card. Words that the app doesn't know leave the computer's own sentence.
     static func failure(of entry: AgentWorkEntry, on computer: String?) -> TroubleNote? {
         guard tone(of: entry) == .failed || entry.status.hasPrefix("interrupt"), entry.failure != nil || entry.causes != nil else { return nil }
@@ -298,6 +310,11 @@ enum AgentHistoryPresentation {
     /// Paused, not Running.
     static func status(of entry: AgentWorkEntry) -> String {
         isRunning(entry) && activity(of: entry) == .paused ? String(localized: .Home.detailsPaused) : status(entry.status)
+    }
+
+    /// How many pieces of each kind run or wait to start. Nil when the computer sends no running counts.
+    static func current(_ running: [String: Int]?, waiting: [AgentWorkEntry]) -> [String: Int]? {
+        running?.merging(waiting.map { ($0.kind, 1) }, uniquingKeysWith: +)
     }
 
     static func pausedCount(counts: [String: Int]?, loaded: [AgentWorkEntry], kind: String) -> Int {
@@ -529,8 +546,8 @@ enum AgentHistoryPresentation {
     /// twice. Without it (a prefrontal older than the list), the loaded rows that
     /// are running go on top, as they always did.
     static func workSections(loaded: [AgentWorkEntry], running: [AgentWorkEntry]?,
-                             paused: [AgentWorkEntry]? = nil,
-                             kind: String) -> (running: [AgentWorkEntry], paused: [AgentWorkEntry], finished: [AgentWorkEntry]) {
+                             paused: [AgentWorkEntry]? = nil, waiting: [AgentWorkEntry] = [],
+                             kind: String) -> (running: [AgentWorkEntry], waiting: [AgentWorkEntry], paused: [AgentWorkEntry], finished: [AgentWorkEntry]) {
         let held = loaded.filter { kind == AgentHistoryPreferences.allKinds || $0.kind == kind }
         let stopped = (paused ?? held.filter { $0.status == "paused" })
             .filter { kind == AgentHistoryPreferences.allKinds || $0.kind == kind }
@@ -539,8 +556,10 @@ enum AgentHistoryPresentation {
             (kind == AgentHistoryPreferences.allKinds || $0.kind == kind)
                 && $0.status != "paused" && !pausedKeys.contains($0.key)
         }
-        let onTop = Set((top + stopped).map(\.key))
-        return (top, stopped, held.filter { !onTop.contains($0.key) })
+        let taken = Set((top + stopped).map(\.key))
+        let notStarted = waiting.filter { (kind == AgentHistoryPreferences.allKinds || $0.kind == kind) && !taken.contains($0.key) }
+        let onTop = taken.union(notStarted.map(\.key))
+        return (top, notStarted, stopped, held.filter { !onTop.contains($0.key) })
     }
 
     /// The number on a work chip: how much of its kind is running now, from
@@ -551,9 +570,9 @@ enum AgentHistoryPresentation {
         return "\(running)"
     }
 
-    static func counts(running: Int, open: Int) -> [AgentHistoryTab: String] {
+    static func counts(current: Int, open: Int) -> [AgentHistoryTab: String] {
         var counts: [AgentHistoryTab: String] = [:]
-        if running > 0 { counts[.work] = "\(running)" }
+        if current > 0 { counts[.work] = "\(current)" }
         if open > 0 { counts[.asks] = "\(open)" }
         return counts
     }

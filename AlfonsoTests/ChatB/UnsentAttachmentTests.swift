@@ -3,6 +3,7 @@ import os
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoBase
 @testable import AlfonsoTestSupport
 
 /// The photos and files of an unsent message on disk. A new store over the
@@ -14,7 +15,6 @@ struct UnsentAttachmentTests {
     private let key = UnsentDraftStore.Key(computer: "mac", place: .chat, id: "chat")
 
     private var draftsFolder: URL { root.appending(path: "Drafts", directoryHint: .isDirectory) }
-    private var outboxFolder: URL { root.appending(path: "Outbox", directoryHint: .isDirectory) }
 
     private func store(beforeDiskChange: @escaping @Sendable () throws -> Void = {}) -> UnsentDraftStore {
         UnsentDraftStore(directory: draftsFolder, beforeDiskChange: beforeDiskChange)
@@ -38,7 +38,7 @@ struct UnsentAttachmentTests {
         let source = root.appending(path: "Sources", directoryHint: .isDirectory)
         try FileManager.default.createDirectory(at: source, withIntermediateDirectories: true)
         try Data(bytes.utf8).write(to: source.appending(path: name))
-        return try OutboxPersistence(directory: outboxFolder).copyDraft(from: source.appending(path: name))
+        return try StagedFiles(directory: draftsFolder).copy(from: source.appending(path: name))
     }
 
     /// What the app finds when it's started anew. A store looks after files that no draft names when it starts, and in the app there's only one,
@@ -77,29 +77,21 @@ struct UnsentAttachmentTests {
     /// The files saved with the drafts. The running app's staged files, which
     /// lie in `.drafts`, aren't counted.
     private func draftFiles() -> [URL] {
-        regularFiles(in: draftsFolder).filter { $0.deletingLastPathComponent().pathExtension == "files" }
+        regularFiles(in: WrittenStore(directory: draftsFolder).fileDirectory)
     }
 
-    private func records() -> [URL] {
-        regularFiles(in: draftsFolder).filter { $0.pathExtension == "json" }
+    private func database() throws -> SQLiteFile {
+        try SQLiteFile(WrittenStore(directory: draftsFolder).database, flags: SQLiteFile.readOnly)
     }
 
-    /// The names in every draft's folder, and the names its record gives.
+    /// Compare the managed files to the names in their committed rows.
     private func namesOnDiskAndInRecords() throws -> (disk: Set<String>, records: Set<String>) {
-        var named: Set<String> = []
-        for record in records() {
-            let object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: record)) as? [String: Any])
-            let folder = record.deletingPathExtension().lastPathComponent
-            for saved in object["attachments"] as? [[String: Any]] ?? [] {
-                let id = try #require(saved["id"] as? String)
-                named.insert("\(folder)/\(id).bin")
-                if saved["hasThumbnail"] as? Bool == true { named.insert("\(folder)/\(id).thumb") }
-            }
+        let groups = try database().rows("SELECT stored_as, about FROM file") { row in
+            let name = try #require(row.text(0))
+            let info = try JSONDecoder().decode(WrittenStore.AttachmentAbout.self, from: #require(row.blob(1)))
+            return info.hasThumbnail ? [name, name + ".thumb"] : [name]
         }
-        let disk = draftFiles().map {
-            "\($0.deletingLastPathComponent().deletingPathExtension().lastPathComponent)/\($0.lastPathComponent)"
-        }
-        return (Set(disk), named)
+        return (Set(draftFiles().map(\.lastPathComponent)), Set(groups.flatMap { $0 }))
     }
 
     // MARK: Coming back
@@ -166,7 +158,7 @@ struct UnsentAttachmentTests {
         #expect(draftFiles().count == 3, "two files and one thumbnail")
         first.setDraft("Look", attachments: [kept], for: key)
         await first.settledForTesting()
-        #expect(draftFiles().map(\.lastPathComponent) == [kept.id.uuidString + ".bin"])
+        #expect(try draftFiles().map { try String(contentsOf: $0, encoding: .utf8) } == ["document bytes"])
 
         // The same for one that an earlier run had saved.
         let second = store()
@@ -198,11 +190,16 @@ struct UnsentAttachmentTests {
 
     @Test func aMessageOnItsWayKeepsItsFilesUntilTheOutboxHasThem() async throws {
         defer { removeFiles() }
-        let drafts = store()
+        let fail = LockedValue(false)
+        let storage = WrittenStore(directory: draftsFolder) { step in
+            if case .beforeCommit = step, fail.withLock({ $0 }) { throw CocoaError(.fileWriteOutOfSpace) }
+        }
+        let drafts = UnsentDraftStore(storage: storage)
+        let id = OutboxDriver.newID()
         let ready = try document()
         var preparing = StagedComposerAttachment(provisionalFilename: "image.png")
         drafts.setDraft("Look at this", attachments: [ready], for: key)
-        drafts.holdSending("Look at this", id: "message", attachments: [preparing, ready], for: key)
+        drafts.holdSending("Look at this", id: id, attachments: [preparing, ready], for: key)
         drafts.setDraft("", attachments: [], for: key)
         await drafts.settledForTesting()
         #expect(drafts.attachments(for: key).isEmpty, "the running app shows the file twice")
@@ -214,26 +211,29 @@ struct UnsentAttachmentTests {
         await drafts.settledForTesting()
         #expect(await bytes(reopened().attachments(for: key)) == ["photo bytes", "document bytes"])
 
-        let persistence = OutboxPersistence(directory: outboxFolder)
-        let outbox = MessageOutbox(persistence: persistence)
-        defer { outbox.stop() }
-        let unreachable = UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
-        let written = outbox.enqueue(
-            record: SentMessage(text: "Look at this"), session: "chat", computer: "mac",
-            attachments: [preparing, ready].compactMap(\.preparedAttachment),
-            sender: ScriptedSender([.failure(unreachable)]),
-            store: SentMessageStore(directory: root.appending(path: "Sent")))
-        try #require(await written.value)
-        drafts.finishSending("message")
+        let computers = SendingComputers(hasEnded: { _ in false })
+        computers.follow([PretendSendingComputer("mac")])
+        let outbox = OutboxDriver(store: storage, drafts: drafts, computers: computers)
+        defer { Task { await outbox.stop() } }
+        let files = await MessageAttachment.toStore([preparing, ready].compactMap(\.preparedAttachment))
+        let letter = SendingRig.Rules.Letter(id: id, to: .chat(chat: .init(computer: "mac", harness: ConversationHarness.chat, session: "chat"), mode: .steer),
+                                             text: "Look at this", files: files.map(\.rules), written: TurnedClock.begin)
+        let origin = OutboxDriver.Origin(files: files.map(\.new))
+        fail.withLock { $0 = true }
+        #expect(await outbox.send(letter, from: origin) == .notStored)
+        #expect(outbox.message(id) == nil)
+        #expect(await bytes(reopened().attachments(for: key)) == ["photo bytes", "document bytes"])
+        fail.withLock { $0 = false }
+        try #require(await outbox.send(letter, from: origin) == .done(id: id))
         // A photo that gets ready this late belongs to no held message.
         drafts.updateSending([photo("late", id: preparing.id), ready])
         await drafts.settledForTesting()
 
         #expect(await reopened().text(for: key).isEmpty)
         #expect(await reopened().attachments(for: key).isEmpty)
-        #expect(draftFiles().isEmpty && records().isEmpty)
-        let held = try #require(await persistence.loadAll().first?.attachments)
-        #expect(held.map { String(decoding: $0.data, as: UTF8.self) } == ["photo bytes", "document bytes"])
+        #expect(try database().rows("SELECT 1 FROM draft") { _ in true }.isEmpty)
+        guard case let .value(held) = await storage.attachments(ofMessage: id) else { Issue.record("Couldn't read the message files"); return }
+        #expect(bytes(held.found) == ["photo bytes", "document bytes"] && !held.areIncomplete)
     }
 
     // MARK: Lost files
@@ -247,9 +247,9 @@ struct UnsentAttachmentTests {
 
     private func openChat(_ compositions: ChatCompositionCache, route: SessionRoute? = .occipital) -> AlfonChatViewController {
         let chat = AlfonChatViewController(
-            agentLabel: "Ada", session: "chat", sender: ScriptedSender([]), client: SilentClient(),
+            agentLabel: "Ada", session: "chat", client: SilentClient(),
             harness: ConversationHarness.chat, levelWiring: .fixture(),
-            store: SentMessageStore(directory: root.appending(path: "Sent")), outbox: MessageOutbox(),
+            store: SentMessageStore(directory: root.appending(path: "Sent")), outbox: .scratch(),
             compositions: compositions, sessionRoute: route)
         chat.loadViewIfNeeded()
         return chat
@@ -262,7 +262,10 @@ struct UnsentAttachmentTests {
         let lost = try document(), kept = photo()
         first.setDraft("Look", attachments: [lost, kept], for: key)
         await first.settledForTesting()
-        let file = try #require(draftFiles().first { $0.lastPathComponent == lost.id.uuidString + ".bin" })
+        let storedAs = try #require(database().rows("SELECT stored_as FROM file WHERE name = ?", [.text(lost.filename)]) {
+            $0.text(0)
+        }.first ?? nil)
+        let file = WrittenStore(directory: draftsFolder).url(for: storedAs)
         try FileManager.default.removeItem(at: file)
         if isShorter { try Data("docu".utf8).write(to: file) }
 
@@ -356,6 +359,11 @@ struct UnsentAttachmentTests {
             }
             await ended.settledForTesting()
 
+            // A half-finished write leaves young, unclaimed names alone.
+            // On the next launch old names go, but all referenced bytes stay.
+            for file in draftFiles() {
+                try FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceNow: -90_000)], ofItemAtPath: file.path)
+            }
             let after = store()
             let place = Comment(rawValue: "\(work), ended after \(step) changes")
             let texts = [key, moved].map { after.text(for: $0) }
@@ -367,16 +375,13 @@ struct UnsentAttachmentTests {
             let allowed: [Draft] = switch work {
             case .save: [nothing, Draft(text: "After", files: earlier.files)]
             case .add: [earlier, Draft(text: "After", files: earlier.files + ["added"])]
-            // While its bytes change, the photo isn't kept, as while it prepares.
-            case .edit: [earlier, Draft(text: "After", files: ["document bytes"]),
-                         Draft(text: "After", files: ["edited", "document bytes"])]
+            case .edit: [earlier, Draft(text: "After", files: ["edited", "document bytes"])]
             case .remove: [earlier, Draft(text: "After", files: ["document bytes"])]
             case .move: [earlier]
             case .delete: [earlier, nothing]
             }
             if work == .move {
-                #expect(drafts.contains(earlier), place)
-                #expect(drafts.allSatisfy { $0 == earlier || $0 == nothing }, place)
+                #expect(drafts == [earlier, nothing] || drafts == [nothing, earlier], place)
             } else {
                 #expect(allowed.contains(drafts[0]), "\(work), ended after \(step) changes, left \(drafts[0])")
             }
@@ -395,9 +400,12 @@ struct UnsentAttachmentTests {
 
     @Test func filesFollowTheFonsoAndLeaveWithTheirComputer() async throws {
         defer { removeFiles() }
-        let first = store()
-        first.setDraft("Look", attachments: [photo(), try document()], for: key)
-        await first.settledForTesting()
+        do {
+            // The run before this one. It has the staged file open for as long as it goes on.
+            let first = store()
+            first.setDraft("Look", attachments: [photo(), try document()], for: key)
+            await first.settledForTesting()
+        }
 
         // A new chat on the same computer, then the same chat on another one.
         // Neither is opened, so no thumbnail was read before the move.
@@ -420,7 +428,9 @@ struct UnsentAttachmentTests {
         await cache.forget(computer: "vm")
         #expect(cache.composition(for: "new", on: "vm").attachments.isEmpty)
         // The background read of a thumbnail deletes its staged file a moment later.
-        #expect(await WatchTestSupport.eventually { regularFiles(in: draftsFolder).isEmpty })
+        #expect(await WatchTestSupport.eventually { regularFiles(in: DraftFileSweep.folder(in: draftsFolder)).isEmpty },
+                "\(regularFiles(in: DraftFileSweep.folder(in: draftsFolder)))")
+        #expect(draftFiles() == [])
     }
 
     /// The app can end in the middle of a removal, and an account can be deleted.
@@ -443,23 +453,19 @@ struct UnsentAttachmentTests {
 
     @Test func theLaunchSweepTakesOnlyWhatAnEarlierRunLeft() async throws {
         defer { removeFiles() }
-        let folders = [outboxFolder, draftsFolder].map { DraftFileSweep.folder(in: $0) }
-        let abandoned = folders.map { $0.appending(path: "abandoned.mov") }
-        for (folder, file) in zip(folders, abandoned) {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            try Data("left behind".utf8).write(to: file)
-        }
+        let folder = DraftFileSweep.folder(in: draftsFolder)
+        let abandoned = folder.appending(path: "abandoned.mov")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try Data("left behind".utf8).write(to: abandoned)
 
         // Staged before anything else asked for the sweep.
         let staged = try document()
         let url = try #require(staged.preparedAttachment?.file?.url)
         #expect(url.deletingLastPathComponent().lastPathComponent == ".drafts")
-        #expect(await WatchTestSupport.eventually { !FileManager.default.fileExists(atPath: abandoned[0].path) })
-        #expect(DraftFileSweep.emptyOnce(in: outboxFolder) == nil, "a second sweep would take this run's files")
-        #expect(FileManager.default.fileExists(atPath: url.path))
-
         await store().settledForTesting()
-        #expect(!FileManager.default.fileExists(atPath: abandoned[1].path))
+        #expect(await WatchTestSupport.eventually { !FileManager.default.fileExists(atPath: abandoned.path) })
+        #expect(DraftFileSweep.emptyOnce(in: draftsFolder) == nil, "a second sweep would take this run's files")
+        #expect(FileManager.default.fileExists(atPath: url.path))
         #expect(bytes([staged]) == ["document bytes"])
     }
 
@@ -467,18 +473,16 @@ struct UnsentAttachmentTests {
 
     @Test func aRecordWithWordsOnlyIsReadAndStillWritten() async throws {
         defer { removeFiles() }
-        let first = store()
-        first.setText("New words", for: key)
-        await first.settledForTesting()
-        let record = try #require(records().first)
-        let written = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: record)) as? [String: Any])
-        #expect(Set(written.keys) == ["key", "text"])
-
+        let legacy = root.appending(path: "Legacy")
         let words = #"{"key":{"computer":"mac","place":"chat","id":"chat"},"text":"Old words"}"#
-        try Data(words.utf8).write(to: record)
-        let drafts = store()
+        _ = try WrittenStoreTests.placeLegacyDraft(in: legacy, place: key, words: Data(words.utf8))
+        let drafts = UnsentDraftStore(directory: draftsFolder, legacy: legacy)
         #expect(drafts.text(for: key) == "Old words")
         #expect(drafts.attachments(for: key).isEmpty)
         #expect(!drafts.hasLostAttachments(for: key))
+        drafts.setText("New words", for: key)
+        await drafts.settledForTesting()
+        #expect(try database().rows("SELECT words FROM draft") { $0.text(0) } == ["New words"])
+        #expect(try database().rows("SELECT 1 FROM file") { _ in true }.isEmpty)
     }
 }

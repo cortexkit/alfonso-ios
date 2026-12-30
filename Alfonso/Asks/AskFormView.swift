@@ -139,10 +139,10 @@ extension AskDetailView {
         case (.multi, .choices?), (.multi, .choicesWithOwn?):
             rows.append(choices(question, value: value, ask: ask, key: key, mounted: mounted, multiple: true, set: set, edit: edit))
         case let (.text, .text(text)?):
-            rows.append(formText(text, key: key, mounted: mounted, limit: AskForm.textLimit, lines: 1...4,
+            rows.append(formText(text, question: question, key: key, mounted: mounted, limit: AskForm.textLimit, lines: 1...4,
                                  recommended: { Self.recommended($0, question: question) }) { edit(.text($0)) })
         case let (.longText, .text(text)?):
-            rows.append(formText(text, key: key, mounted: mounted, limit: AskForm.longTextLimit, lines: 4...12,
+            rows.append(formText(text, question: question, key: key, mounted: mounted, limit: AskForm.longTextLimit, lines: 4...12,
                                  recommended: { Self.recommended($0, question: question) }) { edit(.text($0)) })
         case let (.number, .number(text)?):
             rows.append(number(question, text: text, key: key, mounted: mounted,
@@ -219,19 +219,20 @@ extension AskDetailView {
             }
         })
         if let own {
-            views.append(formText(own, key: key + "-own", mounted: mounted, limit: AskForm.textLimit, lines: 1...4,
+            views.append(formText(own, question: question, key: key + "-own", mounted: mounted, limit: AskForm.textLimit, lines: 1...4,
                                   enabled: enabled) { edit(multiple ? .choicesWithOwn(chosen, $0) : .own($0)) })
         }
         mounted.choices.setRows(UI.rows(views, gap: 8))
         return mounted.choices
     }
 
-    private func formText(_ text: String, key: String, mounted: AskFormRows.Question, limit: Int,
+    private func formText(_ text: String, question: AskFormQuestion, key: String, mounted: AskFormRows.Question, limit: Int,
                           lines: ClosedRange<Int>, recommended: @escaping (String) -> Bool = { _ in false },
                           enabled: Bool = true, change: @escaping (String) -> Void) -> UIView {
         let box = editor(key: key, placeholder: String(localized: .Asks.askTypeAnswer), text: text, lines: lines,
                          identifier: "ask-form-answer")
         let voice = voiceInput(for: box, key: key, ask: current, enabled: enabled)
+        voice.visibleWords = { question.visibleWords }
         let textRows = mounted.text.flatMap { $0.box === box ? $0 : nil } ?? {
             let row = VoiceInputEditorRow(editor: box, voice: voice) { [weak box] width in
                 box?.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height ?? 0

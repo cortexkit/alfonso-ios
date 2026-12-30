@@ -113,6 +113,9 @@ struct ChatListSample: @unchecked Sendable {
         entry("unreadable", "m\(message)", message: message, speaks: true, ["unreadable": true])
     }
 
+    /// What the entry of a chat says on a computer that can send a refused message again as a whole.
+    static var sendsAgain: [String: Any] { ["sender": ["retryUnsent": true], "model": ["provider": "sample", "model": "green"]] }
+
     /// The chat's own state.
     static func chat(isWorking: Bool, _ facts: [String: Any] = [:]) -> Self {
         Self(["id": "chat", "kind": "chat", "place": "~~", "simple": true, "content": [
@@ -514,7 +517,7 @@ struct ChatListHost: ManagementClient {
 
     var computerID: String? { other.computerID }
 
-    private static func isOfTheChat(_ method: String) -> Bool {
+    static func isOfTheChat(_ method: String) -> Bool {
         [FedOperation.sessionChatWatch.rawValue, FedOperation.sessionChatRead.rawValue].contains(method)
     }
 
@@ -531,13 +534,6 @@ struct ChatListHost: ManagementClient {
     func isOperationAvailable(_ method: String) async -> Bool {
         if Self.isOfTheChat(method) { return true }
         return await other.isOperationAvailable(method)
-    }
-
-    func uploadPayloadLimit() async throws -> Int { try await other.uploadPayloadLimit() }
-
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?,
-                    dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
-        try await other.uploadCall(method: method, params: params, payload: payload, dispatchAllowed: dispatchAllowed)
     }
 
     func callTracked(method: String, params: [String: any Sendable]) async throws -> ManagementTrackedReply {

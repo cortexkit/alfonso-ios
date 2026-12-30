@@ -2,25 +2,6 @@ import Foundation
 
 /// The words still used by the approval lists and dedicated card pages.
 enum ElicitationCardPresentation {
-    /// Only a subject stamped as a worker for a named agent provides this byline.
-    static func workerLine(_ subject: ElicitationRecord.Subject) -> String? {
-        guard subject.viaWorker, subject.agentID?.isEmpty == false else { return nil }
-        guard let title = subject.workerTitle, !title.isEmpty, SecretLocalUse.isSingleLineText(title) else {
-            return String(localized: .Elicitations.workerAsked)
-        }
-        return String(localized: .Elicitations.approvalWorkerTitle(title: title))
-    }
-
-    /// An older computer can restrict an answer to its own console. The phone
-    /// cannot satisfy that condition or promise where the card will work.
-    /// The prompt may name the computer asking, not the one that would act.
-    /// Name the latter separately unless the module byline already names it.
-    static func targetComputer(_ record: ElicitationRecord, names: [String], includesModuleByline: Bool) -> String? {
-        guard !record.changesEveryComputer else { return nil }
-        if includesModuleByline, names.count > 1, AskAsker.moduleTitle(for: record, computerNames: names) != nil { return nil }
-        return RecordOpenProblem.name(record.computer, in: names)
-    }
-
     /// How the request ended, or nil while it is still open and untouched.
     static func outcomeLine(_ record: ElicitationRecord, local: ElicitationLocalState) -> String? {
         typealias K = ElicitationWireKeys

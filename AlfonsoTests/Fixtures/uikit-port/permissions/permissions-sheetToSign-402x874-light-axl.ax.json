@@ -1,0 +1,129 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        219.46600331674964
+      ],
+      [
+        241.00995024875624,
+        101.46102819237146
+      ]
+    ],
+    "label" : "Confirm this permission?",
+    "readingOrder" : 0,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        330.52902155887233
+      ],
+      [
+        153.31177446102816,
+        41.288557213930346
+      ]
+    ],
+    "label" : "For: Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        44.48756218905473,
+        400.62354892205644
+      ],
+      [
+        306.9436152570481,
+        123.8656716417911
+      ]
+    ],
+    "label" : "Cedar may send email with Gmail to anna@example.com.",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        44.48756218905473,
+        529.2902155887231
+      ],
+      [
+        303.1028192371476,
+        76.49585406301821
+      ]
+    ],
+    "label" : "On Studio and Laptop · 20000000",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        638.4328358208954
+      ],
+      [
+        343.7512437810945,
+        105.546875
+      ]
+    ],
+    "label" : "Confirm with your screen lock",
+    "readingOrder" : 4,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        753.5817008706467
+      ],
+      [
+        343.7512437810945,
+        64.33333333333337
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        164.51243781094527,
+        187.77943615257053
+      ],
+      [
+        72.97512437810943,
+        24.004975124378092
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 6,
+    "traits" : 1,
+    "value" : "Expanded"
+  }
+]

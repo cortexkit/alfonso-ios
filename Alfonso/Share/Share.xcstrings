@@ -133,24 +133,6 @@
         }
       }
     },
-    "share_file_not_read": {
-      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. The share: what the person picked in the other app; it has to be shared once more from there.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A shared file couldn't be read. Open the share again to send it."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaşılan bir dosya okunamadı. Göndermek için dosyayı yeniden paylaşın."
-          }
-        }
-      }
-    },
     "share_line_sent": {
       "comment": "Line under a recipient's name on the page “Send to”, after something was shared from another app. Alfonso is this app's name.",
       "extractionState": "manual",
@@ -201,24 +183,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gönderilemedi."
-          }
-        }
-      }
-    },
-    "share_photo_not_read": {
-      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. The share: what the person picked in the other app; it has to be shared once more from there.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A shared photo couldn't be read. Open the share again to send it."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paylaşılan bir fotoğraf okunamadı. Göndermek için fotoğrafı yeniden paylaşın."
           }
         }
       }
@@ -313,24 +277,6 @@
         }
       }
     },
-    "share_room_not_posted": {
-      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. A room is a group conversation. The reason follows as a sentence of its own.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A share couldn't be posted in the room."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir paylaşım odaya gönderilemedi."
-          }
-        }
-      }
-    },
     "share_room_unpaired": {
       "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. It was meant for a room, a group conversation, on a computer that this phone may no longer reach.",
       "extractionState": "manual",
@@ -399,24 +345,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fotoğraf ve dosyaları Fonsolara gönderebilirsiniz. Odalara yalnızca metin gönderebilirsiniz."
-          }
-        }
-      }
-    },
-    "share_unpaired": {
-      "comment": "Short notice at the edge of the screen in the app, about something that was sent from another app through iOS's share sheet. It was meant for a Fonso on a computer that this phone may no longer reach.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A share couldn't be sent: its computer is no longer paired."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gönderilemedi. Alıcının bulunduğu bilgisayar artık bu telefonla eşleştirilmiş değil."
           }
         }
       }

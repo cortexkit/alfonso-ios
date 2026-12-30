@@ -351,7 +351,32 @@ import XCTest
         #expect(model.remembered == nil)
     }
 
-@Test func anAnsweringRememberedHomeIsNotCalledUnreachableWhenNoHomeIsFound() async {
+    /// Two computers whose vaults have the same permissions. Studio's list is on the page, and on a refresh Laptop answers sooner: the
+    /// page stays with Studio, and with what it says about a change. Only a Studio that stays silent loses its place.
+    @Test(arguments: [true, false]) func aRefreshStaysWithTheComputerWhoseListIsShown(answersInTime: Bool) async throws {
+        let rig = OneComputerRig(headStart: answersInTime ? .seconds(60) : .milliseconds(50))
+        await rig.open()
+        let session = rig.page.session
+        try #require(rig.page.computerLabel == "Studio" && session != nil)
+        let gate = SecretTestGate()
+        await rig.studio.holdHome(on: gate)
+        let asked = await rig.laptop.asked(.secretHome)
+        let refresh = Task { await rig.page.reload() }
+        await gate.waitUntilEntered()
+        try await readTestProgress { await rig.laptop.asked(.secretHome) > asked }
+        if answersInTime {
+            await gate.release()
+            await refresh.value
+            #expect(rig.page.computerLabel == "Studio" && rig.page.session === session)
+        } else {
+            try await readTestProgress { rig.page.computerLabel == "Laptop" }
+            await gate.release()
+            await refresh.value
+            #expect(rig.page.computerLabel == "Laptop", "the page moved back during the same check")
+        }
+    }
+
+    @Test func anAnsweringRememberedHomeIsNotCalledUnreachableWhenNoHomeIsFound() async {
         let pair = SecretHomePair()
         await pair.homeClaimsHome()
         let model = pair.homeModel()

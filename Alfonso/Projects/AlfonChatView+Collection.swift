@@ -1,5 +1,6 @@
 import Observation
 import PhotosUI
+import SignedKit
 import SubcChatAskSupport
 import UIKit
 import UniformTypeIdentifiers
@@ -27,14 +28,10 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
     var onSelectImage: ((TranscriptImageSelection) -> Void)?
     /// Asks the owner to explain why a message hasn't got through, from the
     /// mark tapped beside it.
-    var onSelectSendProblem: ((SentMessage, UIView) -> Void)?
-    /// Asks the owner to drop one of this device's own records. Held as a
-    /// callback because the records live with the screen, not with the list.
-    var onRemoveMessage: ((SentMessage) -> Void)?
-    /// What the menu calls removing a message, or nil for one that stays.
-    var removalTitle: (SentMessage) -> String? = { _ in nil }
-    /// What can be done with a message that waits while the Fonso works.
-    var waitingActions: (SentMessage) -> WaitingMessageActions? = { _ in nil }
+    var onSelectTrouble: ((SentMessage, UIView) -> Void)?
+    /// What the menu of a message of the person's offers beside its words.
+    var menuCommands: (SentMessage) -> [MessageTrouble.Button] = { _ in [] }
+    var onMenuCommand: ((SendingRules.Command, SentMessage) -> Void)?
     var onQuoteMessage: ((String) -> Void)?
     var copyDestination = TextCopyDestination()
     var onRequestThumbnail: ((TranscriptAttachmentThumbnailReference) -> Void)?
@@ -259,10 +256,9 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         func updated(_ record: SentMessage) -> SentMessage {
             let progress = uploadProgressForRecord(record.id)
             var record = record
-            if record.outboxStanding == nil, !progress.isEmpty {
-                record.outboxStanding = .init(problem: nil, provablyUnsent: false)
+            if record.standing != nil || !progress.isEmpty {
+                record.standing = .init(trouble: record.standing?.trouble, progress: progress)
             }
-            record.outboxStanding?.uploadProgress = progress
             return record
         }
         switch entry {
@@ -398,6 +394,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
     private var summarizerLine: SummarizerProgress?
     private var summarizerLayout: SummarizerProgressView.Layout?
     var onChatApproval: ((ChatApproval) -> Void)?
+    var onOpenPlace: ((TroublePlace) -> Void)?
     private var approvalLayout: ChatApprovalSectionView.Layout?
     private var footerHeight: CGFloat {
         (approvalLayout?.height ?? 0) + (summarizerLayout?.height ?? 0)
@@ -449,7 +446,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
                 for: indexPath)
             guard let footer = footer as? TranscriptEndFooter else { return nil }
             footer.renderSummarizer(self.summarizerLayout)
-            footer.renderApprovals(self.approvalLayout, open: self.onChatApproval)
+            footer.renderApprovals(self.approvalLayout, open: self.onChatApproval, openPlace: self.onOpenPlace)
             return footer
         }
         self.dataSource = dataSource
@@ -505,8 +502,8 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
             onSelectImage: { [weak self] source, _ in
                 self?.selectImage(source)
             },
-            onSelectSendProblem: { [weak self] record, mark in
-                self?.onSelectSendProblem?(record, mark)
+            onSelectTrouble: { [weak self] record, mark in
+                self?.onSelectTrouble?(record, mark)
             },
             onSelectSystemPrompt: { [weak self] message in
                 self?.onSelectSystemPrompt?(message)
@@ -1987,19 +1984,8 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         heightCache.cachedHeight(for: entry.id, width: width) != nil
     }
 
-    /// Long-press on a message that didn't get through offers to remove it.
-    ///
-    /// Removing one that the computer refused removes it on every device. One
-    /// that only this device has goes from here. Never one that is a part of the chat: it
-    /// would go from this screen and stay everywhere else, which is a lie
-    /// about what was said.
-    ///
-    /// It exists because a local record can outlive its usefulness in ways the app
-    /// cannot always detect. It is written before the network is touched and taken
-    /// back when a send is refused, but a send that neither confirms nor refuses —
-    /// the app killed mid-flight, or a failure path that never reached its own
-    /// cleanup — leaves one with no landed turn to retire it. Nothing distinguishes
-    /// that from a record still waiting, so the reader is the one who can say.
+    /// Holding a message of the person's that isn't a part of the chat yet
+    /// offers to change it or to delete it, on every device.
     func collectionView(
         _ collectionView: UICollectionView,
         contextMenuConfigurationForItemsAt indexPaths: [IndexPath],
@@ -2030,13 +2016,10 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         func delete(_ title: String, _ action: @escaping () -> Void) -> UIAction {
             UIAction(title: title, image: UIImage(systemName: "trash"), attributes: .destructive) { _ in action() }
         }
-        if let waiting = waitingActions(record) {
-            if let edit = waiting.edit {
-                changes.append(UIAction(title: String(localized: .Projects.chatEdit), image: UIImage(systemName: "pencil")) { _ in edit() })
-            }
-            changes.append(delete(String(localized: .Projects.chatDelete), waiting.delete))
-        } else if let title = removalTitle(record) {
-            changes.append(delete(title) { [weak self] in self?.onRemoveMessage?(record) })
+        for command in menuCommands(record) {
+            let act = { [weak self] () -> Void in self?.onMenuCommand?(command.command, record) }
+            changes.append(command.command == .delete ? delete(command.title, act)
+                : UIAction(title: command.title, image: UIImage(systemName: "pencil")) { _ in act() })
         }
         guard !words.isEmpty || !changes.isEmpty else { return nil }
         return UIMenu(children: [UIMenu(options: .displayInline, children: words), UIMenu(options: .displayInline, children: changes)])
@@ -2109,7 +2092,7 @@ final class TranscriptCollectionController: NSObject, UICollectionViewDelegateFl
         for case let footer as TranscriptEndFooter
             in collectionView.visibleSupplementaryViews(ofKind: Self.footerViewKind) {
             footer.renderSummarizer(summarizerLayout)
-            footer.renderApprovals(approvalLayout, open: onChatApproval)
+            footer.renderApprovals(approvalLayout, open: onChatApproval, openPlace: onOpenPlace)
             footer.layoutIfNeeded()
         }
     }

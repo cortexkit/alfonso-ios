@@ -259,14 +259,14 @@ struct FleetTwoCallSurfaceTests {
         #expect(rows.map(\.state) == [.running, .notRunning, .unknown])
         let asks = try await client.pendingAsks().asks
         let assembled = HomeFleetAssembler.assemble(rows: rows, pendingAsks: asks,
-            activeID: "running", filter: FleetFilter(), face: { _ in nil })
+            order: nil, filter: FleetFilter(), face: { _ in nil })
         #expect(Set(assembled.dockItems.map(\.agentID)) == ["running", "stopped", "unknown"])
-        let running = try #require(assembled.inputs.first { $0.agentID == "running" })
-        #expect(running.isBlocked)
-        #expect(running.pendingAskCount == asks.filter { $0.askerSessionID == "sess_a1" }.count)
+        #expect(rows.first { $0.agentId == "running" }?.board?.statusState == "blocked")
+        let running = try #require(assembled.dockItems.first { $0.agentID == "running" })
+        #expect(running.waitingCount == asks.filter { $0.askerSessionID == "sess_a1" }.count)
         for id in ["stopped", "unknown"] {
             #expect(assembled.filterRows.first { $0.agentID == id }?.harness == nil)
-            #expect(assembled.inputs.first { $0.agentID == id }?.pendingAskCount == 0)
+            #expect(assembled.dockItems.first { $0.agentID == id }?.waitingCount == 0)
         }
     }
 

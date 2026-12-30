@@ -46,10 +46,14 @@ struct SandboxEscapeCardRenderTests {
         #expect(UIKitComparison.accessibility(in: window).contains { $0.label == "Runs outside the sandbox, with full access to your logins and files." })
     }
 
-    /// Code Tools couldn't read the whole command. The computer's sentence about it stands between the command and its folder.
-    @Test func aPartlyReadCommandSaysSoRightUnderIt() async throws {
-        let sample = TestFolders.fixtures
-            .appendingPathComponent("sandbox-escape-v1/partly-read.json")
+    /// What the computer has to say about a command stands between the command and its folder: that Code Tools couldn't read all of it, or
+    /// that only one program in it runs outside.
+    @Test(arguments: [
+        ("sandbox-escape-v1/partly-read", "End", "AFT couldn't read every part of this command, so it may use files that aren't shown here."),
+        ("sandbox-escape-v1/command-note", "s3", "Only this program runs outside the sandbox. The rest of the command stays inside."),
+    ])
+    func aSentenceAboutTheCommandStandsRightUnderIt(_ file: String, inTheLastLine: String, sentence: String) async throws {
+        let sample = TestFolders.fixtures.appendingPathComponent("\(file).json")
         let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: sample)) as? [String: [String: Any]])
         let client = ScriptedConsentClient()
         await client.setGet(try F.decode(#require(cases["phone-get"])))
@@ -58,8 +62,8 @@ struct SandboxEscapeCardRenderTests {
         let (window, _, restore) = try await present(record: record)
         defer { restore() }
         let labels = UIKitComparison.accessibility(in: window).compactMap(\.label)
-        let note = try #require(labels.firstIndex(of: "AFT couldn't read every part of this command, so it may use files that aren't shown here."))
-        let command = try #require(labels.firstIndex { $0.hasPrefix("2: ") })
+        let note = try #require(labels.firstIndex(of: sentence))
+        let command = try #require(labels.lastIndex { $0.contains(inTheLastLine) })
         let folder = try #require(labels.firstIndex { $0.hasPrefix(SandboxEscapeCard.folderLabel) })
         #expect(command < note && note < folder)
     }

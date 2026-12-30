@@ -113,9 +113,10 @@ struct ChatScreenBarTests {
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
             "no window scene to host the screen in")
-        let screen = ConversationScreenController(label: "Worker", session: "bar-test-\(UUID().uuidString)",
-            sender: ReadOnlyChatSender(), client: ProjectsFixtureClient(), harness: "broca", readOnly: true,
-            levelWiring: .fixture())
+        let screen = makeIsolatedConversationScreen {
+            ConversationScreenController(label: "Worker", session: "bar-test-\(UUID().uuidString)",
+                client: ProjectsFixtureClient(), harness: "broca", readOnly: true, levelWiring: .fixture())
+        }
         let host = UINavigationController(rootViewController: UIViewController())
         host.navigationBar.prefersLargeTitles = true
         let window = UIWindow(windowScene: scene)

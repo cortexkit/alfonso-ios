@@ -59,11 +59,11 @@
     ],
     "frame" : [
       [
-        166.5,
-        129
+        36,
+        150.5
       ],
       [
-        79,
+        76.5,
         14.5
       ]
     ],
@@ -78,7 +78,7 @@
     "frame" : [
       [
         36,
-        150.5
+        169
       ],
       [
         68.5,
@@ -96,7 +96,7 @@
     "frame" : [
       [
         714,
-        131.5
+        140.75
       ],
       [
         70,
@@ -114,7 +114,7 @@
     "frame" : [
       [
         36,
-        207
+        225.5
       ],
       [
         183.5,
@@ -132,14 +132,14 @@
     "frame" : [
       [
         36,
-        231.5
+        250
       ],
       [
-        164,
+        68.5,
         14.5
       ]
     ],
-    "label" : "work-laptop · Ends tomorrow",
+    "label" : "work-laptop",
     "readingOrder" : 7,
     "traits" : 64
   },
@@ -149,8 +149,26 @@
     ],
     "frame" : [
       [
+        36,
+        268.5
+      ],
+      [
+        149,
+        14.5
+      ]
+    ],
+    "label" : "Until December 4 at 10:49",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         714,
-        212.5
+        240.25
       ],
       [
         70,
@@ -158,7 +176,7 @@
       ]
     ],
     "label" : "Revoke",
-    "readingOrder" : 8,
+    "readingOrder" : 9,
     "traits" : 1
   },
   {
@@ -168,7 +186,7 @@
     "frame" : [
       [
         36,
-        288
+        325
       ],
       [
         170.5,
@@ -176,24 +194,6 @@
       ]
     ],
     "label" : "Read calendar events",
-    "readingOrder" : 9,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36,
-        312.5
-      ],
-      [
-        61,
-        14.5
-      ]
-    ],
-    "label" : "home-mac",
     "readingOrder" : 10,
     "traits" : 64
   },
@@ -203,8 +203,26 @@
     ],
     "frame" : [
       [
+        36,
+        349.5
+      ],
+      [
+        61,
+        14.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
         714,
-        293.5
+        330.5
       ],
       [
         70,
@@ -212,7 +230,7 @@
       ]
     ],
     "label" : "Revoke",
-    "readingOrder" : 11,
+    "readingOrder" : 12,
     "traits" : 1
   },
   {
@@ -222,32 +240,14 @@
     "frame" : [
       [
         36,
-        369
+        406
       ],
       [
-        125,
+        78,
         20.5
       ]
     ],
-    "label" : "Read reminders",
-    "readingOrder" : 12,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36,
-        393.5
-      ],
-      [
-        61,
-        14.5
-      ]
-    ],
-    "label" : "home-mac",
+    "label" : "Read files",
     "readingOrder" : 13,
     "traits" : 64
   },
@@ -257,17 +257,17 @@
     ],
     "frame" : [
       [
-        714,
-        374.5
+        36,
+        430.5
       ],
       [
-        70,
-        28
+        133.5,
+        14.5
       ]
     ],
-    "label" : "Revoke",
+    "label" : "One of Cedar’s workers",
     "readingOrder" : 14,
-    "traits" : 1
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -276,14 +276,14 @@
     "frame" : [
       [
         36,
-        450
+        449
       ],
       [
-        162,
-        20.5
+        61,
+        14.5
       ]
     ],
-    "label" : "Run the backup flow",
+    "label" : "home-mac",
     "readingOrder" : 15,
     "traits" : 64
   },
@@ -293,17 +293,17 @@
     ],
     "frame" : [
       [
-        36,
-        474.5
+        714,
+        420.75
       ],
       [
-        64.5,
-        14.5
+        70,
+        28
       ]
     ],
-    "label" : "mac-studio",
+    "label" : "Revoke",
     "readingOrder" : 16,
-    "traits" : 64
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -312,14 +312,14 @@
     "frame" : [
       [
         36,
-        493
+        505.5
       ],
       [
-        140,
-        14.5
+        89,
+        20.5
       ]
     ],
-    "label" : "Not checked since 10:42",
+    "label" : "Read notes",
     "readingOrder" : 17,
     "traits" : 64
   },
@@ -329,16 +329,214 @@
     ],
     "frame" : [
       [
-        20,
-        543.5
+        36,
+        530
       ],
       [
-        780,
-        44.5
+        133.5,
+        14.5
       ]
     ],
-    "label" : "Workers' access · 2",
+    "label" : "One of Cedar’s workers",
     "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        548.5
+      ],
+      [
+        61,
+        14.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714,
+        520.25
+      ],
+      [
+        70,
+        28
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 20,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        605
+      ],
+      [
+        125,
+        20.5
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        629.5
+      ],
+      [
+        61,
+        14.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714,
+        610.5
+      ],
+      [
+        70,
+        28
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        686
+      ],
+      [
+        162,
+        20.5
+      ]
+    ],
+    "label" : "Run the backup flow",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        710.5
+      ],
+      [
+        64.5,
+        14.5
+      ]
+    ],
+    "label" : "mac-studio",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        729
+      ],
+      [
+        212,
+        14.5
+      ]
+    ],
+    "label" : "mac-studio: Not checked since 10:49",
+    "readingOrder" : 26,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        714,
+        700.75
+      ],
+      [
+        70,
+        28
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 27,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        791.5
+      ],
+      [
+        153,
+        14.5
+      ]
+    ],
+    "label" : "mac-studio isn’t answering",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        808
+      ],
+      [
+        175,
+        14.5
+      ]
+    ],
+    "label" : "Its permissions are from 10:49.",
+    "readingOrder" : 29,
+    "traits" : 64
   }
 ]

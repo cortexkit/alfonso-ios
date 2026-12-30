@@ -33,7 +33,7 @@ import Testing
         let lines = sums.split(separator: "\n").map { $0.split(separator: " ", omittingEmptySubsequences: true) }
         // The sums cover samples.json only; the README is pinned by its digest.
         #expect(lines.count == 1)
-        #expect(Self.digest(base.appendingPathComponent("SHA256SUMS")) == "b84703f20d571496912fa650d6a6fb0697929a8a87cd7d94868fe3082a83ec60")
+        #expect(Self.digest(base.appendingPathComponent("SHA256SUMS")) == "a46c119181f5569f69d00c814a83b8b9752d90ca99752af7f363745c4ab4d9d3")
         #expect(Self.digest(base.appendingPathComponent("README.md")) == "97dce0091e437bea12968bcb1caf82d547648a9d584b32284fdf43d0e6666820")
         for line in lines {
             try #require(line.count == 2)

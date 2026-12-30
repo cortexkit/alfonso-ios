@@ -942,7 +942,7 @@ extension ApprovalMachine.State {
 private extension ApprovalMachine.Settled {
     var symbol: String {
         switch how {
-        case .allowed, .accessAdded: "checkmark.circle"
+        case .allowed, .accessAdded, .approvalRecorded: "checkmark.circle"
         case .declined, .withdrawn: "xmark.circle"
         case .expired: "clock"
         case .unclear: "questionmark.circle"

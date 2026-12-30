@@ -1,0 +1,2279 @@
+{
+  "turns": [
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [
+        {
+          "id": 1,
+          "computer": "studio",
+          "operation": "permissions.list_all",
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"]}"
+        }
+      ],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [
+        "studio"
+      ],
+      "unexpected": []
+    },
+    {
+      "asks": [
+        {
+          "id": 2,
+          "computer": "studio",
+          "operation": "permissions.list_all",
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"865a2c989d4a4fbf53828bb6388e40fb6ea16069664d944af46dcb1186d8bc4a\"}"
+        }
+      ],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [
+        {
+          "id": 4,
+          "computer": "studio",
+          "operation": "permissions.revoke",
+          "params": "{\"module\":\"cerebellum\",\"id\":\"grt_03\"}"
+        }
+      ],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [
+        {
+          "id": 5,
+          "computer": "studio",
+          "operation": "permissions.list_all",
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"]}"
+        }
+      ],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [
+        "studio"
+      ],
+      "unexpected": []
+    },
+    {
+      "asks": [
+        {
+          "id": 2,
+          "computer": "studio",
+          "operation": "permissions.list_all",
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
+        }
+      ],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": {
+        "id": 3,
+        "computer": "studio",
+        "params": "{\"action\":\"lift\",\"clientFeatures\":[\"permissions-sign\"],\"targets\":[{\"module\":\"plexus\",\"id\":\"no-1\",\"record_digest\":\"ed61e0f6ed1a6fee5cb7d7e0a78cdb2b6346da1ac0c52dc16e6537229b62b0ae\"}]}"
+      },
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": {
+        "id": 5,
+        "bytes": "eyJraW5kIjoiZmxlZXQtc2lnbmF0dXJlL3YxIiwicmVjb3JkX2RpZ2VzdCI6ImNjYWI0YTUyOGRkMzY1YTI2NWFlZGQ1MzAzMTM5NjhhM2I0MDc5NTRmZjIyYTg1MzQxMDlkYmYyNzkyNjU1NjciLCJzaWduZXIiOnsiZmluZ2VycHJpbnQiOiJjOGYxOTNlNjc4ZTc2MmY5YzRiMjhmYzllMTFhNmU0M2Q1Y2Q3OTJkMmUxZTM3NmU1NmI4MGE3NmYyMjc0NGFjIiwia2V5IjoiZGV2aWNlIn19"
+      },
+      "signing": 5,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": 5,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": {
+        "computer": "studio",
+        "ids": [
+          "f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1f1"
+        ],
+        "params": "{\"containers_b64url\":[\"eyJyZWNvcmQiOnsiY29tcHV0ZXJzIjoiZmxlZXQiLCJmbGVldF9pZCI6IjEyMTIxMjEyMTIxMjEyMTIxMjEyMTIxMjEyMTIxMjEyIiwiaWQiOiJmMWYxZjFmMWYxZjFmMWYxZjFmMWYxZjFmMWYxZjFmMSIsImlzc3VlZF9hdF9tcyI6MTIwMDAsImlzc3VlciI6InBsZXh1cyIsImtpbmQiOiJmbGVldC1kZW55LWxpZnQvdjEiLCJsaWZ0cyI6W3siZGVueV9kaWdlc3QiOiJlZDYxZTBmNmVkMWE2ZmVlNWNiN2Q3ZTBhNzhjZGIyYjYzNDZkYTFhYzBjNTJkYzE2ZTY1MzcyMjliNjJiMGFlIiwiZGVueV9pZCI6IjAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxMDEwMTAxIn0seyJkZW55X2RpZ2VzdCI6IjFlM2M3MmZjMmZhOTQzNTgyMGQ5NmZhMTdiZDI4YTMzMjg5NWE2NjRhMmFkYzQ0MzZjOTFmMmI3YTY5YmJmZTQiLCJkZW55X2lkIjoiMDIwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIwMjAyMDIifV19LCJzaWduZXIiOnsia2V5IjoiZGV2aWNlIiwiZmluZ2VycHJpbnQiOiJjOGYxOTNlNjc4ZTc2MmY5YzRiMjhmYzllMTFhNmU0M2Q1Y2Q3OTJkMmUxZTM3NmU1NmI4MGE3NmYyMjc0NGFjIn0sInNpZ25hdHVyZSI6Ik1FUUNJRUF2dmpxNnJTNk4yc0Y2RnRPQVFiOXZVZERydVlXRndZVVNsX3FMZHl5M0FpQmhhTEdDbC14bnJEUDFsV19EUy1wbW5iNS1XQ29kajlrS2ZjSGpGbTVacWcifQ\"],\"subject_names\":{\"connection:gmail-1\":\"Gmail\"}}",
+        "about": "{\"change\":\"AllowAgain\",\"ids\":[\"01010101010101010101010101010101\",\"02020202020202020202020202020202\"]}",
+        "deliver_until_ms": 604812000
+      },
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    },
+    {
+      "asks": [
+        {
+          "id": 6,
+          "computer": "studio",
+          "operation": "permissions.list_all",
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
+        }
+      ],
+      "calls": [],
+      "prepare": null,
+      "sign": null,
+      "signing": null,
+      "publish": null,
+      "seen": null,
+      "keep": [],
+      "unexpected": []
+    }
+  ],
+  "pages": [
+    {
+      "title": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Permissions"
+            }
+          }
+        ]
+      },
+      "intro": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "What your Fonsos may do without asking you."
+            }
+          }
+        ]
+      },
+      "search": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Search permissions"
+            }
+          }
+        ]
+      },
+      "fonsos": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Fonsos"
+            }
+          }
+        ]
+      },
+      "other": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Other"
+            }
+          }
+        ]
+      },
+      "empty": null,
+      "notes": [],
+      "restored": [],
+      "holders": [
+        {
+          "key": {
+            "fonso": {
+              "id": "agent-alf"
+            }
+          },
+          "fonso": "agent-alf",
+          "count": 5,
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Alf",
+                  "of": "fonso",
+                  "id": "agent-alf"
+                }
+              }
+            ]
+          },
+          "count_words": {
+            "language": "en",
+            "pieces": [
+              {
+                "count": {
+                  "count": 5
+                }
+              },
+              {
+                "words": {
+                  "text": " permissions"
+                }
+              }
+            ]
+          },
+          "note": null,
+          "identity": null
+        }
+      ],
+      "checked": {
+        "words": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Checked just now"
+              }
+            }
+          ]
+        },
+        "changes_at": 1120000
+      },
+      "said": []
+    }
+  ],
+  "holders": [
+    {
+      "holder": {
+        "key": {
+          "fonso": {
+            "id": "agent-alf"
+          }
+        },
+        "fonso": "agent-alf",
+        "count": 5,
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Alf",
+                "of": "fonso",
+                "id": "agent-alf"
+              }
+            }
+          ]
+        },
+        "count_words": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 5
+              }
+            },
+            {
+              "words": {
+                "text": " permissions"
+              }
+            }
+          ]
+        },
+        "note": null,
+        "identity": null
+      },
+      "rows": [
+        {
+          "key": "one\nstudio\ncerebellum\ngrt_04",
+          "module": "cerebellum",
+          "refusal": false,
+          "title": {
+            "as_written": "All sites"
+          },
+          "lines": [
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Broad access"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "every site in the agent browser"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "ends",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Until "
+                          }
+                        },
+                        {
+                          "time": {
+                            "at": 2800000,
+                            "form": "moment"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": 2800000,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "one\nstudio\ncerebellum\ngrt_02",
+          "module": "cerebellum",
+          "refusal": false,
+          "title": {
+            "as_written": "Whole computer"
+          },
+          "lines": [
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Broad access"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "the whole computer, including your mouse and keyboard"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "one\nstudio\ncerebellum\ngrt_03",
+          "module": "cerebellum",
+          "refusal": false,
+          "title": {
+            "as_written": "github.com"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "the site github.com in the agent browser"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "one\nstudio\ncerebellum\ngrt_05",
+          "module": "cerebellum",
+          "refusal": false,
+          "title": {
+            "as_written": "Preview"
+          },
+          "lines": [
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "One of "
+                          }
+                        },
+                        {
+                          "name": {
+                            "text": "Alf",
+                            "of": "fonso",
+                            "id": null
+                          }
+                        },
+                        {
+                          "words": {
+                            "text": "’s workers"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "the app Preview"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "ends",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Until "
+                          }
+                        },
+                        {
+                          "time": {
+                            "at": 2800000,
+                            "form": "moment"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": 2800000,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "one\nstudio\ncerebellum\ngrt_01",
+          "module": "cerebellum",
+          "refusal": false,
+          "title": {
+            "as_written": "TextEdit"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "the app TextEdit"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "ends",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Until "
+                          }
+                        },
+                        {
+                          "time": {
+                            "at": 2800000,
+                            "form": "moment"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": 2800000,
+          "service": null,
+          "parent": null,
+          "below": null
+        }
+      ],
+      "notes": [],
+      "said": [],
+      "checked": {
+        "words": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Checked just now"
+              }
+            }
+          ]
+        },
+        "changes_at": 1120000
+      },
+      "changes_at": 2800000,
+      "confirm_all": [],
+      "empty": null
+    },
+    {
+      "holder": {
+        "key": "any_fonso",
+        "fonso": null,
+        "count": 3,
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Any Fonso"
+              }
+            }
+          ]
+        },
+        "count_words": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 3
+              }
+            },
+            {
+              "words": {
+                "text": " permissions"
+              }
+            }
+          ]
+        },
+        "note": null,
+        "identity": null
+      },
+      "rows": [
+        {
+          "key": "no\n01010101010101010101010101010101\nevery_agent|connection:connection:gmail-1|email:exact:press@example.com",
+          "module": "plexus",
+          "refusal": true,
+          "title": {
+            "as_written": "Send email"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "No Fonso may send email with Gmail to press@example.com."
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Not allowed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "On all computers"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "allow_again",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Allow again…"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "no\n02020202020202020202020202020202\nevery_agent|connection:connection:gmail-1|email:exact:news@example.com",
+          "module": "plexus",
+          "refusal": true,
+          "title": {
+            "as_written": "Send email"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "No Fonso may send email with Gmail to news@example.com."
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Not allowed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "On all computers"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "allow_again",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Allow again…"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": null
+        },
+        {
+          "key": "no\n02020202020202020202020202020202\nevery_agent|connection:connection:gmail-1|email:exact:sales@example.com",
+          "module": "plexus",
+          "refusal": true,
+          "title": {
+            "as_written": "Send email"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "No Fonso may send email with Gmail to sales@example.com."
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "status",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Not allowed"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "On all computers"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "allow_again",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Allow again…"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": null
+        }
+      ],
+      "notes": [
+        {
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "laptop",
+                  "of": "computer",
+                  "id": "laptop"
+                }
+              },
+              {
+                "words": {
+                  "text": " hasn’t answered yet"
+                }
+              }
+            ]
+          },
+          "text": null,
+          "reasons": []
+        }
+      ],
+      "said": [],
+      "checked": {
+        "words": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Checked just now"
+              }
+            }
+          ]
+        },
+        "changes_at": 1120000
+      },
+      "changes_at": null,
+      "confirm_all": [],
+      "empty": null
+    },
+    {
+      "holder": {
+        "key": {
+          "fonso": {
+            "id": "agent-juniper"
+          }
+        },
+        "fonso": "agent-juniper",
+        "count": 4,
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "a Fonso"
+              }
+            }
+          ]
+        },
+        "count_words": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 4
+              }
+            },
+            {
+              "words": {
+                "text": " permissions"
+              }
+            }
+          ]
+        },
+        "note": null,
+        "identity": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "agent-juniper",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        }
+      },
+      "rows": [
+        {
+          "key": "one\nstudio\nridge-vault\nbot-wren",
+          "module": "ridge-vault",
+          "refusal": false,
+          "title": {
+            "as_written": "Wren bot"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "Use the Wren bot"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": null,
+          "below": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "These permissions end with the one above."
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": "one\nstudio\nridge-vault\nrepo-alder",
+          "module": "ridge-vault",
+          "refusal": false,
+          "title": {
+            "as_written": "Wren bot"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "Read Alder"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": "one\nstudio\nridge-vault\nbot-wren",
+          "below": null
+        },
+        {
+          "key": "one\nstudio\nridge-vault\nrepo-birch",
+          "module": "ridge-vault",
+          "refusal": false,
+          "title": {
+            "as_written": "Wren bot"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "Open issues in Birch"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": "one\nstudio\nridge-vault\nbot-wren",
+          "below": null
+        },
+        {
+          "key": "one\nstudio\nridge-vault\nrepo-cedar",
+          "module": "ridge-vault",
+          "refusal": false,
+          "title": {
+            "as_written": "Wren bot"
+          },
+          "lines": [
+            {
+              "role": "scope",
+              "says": {
+                "as_written": "Write to Cedar"
+              },
+              "leads_to": null,
+              "reasons": []
+            },
+            {
+              "role": "places",
+              "says": {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "name": {
+                            "text": "studio",
+                            "of": "computer",
+                            "id": "studio"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              },
+              "leads_to": null,
+              "reasons": []
+            }
+          ],
+          "buttons": [
+            {
+              "command": "revoke",
+              "words": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Revoke"
+                    }
+                  }
+                ]
+              },
+              "under_way": false
+            }
+          ],
+          "changes_at": null,
+          "service": null,
+          "parent": "one\nstudio\nridge-vault\nbot-wren",
+          "below": null
+        }
+      ],
+      "notes": [],
+      "said": [],
+      "checked": {
+        "words": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Checked just now"
+              }
+            }
+          ]
+        },
+        "changes_at": 1120000
+      },
+      "changes_at": null,
+      "confirm_all": [],
+      "empty": null
+    }
+  ],
+  "searches": [
+    {
+      "groups": [
+        {
+          "holder": {
+            "key": {
+              "fonso": {
+                "id": "agent-alf"
+              }
+            },
+            "fonso": "agent-alf",
+            "count": 5,
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Alf",
+                    "of": "fonso",
+                    "id": "agent-alf"
+                  }
+                }
+              ]
+            },
+            "count_words": {
+              "language": "en",
+              "pieces": [
+                {
+                  "count": {
+                    "count": 5
+                  }
+                },
+                {
+                  "words": {
+                    "text": " permissions"
+                  }
+                }
+              ]
+            },
+            "note": null,
+            "identity": null
+          },
+          "rows": [
+            {
+              "key": "one\nstudio\ncerebellum\ngrt_03",
+              "module": "cerebellum",
+              "refusal": false,
+              "title": {
+                "as_written": "github.com"
+              },
+              "lines": [
+                {
+                  "role": "scope",
+                  "says": {
+                    "as_written": "the site github.com in the agent browser"
+                  },
+                  "leads_to": null,
+                  "reasons": []
+                },
+                {
+                  "role": "places",
+                  "says": {
+                    "ours": [
+                      [
+                        {
+                          "language": "en",
+                          "pieces": [
+                            {
+                              "name": {
+                                "text": "studio",
+                                "of": "computer",
+                                "id": "studio"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  "leads_to": null,
+                  "reasons": []
+                }
+              ],
+              "buttons": [
+                {
+                  "command": "revoke",
+                  "words": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "Revoke"
+                        }
+                      }
+                    ]
+                  },
+                  "under_way": false
+                }
+              ],
+              "changes_at": null,
+              "service": null,
+              "parent": null,
+              "below": null
+            }
+          ]
+        }
+      ],
+      "empty": null
+    },
+    {
+      "groups": [
+        {
+          "holder": {
+            "key": {
+              "fonso": {
+                "id": "agent-alf"
+              }
+            },
+            "fonso": "agent-alf",
+            "count": 5,
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Alf",
+                    "of": "fonso",
+                    "id": "agent-alf"
+                  }
+                }
+              ]
+            },
+            "count_words": {
+              "language": "en",
+              "pieces": [
+                {
+                  "count": {
+                    "count": 5
+                  }
+                },
+                {
+                  "words": {
+                    "text": " permissions"
+                  }
+                }
+              ]
+            },
+            "note": null,
+            "identity": null
+          },
+          "rows": [
+            {
+              "key": "one\nstudio\ncerebellum\ngrt_03",
+              "module": "cerebellum",
+              "refusal": false,
+              "title": {
+                "as_written": "github.com"
+              },
+              "lines": [
+                {
+                  "role": "scope",
+                  "says": {
+                    "as_written": "the site github.com in the agent browser"
+                  },
+                  "leads_to": null,
+                  "reasons": []
+                },
+                {
+                  "role": "stands",
+                  "says": {
+                    "ours": [
+                      [
+                        {
+                          "language": "en",
+                          "pieces": [
+                            {
+                              "words": {
+                                "text": "Revoked"
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    ]
+                  },
+                  "leads_to": null,
+                  "reasons": []
+                }
+              ],
+              "buttons": [],
+              "changes_at": null,
+              "service": null,
+              "parent": null,
+              "below": null
+            }
+          ]
+        }
+      ],
+      "empty": null
+    },
+    {
+      "groups": [],
+      "empty": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No permissions match “"
+            }
+          },
+          {
+            "quote": {
+              "text": "github.com",
+              "from": null
+            }
+          },
+          {
+            "words": {
+              "text": "”"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "asking": [
+    {
+      "question": {
+        "id": 3,
+        "row": "one\nstudio\ncerebellum\ngrt_03",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Revoke this permission?"
+              }
+            }
+          ]
+        },
+        "whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For: "
+              }
+            },
+            {
+              "name": {
+                "text": "Alf",
+                "of": "fonso",
+                "id": "agent-alf"
+              }
+            }
+          ]
+        },
+        "identity": null,
+        "paragraphs": [
+          {
+            "as_written": "github.com"
+          },
+          {
+            "as_written": "the site github.com in the agent browser"
+          }
+        ],
+        "afterwards": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Alf",
+                  "of": "fonso",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " will have to ask again."
+                }
+              }
+            ]
+          }
+        ],
+        "silent": null,
+        "elsewhere": [],
+        "choices": [
+          {
+            "id": 0,
+            "label": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Only on "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Revoke on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                }
+              ]
+            },
+            "also_ends": null
+          }
+        ]
+      }
+    },
+    null,
+    {
+      "status": {
+        "words": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Reading permissions…"
+              }
+            }
+          ]
+        },
+        "left_out": [],
+        "reasons": [],
+        "reading": true,
+        "again": false
+      }
+    },
+    {
+      "sheet": {
+        "id": 4,
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Allow this again?"
+              }
+            }
+          ]
+        },
+        "whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For: Any Fonso"
+              }
+            }
+          ]
+        },
+        "identity": null,
+        "parts": [
+          {
+            "paragraphs": [
+              {
+                "as_written": "No Fonso may send email with Gmail to press@example.com."
+              },
+              {
+                "as_written": "No Fonso may send email with Gmail to news@example.com."
+              },
+              {
+                "as_written": "No Fonso may send email with Gmail to sales@example.com."
+              }
+            ],
+            "where": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "On all computers"
+                  }
+                }
+              ]
+            },
+            "ends": null
+          }
+        ],
+        "some": null,
+        "afterwards": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This belongs together and can only be allowed again as a whole."
+                }
+              }
+            ]
+          },
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This “no” goes away on all your computers."
+                }
+              }
+            ]
+          }
+        ],
+        "left_out": [],
+        "not_known": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "laptop",
+                    "of": "computer",
+                    "id": "laptop"
+                  }
+                },
+                {
+                  "words": {
+                    "text": " hasn’t answered yet"
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "button": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Allow again with Face ID"
+              }
+            }
+          ]
+        },
+        "under_way": false,
+        "blocked": null,
+        "not_signed": null,
+        "scroll": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Scroll down to allow again"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "question": {
+        "id": 3,
+        "row": "one\nstudio\nridge-vault\nbot-wren",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Revoke this permission?"
+              }
+            }
+          ]
+        },
+        "whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For: a Fonso"
+              }
+            }
+          ]
+        },
+        "identity": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "agent-juniper",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "as_written": "Wren bot"
+          },
+          {
+            "as_written": "Use the Wren bot"
+          }
+        ],
+        "afterwards": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "A Fonso will have to ask again."
+                }
+              }
+            ]
+          }
+        ],
+        "silent": null,
+        "elsewhere": [],
+        "choices": [
+          {
+            "id": 0,
+            "label": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Only on "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Revoke on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                }
+              ]
+            },
+            "also_ends": {
+              "heading": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "This also ends:"
+                    }
+                  }
+                ]
+              },
+              "ends": [
+                {
+                  "words": {
+                    "as_written": "Read Alder"
+                  },
+                  "places": null
+                },
+                {
+                  "words": {
+                    "as_written": "Open issues in Birch"
+                  },
+                  "places": null
+                },
+                {
+                  "words": {
+                    "as_written": "Write to Cedar"
+                  },
+                  "places": null
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "question": {
+        "id": 5,
+        "row": "one\nstudio\nridge-vault\nrepo-alder",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Revoke this permission?"
+              }
+            }
+          ]
+        },
+        "whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For: a Fonso"
+              }
+            }
+          ]
+        },
+        "identity": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "agent-juniper",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "as_written": "Wren bot"
+          },
+          {
+            "as_written": "Read Alder"
+          }
+        ],
+        "afterwards": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "A Fonso will have to ask again."
+                }
+              }
+            ]
+          }
+        ],
+        "silent": null,
+        "elsewhere": [],
+        "choices": [
+          {
+            "id": 0,
+            "label": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Only on "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Revoke on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                }
+              ]
+            },
+            "also_ends": null
+          }
+        ]
+      }
+    }
+  ],
+  "kept": [
+    {
+      "bytes": "eyJmb3JtYXQiOjMsInJlYWRlciI6NiwiZmVhdHVyZXMiOlsiZW1haWwtc2NvcGUiLCJlbWFpbC1zY29wZS1yZXBsaWVzIiwibGFzdC1yZWFkLXBlcm1pc3Npb25zIiwiaW5jb21wbGV0ZS1wZXJtaXNzaW9ucyIsInBlcm1pc3Npb25zLXNpZ24iLCJwZXJtaXNzaW9ucy13ZW50LWJhY2siXSwiY2hlY2tlZF9hdCI6MTA2MDAwMCwidmVyc2lvbiI6Ijg2NWEyYzk4OWQ0YTRmYmY1MzgyOGJiNjM4OGU0MGZiNmVhMTYwNjk2NjRkOTQ0YWY0NmRjYjExODZkOGJjNGEiLCJtb2R1bGVzIjpbeyJpZCI6ImNlcmViZWxsdW0iLCJzdGFuZGluZyI6Ikxpc3RlZCIsInJvd3MiOlt7ImlkIjoiZ3J0XzAxIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6IlRleHRFZGl0Iiwic2VudGVuY2UiOiJ0aGUgYXBwIFRleHRFZGl0Iiwia2luZCI6Ik9yZGluYXJ5IiwiZWZmZWN0IjoiYSIsImJyb2FkIjpmYWxzZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOjI4MDAwMDAsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzAyIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6Ildob2xlIGNvbXB1dGVyIiwic2VudGVuY2UiOiJ0aGUgd2hvbGUgY29tcHV0ZXIsIGluY2x1ZGluZyB5b3VyIG1vdXNlIGFuZCBrZXlib2FyZCIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6dHJ1ZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOm51bGwsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzAzIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6ImdpdGh1Yi5jb20iLCJzZW50ZW5jZSI6InRoZSBzaXRlIGdpdGh1Yi5jb20gaW4gdGhlIGFnZW50IGJyb3dzZXIiLCJraW5kIjoiT3JkaW5hcnkiLCJlZmZlY3QiOiJhIiwiYnJvYWQiOmZhbHNlLCJtZXRob2RzIjpbXSwiZXhwaXJlc19hdCI6bnVsbCwiZW5kc193aXRoX2hvbGRlciI6ZmFsc2UsInJlbW92YWxfbm90ZSI6bnVsbH0sImxhYmVsIjpudWxsLCJzaGFyZWQiOm51bGwsInBlbmRpbmciOm51bGwsImtlcHQiOm51bGwsInN0b3AiOm51bGwsIndhaXRpbmciOm51bGwsIm5lZWRzX2FfbGlmdCI6ZmFsc2V9LHsiaWQiOiJncnRfMDQiLCJ0ZXh0Ijp7ImhvbGRlciI6eyJGb25zbyI6ImFnZW50LWFsZiJ9LCJoZWxkX2J5IjpudWxsLCJzdWJqZWN0IjoiQWxsIHNpdGVzIiwic2VudGVuY2UiOiJldmVyeSBzaXRlIGluIHRoZSBhZ2VudCBicm93c2VyIiwia2luZCI6Ik9yZGluYXJ5IiwiZWZmZWN0IjoiYSIsImJyb2FkIjp0cnVlLCJtZXRob2RzIjpbXSwiZXhwaXJlc19hdCI6MjgwMDAwMCwiZW5kc193aXRoX2hvbGRlciI6ZmFsc2UsInJlbW92YWxfbm90ZSI6bnVsbH0sImxhYmVsIjpudWxsLCJzaGFyZWQiOm51bGwsInBlbmRpbmciOm51bGwsImtlcHQiOm51bGwsInN0b3AiOm51bGwsIndhaXRpbmciOm51bGwsIm5lZWRzX2FfbGlmdCI6ZmFsc2V9LHsiaWQiOiJncnRfMDUiLCJ0ZXh0Ijp7ImhvbGRlciI6eyJXb3JrZXIiOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6IlByZXZpZXciLCJzZW50ZW5jZSI6InRoZSBhcHAgUHJldmlldyIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6ZmFsc2UsIm1ldGhvZHMiOltdLCJleHBpcmVzX2F0IjoyODAwMDAwLCJlbmRzX3dpdGhfaG9sZGVyIjpmYWxzZSwicmVtb3ZhbF9ub3RlIjpudWxsfSwibGFiZWwiOm51bGwsInNoYXJlZCI6bnVsbCwicGVuZGluZyI6bnVsbCwia2VwdCI6bnVsbCwic3RvcCI6bnVsbCwid2FpdGluZyI6bnVsbCwibmVlZHNfYV9saWZ0IjpmYWxzZX1dLCJjYXJyaWVkIjpbXSwidW5yZWFkYWJsZSI6MCwiaW5jb21wbGV0ZSI6ZmFsc2UsIm5vdF9rZXB0IjowfV0sImhhc19yZWFzb25zIjp0cnVlfQ=="
+    }
+  ],
+  "service_rules": [
+    {
+      "rules": [
+        {
+          "id": "plxr_fixture_exact",
+          "removable": {
+            "offered": {
+              "asks_the_person": false
+            }
+          }
+        },
+        {
+          "id": "plxr_fixture_domain",
+          "removable": {
+            "offered": {
+              "asks_the_person": false
+            }
+          }
+        },
+        {
+          "id": "plxr_fixture_action",
+          "removable": {
+            "offered": {
+              "asks_the_person": false
+            }
+          }
+        },
+        {
+          "id": "plxr_fixture_deny",
+          "removable": {
+            "offered": {
+              "asks_the_person": true
+            }
+          }
+        },
+        {
+          "id": "plxr_fixture_any_alfonso",
+          "removable": {
+            "offered": {
+              "asks_the_person": false
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

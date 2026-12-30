@@ -234,6 +234,17 @@ final class SecretsScreen: MenuScrollPage {
         }.present(from: self)
     }
 
+    private func confirmRevoke(_ report: SecretReportedGrant, in model: SecretsViewModel, on session: SecretVaultSession?) {
+        guard model.canChange, model.session === session, presentedViewController == nil else { return }
+        let place = model.reports.first { $0.memberID == report.reference.memberID }
+        let prompt = SecretReport.question(report, by: place, here: model.computerLabel,
+            hasOwnSecret: model.entries.contains { $0.name == report.secretName }) { directory.entry(agentID: $0) }
+        PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [oneComputer = self.model.oneComputer] in
+            oneComputer.clearNotice()
+            Task { await model.revoke(report, on: session) }
+        }.present(from: self)
+    }
+
     /// Asks the home for the delete statement first, so the sheet can say
     /// what the delete reaches; the card's button reads "Checking…" meanwhile.
     /// When the request is refused, the page's notice says why and no sheet
@@ -296,11 +307,15 @@ final class SecretsScreen: MenuScrollPage {
         let canChange: Bool
         let keys: [SecretSSHKeySummary]
         let unreadableKeys: Int
+        let hasUnreadReports: Bool
+        let hasUnknownRevokes: Bool
         let fleet: SecretFleetPage?
         let stale: Bool
         let query: String
         let revoking: Set<String>
         let revokedElsewhere: Set<String>
+        let reports: [SecretReport]
+        let revokedReports: Set<String>
         let deleting: SecretDeleteTarget.ID?
         let checkingDelete: SecretDeleteTarget.ID?
         let loadingFlowID: String?
@@ -325,6 +340,8 @@ final class SecretsScreen: MenuScrollPage {
         ages += model.sshKeys.flatMap(\.grants).map { SecretPresentation.grantDetails($0, now: now) }
         ages += model.sshKeys.flatMap(\.fleetGrants).map { SecretFleetPresentation.details($0, now: now) }
         ages += copies.map { SecretFleetPresentation.details($0, now: now) }
+        let reports = model.reports
+        ages += reports.flatMap(\.secrets).flatMap(\.grants).map { SecretReport.details($0, now: now) }
         for card in model.oneComputer.cards {
             let copies = card.model.fleetPage?.groups(for: card.entry.name).flatMap(\.copies.grants) ?? []
             ages += (card.entry.fleetGrants + copies).map { SecretFleetPresentation.details($0, now: now) }
@@ -332,8 +349,9 @@ final class SecretsScreen: MenuScrollPage {
         return MenuRenderToken(RenderToken(session: model.session.map(ObjectIdentifier.init),
             home: model.home.phase, phase: model.phase, unasked: model.home.unaskedLine,
             homeNotice: model.home.notice, notice: model.notice, canChange: model.canChange,
-            keys: model.sshKeys, unreadableKeys: model.unreadableSSHKeyCount, fleet: fleet, stale: model.isShowingStale, query: query,
-            revoking: model.revoking, revokedElsewhere: model.revokedElsewhere, deleting: model.deleting,
+            keys: model.sshKeys, unreadableKeys: model.unreadableSSHKeyCount, hasUnreadReports: model.hasUnreadReports, hasUnknownRevokes: model.hasUnknownRevokes, fleet: fleet, stale: model.isShowingStale, query: query,
+            revoking: model.revoking, revokedElsewhere: model.revokedElsewhere, reports: reports,
+            revokedReports: model.revokedReports, deleting: model.deleting,
             checkingDelete: model.checkingDelete, loadingFlowID: loadingFlowID, flowNotices: flowNotices,
             oneComputer: oneComputer, ages: ages))
     }
@@ -407,11 +425,13 @@ final class SecretsScreen: MenuScrollPage {
             let computer = model.computerLabel
             let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
             let elsewhere = (fleet?.onlyElsewhere ?? []).filter { trimmed.isEmpty || $0.localizedCaseInsensitiveContains(trimmed) }
+            let allReports = model.reports
+            let reports = allReports.compactMap { $0.matching(query) }
             let allPrograms = oneComputer.programCards
             let programs = allPrograms.filter { trimmed.isEmpty || $0.program.name.localizedCaseInsensitiveContains(trimmed) }
             if let fleet, !fleet.catchUpComplete { rows.append(note(SecretFleetPresentation.catchUpLine(computer))) }
             let hasSearch = !entries.isEmpty || !kept.isEmpty || !model.sshKeys.isEmpty || !(fleet?.onlyElsewhere.isEmpty ?? true)
-                || !allPrograms.isEmpty
+                || !allPrograms.isEmpty || !allReports.isEmpty
             if hasSearch {
                 search.configure(query: query, category: category)
                 rows.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
@@ -427,7 +447,7 @@ final class SecretsScreen: MenuScrollPage {
                     || ([key.credentialID, key.fingerprint] + key.grants.compactMap(\.localUse?.line))
                         .contains { $0.localizedCaseInsensitiveContains(query) }
             }
-            if hasSearch, matches.isEmpty, keptMatches.isEmpty, keys.isEmpty, elsewhere.isEmpty, programs.isEmpty {
+            if hasSearch, matches.isEmpty, keptMatches.isEmpty, keys.isEmpty, elsewhere.isEmpty, programs.isEmpty, reports.isEmpty {
                 rows.append(PaperSearchRow.emptyResult(String(localized: .Secrets.secretsNoMatch(query: query)), width: width, category: category))
             }
             let cards = SecretListCards(layout: layout, width: width, now: now, revoking: model.revoking,
@@ -466,6 +486,12 @@ final class SecretsScreen: MenuScrollPage {
                 rows += elsewhere.map(cards.elsewhere)
                 rows += programs.map(cards.program)
             }
+            let reported = SecretReportCards(layout: layout, width: width, now: now, computer: computer, revoking: model.revoking,
+                revoked: model.revokedReports, directory: directory, retainedCards: retainedCards,
+                revoke: { [weak self, model, session = model.session] in self?.confirmRevoke($0, in: model, on: session) })
+            rows += reports.flatMap(reported.rows)
+            if model.hasUnknownRevokes, trimmed.isEmpty { rows.append(note(String(localized: .Secrets.secretRevokesUnknown))) }
+            if model.hasUnreadReports, trimmed.isEmpty { rows.append(note(String(localized: .Secrets.secretReportedUnread))) }
         }
         return rows
     }

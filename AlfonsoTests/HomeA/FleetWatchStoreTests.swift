@@ -29,6 +29,8 @@ private actor DirectoryComputer: ManagementClient {
     /// in order.
     private(set) var watchOpens: [WatchOpen] = []
 
+    var identityOpens: [WatchOpen] { watchOpens.filter { $0.method == FedOperation.agentFleetIdentityWatch.rawValue } }
+
     init(_ names: [String: String]) { self.names = names }
 
     func rename(_ agentID: String, to name: String) {
@@ -158,7 +160,8 @@ private struct HubFleetScript {
         return try JSONSerialization.data(withJSONObject: body)
     }
 
-    func locations(heldHere: [String], heldElsewhere: [String] = [], stale: Bool = false) -> Data {
+    /// `unclaimed` are agents that have never moved. A directory answers for each one it's asked about.
+    func locations(heldHere: [String], heldElsewhere: [String] = [], unclaimed: [String] = [], stale: Bool = false) -> Data {
         func row(_ id: String, _ claim: AgentLocation) -> [String: Any] {
             var row: [String: Any] = ["agentId": id, "status": claim.status, "epoch": claim.epoch, "known": claim.known,
                                       "stale": claim.stale, "readAtMs": claim.readAtMs ?? 0]
@@ -167,7 +170,10 @@ private struct HubFleetScript {
         }
         let localRows = heldHere.map { row($0, stale ? startupHere : here) }
         let remoteRows = heldElsewhere.map { row($0, stale ? startupElsewhere : elsewhere) }
-        return FleetTestReplies.data(["agents": localRows + remoteRows])
+        let others = unclaimed.map {
+            ["agentId": $0, "status": AgentLocation.unclaimed, "epoch": 0, "known": true, "stale": false, "readAtMs": 0] as [String: Any]
+        }
+        return FleetTestReplies.data(["agents": localRows + remoteRows + others])
     }
 }
 
@@ -233,8 +239,9 @@ struct FleetWatchStoreTests {
         let staleHere = staleStatus == AgentLocation.heldHere
         // A stale held_here retains a confirmed claim, but not a holder
         // inferred solely from the prefrontal before the directory had a claim.
-        await home.serve(identity: identity, locations: .success(staleHere ? sample.locations(heldHere: []) : homeClaims))
-        await vm.serve(identity: identity, locations: .success(sample.locations(heldHere: [sample.vmID])))
+        await home.serve(identity: identity, locations: .success(staleHere
+            ? sample.locations(heldHere: [], unclaimed: sample.homeIDs) : homeClaims))
+        await vm.serve(identity: identity, locations: .success(sample.locations(heldHere: [sample.vmID], unclaimed: sample.homeIDs)))
         let homeIdentity = ScriptedWatch()
         let vmIdentity = ScriptedWatch()
         let homeLocations = ScriptedWatch()
@@ -371,7 +378,7 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         _ = try await store.fetch()
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.map(\.token) == ["identity-1"] },
+        #expect(await eventually { await computer.identityOpens.map(\.token) == ["identity-1"] },
                 "the watch didn't resume from the last read's token")
         await computer.rename("a1", to: "Ada Lovelace")
         watch.send(identityNotice(AgentFleetIdentityNotice.changes))
@@ -388,7 +395,7 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         _ = try await store.fetch()
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         watch.send(identityNotice(AgentFleetIdentityNotice.resync))
         #expect(await eventually { await computer.identityTokens == [nil, nil] },
                 "a resync read only the changes since the held token")
@@ -406,12 +413,12 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         _ = try await store.fetch()
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         await computer.rename("a1", to: "Ada Lovelace")
         first.send(identityNotice(AgentFleetIdentityNotice.changes))
         #expect(await eventually { store.snapshot?.rows.map(\.displayName) == ["Ada Lovelace"] })
         first.send(WatchTestSupport.ended("lagged"))
-        #expect(await eventually { await computer.watchOpens.map(\.token) == ["identity-1", "identity-2"] })
+        #expect(await eventually { await computer.identityOpens.map(\.token) == ["identity-1", "identity-2"] })
         task.cancel()
         await task.value
     }
@@ -424,11 +431,11 @@ struct FleetWatchStoreTests {
         await computer.queue(ScriptedWatch(), for: .agentFleetIdentityWatch)
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         await WatchTestSupport.settle()
-        #expect(await computer.watchOpens.count == 1)
+        #expect(await computer.identityOpens.count == 1)
         _ = try await store.fetch()
-        #expect(await eventually { await computer.watchOpens.count == 2 },
+        #expect(await eventually { await computer.identityOpens.count == 2 },
                 "the computer answered a read and the watch stayed closed")
         task.cancel()
         await task.value
@@ -444,17 +451,17 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         _ = try await store.fetch()
         let older = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         // The newer run's first open finds no session, so it waits for the
         // computer to answer a read.
         await computer.refuseNextWatch(with: ManagementWatchEnd.sessionLost)
         await computer.queue(ScriptedWatch(), for: .agentFleetIdentityWatch)
         let newer = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 2 })
+        #expect(await eventually { await computer.identityOpens.count == 2 })
         older.cancel()
         await older.value
         _ = try await store.fetch()
-        #expect(await eventually { await computer.watchOpens.count == 3 },
+        #expect(await eventually { await computer.identityOpens.count == 3 },
                 "the older run's ending dropped the newer run's watch")
         newer.cancel()
         await newer.value
@@ -470,7 +477,7 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .milliseconds(200))
         _ = try await store.fetch()
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         watch.send(identityNotice(AgentFleetIdentityNotice.changes))
         #expect(await eventually { await computer.identityTokens.count == 2 })
 
@@ -489,7 +496,7 @@ struct FleetWatchStoreTests {
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         _ = try await store.fetch()
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
+        #expect(await eventually { await computer.identityOpens.count == 1 })
         watch.send(WatchTestSupport.notice(["kind": "snapshot", "token": "fixture:9"]))
         #expect(await eventually { watch.cancelCalled })
         await WatchTestSupport.settle()
@@ -498,17 +505,21 @@ struct FleetWatchStoreTests {
         await task.value
     }
 
-    /// With one computer, where an agent runs is never asked, so no location
-    /// watch is opened either.
-    @Test func oneComputerOpensNoLocationWatch() async throws {
+    /// The only computer is asked, too: an agent can have moved to one that this phone isn't paired with.
+    @Test func theOnlyComputersPlacesAreWatched() async throws {
         let computer = DirectoryComputer(["a1": "Ada"])
         await computer.queue(ScriptedWatch(), for: .agentFleetIdentityWatch)
+        let places = ScriptedWatch()
+        await computer.queue(places, for: .agentWhereWatch)
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
-        _ = try await store.fetch()
+        #expect(try await store.fetch().holders == ["a1": 0])
         let task = Task { await store.runWatches() }
-        #expect(await eventually { await computer.watchOpens.count == 1 })
-        await WatchTestSupport.settle()
-        #expect(await computer.watchOpens.map(\.method) == [identityWatch])
+        #expect(await eventually { await computer.watchOpens.contains { $0.method == locationWatch } })
+        await computer.serve(locations: .success(FleetTestReplies.data(["agents": [[
+            "agentId": "a1", "known": true, "status": "held_elsewhere", "epoch": 2, "stale": false, "readAtMs": 2,
+        ]]])))
+        places.send(locationNotice("changes"))
+        #expect(await eventually { store.snapshot?.holders.isEmpty == true })
         task.cancel()
         await task.value
     }

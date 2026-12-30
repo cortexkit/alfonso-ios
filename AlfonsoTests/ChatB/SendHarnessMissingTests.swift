@@ -1,69 +1,49 @@
 import Foundation
+import SignedKit
 import Testing
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-/// A message to a chat whose program isn't on its computer, from Chat Views'
-/// recorded replies: the occipital repository's tag
-/// `phone-reader-harness-not-installed-v1`.
+@MainActor
 struct SendHarnessMissingTests {
-    @Test(arguments: [
-        ("01-send-not-installed", "Claude Code isn't installed",
-         "This chat needs Claude Code, and studio doesn't have it. Install it there, then send again. Your message stays here."),
-        ("02-send-broken", "Claude Code doesn't start",
-         "The copy of Claude Code on studio doesn't work. Install it again there, then send again. Your message stays here."),
-    ])
-    func theCardNamesTheProgramAndTheComputer(sample: String, title: String, explanation: String) async throws {
-        let error = try #require(await refusal(try reply(sample)))
-        let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), computerName: "studio")
-        #expect(problem.kind == .triesEnded, "the same message can be sent again under its own id")
-        #expect(problem.title == title && problem.explanation == explanation && problem.detail == nil)
-        #expect(problem.namingAgent("Juniper") == problem)
-        #expect(problem.missingProgram == .claudeCode && problem.isHarnessBroken == (sample == "02-send-broken"))
-        #expect(error.transientRunnerRefusal(on: .occipital) == nil, "waiting doesn't help")
-    }
-
-    @Test func anOlderChatViewsNamesNoProgram() async throws {
-        let older = String(decoding: try reply("01-send-not-installed"), as: UTF8.self)
-            .replacingOccurrences(of: #""harness":"claude-code""#, with: #""other":true"#)
-        let error = try #require(await refusal(Data(older.utf8)))
-        let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date())
-        #expect(problem.title == "Its program isn't installed")
-        #expect(problem.missingProgram == nil)
-        #expect(problem.explanation.hasPrefix("This chat needs its program, and the computer doesn't have it."))
-    }
-
-    @Test func afterTheInstallTheMessageGoesThrough() async throws {
-        #expect(await refusal(try reply("03-send-again-after-install")) == nil)
-    }
-
-    private func refusal(_ body: Data) async -> (any Error)? {
-        let send = PromptUploadSend(client: RecordedReply(body: body), store: ChatUploadStore(root: scratch()),
-                                    sentStore: SentMessageStore(directory: scratch()))
-        do {
-            let outcome = try await send.send(session: "s", harness: "claude-code", text: "Hello", attachments: [], messageID: "c1")
-            #expect(SendProblem.forOutcome(outcome, at: Date()) == nil)
-            return nil
-        } catch {
-            return error
+    @Test(arguments: [("01-send-not-installed", false, true), ("02-send-broken", true, true), ("01-send-not-installed", false, false)])
+    func theProgramCardOffersInstallationOnlyWhenItKnowsTheProgram(sample: String, broken: Bool, named: Bool) async throws {
+        let rig = SendingRig()
+        rig.driver.hands.around = { _ in .init(languages: ["en"], computers: ["studio": "Studio"]) }
+        let url = TestFolders.fixtures.appendingPathComponent("phone-reader-harness-not-installed-v1/\(sample).json")
+        var data = try Data(contentsOf: url)
+        if !named {
+            var envelope = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+            var detail = try #require(envelope["detail"] as? [String: Any])
+            try #require(detail.removeValue(forKey: "harness") != nil)
+            envelope["detail"] = detail
+            data = try JSONSerialization.data(withJSONObject: envelope)
         }
-    }
-
-    private func reply(_ sample: String) throws -> Data {
-        try Data(contentsOf: TestFolders.fixtures
-            .appendingPathComponent("phone-reader-harness-not-installed-v1/\(sample).json"))
-    }
-
-    private func scratch() -> URL {
-        FileManager.default.temporaryDirectory.appendingPathComponent("send-harness-missing-\(UUID())")
-    }
-}
-
-private struct RecordedReply: ManagementClient {
-    let body: Data
-
-    func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        #expect(method == "session.enqueue_user_message")
-        return try FedManagementClient.decodeReply(body: body, method: method)
+        rig.studio.answers("session.enqueue_user_message", try RecordedSendAnswer.decode(data))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Hello")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+        let stopped = try #require(rig.driver.message(letter.id))
+        let trouble = try #require(stopped.trouble())
+        guard case .stopped(why: .noProgram(let harness, let isBroken), _, _) = stopped.state else {
+            Issue.record("The recording did not reach the missing-program card")
+            return
+        }
+        #expect(isBroken == broken)
+        if named {
+            #expect(harness == "claude-code")
+            #expect(trouble.text.contains("Claude Code") && trouble.text.contains("Studio"))
+            let help = try #require(trouble.help)
+            guard case .installProgram(let id) = help else { Issue.record("The card has no installation action"); return }
+            let program = try #require(HarnessProgram(chatHarness: id))
+            let available = MissingProgram(program: program, isBroken: isBroken, computer: "Studio", stand: .offered)
+            #expect(available.actions([]) {}.map(\.title) == ["Install…"])
+        } else {
+            #expect(harness == nil)
+            #expect(trouble.help == nil)
+            #expect(!trouble.title.isEmpty && !trouble.text.isEmpty)
+            #expect(!trouble.line.contains("Claude Code"))
+        }
     }
 }

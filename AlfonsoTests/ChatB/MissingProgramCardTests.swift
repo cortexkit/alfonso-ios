@@ -6,9 +6,8 @@ import UIKit
 /// The card of a message whose chat needs a program that its computer lacks.
 @MainActor
 struct MissingProgramCardTests: AsyncPredicateTestWaits {
-    private let refused = SendProblem(
-        kind: .triesEnded, title: "Claude Code isn't installed", explanation: "Install it there.", detail: nil, since: .now,
-        reason: "harness_missing", harness: "claude-code", isHarnessBroken: false)
+    private let refused = MessageTrouble(title: "Claude Code isn't installed", text: "Install it there.",
+                                         help: .installProgram(program: "claude-code"), isStopped: true)
     private let missing = MissingProgram(program: .claudeCode, isBroken: false, computer: "studio")
 
     @MainActor private final class Seen { var stands: [MissingProgram.Stand] = [] }
@@ -41,7 +40,7 @@ struct MissingProgramCardTests: AsyncPredicateTestWaits {
             try await Task.sleep(for: .milliseconds(100))
             #expect(seen.stands.isEmpty && watch.missing.stand == .asRefused)
         }
-        #expect(missing.problem(refused) == refused)
+        #expect(missing.trouble(refused) == refused)
     }
 
     @Test func wordsAndButtonsFitWhatCanBeDoneNow() {
@@ -49,8 +48,9 @@ struct MissingProgramCardTests: AsyncPredicateTestWaits {
             SendProblemCard.Action(id: id, title: id == "again" ? "Send again" : "Delete", role: nil, isProminent: false) {}
         }
         func shown(_ stand: MissingProgram.Stand, broken: Bool = false) -> [String] {
-            let now = MissingProgram(program: .claudeCode, isBroken: broken, computer: "studio", stand: stand), problem = now.problem(refused)
-            return [problem.title, problem.explanation] + now.actions(buttons) {}.map(\.title)
+            let now = MissingProgram(program: .claudeCode, isBroken: broken, computer: "studio", stand: stand)
+            let trouble = now.trouble(refused)
+            return [trouble.title, trouble.text] + now.actions(buttons) {}.map(\.title)
         }
         #expect(shown(.asRefused) == ["Claude Code isn't installed", "Install it there.", "Send again", "Delete"])
         #expect(shown(.offered) == ["Claude Code isn't installed",
@@ -58,19 +58,19 @@ struct MissingProgramCardTests: AsyncPredicateTestWaits {
         #expect(shown(.offered, broken: true)[1] == "The copy of Claude Code on studio doesn't work. Your message stays here.")
         #expect(shown(.installing) == ["Installing Claude Code on studio…", "Your message stays here.", "Show progress", "Delete"])
         let own = MissingProgram(program: .pi, isBroken: false, computer: "studio", stand: .offered, setsUp: true)
-        #expect(own.problem(refused).title == "Pi isn't set up" && own.actions(buttons) {}.first?.title == "Set up…")
-        #expect(own.problem(refused).explanation
+        #expect(own.trouble(refused).title == "Pi isn't set up" && own.actions(buttons) {}.first?.title == "Set up…")
+        #expect(own.trouble(refused).text
             == "This chat needs Pi, and yours on studio isn't set up for CortexKit yet. Your message stays here.")
         #expect(shown(.ready) == ["Claude Code is ready", "Your message can go now.", "Send again", "Delete"])
     }
 
     @Test func anOpenCardChangesInPlace() throws {
-        let card = SendProblemCard(problem: refused, note: nil, actions: [])
+        let card = SendProblemCard(trouble: refused, actions: [])
         var heights = 0
         card.onHeightChange = { heights += 1 }
         let ready = MissingProgram(program: .claudeCode, isBroken: false, computer: "studio", stand: .ready)
         var pressed = 0
-        card.show(problem: ready.problem(refused), note: nil,
+        card.show(ready.trouble(refused),
                   actions: [.init(id: "again", title: "Send again", role: nil, isProminent: true) { pressed += 1 }])
         card.frame.size = card.sizeThatFits(CGSize(width: SendProblemCard.width, height: .greatestFiniteMagnitude))
         card.layoutIfNeeded()

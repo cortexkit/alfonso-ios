@@ -392,28 +392,22 @@ private extension PageAuditPreview {
                 content: content, phoneRemoval: RemoveThisPhoneRow(screen: removal, style: .settingsCard),
                 statuses: [.notifications: permission]))
         }
-        let rawPermissions = try #require(try object("permissions-v1/list-all-holder-labels.json")["reply"])
-        let permissionReply = try FedManagementClient.decodeReply(
-            body: json(["result": rawPermissions]), method: "permissions.list_all")
-        let permissions = PermissionsFleetViewModel(
-            computers: [.init(id: "studio", name: "Studio", client: PageAuditClient(replies: ["permissions.list_all": permissionReply]))],
-            resolveAgentNames: { _ in ["agent-alf": "Ale"] })
-        await permissions.reload()
-        try #require(!permissions.sections.isEmpty, "No permission grants loaded")
+        let permissionReply = try PretendPermissions.recorded("permissions-v1/list-all-holder-labels.json", "reply")
+        let permissions = await PermissionsDesignFixture.recorded(permissionReply, now: Date(timeIntervalSince1970: 1_060))
+        try #require(permissions.driver.page()?.holders.isEmpty == false, "No permission grants loaded")
         try await screen("permissions-grants", sheet: "permissions", height: 1570,
-            controller: PermissionsScreen(model: permissions, sceneState: .foregroundInactive))
-        let revoke = try #require(permissions.sections.first?.grants.first)
+            controller: PermissionsScreen(driver: permissions.driver, fleet: permissions.fleet, sceneState: .foregroundInactive))
+        let holder = try #require(permissions.driver.page()?.holders.first?.key)
+        let question = PermissionsScreen(driver: permissions.driver, fleet: permissions.fleet, route: .holder(holder), sceneState: .foregroundInactive)
+        question.pressesTheFirstRow = true
         try await screen("permissions-revoke", sheet: "permissions",
-            controller: PermissionsScreen(model: permissions, pendingRevoke: revoke, sceneState: .foregroundInactive))
+            controller: question)
         let emptyInventory = try json(["version": "audit-empty", "modules": [
             ["module": "claustrum", "status": "ok", "grants": [] as [String]],
         ]])
-        let noPermissions = PermissionsFleetViewModel(
-            computers: [.init(id: "studio", name: "Studio", client: PageAuditClient(replies: ["permissions.list_all": emptyInventory]))],
-            resolveAgentNames: { _ in [:] })
-        await noPermissions.reload()
+        let noPermissions = await PermissionsDesignFixture.recorded(emptyInventory, now: .now)
         try await screen("permissions-empty", sheet: "permissions",
-            controller: PermissionsScreen(model: noPermissions, sceneState: .foregroundInactive))
+            controller: PermissionsScreen(driver: noPermissions.driver, fleet: noPermissions.fleet, sceneState: .foregroundInactive))
         let quota = QuotasModel(computers: [.init(id: "studio", name: "Studio", client: PageAuditClient(replies: [
             "usage.get": try bytes("quota-phone-v1/usage-get.json"),
         ]))], defaults: defaults)

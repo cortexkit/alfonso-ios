@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import SubcFed
 
 /// Who this phone is on the account, for checking that a challenge names
@@ -137,6 +138,28 @@ final class DeviceApprovalCenter {
         self.leaveAccount = leaveAccount
         self.forgetTapKey = forgetTapKey
         self.interactions = interactions
+    }
+
+    /// Checks the removal challenge before the signer can show a system prompt.
+    func signRemoval(_ json: String, target: String, name: String, account: String) async -> RemovalRules.Signed {
+        guard let installed = try? await identity(), installed.account == account,
+              let challenge = try? RemovalChallenge(json: Data(json.utf8)),
+              challenge.account.rawValue == installed.account,
+              challenge.actor.deviceID.rawValue == installed.deviceID,
+              challenge.action == .authorize, challenge.kind.rawValue == "revoke",
+              challenge.target.roster == .rendezvous, challenge.target.deviceID.rawValue == target,
+              target != installed.deviceID else { return .refused }
+        guard let stored = try? keys.load(), !stored.accountHoldsAnotherKey,
+              let phoneKeyID = stored.phoneKeyID else { return .noKey }
+        guard challenge.actor.keyID.rawValue == phoneKeyID else { return .refused }
+        do {
+            let request = try await signer.sign(.removal(challenge), actionKeyData: stored.keyData,
+                                                reason: DeviceApprovalPromptReason.removeComputer(name))
+            guard let body = String(data: request.body, encoding: .utf8) else { return .refused }
+            return .body(body: body)
+        } catch {
+            return .stopped
+        }
     }
 
     // MARK: Refresh
@@ -419,6 +442,16 @@ final class DeviceApprovalCenter {
             refreshCard: {})
         if outcome == .done || outcome == .settled { await forgetThisPhone() }
         return outcome
+    }
+
+    /// Whether nobody could approve a new device any more once this phone has left. Says no when the account can't be asked:
+    /// the sheet then has no warning, and the removal goes on as before.
+    func isLastApprover() async -> Bool {
+        guard let stored = try? keys.load(), let phoneKeyID = stored.phoneKeyID, !stored.accountHoldsAnotherKey,
+              let installed = try? await identity(),
+              let request = try? DeviceApprovalRequests.selfRevokeChallenge(
+                  account: installed.account, deviceID: installed.deviceID, actorKeyID: phoneKeyID) else { return false }
+        return await calls.transport.challengeNamesLastApprover(path: request.path, body: request.body)
     }
 
     /// Whether a removal of this phone counted whose answer was lost.

@@ -21,12 +21,6 @@ struct MentionRenderTests {
 
     // MARK: Chat
 
-    private struct Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
-    }
 
 @Test func rendersTheChatBar() async throws {
         let fleet = try await MentionRenderTestsHelpers.fleet()
@@ -40,13 +34,12 @@ struct MentionRenderTests {
             let scratch = FileManager.default.temporaryDirectory
                 .appendingPathComponent("mention-render-\(UUID().uuidString)", isDirectory: true)
             let session = "ses_mention_render_\(appearance)"
-            ChatCompositionCache.shared.removeComposition(for: session)
             let controller = AlfonChatViewController(
-                agentLabel: "ALFONSO", session: session, sender: Sender(),
+                agentLabel: "ALFONSO", session: session,
                 client: MentionRenderTestsHelpers.chat(messages, other: try CommandHost(previews: [])),
                 harness: "opencode2", levelWiring: .fixture(), computerName: "studio",
                 store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
-                copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
+                outbox: .scratch(), compositions: ChatCompositionCache(), copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
                 isForeground: { true }, sessionRoute: .occipital)
             controller.mentionSource = fleet.source
             let window = try MentionRenderTestsHelpers.window(style: style)
@@ -56,7 +49,6 @@ struct MentionRenderTests {
                 controller.invalidateSessionRoute()
                 window.isHidden = true
                 window.rootViewController = nil
-                ChatCompositionCache.shared.removeComposition(for: session)
             }
             let field = try #require(MentionRenderTestsHelpers.descendants(controller.view).compactMap { $0 as? ComposerTextField }.first)
             try #require(await ChatScreenSupport.eventually { controller.drawnRows.count >= messages.count })

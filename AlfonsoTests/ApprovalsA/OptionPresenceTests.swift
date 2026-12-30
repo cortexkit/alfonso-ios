@@ -31,7 +31,7 @@ struct OptionPresenceTests {
 
     /// The card as Service Connections files it for a real Gmail send, and the
     /// rule that the lasting choice leaves behind.
-    @Test func theCardServiceConnectionsFilesOffersTheRuleThatPermissionsThenLists() throws {
+    @Test func theCardServiceConnectionsFilesOffersTheRuleThatPermissionsThenLists() async throws {
         let sample = try ConfigConsentSamples.json(ConfigConsentSamples.fixtures.appendingPathComponent("email-send-v1"),
                                                    "always-allow.json")
         let filed = try #require((sample["consent_request"] as? [String: Any])?["params"] as? [String: Any])
@@ -46,10 +46,13 @@ struct OptionPresenceTests {
 
         let list = try #require((sample["permissions_list"] as? [String: Any])?["reply"] as? [String: Any])
         let rows = try #require((list["result"] as? [String: Any])?["grants"] as? [[String: Any]])
-        let inventory = try EmailScopeRecordings.inventory(["version": "v1", "modules": [EmailScopeRecordings.module("plexus", rows: rows)]])
-        let scope = try #require(inventory.modules.flatMap(\.grants).first?.emailScope)
-        #expect(scope.method == .gmail && scope.connectionID == "gmail-work")
-        #expect(scope.recipients == .exact("zoe@example.com"))
+        let body = ConnectionsFixture.permissionList(rows)
+        let input = await PermissionsDesignFixture.recorded(body, now: Date(timeIntervalSince1970: 1_767_484_810))
+        let row = try #require(input.driver.holder(.fonso(id: "agent-mail"))?.rows.first)
+        let says = PermissionSays(now: input.hands.now)
+        #expect(says.whole(row.title).text.contains("Gmail"))
+        #expect(row.lines.flatMap { says($0.says) }.contains { $0.text.contains("zoe@example.com") })
+        #expect((rows.first?["email_scope"] as? [String: Any])?["connection_id"] as? String == "gmail-work")
     }
 
     /// A requirement this phone can't read is still a requirement.

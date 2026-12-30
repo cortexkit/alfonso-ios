@@ -4,6 +4,21 @@ import Testing
 @testable import Alfonso
 
 enum ConnectionsFixture {
+    /// A permission-list row for the connection rule in `rule()`.
+    static func permissionRow(id: String = "rule", scope: String = "target_rule") -> [String: Any] {
+        ["id": id, "module": "plexus", "holder": ["kind": "any"], "subject_label": "Send mail",
+         "scope": scope, "scope_label": "To case@example.test", "granted_at_ms": 1_000_000]
+    }
+
+    static func permissionList(_ rows: [[String: Any]], version: String = "v", status: String = "ok") -> Data {
+        data(["version": version, "modules": [["module": "plexus", "status": status, "grants": rows]]])
+    }
+
+    @MainActor static func permissionDriver(_ client: ConnectionsFixtureClient) -> PermissionDriver {
+        let hands = AppPermissionHands(client: { $0 == client.id ? client : nil }, clock: { _ in nil }, registry: .shared)
+        return PermissionDriver(computers: [.init(id: client.id, name: client.id.capitalized)], hands: hands)
+    }
+
     static func unavailableAction(_ example: String, operation: FedOperation = .policiesList) throws -> Data {
         typealias Object = [String: Any]
         let file = TestFolders.fixtures
@@ -67,8 +82,10 @@ enum ConnectionsFixture {
 
     static func data(_ object: Any) -> Data { FleetTestReplies.data(object) }
 
-    @MainActor static func open(_ computer: ConnectionsFixtureClient) async throws -> ConnectionsModel {
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+    /// `permissions` are what the page offers removals from. The caller keeps them.
+    @MainActor static func open(_ computer: ConnectionsFixtureClient, permissions: PermissionDriver? = nil) async throws -> ConnectionsModel {
+        let model = ConnectionsModel()
+        model.permissions = permissions
         model.updateComputers([computer.source], accountID: "signed-in")
         model.open()
         model.show(.init(computerID: computer.id, connectionID: "connection"))
@@ -79,7 +96,7 @@ enum ConnectionsFixture {
     }
 }
 
-actor ConnectionsFixtureClient: ManagementClient {
+actor ConnectionsFixtureClient: ManagementClient, ConfigConsentSessions, GrantBatchSessionSnapshot {
     enum Reply: Sendable {
         case queueFull
         /// The whole recorded refusal, with its detail.
@@ -115,6 +132,12 @@ actor ConnectionsFixtureClient: ManagementClient {
     }
 
     nonisolated let id: String
+    nonisolated let computerID: String?
+    nonisolated let sessionsInstalled = AsyncStream<Void> { $0.finish() }
+    nonisolated let sessionsEnded = AsyncStream<Void> { $0.finish() }
+    nonisolated let catalogsChanged = AsyncStream<Void> { $0.finish() }
+    nonisolated func presenceSessionSerial() -> UInt64? { computerID == nil ? nil : 1 }
+    func liveSessionSerial() async -> UInt64? { presenceSessionSerial() }
     nonisolated var source: PermissionsComputer { .init(id: id, name: id.capitalized, client: self) }
     private var replies: [String: Reply] = [:]
     private var queue: [String: [(Reply, ConnectionLatch?)]] = [:]
@@ -131,7 +154,10 @@ actor ConnectionsFixtureClient: ManagementClient {
     private(set) var completedDispatchAttempts = 0
     private(set) var lookups = 0
 
-    init(_ id: String = "home") { self.id = id }
+    init(_ id: String = "home", withSession: Bool = false) {
+        self.id = id
+        computerID = withSession ? id : nil
+    }
 
     func respond(_ operation: FedOperation, _ reply: Reply) { replies[operation.rawValue] = reply }
     /// With `limit` only to the reads that ask for as many rows from the start: a page's own reads go on beside those of the page above it.
@@ -154,7 +180,11 @@ actor ConnectionsFixtureClient: ManagementClient {
     func holdRetryDispatch(_ gate: ConnectionLatch) { retryGate = gate }
     func holdReply(_ gate: ConnectionLatch) { replyGate = gate }
 
-    func isOperationAvailable(_ method: String) async -> Bool { !blocked.contains(method) }
+    func isOperationAvailable(_ method: String) async -> Bool {
+        guard !blocked.contains(method) else { return false }
+        // Existing connection fixtures speak the older service unless they supply a preparation reply.
+        return method != FedOperation.rulesPrepare.rawValue || replies[method] != nil || queue[method]?.isEmpty == false
+    }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         calls.append(.init(method: method, params: params))
@@ -175,7 +205,7 @@ actor ConnectionsFixtureClient: ManagementClient {
         case FedOperation.policiesList.rawValue: return ConnectionsFixture.policies()
         case FedOperation.auditList.rawValue: return ConnectionsFixture.emptyAudit
         case FedOperation.permissionsListAll.rawValue:
-            return try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list([]), method: method)
+            return ConnectionsFixture.data(["version": "v", "modules": [["module": "plexus", "status": "ok", "grants": [[String: Any]]()]]])
         case FedOperation.agentFleetIdentity.rawValue, FedOperation.fleetStatus.rawValue:
             return FleetTestReplies.half(roster.map { ["agentId": $0.id, "displayName": $0.name] }, method: method)
         default: throw FedFailure.disconnected
@@ -184,22 +214,33 @@ actor ConnectionsFixtureClient: ManagementClient {
 
     func callTracked(method: String, params: [String: any Sendable],
                      dispatchAllowed: (@Sendable () -> Bool)?) async throws -> ManagementTrackedReply {
+        #expect(dispatchAllowed != nil)
+        return try await tracked(method: method, params: params, dispatchAllowed: dispatchAllowed)
+    }
+
+    func callTracked(method: String, params: [String: any Sendable]) async throws -> ManagementTrackedReply {
+        try await tracked(method: method, params: params, dispatchAllowed: nil)
+    }
+
+    private func tracked(method: String, params: [String: any Sendable],
+                         dispatchAllowed: (@Sendable () -> Bool)?) async throws -> ManagementTrackedReply {
         dispatchAttempts += 1
         defer { completedDispatchAttempts += 1 }
         let dispatch = dispatchGate
         dispatchGate = nil
         await dispatch?.wait()
-        #expect(dispatchAllowed != nil)
-        guard dispatchAllowed?() == true else { throw UndispatchedCallError(ManagementDispatchVeto()) }
+        guard dispatchAllowed?() != false else { throw UndispatchedCallError(ManagementDispatchVeto()) }
         if let retry = retryGate {
             // The first attempt never left the client. A fresh session checks
             // the same dispatch predicate again before it can send the retry.
             retryGate = nil
             retryDispatchAttempts += 1
             await retry.wait()
-            guard dispatchAllowed?() == true else { throw UndispatchedCallError(ManagementDispatchVeto()) }
+            guard dispatchAllowed?() != false else { throw UndispatchedCallError(ManagementDispatchVeto()) }
         }
-        let reply = replies[method] ?? .body(ConnectionsFixture.data(["outcome": "set"]))
+        let next = queue[method]?.first
+        if next != nil { queue[method]?.removeFirst() }
+        let reply = next?.0 ?? replies[method] ?? .body(ConnectionsFixture.data(["outcome": "set"]))
         switch reply {
         case .notSent, .queueFull: break
         default: writes.append(.init(method: method, params: params))
@@ -207,6 +248,7 @@ actor ConnectionsFixtureClient: ManagementClient {
         let wait = replyGate
         replyGate = nil
         await wait?.wait()
+        await next?.1?.wait()
         return .init(body: try reply.read(), effect: "effect")
     }
 

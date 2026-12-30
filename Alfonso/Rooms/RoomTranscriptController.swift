@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 @MainActor
@@ -106,7 +107,7 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
             if let self, let id = self.rowKeys[key], let row = self.applied[id] {
                 cell?.linkScope = { [weak self] in self?.linkScope(machine: $0) }
                 cell?.configure(row, showProblem: { [weak self] id, mark in
-                    self?.presentSendProblem(id, from: mark)
+                    self?.presentTrouble(id, from: mark)
                 }) { [weak self] in self?.perform($0) }
             }
             return cell
@@ -491,56 +492,22 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
         }
     }
 
-    enum ProblemAction {
-        case tryNow, edit, copy, delete
-
-        var title: String {
-            switch self {
-            case .tryNow: String(localized: .Rooms.tryNow)
-            case .edit: String(localized: .Rooms.postEdit)
-            case .copy: String(localized: .Rooms.postCopy)
-            case .delete: String(localized: .Rooms.postDelete)
-            }
-        }
-    }
-
-    /// What the card of an unsent post offers. A post for a computer that is
-    /// gone can be copied, too, since it isn't sent again by itself.
-    static func problemActions(for row: RoomPendingPost) -> [ProblemAction] {
-        guard row.write.sendId != nil, let problem = row.problem else { return [] }
-        if RoomPostOutbox.isForRemovedComputer(problem) { return [.edit, .copy, .delete] }
-        return SendProblemCard.ActionKind.offered(for: problem.kind, sendingAgainAllowed: false).compactMap { kind -> ProblemAction? in
-            switch kind {
-            case .tryNow: .tryNow
-            case .edit: .edit
-            case .delete: .delete
-            case .sendAgain: nil
-            }
-        }
-    }
-
-    private func presentSendProblem(_ id: String, from mark: UIView) {
+    private func presentTrouble(_ id: String, from mark: UIView) {
         let presenter = parent ?? self
         guard presenter.presentedViewController == nil, model.activeRoomId == roomId,
-              let row = model.pendingPosts.first(where: { $0.id == id }), let problem = row.problem else { return }
-        guard problem.kind == .waiting || problem.kind == .refused else { return }
-        let actions: [SendProblemCard.Action] = Self.problemActions(for: row).map { kind in
-            let title = kind.title
-            return SendProblemCard.Action(id: title, title: title, role: kind == .delete ? .destructive : nil,
-                isProminent: kind == .tryNow || kind == .edit) { [weak self, weak presenter] in
+              let row = model.pendingPosts.first(where: { $0.id == id }), let trouble = row.trouble else { return }
+        let first = trouble.buttons.first { $0.command != .delete }?.command
+        let actions = trouble.buttons.map { button in
+            SendProblemCard.Action(id: button.title, title: button.title, role: button.command == .delete ? .destructive : nil,
+                                   isProminent: button.command == first) { [weak self, weak presenter] in
                 presenter?.dismiss(animated: true) { [weak self] in
                     guard let self, model.activeRoomId == roomId else { return }
-                    switch kind {
-                    case .tryNow: model.resendPost(row)
-                    case .edit, .delete: Task { [model] in await model.dismissPost(row, edit: kind == .edit) }
-                    case .copy: TextCopyDestination().copy(row.write.text ?? "")
-                    }
+                    Task { [model] in await model.carryOut(button.command, on: row) }
                 }
             }
         }
         presenter.view.endEditing(true)
-        SendProblemCard(problem: problem, note: row.removalFailure, actions: actions)
-            .present(from: presenter, at: mark, delegate: sendProblemDelegate)
+        SendProblemCard(trouble: trouble, actions: actions).present(from: presenter, at: mark, delegate: sendProblemDelegate)
     }
 
     func collectionView(_ collectionView: UICollectionView, willDisplay cell: UICollectionViewCell, forItemAt indexPath: IndexPath) {

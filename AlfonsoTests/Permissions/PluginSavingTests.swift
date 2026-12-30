@@ -451,8 +451,8 @@ struct PluginSavingTests {
         let reply = try JSONSerialization.data(withJSONObject: P.prepared())
         let access = try PluginAccess([.init(package: P.notes, reply: reply)], for: P.ada,
                                       place: .init(thisComputer: P.studio, fonsos: .known([.init(agentID: P.ada, name: "Ada")])))
-        let signing = Unclear(.confirm, on: .init(id: ConfigConsentClient.sampleComputer, name: "Studio", client: phone.client), keys: keys)
-        let content = RecordSigning.Content(parts: access.all.compactMap(\.grant).compactMap(RecordSigning.Content.Part.init), belongsTogether: false)
+        let signing = Unclear(on: .init(id: ConfigConsentClient.sampleComputer, name: "Studio", client: phone.client), keys: keys)
+        let content = RecordSigning.Content(parts: access.all.compactMap(\.grant).compactMap(RecordSigning.Content.Part.init))
         signing.show(content, from: try #require(access.records))
         #expect(signing.blocker == .unreadable && !signing.canSign)
         await signing.confirm(content, reason: "?")

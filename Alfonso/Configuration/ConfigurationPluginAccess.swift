@@ -188,11 +188,11 @@ extension ConfigurationModel {
         // After Approvals has it, nobody can say that nothing was sent.
         let isSent = signed.container != nil
         if signingPhone.nowMs > signed.signature.untilMs {
-            return isSent ? PermissionSigningWords.tooLateAgain(computer) : PermissionSigningWords.tooLate(.turnOn)
+            return isSent ? PermissionSigningWords.tooLateAgain(computer) : PermissionSigningWords.tooLate
         }
         if let known = signingPhone.keys.registry.registration(computerID: client.management.computerID)?.keyFingerprint,
            known != signed.signature.signed.registration.keyFingerprint {
-            return isSent ? PermissionSigningWords.otherKeyAgain(.turnOn, computer) : PermissionSigningWords.otherKey(.turnOn)
+            return isSent ? PermissionSigningWords.otherKeyAgain(computer) : PermissionSigningWords.otherKey
         }
         return nil
     }

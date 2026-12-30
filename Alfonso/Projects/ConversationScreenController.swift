@@ -17,13 +17,13 @@ final class ConversationScreenController: UIViewController {
     private var detailButtonWidth: NSLayoutConstraint?
     private var chatColumn: ChatDetailColumn?
 
-    init(label: String, session: String, sender: any AlfonChatSender, client: any ManagementClient,
+    init(label: String, session: String, client: any ManagementClient,
          harness: String = ConversationHarness.chat, store: SentMessageStore = .shared,
          copies: ChatListCopies = AppStores.current.chatCopies, readOnly: Bool = false,
          levelWiring: ChatLevelWiring,
          referenceDirectory: AgentCreatureDirectory = .shared, pushPeerThread: ((PeerThreadRoute) -> Void)? = nil) {
         self.referenceDirectory = referenceDirectory
-        chat = AlfonChatViewController(agentLabel: label, session: session, sender: sender, client: client,
+        chat = AlfonChatViewController(agentLabel: label, session: session, client: client,
             harness: harness, levelWiring: levelWiring,
             store: store, copies: copies,
             readOnly: readOnly, opensSessionDetailsWhenReadOnly: true)

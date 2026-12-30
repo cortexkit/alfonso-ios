@@ -108,6 +108,7 @@ struct FlowActionLedger: Equatable {
 
     enum Notice: Equatable, Sendable {
         case refused(code: String, causes: Trouble.Causes? = nil)
+        case waitsForCard(id: String)
         case notSent
         /// The answer was lost, and no list has shown the wanted state.
         case unsure
@@ -123,6 +124,8 @@ struct FlowActionLedger: Equatable {
     private(set) var moment = 0
     private var answers: [Key: Counted<String>] = [:]
     private var lost: [Key: Counted<FlowAction>] = [:]
+    /// The moment at which a refusal has named the request that the automation waits for.
+    private var filed: [Key: Int] = [:]
 
     /// False when something is already under way for this flow; then nothing
     /// may be sent.
@@ -147,6 +150,11 @@ struct FlowActionLedger: Equatable {
         case let .failed(.refused(code, causes)):
             underway[key] = nil
             notices[key] = .refused(code: code, causes: causes)
+        case let .failed(.waitsForCard(id)):
+            underway[key] = nil
+            notices[key] = .waitsForCard(id: id)
+            moment += 1
+            filed[key] = moment
         case .failed(.notSent):
             underway[key] = nil
             notices[key] = .notSent
@@ -169,9 +177,14 @@ struct FlowActionLedger: Equatable {
 
     /// Takes in rows that a computer sent, asked for at `asked`.
     mutating func listed(_ rows: [FlowSummary], computerID: String, asked: Int) {
-        guard !answers.isEmpty || !lost.isEmpty else { return }
+        guard !answers.isEmpty || !lost.isEmpty || !notices.isEmpty else { return }
         for row in rows {
             let key = Key(computerID: computerID, flowID: row.flowId)
+            // After a restore, all automations of a computer wait until the person has chosen whether they go on. The row has come
+            // to say so and to lead to that choice, so the refusal would only say it a second time.
+            if row.restore != nil, case .refused(FlowRefusal.restorePending, _)? = notices[key] { notices[key] = nil }
+            // The person has answered the request since, or it has ended. The row says what the automation waits for now, if for anything.
+            if case .waitsForCard? = notices[key], let since = filed[key], asked >= since, !row.waitsForApproval { notices[key] = nil }
             if let answer = answers[key], asked >= answer.moment { answers[key] = nil }
             guard let tap = lost[key], asked >= tap.moment else { continue }
             if tap.value.isShown(by: row.state) {
@@ -242,6 +255,9 @@ final class FlowActions {
         case .failed(.unknown):
             await readList()
             ledger.leaveUndecided(key)
+        // The automation's row is older than the restore of its computer, so the list is read again.
+        case .failed(.refused(FlowRefusal.restorePending, _)):
+            await readList()
         case .failed: break
         }
     }
@@ -267,6 +283,8 @@ struct FlowControls {
     /// The flow's row in the newest list, or nil when no list has it.
     let row: () -> FlowSummary?
     let served: () -> Set<FlowAction>
+    /// Set while a review after a restore holds the flow back.
+    var held: () -> AutomationReview.Held? = { nil }
     /// Pauses or resumes the flow.
     let change: (FlowAction) async -> Void
 

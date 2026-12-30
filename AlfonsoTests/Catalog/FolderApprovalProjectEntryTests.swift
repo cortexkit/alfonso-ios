@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -19,51 +20,36 @@ struct FolderApprovalProjectEntryTests {
         defer { Task { await client.release(.read(1)) } }
         page.loadViewIfNeeded()
         model.setFoldersVisible(true)
-        await client.waitFor(.read(1))
-        #expect(words(on: page).filter { $0.hasPrefix("/") } == routeRoots)
+        try await readTestProgress { await client.reached.contains(.read(1)) }
+        #expect(words(on: page).contains(ProjectFolderVisit.routeRoot) == !routeRoots.isEmpty)
         #expect(!words(on: page).contains("Approve…"))
 
         await client.release(.read(1))
-        try await readTestProgress { model.folderApprovals?.state == .loaded && model.packLine != nil }
-        let words = words(on: page)
-        #expect(words.filter { $0.hasPrefix("/") } == [ProjectFolderVisit.path, ProjectFolderVisit.archive])
-        #expect(words.contains("Approve…"))
-        #expect(words.contains("Approved"))
-        let warning = try #require(words.firstIndex(of: FolderApprovalLayout.warning))
-        let archive = try #require(words.firstIndex(of: ProjectFolderVisit.archive))
-        let kind = try #require(words.firstIndex(of: "Kind"))
-        let pack = try #require(words.firstIndex(of: "Memory pack"))
+        try await readTestProgress { model.folderApprovals?.page?.projects.count == 2 && model.packLine != nil }
+        let paths = model.folderApprovals?.page?.projects.map { FolderMarkedText.plain($0.path.flatMap(\.parts)) }
+        #expect(paths == [ProjectFolderVisit.path, ProjectFolderVisit.archive])
+        let visible = words(on: page)
+        #expect(visible.contains("Approve…"))
+        #expect(visible.contains("Approved"))
+        #expect(!visible.contains { $0.contains("/work/birch") || $0.contains("/work/fern") })
+        let warning = try #require(visible.firstIndex { $0.hasPrefix("Approve only folders you trust.") })
+        let archive = try #require(visible.firstIndex { $0.contains(ProjectFolderVisit.archive) })
+        let kind = try #require(visible.firstIndex(of: "Kind"))
+        let pack = try #require(visible.firstIndex(of: "Memory pack"))
         #expect(archive < warning && warning < kind && warning < pack)
         #expect(await client.frames.isEmpty)
     }
 
-    @Test func emptyRouteShowsTheUnverifiedInventoryRootWithoutEchoingAnUnsafePath() async throws {
-        let visit = try ProjectFolderVisit(inventory: ProjectFolderVisit.inventory(identity: "unknown", includeUnsafe: true))
-        let page = visit.projectPage(roots: [])
-        defer { page.stop() }
-        page.loadViewIfNeeded()
-        visit.projectModel.setFoldersVisible(true)
-        try await readTestProgress { visit.projectModel.folderApprovals?.state == .loaded }
-        let words = words(on: page)
-        #expect(words.contains(ProjectFolderVisit.path))
-        #expect(words.contains("Can’t verify this folder."))
-        #expect(words.allSatisfy { !$0.contains("should not speak") })
-        #expect(!words.contains("Approve…"))
-        #expect(!words.contains("Approved"))
-        #expect(!words.contains("No folders for this project."))
-        #expect(await visit.client.frames.isEmpty)
-    }
-
     @Test(arguments: ["empty", "duplicate", "malformedRoots", "foreignID", "badEnvelope"])
     func onlyAnExactReadableListingCanShowAnEmptyProject(_ answer: String) async throws {
-        typealias Inventory = FolderApprovalInventoryFixtures
-        let project = Inventory.project(id: ProjectFolderVisit.projectID, roots: [])
+        let id = ProjectFolderVisit.projectID
+        let project: [String: Any] = ["projectId": id, "name": "Field Notes", "roots": [String](), "rootRecords": [[String: Any]]()]
         let wire: Data
         switch answer {
-        case "empty": wire = try Inventory.data(projects: [project])
-        case "duplicate": wire = try Inventory.data(projects: [project, project])
-        case "malformedRoots": wire = try Inventory.data(projects: [Inventory.project(id: ProjectFolderVisit.projectID, roots: [3])])
-        case "foreignID": wire = try Inventory.data(projects: [Inventory.project(id: "unrelated", roots: [])])
+        case "empty": wire = try PretendFolders.list(projects: [project])
+        case "duplicate": wire = try PretendFolders.list(projects: [project, project])
+        case "malformedRoots": wire = try PretendFolders.list(projects: [project.merging(["roots": [3]]) { _, other in other }])
+        case "foreignID": wire = try PretendFolders.list(projects: [PretendFolders.project("pj-birch")])
         default: wire = Data(#"{"projects":[]}"#.utf8)
         }
         let visit = try ProjectFolderVisit(inventory: wire)
@@ -72,51 +58,18 @@ struct FolderApprovalProjectEntryTests {
         page.loadViewIfNeeded()
         visit.projectModel.setFoldersVisible(true)
         try await readTestProgress {
-            guard let state = visit.projectModel.folderApprovals?.state else { return false }
-            return state == .loaded || state == .unreadable
+            guard await visit.client.reads == 1, let page = visit.projectModel.folderApprovals?.page else { return false }
+            return page.nothing || page.notes.contains {
+                let words = CauseText().string($0)
+                return words == "Couldn’t read the folders." || words.contains("can’t be shown here")
+            }
         }
-        let words = words(on: page)
-        #expect(words.contains("No folders for this project.") == (answer == "empty"))
-        #expect(words.contains(ProjectFolderVisit.routeRoot) == (answer != "empty"))
-        #expect(words.contains("Try again") == (answer != "empty"))
+        let visible = words(on: page)
+        #expect(visible.contains("No folders.") == (answer == "empty"))
+        #expect(visible.contains(ProjectFolderVisit.routeRoot) == (answer != "empty"))
+        #expect(visible.contains("Try again") == (answer != "empty" && answer != "malformedRoots"))
+        #expect(!visible.contains("Approve…"))
         #expect(await visit.client.frames.isEmpty)
-    }
-
-    @Test(arguments: ["move", "project", "disappear"])
-    func lateHolderArmsButAnIdentityChangeRevokesBeforeTheFinalFrame(_ change: String) async throws {
-        let visit = try ProjectFolderVisit(holder: nil)
-        let model = visit.projectModel
-        defer { model.stop() }
-        #expect(model.start(on: ProjectFolderVisit.key) == nil)
-        model.setFoldersVisible(true)
-        #expect(model.folderApprovals == nil)
-        #expect(await visit.client.readCount == 0)
-        visit.holder = .init()
-        try await readTestProgress { model.folderApprovals?.state == .loaded }
-        let folders = try #require(model.folderApprovals)
-        let row = try #require(folders.scopedProjectRows?.first)
-        let choice = try #require(folders.choice(for: row))
-        let client = visit.client
-        await client.hold(.frame(1))
-        let tap = Task { await folders.approve(choice) }
-        defer { Task { await client.release(.frame(1)) } }
-        await client.waitFor(.frame(1))
-        // The live host notifies the old visit before changing its holder inputs.
-        model.projectHolderWillChange()
-        #expect(!folders.isPresented)
-        visit.holder = switch change {
-        case "move": .init(key: "other-computer")
-        case "project": .init(projectID: "unrelated")
-        default: nil
-        }
-        await client.release(.frame(1))
-        await tap.value
-        #expect(await client.entered == ["approve_root_confirmed"])
-        #expect(await client.frames.isEmpty)
-        #expect(model.folderApprovals == nil)
-        visit.holder = .init()
-        try await readTestProgress { model.folderApprovals?.state == .loaded }
-        #expect(model.folderApprovals !== folders)
     }
 
     @Test func theLiveRouterRegistersTheProjectAndHomeRevokesBeforePublishingHolderChanges() throws {

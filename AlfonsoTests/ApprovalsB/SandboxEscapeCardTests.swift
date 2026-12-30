@@ -140,9 +140,6 @@ struct SandboxEscapeCardTests {
             #expect(request.reason.text == "Show the inventory report in the example folder.")
             #expect(record.expiresAtMs == 1_800_000_600_000)
             #expect(record.defaultChoiceID == "decline")
-            let worker = !isDevelopment && ["phone-get", "run-once", "desktop-get"].contains(name)
-            #expect(SandboxEscapeCard.headerAgentLine(record.subject) == (worker ? "Lark asks" : "Lark"), "\(name)")
-            #expect(ElicitationCardPresentation.workerLine(record.subject) == (worker ? "A worker asked." : nil))
             if states[name] == "pending" {
                 #expect(try sharedChoices(record) == ["run_once", "decline"], "\(name)")
             }
@@ -156,25 +153,12 @@ struct SandboxEscapeCardTests {
         let notes = AgentPagePresentation.attentionApprovals(consents: [record], unreadable: [], directory: lark)
         let note = try #require(notes.first)
         #expect(note.question == "Run one command outside the sandbox?")
-        #expect(note.byline == "A worker of Lark")
-        // The computer says the name of a Fonso that this phone doesn't know, so its id stands beside it.
+        #expect(note.byline == "One of Lark’s workers asks")
+        // The ordinary card is allowed to supply a label, but the phone has no creature for it.
         let unknown = AgentPagePresentation.attentionApprovals(consents: [record], unreadable: [], directory: AgentCreatureDirectory())
-        #expect(unknown.first?.byline == "A worker of Lark ‹agent-lark›")
+        #expect(unknown.first?.byline == "One of Lark’s workers asks")
+        #expect(unknown.first?.creature == nil)
         #expect(note.source == .consent(cardKey: record.id))
-    }
-
-    @Test func aSandboxWorkerTitleNeedsDaemonAttribution() throws {
-        var wire = try F.pending()
-        var subject = try #require(wire["subject"] as? [String: Any])
-        subject["workerTitle"] = "Inspect reports"
-        wire["subject"] = subject
-        let worker = try ElicitationRecord(wire: wire)
-        #expect(SandboxEscapeCard.headerAgentLine(worker.subject) == "Lark asks")
-        #expect(ElicitationCardPresentation.workerLine(worker.subject) == "A worker asked: ‹Inspect reports›.")
-        subject["agentId"] = nil
-        wire["subject"] = subject
-        let unattributed = try ElicitationRecord(wire: wire)
-        #expect(ElicitationCardPresentation.workerLine(unattributed.subject) == nil)
     }
 
     @Test func listAndGetDeclareTheFeature() async throws {

@@ -178,20 +178,6 @@ import Testing
     }
 }
 
-@MainActor struct SingleComputerJoinPreservationTests {
-    @Test func oneComputerKeepsLastCompleteJoinWhenOnlyOneHalfAnswers() async throws {
-        let client = ReadTestComputer("old")
-        let store = AgentFleetStore(client: client)
-        let first = try await store.fetch()
-        await client.rename("new")
-        await client.fail([FedOperation.fleetStatus.rawValue])
-        let snapshot = try await store.fetch()
-        #expect(snapshot.rows == first.rows)
-        #expect(snapshot.staleSources == [.residence])
-        #expect(snapshot.unreachable.isEmpty)
-    }
-}
-
 @MainActor struct FleetCacheConversationTests {
     @Test func liveSessionReplacesAChatBuiltFromACachedResidence() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)

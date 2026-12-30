@@ -15,8 +15,8 @@ struct TroubleTests {
             .signInAgain: .signIns, .openSignIns: .signIns, .replaceKey: .signIns, .removeOneKey: .signIns,
             .openPermissions: .permissions, .openApprovals: .approvals,
             .unlockVault: nil, .openSettings: nil, .openUpdates: nil, .restartModule: nil, .installProgram: nil, .chooseModel: nil,
-            .raiseLimit: nil, .openProvider: nil, .signInToCortexKit: nil, .updateApp: nil, .downloadModel: nil, .openFonsos: nil, .repairRoom: nil,
-            .openAutomations: nil,
+            .raiseLimit: nil, .openProvider: nil, .signInToCortexKit: nil, .updateApp: nil, .downloadModel: nil, .openFonsos: .fonsos, .repairRoom: nil,
+            .openAutomations: .automations, .openComputers: .computers,
         ]
         for step in CauseWords.Step.allCases {
             guard let place = places[step] else { Issue.record("nobody has decided about \(step.rawValue)"); continue }

@@ -472,6 +472,7 @@ final class ReviewNoteComposer: ReviewFormSheetController {
 
     private func makeVoiceInput(for field: UITextView, replacement: Bool) -> VoiceInputButton {
         let voice = VoiceInputButton(field: field, transport: model.voiceTransport, agentID: model.target.agentID)
+        voice.visibleWords = { [weak self] in [self?.draft.anchor?.file?.exact].compactMap { $0 } }
         voice.onTextInserted = { [weak self] session in
             guard let self else { return }
             model.keepVoiceSession(session, noteID: draft.clientNoteId, replacement: replacement)
@@ -723,6 +724,11 @@ final class ReviewNoteThread: ReviewFormSheetController {
         answer.onChange = { [weak self] _ in self?.refreshAnswerButton(); self?.view.setNeedsLayout() }
         answer.onEndEditing = { [weak self] in self?.finishEdit() }
         voiceInput.onVisibilityChange = { [weak self] in self?.view.setNeedsLayout() }
+        // The quoted text and what the Fonso has written. The person's own words stay out.
+        voiceInput.visibleWords = { [weak self] in
+            guard let self, let note = model.threadNote(noteID) else { return [] }
+            return [note.anchor?.file?.exact].compactMap { $0 } + note.replies.filter { $0.author.kind != "user" }.map(\.text)
+        }
         refresh()
     }
 

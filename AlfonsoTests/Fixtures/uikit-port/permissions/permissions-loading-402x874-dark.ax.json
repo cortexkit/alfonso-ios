@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        191,
-        216
+        36,
+        220
       ],
       [
-        20,
-        20
+        153.33333333333334,
+        14.333333333333343
       ]
     ],
+    "label" : "Studio hasn’t answered yet",
     "readingOrder" : 3,
-    "traits" : 512,
-    "value" : "1"
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -77,16 +77,106 @@
     ],
     "frame" : [
       [
-        133,
-        248
+        36,
+        282.33333333333337
       ],
       [
-        136,
-        15.666666666666686
+        127,
+        14.333333333333314
       ]
     ],
     "label" : "Reading permissions…",
     "readingOrder" : 4,
     "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        19.999999999999996,
+        332.6666666666667
+      ],
+      [
+        39.66666666666666,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 5,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        357
+      ],
+      [
+        362,
+        44.666666666666686
+      ]
+    ],
+    "label" : "Services of CortexKit",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        401.6666666666667
+      ],
+      [
+        362,
+        44.666666666666686
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        446.33333333333337
+      ],
+      [
+        362,
+        44.666666666666686
+      ]
+    ],
+    "label" : "Automations",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        491.00000000000006
+      ],
+      [
+        362,
+        44.333333333333314
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 9,
+    "traits" : 1
   }
 ]

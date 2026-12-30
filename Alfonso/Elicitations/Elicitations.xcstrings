@@ -1,42 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "access_add": {
-      "comment": "Question of a request: a new plugin wants to sign in to the vault. The vault is the place on a computer that keeps passwords and keys. name: the plugin, such as Mail Helper.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add the plugin “%(name)@”?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(name)@” eklentisi eklensin mi?"
-          }
-        }
-      }
-    },
-    "access_add_code": {
-      "comment": "Question of a request: a new plugin wants to sign in to the vault. The vault is the place on a computer that keeps passwords and keys. name: the plugin’s technical name, such as mail-helper, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Add the plugin %(name)@?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ eklentisi eklensin mi?"
-          }
-        }
-      }
-    },
     "access_added": {
       "comment": "How a request for a sign-in ended: the access that it asked for has been added in another way.",
       "extractionState": "manual",
@@ -51,78 +15,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Erişim eklendi"
-          }
-        }
-      }
-    },
-    "access_give_module": {
-      "comment": "Question of a request for access to the vault. The vault is the place on a computer that keeps passwords and keys. name: the technical name of a service on the computer that the app doesn’t know, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give the module %(name)@ more access?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ modülüne daha fazla erişim verilsin mi?"
-          }
-        }
-      }
-    },
-    "access_give_part": {
-      "comment": "Question of a request for access to the vault. The vault is the place on a computer that keeps passwords and keys. name: a service on the computer, such as Synapse.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give %(name)@ more access?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ bölümüne daha fazla erişim verilsin mi?"
-          }
-        }
-      }
-    },
-    "access_give_plugin": {
-      "comment": "Question of a request for access to the vault. The vault is the place on a computer that keeps passwords and keys. name: the plugin’s technical name, such as mail-helper, in typewriter letters.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Give the plugin %(name)@ more access?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ eklentisine daha fazla erişim verilsin mi?"
-          }
-        }
-      }
-    },
-    "access_unreadable": {
-      "comment": "Stands in the place of a request for access to the vault that this version of the app can’t read.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request can't be read here, so it can't be approved."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu istek burada okunamıyor, bu yüzden onaylanamıyor."
           }
         }
       }
@@ -415,24 +307,6 @@
         }
       }
     },
-    "approval_worker_title": {
-      "comment": "Line on a request’s page: a helper of a Fonso asked. title: what that helper works on, such as Inspect reports.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker asked: ‹%(title)@›."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bunu isteyen yardımcı ajan: ‹%(title)@›."
-          }
-        }
-      }
-    },
     "asker_not_yours": {
       "comment": "Line below the id of whoever asks for a secret: the phone doesn’t have that Fonso in its list.",
       "extractionState": "manual",
@@ -465,42 +339,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir yardımcı ajan"
-          }
-        }
-      }
-    },
-    "bell_approval_from": {
-      "comment": "Title of a request to change a computer’s settings. computer: the name of the computer that asks, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From %(computer)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ bilgisayarından"
-          }
-        }
-      }
-    },
-    "bell_approval_from__the_computer": {
-      "comment": "Title of a request to change a computer’s settings. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "From the computer"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bilgisayardan"
           }
         }
       }
@@ -1333,42 +1171,6 @@
         }
       }
     },
-    "flow_install": {
-      "comment": "Heading of a request to install an automation. An automation is an automation that runs on the computer by itself. automation: its name, such as daily-report.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install %(flow)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomasyon yükleme: %(flow)@"
-          }
-        }
-      }
-    },
-    "flow_install__a_flow": {
-      "comment": "Heading of a request to install an automation whose name can’t be read. An automation is an automation that runs on the computer by itself.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Install an automation"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomasyon yükleme"
-          }
-        }
-      }
-    },
     "flow_runs_on": {
       "comment": "Label beside the name of the computer on which an automation runs.",
       "extractionState": "manual",
@@ -1861,78 +1663,6 @@
         }
       }
     },
-    "media_bell_cost": {
-      "comment": "One line in the list of requests, for a request to spend money. cost: an amount, such as $1.12. name: the Fonso who asks. output: what it wants to make, in the computer’s words, such as one 8-second video.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cost: %(cost)@ · %(name)@: %(output)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutar: %(cost)@ · %(name)@: %(output)@"
-          }
-        }
-      }
-    },
-    "media_bell_cost__a_fonso": {
-      "comment": "One line in the list of requests, for a request to spend money by a Fonso whose name isn’t known. cost: an amount, such as $1.12. output: what it wants to make, in the computer’s words, such as one 8-second video.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cost: %(cost)@ · A Fonso: %(output)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutar: %(cost)@ · Bir Fonso: %(output)@"
-          }
-        }
-      }
-    },
-    "media_bell_estimate": {
-      "comment": "One line in the list of requests, for a request to spend money that can cost more than expected. estimate: the expected amount, such as $1.12. reserve: the amount that is held back until the real cost is known, such as $1.68. name: the Fonso who asks. output: what it wants to make, in the computer’s words.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estimate: %(estimate)@ · To reserve: %(reserve)@ · %(name)@: %(output)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tahmini tutar: %(estimate)@ · Ayrılacak tutar: %(reserve)@ · %(name)@: %(output)@"
-          }
-        }
-      }
-    },
-    "media_bell_estimate__a_fonso": {
-      "comment": "One line in the list of requests, for a request to spend money that can cost more than expected, by a Fonso whose name isn’t known. estimate: the expected amount, such as $1.12. reserve: the amount that is held back until the real cost is known. output: what it wants to make, in the computer’s words.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Estimate: %(estimate)@ · To reserve: %(reserve)@ · A Fonso: %(output)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tahmini tutar: %(estimate)@ · Ayrılacak tutar: %(reserve)@ · Bir Fonso: %(output)@"
-          }
-        }
-      }
-    },
     "media_deny": {
       "comment": "Button of a request to spend money on a picture, a video or a sound: no.",
       "extractionState": "manual",
@@ -2301,48 +2031,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Botlarınızın bugün yapabildikleri korunsun mu?"
-          }
-        }
-      }
-    },
-    "permission_many": {
-      "comment": "One line in the list of requests. question: the request’s own question, a whole sentence such as “Allow this access?”. count: how many permissions it lists.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(question)@ %(count)lld permission."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(question)@ %(count)lld permissions."
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(question)@ %(count)lld izin."
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(question)@ %(count)lld izin."
-                }
-              }
-            }
           }
         }
       }
@@ -3475,42 +3163,6 @@
         }
       }
     },
-    "settings_on": {
-      "comment": "Heading of a request to change a computer’s settings. computer: its name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings on %(computer)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ bilgisayarındaki ayarlar"
-          }
-        }
-      }
-    },
-    "settings_on__the_computer": {
-      "comment": "Heading of a request to change a computer’s settings. Use this form when the computer’s name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Settings on the computer"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bilgisayardaki ayarlar"
-          }
-        }
-      }
-    },
     "show_all": {
       "comment": "Button below a long text that is cut off: shows the whole text.",
       "extractionState": "manual",
@@ -3687,174 +3339,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bilgisayardaki kasa"
-          }
-        }
-      }
-    },
-    "wants_login": {
-      "comment": "Question of a request: a yes lets a Fonso sign in to a website. site: its address, such as shop.example.com. name: what the person calls the saved login.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in to %(site)@ with the saved login “%(name)@”?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(name)@” adlı kayıtlı giriş bilgisiyle %(site)@ sitesinde oturum açılsın mı?"
-          }
-        }
-      }
-    },
-    "wants_login_several": {
-      "comment": "Question of a request: a yes lets a Fonso sign in to the websites that are listed below. name: what the person calls the saved login.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sign in with the saved login “%(name)@”?"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(name)@” adlı kayıtlı giriş bilgisiyle oturum açılsın mı?"
-          }
-        }
-      }
-    },
-    "wants_to_use_secrets": {
-      "comment": "Heading of a request for saved passwords or keys. A Fonso is one of the person’s AI agents. count: how many secrets it asks for.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "A Fonso wants to use a secret"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "A Fonso wants to use %(count)lld secrets"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Bir Fonso, bir gizli bilgiyi kullanmak istiyor"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "Bir Fonso, %(count)lld gizli bilgiyi kullanmak istiyor"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "who_a_fonso_asks": {
-      "comment": "Title of a request’s page when the Fonso who asks has no known name. A Fonso is one of the person’s AI agents.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Fonso asks"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir Fonso soruyor"
-          }
-        }
-      }
-    },
-    "who_asks": {
-      "comment": "Title of a request’s page. name: who asks, a Fonso, a chat or a service, such as ALF.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ asks"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ onay istiyor"
-          }
-        }
-      }
-    },
-    "worker_asked": {
-      "comment": "Line on a request’s page: not the Fonso itself but a helper that it has started asked.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker asked."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bunu bir yardımcı ajan istedi."
-          }
-        }
-      }
-    },
-    "worker_asks": {
-      "comment": "Title of a request’s page. A worker is a helper that a Fonso has started. name: that Fonso, such as ALF.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker of %(name)@ asks"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ için çalışan bir yardımcı ajan onay istiyor"
-          }
-        }
-      }
-    },
-    "worker_asks__unknown_fonso": {
-      "comment": "Title of a request’s page. A worker is a helper that a Fonso has started. The phone doesn’t have that Fonso in its list.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A worker of a Fonso this phone doesn't know asks"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu telefonun tanımadığı bir Fonso için çalışan bir yardımcı ajan onay istiyor"
           }
         }
       }

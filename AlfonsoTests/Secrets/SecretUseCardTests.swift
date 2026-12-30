@@ -37,21 +37,21 @@ struct SecretUseSampleTests {
         #expect(record.isPending)
         #expect(record.options.map(\.id) == ["allow", "decline"])
         #expect(record.secretUseItems?.count == 1)
-        let items = SecretUseCard.items(record, members: .oneFakeVault)
-        let statement = try #require(items.first?.statement)
+        let bytes = try #require(record.secretUseItems?.first?.statementB64URL.flatMap(Base64URL.decode))
+        let statement = try SecretUseStatement(bytes: bytes)
         #expect(record.secretUseItems?.first?.statementB64URL.flatMap(Base64URL.decode) == (try SecretVectors.cases()[0].statementBytes[0]))
         #expect(statement.agentID == "agent-A")
         #expect(statement.secret.name == "key")
-        #expect(SecretUseCard.earliestExpiry(items) == record.expiresAtMs)
+        #expect(statement.requestExpiresAtMillis == record.expiresAtMs)
     }
 
     @Test func theBatchCardDecodes() throws {
         let record = try SecretUseSamples.record("batch-phone-get.json")
-        let items = SecretUseCard.items(record, members: .oneFakeVault)
-        #expect(items.count == 2)
-        #expect(items.allSatisfy { $0.readable != nil })
-        #expect(items.map(\.statement?.requestID) == [SecretUseSamples.firstID, SecretUseSamples.secondID])
-        #expect(SecretUseCard.earliestExpiry(items) == 1_700_000_600_000)
+        let statements = try #require(record.secretUseItems).map {
+            try SecretUseStatement(bytes: #require($0.statementB64URL.flatMap(Base64URL.decode)))
+        }
+        #expect(statements.map(\.requestID) == [SecretUseSamples.firstID, SecretUseSamples.secondID])
+        #expect(statements.map(\.requestExpiresAtMillis).min() == 1_700_000_600_000)
     }
 }
 
@@ -59,31 +59,6 @@ struct SecretUseSampleTests {
 /// and can't be allowed.
 @MainActor
 struct SecretUseStatementParseTests {
-    @Test func anItemThatDoesNotMatchIsUnreadable() throws {
-        let good = try SecretUseSamples.statement()
-        var pretty = try SecretUseSamples.statementObject()
-        pretty["agent_id"] = "agent-A"
-        // The same content, not in JCS form: spaces and unsorted keys.
-        let notCanonical = try JSONSerialization.data(withJSONObject: pretty, options: [.prettyPrinted])
-        let wrongTag = try SecretUseSamples.statement { $0["v"] = "ck-secret-use-statement/v3" }
-        let extraKey = try SecretUseSamples.statement { $0["agent"] = "ALE" }
-        let unknownCoverage = try SecretUseSamples.statement { $0["coverage"] = "everyone" }
-        let record = try SecretUseSamples.record(items: [
-            (SecretUseSamples.firstID, good),
-            (SecretUseSamples.firstID, notCanonical),
-            (SecretUseSamples.firstID, wrongTag),
-            (SecretUseSamples.firstID, extraKey),
-            (SecretUseSamples.secondID, good),  // names the first request, not this one
-            (SecretUseSamples.firstID, unknownCoverage),
-            (nil, good),
-            (SecretUseSamples.firstID, nil),
-            (SecretUseSamples.firstID, good),  // a second item for one request
-        ])
-        let items = SecretUseCard.items(record, members: .oneFakeVault)
-        #expect(items.map { $0.readable != nil } == [true, false, false, false, false, false, false, false, false])
-
-    }
-
     /// The layer's parser refuses non-canonical bytes by itself.
     @Test func theParserRefusesBytesOutsideJCS() throws {
         let canonical = try SecretUseSamples.statement()
@@ -105,7 +80,7 @@ struct SecretUseAgentTests {
     private func lookup(_ id: String) -> AgentCreatureDirectory.Entry? { directory.entry(agentID: id) }
 
     private func agent(_ statement: SecretUseStatement, _ lookup: (String) -> AgentCreatureDirectory.Entry?) -> SecretUseAgent {
-        SecretUseCard.agent(agentID: statement.agentID, isWorker: statement.scope.kind == "worker", lookup: lookup)
+        SecretUseAgent.resolve(agentID: statement.agentID, isWorker: statement.scope.kind == "worker", lookup: lookup)
     }
 
     @Test func aKnownAgentIsNamedFromTheAgentList() throws {
@@ -141,14 +116,6 @@ struct SecretUseAgentTests {
         #expect(agent.asker.title == "A worker of ALE")
         #expect(agent.creature === creature)
         #expect(agent.tint == directory.entry(agentID: "agent_x")?.tint)
-        let record = try SecretUseSamples.record(items: [(statement.requestID, bytes)])
-        let members = statement.askingMemberID == nil ? SecretVaultMembers.oneFakeVault
-            : SecretVaultMembers(memberIDs: [SecretForwardedVectors.askingMemberID, SecretForwardedVectors.homeMemberID])
-        #expect(SecretUseCard.items(record, members: members).first?.statement == statement)
-        let asker = SecretUseCard.asker(record, members: members) { directory.entry(agentID: $0) }
-        #expect(asker.title == "A worker of ALE asks")
-        #expect(asker.creature === creature)
-        #expect(asker.tint == agent.tint)
     }
 
     @Test func anUnknownWorkerHeadIsNotPresentedAsTheWorkerID() throws {
@@ -159,9 +126,6 @@ struct SecretUseAgentTests {
         #expect(agent.title == "A worker of a Fonso this phone doesn't know")
         #expect(agent.creature == nil)
         #expect(agent.tint == .neutral)
-        let record = try SecretUseSamples.record(items: [(statement.requestID, bytes)])
-        #expect(SecretUseCard.asker(record, members: .oneFakeVault, lookup: unknown).title
-            == "A worker of a Fonso this phone doesn't know asks")
     }
 
     @Test func aWorkerWithoutAnAgentKeepsTheUnnamedWording() throws {
@@ -171,36 +135,6 @@ struct SecretUseAgentTests {
         let statement = try SecretUseStatement(bytes: bytes)
         let agent = agent(statement, lookup)
         #expect(agent.title == "No Fonso was named")
-        let record = try SecretUseSamples.record(items: [(statement.requestID, bytes)])
-        #expect(SecretUseCard.asker(record, members: .oneFakeVault, lookup: lookup).title == "A Fonso asks")
-    }
-
-    @Test(arguments: [
-        ("head", "head", "ALE asks"),
-        ("worker", "worker", "A worker of ALE asks"),
-        ("head", "worker", "A Fonso asks"),
-        ("worker", "head", "A Fonso asks"),
-        ("future-scope", "future-scope", "A Fonso asks"),
-    ])
-    func theTopBarNamesOnlyAUniformHeadOrWorkerScope(_ first: String, _ second: String, _ title: String) throws {
-        func bytes(_ id: String, kind: String) throws -> Data {
-            if kind == "worker" { return try SecretWorkerSamples.statement(requestID: id) }
-            return try SecretUseSamples.statement { object in
-                object["request_id"] = id
-                object["agent_id"] = "agent_x"
-                var scope = object["scope"] as? [String: Any] ?? [:]
-                scope["kind"] = kind
-                object["scope"] = scope
-            }
-        }
-        let record = try SecretUseSamples.record(items: [
-            (SecretUseSamples.firstID, bytes(SecretUseSamples.firstID, kind: first)),
-            (SecretUseSamples.secondID, bytes(SecretUseSamples.secondID, kind: second)),
-        ])
-        let asker = SecretUseCard.asker(record, members: .oneFakeVault, lookup: lookup)
-        #expect(SecretUseCard.items(record, members: .oneFakeVault).allSatisfy { $0.readable != nil })
-        #expect(asker.title == title)
-        #expect(asker.tint == (title == "A Fonso asks" ? .neutral : directory.entry(agentID: "agent_x")?.tint))
     }
 
     @Test func anUnknownIDIsShownRaw() throws {

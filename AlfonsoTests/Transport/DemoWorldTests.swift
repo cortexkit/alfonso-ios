@@ -14,7 +14,7 @@ struct DemoWorldFolderTests {
         #expect(try StudioWorld.fonsos().map(\.name) == ["Juniper", "Cedar", "Maple"])
     }
 
-    /// Python can't run here, so the script leaves the digests of the files
+    /// A test in the simulator can't run the Python script again, so the script leaves the digests of the files
     /// and its own. A mismatch means that the script was changed and not run,
     /// or that somebody changed a file by hand.
     @Test func theFolderIsWhatTheScriptWrites() throws {
@@ -285,8 +285,13 @@ struct DemoWorldReaderTests {
         case .sessionChatRead: try hear(.sessionChatWatch, body)
         case .sessionDetails: _ = try WorkSessionDetails.decode(body)
         case .sessionEnqueueUserMessage:
-            let outcome = try await occipitalTestSender(client).enqueueUserMessage(session: "s", text: "Hello", clientMessageID: "message-1", harness: "broca")
-            try check(outcome == .delivered, "\(outcome)")
+            let request = SendingCalls(client: { _ in occipitalTestSender(client).base })
+            let params = Data(#"{"session":"s","text":"Hello","clientMessageId":"message-1","harness":"broca","mode":"steer"}"#.utf8)
+            let end = await request.run(.init(computer: "studio", service: ChatRouting.readerModule,
+                                              operation: FedOperation.sessionEnqueueUserMessage.rawValue, params: params))
+            guard case .answered(let reply) = end, let accepted = try JSONSerialization.jsonObject(with: reply) as? [String: Any]
+            else { throw Unread(why: "no send answer") }
+            try check(accepted["ok"] as? Bool == true && accepted["clientMessageId"] as? String == "message-1", "an accepted message")
         case .sessionTranscriptPage:
             let page = try await client.wholeTranscriptMessage(harness: "broca", session: "s", ordinal: 1)
             try check(!page.fullContentUnavailable && page.messages.allSatisfy {
@@ -341,9 +346,18 @@ struct DemoWorldReaderTests {
         case .connectionsOverview: _ = try decode(ConnectionsWire.Overview.self)
         case .policiesList: try check(decode(ConnectionsWire.PolicyList.self).completeForProof, "rules that the page can show")
         case .auditList: _ = try decode(ConnectionsWire.AuditPage.self)
-        case .permissionsListAll: _ = try await client.permissionsListAll()
+        case .permissionsListAll:
+            let rules = try PermissionRules(start: .init(languages: ["en"], device: .iPhone, check: .screenLock))
+            _ = try rules.handle(.computers(computers: [.init(key: "studio", name: "Studio")]))
+            let read = try rules.handle(.read(computers: ["studio"]))
+            guard let call = read.asks.first else { throw Unread(why: "no permissions read") }
+            let reply = try rules.handle(.heard(id: call.id, end: .answer(body: body), now: 1_806_298_200_000))
+            let page = try rules.page(now: 1_806_298_200_000)
+            let modules = raw?["modules"] as? [[String: Any]] ?? []
+            let hasCalendar = modules.contains { !($0["grants"] as? [Any] ?? []).isEmpty }
+            try check(reply.unexpected.isEmpty && !page.holders.isEmpty == hasCalendar, "the calendar permission")
         case .permissionsRevoke:
-            let outcome = try PermissionsReplyParser.revokeOutcome(from: body, of: .init(module: "calendar", id: "calendar"))
+            let outcome = try PermissionsReplyParser.revokeOutcome(from: body, of: ("calendar", "calendar"))
             try check(outcome == .revoked, "\(outcome)")
         case .secretHome: _ = try await client.secretHome()
         case .secretList: try check(await client.listSecrets().isEmpty, "no secrets")

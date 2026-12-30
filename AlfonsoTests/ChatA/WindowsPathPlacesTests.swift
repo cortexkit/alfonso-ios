@@ -148,7 +148,7 @@ struct WindowsPathPlacesTests {
         let folders = use.requests.compactMap(\.says).map { says in
             switch says.wants {
             case let .sudo(_, _, _, _, folder, _, _, _), let .ssh(_, _, _, _, _, _, _, folder): folder
-            case .secret: ""
+            case .secret, .program: ""
             }
         }
         #expect(folders == [folder])
@@ -257,13 +257,9 @@ struct WindowsPathPlacesTests {
 
     @Test func theFolderListShowsAWholeWindowsPath() {
         let path = #"C:\Users\zoe\a folder with a long name\another folder with a long name\orchard"#
-        let row = FolderApprovalRow(kind: .project, displayName: nil, displayPath: path, target: nil, status: .unverified)
         let layout = FolderApprovalLayout(width: 320, category: .large)
-        let view = layout.group([.init(row: row, action: .blocked, approve: nil)], computer: "Studio", placement: .belowPath).make()
-        let words = UIKitComparison.visibleTexts(in: view).map {
-            $0.replacingOccurrences(of: "\u{2060}", with: "").replacingOccurrences(of: "\u{200B}", with: "")
-        }
-        #expect(words.contains(path))
+        let view = layout.knownPaths([FolderDriver().path(path)], computer: "Studio", status: nil).make()
+        #expect(UIKitComparison.visibleTexts(in: view).contains("Studio, \(path)"))
     }
 
     // MARK: Projects
@@ -280,7 +276,7 @@ struct WindowsPathPlacesTests {
                              (#"/work/or\chard"#, #"or\chard"#), (#"C:\"#, nil)] {
             let row = try fleetRow(root: root)
             #expect(AgentPagePresentation.projectName(for: row) == name)
-            let assembly = HomeFleetAssembler.assemble(rows: [row], pendingAsks: [], activeID: nil, filter: FleetFilter(), face: { _ in nil })
+            let assembly = HomeFleetAssembler.assemble(rows: [row], pendingAsks: [], order: nil, filter: FleetFilter(), face: { _ in nil })
             #expect(assembly.filterRows.first?.project == name)
         }
     }

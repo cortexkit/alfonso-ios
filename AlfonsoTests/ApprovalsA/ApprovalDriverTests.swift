@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import SignedKit
 import Synchronization
@@ -24,6 +25,21 @@ struct ApprovalDriverTests {
             var seals = 0
             var signing: AsyncStream<Rules.Signing>.Continuation?, about: Rules.SignsFor?
             var lockedAt: Int64?, isReadable = true
+            /// The yes to recovery keys, as they stand on the disk, and what the disk does. `wasKept` says what stood there when an answer left.
+            var log: [Rules.TransferAttempt] = [], logIsReadable = true, logTakesMore = true, logLetsGo = true, wasKept: [Bool] = []
+            var key: P256.Signing.PrivateKey?
+        }
+
+        private struct DiskFailure: Error {}
+
+        func unsettledRecoveryKeys() throws -> [Rules.TransferAttempt] {
+            try state.withLock { if $0.logIsReadable { $0.log } else { throw DiskFailure() } }
+        }
+        func keep(_ entry: Rules.TransferAttempt) throws {
+            try state.withLock { if $0.logTakesMore { $0.log.append(entry) } else { throw DiskFailure() } }
+        }
+        func forget(_ entry: Rules.TransferAttempt) throws {
+            try state.withLock { state in if state.logLetsGo { state.log.removeAll { $0 == entry } } else { throw DiskFailure() } }
         }
 
         let state = Synchronization.Mutex(State())
@@ -87,7 +103,10 @@ struct ApprovalDriverTests {
             state.withLock { $0.answers += 1 }
             while !isConnected.withLock({ $0 }) { try? await Task.sleep(for: .milliseconds(1)) }
             guard mayLeave() else { return .notSent }
-            state.withLock { $0.sent.append(call.params) }
+            state.withLock {
+                $0.sent.append(call.params)
+                $0.wasKept.append(!$0.log.isEmpty)
+            }
             return await withCheckedContinuation { gate in state.withLock { $0.answerGates.append(gate) } }
         }
 
@@ -125,7 +144,8 @@ struct ApprovalDriverTests {
         }
 
         func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
-            (.cancelled, now().steady)
+            let signature = try? state.withLock { $0.key }?.signature(for: bytes).derRepresentation
+            return (signature.map { .signature(bytes: $0) } ?? .cancelled, now().steady)
         }
         func bringToAVault(_ yes: SignedYes, handed: @escaping @Sendable (Rules.Handed) -> Void) { handed(.notSent) }
         func signByTap(_ bytes: Data, with key: Data) async -> Rules.SignEnd { .cancelled }
@@ -168,10 +188,10 @@ struct ApprovalDriverTests {
             drawing.cancel()
         }
 
-        func open(_ id: String = "el_1") {
-            let names = Rules.Names(computer: "Studio", vaults: [], computers: .init(thisComputer: .notKnown, thisVault: nil, ownNames: [], ownFonsos: []))
+        func open(_ id: String = "el_1", vault: String? = nil, ownDevice: String? = nil) {
+            let names = Rules.Names(computer: "Studio", vaults: [], computers: .init(thisComputer: .notKnown, thisVault: vault, ownNames: [], ownFonsos: []))
             driver.tell(.appProof(computer: "studio", proof: .proven))
-            driver.tell(.open(.init(computer: "studio", id: id, card: nil, names: names, ownDevice: nil)))
+            driver.tell(.open(.init(computer: "studio", id: id, card: nil, names: names, ownDevice: ownDevice)))
         }
 
         func page(_ fits: @escaping (Rules.Page) -> Bool) async throws -> Rules.Page {
@@ -219,6 +239,137 @@ struct ApprovalDriverTests {
     }
 
     private static func isSending(_ page: ApprovalMachine.Page) -> Bool { if case .sending = page.state { true } else { false } }
+
+    // MARK: A recovery key
+
+    /// The vault's recorded request to give a computer's recovery key to another one, on a phone that may sign for it.
+    @MainActor private struct RecoveryKey {
+        static let device = String(repeating: "1", count: 32), vault = "fed-computer:9a1b770246dc582398a10d395abc782d"
+        let desk: Desk
+        let key = P256.Signing.PrivateKey()
+
+        static func recorded(_ name: String) throws -> [String: Any] {
+            let file = TestFolders.fixtures.appendingPathComponent("vault-recovery-transfer-served-v1/phone-wins.json")
+            let cases = try #require((JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])?["cases"] as? [[String: Any]])
+            return try #require((cases.first { $0["case"] as? String == name }?["reply"] as? [String: Any])?["result"] as? [String: Any])
+        }
+
+        init(log: [ApprovalMachine.TransferAttempt] = []) throws {
+            desk = Desk(card: try ConsentFixture.data(Self.recorded("phone-get")), created: 1_700_000_000_000)
+            desk.hands.state.withLock { [key] in ($0.key, $0.log) = (key, log) }
+        }
+
+        func open() { desk.open(vault: Self.vault, ownDevice: Self.device) }
+
+        /// Opens the request and says who signs as often as the rules ask, until the page offers its yes.
+        func offered() async throws -> ApprovalMachine.Page {
+            open()
+            var said: AsyncStream<ApprovalMachine.Signing>.Continuation?
+            let signer = ApprovalMachine.Signer(key: key.publicKey.x963Representation, pairing: Self.device, session: nil)
+            try #require(await WatchTestSupport.eventually {
+                let (news, about, followed) = desk.hands.state.withLock { ($0.signing, $0.about, $0.followed) }
+                if let news, let about, said == nil, followed > 0 {
+                    news.yield(.init(about: about, here: .ready(signer: signer), clock: 0, second: .not))
+                    said = news
+                }
+                return await desk.screen.showing?.page?.signed?.yes != nil
+            })
+            desk.hands.advance(1_000)
+            return try await desk.page { $0.signed?.yes != nil }
+        }
+
+        func allow(_ page: ApprovalMachine.Page) throws {
+            let yes = try #require(page.signed?.yes)
+            desk.driver.tell(.allow(version: page.version, length: yes.choice.id, things: yes.things))
+        }
+
+        /// The vault's recorded end, for the yes that this phone has signed.
+        static func end(of entry: ApprovalMachine.TransferAttempt) throws -> (reply: Data, card: Data) {
+            var reply = try recorded("phone-allow-wins")
+            var card = try #require(reply["elicitation"] as? [String: Any]), transfer = try #require(card["vaultRecoveryTransfer"] as? [String: Any])
+            transfer["envelope_sha256"] = entry.envelopeSha256
+            (card["vaultRecoveryTransfer"], card["answeredDevice"]) = (transfer, entry.pairing)
+            reply["elicitation"] = card
+            return (try ConsentFixture.data(["result": reply]), try ConsentFixture.data(card))
+        }
+    }
+
+    private static func isRecorded(_ page: ApprovalMachine.Page) -> Bool {
+        if case let .settled(settled) = page.state, case .approvalRecorded = settled.how { true } else { false }
+    }
+
+    @Test(arguments: [true, false])
+    func aYesToARecoveryKeyStandsOnTheDiskBeforeItLeavesAndUntilItsEnd(_ diskLetsGo: Bool) async throws {
+        let recovery = try RecoveryKey(), desk = recovery.desk
+        try recovery.allow(try await recovery.offered())
+        try #require(await desk.eventually { $0.answerGates.count == 1 })
+        #expect(desk.hands.state.withLock { $0.wasKept } == [true])
+        let entry = try #require(desk.hands.state.withLock { $0.log }.first)
+        #expect(entry.computer == "studio" && entry.id == "el_1" && entry.pairing == RecoveryKey.device)
+
+        desk.hands.state.withLock { $0.logLetsGo = diskLetsGo }
+        let end = try RecoveryKey.end(of: entry)
+        desk.hands.card.withLock { $0 = end.card }
+        desk.hands.endAnswer(.answered(body: end.reply, age: .init(asked: desk.hands.now().steady, clockAhead: 0)))
+        _ = try await desk.page(Self.isRecorded)
+        if !diskLetsGo {
+            #expect(desk.hands.state.withLock { $0.log } == [entry])
+            desk.hands.state.withLock { $0.logLetsGo = true }
+            desk.driver.tell(.tick)
+        }
+        #expect(await desk.eventually { $0.log.isEmpty })
+        #expect(desk.hands.state.withLock { $0.sent.count == 1 && $0.failures.isEmpty })
+    }
+
+    @Test func aRecoveryKeyThatCannotBeWrittenDownIsNotGivenAway() async throws {
+        let recovery = try RecoveryKey(), desk = recovery.desk
+        let page = try await recovery.offered()
+        desk.hands.state.withLock { $0.logTakesMore = false }
+        try recovery.allow(page)
+        try #require(await desk.eventually { $0.reads >= 3 })
+        await desk.driver.finishReadingForTest()
+        _ = try await desk.page { !Self.isSending($0) }
+        #expect(desk.hands.state.withLock { $0.answers == 0 && $0.sent.isEmpty && $0.log.isEmpty })
+    }
+
+    /// The answer was lost and the app has ended. The next start offers neither a yes nor a no, and reads what became of the first one.
+    @Test func aLostYesToARecoveryKeyIsFollowedUpAfterARestart() async throws {
+        let first = try RecoveryKey()
+        try first.allow(try await first.offered())
+        try #require(await first.desk.eventually { $0.answerGates.count == 1 })
+        let entry = try #require(first.desk.hands.state.withLock { $0.log }.first)
+
+        let later = try RecoveryKey(log: [entry]), desk = later.desk
+        later.open()
+        let page = try await desk.page { if case .notKnown = $0.state { true } else { false } }
+        #expect(page.options.isEmpty && page.signed?.yes == nil)
+        #expect(desk.hands.state.withLock { $0.log } == [entry])
+
+        let end = try RecoveryKey.end(of: entry)
+        desk.hands.card.withLock { $0 = end.card }
+        desk.driver.tell(.lookAgain)
+        _ = try await desk.page(Self.isRecorded)
+        #expect(await desk.eventually { $0.log.isEmpty })
+        #expect(desk.hands.state.withLock { $0.answers == 0 })
+        first.desk.hands.endAnswer(.notKnown(card: nil))
+    }
+
+    /// No request can be answered then, also an ordinary one. It's open again as soon as the disk can be read.
+    @Test func withoutTheLogOfRecoveryKeysNothingIsAnswered() async throws {
+        let desk = Desk(card: try Self.card())
+        desk.hands.state.withLock { $0.logIsReadable = false }
+        desk.open()
+        try #require(await WatchTestSupport.eventually { await desk.screen.showing?.isBroken == true })
+        await desk.driver.finishReadingForTest()
+        #expect(desk.hands.state.withLock { $0.reads == 0 && $0.answers == 0 })
+
+        desk.hands.state.withLock { $0.logIsReadable = true }
+        desk.driver.tell(.close)
+        desk.open()
+        desk.tap("allow_once", on: try await desk.openPage())
+        #expect(await desk.eventually { $0.sent.count == 1 })
+        desk.hands.endAnswer(.notKnown(card: nil))
+    }
 
     // MARK: An answer
 

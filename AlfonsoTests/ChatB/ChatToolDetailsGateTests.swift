@@ -20,8 +20,8 @@ struct ChatToolDetailsGateTests {
         let wiring = ChatLevelWiring(agentID: "agent", profile: UserProfileStore(computers: { [] }),
             stores: .init(table: table, defaults: defaults, tuningFile: scratch.appendingPathComponent("tuning")))
         let chat = AlfonChatViewController(agentLabel: "Harbour", session: domain,
-            sender: LiveAlfonChatSender(client: client, session: domain), client: client, harness: "pi",
-            levelWiring: wiring, store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+            client: client, harness: "pi",
+            levelWiring: wiring, store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(),
             copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
             isForeground: { true }, readOnly: true, sessionRunner: "runner")
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -173,12 +173,14 @@ struct ChatToolDetailsGateTests {
                     }
                     ChatLevelStore(defaults: defaults, table: table).pick(level, for: "render")
                     let client = GateClient(chat: try Self.renderChat(), contextReply: Self.renderContext)
-                    let screen = ConversationScreenController(label: "CORAL", session: domain,
-                        sender: LiveAlfonChatSender(client: client, session: domain), client: client, harness: "pi",
-                        store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
-                        copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
-                        levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] }),
-                            stores: .init(table: table, defaults: defaults, tuningFile: scratch.appendingPathComponent("tuning"))))
+                    let screen = withIsolatedChatStores {
+                        ConversationScreenController(label: "CORAL", session: domain,
+                            client: client, harness: "pi",
+                            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+                            copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
+                            levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] }),
+                                stores: .init(table: table, defaults: defaults, tuningFile: scratch.appendingPathComponent("tuning"))))
+                    }
                     let chat = screen.chat
                     chat.levelWiring.resolveAgentID("render")
                     chat.sessionRunner = "render-runner"
@@ -334,8 +336,8 @@ struct ChatToolDetailsGateTests {
         let wiring = ChatLevelWiring(agentID: "agent", profile: UserProfileStore(computers: { [] }),
             stores: .init(table: table, defaults: defaults, tuningFile: scratch.appendingPathComponent("tuning")))
         let chat = AlfonChatViewController(agentLabel: "Harbour", session: domain,
-            sender: LiveAlfonChatSender(client: client, session: domain), client: client, harness: "pi",
-            levelWiring: wiring, store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+            client: client, harness: "pi",
+            levelWiring: wiring, store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(),
             copies: ChatListCopies(directory: scratch.appendingPathComponent("chat")),
             isForeground: { true }, readOnly: true)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

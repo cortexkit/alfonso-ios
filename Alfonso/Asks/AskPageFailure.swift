@@ -31,6 +31,8 @@ enum AskPageFailure {
         case question
         /// Parking the ask for later, or taking it back.
         case parking(AskParkingChange)
+        /// Opening a closed question again, as it was or parked.
+        case openingAgain(AskOpenAgainChange)
 
         /// A separate sentence after the explanation that the Fonso may have moved.
         fileprivate var notDone: LocalizedStringResource {
@@ -41,6 +43,8 @@ enum AskPageFailure {
             case .question: .Asks.askMoveNotAsked
             case .parking(.park): .Asks.askMoveNotParked
             case .parking(.unpark): .Asks.askMoveNotUnparked
+            case .openingAgain(.open): .Asks.againMoveNotOpened
+            case .openingAgain(.park): .Asks.askMoveNotParked
             }
         }
 
@@ -52,6 +56,8 @@ enum AskPageFailure {
             case .question: .Asks.askMovingNotAsked(name: fonso)
             case .parking(.park): .Asks.askMovingNotParked(name: fonso)
             case .parking(.unpark): .Asks.askMovingNotUnparked(name: fonso)
+            case .openingAgain(.open): .Asks.againMoving(name: fonso)
+            case .openingAgain(.park): .Asks.askMovingNotParked(name: fonso)
             }
         }
     }
@@ -109,6 +115,8 @@ enum AskPageFailure {
         case let .parking(change):
             if error.managementCode == "ask_not_open" { return askClosed }
             return if case .unpark = change { String(localized: .Asks.notDoneUnpark) } else { String(localized: .Asks.notDonePark) }
+        case .openingAgain(.open): return String(localized: .Asks.againNotDone)
+        case .openingAgain(.park): return String(localized: .Asks.notDonePark)
         }
     }
 }

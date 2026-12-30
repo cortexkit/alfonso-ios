@@ -325,6 +325,7 @@ private actor DetailsHiringComputer: ManagementClient {
     private let identity: Data
     private let inventory: Data
     private let readsFacts: Bool
+    private let hasPlaces: Bool
     private var pendingFacts: CheckedContinuation<Data, Never>?
     private(set) var inventoryReads = 0
     private(set) var factReads = 0
@@ -340,6 +341,7 @@ private actor DetailsHiringComputer: ManagementClient {
         computerID = id
         self.condition = condition
         self.readsFacts = readsFacts
+        self.hasPlaces = hasPlaces
         fleet = try hasPlaces ? DetailsSample.reportingFleetData() : FleetTestReplies.half([], method: FedOperation.fleetStatus.rawValue)
         let rows = try hasPlaces ? DetailsSample.reportingFleet() : []
         identity = FleetTestReplies.half(rows.map { ["agentId": $0.id, "displayName": $0.displayName ?? "Alfonso"] },
@@ -356,6 +358,10 @@ private actor DetailsHiringComputer: ManagementClient {
         switch FedOperation(rawValue: method) {
         case .agentFleetIdentity: return identity
         case .fleetStatus: return fleet
+        case .agentWhereMany:
+            return FleetTestReplies.data(["agents": (params["agentIds"] as? [String] ?? []).map {
+                ["agentId": $0, "known": true, "status": hasPlaces ? "held_here" : "held_elsewhere", "epoch": 1, "stale": false] as [String: Any]
+            }])
         case .userScopeInventory:
             inventoryReads += 1
             return inventory

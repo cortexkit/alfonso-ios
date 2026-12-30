@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// How the rows are drawn, apart from what the chat holds.
@@ -176,7 +177,6 @@ extension AlfonChatViewController {
         }
         if drawing.openings != seenOpenings {
             seenOpenings = drawing.openings
-            takeBack.listOpened()
             freshnessOverrun.finish()
             // The maker of a tool may have changed how its calls are drawn.
             toolDisplay.refreshForFreshDraw()
@@ -196,12 +196,11 @@ extension AlfonChatViewController {
         // and tells the screen by itself.
         guard !chatNotReadable, !readsHaveMoved else { return }
         // Most drawings only bring the next word into sight.
-        let isNews = settledSends != (drawing.entriesNumber, drawing.openings, sentStoreRevision)
-        if isNews {
-            bringOwnUndelivered()
-            forgetSendsTheListHas()
-            settledSends = (drawing.entriesNumber, drawing.openings, sentStoreRevision)
-        }
+        let isNews = listTold != (drawing.entriesNumber, drawing.openings)
+        listTold = (drawing.entriesNumber, drawing.openings)
+        own.list(.init(entries: isNews || isFirst ? drawing.entries : nil, end: drawing.end, givesBack: drawing.state?.givesBackWaiting == true,
+                       retryModel: drawing.trouble == nil ? drawing.state?.retryModel : nil,
+                       isSure: list.hasAnswered, opening: drawing.openings))
         refreshScreen()
         guard isNews else { return }
         toolCallTranscriptChanged()
@@ -212,7 +211,8 @@ extension AlfonChatViewController {
     private func stateChanged() {
         guard let state = seenState else { return }
         creaturePanelModel?.take(state)
-        if let model = state.nextSendModel { outbox.nextModel(is: model, in: session) }
+        if let fonso = own.fonso, let model = state.nextSendModel { own.outbox.answers(fonso, with: model) }
+        if let limits = state.attachments { own.takes(.init(limits)) }
         if let lifetime = routeLifetime, lifetime.permitsReads { lifetime.readPresentation.acceptHead(state.fallback) }
         if !isReadOnly { sessionStop.observe(state.lastRun) }
     }
@@ -332,16 +332,17 @@ extension AlfonChatViewController {
             start = renderWindow.startIndex(in: folded)
         }
         proposedStart = start
-        let gone = takeBack.names
+        let hidden = own.hidden
         var rows = folded[start...].filter { row in
-            guard !gone.isEmpty, case .turn(let turn) = row, turn.isOwnMessage, let name = turn.clientMessageID else { return true }
-            return !gone.contains(name)
+            guard !hidden.isEmpty, case .turn(let turn) = row, turn.isOwnMessage, let name = turn.clientMessageID else { return true }
+            return !hidden.contains(name)
         }.map(withPictures)
         if !list.drawing.missesBelow {
             rows.insert(contentsOf: unsentRows(), at: Self.endAboveWorkingLine(in: rows))
         }
         rows = rowsUnderTheCloud(rows)
-        version.approvals = ChatApprovalSection.take(chatApprovals, from: &rows)
+        version.approvals = ChatApprovalSection.take(
+            chatApprovals, wait: chatStartStatus?.admissionReason == nil || readsHaveMoved ? nil : chatStartWords, from: &rows)
         if start == 0, list.drawing.awaitsOlder, !rows.isEmpty { rows.insert(.loadingOlder, at: 0) }
         version.renderWindow = renderWindow
         version.textSize = traitCollection.preferredContentSizeCategory.rawValue
@@ -388,7 +389,7 @@ extension AlfonChatViewController {
         guard turn.isOwnMessage else {
             return turn.files.isEmpty ? row : .turn(thumbnailCache.applying(to: [turn])[0])
         }
-        let record = turn.clientMessageID.flatMap { id in sentMessages.last { ($0.clientMessageID ?? $0.id) == id } }
+        let record = turn.clientMessageID.flatMap(own.look(of:)).map(withAvailableVideos)
         if let id = turn.clientMessageID, let waiting = waitingEntries[id] {
             return waitingRow(waiting, record: record)
         }
@@ -400,7 +401,7 @@ extension AlfonChatViewController {
                     turn.localVideoIndices.append(index)
                 } else if let preview = file.thumbnail {
                     turn.localPreviews.append(preview)
-                    turn.localPhotoKeys.append(SentPhotoKey(message: record.id, index: index))
+                    turn.localPhotoKeys.append(SentPhotoKey(message: record.photos, index: index))
                 }
             }
             turn.carrySentFiles(from: record)
@@ -415,7 +416,7 @@ extension AlfonChatViewController {
         if waiting.number != list.drawing.entriesNumber {
             var entries: [String: ChatListEntry] = [:]
             for entry in list.drawing.entries.reversed() where entry.kind == .person {
-                guard entry.queued != nil else { break }
+                guard entry.unplaced != nil else { break }
                 entries[entry.name] = entry
             }
             waiting = (list.drawing.entriesNumber, entries)
@@ -425,56 +426,18 @@ extension AlfonChatViewController {
 
     private func waitingRow(_ entry: ChatListEntry, record: SentMessage?) -> AlfonChatEntry {
         // A message from another device has no record here.
-        let shown = record.map(withOutboxStanding) ?? SentMessage(standingFor: entry)
-        guard let presentation = waitingPresentation(of: entry, record: shown) else { return .sent(shown) }
-        return .heldSend(shown, presentation)
+        let shown = record ?? SentMessage(standingFor: entry)
+        guard !own.isTakenBack(entry.name) else { return .heldSend(shown, .takingBack) }
+        guard !own.isSentAgain(entry.name) else { return .heldSend(shown, .sendingAgain) }
+        return own.trouble(of: entry).map { .heldSend(shown, .init($0)) } ?? .sent(shown)
     }
 
-    private func waitingPresentation(of entry: ChatListEntry, record: SentMessage) -> HeldSendPresentation? {
-        if takeBack.isAwaited(entry.name) { return .takingBack }
-        if let problem = record.outboxStanding?.problem, problem.isHostRefused { return .hostRefused(problem.worded(on: computerName)) }
-        guard let queued = entry.queued else { return nil }
-        var presentation = TranscriptQueuedSends(entries: [queued]).presentation(
-            for: record, agentName: agentLabel, computerName: computerName, storedIDs: [], retried: outbox.heldSendRetries,
-            attempt: MessageOutbox.heldAttempt(for: record.id, records: sentMessages))
-        if presentation?.canSendAgain == true {
-            presentation?.canSendAgain = !isFromAnotherDevice(record) && outbox.canSendHeldAgain(record)
-        }
-        return presentation
-    }
-
-    /// Whether only the computer knows of a message. This phone doesn't have
-    /// its files, so one with files can only be deleted here.
-    func isFromAnotherDevice(_ record: SentMessage) -> Bool {
-        let name = record.clientMessageID ?? record.id
-        return waitingEntries[name] != nil && !sentMessages.contains { ($0.clientMessageID ?? $0.id) == name }
-    }
-
-    /// What the computer says of a message that waits or was refused.
-    func waitingPresentation(for record: SentMessage) -> HeldSendPresentation? {
-        waitingEntries[record.clientMessageID ?? record.id].flatMap { waitingPresentation(of: $0, record: record) }
-    }
-
-    /// The messages the list doesn't have, in the order they were written: they
-    /// were just written here, the outbox still holds them, or the computer
-    /// took them after the chat was last read. Any other record is of an old
-    /// message, which stands in the chat further up.
+    /// The messages the list doesn't have, in the order in which they were
+    /// written. The words of a message whose entry is gone are only here.
     private func unsentRows() -> [AlfonChatEntry] {
         guard !sentMessages.isEmpty else { return [] }
-        let held = listedSends
-        let ids = Set(sentMessages.map(\.id))
-        return sentMessages.compactMap { record in
-            // One that was sent again shows as the new message.
-            guard !held.contains(record.clientMessageID ?? record.id), record.resentAsMessageID.map(ids.contains) != true
-            else { return nil }
-            let shown = withOutboxStanding(record)
-            guard shown.outboxStanding != nil || sentHere.contains(record.id)
-                || (record.awaitsList && !list.hasAnswered) else { return nil }
-            if let problem = shown.outboxStanding?.problem, problem.isHostRefused {
-                return .heldSend(shown, .hostRefused(problem.worded(on: computerName)))
-            }
-            return .sent(shown)
-        }
+        let listed = listedSends, hidden = own.hidden, anew = own.isListedAnew
+        return sentMessages.filter { (!listed.contains($0.id) || hidden.contains($0.id)) && !anew.contains($0.id) }.map { .sent(withAvailableVideos($0)) }
     }
 
     /// The ids under which the list holds messages of the person's.
@@ -487,77 +450,9 @@ extension AlfonChatViewController {
         return listed.ids
     }
 
-    /// Whether the list shows a message as refused, or as one that nobody can
-    /// say arrived. It then stands on every device until it's taken back.
-    func canTakeBack(_ record: SentMessage) -> Bool {
-        [.refused, .unknown].contains(waitingEntries[record.clientMessageID ?? record.id]?.state)
-    }
-
-    /// Whether the words of a refused message are all of it. Then it can be
-    /// edited on any device, also where nothing else of it is kept.
-    func isWordsAlone(_ record: SentMessage) -> Bool {
-        guard let entry = waitingEntries[record.clientMessageID ?? record.id] else { return false }
-        // The list can hold only the beginning of a long message. Editing takes the refused one back, and the rest would be gone.
-        return record.attachments.isEmpty && !record.text.isEmpty && entry.state == .refused
-            && !(entry.isCut && isFromAnotherDevice(record))
-    }
-
-    /// What can be done with a message that waits while the Fonso works, or
-    /// that the computer couldn't deliver. Only the phone that sent a waiting
-    /// one has its words and files to edit.
-    func waitingActions(for record: SentMessage) -> WaitingMessageActions? {
-        let name = record.clientMessageID ?? record.id
-        if !isReadOnly, isWordsAlone(record), waitingPresentation(for: record)?.isUnsent == true {
-            return WaitingMessageActions(
-                edit: { [weak self] in Task { await self?.editUnsent(record) } },
-                delete: { [weak self] in Task { await self?.deleteUnsent(record) } })
-        }
-        guard list.drawing.state?.givesBackWaiting == true, !isReadOnly, waitingEntries[name]?.state == .waiting,
-              takeBack.mayAsk(for: name) else { return nil }
-        let isEditable = !isFromAnotherDevice(record) && outbox.canWantBack(record)
-        return WaitingMessageActions(
-            edit: isEditable ? { [weak self] in Task { await self?.takeBackWaiting(record, toEdit: true) } } : nil,
-            delete: { [weak self] in Task { await self?.takeBackWaiting(record, toEdit: false) } })
-    }
-
-    /// Asks the outbox once for each message that the computer couldn't deliver
-    /// and that this chat has no record of. It may be this phone's, from before
-    /// the Fonso changed its harness.
-    private func bringOwnUndelivered() {
-        let names = Set(waitingEntries.lazy.filter { [.refused, .unknown].contains($0.value.state) }.map(\.key))
-            .subtracting(sentMessages.map { $0.clientMessageID ?? $0.id }).subtracting(soughtUndelivered)
-        guard !names.isEmpty else { return }
-        soughtUndelivered.formUnion(names)
-        Task { [outbox, session, agentID = linkScope.reviewTarget?.agentID, computer = client.computerID] in
-            await outbox.bringOwnMessages(named: names, to: session, agentID: agentID, computer: computer)
-        }
-    }
-
-    /// The outbox lets go of what the list has.
-    private func forgetSendsTheListHas() {
-        guard !sentMessages.isEmpty else { return }
-        let held = listedSends
-        let shown = sentMessages.filter { held.contains($0.clientMessageID ?? $0.id) }.map(\.id)
-        sentHere.subtract(shown)
-        let read = Set(sentMessages.lazy.filter { $0.awaitsList && self.list.hasAnswered && !self.sentHere.contains($0.id) }.map(\.id))
-        if !read.isEmpty {
-            for index in sentMessages.indices where read.contains(sentMessages[index].id) { sentMessages[index].awaitsList = false }
-            Task { [store, session] in await store.chatWasRead(after: read, forSession: session) }
-        }
-        // A message that doesn't wait any more counts as gone only when the
-        // computer has answered and the chat's end is here.
-        let isWhole = list.hasAnswered && !list.drawing.missesBelow
-        guard isWhole || !shown.isEmpty else { return }
-        let queued = TranscriptQueuedSends(entries: waitingEntries.values.compactMap(\.queued), truncated: !isWhole)
-        let stored = held.subtracting(waitingEntries.keys)
-        outbox.reconcileAcceptedPayloads(session: session, held: queued, storedIDs: stored, asked: takeBack.asking)
-        outbox.reconcileAccountWaits(
-            session: session, held: queued, records: sentMessages, storedIDs: stored,
-            computer: client.computerID, sender: sender, store: store, agentID: linkScope.reviewTarget?.agentID)
-        takeBack.takeReplaced(Set(sentMessages.lazy.filter { $0.resentAsMessageID != nil && self.canTakeBack($0) }
-            .map { $0.clientMessageID ?? $0.id }))
-        let uncertain = shown.filter { outbox.holds(recordID: $0) }
-        if !uncertain.isEmpty { outbox.conversationShows(recordIDs: uncertain, in: session) }
+    /// What the menu of a message offers that waits or that didn't go.
+    func menuCommands(for message: SentMessage) -> [MessageTrouble.Button] {
+        isReadOnly ? [] : own.buttons(of: message.id).filter { $0.command == .edit || $0.command == .delete }
     }
 
     /// The messages with calls. Who observes this hears of each change of them.
@@ -579,7 +474,7 @@ extension AlfonChatViewController {
 
     /// Why the chat can't be read, in words, or nil.
     var readProblem: String? {
-        if readsHaveMoved { return SendProblem.moved(agentName: agentLabel, to: movedReadDestination) }
+        if readsHaveMoved { return ChatLoadProblem.moved(agentLabel, to: movedReadDestination) }
         let problem = (list.drawing.refused ?? list.drawing.trouble).map { ChatLoadProblem($0) }
             ?? (troubleLasts.isVisible ? seenState?.trouble : nil)
         return problem?.onceKnown(computerID: client.computerID, ended: EndedPairings.computers()).sentence(computerName: computerName, hasMessages: !list.drawing.entries.isEmpty)
@@ -626,8 +521,6 @@ extension AlfonChatViewController {
         sessionStop.endDetailsReads()
         toolContextDetails.reset()
         list.forget()
-        sentHere.removeAll()
-        takeBack.cancel()
         if isViewLoaded { renderChatNotReadable() }
     }
 
@@ -656,6 +549,7 @@ extension AlfonChatViewController {
         stopHoldHintTask?.cancel()
         endReading()
         list.close()
+        own.close()
     }
 
     /// Whether the views of tools are fetched: only while the chat is seen.
@@ -665,35 +559,15 @@ extension AlfonChatViewController {
     }
 }
 
-extension AlfonChatViewController {
-    /// Reads what this phone has sent in this chat, and whether it may send.
-    func readSentMessages() {
-        sentReadTask = Task { [weak self, store, session, sender] in
-            let stored = await store.messages(forSession: session)
-            guard let self, routeIsActive, !Task.isCancelled else { return }
-            // A message sent since then is already on the screen.
-            let here = Set(sentMessages.map(\.id))
-            adoptStoredSent(stored.filter { !here.contains($0.id) } + sentMessages)
-            refreshScreen()
-            await refreshThinkingConnection()
-            let answer = await sender.availability()
-            guard routeIsActive, !Task.isCancelled else { return }
-            availability = answer
-            updateComposer()
-        }
-    }
-}
-
 private extension SentMessage {
     /// A message that was sent from another device and waits, as this phone
     /// draws its own.
     init(standingFor entry: ChatListEntry) {
         self.init(id: entry.name, text: entry.message.text,
-                  sentAt: Date(timeIntervalSince1970: Double(entry.queued?.acceptedAtMs ?? entry.message.createdAtMs ?? 0) / 1_000),
+                  sentAt: Date(timeIntervalSince1970: Double(entry.message.createdAtMs ?? 0) / 1_000),
                   attachments: entry.message.files.map {
                       SentAttachment(filename: $0.filename ?? "", mime: $0.mime ?? "", encodedByteCount: $0.byteCount ?? 0, thumbnail: nil)
                   })
-        deliveredAt = sentAt
     }
 }
 

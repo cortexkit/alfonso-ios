@@ -12,6 +12,7 @@ enum InstalledPlaces {
     /// Below Application Support.
     static let support: [String: String] = [
         "unsent drafts": "Alfonso/UnsentDrafts",
+        "written": "Alfonso/Written",
         "outbox": "Alfonso/Outbox",
         "chat uploads": "Alfonso/ThalamusUploads",
         "room post outbox": "Alfonso/RoomPostOutbox",
@@ -21,6 +22,7 @@ enum InstalledPlaces {
         "sent photos": "Alfonso/SentPhotos",
         "session routes": "Alfonso/SessionRoutes/proofs.json",
         "agent fleet": "Alfonso/agent-fleet.json",
+        "joined lists": "Alfonso/joined-lists.json",
         "model picker": "Alfonso/ModelPicker",
         "ask drafts": "Alfonso/AskDrafts",
         "chat level tuning": "Alfonso/chat-levels.json",
@@ -34,6 +36,7 @@ enum InstalledPlaces {
         "avatar failures": "Alfonso/avatar-render-failures.json",
         "voice recordings": "VoiceRecordings",
         "vault answers": "Alfonso/VaultAnswers",
+        "removed computer key lists": "Alfonso/removed-computer-key-lists.json",
         "room actions": "RoomActions/pending.json",
         "review drafts": "reviews/drafts.json",
         "review reads": "reviews/reads.json",

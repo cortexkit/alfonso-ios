@@ -639,7 +639,7 @@ struct TapKeyRegistrationTests {
 
     // MARK: Whose answer it is, and for how long
 
-    @Test(arguments: ["computer", "device_fingerprint", "pairing_id", "fingerprint", "extra", "state"], [true, false])
+    @Test(arguments: ["computer", "device_fingerprint", "pairing_id", "fingerprint", "state"], [true, false])
     func aReplyThatIsntForThisRegistrationCountsForNothing(member: String, onStatus: Bool) async throws {
         let (phone, client) = try await phoneAndComputer()
         var reply = try TapKeySamples.object("registered")
@@ -650,11 +650,7 @@ struct TapKeyRegistrationTests {
         case "device_fingerprint": (reply[member], line) = (String(repeating: "ab", count: 16), "otherPhone")
         case "pairing_id": (reply[member], line) = ("0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0:2", "otherPairing")
         case "fingerprint": (reply[member], line) = ("short", "\(unreadable) fingerprint")
-        // Members and states that the consent key's replies may have.
-        case "extra":
-            reply["fleet_records"] = true
-            reply["fleet_since_ms"] = 100
-            line = "\(unreadable) members"
+        // States that the consent key's replies may have.
         default:
             reply = try TapKeySamples.object(onStatus ? "replaced" : "none")
             line = "\(unreadable) state"

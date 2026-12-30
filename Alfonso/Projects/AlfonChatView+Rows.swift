@@ -64,7 +64,7 @@ final class TranscriptRowView: UIView {
     private var onSelectTemplateCall: ((AgentToolCall) -> Void)?
     private var onRequestThumbnail: ((TranscriptAttachmentThumbnailReference) -> Void)?
     private var onSelectImage: ((TranscriptImageSource, UIView) -> Void)?
-    private var onSelectSendProblem: ((SentMessage, UIView) -> Void)?
+    private var onSelectTrouble: ((SentMessage, UIView) -> Void)?
     /// Opens the system prompt a folded row stands for (`SystemPromptRowView`).
     private var onSelectSystemPrompt: ((AgentTranscriptMessage) -> Void)?
     private var onSelectVoiceCall: ((AgentTranscriptMessage) -> Void)?
@@ -88,7 +88,7 @@ final class TranscriptRowView: UIView {
     /// reconfigured row rebuilds exactly when its preparation lands.
     /// The mark beside a message that hasn't got through. It sits outside the
     /// stack, so it never changes the row's measured height.
-    private var sendProblemMark: SendProblemMarkButton?
+    private var troubleMark: SendProblemMarkButton?
     /// Live words in a chat drawn at a level, in a row of their own.
     private var growingWords: TranscriptInFlightRowView?
     /// The row's only part, placed by frame in `layoutSubviews` rather than in
@@ -101,7 +101,7 @@ final class TranscriptRowView: UIView {
     /// The reply inside `directChild` when the child is the reply's bubble.
     private var directReplyBody: AgentTurnBodyView?
     /// The space between the mark and the message it marks.
-    static let sendProblemMarkGap: CGFloat = 6
+    static let troubleMarkGap: CGFloat = 6
 
     /// The message's time, drawn past the row's trailing edge and brought
     /// into view when the reader drags the conversation left
@@ -324,7 +324,7 @@ final class TranscriptRowView: UIView {
         toolRows: [Int: ToolRowPrepared] = [:],
         onRequestThumbnail: ((TranscriptAttachmentThumbnailReference) -> Void)? = nil,
         onSelectImage: ((TranscriptImageSource, UIView) -> Void)? = nil,
-        onSelectSendProblem: ((SentMessage, UIView) -> Void)? = nil,
+        onSelectTrouble: ((SentMessage, UIView) -> Void)? = nil,
         onSelectSystemPrompt: ((AgentTranscriptMessage) -> Void)? = nil,
         onSelectVoiceCall: ((AgentTranscriptMessage) -> Void)? = nil,
         onSelectTemplateCall: ((AgentToolCall) -> Void)? = nil,
@@ -338,7 +338,7 @@ final class TranscriptRowView: UIView {
         self.onSelectTemplateCall = onSelectTemplateCall
         self.onRequestThumbnail = onRequestThumbnail
         self.onSelectImage = onSelectImage
-        self.onSelectSendProblem = onSelectSendProblem
+        self.onSelectTrouble = onSelectTrouble
         self.onSelectSystemPrompt = onSelectSystemPrompt
         self.onSelectVoiceCall = onSelectVoiceCall
         self.linkScope = linkScope
@@ -453,14 +453,14 @@ final class TranscriptRowView: UIView {
         switch (previous, next) {
         case let (.sent(old), .sent(new)):
             (before, after) = (old, new)
-            guard before.outboxStanding?.problem == after.outboxStanding?.problem else { return false }
+            guard before.standing?.trouble == after.standing?.trouble else { return false }
         case let (.heldSend(old, oldStatus), .heldSend(new, newStatus)) where oldStatus == newStatus:
             (before, after) = (old, new)
         default: return false
         }
-        let progress = after.outboxStanding?.uploadProgress ?? [:]
-        before.outboxStanding = nil
-        after.outboxStanding = nil
+        let progress = after.standing?.progress ?? [:]
+        before.standing = nil
+        after.standing = nil
         guard before.id == after.id, before.text == after.text, before.sentAt == after.sentAt,
               before.fromRecording == after.fromRecording, before.attachments == after.attachments else { return false }
         applyAttachmentProgress(progress)
@@ -720,8 +720,8 @@ final class TranscriptRowView: UIView {
         widthMeasuredSizes = []
         heldSendStatus = nil
         replyNote = nil
-        sendProblemMark?.removeFromSuperview()
-        sendProblemMark = nil
+        troubleMark?.removeFromSuperview()
+        troubleMark = nil
         if case .display = entry {} else {
             growingWords?.removeFromSuperview()
             growingWords = nil
@@ -797,13 +797,12 @@ final class TranscriptRowView: UIView {
             }
         case let .heldSend(message, presentation):
             stack.alignment = .trailing
-            addSent(message, showsProblem: false)
-            if let problem = presentation.problem, problem.isHostRefused,
-               let last = stack.arrangedSubviews.last {
-                addSendProblemMark(problem, for: message, beside: last)
+            addSent(message, showsTrouble: false)
+            if let trouble = presentation.trouble, let last = stack.arrangedSubviews.last {
+                addTroubleMark(trouble, for: message, beside: last)
             }
             let status = HeldSendStatusView(presentation: presentation) { [weak self] view in
-                self?.onSelectSendProblem?(message, view)
+                self?.onSelectTrouble?(message, view)
             }
             status.translatesAutoresizingMaskIntoConstraints = false
             stack.addArrangedSubview(status)
@@ -906,7 +905,7 @@ final class TranscriptRowView: UIView {
         setNeedsLayout()
     }
 
-    private func addSent(_ message: SentMessage, showsProblem: Bool = true) {
+    private func addSent(_ message: SentMessage, showsTrouble: Bool = true) {
         // Drawn from locally kept thumbnails, because the transcript will
         // never return them: a page describes a message's text and tool activity
         // and drops its file parts, so a photo that landed perfectly comes
@@ -918,7 +917,7 @@ final class TranscriptRowView: UIView {
             guard let preview = Self.localPreview(attachment) else { return nil }
             let source = attachment.thumbnail.flatMap { bytes in
                 TranscriptImageSource(
-                    identity: .localSent(messageID: message.id, attachmentIndex: index),
+                    identity: .localSent(messageID: message.photos, attachmentIndex: index),
                     bytes: bytes)
             }
             return PreviewSlot(image: preview.image, size: preview.size, source: source, sentAttachmentIndex: index)
@@ -932,7 +931,7 @@ final class TranscriptRowView: UIView {
             let line = addLocalFileLine(attachment)
             attachmentProgressViews[index] = { [weak line] in line?.apply($0) }
         }
-        applyAttachmentProgress(message.outboxStanding?.uploadProgress ?? [:])
+        applyAttachmentProgress(message.standing?.progress ?? [:])
 
         // A message may carry only files, in which case an empty bubble is
         // worse than none: it reads as a message whose words failed to load.
@@ -940,8 +939,8 @@ final class TranscriptRowView: UIView {
             addBubble(text: message.text, spoken: message.fromRecording, selectable: false)
         }
 
-        if showsProblem, let problem = message.outboxStanding?.problem, let last = stack.arrangedSubviews.last {
-            addSendProblemMark(problem, for: message, beside: last)
+        if showsTrouble, let trouble = message.standing?.trouble, let last = stack.arrangedSubviews.last {
+            addTroubleMark(trouble, for: message, beside: last)
         }
     }
 
@@ -971,20 +970,20 @@ final class TranscriptRowView: UIView {
         }
     }
 
-    private func addSendProblemMark(
-        _ problem: SendProblem, for message: SentMessage, beside part: UIView
+    private func addTroubleMark(
+        _ trouble: MessageTrouble, for message: SentMessage, beside part: UIView
     ) {
         let anchor = (part as? UserMessageBubbleView)?.capsule ?? part
-        let mark = SendProblemMarkButton(problem: problem)
+        let mark = SendProblemMarkButton(trouble: trouble)
         mark.addAction(UIAction { [weak self, weak mark] _ in
             guard let mark else { return }
-            self?.onSelectSendProblem?(message, mark)
+            self?.onSelectTrouble?(message, mark)
         }, for: .touchUpInside)
         mark.translatesAutoresizingMaskIntoConstraints = false
         addSubview(mark)
         let side = SendProblemMarkButton.side
         let beside = mark.trailingAnchor.constraint(
-            equalTo: anchor.leadingAnchor, constant: -Self.sendProblemMarkGap)
+            equalTo: anchor.leadingAnchor, constant: -Self.troubleMarkGap)
         beside.priority = .defaultHigh
         NSLayoutConstraint.activate([
             mark.widthAnchor.constraint(equalToConstant: side),
@@ -993,7 +992,7 @@ final class TranscriptRowView: UIView {
             mark.leadingAnchor.constraint(greaterThanOrEqualTo: leadingAnchor),
             beside,
         ])
-        sendProblemMark = mark
+        troubleMark = mark
     }
 
     private func addWidthMeasured(_ view: UIView, inReplyBubble: Bool = false, height: @escaping (CGFloat) -> CGFloat) {

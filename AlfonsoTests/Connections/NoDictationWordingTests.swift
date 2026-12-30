@@ -30,6 +30,7 @@ struct NoDictationWordingTests {
                 #expect(source.contains(phrase), "\(path) no longer needs \(phrase)")
                 source = source.replacingOccurrences(of: phrase, with: "")
             }
+            guard Self.mentions(source) else { continue }
             for (offset, line) in source.components(separatedBy: "\n").enumerated() where Self.mentions(line) {
                 offenders.append("\(path):\(offset + 1): \(line.trimmingCharacters(in: .whitespaces))")
             }

@@ -1,9 +1,12 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import SubcFed
 import Testing
 @testable import Alfonso
 @testable import AlfonsoTestSupport
+
+private enum FolderApprovalSampleError: Error { case malformedRecord }
 
 struct FolderApprovalWireTests {
     @Test func confirmedProducerExportMatchesItsManifestAndInventory() throws {
@@ -33,96 +36,60 @@ struct FolderApprovalWireTests {
         )) == "8684e8ed2e16f11d70a579ac17f1bcdc9e837945a5fb5871e2c1954d35085fa4")
     }
 
-    @Test func v113EnumerateExampleDecodesThroughTheProductionReplyPath() throws {
+
+    @MainActor @Test func v113EnumerateExampleDecodesThroughTheProductionReplyPath() async throws {
         let record = try FolderApprovalSamples.record("projects-place-v1.13", "list", named: "list")
         #expect(record.method == FedOperation.userScopeInventory.rawValue)
         #expect(try record.paramsObject().isEmpty)
-        let inventory = try FolderApprovalInventory.decode(record.servedReply())
-        #expect(inventory.projectRows.map(\.displayName) == ["Atlas", "Field Notes"])
-        #expect(inventory.projectRows.map(\.status) == [.approved, .unapproved])
-        #expect(inventory.workspaceRows.map(\.displayName) == ["Studio"])
-        #expect(inventory.workspaceRows.map(\.status) == [.approved])
-        let fieldNotes = try #require(inventory.projectRows.last)
-        #expect(fieldNotes.displayPath == "/fixture/notes")
-        #expect(fieldNotes.target == .project(
-            projectID: "pj-notes", root: "/fixture/notes",
-            registrationEpoch: "00000000000000000000000000000003"))
+        let client = PretendFolders(try record.servedReply())
+        let driver = FolderDriver(languages: ["en"])
+        driver.know([.init(key: PretendFolders.key, name: "Orchard", client: client)])
+        let visit = driver.open(on: PretendFolders.key)
+        try await readTestProgress { driver.page(visit)?.projects.count == 2 }
+        let page = try #require(driver.page(visit))
+        #expect(page.projects.map { FolderMarkedText.plain($0.name) } == ["Atlas", "Field Notes"])
+        #expect(page.projects.map { $0.status.map { CauseText().string($0) } } == ["Approved", nil])
+        #expect(page.workspaces.map { FolderMarkedText.plain($0.name) } == ["Studio"])
+        #expect(page.workspaces.map { $0.status.map { CauseText().string($0) } } == ["Approved"])
+        let fieldNotes = try #require(page.projects.last)
+        #expect(FolderMarkedText.plain(fieldNotes.path.flatMap(\.parts)) == "/fixture/notes")
     }
 
-    @Test func everyConfirmedMethodExampleUsesTheProductionReplyAndReceiptDecoders() throws {
+    @Test func recordedApprovalRepliesAndRefusalsUseTheProductionTransport() throws {
         let records = try FolderApprovalSamples.records("projects-place-v1.17", "approve-confirmed")
             .filter { $0.method == FedOperation.projectApproveRootConfirmed.rawValue
                 || $0.method == FedOperation.workspaceApproveRootConfirmed.rawValue }
         #expect(records.count == 16)
         for record in records {
-            let params = try record.paramsObject()
             if let refusal = record.replyCode {
                 do {
                     _ = try record.servedReply()
                     Issue.record("Expected the recorded refusal to throw: \(record.name)")
-                } catch {
-                    #expect(error.managementCode == refusal, "\(record.name)")
-                    #expect(!FolderApprovalRefusal.message(for: error).contains(refusal))
-                }
-                continue
-            }
-            let served = try record.servedReply()
-            if record.method == FedOperation.projectApproveRootConfirmed.rawValue {
-                let target = FolderApprovalTarget.project(
-                    projectID: "unused",
-                    root: try #require(params["root"] as? String),
-                    registrationEpoch: try #require(params["expected_registration_epoch"] as? String))
-                _ = try FolderApprovalWire.projectReceipt(served, for: target)
+                } catch { #expect(error.managementCode == refusal, "\(record.name)") }
             } else {
-                let workspaceID = try #require(params["workspaceId"] as? String)
-                let fileID = try #require(params["expected_file_id"] as? String)
-                // The two same-path records serve the project path instead. The folder of the last ones was renamed.
-                let displayedRoot = params["expected_root"] as? String
-                    ?? (record.name == "workspace-checked-on-same-path-phone" ? "/fixture/single" : "/fixture/studio")
-                let target = FolderApprovalTarget.workspace(
-                    workspaceID: workspaceID, fileID: fileID, root: displayedRoot)
-                _ = try FolderApprovalWire.workspaceReceipt(served, for: target)
+                let expected = try #require((JSONSerialization.jsonObject(with: record.reply) as? [String: Any])?["result"])
+                let result = try JSONSerialization.jsonObject(with: record.servedReply())
+                #expect(try JSONSerialization.data(withJSONObject: result, options: [.sortedKeys])
+                    == JSONSerialization.data(withJSONObject: expected, options: [.sortedKeys]))
             }
         }
     }
 
     @Test(arguments: ["root-checked-match-phone", "workspace-checked-expected-root-match-phone",
                       "workspace-checked-expected-root-mismatch-phone"])
-    func confirmedWriteVectorsHaveExactIdentityFreeParameters(_ name: String) throws {
+    func confirmedWriteVectorsHaveExactIdentityFreeParameters(_ name: String) async throws {
         let record = try FolderApprovalSamples.record("projects-place-v1.17", "approve-confirmed", named: name)
-        let params = try record.paramsObject()
-        let target: FolderApprovalTarget
-        if record.method == FedOperation.projectApproveRootConfirmed.rawValue {
-            #expect(record.method == "approve_root_confirmed")
-            target = .project(
-                projectID: "not-sent",
-                root: try #require(params["root"] as? String),
-                registrationEpoch: try #require(params["expected_registration_epoch"] as? String))
-        } else {
-            #expect(record.method == "approve_workspace_root_confirmed")
-            target = .workspace(
-                workspaceID: try #require(params["workspaceId"] as? String),
-                fileID: try #require(params["expected_file_id"] as? String),
-                root: try #require(params["expected_root"] as? String))
-        }
-        let request = FolderApprovalWire.request(for: target)
+        let client = PretendFolders(Data())
+        _ = await RuleManagement.change(client, method: record.method, params: String(decoding: record.params, as: UTF8.self), dispatchAllowed: { true })
+        let request = try #require(await client.frames.first)
         #expect(request.method == record.method)
         let wire = try FedManagementClient.wireParams(
-            request.params, harness: "ambient-agent", sessionID: "ambient-session",
+            request.params.mapValues { String(decoding: $0, as: UTF8.self) }, harness: "ambient-agent", sessionID: "ambient-session",
             callerDirectory: "/ambient", method: request.method)
         let actual = try JSONDecoder().decode(FedJSONValue.self, from: wire.jsonData())
         let expected = try JSONDecoder().decode(FedJSONValue.self, from: record.params)
+        // The entire object must match: no ambient identity fields or new confirmation parameters can be added here.
         #expect(actual == expected)
-        let object = try #require(JSONSerialization.jsonObject(with: wire.jsonData()) as? [String: Any])
-        #expect(Set(object.keys) == Set(params.keys))
-        #expect(object["harness"] == nil)
-        #expect(object["session"] == nil)
-        #expect(object["sessionId"] == nil)
-        #expect(object["callerDirectory"] == nil)
-        #expect(object["confirm"] == nil)
-        #expect(object["actor"] == nil)
-        #expect(object["requestKey"] == nil)
-        #expect(object["request_key"] == nil)
     }
 
     @Test func noForbiddenCompleteFolderOperationValueAppearsInProductionSources() throws {
@@ -217,9 +184,6 @@ enum FolderApprovalSamples {
         try #require(try records(tag, file).first { $0.name == name })
     }
 
-    static var minimalInventory: Data {
-        Data(#"{"projects":[{"name":"Project","projectId":"pj-one","roots":["/fixture/project"],"rootRecords":[{"root":"/fixture/project","identity":"bound","registrationEpoch":"00000000000000000000000000000001","approval":{"state":"unapproved","journalSeq":null}}]}],"workspaces":[{"name":"Workspace","workspaceId":"wk-one","root":"/fixture/workspace","fileId":"unix:1:1","approval":{"state":"unapproved","journalSeq":null}}]}"#.utf8)
-    }
 }
 
 // MARK: - Raw JSON ranges
@@ -352,198 +316,5 @@ fileprivate struct FolderApprovalRawJSONParser {
 
     private func slice(from start: Int) -> Data {
         Data(bytes[start..<index])
-    }
-}
-
-// MARK: - Receipt and refusal tables
-
-extension FolderApprovalWireTests {
-    @Test func validReceiptsAcceptRealBooleansAndZeroGenerationWithoutApprovingARow() throws {
-        let target = FolderApprovalTarget.project(
-            projectID: "pj-one", root: "/fixture/project",
-            registrationEpoch: "00000000000000000000000000000001")
-        let body = Data(#"{"canonicalRoot":"/fixture/project","generation":0,"noop":true,"registrationEpoch":"00000000000000000000000000000001"}"#.utf8)
-        let receipt = try FolderApprovalWire.projectReceipt(body, for: target)
-        #expect(receipt.noop)
-        #expect(receipt.generation == 0)
-
-        // A receipt, even a valid no-op, does not mutate inventory presentation.
-        let inventory = try FolderApprovalInventory.decode(FolderApprovalSamples.minimalInventory)
-        let row = try #require(inventory.projectRows.first { $0.target == target })
-        #expect(row.status == .unapproved)
-        #expect(!row.showsApproved)
-
-        let workspaceTarget = FolderApprovalTarget.workspace(
-            workspaceID: "wk-one", fileID: "unix:1:1", root: "/fixture/workspace")
-        let workspaceBody = Data(#"{"approval":{"journalSeq":null,"state":"approved"},"generation":0,"noop":true,"root":"/fixture/workspace","workspaceId":"wk-one"}"#.utf8)
-        let workspace = try FolderApprovalWire.workspaceReceipt(workspaceBody, for: workspaceTarget)
-        #expect(workspace.noop)
-        #expect(workspace.generation == 0)
-    }
-
-    @Test(arguments: ["0", "1", "\"false\"", "null"])
-    func projectReceiptRequiresARealBooleanNoop(_ value: String) {
-        let target = FolderApprovalTarget.project(
-            projectID: "pj-one", root: "/fixture/project",
-            registrationEpoch: "00000000000000000000000000000001")
-        let body = Data("{\"canonicalRoot\":\"/fixture/project\",\"generation\":1,\"noop\":\(value),\"registrationEpoch\":\"00000000000000000000000000000001\"}".utf8)
-        #expect(throws: (any Error).self) { _ = try FolderApprovalWire.projectReceipt(body, for: target) }
-    }
-
-    @Test(arguments: ["-1", "1.5", "true", "\"1\"", "null"])
-    func receiptGenerationMustBeANonnegativeInteger(_ value: String) {
-        let target = FolderApprovalTarget.project(
-            projectID: "pj-one", root: "/fixture/project",
-            registrationEpoch: "00000000000000000000000000000001")
-        let body = Data("{\"canonicalRoot\":\"/fixture/project\",\"generation\":\(value),\"noop\":false,\"registrationEpoch\":\"00000000000000000000000000000001\"}".utf8)
-        #expect(throws: (any Error).self) { _ = try FolderApprovalWire.projectReceipt(body, for: target) }
-    }
-
-    @Test func wrongOrUnknownProjectReceiptsStayUnconfirmed() {
-        let target = FolderApprovalTarget.project(
-            projectID: "pj-one", root: "/fixture/é",
-            registrationEpoch: "00000000000000000000000000000001")
-        func body(root: String, epoch: String) -> Data {
-            Data("{\"canonicalRoot\":\"\(root)\",\"generation\":1,\"noop\":false,\"registrationEpoch\":\"\(epoch)\"}".utf8)
-        }
-        #expect(throws: FolderApprovalWire.ReceiptError.rootChanged) {
-            _ = try FolderApprovalWire.projectReceipt(body(
-                root: "/fixture/other", epoch: "00000000000000000000000000000001"), for: target)
-        }
-        #expect(throws: FolderApprovalWire.ReceiptError.registrationChanged) {
-            _ = try FolderApprovalWire.projectReceipt(body(
-                root: "/fixture/é", epoch: "00000000000000000000000000000002"), for: target)
-        }
-        // Swift considers these strings equal; the receipt does not byte-match.
-        #expect(throws: FolderApprovalWire.ReceiptError.rootChanged) {
-            _ = try FolderApprovalWire.projectReceipt(body(
-                root: "/fixture/e\u{301}", epoch: "00000000000000000000000000000001"), for: target)
-        }
-        #expect(throws: (any Error).self) {
-            _ = try FolderApprovalWire.projectReceipt(Data(#"{"canonicalRoot":"/fixture/é","generation":1,"noop":false}"#.utf8), for: target)
-        }
-    }
-
-    @Test func wrongWorkspaceReceiptIdentityRootOrStateStaysUnconfirmed() {
-        let target = FolderApprovalTarget.workspace(
-            workspaceID: "wk-one", fileID: "unix:1:1", root: "/fixture/workspace")
-        func body(id: String, root: String, state: String) -> Data {
-            Data("{\"approval\":{\"state\":\"\(state)\"},\"generation\":1,\"noop\":false,\"root\":\"\(root)\",\"workspaceId\":\"\(id)\"}".utf8)
-        }
-        #expect(throws: FolderApprovalWire.ReceiptError.workspaceChanged) {
-            _ = try FolderApprovalWire.workspaceReceipt(body(
-                id: "wk-other", root: "/fixture/workspace", state: "approved"), for: target)
-        }
-        #expect(throws: FolderApprovalWire.ReceiptError.fileRootChanged) {
-            _ = try FolderApprovalWire.workspaceReceipt(body(
-                id: "wk-one", root: "/fixture/other", state: "approved"), for: target)
-        }
-        #expect(throws: FolderApprovalWire.ReceiptError.notApproved) {
-            _ = try FolderApprovalWire.workspaceReceipt(body(
-                id: "wk-one", root: "/fixture/workspace", state: "unapproved"), for: target)
-        }
-        #expect(throws: (any Error).self) {
-            _ = try FolderApprovalWire.workspaceReceipt(Data(#"{"generation":1,"noop":false}"#.utf8), for: target)
-        }
-    }
-
-    @Test(arguments: [
-        ("operator_approval_stale", FolderApprovalRefusal.stale),
-        ("operator_declined", FolderApprovalRefusal.declined),
-        ("operator_presence_unavailable", FolderApprovalRefusal.confirmationUnavailable),
-        ("operator_confirmation_busy", FolderApprovalRefusal.confirmationUnavailable),
-        ("write_not_permitted", FolderApprovalRefusal.refused),
-        ("invalid_params", FolderApprovalRefusal.outdated),
-        ("unrecognized_definite_refusal", FolderApprovalRefusal.refused),
-    ])
-    func typedRefusalCodesUseOnlyFixedCopy(_ pair: (String, String)) {
-        let errors: [any Error] = [
-            ManagementCallError(message: "private producer prose", code: pair.0),
-            FedFailure.moduleError(code: pair.0),
-        ]
-        for error in errors {
-            let message = FolderApprovalRefusal.message(for: error)
-            #expect(message == pair.1)
-            #expect(!message.contains(pair.0))
-            #expect(!message.contains("private producer prose"))
-        }
-    }
-
-    @Test func transportAndDecodeFailuresAreNotTypedRefusals() {
-        let errors: [any Error] = [
-            FedFailure.disconnected,
-            ManagementCallError(message: "operator_declined with private detail", malformedReply: true),
-            FolderApprovalSampleError.malformedRecord,
-        ]
-        for error in errors {
-            #expect(error.managementCode == nil)
-            #expect(FolderApprovalRefusal.message(for: error) == FolderApprovalRefusal.unconfirmed)
-            #expect(!FolderApprovalRefusal.message(for: error).contains("private detail"))
-        }
-    }
-}
-
-// MARK: - Offers and selected-computer reads
-
-extension FolderApprovalWireTests {
-    @MainActor @Test func eachNewMethodNeedsItsOwnPositiveInjectedOffer() async throws {
-        let projectMethod = FedOperation.projectApproveRootConfirmed.rawValue
-        let workspaceMethod = FedOperation.workspaceApproveRootConfirmed.rawValue
-        for offered in [Set<String>([projectMethod]), [workspaceMethod], []] {
-            let client = FolderApprovalTestClient(inventory: FolderApprovalSamples.minimalInventory)
-            let model = FolderApprovalModel(client: client, offerCheck: { _, operation in
-                offered.contains(operation.rawValue)
-            })
-            await model.refresh()
-            #expect(model.state == .loaded)
-            let project = try #require(model.projectRows.first)
-            let workspace = try #require(model.workspaceRows.first)
-            let projectAction = model.action(for: project)
-            let workspaceAction = model.action(for: workspace)
-            if offered.contains(projectMethod) {
-                #expect(projectAction == .approve(try #require(project.target)))
-            } else {
-                #expect(projectAction == .unavailable)
-                #expect(model.message(for: projectAction) == FolderApprovalModel.unavailableMessage)
-            }
-            if offered.contains(workspaceMethod) {
-                #expect(workspaceAction == .approve(try #require(workspace.target)))
-            } else {
-                #expect(workspaceAction == .unavailable)
-                #expect(model.message(for: workspaceAction) == FolderApprovalModel.unavailableMessage)
-            }
-            #expect(await client.writes.isEmpty)
-            #expect(await client.calls.map(\.method) == [FedOperation.userScopeInventory.rawValue])
-            #expect(await client.calls.first?.parameterKeys.isEmpty == true)
-        }
-    }
-
-    @MainActor @Test func legacyOnlyOffersNeverEnableApproveOrWrite() async throws {
-        let client = FolderApprovalTestClient(inventory: FolderApprovalSamples.minimalInventory)
-        let oldOnly: Set<String> = ["approve_root_checked", "approve_workspace_root_checked"]
-        let model = FolderApprovalModel(client: client, offerCheck: { _, operation in
-            oldOnly.contains(operation.rawValue)
-        })
-        await model.refresh()
-        #expect(model.action(for: try #require(model.projectRows.first)) == .unavailable)
-        #expect(model.action(for: try #require(model.workspaceRows.first)) == .unavailable)
-        #expect(model.offered.isEmpty)
-        #expect(await client.writes.isEmpty)
-    }
-
-    @MainActor @Test func nonLiveClientsNeverUseOptimisticAvailabilityAsAnOffer() async throws {
-        let client = FolderApprovalTestClient(
-            inventory: FolderApprovalSamples.minimalInventory,
-            optimisticOffers: [
-                FedOperation.projectApproveRootConfirmed.rawValue,
-                FedOperation.workspaceApproveRootConfirmed.rawValue,
-            ])
-        let model = FolderApprovalModel(client: client)
-        await model.refresh()
-        #expect(model.offered.isEmpty)
-        #expect(model.action(for: try #require(model.projectRows.first)) == .unavailable)
-        #expect(model.action(for: try #require(model.workspaceRows.first)) == .unavailable)
-        #expect(await client.availabilityProbes.isEmpty)
-        #expect(await client.writes.isEmpty)
     }
 }

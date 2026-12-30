@@ -175,8 +175,6 @@ package struct ShareInboxItem: Codable, Equatable, Sendable, Identifiable {
     package var photos: [SharePhoto]? = nil
     package var files: [ShareFile]? = nil
     package var route: ShareTargets.Route? = nil
-    package var waitsForAgentMove: Bool? = nil
-    package var moveRefusedAt: Date? = nil
 
     package var attachmentCount: Int { (photos?.count ?? 0) + (files?.count ?? 0) }
 
@@ -232,7 +230,7 @@ package struct ShareInboxItem: Codable, Equatable, Sendable, Identifiable {
         (loadAll(from: root) + SharePending.loadAll(from: root).map(\.item)).filter { $0.state == .accountDeleted }
     }
 
-    package init(id: String, createdAt: Date, target: Target, text: String, state: State, photos: [SharePhoto]? = nil, files: [ShareFile]? = nil, route: ShareTargets.Route? = nil, waitsForAgentMove: Bool? = nil, moveRefusedAt: Date? = nil) {
+    package init(id: String, createdAt: Date, target: Target, text: String, state: State, photos: [SharePhoto]? = nil, files: [ShareFile]? = nil, route: ShareTargets.Route? = nil) {
         self.id = id
         self.createdAt = createdAt
         self.target = target
@@ -241,8 +239,6 @@ package struct ShareInboxItem: Codable, Equatable, Sendable, Identifiable {
         self.photos = photos
         self.files = files
         self.route = route
-        self.waitsForAgentMove = waitsForAgentMove
-        self.moveRefusedAt = moveRefusedAt
     }
 }
 
@@ -282,8 +278,8 @@ package struct SharePhoto: Codable, Equatable, Sendable {
 
     /// A cancelled extension can leave a draft without inbox metadata. The share
     /// ledger's retention is thirty days; photo files use the same bound.
-    package static func prune(root: URL, now: Date = Date(), preserving: Set<String> = []) {
-        let kept = preserving.union(ShareInboxItem.refusedAfterDeletion(in: root).flatMap { ($0.photos ?? []).map(\.file) })
+    package static func prune(root: URL, now: Date = Date()) {
+        guard let kept = ShareRecords.photos(in: root) else { return }
         let files = (try? FileManager.default.contentsOfDirectory(at: folder(root),
             includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         for file in files where !kept.contains(file.lastPathComponent) {
@@ -296,6 +292,32 @@ package struct SharePhoto: Codable, Equatable, Sendable {
 
     package init(file: String) {
         self.file = file
+    }
+}
+
+/// The files that shares still need, however old they are. The app may not have been opened for a month, and a share that waits for it goes
+/// with all of its photos and documents.
+enum ShareRecords {
+    static func photos(in root: URL) -> Set<String>? {
+        items(in: root).map { Set($0.flatMap(\.photos).map(\.file)) }
+    }
+
+    static func files(in root: URL) -> Set<String>? {
+        items(in: root).map { Set($0.flatMap(\.files).compactMap { try? $0.url(in: root).lastPathComponent }) }
+    }
+
+    /// Nil when a folder can't be read now, so that nobody knows what is still needed.
+    private static func items(in root: URL) -> [(photos: [SharePhoto], files: [ShareFile])]? {
+        for folder in [ShareInboxItem.folder(in: root), SharePending.folder(in: root), ShareDeliveredPhotos.folder(root)] {
+            do { _ = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil) }
+            catch CocoaError.fileReadNoSuchFile { continue }
+            catch { return nil }
+        }
+        let items = ShareInboxItem.loadAll(from: root) + ShareDeliveredPhotos.load(from: root).map(\.item)
+        return items.map { ($0.photos ?? [], $0.files ?? []) } + SharePending.loadAll(from: root).map { pending in
+            let sent = pending.upload?.photos ?? []
+            return ((pending.item.photos ?? []) + sent.compactMap(\.source), (pending.item.files ?? []) + sent.compactMap(\.file))
+        }
     }
 }
 

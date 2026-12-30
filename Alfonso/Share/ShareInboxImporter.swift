@@ -1,43 +1,31 @@
 import Foundation
+import SignedKit
 import SubcFed
 import UIKit
 
-/// Takes what the share sheet left for the app in the App Group: shares to
-/// send through the app's own session (the inbox), and shares that may have
-/// arrived through the share sheet's own share session (`SharePending`).
+/// Takes what the share sheet left for the app in the App Group, and hands it
+/// to the outbox (`OutboxDriver`), which sends it or finds out whether it has
+/// arrived already.
 ///
-/// A share in the inbox is sent under the id it was given there. A message
-/// to an agent joins the outbox, which shows it in the agent's chat and sends
-/// it in order with that conversation's other messages. A room post is sent
-/// here: the computer recognises a repeat of its `sendId` for as long as the
-/// room exists, so a post this session may have delivered is simply sent
-/// again, and one that fails for a passing reason is tried again at the next
-/// signal or activation. A share leaves the inbox only once the outbox has it
-/// on disk or the computer has answered for the post.
+/// Every share keeps the id it was given in the share sheet, so nothing of it
+/// can arrive twice. It leaves the App Group only once the outbox has stored
+/// it, and one that is handed over twice is known there by its id.
 ///
-/// Before any of that, the share ledger must agree the share is the app's to
-/// send: its move from the share session finished, or can be finished now
-/// (the share sheet stopped between writing the inbox file and marking the
-/// ledger). A share the ledger can't prove never ran, or one older than the
-/// ledger keeps its records, is never sent; like every share that may have
-/// arrived, it is listed for the person to edit or delete: in the agent's
-/// conversation through the outbox, or for a room in `UnknownRoomShares`.
+/// The share ledger says which of them never left: those go like any other
+/// message. One that it can't say that of may have arrived, and is handed over
+/// as such, with the very bytes that the share sheet has sent.
 @MainActor
 final class ShareInboxImporter {
-    /// The client of a paired computer, by its id; nil once it's unpaired.
-    typealias ClientLookup = @MainActor (String) -> (any ManagementClient)?
+    private typealias Rules = SendingRules
 
     private let root: URL?
-    private let outbox: MessageOutbox
+    private let outbox: OutboxDriver
     private let store: SentMessageStore
-    private let unknownRooms: UnknownRoomShares
     /// The stores this importer was made with. An import takes a while, so its
     /// photos must go where it began.
     private let stores = AppStores.current
     private let ledger: FedShareLedger?
-    private let client: ClientLookup
-    private let computerName: @MainActor (String) -> String?
-    private let makeSender: @MainActor (any ManagementClient, String) -> any AlfonChatSender
+    private let isPaired: @MainActor (_ computer: String) -> Bool
     /// Says a share couldn't be sent and won't be tried again.
     private let onShareRefused: @MainActor (String) -> Void
     private let now: @MainActor () -> Date
@@ -66,13 +54,8 @@ final class ShareInboxImporter {
     }
 
     init(
-        root: URL?, outbox: MessageOutbox = .shared, store: SentMessageStore = .shared,
-        unknownRooms: UnknownRoomShares = .shared,
-        client: @escaping ClientLookup,
-        computerName: @escaping @MainActor (String) -> String? = { _ in nil },
-        makeSender: @escaping @MainActor (any ManagementClient, String) -> any AlfonChatSender = {
-            LiveAlfonChatSender(client: $0, session: $1)
-        },
+        root: URL?, outbox: OutboxDriver, store: SentMessageStore = .shared,
+        isPaired: @escaping @MainActor (_ computer: String) -> Bool,
         onShareRefused: @escaping @MainActor (String) -> Void,
         now: @escaping @MainActor () -> Date = { Date() },
         uploadSender: ShareSender? = nil
@@ -80,12 +63,9 @@ final class ShareInboxImporter {
         self.root = root
         self.outbox = outbox
         self.store = store
-        self.unknownRooms = unknownRooms
         // The same library-owned file, in the same folder, the share sheet uses.
         self.ledger = root.map { FedShareLedger(directoryURL: $0) }
-        self.client = client
-        self.computerName = computerName
-        self.makeSender = makeSender
+        self.isPaired = isPaired
         self.onShareRefused = onShareRefused
         self.now = now
         self.uploadSender = uploadSender ?? root.flatMap { ShareSender.live(root: $0, keyStore: AppStores.current.keychain.phoneKeys()) }
@@ -147,10 +127,8 @@ final class ShareInboxImporter {
         guard let root, deletionGate?.isDeleted != true else { return }
         let held = (ShareInboxItem.loadAll(from: root) + SharePending.loadAll(from: root).map(\.item))
             .filter { $0.state == .accountDeleted || deletionGate?.refusesShare(createdAt: $0.createdAt) == true }
-        SharePhoto.prune(root: root, now: now(), preserving: Set(held.flatMap { ($0.photos ?? []).map(\.file) }))
-        ShareFile.prune(root: root, now: now(), preserving: Set(held.flatMap {
-            ($0.files ?? []).compactMap { try? $0.url(in: root).lastPathComponent }
-        }))
+        SharePhoto.prune(root: root, now: now())
+        ShareFile.prune(root: root, now: now())
         await takePending(from: root)
         await takeDeliveredPhotos(from: root)
         if let ledger, held.isEmpty { try? await ledger.pruneUploadPayloads() }
@@ -172,36 +150,21 @@ final class ShareInboxImporter {
             }
             switch await handOff(of: item) {
             case .ours:
-                await send(item, root: root)
+                if await handOver(item, root: root) { remove(item.id, from: root) }
             case .mayHaveArrived:
-                if await listMayHaveArrived(item) { ShareInboxItem.remove(id: item.id, from: root) }
+                if await handOverUncertain(SharePending(item: item, state: .mayHaveArrived), root: root) { remove(item.id, from: root) }
             case .undecided:
-                // The ledger couldn't be read: neither sent nor listed, so it
-                // is decided at the next pass.
+                // The ledger couldn't be read, so it's decided at the next pass.
                 continue
             }
-        }
-        if let remaining = shareHandoffIDs(in: root) {
-            await outbox.finishShareImport(keeping: remaining)
         }
     }
 
-    private func shareHandoffIDs(in root: URL) -> Set<String>? {
-        var ids: Set<String> = []
-        for folder in [ShareInboxItem.folder(in: root), SharePending.folder(in: root), ShareDeliveredPhotos.folder(root)] {
-            do {
-                let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-                // An unreadable share still owns its ID until its file disappears.
-                for file in files where file.pathExtension == "json" {
-                    ids.insert(file.deletingPathExtension().lastPathComponent)
-                }
-            } catch let error as CocoaError where error.code == .fileNoSuchFile || error.code == .fileReadNoSuchFile {
-                continue
-            } catch {
-                return nil
-            }
-        }
-        return ids
+    private func remove(_ id: String, from root: URL) {
+        ShareInboxItem.remove(id: id, from: root)
+        SharePending.remove(id: id, from: root)
+        SharePhoto.remove(share: id, root: root)
+        ShareFile.remove(share: id, root: root)
     }
 
     /// Whether an inbox share is the app's to send.
@@ -237,7 +200,7 @@ final class ShareInboxImporter {
         }
     }
 
-    /// Settles the share sheet's records: lists each share that may have
+    /// Settles the share sheet's records: hands over each share that may have
     /// arrived, and settles a record the share sheet abandoned mid-send from
     /// the ledger. A record still young may be one the share sheet is
     /// sending now, so it is left alone.
@@ -253,38 +216,37 @@ final class ShareInboxImporter {
                 continue
             }
             if pending.upload != nil, pending.state == .sending {
-                if let uploadSender {
-                    let result = await uploadSender.send([pending])[pending.id]
-                    if result == .refused { onShareRefused(ShareSendResult.refused.line) }
-                    if result == .mayHaveArrived {
-                        var uncertain = pending
-                        uncertain.state = .mayHaveArrived
-                        try? uncertain.save(to: root)
-                        if await listMayHaveArrived(uncertain.item) { SharePending.remove(id: uncertain.id, from: root) }
-                    }
+                guard let uploadSender else { continue }
+                let result = await uploadSender.send([pending])[pending.id]
+                if result == .refused { onShareRefused(ShareSendResult.refused.line) }
+                guard var left = SharePending.loadAll(from: root).first(where: { $0.id == pending.id }) else { continue }
+                if result == .mayHaveArrived {
+                    left.state = .mayHaveArrived
+                    try? left.save(to: root)
                 }
+                if left.state == .mayHaveArrived, await handOverUncertain(left, root: root) { remove(left.id, from: root) }
                 continue
             }
             switch pending.state {
             case .refused:
                 continue
             case .mayHaveArrived:
-                if await listMayHaveArrived(pending.item) { SharePending.remove(id: pending.id, from: root) }
+                if await handOverUncertain(pending, root: root) { remove(pending.id, from: root) }
             case .sending:
                 guard now().timeIntervalSince(pending.item.createdAt) > ShareSender.abandonedAfter,
                       let ledger
                 else { continue }
                 // No answer is in hand, so only a share never claimed or
                 // marked by a share session moves to the inbox, where this
-                // pass then sends it.
+                // pass then hands it over.
                 do {
                     let moved = try await ShareStoreWork.runThrowing {
                         try ShareHandOff.moveToInbox(pending.item, claim: nil, ledger: ledger, root: root)
                     }
                     if moved {
                         SharePending.remove(id: pending.id, from: root)
-                    } else if await listMayHaveArrived(pending.item) {
-                        SharePending.remove(id: pending.id, from: root)
+                    } else if await handOverUncertain(pending, root: root) {
+                        remove(pending.id, from: root)
                     }
                 } catch {
                     // The ledger couldn't be read; decided at the next pass.
@@ -296,150 +258,160 @@ final class ShareInboxImporter {
 
     private func takeDeliveredPhotos(from root: URL) async {
         for delivered in ShareDeliveredPhotos.load(from: root) {
-            guard case let .agent(_, session, _, computer) = delivered.item.target else { continue }
-            var record = SentMessage(id: delivered.item.id, text: delivered.item.text, sentAt: delivered.item.createdAt)
-            record.clientMessageID = delivered.clientMessageID
-            record.uploadedPaths = delivered.uploadedPaths
-            do {
-                for (index, photo) in (delivered.item.photos ?? []).enumerated() {
-                    let bytes = try photo.read(in: root)
-                    await stores.sentPhotos.keep(bytes, message: delivered.clientMessageID, index: index)
-                    await stores.sentPhotos.keep(bytes, message: delivered.item.id, index: index)
-                    record.attachments.append(SentAttachment(filename: "photo.jpg", mime: "image/jpeg", encodedByteCount: bytes.count,
-                        thumbnail: AttachmentPreparer.thumbnail(for: bytes, mime: "image/jpeg")))
-                }
-            } catch { continue }
-            record.attachments += delivered.files?.map {
-                Self.fileSummary(name: $0.name, mime: $0.mime, byteCount: $0.byteCount)
-            } ?? (delivered.item.files ?? []).map(Self.fileSummary)
-            if delivered.confirmed {
-                await store.upsertShareEcho(record, forSession: session)
-                await store.markDelivered(id: record.id, forSession: session)
-            } else if !(await outbox.adoptUnknownShare(record: record, session: session, computer: computer, store: store)) {
-                continue
+            guard case let .agent(_, session, _, _) = delivered.item.target else { continue }
+            if delivered.confirmed == false {
+                let uncertain = SharePending(item: delivered.item, state: .mayHaveArrived)
+                guard await handOverUncertain(uncertain, root: root, id: delivered.clientMessageID) else { continue }
+            } else {
+                var record = SentMessage(id: delivered.clientMessageID, text: delivered.item.text, sentAt: delivered.item.createdAt)
+                do {
+                    for (index, photo) in (delivered.item.photos ?? []).enumerated() {
+                        let bytes = try photo.read(in: root)
+                        await stores.sentPhotos.keep(bytes, message: record.id, index: index)
+                        record.attachments.append(Self.photoSummary(bytes))
+                    }
+                } catch { continue }
+                record.attachments += (delivered.files ?? []).map { Self.fileSummary(name: $0.name, mime: $0.mime, byteCount: $0.byteCount) }
+                await store.keep(record, forSession: session)
             }
             delivered.remove(from: root)
-            SharePhoto.remove(share: record.id, root: root)
+            SharePhoto.remove(share: delivered.item.id, root: root)
         }
     }
 
-    /// Lists a share that may have arrived, for the person to edit or
-    /// delete. It is never sent. Returns whether it is listed on disk, so the
-    /// share sheet's copy can go.
-    private func listMayHaveArrived(_ item: ShareInboxItem) async -> Bool {
-        switch item.target {
-        case let .agent(_, session, _, computer):
-            var record = SentMessage(id: item.id, text: item.text, sentAt: item.createdAt)
-            if let root {
-                for (index, photo) in (item.photos ?? []).enumerated() {
-                    if let data = try? photo.read(in: root) {
-                        await stores.sentPhotos.keep(data, message: item.id, index: index)
-                        let attachment = MessageAttachment(mime: "image/jpeg", filename: photo.file, data: data)
-                        record.attachments.append(SentAttachment(attachment, thumbnail: AttachmentPreparer.thumbnail(
-                            for: data, mime: attachment.mime)))
-                    }
-                }
-            }
-            record.attachments += (item.files ?? []).map(Self.fileSummary)
-            return await outbox.adoptUnknownShare(record: record, session: session, computer: computer, store: store)
-        case let .room(roomId, computer):
-            let share = UnknownRoomShares.Share(
-                shareId: item.id, roomId: roomId, computer: computer, text: item.text, sendId: item.id,
-                sharedAt: item.createdAt, problem: .shareMayHaveArrived(since: now()))
-            return (try? unknownRooms.add(share)) != nil
+    // MARK: Into the outbox
+
+    /// The files of a share that are on the disk.
+    private struct Found {
+        var files: [MessageAttachment] = []
+        /// Some are gone or damaged, and won't come back.
+        var isIncomplete = false
+    }
+
+    /// Nil for a file that is gone or damaged. Throws when it's there and can't be read just now: the share waits for a later pass then,
+    /// because without the file it would be another message.
+    private static func whole(_ url: URL?, _ read: () throws -> MessageAttachment) throws -> MessageAttachment? {
+        do { return try read() } catch {
+            // What `SharePhoto` and `ShareFile` say of one whose size isn't right.
+            if (error as? CocoaError)?.code == .fileReadCorruptFile { return nil }
+            guard let url, FileManager.default.fileExists(atPath: url.path) else { return nil }
+            throw error
         }
     }
 
-    private func removeAdoptedShare(_ id: String, from root: URL) {
-        ShareInboxItem.remove(id: id, from: root)
-        SharePhoto.remove(share: id, root: root)
-        ShareFile.remove(share: id, root: root)
+    private static func find(_ item: ShareInboxItem, in root: URL) throws -> Found {
+        let photos = try (item.photos ?? []).map { photo in
+            try whole(try? photo.url(in: root)) { MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: try photo.read(in: root)) }
+        }
+        let files = photos + (try (item.files ?? []).map { file in try whole(try? file.url(in: root)) { try attachment(file, in: root) } })
+        return Found(files: files.compactMap(\.self), isIncomplete: files.contains { $0 == nil })
     }
 
-    private func send(_ item: ShareInboxItem, root: URL) async {
-        guard deletionGate?.refusesShare(createdAt: item.createdAt) != true, item.state != .accountDeleted else { return }
-        if case .agent = item.target, outbox.shareAlreadyAdopted(item.id) {
-            removeAdoptedShare(item.id, from: root)
-            return
+    /// A share that surely never left. False leaves it for a later pass.
+    private func handOver(_ item: ShareInboxItem, root: URL) async -> Bool {
+        guard let found = try? Self.find(item, in: root) else { return false }
+        let home = item.target.computer
+        // The outbox takes the share in any case. It finds the computer that a Fonso is on now, and if the share can't be sent, it says so
+        // in the chat.
+        if item.target.isRoom, !isPaired(home) { onShareRefused(String(localized: .Share.shareRoomUnpaired)) }
+        let written = Self.milliseconds(item.createdAt)
+        if item.target.isRoom, let restriction = ShareAttachmentRoomRestriction.message(
+            hasPhotos: item.photos?.isEmpty == false, hasFiles: item.files?.isEmpty == false) {
+            onShareRefused(restriction)
+            // A room takes no files, and the person still has the originals. The words stand in the room with a way to edit them.
+            guard !item.text.isEmpty else { return true }
+            return await take(item, id: item.id, files: [], was: .stopped(why: .invalid, code: nil, since: written, again: .no, left: nil))
         }
-        let photos: [MessageAttachment]
-        do {
-            guard item.attachmentCount <= SharePhoto.maximumCount else { throw CocoaError(.fileReadCorruptFile) }
-            photos = try (item.photos ?? []).map {
-                MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: try $0.read(in: root))
-            }
-        } catch {
-            // Leave the item visible to the next import, rather than turning a
-            // photo-only share into an apparently successful empty message.
-            onShareRefused(String(localized: .Share.sharePhotoNotRead))
-            return
+        guard !found.isIncomplete, item.attachmentCount <= SharePhoto.maximumCount else {
+            // Without them it's another message than the person has sent. It stands in the chat with what is left, and says that a file is gone.
+            return await take(item, id: item.id, files: found.files,
+                              was: .stopped(why: .file(.lost), code: nil, since: written, again: .no, left: nil))
         }
-        switch item.target {
-        case let .agent(agentID, session, _, computer):
-            let client = client(computer)
-            guard client != nil || item.waitsForAgentMove == true else {
-                // Its computer is no longer paired: nothing can deliver it.
-                ShareInboxItem.remove(id: item.id, from: root)
-                SharePhoto.remove(share: item.id, root: root)
-                ShareFile.remove(share: item.id, root: root)
-                onShareRefused(String(localized: .Share.shareUnpaired))
-                return
-            }
-            let files: [MessageAttachment]
-            do {
-                let sources = item.files ?? []
-                let urls = try sources.map { try $0.checkedURL(in: root) }
-                files = zip(sources, urls).map { source, url in
-                    let file = ChatAttachmentFile(url: url, byteCount: source.byteCount, sha256: source.sha256)
-                    return MessageAttachment(mime: source.mime, filename: source.name, file: file, requestsPrompt: false)
-                }
-            } catch {
-                onShareRefused(String(localized: .Share.shareFileNotRead))
-                return
-            }
-            var record = SentMessage(id: item.id, text: item.text, sentAt: item.createdAt)
-            record.attachments = photos.map { SentAttachment($0, thumbnail: AttachmentPreparer.thumbnail(for: $0.data, mime: $0.mime)) }
-                + (item.files ?? []).map(Self.fileSummary)
-            guard await outbox.adoptShare(
-                record: record, session: session, computer: computer,
-                sender: client.map { makeSender($0, session) }, store: store, attachments: photos + files,
-                agentID: agentID, waitsForMove: item.waitsForAgentMove == true,
-                moveRefusedAt: item.moveRefusedAt) else { return }
-            removeAdoptedShare(item.id, from: root)
-        case let .room(roomId, computer):
-            if let restriction = ShareAttachmentRoomRestriction.message(hasPhotos: !photos.isEmpty,
-                                                                        hasFiles: !(item.files ?? []).isEmpty) {
-                onShareRefused(restriction)
-                return
-            }
-            guard let client = client(computer) else {
-                ShareInboxItem.remove(id: item.id, from: root)
-                onShareRefused(String(localized: .Share.shareRoomUnpaired))
-                return
-            }
-            do {
-                _ = try await client.roomsPost(roomId: roomId, text: item.text, sendId: item.id)
-                ShareInboxItem.remove(id: item.id, from: root)
-            } catch {
-                // Keep a queued room post if Prefrontal committed nothing. The
-                // next drain uses the same send ID, just as for a lost reply.
-                if error.storeBusyRetryDelay != nil { return }
-                let problem = SendProblem.forError(error, phoneIsOnline: nil, at: now(), computerName: computerName(computer))
-                // A refusal won't change on a retry. Anything else, including
-                // a post this session may have delivered, is sent again later
-                // under the same id, which the computer recognises.
-                guard problem.kind == .refused else { return }
-                ShareInboxItem.remove(id: item.id, from: root)
-                onShareRefused("\(String(localized: .Share.shareRoomNotPosted)) \(problem.explanation)")
-            }
+        return await take(item, id: item.id, files: found.files, was: .neverLeft(home: home, refused: nil))
+    }
+
+    /// A share that may have arrived. It's repeated only with the very bytes
+    /// and words that the share sheet has sent; without them it stops, and the
+    /// person sees it beside its Fonso or in its room.
+    private func handOverUncertain(_ share: SharePending, root: URL, id: String? = nil) async -> Bool {
+        let item = share.item, id = id ?? share.upload?.wireMessageID(for: item) ?? item.id
+        let written = Self.milliseconds(item.createdAt), door = Self.door(of: item.target, route: item.route)
+        guard let found = try? Self.find(item, in: root) else { return false }
+        func stopped() async -> Bool {
+            await take(item, id: id, files: item.target.isRoom ? [] : found.files,
+                       was: .stopped(why: .mayHaveArrived, code: nil, since: written, again: .no, left: door))
+        }
+        guard let door else { return await stopped() }
+        guard let upload = share.upload else {
+            guard item.attachmentCount == 0 else { return await stopped() }
+            return await take(item, id: id, files: [], was: .mayHaveLeft(door: door, firstAt: written, given: []))
+        }
+        guard let given = share.given, given.count == upload.photos.count else { return await stopped() }
+        guard let files = try? upload.photos.enumerated().map({ index, file in
+            try Self.whole(try? file.url(in: root)) { try Self.sent(file, at: index, of: item, in: root) }
+        }) else { return false }
+        let sent = files.compactMap(\.self)
+        guard sent.count == files.count else { return await stopped() }
+        let parts = zip(given, sent).compactMap { reference, file -> Rules.Part? in
+            if let path = reference.path { return .path(path) }
+            return reference.attachmentID.map { .attachment(id: $0, name: file.filename, mime: file.mime) }
+        }
+        guard parts.count == sent.count else { return await stopped() }
+        return await take(item, id: id, files: sent, was: .mayHaveLeft(door: door, firstAt: written, given: parts))
+    }
+
+    /// Whether the outbox has it now, or had it already.
+    private func take(_ item: ShareInboxItem, id: String, files: [MessageAttachment], was: Rules.Was) async -> Bool {
+        let to: Rules.To = switch item.target {
+        case let .agent(agentID, _, _, _): .fonso(fonso: agentID, mode: .steer)
+        case let .room(room, computer): .room(room: .init(computer: computer, room: room), urgent: false, answers: nil)
+        }
+        let look = SentLook(attachments: files.map {
+            $0.file == nil ? Self.photoSummary($0.data) : Self.fileSummary(name: $0.filename, mime: $0.mime, byteCount: $0.byteCount)
+        })
+        for (index, file) in files.enumerated() where file.file == nil {
+            await stores.sentPhotos.keep(file.data, message: id, index: index)
+        }
+        let stored = await MessageAttachment.toStore(files)
+        let answer = await outbox.takeIn(
+            .init(id: id, firstID: nil, to: to, text: item.text, files: stored.map(\.rules), written: Self.milliseconds(item.createdAt), was: was),
+            from: .init(files: stored.map(\.new), about: files.isEmpty ? nil : try? JSONEncoder().encode(look)))
+        switch answer {
+        case .done, .hasArrived: return true
+        default: return false
         }
     }
 
-    private nonisolated static func fileSummary(_ file: ShareFile) -> SentAttachment {
-        fileSummary(name: file.name, mime: file.mime, byteCount: file.byteCount)
+    private static func attachment(_ file: ShareFile, in root: URL) throws -> MessageAttachment {
+        MessageAttachment(mime: file.mime, filename: file.name, file: ChatAttachmentFile(
+            url: try file.checkedURL(in: root), byteCount: file.byteCount, sha256: file.sha256), requestsPrompt: false)
     }
 
-    private nonisolated static func fileSummary(name: String, mime: String, byteCount: Int) -> SentAttachment {
+    /// A file as the share sheet has sent it: a photo that it had to make
+    /// smaller is the smaller one.
+    private static func sent(_ file: SharePhotoUpload.Attachment, at index: Int, of item: ShareInboxItem, in root: URL) throws -> MessageAttachment {
+        if let file = file.file { return try attachment(file, in: root) }
+        guard let source = file.source else { throw CocoaError(.fileReadCorruptFile) }
+        return MessageAttachment(mime: "image/jpeg", filename: try SharePhotoUpload.filename(shareID: item.id, index: index),
+                                 data: try source.read(in: root))
+    }
+
+    private static func door(of target: ShareInboxItem.Target, route: ShareTargets.Route?) -> Rules.Door? {
+        switch target {
+        case let .agent(_, session, harness, computer):
+            (route?.harness ?? harness).map { .chat(.init(computer: computer, harness: $0, session: session)) }
+        case let .room(room, computer): .room(.init(computer: computer, room: room))
+        }
+    }
+
+    private static func milliseconds(_ date: Date) -> Int64 { Int64(date.timeIntervalSince1970 * 1000) }
+
+    private static func photoSummary(_ bytes: Data) -> SentAttachment {
+        SentAttachment(filename: "photo.jpg", mime: "image/jpeg", encodedByteCount: bytes.count,
+                       thumbnail: AttachmentPreparer.thumbnail(for: bytes, mime: "image/jpeg"))
+    }
+
+    private static func fileSummary(name: String, mime: String, byteCount: Int) -> SentAttachment {
         SentAttachment(filename: name, mime: mime, encodedByteCount: (byteCount + 2) / 3 * 4, thumbnail: nil)
     }
 }

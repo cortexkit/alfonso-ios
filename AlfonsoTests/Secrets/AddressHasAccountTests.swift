@@ -137,6 +137,30 @@ struct AddressHasAccountTests {
         rig.expectNoLeftoverRequests()
     }
 
+    @Test func aPressCountsAsSoonAsTheAttemptBeforeItHasEnded() async throws {
+        let rig = try FirstUseSignInRig(availability: .all)
+        let refusal = try AddressReplies.refusal(finishing: .passkey)
+        rig.script(try AddressReplies.attempt(.passkey, ending: refusal) + AddressReplies.attempt(.passkey, ending: refusal))
+        try await rig.withPages(makePrompt: { AddressReplies.prompt($0, host: rig.host) }) { navigation, _ in
+            let section = PairingLoginSection(login: rig.login, recovery: .gear, deviceName: { "iPhone" })
+            @MainActor func press(secondAccount: Bool) {
+                section.startProvider(.passkey, from: navigation, secondAccount: secondAccount,
+                                      makePrompt: { AddressReplies.prompt($0, host: rig.host) }, isOwner: { true })
+            }
+            @MainActor func isRefused() -> Bool { if case .addressHasAccount = rig.login.step { true } else { false } }
+            press(secondAccount: false)
+            press(secondAccount: false) // in the same moment, so it doesn't count
+            // Each turn looks before the task of the ended attempt goes on.
+            let deadline = ContinuousClock.now + .seconds(60)
+            while !isRefused(), ContinuousClock.now < deadline { await Task.yield() }
+            try #require(isRefused())
+            #expect(secondAccountMembers(rig, .passkey) == [nil])
+            press(secondAccount: true)
+            try await readTestProgress("Expected the second attempt") { secondAccountMembers(rig, .passkey) == [nil, true] && isRefused() }
+        }
+        rig.expectNoLeftoverRequests()
+    }
+
     @Test func leavingTheSecondCodePageGoesToTheListAndForgetsTheWish() async throws {
         let rig = try FirstUseSignInRig(availability: .all)
         let refusal = try AddressReplies.refusal(finishing: .email)
@@ -471,14 +495,7 @@ struct AddressHasAccountTests {
             return PairingReferenceTestsHelpers.controls(in: page).contains { $0.accessibilityLabel == title && $0.isEnabled }
         }
         guard method == .email else {
-            // For a moment after an attempt has ended, the page takes no press. A person can't be that quick.
-            let sent = rig.requests.count
-            return try await readTestProgress("Expected \(title) to begin") {
-                if rig.requests.count == sent, let page = navigation.topViewController?.viewIfLoaded {
-                    PairingReferenceTestsHelpers.controls(in: page).first { $0.accessibilityLabel == title }?.sendActions(for: .touchUpInside)
-                }
-                return rig.requests.count > sent
-            }
+            return try await rig.press(title, in: navigation)
         }
         try await rig.sendCode(in: navigation)
         try await rig.verify(in: navigation)
@@ -487,7 +504,12 @@ struct AddressHasAccountTests {
     /// The page has the same title as the list, so its sentence tells them apart.
     private func waitForPage(_ sentence: String, _ rig: FirstUseSignInRig, _ navigation: UINavigationController,
                              _ window: UIWindow) async throws {
-        try await readTestProgress("Expected the page of the refusal") {
+        let scene = window.windowScene
+        try await readTestProgress(describing: { """
+            Expected the page of the refusal; step \(rig.login.step), busy \(rig.login.isBusy), can choose \(rig.login.canChooseMethod), \
+            requests \(rig.requests.map(\.path)), pages \(navigation.viewControllers.count), moving \(navigation.transitionCoordinator != nil), \
+            scene \(scene.map { "\($0.activationState.rawValue)" } ?? "none"), message \(String(describing: rig.login.message))
+            """ }) {
             navigation.viewControllers.count == 2 && navigation.transitionCoordinator == nil && !rig.login.isBusy
                 && rig.labels(in: window).contains(sentence)
         }

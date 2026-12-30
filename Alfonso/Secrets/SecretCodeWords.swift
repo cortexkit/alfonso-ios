@@ -107,7 +107,7 @@ extension SecretCallFailure {
         switch self {
         case let .refused(refusal): refusal.sentence(computer: computer)
         case let .local(fault): fault.sentence(computer: computer)
-        case let .transport(detail), let .unreadable(detail): detail
+        case let .transport(detail, _), let .unreadable(detail): detail
         }
     }
 }

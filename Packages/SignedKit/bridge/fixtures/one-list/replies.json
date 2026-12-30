@@ -1,0 +1,191 @@
+{
+  "before": {
+    "changed": [
+      "fonsos",
+      "questions",
+      "approvals",
+      "rooms",
+      "bell"
+    ],
+    "fonsos": [
+      {
+        "fonso": "f",
+        "name_from": "b",
+        "at": {
+          "on": "a"
+        },
+        "epoch": 1,
+        "runs_on": "a",
+        "place_from": "a",
+        "silent_since": null,
+        "badge": {
+          "waiting": 2,
+          "stopping": 1,
+          "exact": true
+        }
+      }
+    ],
+    "questions": [
+      {
+        "question": "q",
+        "computer": "a",
+        "silent_since": null,
+        "listed": true,
+        "fonso": "f",
+        "revision": 1,
+        "stops": true,
+        "readable": true,
+        "counts": true
+      }
+    ],
+    "approvals": [
+      {
+        "computer": "a",
+        "id": "card",
+        "round": 4,
+        "silent_since": null,
+        "fonso": "f",
+        "stops": false,
+        "readable": true,
+        "counts": true
+      }
+    ],
+    "rooms": [
+      {
+        "room": "room",
+        "computer": "a",
+        "silent_since": null,
+        "head_seq": 3
+      }
+    ],
+    "bell": {
+      "silent": [],
+      "nothing_waits": false,
+      "questions_may_be_missing": true,
+      "names_read": true
+    },
+    "saved": "{\"version\":1,\"holders\":[{\"fonso\":\"f\",\"computer\":\"a\",\"epoch\":1}],\"questions_read\":[],\"rooms\":[{\"room\":\"room\",\"computer\":\"a\"}]}"
+  },
+  "no_change": {
+    "changed": [],
+    "fonsos": null,
+    "questions": null,
+    "approvals": null,
+    "rooms": null,
+    "bell": null,
+    "saved": null
+  },
+  "during": {
+    "changed": [
+      "fonsos",
+      "questions"
+    ],
+    "fonsos": [
+      {
+        "fonso": "f",
+        "name_from": "b",
+        "at": {
+          "on": "b"
+        },
+        "epoch": 2,
+        "runs_on": null,
+        "place_from": "b",
+        "silent_since": null,
+        "badge": {
+          "waiting": 2,
+          "stopping": 1,
+          "exact": false
+        }
+      }
+    ],
+    "questions": [
+      {
+        "question": "q",
+        "computer": "a",
+        "silent_since": null,
+        "listed": false,
+        "fonso": "f",
+        "revision": 1,
+        "stops": true,
+        "readable": true,
+        "counts": true
+      }
+    ],
+    "approvals": null,
+    "rooms": null,
+    "bell": null,
+    "saved": "{\"version\":1,\"holders\":[{\"fonso\":\"f\",\"computer\":\"b\",\"epoch\":2}],\"questions_read\":[],\"rooms\":[{\"room\":\"room\",\"computer\":\"a\"}]}"
+  },
+  "after_restart": {
+    "changed": [
+      "fonsos",
+      "questions",
+      "approvals",
+      "rooms",
+      "bell"
+    ],
+    "fonsos": [
+      {
+        "fonso": "f",
+        "name_from": "b",
+        "at": {
+          "on": "b"
+        },
+        "epoch": 2,
+        "runs_on": null,
+        "place_from": null,
+        "silent_since": null,
+        "badge": {
+          "waiting": 0,
+          "stopping": 0,
+          "exact": false
+        }
+      }
+    ],
+    "questions": [],
+    "approvals": [],
+    "rooms": [],
+    "bell": {
+      "silent": [],
+      "nothing_waits": false,
+      "questions_may_be_missing": true,
+      "names_read": true
+    },
+    "saved": null
+  },
+  "after": {
+    "changed": [
+      "questions",
+      "bell"
+    ],
+    "fonsos": null,
+    "questions": [
+      {
+        "question": "q",
+        "computer": "b",
+        "silent_since": null,
+        "listed": true,
+        "fonso": "f",
+        "revision": 2,
+        "stops": true,
+        "readable": true,
+        "counts": true
+      }
+    ],
+    "approvals": null,
+    "rooms": null,
+    "bell": {
+      "silent": [],
+      "nothing_waits": false,
+      "questions_may_be_missing": false,
+      "names_read": true
+    },
+    "saved": "{\"version\":1,\"holders\":[{\"fonso\":\"f\",\"computer\":\"b\",\"epoch\":2}],\"questions_read\":[{\"fonso\":\"f\",\"epoch\":2}],\"rooms\":[{\"room\":\"room\",\"computer\":\"a\"}]}"
+  },
+  "dock": {
+    "order": null,
+    "chosen": "f",
+    "remember": "f",
+    "wake_at": 2500
+  }
+}

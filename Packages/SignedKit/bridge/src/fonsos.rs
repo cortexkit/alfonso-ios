@@ -64,7 +64,9 @@ pub(crate) fn on_card(facts: Option<&Facts>) -> Vec<&Named> {
         Some(Facts::SecretUse(asked)) => (asked.requests.iter())
             .filter_map(|one| one.says.as_ref()?.asks.fonso.as_ref())
             .collect(),
-        Some(Facts::Settings(_) | Facts::VaultAccess(_)) | None => Vec::new(),
+        Some(Facts::Settings(_) | Facts::VaultAccess(_) | Facts::RecoveryTransfer(_)) | None => {
+            Vec::new()
+        }
     }
 }
 

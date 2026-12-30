@@ -113,7 +113,7 @@ import UIKit
     @Test func theSmallerAnswerDrawsTheSamePage() throws {
         struct Exchange: Decodable { let request: Request; let reply: FedJSONValue }
         struct Request: Decodable { let method: String; let params: [String: FedJSONValue] }
-        let recorded = try JSONDecoder().decode([Exchange].self, from: Data(contentsOf: BudgetsTestsHelpers.fixtures("budget-screen-v1-pretag").appendingPathComponent("exchanges.json")))
+        let recorded = try JSONDecoder().decode([Exchange].self, from: Data(contentsOf: BudgetsTestsHelpers.fixtures("budget-screen-v1").appendingPathComponent("exchanges.json")))
         func status(_ params: [String: FedJSONValue]) throws -> BudgetStatus {
             let exchange = try #require(recorded.first { $0.request.method == FedOperation.spendLimitsStatus.rawValue && $0.request.params == params })
             return try BudgetWire.decode(BudgetStatus.self, from: JSONEncoder().encode(exchange.reply))
@@ -150,21 +150,21 @@ import UIKit
     /// The tracker knows only that this computer exists, because one of the two has an older version.
     @Test func aComputerWhoseReportCannotBeReadSaysWhatHelps() throws {
         let status = try BudgetWire.decode(
-            BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6-pretag", "status-unreadable-computer.reply"))
+            BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6", "status-unreadable-computer.reply"))
         let rows = presentation(status, at: BudgetsPresentation.date(1767340800000), single: true).computerRows
         try #require(rows.count == 2)
         #expect(rows[1].warnings == ["Its spending can't be read"] && rows[1].today.amount == nil && rows[1].month.amount == nil)
         #expect(rows[1].detail == "Update CortexKit on this computer and on home-mac.")
         // One that could be read before still counts with its last amounts.
         let known = try BudgetWire.decode(
-            BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6-pretag", "status-unreadable-after-a-readable-record.reply"))
+            BudgetStatus.self, from: BudgetsTestsHelpers.sample("budget-fleet-v1.6", "status-unreadable-after-a-readable-record.reply"))
         #expect(known.computers?.allSatisfy { $0.timeZone != nil } == true)
     }
 
     /// What was bought on top of a plan is in the day's amount already, so only the sentence about what counts changes.
     @Test(arguments: ["budget-status", "fleet-budget-status"])
     func whatIsBoughtOnTopOfAPlanCountsOnce(_ name: String) throws {
-        let exchange = try #require(JSONSerialization.jsonObject(with: BudgetsTestsHelpers.sample("paid-extras-v1-pretag", name)) as? [String: Any])
+        let exchange = try #require(JSONSerialization.jsonObject(with: BudgetsTestsHelpers.sample("paid-extras-v1", name)) as? [String: Any])
         var reply = try #require(exchange["reply"] as? [String: Any])
         func read() throws -> BudgetStatus {
             try BudgetWire.decode(BudgetStatus.self, from: JSONSerialization.data(withJSONObject: reply))

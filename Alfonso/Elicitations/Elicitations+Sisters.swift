@@ -2,29 +2,9 @@
 import Foundation
 
 nonisolated extension LocalizedStringResource.Elicitations {
-    static func bellApprovalFrom(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return bellApprovalFromTheComputer }
-        return bellApprovalFrom(computer: computer)
-    }
-
-    static func flowInstall(flow: String?) -> LocalizedStringResource {
-        guard let flow else { return flowInstallAFlow }
-        return flowInstall(flow: flow)
-    }
-
     static func keyUnknown(computer: String?) -> LocalizedStringResource {
         guard let computer else { return keyUnknownTheComputer }
         return keyUnknown(computer: computer)
-    }
-
-    static func mediaBellCost(cost: String, name: String?, output: String) -> LocalizedStringResource {
-        guard let name else { return mediaBellCostAFonso(cost: cost, output: output) }
-        return mediaBellCost(cost: cost, name: name, output: output)
-    }
-
-    static func mediaBellEstimate(estimate: String, reserve: String, name: String?, output: String) -> LocalizedStringResource {
-        guard let name else { return mediaBellEstimateAFonso(estimate: estimate, reserve: reserve, output: output) }
-        return mediaBellEstimate(estimate: estimate, reserve: reserve, name: name, output: output)
     }
 
     static func noTooOld(computer: String?) -> LocalizedStringResource {
@@ -67,19 +47,9 @@ nonisolated extension LocalizedStringResource.Elicitations {
         return recoverySealing(computer: computer)
     }
 
-    static func settingsOn(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return settingsOnTheComputer }
-        return settingsOn(computer: computer)
-    }
-
     static func vaultOn(computer: String?) -> LocalizedStringResource {
         guard let computer else { return vaultOnTheComputer }
         return vaultOn(computer: computer)
-    }
-
-    static func workerAsks(name: String?) -> LocalizedStringResource {
-        guard let name else { return workerAsksUnknownFonso }
-        return workerAsks(name: name)
     }
 
     static func workerOf(name: String?) -> LocalizedStringResource {

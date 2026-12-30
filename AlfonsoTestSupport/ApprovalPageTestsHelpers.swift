@@ -32,7 +32,7 @@ enum ApprovalPageTestsHelpers {
             (self.card, id) = (card, wire["elicitationId"] as? String ?? "")
             openedAt = nowMs ?? ((wire["createdAtMs"] as? NSNumber)?.int64Value ?? 0) + 1_000
             self.openText = openText
-            machine = try Rules(now: .init(steady: steady, real: openedAt))
+            machine = try Rules(now: .init(steady: steady, real: openedAt), transfers: [])
             _ = try machine.know(.init(languages: languages, device: .iphone, check: ownerCheck.inWords, computers: ["studio": computer], fonsos: fonsos,
                                        projects: projects))
             view = ApprovalPageView(actions: .init(tell: { [weak self] in self?.tell($0) }), now: { [weak self, instant = now] in self?.now ?? instant }, directory: directory,
@@ -99,7 +99,7 @@ enum ApprovalPageTestsHelpers {
         }
 
         func mayLeave(_ answer: UInt64) -> Bool {
-            (try? machine.mayLeave(answer: answer)) == true
+            (try? machine.mayLeave(answer: answer, at: steady)) == true
         }
 
         func advance(_ milliseconds: Int64) {

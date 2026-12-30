@@ -2077,6 +2077,24 @@
         }
       }
     },
+    "pending_opening_again": {
+      "comment": "One of the things that wait for an answer from a computer when this phone is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "opening a question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bir soruyu yeniden açma"
+          }
+        }
+      }
+    },
     "pending_parking": {
       "comment": "Stands in a list after “This phone won't hear what comes of it:”, so it begins small. To park an assistant’s question means to answer it later, without reminders.",
       "extractionState": "manual",

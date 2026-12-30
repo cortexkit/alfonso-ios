@@ -93,12 +93,11 @@ struct FlowEntryCardRecordingTests {
 
         var record = record
         record.computer = cardComputer
-        let body = try #require(FlowSecretsCard.summary(record, members: members), "Unreadable \(sample.rawValue) card")
-        #expect(body.flow.flowID == #"crash "watcher""#)
-        #expect(body.flow.installID == #"install\A"#)
-        #expect(body.flow.version == 7)
-        #expect(body.flow.codeHash == "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
-        #expect(body.expiresAtMs == sample.expiry)
+        let flow = try #require(record.flowSecrets?.identity)
+        #expect(flow.flowID == #"crash "watcher""#)
+        #expect(flow.installID == #"install\A"#)
+        #expect(flow.version == 7)
+        #expect(flow.codeHash == "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef")
 
         let expectedIDs: [String] = switch sample {
         case .credential: [firstID]
@@ -110,6 +109,7 @@ struct FlowEntryCardRecordingTests {
         for item in entries {
             let bytes = try #require(item.statementB64URL.flatMap(Base64URL.decode))
             let statement = try SecretFlowStatement(bytes: bytes)
+            #expect(statement.flow == flow)
             #expect(statement.requestID == item.requestID)
             #expect(statement.memberID == members.memberIDs[record.computer])
             #expect(statement.askingMemberID == nil)
@@ -132,8 +132,6 @@ struct FlowEntryCardRecordingTests {
             }
         }
 
-        record.computer = 0
-        #expect(FlowSecretsCard.summary(record, members: members) == nil)
     }
 
     private static func expectLegacy(_ statement: SecretFlowStatement) {
@@ -159,7 +157,6 @@ struct FlowEntryCardRecordingTests {
         #expect(changedCards.map(\.elicitationID) == ["el_2"])
         for var record in page.records + changedCards {
             record.computer = Self.cardComputer
-            #expect(FlowSecretsCard.summary(record, members: Self.members) != nil)
             let entries = try #require(record.flowSecrets?.entries)
             #expect(entries.map(\.requestID) == [Self.legacyID])
             let bytes = try #require(entries.first?.statementB64URL.flatMap(Base64URL.decode))

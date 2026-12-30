@@ -20,7 +20,7 @@ struct HomeChatChromeTests {
         let pane = EmptyChatPane(levelWiring: .fixture(level: nil))
         let category = UIContentSizeCategory.accessibilityExtraExtraExtraLarge
         pane.traitOverrides.preferredContentSizeCategory = category
-        pane.content = .startStatus(status)
+        pane.content = .start(ChatStartWords(status))
         // A short viewport must be able to scroll to the end of the reason.
         pane.view.frame = CGRect(x: 0, y: 0, width: 390, height: 280)
         pane.view.layoutIfNeeded()
@@ -89,8 +89,9 @@ struct HomeChatChromeTests {
         let wire = Data(#"{"state":"waiting","text":"Waiting for this Fonso's persona."}"#.utf8)
         let status = try JSONDecoder().decode(AgentChatStartStatus.self, from: wire)
         let chat = AlfonChatViewController(agentLabel: "Ada", session: UUID().uuidString,
-            sender: ChatScreenSupport.SilentSender(), client: ChatListComputer(), harness: "broca",
-            levelWiring: .fixture(), isForeground: { false }, sessionRoute: nil, routeLookupPending: false)
+            client: ChatListComputer(), harness: "broca", levelWiring: .fixture(),
+            store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+            outbox: .scratch(), isForeground: { false }, sessionRoute: nil, routeLookupPending: false)
         chat.setChatStartStatus(status)
         chat.loadViewIfNeeded()
         chat.refreshScreen()
@@ -459,8 +460,10 @@ struct HomeChatChromeTests {
     }
 
     private func makeVoiceChat() -> AlfonChatViewController {
-        AlfonChatViewController(agentLabel: "A", session: UUID().uuidString, sender: ChatScreenSupport.SilentSender(),
-            client: ChatListComputer(), harness: "broca", levelWiring: .fixture(), isForeground: { false })
+        AlfonChatViewController(agentLabel: "A", session: UUID().uuidString,
+            client: ChatListComputer(), harness: "broca", levelWiring: .fixture(),
+            store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+            outbox: .scratch(), isForeground: { false })
     }
 
     private func saveNameRow(_ row: UIView, in window: UIWindow, to url: URL?) throws {
@@ -1020,8 +1023,9 @@ struct HomeChatFreshnessTitleTests {
                 window.traitOverrides.preferredContentSizeCategory = size
                 let pages = HomeChatChromeTests.Pages()
                 let chat = AlfonChatViewController(agentLabel: "BROOK", session: UUID().uuidString,
-                    sender: ChatScreenSupport.SilentSender(), client: ChatListComputer(lines: 3),
-                    harness: "broca", levelWiring: .fixture(), isForeground: { true }, lifecycleNotifications: NotificationCenter())
+                    client: ChatListComputer(lines: 3), harness: "broca", levelWiring: .fixture(),
+                    store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                    outbox: .scratch(), isForeground: { true }, lifecycleNotifications: NotificationCenter())
                 pages.voiceChats["broca"] = chat
                 let container = HomeShellContainerViewController(
                     makePhone: { HomeViewController(pageProvider: pages) },

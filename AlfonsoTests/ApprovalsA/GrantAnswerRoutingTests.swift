@@ -33,13 +33,13 @@ struct GrantAnswerRoutingTests {
         wire["title"] = "Not the title"
         wire["prompt"] = "Not the question"
         let record = try ElicitationRecord(wire: wire)
-        let summary = ElicitationScreen.attentionSummary(record, directory: AgentCreatureDirectory(),
-            members: SecretVaultMembers(memberIDs: []), computerNames: ["Studio", "Laptop"])
-        #expect(summary.asker == "Service Connections asks")
+        let row = try #require(AgentPagePresentation.attentionApprovals(consents: [record], unreadable: [],
+            directory: AgentCreatureDirectory(), computerNames: ["Studio", "Laptop"]).first)
+        #expect(row.byline == "Service Connections asks · On Studio")
         let rows = try #require(record.permissionCard).rows
         try #require(rows.count > 1)
-        #expect(summary.title == "Allow this access? \(rows.count) permissions.")
-        #expect(summary.question == nil && summary.expiresAtMs == record.expiresAtMs)
+        #expect(row.question == "Allow this access?")
+        #expect(row.approvalQuestion == nil && row.approvalExpiry == record.expiresAtMs)
     }
 
     @Test func onlyADeviceRequestsBothKindsOfPermissionCard() async throws {

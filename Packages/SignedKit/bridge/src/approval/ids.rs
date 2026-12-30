@@ -178,8 +178,15 @@ impl Ids {
         }
     }
 
-    /// `page` is the page after this turn. A check says for what it asks, and that stands on the page.
-    pub fn say(&mut self, action: &Action, page: Option<&PageReading<'_>>, app: &AppSays) -> Value {
+    /// `page` is the page after this turn. A check says for what it asks, and that stands on the page. `machine` knows which answer
+    /// has to be on the disk before it leaves.
+    pub fn say(
+        &mut self,
+        action: &Action,
+        page: Option<&PageReading<'_>>,
+        app: &AppSays,
+        machine: &Approval,
+    ) -> Value {
         macro_rules! action {
             ($tag:literal: $($field:ident),* $(,)?) => { object(&[($tag, &members!($($field),*))]) };
         }
@@ -284,8 +291,9 @@ impl Ids {
                 sealed,
                 sealed_after_check,
             } => {
+                let transfer = &machine.transfer_attempt(*number).cloned();
                 let number = &name(&mut self.last, &mut self.answers, *number);
-                action!("answer": number, call, until, sealed, sealed_after_check)
+                action!("answer": number, call, until, sealed, sealed_after_check, transfer)
             }
         }
     }

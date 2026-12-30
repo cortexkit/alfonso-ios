@@ -6,7 +6,7 @@ import UIKit
 
 @MainActor @Suite(.serialized)
 struct QueuedSendRecoveryTests {
-    private static let queuedID = "queued-send-1"
+    private static let queuedID = "d713b383-dcfa-48ab-b2d0-cfc547f63d47"
     private static let words = "Also check the tests."
 
     private static func computer() -> ChatListComputer {
@@ -24,20 +24,23 @@ struct QueuedSendRecoveryTests {
         let notices = NotificationCenter()
     }
 
-    private func openChat(_ computer: ChatListComputer, outbox: MessageOutbox, foreground: Foreground = Foreground(),
-                          sender: any AlfonChatSender = ChatScreenSupport.SilentSender(),
+    private func openChat(_ computer: ChatListComputer, rig: SendingRig, foreground: Foreground = Foreground(),
                           hasSent: Bool = true) async throws -> ChatScreenSupport.Screen {
         let session = UUID().uuidString
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
+        rig.studio.chat = computer
+        rig.studio.comes()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
         if hasSent {
-            _ = await store.append(SentMessage(id: Self.queuedID, text: Self.words), forSession: session)
+            let letter = SendingRig.letter(Self.words, id: Self.queuedID)
+            try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+            try #require(await rig.eventually { if case .taken? = rig.driver.message(letter.id)?.state { true } else { false } })
         }
         let chat = AlfonChatViewController(
-            agentLabel: "Sable", session: session, sender: sender, client: computer, harness: ConversationHarness.chat,
-            levelWiring: .fixture(), store: store, outbox: outbox, copies: .scratch,
+            agentLabel: "Sable", session: session, fonso: "mila", client: rig.studio, harness: ConversationHarness.chat,
+            levelWiring: .fixture(), store: .scratch(), outbox: rig.driver, compositions: ChatCompositionCache(savedDrafts: rig.drafts), copies: .scratch,
             isForeground: { foreground.active }, lifecycleNotifications: foreground.notices, pacesWords: false)
         let window = try ChatScreenSupport.mountChat(chat)
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.drawing.openings == 1 && ChatScreenSupport.rowTexts(in: window).contains("Reading the log now.")
         })
@@ -54,17 +57,16 @@ struct QueuedSendRecoveryTests {
     }
 
     private func close(_ screen: ChatScreenSupport.Screen) {
-        screen.controller.list.close(keeping: false)
+        screen.controller.invalidateSessionRoute()
         screen.window.isHidden = true
         screen.window.rootViewController = nil
     }
 
     @Test func aQueuedPhoneSendDrawsAsAnOrdinaryBubbleWhileIdleAndStreaming() async throws {
         let computer = Self.computer()
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = try await openChat(computer, outbox: outbox)
-        defer { close(screen) }
+        let rig = SendingRig()
+        let screen = try await openChat(computer, rig: rig)
+        defer { close(screen); Task { await rig.driver.stop() } }
         let chat = screen.controller
 
         func checkBubble() throws {
@@ -76,7 +78,7 @@ struct QueuedSendRecoveryTests {
 
         try #require(chat.list.drawing.state?.activity == .idle)
         computer.put(Self.waiting)
-        try #require(await ChatScreenSupport.eventually { onlyOneBubble(in: screen) })
+        try #require(await ChatScreenSupport.eventually { isWaiting(chat) && onlyOneBubble(in: screen) })
         try checkBubble()
 
         computer.put(.chat(isWorking: true), .passage("The linker found the same name twice. ", message: 3, writing: true))
@@ -86,45 +88,12 @@ struct QueuedSendRecoveryTests {
         try checkBubble()
     }
 
-    @Test func aWaitingMessageStaysAndGoesAheadWhenTheConnectionReturns() async throws {
-        let computer = Self.computer()
-        computer.put(Self.waiting, .chat(isWorking: true))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = try await openChat(computer, outbox: outbox)
-        defer { close(screen) }
-        try #require(await ChatScreenSupport.eventually { onlyOneBubble(in: screen) })
-
-        var bubbleCounts: [Int] = []
-        let chat = screen.controller
-        chat.onTranscriptRedrawForTesting = { [weak chat] in
-            guard let chat else { return }
-            bubbleCounts.append(chat.drawnRows.count { $0.id == AlfonChatEntry.sentID(Self.queuedID) })
-        }
-        defer { chat.onTranscriptRedrawForTesting = nil }
-        computer.endWatches(refusing: "provider_unavailable")
-        try #require(await ChatScreenSupport.eventually { chat.readProblem != nil })
-        #expect(isWaiting(chat) && onlyOneBubble(in: screen))
-        computer.refuse(nil)
-        try #require(await ChatScreenSupport.eventually { chat.list.drawing.openings > 1 })
-        #expect(isWaiting(chat) && onlyOneBubble(in: screen))
-
-        computer.store(Self.queuedID, message: 3)
-        computer.put(.passage("The tests pass.", message: 4), .chat(isWorking: false))
-        try #require(await ChatScreenSupport.eventually {
-            !isWaiting(chat) && ChatScreenSupport.rowTexts(in: screen.window).contains("The tests pass.")
-        })
-        #expect(onlyOneBubble(in: screen))
-        #expect(!bubbleCounts.isEmpty && bubbleCounts.allSatisfy { $0 == 1 }, "\(bubbleCounts)")
-    }
-
     @Test func aWaitingMessageArrivesAfterReturningBeforeTheConnectionDoes() async throws {
         let computer = Self.computer()
         let foreground = Foreground()
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = try await openChat(computer, outbox: outbox, foreground: foreground)
-        defer { close(screen) }
+        let rig = SendingRig()
+        let screen = try await openChat(computer, rig: rig, foreground: foreground)
+        defer { close(screen); Task { await rig.driver.stop() } }
 
         foreground.active = false
         foreground.notices.post(name: UIApplication.willResignActiveNotification, object: nil)
@@ -144,11 +113,9 @@ struct QueuedSendRecoveryTests {
 
     @Test func aSendWhileTheListIsDownKeepsItsBubbleWhenTheComputerTakesIt() async throws {
         let computer = Self.computer()
-        let sender = BusySender(computer: computer)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = try await openChat(computer, outbox: outbox, sender: sender, hasSent: false)
-        defer { close(screen) }
+        let rig = SendingRig()
+        let screen = try await openChat(computer, rig: rig, hasSent: false)
+        defer { close(screen); Task { await rig.driver.stop() } }
         let chat = screen.controller
         computer.put(.chat(isWorking: true))
         try #require(await ChatScreenSupport.eventually {
@@ -162,9 +129,10 @@ struct QueuedSendRecoveryTests {
         await submit.value
         let sent = try #require(chat.sentMessages.first { $0.text == Self.words })
         try #require(await ChatScreenSupport.eventually { onlyOneBubble(in: screen, id: sent.id) })
-        try #require(await WatchTestSupport.eventually { await sender.attempts == [sent.id] })
+        try #require(await rig.eventually { if case .taken? = rig.driver.message(sent.id)?.state { true } else { false } })
         #expect(!isWaiting(chat, id: sent.id))
 
+        computer.put(.waiting(Self.words, id: sent.id))
         computer.refuse(nil)
         try #require(await ChatScreenSupport.eventually { isWaiting(chat, id: sent.id) })
         #expect(onlyOneBubble(in: screen, id: sent.id))
@@ -173,22 +141,6 @@ struct QueuedSendRecoveryTests {
             chat.list.drawing.entries.contains { $0.name == sent.id && $0.state == .settled }
         })
         #expect(onlyOneBubble(in: screen, id: sent.id))
-        #expect(await sender.attempts == [sent.id])
-    }
-
-    private actor BusySender: AlfonChatSender {
-        let computer: ChatListComputer
-        private(set) var attempts: [String] = []
-
-        init(computer: ChatListComputer) { self.computer = computer }
-
-        func availability() async -> AlfonChatAvailability { .available }
-
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String)
-            async throws -> EnqueueMessageOutcome {
-            attempts.append(clientMessageID)
-            computer.put(.waiting(message, id: clientMessageID))
-            return .delivered
-        }
+        #expect(rig.studio.asked(InstantSendTests.enqueue).compactMap { $0["clientMessageId"] as? String } == [sent.id])
     }
 }

@@ -2156,19 +2156,19 @@
       }
     },
     "details_chip_running": {
-      "comment": "VoiceOver reads it for a tab or a choice above a Fonso’s work. kind: such as Masons, the name of a kind of worker; count: how many of them are working.",
+      "comment": "VoiceOver reads it for a tab or a choice above a Fonso’s work. kind: such as Masons, the name of a kind of worker; count: how many of them are working or wait to start.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(kind)@, %(count)@ running"
+            "value": "%(kind)@, %(count)@ running or waiting"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(kind)@, %(count)@ tanesi çalışıyor"
+            "value": "%(kind)@, süren veya bekleyen: %(count)@"
           }
         }
       }
@@ -10807,6 +10807,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Başka bir bilgisayara taşındı · %(age)@"
+          }
+        }
+      }
+    },
+    "standing_no_messages": {
+      "comment": "State of a Fonso, below its name. A Fonso is one of the person’s AI partners. Its computer was replaced by another one, or its chat is missing after data was restored from a backup. That doesn't end by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't take messages"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj alamıyor"
+          }
+        }
+      }
+    },
+    "standing_no_messages_yet": {
+      "comment": "State of a Fonso, below its name. A Fonso is one of the person’s AI partners. Its computer's data was restored or its computer is used again, and something is still being checked or has to be approved. Then it takes messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can't take messages yet"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz mesaj alamıyor"
           }
         }
       }

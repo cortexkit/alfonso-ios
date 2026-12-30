@@ -96,8 +96,7 @@ import Testing
         // Then hold the non-focused computer, whose chat was eligible and read.
         coordinator.launchBackgroundRefreshes()
         try await readTestProgress("the background chat's directory lookup must finish") {
-            registry.gate(base: ScriptedSender([]), session: slow.sessionID,
-                          computerID: slow.computerID)?.confirmedThisLaunch == true
+            slow.computerID.flatMap { registry.shareRoute(computerID: $0, session: slow.sessionID, harness: "opencode") } != nil
                 && coordinator.backgroundReadCount == 0
         }
         coordinator.launchBackgroundRefreshes()

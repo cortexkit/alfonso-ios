@@ -32,11 +32,6 @@ nonisolated extension LocalizedStringResource.Chat {
         return askWaitingFor(name: name)
     }
 
-    static func cantReach(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return cantReachTheComputer }
-        return cantReach(computer: computer)
-    }
-
     static func chatCantRead(computer: String?) -> LocalizedStringResource {
         guard let computer else { return chatCantReadTheComputer }
         return chatCantRead(computer: computer)
@@ -122,71 +117,6 @@ nonisolated extension LocalizedStringResource.Chat {
         return newsRefusesPhone(computer: computer)
     }
 
-    static func postBusy(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postBusyTheComputer }
-        return postBusy(computer: computer)
-    }
-
-    static func postCantReachText(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postCantReachTextTheComputer }
-        return postCantReachText(computer: computer)
-    }
-
-    static func postComingBack(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postComingBackTheComputer }
-        return postComingBack(computer: computer)
-    }
-
-    static func postModelsUnchecked(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postModelsUncheckedTheComputer }
-        return postModelsUnchecked(computer: computer)
-    }
-
-    static func postMoveText(name: String?) -> LocalizedStringResource {
-        guard let name else { return postMoveTextTheFonso }
-        return postMoveText(name: name)
-    }
-
-    static func postNotPassed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postNotPassedTheComputer }
-        return postNotPassed(computer: computer)
-    }
-
-    static func postNotReady(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postNotReadyTheComputer }
-        return postNotReady(computer: computer)
-    }
-
-    static func postNotReadyText(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postNotReadyTextTheComputer }
-        return postNotReadyText(computer: computer)
-    }
-
-    static func postReconnectingText(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return postReconnectingTextTheComputer }
-        return postReconnectingText(computer: computer)
-    }
-
-    static func queuedFolderGone(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return queuedFolderGoneTheComputer }
-        return queuedFolderGone(computer: computer)
-    }
-
-    static func queuedVaultAway(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return queuedVaultAwayTheComputer }
-        return queuedVaultAway(computer: computer)
-    }
-
-    static func queuedVaultLate(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return queuedVaultLateTheComputer }
-        return queuedVaultLate(computer: computer)
-    }
-
-    static func queuedVaultLocked(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return queuedVaultLockedTheComputer }
-        return queuedVaultLocked(computer: computer)
-    }
-
     static func replyKeyRefused(computer: String?) -> LocalizedStringResource {
         guard let computer else { return replyKeyRefusedTheComputer }
         return replyKeyRefused(computer: computer)
@@ -195,36 +125,6 @@ nonisolated extension LocalizedStringResource.Chat {
     static func replyModelsUnchecked(computer: String?) -> LocalizedStringResource {
         guard let computer else { return replyModelsUncheckedTheComputer }
         return replyModelsUnchecked(computer: computer)
-    }
-
-    static func replyPaused(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedTheFonso }
-        return replyPaused(name: name)
-    }
-
-    static func replyPausedAccount(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedAccountTheFonso }
-        return replyPausedAccount(name: name)
-    }
-
-    static func replyPausedApproval(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedApprovalTheFonso }
-        return replyPausedApproval(name: name)
-    }
-
-    static func replyPausedRestart(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedRestartTheFonso }
-        return replyPausedRestart(name: name)
-    }
-
-    static func replyPausedSignIn(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedSignInTheFonso }
-        return replyPausedSignIn(name: name)
-    }
-
-    static func replyPausedSpending(name: String?) -> LocalizedStringResource {
-        guard let name else { return replyPausedSpendingTheFonso }
-        return replyPausedSpending(name: name)
     }
 
     static func replyVaultLate(computer: String?) -> LocalizedStringResource {
@@ -247,56 +147,6 @@ nonisolated extension LocalizedStringResource.Chat {
         return restoreStillUsed(computer: computer)
     }
 
-    static func stopArchived(name: String?) -> LocalizedStringResource {
-        guard let name else { return stopArchivedTheFonso }
-        return stopArchived(name: name)
-    }
-
-    static func stopBusy(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopBusyTheComputer }
-        return stopBusy(computer: computer)
-    }
-
-    static func stopConflict(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopConflictTheComputer }
-        return stopConflict(computer: computer)
-    }
-
-    static func stopFilesText(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopFilesTextTheComputer }
-        return stopFilesText(computer: computer)
-    }
-
-    static func stopFolderText(folder: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopFolderTextTheComputer(folder: folder) }
-        return stopFolderText(folder: folder, computer: computer)
-    }
-
-    static func stopFolderTextUnnamed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopFolderTextUnnamedTheComputer }
-        return stopFolderTextUnnamed(computer: computer)
-    }
-
-    static func stopInvalid(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopInvalidTheComputer }
-        return stopInvalid(computer: computer)
-    }
-
-    static func stopModelNoKey(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopModelNoKeyTheComputer }
-        return stopModelNoKey(computer: computer)
-    }
-
-    static func stopModelNotThere(model: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopModelNotThereTheComputer(model: model) }
-        return stopModelNotThere(model: model, computer: computer)
-    }
-
-    static func stopModelsUnchecked(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopModelsUncheckedTheComputer }
-        return stopModelsUnchecked(computer: computer)
-    }
-
     static func stopMoved(name: String?) -> LocalizedStringResource {
         guard let name else { return stopMovedTheFonso }
         return stopMoved(name: name)
@@ -305,96 +155,6 @@ nonisolated extension LocalizedStringResource.Chat {
     static func stopMovedTo(name: String?, computer: String) -> LocalizedStringResource {
         guard let name else { return stopMovedToTheFonso(computer: computer) }
         return stopMovedTo(name: name, computer: computer)
-    }
-
-    static func stopMovingText(name: String?) -> LocalizedStringResource {
-        guard let name else { return stopMovingTextTheFonso }
-        return stopMovingText(name: name)
-    }
-
-    static func stopNotAllowed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopNotAllowedTheComputer }
-        return stopNotAllowed(computer: computer)
-    }
-
-    static func stopNotReached(name: String?) -> LocalizedStringResource {
-        guard let name else { return stopNotReachedTheFonso }
-        return stopNotReached(name: name)
-    }
-
-    static func stopNotReachedText(name: String?) -> LocalizedStringResource {
-        guard let name else { return stopNotReachedTextTheFonso }
-        return stopNotReachedText(name: name)
-    }
-
-    static func stopNotSetUp(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopNotSetUpTheComputer }
-        return stopNotSetUp(computer: computer)
-    }
-
-    static func stopProgramInstall(program: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramInstallTheComputer(program: program) }
-        return stopProgramInstall(program: program, computer: computer)
-    }
-
-    static func stopProgramInstallUnnamed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramInstallUnnamedTheComputer }
-        return stopProgramInstallUnnamed(computer: computer)
-    }
-
-    static func stopProgramNotInstalled(program: String?) -> LocalizedStringResource {
-        guard let program else { return stopProgramNotInstalledItsProgram }
-        return stopProgramNotInstalled(program: program)
-    }
-
-    static func stopProgramOff(program: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramOffTheComputer(program: program) }
-        return stopProgramOff(program: program, computer: computer)
-    }
-
-    static func stopProgramOffTitle(program: String?) -> LocalizedStringResource {
-        guard let program else { return stopProgramOffTitleItsProgram }
-        return stopProgramOffTitle(program: program)
-    }
-
-    static func stopProgramOffUnnamed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramOffUnnamedTheComputer }
-        return stopProgramOffUnnamed(computer: computer)
-    }
-
-    static func stopProgramReinstall(program: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramReinstallTheComputer(program: program) }
-        return stopProgramReinstall(program: program, computer: computer)
-    }
-
-    static func stopProgramReinstallUnnamed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProgramReinstallUnnamedTheComputer }
-        return stopProgramReinstallUnnamed(computer: computer)
-    }
-
-    static func stopProgramStartsNot(program: String?) -> LocalizedStringResource {
-        guard let program else { return stopProgramStartsNotItsProgram }
-        return stopProgramStartsNot(program: program)
-    }
-
-    static func stopProviderNoKey(provider: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopProviderNoKeyTheComputer(provider: provider) }
-        return stopProviderNoKey(provider: provider, computer: computer)
-    }
-
-    static func stopTooLongText(size: String, computer: String?, limit: String) -> LocalizedStringResource {
-        guard let computer else { return stopTooLongTextTheComputer(size: size, limit: limit) }
-        return stopTooLongText(size: size, computer: computer, limit: limit)
-    }
-
-    static func stopUnknown(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopUnknownTheComputer }
-        return stopUnknown(computer: computer)
-    }
-
-    static func stopUploadText(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return stopUploadTextTheComputer }
-        return stopUploadText(computer: computer)
     }
 
     static func threadTwo(name: String, other: String?) -> LocalizedStringResource {
@@ -407,44 +167,9 @@ nonisolated extension LocalizedStringResource.Chat {
         return toolListMissing(computer: computer)
     }
 
-    static func uploadFolderGone(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadFolderGoneTheComputer }
-        return uploadFolderGone(computer: computer)
-    }
-
     static func uploadLost(computer: String?) -> LocalizedStringResource {
         guard let computer else { return uploadLostTheComputer }
         return uploadLost(computer: computer)
-    }
-
-    static func uploadNoChat(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNoChatTheComputer }
-        return uploadNoChat(computer: computer)
-    }
-
-    static func uploadNoSpace(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNoSpaceTheComputer }
-        return uploadNoSpace(computer: computer)
-    }
-
-    static func uploadNotPermitted(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNotPermittedTheComputer }
-        return uploadNotPermitted(computer: computer)
-    }
-
-    static func uploadNotSafe(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNotSafeTheComputer }
-        return uploadNotSafe(computer: computer)
-    }
-
-    static func uploadNotTaken(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNotTakenTheComputer }
-        return uploadNotTaken(computer: computer)
-    }
-
-    static func uploadNotYours(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return uploadNotYoursTheComputer }
-        return uploadNotYours(computer: computer)
     }
 
     static func uploadRefused(computer: String?) -> LocalizedStringResource {
@@ -475,10 +200,5 @@ nonisolated extension LocalizedStringResource.Chat {
     static func waitVault(computer: String?) -> LocalizedStringResource {
         guard let computer else { return waitVaultTheComputer }
         return waitVault(computer: computer)
-    }
-
-    static func waitVaultLocked(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return waitVaultLockedTheComputer }
-        return waitVaultLocked(computer: computer)
     }
 }

@@ -101,6 +101,24 @@ struct FlowTroubleTests {
 
     // MARK: What the app decides
 
+    /// Undoing a restore ends a reminder that may have gone out already. Its row in the history says so, and offers nothing.
+    @Test(arguments: ["reminder_skipped_by_undo", "a_code_of_a_later_version"])
+    func aRemovedReminderSaysWhyItEnded(_ code: String) throws {
+        let words = "This reminder came due while a restored copy of the data was in use. It may already have been sent, so it was not sent again."
+        func row(_ extra: [String: Any]) throws -> FlowSummary {
+            let object = ["flow_id": "reminder", "title": "Call the florist", "state": "removed"].merging(extra) { $1 }
+            return try JSONDecoder().decode(FlowSummary.self, from: JSONSerialization.data(withJSONObject: object))
+        }
+        let causes: [[String: Any]] = [["code": code, "group": "other"]]
+        let ended = try row(["over_reason": words, "causes": causes])
+        let said = try #require(ended.endedBecause(on: "studio"))
+        #expect(said.contains("may already have been sent"))
+        #expect(ended.trouble(on: "studio") == nil)
+        // Somebody has removed this one, and the row stays as it was.
+        #expect(try row(["causes": causes]).endedBecause(on: "studio") == nil)
+        #expect(try row([:]).endedBecause(on: "studio") == nil)
+    }
+
     @Test func aCauseNeverChangesWhatTheAppDoesWithAFlow() throws {
         let rows = try FlowCauseSamples.rows()
         #expect(rows.count { $0.now.causes != nil || $0.now.disabled?.causes != nil } > 20)
@@ -330,7 +348,7 @@ struct FlowTroubleTests {
         await one.refresh()
         #expect(one.lists.first?.flows.map(\.flowId) == ["fine"])
         let served = try #require(one.served["studio"]), read = Date(timeIntervalSince1970: 1)
-        let day = try #require(PermissionsPresentation.otherDay(read, now: now)), time = "\(day), \(PermissionsPresentation.clock(read))"
+        let day = try #require(CheckedTime.otherDay(read, now: now)), time = "\(day), \(CheckedTime.clock(read))"
         #expect(pageTexts(one).contains("\(FlowCauseSamples.unreadable) This list is from \(time)."))
         func note(_ served: FlowsModel.Served, several: Bool) -> String? {
             FlowPresentation.gap(served, computerName: "studio", showComputer: several, now: now)?.text
@@ -392,7 +410,8 @@ struct FlowTroubleTests {
 @MainActor @Suite(.serialized)
 struct FlowTroubleRenderTests {
     enum State: String, CaseIterable {
-        case rows, paused, unknownCode = "unknown-code", runs, refusedResume = "refused-resume", unread, oldList = "old-list", removed
+        case rows, paused, unknownCode = "unknown-code", runs, refusedResume = "refused-resume",
+             neededApproval = "needed-approval", unread, oldList = "old-list", removed
     }
 
     private static let clock = MenuPageClock(now: { FlowCauseSamples.now })
@@ -441,6 +460,10 @@ struct FlowTroubleRenderTests {
             opened.controls = model.controls(flowID: "grant", computerID: "studio")
             #expect(opened.controls?.notice != nil)
             return opened
+        case .neededApproval:
+            await computer.serve(try listed(["grant"]))
+            await model.refresh()
+            return try await neededApproval(model, computer)
         case .unread:
             await computer.fail(with: failure)
             await model.refresh()
@@ -461,6 +484,33 @@ struct FlowTroubleRenderTests {
         }
     }
 
+    /// Automations has answered a tap on Resume with the request that the person has to approve first.
+    private static func neededApproval(_ model: FlowsModel, _ computer: FlowComputer) async throws -> FlowSheet {
+        await computer.answer(.flowEnable, with: .failure(try FlowPauseSampleTests.waiting()))
+        await model.change(.resume, flowID: "grant", computerID: "studio")
+        let opened = sheet(try #require(model.lists.first?.flows.first))
+        opened.controls = model.controls(flowID: "grant", computerID: "studio")
+        return opened
+    }
+
+    @Test func theButtonOpensTheVeryRequest() async throws {
+        let computer = FlowComputer(), model = Self.model(computer)
+        await computer.serve(try Self.listed(["grant"]))
+        await model.refresh()
+        let sheet = try await Self.neededApproval(model, computer)
+        var opened: [TroublePlace] = []
+        sheet.openPlace = { opened.append($0) }
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 402, height: 1_200))
+        window.rootViewController = sheet
+        window.isHidden = false
+        defer { window.isHidden = true }
+        window.layoutIfNeeded()
+        let button = try #require(WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "Open approvals" } as? UIButton)
+        #expect(!UIKitComparison.visibleTexts(in: window).contains { $0.contains("gone through") })
+        button.sendActions(for: .touchUpInside)
+        #expect(opened == [.approval(computerKey: "studio", id: "el_7")])
+    }
+
     /// Each is the whole or a part of what one label shows.
     private static let sentences: [State: [String]] = [
         .rows: [" · This automation lost a permission it needs.", " · Automations paused this automation because it repeatedly reached its limit.",
@@ -469,6 +519,7 @@ struct FlowTroubleRenderTests {
         .unknownCode: ["plan_on_hold", "Copy details"],
         .runs: ["The run failed. Some steps may have finished.", "Synthetic failure second line"],
         .refusedResume: ["The persona that provides this automation is off.", "Turn the persona back on."],
+        .neededApproval: ["This automation needs your approval.", "Review the approval request.", "Open approvals"],
         .unread: ["Automations couldn’t read the requested information.", "Try again in a moment."],
         .oldList: ["Automations couldn’t read the requested information. This list is from "],
         .removed: ["Automations couldn’t read the requested information.", "Try again in a moment."],

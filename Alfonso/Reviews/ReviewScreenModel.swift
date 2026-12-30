@@ -153,14 +153,9 @@ import Observation
         markOpened(next)
     }
 
-    /// Records that the reader has `review` open, as of now. Reads run only
-    /// while the reader is on screen and the app in use, so every reply in
-    /// `review` has been in front of the reader. The record is never earlier
-    /// than the newest of those replies, so a phone clock running behind the
-    /// computer's can't leave a reply the reader saw counted as new.
+    /// Records the newest reply in `review` as shown. Reads run only while the reader is on screen and the app in use, so every reply in it has
+    /// been in front of the reader.
     private func markOpened(_ review: DocumentReview) {
-        guard let viewed else { return }
-        let nowMs = Int64((now().timeIntervalSince1970 * 1000).rounded(.down))
         let newestReply = review.notes.flatMap(\.replies)
             .filter { $0.author.kind == "agent" }
             .compactMap { reply -> Int64? in
@@ -168,8 +163,7 @@ import Observation
                 return nil
             }
             .max()
-        viewed.markOpened(computer: location.computer, review: location.review,
-                          atMs: max(nowMs, newestReply ?? nowMs))
+        if let newestReply { viewed?.markOpened(computer: location.computer, review: location.review, atMs: newestReply) }
     }
 }
 

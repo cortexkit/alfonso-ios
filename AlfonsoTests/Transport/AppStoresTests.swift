@@ -15,10 +15,11 @@ struct AppStoresTests {
         }
         let support: [String: URL] = [
             "unsent drafts": places.unsentDrafts, "outbox": places.outbox, "chat uploads": places.chatUploads,
+            "written": places.written,
             "room post outbox": places.roomPostOutbox, "conversations": places.conversations,
             "tool designs": places.toolDesigns,
             "sent messages": places.sentMessages, "sent photos": places.sentPhotos, "session routes": places.sessionRoutes,
-            "agent fleet": places.agentFleet, "model picker": places.modelPicker, "ask drafts": places.askDrafts,
+            "agent fleet": places.agentFleet, "joined lists": places.joinedLists, "model picker": places.modelPicker, "ask drafts": places.askDrafts,
             "chat level tuning": places.chatLevelTuning, "unknown room shares": places.unknownRoomShares,
             "pending enrollment": places.pendingEnrollment, "account deletion notice": places.accountDeletionNotice,
             "account deletion view": places.accountDeletionView, "local network warmed": places.localNetworkWarmed,
@@ -27,6 +28,7 @@ struct AppStoresTests {
             "avatar failures": try hiddenURL("fileURL", of: AvatarRenderDiagnosticLog(directory: places.own)),
             "voice recordings": places.voiceRecordings,
             "vault answers": places.vaultAnswers,
+            "removed computer key lists": places.removedComputerKeyLists,
             "room actions": places.roomActions, "review drafts": places.reviewDrafts, "review reads": places.reviewReads,
             "connection state": places.support, "caller directory": places.own,
         ]

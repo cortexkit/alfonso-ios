@@ -61,10 +61,12 @@ struct ChatLevelWiringTests: AsyncPredicateTestWaits {
         defer { storage.remove() }
         let profile = UserProfileStore(computers: { [] })
         let directory = AgentCreatureDirectory()
-        let screen = ConversationScreenController(label: "Worker", session: "old-chat", sender: ReadOnlyChatSender(),
-            client: FixtureManagementClient(), harness: "broca", readOnly: true,
-            levelWiring: ChatLevelWiring(agentID: nil, profile: profile, stores: storage.stores()),
-            referenceDirectory: directory)
+        let screen = makeIsolatedConversationScreen {
+            ConversationScreenController(label: "Worker", session: "old-chat",
+                client: FixtureManagementClient(), harness: "broca", readOnly: true,
+                levelWiring: ChatLevelWiring(agentID: nil, profile: profile, stores: storage.stores()),
+                referenceDirectory: directory)
+        }
         let wiring = screen.chat.levelWiring
         #expect(wiring.agentID == nil && !wiring.gearEnabled)
         #expect(wiring.makeSheet(agentName: "Worker") == nil)
@@ -98,7 +100,8 @@ struct ChatLevelWiringTests: AsyncPredicateTestWaits {
 
     private func makeHome(_ client: ChatLevelFleetComputer, profile: UserProfileStore,
                           stores: ChatLevelWiring.Stores) -> HomeShellLiveCoordinator {
-        let home = HomeShellLiveCoordinator(client: client, routeRegistry: SessionRouteRegistry(), fleetCache: nil)
+        let home = HomeShellLiveCoordinator(client: client, outbox: .scratch(), sentMessages: .scratch(),
+            routeRegistry: SessionRouteRegistry(), fleetCache: nil)
         home.userProfile = profile
         home.chatLevelStores = stores
         return home

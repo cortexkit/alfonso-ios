@@ -154,6 +154,13 @@ actor ReadTestComputer: ModuleRoutingClient {
 @MainActor func readTestProgress(_ label: String = "controlled tasks did not make progress",
                                 sourceLocation: SourceLocation = #_sourceLocation,
                                 _ condition: @MainActor () async -> Bool) async throws {
+    try await readTestProgress(describing: { label }, sourceLocation: sourceLocation, condition)
+}
+
+/// The same wait. What it says is only made after it has failed, so it can name how things stood then.
+@MainActor func readTestProgress(describing label: @MainActor () -> String,
+                                 sourceLocation: SourceLocation = #_sourceLocation,
+                                 _ condition: @MainActor () async -> Bool) async throws {
     let deadline = ContinuousClock.now.advanced(by: .seconds(60)) // the machines of the full check are slow
     var turn = 0
     while ContinuousClock.now < deadline {
@@ -166,7 +173,8 @@ actor ReadTestComputer: ModuleRoutingClient {
         }
         turn += 1
     }
-    #expect(await condition(), "\(label)", sourceLocation: sourceLocation)
+    let holds = await condition()
+    #expect(holds, "\(label())", sourceLocation: sourceLocation)
     throw ReadTestFailure.noProgress
 }
 

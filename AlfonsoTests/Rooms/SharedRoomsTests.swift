@@ -163,15 +163,11 @@ struct SharedRoomsTests {
 @Test func sharedPostMovesFromSendingFooterIntoTranscriptByEventId() async throws {
         let client = SharedRoomsClient()
         client.replies[.roomsReadForUser] = try SharedRoomsSamples.desktop("rooms-read-shared-offline")
-        client.replies[.roomsPost] = try SharedRoomsSamples.desktop("rooms-post-shared-sending")
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: .scratch())
         await model.openRoom("rm_shared_release")
         let before = try #require(model.pendingPosts.first)
         #expect(before.write.sendId == "desk-offline")
         #expect(before.write.state == .sending)
-        model.composerText = "From desktop while offline"
-        await model.post()
-        #expect(model.composerText.isEmpty)
         #expect(model.pendingPosts.map(\.id) == [before.id])
         client.replies[.roomsReadForUser] = try SharedRoomsSamples.desktop("rooms-read-shared-committed-a")
         await model.refreshOpenRoom()
@@ -182,23 +178,24 @@ struct SharedRoomsTests {
 @Test func refusedPostEditAndDeleteUseOneTrackedDismissAndRestoreOnFailure() async throws {
         let client = SharedRoomsClient()
         client.replies[.roomsReadForUser] = try SharedRoomsSamples.desktop("rooms-read-rejected-post")
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: .scratch())
         await model.openRoom("rm_shared_release")
         let row = try #require(model.pendingPosts.first)
-        #expect(row.reasonLine == "You posted too fast. Wait a moment, then send it again.")
+        #expect(row.trouble?.text == "You posted too fast. Wait a moment, then send it again.")
+        #expect(row.trouble?.buttons.map(\.command) == [.edit, .delete])
         let refusalPath = "desktop-operator-v1/rooms-dismiss-rejected-invalid-params"
         let refusal = try SharedRoomsSamples.error(refusalPath)
         let computerSentence = try SharedRoomsSamples.recordedMessage(refusalPath)
         client.failures[.roomsDismissRejected] = [refusal]
-        await model.dismissPost(row, edit: true)
+        await model.carryOut(.edit, on: row)
         #expect(model.composerText == "Rate-limited operator post")
         #expect(model.pendingPosts.first?.id == row.id)
-        #expect(model.pendingPosts.first?.removalFailure?.hasPrefix("Couldn't be removed.") == true)
-        #expect(model.pendingPosts.first?.removalFailure?.contains(computerSentence) == false)
+        #expect(model.pendingPosts.first?.trouble?.text.contains("Couldn't be removed.") == true)
+        #expect(model.pendingPosts.first?.trouble?.text.contains(computerSentence) == false)
         await model.refreshOpenRoom()
         #expect(client.calls(.roomsDismissRejected).count == 1)
         client.replies[.roomsDismissRejected] = try SharedRoomsSamples.desktop("rooms-dismiss-rejected-gone")
-        await model.dismissPost(row)
+        await model.carryOut(.delete, on: row)
         #expect(model.pendingPosts.isEmpty)
         #expect(client.calls(.roomsDismissRejected).count == 2)
         #expect(client.calls(.roomsDismissRejected).first?.params["sendId"] as? String == "refused-post")
@@ -345,16 +342,16 @@ struct SharedRoomsTests {
         }
     }
 
-@Test func anAmbiguousPostSettlesBySendIdWithoutDispatchingAgain() async throws {
+@Test func aRoomReadCoalescesAnAmbiguousPostWithTheListedOne() async throws {
         let client = SharedRoomsClient()
         client.replies[.roomsReadForUser] = try SharedRoomsSamples.desktop("rooms-read-shared-offline")
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         await model.openRoom("rm_shared_release")
         model.composerText = "Sent from this phone"
         client.failures[.roomsPost] = [.init(message: "transport lost the reply")]
         await model.post()
         #expect(model.composerText.isEmpty)
-        #expect(model.postOutbox.posts(in: "rm_shared_release").first?.phase == .waiting)
+        try #require(await WatchTestSupport.eventually { client.calls(.roomsPost).count == 1 })
         let call = try #require(client.calls(.roomsPost).first)
         let sendID = try #require(call.params["sendId"] as? String)
         let source = try SharedRoomsSamples.desktop("rooms-read-shared-offline")
@@ -363,8 +360,7 @@ struct SharedRoomsTests {
             .replacingOccurrences(of: "From desktop while offline", with: "Sent from this phone").utf8)
         await model.refreshOpenRoom()
         #expect(model.composerText.isEmpty)
-        #expect(model.pendingPosts.first?.write.sendId == sendID)
-        #expect(model.pendingPosts.first?.local == false)
+        #expect(model.pendingPosts.map(\.write.sendId) == [sendID])
         #expect(client.calls(.roomsPost).count == 1)
     }
 
@@ -472,7 +468,7 @@ struct SharedRoomsTests {
         #expect(model.snapshot != nil)
         #expect(post.write.state.rawValue == "new_state")
         #expect(post.statusLine == "Sending…")
-        #expect(post.reasonLine == nil)
+        #expect(post.trouble == nil)
     }
 
 @Test func unknownHubFaultKeepsTheListAndReadAndStillStopsPosting() async throws {

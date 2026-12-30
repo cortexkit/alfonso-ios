@@ -35,7 +35,7 @@ import UIKit
         ] {
             #expect(try Self.source(path).contains(call), "\(path)")
         }
-        #expect(try Self.source("Alfonso/Base/Home/MenuPageLayout.swift").contains("PaperPageTopBar(title: title, titleImage: image)"))
+        #expect(try Self.source("Alfonso/Base/Home/MenuPageLayout.swift").contains("PaperPageTopBar(title: title, titleImage: image, trailing: trailing)"))
     }
 
     @Test func pageOwnedBarKeepsBothNativeBackSwipeRecognizers() throws {

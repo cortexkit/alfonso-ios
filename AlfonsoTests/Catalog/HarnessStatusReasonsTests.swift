@@ -8,8 +8,8 @@ import Testing
 /// that is switched off.
 @MainActor
 struct HarnessStatusReasonsTests {
-    private let samples = HarnessInstallSamples("thalamus-harness-install-v1.6-pretag")
-    private let off = HarnessInstallSamples("thalamus-harness-switched-off-v1-pretag")
+    private let samples = HarnessInstallSamples("thalamus-harness-install-v1.6")
+    private let off = HarnessInstallSamples("thalamus-harness-switched-off-v1")
 
     @Test func theSamplesAreTheRecordedOnesAndAllAreRead() throws {
         for set in [samples, off] {
@@ -121,7 +121,7 @@ struct HarnessStatusReasonsTests {
         #expect(later.paragraphs.first == says && later.served == nil)
     }
 
-    private static let causes = HarnessInstallSamples("thalamus-causes-health-v1-pretag")
+    private static let causes = HarnessInstallSamples("thalamus-causes-health-v1")
 
     private static func sentence(of causes: Any?) throws -> String {
         let kept = Trouble.Causes(object: try JSONSerialization.data(withJSONObject: ["causes": try #require(causes)]))
@@ -130,15 +130,4 @@ struct HarnessStatusReasonsTests {
         return CauseText().string(first.says)
     }
 
-    @Test func aMessageToAProgramThatIsSwitchedOffSaysSo() throws {
-        func problem(_ detail: [String: FedJSONValue]) -> SendProblem {
-            SendProblem.forError(FedFailure.moduleError(code: "runner_refused", message: "words", detail: .object(.init(detail))),
-                                 phoneIsOnline: true, at: Date(timeIntervalSince1970: 0), computerName: "Studio")
-        }
-        let off = problem(["runnerCode": .string("harness_broken"), "harness": .string("opencode2"), "cause": .string("switched_off")])
-        #expect(off.title == "OpenCode 2 is switched off" && off.explanation.hasPrefix("This chat needs OpenCode 2, and it's switched off on Studio."))
-        #expect(off.missingProgram == nil, "installing it wouldn't help")
-        let broken = problem(["runnerCode": .string("harness_broken"), "harness": .string("opencode2")])
-        #expect(broken.title == "OpenCode 2 doesn't start" && broken.missingProgram == .openCode)
-    }
 }

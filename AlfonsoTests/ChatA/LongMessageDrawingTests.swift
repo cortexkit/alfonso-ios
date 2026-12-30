@@ -36,12 +36,12 @@ struct LongMessageDrawingTests {
         for style in [UIUserInterfaceStyle.light, .dark] {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             let session = "alfonso:bg_\(UUID().uuidString)"
-            let outbox = MessageOutbox(retryInterval: .seconds(3_600))
+            let outbox = OutboxDriver.scratch()
             let controller = AlfonChatViewController(
-                agentLabel: "Harbour review", session: session, sender: ReadOnlyChatSender(),
+                agentLabel: "Harbour review", session: session,
                 client: ChatListComputer(entries), harness: "broca", levelWiring: .fixture(),
                 store: SentMessageStore(directory: directory.appendingPathComponent("sent")),
-                outbox: outbox, copies: ChatListCopies(directory: directory.appendingPathComponent("chats")),
+                outbox: outbox, compositions: ChatCompositionCache(), copies: ChatListCopies(directory: directory.appendingPathComponent("chats")),
                 isForeground: { true }, readOnly: true)
             let window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: width, height: scene.screen.bounds.height)
@@ -54,8 +54,6 @@ struct LongMessageDrawingTests {
                 controller.endAppearanceTransition()
                 window.isHidden = true
                 window.rootViewController = nil
-                outbox.stop()
-                ChatCompositionCache.shared.removeComposition(for: session)
                 try? FileManager.default.removeItem(at: directory)
             }
             let scroll = try #require(views(TranscriptCollectionView.self, in: controller.view).first)

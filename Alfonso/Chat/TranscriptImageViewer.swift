@@ -998,7 +998,7 @@ final class TranscriptImageViewerFixtureHost: UINavigationController {
         switch route {
         case .conversation:
             return ConversationScreenController(label: "Image viewer fixture", session: "image-viewer-fixture",
-                sender: TranscriptImageViewerFixtureSender(), client: Self.imageClient(),
+                client: Self.imageClient(),
                 levelWiring: .fixture(level: nil))
         }
     }
@@ -1085,15 +1085,5 @@ private struct TranscriptImageViewerFixtureClient: ManagementClient {
     }
 
     func isOperationAvailable(_ method: String) async -> Bool { true }
-}
-
-private actor TranscriptImageViewerFixtureSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        .delivered
-    }
 }
 #endif

@@ -462,14 +462,24 @@ extension ShareSender {
     }
 
     private func replaceUpload(_ pending: SharePending, with plan: SharePhotoUpload, depth: Int, discardingPhoto: Int? = nil) async throws -> ShareSendResult {
-        var updated = pending
-        var plan = plan
-        plan.id = try ledger.withLedgerLock { try $0.createUpload(memberCount: plan.memberCount).id }
-        updated.upload = plan
+        // The share sheet and the app can both see the same refusal. Each would
+        // send the message under a new id of its own, and it would arrive
+        // twice. So only the one that still finds the refused upload in the
+        // record replaces it, in the same step.
         // The pending record points at the new ledger before any new dispatch.
         // Old sent members stay settled. Abandoning an old upload whose visible
         // member has not started prevents it from dispatching that message later.
-        try updated.save(to: root)
+        let replaced = try await ShareStoreWork.runThrowing {
+            try ledger.withLedgerLock { transaction -> SharePending? in
+                guard let old = pending.upload, try SharePending.isCurrent(old.id, of: pending.id, in: root) else { return nil }
+                var updated = pending, plan = plan
+                plan.id = try transaction.createUpload(memberCount: plan.memberCount).id
+                updated.upload = plan
+                try updated.save(to: root)
+                return updated
+            }
+        }
+        guard let updated = replaced else { return .willSend }
         if let old = pending.upload, let record = try await ledger.upload(id: old.id), !record.visibleSent {
             try await ledger.abandonUpload(id: old.id)
             if let discardingPhoto,
@@ -508,7 +518,9 @@ extension ShareSender {
         // permanently disables retries and outbox moves for every member id
         // before the root share id can move to the outbox.
         return try await ShareStoreWork.runThrowing {
-            guard try ShareHandOff.moveToInbox(pending.item, claim: nil, ledger: ledger, root: root) else { return .mayHaveArrived }
+            do {
+                guard try ShareHandOff.moveToInbox(pending.item, claim: nil, ledger: ledger, root: root, upload: upload.id) else { return .mayHaveArrived }
+            } catch is ShareHandOff.Superseded { return .willSend }
             logShare(.handToApp, computer: pending.item.target.computer, result: reason)
             SharePending.remove(id: pending.id, from: root)
             return .willSend
@@ -516,24 +528,26 @@ extension ShareSender {
     }
 
     private func resolveUpload(_ pending: SharePending, result: ShareSendResult) async -> ShareSendResult {
-        if result == .sent, let upload = pending.upload,
-           let record = try? await ledger.upload(id: upload.id) {
-            let files = pending.item.files ?? []
+        if result == .sent, let upload = pending.upload, let record = try? await ledger.upload(id: upload.id) {
             let references = try? upload.references(record)
+            guard record.members[record.visibleMember].outcome?.disposition == .sent else {
+                // It left, and nobody knows whether it arrived. The app's outbox
+                // finds out, and needs everything as it was sent for that.
+                var uncertain = pending
+                uncertain.state = .mayHaveArrived
+                uncertain.given = references
+                return (try? uncertain.save(to: root)) == nil ? .willSend : result
+            }
+            let files = pending.item.files ?? []
+            // A photo that went into the project travels as a path under an id of its own, and still shows as a photo.
             if !files.isEmpty || upload.placement != nil || upload.clientMessageID != nil
                 || references?.contains(where: { $0.attachmentID != nil }) == true {
-                // The app still needs the photo copies for its private store,
+                // The app still needs the photo copies for the row in the chat,
                 // but only the names, types and sizes of the project files.
                 var item = pending.item
                 item.files = nil
-                let confirmed = record.members[record.visibleMember].outcome?.disposition == .sent
-                var delivered = ShareDeliveredPhotos(item: item, clientMessageID: upload.wireMessageID(for: item),
-                                                      confirmed: confirmed)
-                if !files.isEmpty {
-                    guard let references else { return .willSend }
-                    delivered.files = files.map { .init(name: $0.name, mime: $0.mime, byteCount: $0.byteCount) }
-                    delivered.uploadedPaths = SharePhotoUpload.uploadedPaths(in: references)
-                }
+                let delivered = ShareDeliveredPhotos(item: item, clientMessageID: upload.wireMessageID(for: item),
+                                                     files: files.map { .init(name: $0.name, mime: $0.mime, byteCount: $0.byteCount) })
                 guard (try? delivered.save(to: root)) != nil else { return .willSend }
                 SharePending.remove(id: pending.id, from: root)
                 ShareFile.remove(share: pending.id, root: root)

@@ -84,7 +84,7 @@ struct ChatModuleCardSamplesTests {
             try phone.press("allow")
             guard case let .check(number, _)? = phone.asked.last else { Issue.record("No owner check"); return }
             phone.tell(.checked(number: number, end: .verified, at: phone.now.steady))
-            guard case let .answer(answer, call, _, _, _)? = phone.asked.last else { Issue.record("The check did not send the approval"); return }
+            guard case let .answer(answer, call, _, _, _, _)? = phone.asked.last else { Issue.record("The check did not send the approval"); return }
             let now = phone.now
             let adapter = ApprovalCalls(client: { _ in computer }, clock: { _ in nil }, now: { now }, clockAhead: { 0 })
             phone.tell(.answered(number: answer, end: await adapter.answer(call, mayLeave: { true })))

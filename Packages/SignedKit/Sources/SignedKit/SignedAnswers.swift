@@ -1,7 +1,7 @@
 import Foundation
 import SignedCore
 
-/// Delivery of signed answers that go to a vault before the card hears of them.
+/// Delivery of signed answers that go to a vault before the card hears of them, and of signed permission records.
 /// One actor owns the machine. Give it events in order and execute its actions in order.
 public final class SignedAnswers: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
     private let core: OpaquePointer
@@ -133,15 +133,64 @@ extension SignedAnswers {
         }
     }
 
+    /// Signed permission records for one computer.
+    public struct Records: Encodable, ApprovalPayload {
+        public let computer: String
+        public let ids: [String]
+        /// The call's exact JSON text. Never decode and re-encode it.
+        public let params: String
+        /// What the page needs to know of them after a start of the app. It isn't sent.
+        public let about: String
+        /// The last moment at which they are of use, in Unix milliseconds.
+        public let until: Int64
+
+        public init(computer: String, ids: [String], params: String, about: String, until: Int64) {
+            self.computer = computer
+            self.ids = ids
+            self.params = params
+            self.about = about
+            self.until = until
+        }
+    }
+
+    public struct RecordsLine: Codable, ApprovalPayload {
+        public let computer: String
+        /// A computer has only one line with this key.
+        public let key: String
+        /// Seal this opaque text at rest and return it unchanged.
+        public let content: String
+
+        public init(computer: String, key: String, content: String) {
+            self.computer = computer
+            self.key = key
+            self.content = content
+        }
+    }
+
+    public enum RecordsState: Decodable, Equatable, ApprovalPayload {
+        case underWay
+        /// A send may have arrived. The same bytes go again to find out.
+        case unsure
+        /// The computer has them and passes them on. Whether they count, only the lists say.
+        case taken
+        case refused(code: String)
+        /// Surely nothing has reached the computer, and nothing will.
+        case notSent
+        /// Nobody knows whether they have arrived, and they don't go again.
+        case maybeSent
+    }
+
     public enum Key: Codable, ApprovalPayload {
         case yes(key: UInt64)
         case vault(card: Card)
         case card(card: Card)
+        case records(computer: String, key: String)
     }
 
     public enum Line: Decodable, ApprovalPayload {
         case yes(line: VaultLine)
         case card(line: CardLine)
+        case records(line: RecordsLine)
     }
 
     public enum StorageTrouble: String, Codable, ApprovalPayload {
@@ -202,6 +251,10 @@ extension SignedAnswers {
         /// Use a fresh submission key for every new press, including across relaunches. Set `mayHaveBegun` if this
         /// submission may have run before a restart.
         case yes(key: UInt64, mayHaveBegun: Bool, yes: Yes)
+        /// Load the lines of signed records, oldest first. Send this even if there are none.
+        case recordsFound(lines: [RecordsLine])
+        /// The person has signed them.
+        case records(computer: String, ids: [String], params: String, about: String, until: Int64)
         case stored(key: Key)
         case notStored(key: Key, trouble: StorageTrouble)
         case deleted(key: Key)
@@ -220,7 +273,7 @@ extension SignedAnswers {
     }
 
     public enum Action: Decodable, ApprovalPayload {
-        /// Keep the sealed line before carrying out subsequent actions. Acknowledge a vault write with `stored` or `notStored`.
+        /// Keep the sealed line before carrying out subsequent actions. Acknowledge a write for a vault or of records with `stored` or `notStored`.
         case store(key: Key, line: Line)
         /// Acknowledge a vault deletion with `deleted` or `notDeleted`.
         case delete(key: Key)
@@ -234,6 +287,8 @@ extension SignedAnswers {
         case receipt(key: UInt64, receipt: Receipt)
         /// The stage is for the approval page; `said` is optional diagnostic information, not a result.
         case vault(card: Card, stage: ApprovalMachine.VaultStage, said: Said?)
+        /// How far signed records are. `about` is the caller's own text.
+        case records(computer: String, key: String, about: String, state: RecordsState)
         /// The reported outcome did not belong to an outstanding send from this handle.
         case notMine(change: UInt64, outcome: Outcome)
     }

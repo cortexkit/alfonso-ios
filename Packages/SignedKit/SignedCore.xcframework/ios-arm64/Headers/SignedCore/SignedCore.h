@@ -49,6 +49,8 @@ RulesApproval *rules_approval_new(const uint8_t *now, size_t len);
 void rules_approval_handle(RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
 // What the app knows (the device and the names of what the person has). The reply has the words of the open page, put anew with it.
 void rules_approval_know(RulesApproval *approval, const uint8_t *app, size_t len, SignedKitReply *reply);
+// Reads one bell row without opening an approval page. The card is a raw JSON value; facts contain names and app.
+void rules_glance(const uint8_t *card, size_t card_len, const uint8_t *facts, size_t facts_len, SignedKitReply *reply);
 void rules_approval_may_leave(const RulesApproval *approval, const uint8_t *request, size_t len, SignedKitReply *reply);
 // The features for every call about approvals, including the list and its watch, in the shared crate's order.
 void rules_approval_client_features(SignedKitReply *reply);
@@ -64,11 +66,18 @@ void answers_free(RulesAnswers *answers);
 // Whether a link's words name another site than the one it leads to. `request` is {words, address}.
 void rules_link_misled(const uint8_t *request, size_t len, SignedKitReply *reply);
 
+// The spellings for a recording, those on the screen first. `request` is {languages, visible, terms}, and the reply {terms}.
+void rules_speech_hints(const uint8_t *request, size_t len, SignedKitReply *reply);
+
 // What went wrong in a part of CortexKit, in the person's language. The module `causes` has the forms.
 void rules_causes(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_next_try(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // A notice of the bell in the app's language, naming the computer that sent it. The module `notices` has the forms.
 void rules_notice(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// What is new on a question's documents: a Fonso's answers to the person's notes, and replaced documents. The module `news` has the forms.
+void rules_review_news(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // Display texts of a permission row, an answer history entry or a question. See `permission_words` for the request and reply format.
 void rules_permission_words(const uint8_t *request, size_t len, SignedKitReply *reply);
@@ -97,6 +106,84 @@ void rules_model_change_handle(RulesModelChange *rules, const uint8_t *request, 
 void rules_model_change_free(RulesModelChange *rules);
 // The row of a change that waits or that didn't happen. `request` is {change, facts}.
 void rules_model_change_row(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// Messages and their files. Serialize all access to a handle and free every reply with signed_kit_free_reply.
+typedef struct RulesSending RulesSending;
+// Returns NULL on refusal. Even then, reply describes the result. The module `sending` has the forms.
+RulesSending *rules_sending_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_sending_handle(RulesSending *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_sending_ask(RulesSending *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_sending_limits(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_sending_free(RulesSending *rules);
+
+// One list from all paired computers. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesOneList RulesOneList;
+// Returns NULL on refusal. See the `one_list` module for the request and reply formats.
+RulesOneList *rules_one_list_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_one_list_begins(RulesOneList *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_one_list_hears(RulesOneList *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_one_list_dock(RulesOneList *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_one_list_free(RulesOneList *rules);
+
+// Permissions on paired computers. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesPermissions RulesPermissions;
+// Returns NULL on refusal. See the `permissions` module for the request and reply formats.
+RulesPermissions *rules_permissions_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_permissions_handle(RulesPermissions *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_permissions_ask(RulesPermissions *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_permissions_free(RulesPermissions *rules);
+
+// Answer history on paired computers. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesHistory RulesHistory;
+// Returns NULL on refusal. See the `history` module for the request and reply formats.
+RulesHistory *rules_history_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_history_handle(RulesHistory *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_history_ask(RulesHistory *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_history_free(RulesHistory *rules);
+
+// Folders on a paired computer. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesFolders RulesFolders;
+// Returns NULL on refusal. See the `folders` module for the request and reply formats.
+RulesFolders *rules_folders_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_folders_handle(RulesFolders *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_folders_ask(RulesFolders *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_folders_free(RulesFolders *rules);
+
+// One restore page. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesReturn RulesReturn;
+RulesReturn *rules_return_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_return_handle(RulesReturn *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_return_ask(RulesReturn *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_return_free(RulesReturn *rules);
+
+// One removal question. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesRemoval RulesRemoval;
+typedef struct RulesDevices RulesDevices;
+RulesDevices *rules_devices_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_devices_handle(RulesDevices *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_devices_ask(RulesDevices *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_devices_free(RulesDevices *rules);
+RulesRemoval *rules_removal_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_removal_handle(RulesRemoval *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_removal_ask(RulesRemoval *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_removal_free(RulesRemoval *rules);
+void rules_removal_info(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_removal_key_list(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// One automation review per paired computer. Serialize access and free each reply with signed_kit_free_reply.
+typedef struct RulesAutomationReview RulesAutomationReview;
+RulesAutomationReview *rules_automation_review_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automation_review_handle(RulesAutomationReview *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automation_review_ask(RulesAutomationReview *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automation_review_free(RulesAutomationReview *rules);
+
+// What one computer says about the answers to "Verify it's you" of one pairing. Serialize access and free each reply with
+// signed_kit_free_reply.
+typedef struct RulesPresence RulesPresence;
+RulesPresence *rules_presence_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_presence_handle(RulesPresence *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_presence_ask(RulesPresence *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_presence_free(RulesPresence *rules);
 
 // One of several inputs of a call.
 typedef struct {
@@ -149,6 +236,10 @@ void signed_kit_publish(const SignedKitSigning *signing, const uint8_t *request,
 // in `request`, in its order. NULL exactly when the reply is a refusal. The calls above take the result.
 SignedKitRecords *signed_kit_plugin_access(const SignedKitInput *replies, size_t count, const uint8_t *request,
                                            size_t request_len, SignedKitReply *reply);
+
+// The reply of rules.prepare and the exact rule that was asked for. The records calls above take the result.
+SignedKitRecords *signed_kit_rule_access(const uint8_t *prepared, size_t prepared_len, const uint8_t *request,
+                                        size_t request_len, SignedKitReply *reply);
 
 // `served` is the review of an installation as it came, and `picked` the computer's reply to catalog.review_picked_grants
 // for the ticks in `request`. Those that return a handle return NULL exactly when the reply is a refusal. signed_kit_publish

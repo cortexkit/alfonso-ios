@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// Explains how to ready another computer before starting remote pairing.
@@ -5,15 +6,26 @@ final class RemotePairingInstructions: MenuScrollPage {
     private let target: RemotePairingTarget
     private let model: RemotePairingModel
     private weak var computerList: UIViewController?
+    /// Without another computer that could confirm it, only a scan pairs this one.
+    private let canConfirm: Bool
     private var phoneFingerprint: String?
     private var fingerprintTask: Task<Void, Never>?
+    private let canRemove: () -> Bool
+    private let removeComputer: OpenComputerRemoval?
+    private let removalFooter = UIView()
+    private var footerWidth: CGFloat = 0
+    private var footerCategory: UIContentSizeCategory?
+    private var drawsOffer = false
 
-    init(target: RemotePairingTarget, model: RemotePairingModel, computerList: UIViewController? = nil,
-         phoneFingerprint: String? = nil) {
+    init(target: RemotePairingTarget, model: RemotePairingModel, canConfirm: Bool = true, computerList: UIViewController? = nil,
+         phoneFingerprint: String? = nil, canRemove: @escaping () -> Bool = { false }, removeComputer: OpenComputerRemoval? = nil) {
         self.target = target
         self.model = model
+        self.canConfirm = canConfirm
         self.computerList = computerList
         self.phoneFingerprint = phoneFingerprint
+        self.canRemove = canRemove
+        self.removeComputer = removeComputer
         super.init()
         close = { [weak self] in self?.back() }
     }
@@ -26,6 +38,9 @@ final class RemotePairingInstructions: MenuScrollPage {
     override func viewDidLoad() {
         super.viewDidLoad()
         setBar(String(localized: .Pairing.addComputer))
+        view.addSubview(removalFooter)
+        // The bar has listed the page's parts for VoiceOver, and the footer isn't one of them.
+        view.accessibilityElements = (view.accessibilityElements ?? []) + [removalFooter]
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -48,10 +63,31 @@ final class RemotePairingInstructions: MenuScrollPage {
     }
 
     override func renderToken() -> MenuRenderToken {
-        MenuRenderToken(phoneFingerprint)
+        MenuRenderToken([phoneFingerprint, offersRemoval ? "remove" : nil])
+    }
+
+    private var offersRemoval: Bool { removeComputer != nil && canRemove() }
+
+    override func scrollFrame(in content: CGRect) -> CGRect {
+        let category = traitCollection.preferredContentSizeCategory
+        let width = max(1, content.width - 2 * sides)
+        let offered = offersRemoval
+        if width != footerWidth || category != footerCategory || offered != drawsOffer {
+            (footerWidth, footerCategory, drawsOffer) = (width, category, offered)
+            drawRemovalFooter(width: width, category: category)
+        }
+        guard let row = removalFooter.subviews.first else { return content }
+        let y = view.safeAreaLayoutGuide.layoutFrame.maxY - row.bounds.height
+        removalFooter.frame = CGRect(x: content.minX + sides, y: y, width: width, height: row.bounds.height)
+        return CGRect(x: content.minX, y: content.minY, width: content.width, height: max(0, y - content.minY))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
+        if offersRemoval != drawsOffer { view.setNeedsLayout() }
+        guard canConfirm else {
+            let menu = PairingPaperMenu(width: width, category: category)
+            return [menu.card([menu.row(menu.body(target.computer.listName)), menu.row(menu.command(PairingCommand.instructions))])]
+        }
         let card = PairingTrustCard(width: width, category: category)
         let name = target.computer.name
         var children = [card.text(String(localized: .Pairing.confirmFirstHere(computer: name)))]
@@ -65,6 +101,33 @@ final class RemotePairingInstructions: MenuScrollPage {
             font: PaperText.font(.title3, category: category, weight: .semibold, design: .rounded),
             color: PaperPalette.ink, width: width, header: true)
         return [.column([heading, card.card(children)], gap: 10, width: width)]
+    }
+
+    private func drawRemovalFooter(width: CGFloat, category: UIContentSizeCategory) {
+        removalFooter.subviews.forEach { $0.removeFromSuperview() }
+        guard drawsOffer, let text = RemoveComputerOffer.word(.unpaired), let link = RemoveComputerOffer.word(.unpairedLink) else { return }
+        let font = PaperText.font(.footnote, category: category)
+        let caption = MenuBox.text(text.text, font, PaperPalette.inkSoft, width: width, alignment: .center)
+            .speaking(text.language).inset(width: width, centered: true)
+        let strong = PaperText.font(.footnote, category: category, weight: .semibold)
+        let label = MenuBox.text(link.text, strong, PaperPalette.ink, width: width, alignment: .center).speaking(link.language)
+        let underlined = MenuBox(size: label.size) {
+            let view = label.make()
+            if let text = view as? UILabel {
+                let words = NSMutableAttributedString(attributedString: text.attributedText ?? NSAttributedString(string: link.text))
+                words.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: NSRange(location: 0, length: words.length))
+                text.attributedText = words
+            }
+            return view
+        }
+        let action = underlined.inset(top: 6, bottom: 14, width: width, centered: true).action(link.text) { [weak self] in
+            guard let self, offersRemoval else { return }
+            removeComputer?(.init(id: target.computer.key, name: target.computer.name)) { [weak self] in self?.back() }
+        }.speaking(link.language)
+        let content = MenuBox.column([caption, action], gap: 0, width: width)
+        let row = content.make()
+        row.frame = CGRect(origin: .zero, size: content.size)
+        removalFooter.addSubview(row)
     }
 
     private func commandBox(_ command: String, card: PairingTrustCard) -> MenuBox {

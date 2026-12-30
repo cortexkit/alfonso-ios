@@ -47,6 +47,7 @@ final class FlowsPage: MenuScrollPage {
         self.sceneState = sceneState
         let names = Dictionary(agents.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         self.agentName = { names[$0] ?? agentName($0) }
+        model.reviews.fonsos = names
         self.avatar = avatar
         self.personaName = personaName
         self.zoneID = zoneID
@@ -124,6 +125,8 @@ final class FlowsPage: MenuScrollPage {
         let answered: Set<String>
         let watched: Set<String>
         let catalog: [String: FlowCatalog.Entry]
+        let reviews: [String: AutomationReview]
+        let held: [String: [String: AutomationReview.Held]]
         let modelFilter: FlowsModel.Filter
         let listFilter: FlowListFilter
         let tab: FlowBrowserTab
@@ -136,7 +139,8 @@ final class FlowsPage: MenuScrollPage {
 
     override func renderToken() -> MenuRenderToken {
         MenuRenderToken(RenderState(served: model.served, unfiltered: model.unfilteredOverviews,
-            answered: model.answeredComputers, watched: model.watched, catalog: catalog.entries, modelFilter: model.filter,
+            answered: model.answeredComputers, watched: model.watched, catalog: catalog.entries, reviews: model.reviews.open, held: model.reviews.held,
+            modelFilter: model.filter,
             listFilter: filter, tab: selectedTab, query: query, minute: floor(now.timeIntervalSince1970 / 60), zone: zoneID()))
     }
 
@@ -159,8 +163,10 @@ final class FlowsPage: MenuScrollPage {
             // An open watch would have said what changed since its last frame.
             let isCurrent = model.computersInScope.contains { model.watched.contains($0.id) && model.served[$0.id]?.overview != nil }
             let date = isCurrent ? now : Date(timeIntervalSince1970: Double(checked) / 1_000)
-            rows.append(layout.note(PermissionsPresentation.checked(date, now: now)).inset(bottom: 3))
+            rows.append(layout.note(CheckedTime.checked(date, now: now)).inset(bottom: 3))
         }
+        // They stand there under every filter: until the choice is made, none of that computer's automations runs.
+        rows += model.computers.compactMap { model.reviews.open[$0.id] }.map { reviewCard($0, layout: layout) }
         let search = PermissionSearch(query)
         let lookup = browser.lookup(now: now)
         let groups = browser.groups(lookup: lookup)
@@ -212,6 +218,21 @@ final class FlowsPage: MenuScrollPage {
         return rows
     }
 
+    private func reviewCard(_ review: AutomationReview, layout: FlowBrowserLayout) -> MenuBox {
+        let reviews = model.reviews, computer = review.computerID
+        return AutomationReviewLayout(layout: layout).card(review, taps: .init(
+            open: { [weak self] in self?.openReview($0, $1, on: computer) },
+            press: { reviews.press($0, on: computer) }, checkAgain: { reviews.checkAgain(on: computer) }))
+    }
+
+    private func openReview(_ part: AutomationReview.Part, _ row: AutomationReview.Row, on computer: String) {
+        let browser = browser, reviews = model.reviews
+        reviews.openDetail(part, row, on: computer)
+        openFlowPage(AutomationReviewPage(part, title: row.title, browser: browser, clock: clock, review: { reviews.open[computer] }) {
+            browser.locatedFlows(unfiltered: true).filter { $0.computerID == computer && $0.held?.canGoOn == true }
+        } notListed: { reviews.notListed($0, of: $1, on: computer) })
+    }
+
     private func templates(_ layout: FlowBrowserLayout) -> [MenuBox] {
         let search = PermissionSearch(query)
         let index = catalog.index(computers: model.computers)
@@ -223,13 +244,21 @@ final class FlowsPage: MenuScrollPage {
                 [weak self] in self?.openTemplate(item)
             }
         }
+        func names(_ entry: FlowCatalog.Entry?) -> [String] { catalog.names(entry, computers: model.computers, answered: model.answeredComputers) }
         if rows.isEmpty {
             let answered = catalog.entries.values.contains { if case .available = $0 { return true }; return false }
+            if !names(nil).isEmpty { return [placeholderBox(.reading, width: layout.width).inset(top: 108)] }
             if answered { rows.append(layout.note(search.isEmpty ? String(localized: .Flows.flowsNoTemplates) : String(localized: .Flows.flowsNoTemplateMatch(query: query)))) }
         }
-        rows += catalog.unavailableNames(computers: model.computers, answered: model.answeredComputers).map {
-            layout.note(String(localized: .Flows.flowNoteNoTemplates(computer: $0)))
-        }
+        rows += names(.unavailable).map { layout.note(String(localized: .Flows.flowNoteNoTemplates(computer: $0))) }
+        let unread = names(.failed)
+        rows += unread.map { layout.note(String(localized: .Flows.flowsTemplatesUnread(computer: $0))) }
+        if !unread.isEmpty { rows.append(tryAgain(layout.width) { [weak self] in
+            // Another computer may keep the reading open for long.
+            self?.templateRead?.cancel()
+            self?.templateRead = nil
+            self?.refreshCatalog()
+        }) }
         return rows
     }
 
@@ -290,18 +319,21 @@ final class FlowsPage: MenuScrollPage {
         let reasons = placeholder == .failed ? unreadReasons(width: width) : []
         let content: [MenuBox] = switch placeholder {
         case .reading:
-            [.spinner(), .text(String(localized: .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
+            [.spinner(), .text(String(localized: selectedTab == .templates ? .Flows.flowsReadingTemplates : .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
         case .unavailable(let message):
             [.workflowIcon(),
              .text(message, PaperText.font(15), PaperPalette.inkSoft, width: width, alignment: .center)]
         case .failed:
             (reasons.isEmpty
                 ? [MenuBox.text(String(localized: .Flows.flowsUnread), PaperText.font(15), PaperPalette.inkSoft, width: width)] : reasons)
-                + [MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded),
-                                PaperPalette.ink, width: width)
-                    .action(String(localized: .Flows.tryAgain)) { [model] in Task { await model.refresh() } }]
+                + [tryAgain(width) { [model] in Task { await model.refresh() } }]
         }
         return .column(content, gap: 12, centered: reasons.isEmpty, width: width)
+    }
+
+    private func tryAgain(_ width: CGFloat, perform: @escaping () -> Void) -> MenuBox {
+        MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
+            .action(String(localized: .Flows.tryAgain), perform: perform)
     }
 
     private var browser: FlowBrowserData {

@@ -15,14 +15,14 @@ struct RoomsReferenceTests {
         case newRoom, filled, invalid, createFailure, pendingCreate
         case members, noMembers, memberNotice, memberFailure, invite, inviteNoMatch, inviteFailure
         case addConfirmation, removeConfirmation, leaveConfirmation, adjournConfirmation
-        case urgentEveryone, urgentMembers, urgentOn, share, shares
+        case urgentEveryone, urgentMembers, urgentOn
 
         var inline: Bool {
             [.list, .loading, .waiting, .empty, .unavailable, .ended, .unfolded,
-             .urgentEveryone, .urgentMembers, .urgentOn, .share, .shares].contains(self)
+             .urgentEveryone, .urgentMembers, .urgentOn].contains(self)
         }
         var dynamic: Bool {
-            [.newRoom, .members, .invite, .urgentMembers, .share, .empty, .leaveConfirmation].contains(self)
+            [.newRoom, .members, .invite, .urgentMembers, .empty, .leaveConfirmation].contains(self)
         }
         var confirmation: Bool { [.addConfirmation, .removeConfirmation, .leaveConfirmation, .adjournConfirmation].contains(self) }
         var hasMemberRows: Bool { [.members, .memberNotice, .memberFailure].contains(self) }
@@ -290,8 +290,6 @@ struct RoomsReferenceTests {
         let cases: [(State, String, String?, String)] = [
             (.members, "Invite", nil, "room-add-member"),
             (.urgentEveryone, "Urgent", "0", "room-urgent-toggle"),
-            (.share, "Edit", nil, "room-share-edit"),
-            (.share, "Delete", nil, "room-share-delete"),
             (.createFailure, "The connection dropped.", nil, "room-create-failure"),
         ]
         for (state, label, value, id) in cases {
@@ -400,9 +398,6 @@ struct RoomsReferenceTests {
         if state == .list || state == .unfolded {
             return [longRoomTitle]
         }
-        if state == .share && captureName.hasSuffix("-axl") {
-            return ["Check the release notes before sending the next update. The final review is ready."]
-        }
         if state == .newRoom && captureName.hasSuffix("-axl") {
             return ["What brings everyone together?"]
         }
@@ -413,8 +408,6 @@ struct RoomsReferenceTests {
         switch (element.label, element.value) {
         case ("Invite", _): "room-add-member"
         case ("Urgent", "0"), ("Urgent", "1"): "room-urgent-toggle"
-        case ("Edit", _): "room-share-edit"
-        case ("Delete", _): "room-share-delete"
         case ("The connection dropped.", _) where state == .createFailure: "room-create-failure"
         default: nil
         }
@@ -520,10 +513,6 @@ struct RoomsReferenceTests {
             return RoomLifecycleControls.confirmation(kind: state == .leaveConfirmation ? .leave : .adjourn, title: "Fleet")
         case .urgentEveryone, .urgentMembers, .urgentOn:
             let card = RoomUrgencyCard(urgent: state == .urgentOn, addressing: state == .urgentMembers ? .members : .everyone, onChange: { _ in })
-            return RoomCardReferenceHost(card: card, height: card.height)
-        case .share, .shares:
-            let card = RoomShareCard(text: "Check the release notes before sending the next update. The final review is ready.",
-                more: state == .shares ? 2 : 0, onEdit: {}, onDelete: {})
             return RoomCardReferenceHost(card: card, height: card.height)
         }
     }

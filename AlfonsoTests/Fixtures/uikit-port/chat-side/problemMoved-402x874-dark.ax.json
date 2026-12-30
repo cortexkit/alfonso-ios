@@ -5,12 +5,12 @@
     ],
     "frame" : [
       [
-        27.33333396911621,
-        246
+        27.416666666666668,
+        252.99999999999997
       ],
       [
-        157.33334350585938,
-        20.333343505859375
+        157.64333333333335,
+        20.333333333333343
       ]
     ],
     "label" : "Couldn't be sent",
@@ -24,14 +24,14 @@
     "frame" : [
       [
         26,
-        278.33333333333337
+        285.3333333333333
       ],
       [
-        232.33333333333331,
-        38
+        259.3333333333333,
+        58
       ]
     ],
-    "label" : "The connection ended before the message could be confirmed.",
+    "label" : "The connection ended before the message could be confirmed. Sending again makes a new message.",
     "readingOrder" : 1,
     "traits" : 64
   },
@@ -41,17 +41,17 @@
     ],
     "frame" : [
       [
-        26,
-        328.33333333333337
+        26.000000000000007,
+        355.3333333333333
       ],
       [
-        229.33333333333331,
-        15.666666666666629
+        108.66666666666669,
+        34.333333333333314
       ]
     ],
-    "label" : "Sending again makes a new message.",
+    "label" : "Send again",
     "readingOrder" : 2,
-    "traits" : 64
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -59,15 +59,15 @@
     ],
     "frame" : [
       [
-        26,
-        356
+        142.66666666666669,
+        355.3333333333333
       ],
       [
-        108.66666666666666,
+        53.333333333333314,
         34.333333333333314
       ]
     ],
-    "label" : "Send again",
+    "label" : "Edit",
     "readingOrder" : 3,
     "traits" : 1
   },
@@ -77,15 +77,15 @@
     ],
     "frame" : [
       [
-        142.66666666666666,
-        356
+        204,
+        355.3333333333333
       ],
       [
-        53.33333333333334,
+        73.33333333333337,
         34.333333333333314
       ]
     ],
-    "label" : "Edit",
+    "label" : "Delete",
     "readingOrder" : 4,
     "traits" : 1
   },
@@ -95,26 +95,8 @@
     ],
     "frame" : [
       [
-        204,
-        356
-      ],
-      [
-        73.33333333333331,
-        34.333333333333314
-      ]
-    ],
-    "label" : "Delete",
-    "readingOrder" : 5,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         26,
-        402.3333333333333
+        401.66666666666663
       ],
       [
         268,
@@ -122,7 +104,7 @@
       ]
     ],
     "label" : "Details",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 1
   }
 ]

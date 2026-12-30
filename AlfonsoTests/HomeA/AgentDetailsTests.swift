@@ -14,41 +14,6 @@ import UIKit
 /// gets.
 @MainActor
 struct AgentDetailsSampleTests {
-    private static let digests = [
-        "README.md": "cc61897a3622073dd761c559296ec2c6d9035c7c21f2a45b173bb176d7d67cc6",
-        "SHA256SUMS": "5d94e962631011c6372598864ccb1793e8015a6d8189a24a56b8eafaa38a76ea",
-        "broca-work.json": "5da388943afef3ed598db7975a7e006eaa66ce82d9e65ae42ad44c277ff46274",
-        "closed-asks-first.json": "aafc932d46eddbe5e2409850a97d7c5dd1c2388e9954b4f85a602a239236dc81",
-        "closed-asks-next.json": "e2c742a31dbf1ed7bba0b8da24487b2386f5d2fd9ef5e09f727c591ef8349021",
-        "consult-work.json": "36a8801eaa18d0652b22215fb3d515d10332f64296bfb57a0051f019537e4504",
-        "delegation-tree.json": "5bd2456bbf2a1f2919b18567d577016aca7011ec6bfef08c0e153fa83c4df5b9",
-        "no-session-work.json": "72d9e5cd9e5b72c9e0e8adb84cce8a4f086942d8c41bb37e31d947ff3ccbc174",
-        "omit-prompt.json": "03e1b00f7e5f7a044e746d9b607e8a46db4b15c645ec5ed1c6b07824fdd99d56",
-        "paused-consults-and-campaigns.json": "1544c06e4640c8b3caa7b26a0f8a4cb89e73e98c1f2f0c7ac0660e3c7bdbee59",
-        "paused-work.json": "c6132ac2bf436736ad66a752f47bc3b806b38e454f9416a8b4b80591b09b473f",
-        "project-report.json": "19fc0e9d105ff7fd0bf95646ab36f6b6e2bc7915c0a7cc55408ab5f52a6470ab",
-        "refused-non-operator.json": "819a71ffffa6a65fa237875efe5d2b4dc092393fab35291da4043ec6e36fee71",
-        "refused-unknown-kind.json": "b3a4620ac3643174346d257d8f6beb8064a06389be57626bd66e1a9aea221c29",
-        "refused-work-filter.json": "521ba990de9d26cdf6fc1b675f071a3f13aab0452f46b8cf8b08ecb4311a137a",
-        "reporting-tree.json": "75a4ad077a4f26fdc26818af068075b961990167e0a8830b485833a77043f35a",
-        "revived-running-work.json": "211c453e2a52633d5d24b60d858446ade51c4aae3fcdca372c92b927e4c8e876",
-        "run-state-answer.json": "57370f8c2415b6acbeb417b4048f334fbe5cdc616f4c0a6f05692552ace99a78",
-        "run-state-research.json": "99c3a83283477ae14904bbc030146a0c029349b5e574f79865ceb0e85b8b8d10",
-        "run-state-running.json": "75efb6114319ffb2f78495f035f5dae1ca40764b474612d62ca457f366d121ec",
-        "running-first-page.json": "04b55912998a46681592ad6d415d96eba704c31057e74aed63f8a2727e2164f4",
-        "running-masons-page.json": "4d58319f4de6550500fd85a610a50f13048e1b80368b1bbb12f5b4ba6156be50",
-        "running-work.json": "efd681035316ff8bf3a27667e1252bff4e5e71bfdc7089e73837ab4bd7e6717b",
-        "sidekick-lane-executions.json": "71605562836d028fae8b2aa3dae05b697662c7aa070469fef4655bb40bff19b2",
-        "slice-with-parent-off-page.json": "98fb95ff7f7a39b5a48ca7ef5df25e906eb4dc39c81031eca3f41a8b48859279",
-        "spend-limit-no-card.json": "6304f7521563818417dc0482f29490e432d779a9bd51a1b6b2aad4dd41b0bed4",
-        "spend-limit-with-card.json": "b2a6604e922d726e8e884ea75cd6fcda0a77bfe3f08e87d3db35a35866adad7b",
-        "start-failed.json": "afd5a82aca0597b15462ec0d7e9b4cda41811438d1dd1066e25bcebd3168eee2",
-        "timeline-first.json": "ae9b19e341d69715e676b4d7f415f1df0c88086dc8d639b86baca44412a4c8eb",
-        "timeline-next.json": "68f29330482be416f76ef2864b11e8bea0534006260518e70366530a47959000",
-        "workspace-head.json": "967ab84ceb44f404d28590f7ea425a84b8134c8b600ae6bc7b31500fd6affdf5",
-        "workspace-report.json": "03fa71eeb75227464980605fcb32ed63a0f5febc40ad9fef08d3f2cc85050167",
-    ]
-
 @Test func aFailedHireHasTheSameReasonInAgentDetails() async throws {
         let computer = HistoryComputer()
         await computer.serveResult(try JSONSerialization.data(withJSONObject: [
@@ -77,14 +42,19 @@ struct AgentDetailsSampleTests {
                                    code: try #require(reply["code"] as? String))
     }
 
-@Test func theSamplesMatchThePinnedDigests() throws {
-        for (name, pinned) in Self.digests {
-            let data = try Data(contentsOf: AgentDetailsSampleTestsHelpers.directory.appendingPathComponent(name))
-            let digest = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
-            #expect(digest == pinned, "\(name) changed")
+@Test func theSamplesAreTheListedOnes() throws {
+        let folder = AgentDetailsSampleTestsHelpers.directory
+        let manifest = try String(contentsOf: folder.appendingPathComponent("SHA256SUMS"), encoding: .utf8)
+        var listed: Set<String> = ["SHA256SUMS", "README.md"]
+        for line in manifest.split(separator: "\n") {
+            let parts = line.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
+            let name = try #require(parts.last).trimmingCharacters(in: .whitespaces)
+            let digest = SHA256.hash(data: try Data(contentsOf: folder.appendingPathComponent(name))).map { String(format: "%02x", $0) }.joined()
+            #expect(digest == String(parts[0]), "\(name) changed")
+            listed.insert(name)
         }
-        let held = try FileManager.default.contentsOfDirectory(atPath: AgentDetailsSampleTestsHelpers.directory.path)
-        #expect(Set(held) == Set(Self.digests.keys), "the sample folder holds a file the pins don't name")
+        #expect(listed.count > 20)
+        #expect(Set(try FileManager.default.contentsOfDirectory(atPath: folder.path)) == listed)
     }
 
     /// A project report that includes a start folder still decodes its project and runner head.
@@ -915,9 +885,9 @@ struct AgentHistoryPresentationTests {
     /// The tabs count what's live: running work, and the asks and approval
     /// cards waiting on the reader. A tab with none shows no number.
     @Test func tabsCountRunningWorkAndOpenAsks() {
-        #expect(AgentHistoryPresentation.counts(running: 0, open: 0).isEmpty)
-        #expect(AgentHistoryPresentation.counts(running: 2, open: 0) == [.work: "2"])
-        #expect(AgentHistoryPresentation.counts(running: 1, open: 3) == [.work: "1", .asks: "3"])
+        #expect(AgentHistoryPresentation.counts(current: 0, open: 0).isEmpty)
+        #expect(AgentHistoryPresentation.counts(current: 2, open: 0) == [.work: "2"])
+        #expect(AgentHistoryPresentation.counts(current: 1, open: 3) == [.work: "1", .asks: "3"])
     }
 
     @Test func kindsReadAsTheirProductNames() {

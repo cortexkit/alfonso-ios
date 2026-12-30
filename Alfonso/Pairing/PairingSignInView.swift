@@ -19,7 +19,11 @@ final class PairingLoginSection {
     let recovery: EnrollmentFailureNotice.AccountRecovery
     private let deviceName: () -> String
     private let showWait: () -> Void
-    @ObservationIgnored private var signInTask: Task<Void, Never>?
+    /// The last press and the attempt that was there before it.
+    @ObservationIgnored private var started: (task: Task<Void, Never>, before: Int)?
+    /// A press hasn't reached the model yet, so another one in the same moment doesn't count. From then on the model decides, also while
+    /// the task of an attempt that has ended still winds down.
+    private var isStarting: Bool { started?.before == login.signInGeneration }
 
     init(login: LoginModel, recovery: EnrollmentFailureNotice.AccountRecovery, deviceName: @escaping () -> String,
          showWait: @escaping () -> Void = {}) {
@@ -61,8 +65,8 @@ final class PairingLoginSection {
     }
 
     private func cancelTask() {
-        signInTask?.cancel()
-        signInTask = nil
+        started?.task.cancel()
+        started = nil
     }
 
     /// The button supplies its presenter, not a window found in another scene.
@@ -71,7 +75,7 @@ final class PairingLoginSection {
     func startProvider(_ method: LoginMethod, from presenter: UIViewController, secondAccount: Bool = false,
                        makePrompt: ((LoginMethod) -> LoginProviderPrompt)? = nil,
                        isOwner: @escaping @MainActor () -> Bool) {
-        guard signInTask == nil, login.canChooseMethod, login.availability.methods.contains(method), isOwner(),
+        guard !isStarting, login.canChooseMethod, login.availability.methods.contains(method), isOwner(),
               let window = presenter.viewIfLoaded?.window ?? presenter.navigationController?.viewIfLoaded?.window,
               let scene = window.windowScene,
               scene.activationState == .foregroundActive else { return }
@@ -97,7 +101,7 @@ final class PairingLoginSection {
     }
 
     func verifyCode(deviceName: String) {
-        guard signInTask == nil else { return }
+        guard !isStarting else { return }
         login.deviceName = deviceName
         startSignIn { await $0.verifyCode() }
     }
@@ -123,12 +127,13 @@ final class PairingLoginSection {
     }
 
     private func startSignIn(_ action: @escaping (LoginModel) async -> Void) {
-        guard signInTask == nil else { return }
-        signInTask = Task { [weak self, login] in
+        guard !isStarting else { return }
+        let before = login.signInGeneration
+        started = (Task { [weak self, login] in
             guard !Task.isCancelled else { return }
             await action(login)
-            if !Task.isCancelled { self?.signInTask = nil }
-        }
+            if !Task.isCancelled, self?.started?.before == before { self?.started = nil }
+        }, before)
     }
 
     func rows(_ menu: PairingPaperMenu) -> [MenuBox] {

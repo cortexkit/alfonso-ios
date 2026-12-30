@@ -29,12 +29,13 @@ struct OperatorPresenceSubscription: Sendable {
 
     /// What the phone opens its watch with. The features must come from the
     /// hello of the session the watch opens on: a computer that doesn't know
-    /// `marks` or `words` takes the whole request for a plain watch, and
+    /// `marks`, `words` or `results` takes the whole request for a plain watch, and
     /// any-device prompts would be lost.
     static func openingParameters(peerAdvertisedFeatures: Set<String>) -> [String: Bool] {
         var asked = parameters
         if peerAdvertisedFeatures.contains(marksFeature) { asked["marks"] = true }
         if peerAdvertisedFeatures.contains(wordsFeature) { asked["words"] = true }
+        if peerAdvertisedFeatures.contains(PresenceResults.feature) { asked["results"] = true }
         return asked
     }
 

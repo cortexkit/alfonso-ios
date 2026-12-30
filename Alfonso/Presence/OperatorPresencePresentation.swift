@@ -11,6 +11,7 @@ final class OperatorPresencePresentation {
     private var transitioning = false
     private var retry: Task<Void, Never>?
     private var sheet: OperatorPresenceSheet?
+    private weak var notCounted: PresenceNotCountedSheet?
     private let toasts = ToastCenter()
     private var toastHost: ToastHostView?
     private var queuedToast: String?
@@ -76,6 +77,7 @@ final class OperatorPresencePresentation {
         guard running else { return }
         let visibleComputers = withObservationTracking {
             if service.current != nil { _ = machineIDs() }
+            _ = service.notCounted
             return computers()
         } onChange: { [weak self] in
             Task { @MainActor in
@@ -123,7 +125,7 @@ final class OperatorPresencePresentation {
             }
             return
         }
-        guard phase == .foregroundActive, let current, let root else {
+        guard phase == .foregroundActive, let root, current != nil || (notCounted == nil && !service.notCounted.isEmpty) else {
             retry?.cancel()
             retry = nil
             return
@@ -134,6 +136,7 @@ final class OperatorPresencePresentation {
         }
         retry?.cancel()
         retry = nil
+        guard let current else { return showNotCounted(over: presenter) }
         current.wasPresented = true
         let sheet = OperatorPresenceSheet(prompt: current, category: presenter.traitCollection.preferredContentSizeCategory,
                                           window: presenter.view.window) { [weak self, weak current] in
@@ -146,6 +149,17 @@ final class OperatorPresencePresentation {
             self?.transitioning = false
             self?.refresh()
         }
+    }
+
+    /// An open question goes first: it has little time, and this waits for the person.
+    private func showNotCounted(over presenter: UIViewController) {
+        guard let notice = service.notCounted.first else { return }
+        let sheet = PresenceNotCountedSheet(notice) { [weak self] in
+            self?.service.closeNotCounted()
+            self?.refresh()
+        }
+        notCounted = sheet
+        presenter.present(sheet, animated: true)
     }
 
     private func retryPresentation() {

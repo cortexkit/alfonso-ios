@@ -266,7 +266,7 @@ struct PadHomeShellTests {
              {"requestID":"three","askerSessionID":"c","question":"Three?","blocking":false,"askedAt":1700000000000}]
             """.utf8))
         let assembly = HomeFleetAssembler.assemble(
-            rows: rows, pendingAsks: asks, activeID: "a", filter: FleetFilter(), face: { _ in nil })
+            rows: rows, pendingAsks: asks, order: nil, filter: FleetFilter(), face: { _ in nil })
         let pages = Pages()
         let pad = PadShellViewController(pageProvider: pages, attention: AttentionModel(), openAsk: { _ in })
         pad.setFleet(assembly.dockItems, focusedID: "a", mainAgentID: "b")

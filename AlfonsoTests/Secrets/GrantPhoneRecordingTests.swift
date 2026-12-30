@@ -55,12 +55,6 @@ struct GrantPhoneRecordingTests {
         if case let .key(rules, _) = keys.rows.last?.subject.destination { places = rules.map { $0.host + $0.pathPrefix } }
         #expect(places == ["api.openai.com/v1"])
 
-        // In the bell's list: two requests with the same question differ.
-        #expect(bots.attentionLine == "Keep what your bots can do today? 4 permissions.")
-        #expect(keys.attentionLine.hasSuffix(" 6 permissions."))
-        let row = try #require(repository.rows.first)
-        #expect(repository.attentionLine
-            == "Allow this access? Cedar · \(row.subject.shownName) · example-org/new-repo")
     }
 
     @Test func aRecordedSwitchKeepsItsStatementFromListToReceipt() throws {

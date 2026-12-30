@@ -62,20 +62,33 @@ struct Trouble: Equatable, Sendable {
     }
 }
 
-extension Trouble.Causes: Decodable {
+extension Trouble.Causes: Codable {
     /// Reads the value of a member `causes`. It takes any JSON, because only the shared words decide what is readable.
     init(from decoder: any Decoder) throws {
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
-        object = try encoder.encode(["causes": KeptJSON(from: decoder)])
+        object = try KeptJSON.object(["causes": KeptJSON(from: decoder)]).data()
         message = nil
+    }
+
+    /// Writes the value of a member `causes`, as it was read. ``message`` isn't kept.
+    func encode(to encoder: any Encoder) throws {
+        guard case let .object(members) = try JSONDecoder().decode(KeptJSON.self, from: object), let causes = members["causes"] else {
+            throw EncodingError.invalidValue(object, .init(codingPath: encoder.codingPath, debugDescription: "No causes"))
+        }
+        try causes.encode(to: encoder)
     }
 }
 
 /// JSON that is written out as it was read. Whole numbers stay whole: amounts of money come as billionths, and a floating-point number
 /// would round them.
-private indirect enum KeptJSON: Codable {
+indirect enum KeptJSON: Codable {
     case null, bool(Bool), unsigned(UInt64), signed(Int64), number(Double), string(String), list([KeptJSON]), object([String: KeptJSON])
+
+    /// The same value always gives the same bytes.
+    func data() throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]
+        return try encoder.encode(self)
+    }
 
     init(from decoder: any Decoder) throws {
         let value = try decoder.singleValueContainer()

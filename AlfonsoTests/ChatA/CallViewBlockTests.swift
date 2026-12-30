@@ -113,8 +113,8 @@ struct CallViewBlockTests {
         whole.argumentsTruncated = false
         whole.output = "ok"
         let client = ToolDisplayFake()
-        let chat = AlfonChatViewController(agentLabel: "Birch", session: "ses", sender: LiveAlfonChatSender(client: client, session: "ses"),
-            client: client, harness: "broca", levelWiring: .fixture(), copies: .scratch, isForeground: { false })
+        let chat = AlfonChatViewController(agentLabel: "Birch", session: "ses",
+            client: client, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), copies: .scratch, isForeground: { false })
         chat.toolPageWholeCall = { _ in whole }
         var asked: CallViewInput?
         chat.callViewShown = { asked = $0; return Self.submitted }

@@ -12,12 +12,12 @@ struct TypingDuringSendTests {
         let fixture = InstantSendTests()
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let sender = InstantSendTestsHelpers.Sender()
+        let rig = SendingRig()
         let screen = try await fixture.screen(session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
+            store: SentMessageStore(directory: directory), rig: rig)
         defer { fixture.finish(screen) }
         fixture.sendButton(in: screen.controller)?.sendActions(for: .touchUpInside)
-        let entered = await fixture.eventually { await sender.calls == 1 }
+        let entered = await fixture.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 }
         // Release even after a failed observation, so the held transport cannot leak.
         if entered {
             #expect(screen.field.isEditable)
@@ -28,7 +28,7 @@ struct TypingDuringSendTests {
             })
             #expect(screen.field.text == "The next draft")
         }
-        await sender.finish()
+        rig.studio.letGo()
         try #require(entered, "the first request never entered the held sender")
     }
 }

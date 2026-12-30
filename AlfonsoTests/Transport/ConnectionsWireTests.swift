@@ -15,9 +15,9 @@ struct ConnectionsWireTests {
 
     @Test func fixtureInventoriesMatchTheProducerManifests() throws {
         let pins = [
-            ("connections-app-v1", "e8b67efe03450ed847a6516e9a7cc77e53c0a387fbfd6d976dff00ef8a7e0327", [:]),
-            ("person-action-rules-v1", "b5718cdbf92b40d4f49d97d45c823badbbd7951ed965d3a35f3154694d10d1b6",
-             ["README.md": "759747aa82673c3a6b330a24fde1170759551860c093e967c31557f1a888b705"]),
+            ("connections-app-v1", "64f61a5afcca670b5a1ebd8ea27b11287a14f966a2eb4507f5f5de4b7fddc2ab", [:]),
+            ("person-action-rules-v1", "39eb209873fcffa0adf2baa64024e4efc7d3a3d7e0517ccf2e0bd067eaeabeb7",
+             ["README.md": "fbb8086d098374fd790cc0e9d969d1ee38919b190db61b023faae14a6cee3537"]),
             ("connections-local-mcp-v1", "3d3da61eecfd563357aa4c3274927cc1c977964c44aded9c4d8490db3dd9f447", [:]),
         ]
         for (name, manifestDigest, extras) in pins {
@@ -213,34 +213,38 @@ struct ConnectionsWireTests {
         }
         let permissions = try #require(try body("permissions_list")["result"] as? [String: Any])
         let rows = try #require(permissions["grants"] as? [[String: Any]])
-        let inventory = try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list(rows),
-                                                            method: FedOperation.permissionsListAll.rawValue)
+        let inventory = ConnectionsFixture.permissionList(rows)
         let client = ConnectionsFixtureClient()
         await client.respond(.connectionsOverview, .body(ConnectionsFixture.overview([
             ConnectionsFixture.row(id: "shared", name: "Test Mail", account: "work"),
         ])))
         await client.respond(.policiesList, .body(ConnectionsFixture.data(try body("policies_list"))))
         await client.respond(.permissionsListAll, .body(inventory))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let driver = ConnectionsFixture.permissionDriver(client)
+        let model = ConnectionsModel()
+        model.permissions = driver
         defer { model.close() }
         model.updateComputers([client.source], accountID: "signed-in")
         model.open()
         model.show(.init(computerID: client.id, connectionID: "shared"))
         try await readTestProgress {
-            model.policies.value != nil && model.inventory.value != nil && model.operations.contains(.permissionsRevoke)
+            model.policies.value != nil && !driver.serviceRules(on: client.id).isEmpty && model.operations.contains(.permissionsRevoke)
         }
         let added = try #require(try body("rules_add_wildcard")["rule_id"] as? String)
         let rule = try #require(model.policies.value?.uniqueRule(for: added))
-        #expect(rule.action == "*" && rule.subject == .wholeAction && rule.title == "All actions")
+        #expect(rule.action == "*" && rule.subject == .wholeAction && rule.title == "All tools")
         #expect(rule.subjectTitle == "Every action")
         #expect(rule.subtitle(holder: model.holderName(rule.holder)) == "Any Fonso")
         let page = try #require(model.presentation)
-        guard case .available(let review) = model.removal(of: rule, in: page) else {
+        guard model.askToRemove(rule, in: page) === driver else {
             Issue.record("The recorded all-actions rule did not match Permissions")
             return
         }
-        #expect(review.grant.id == added && review.grant.subjectLabel == "Test Mail (work): All actions")
-        #expect(review.title == "Revoke Test Mail (work): All actions?")
+        try await readTestProgress { if case .question? = driver.asking() { return true }; return false }
+        guard case let .question(question) = driver.asking() else { return }
+        let says = PermissionSays(now: .now)
+        #expect(says(question.title).text == "Revoke this permission?")
+        #expect(question.paragraphs.flatMap { says($0) }.contains { $0.text.contains("Test Mail (work): All tools") })
         #expect(await client.writes.isEmpty)
     }
 
@@ -265,8 +269,7 @@ struct ConnectionsWireTests {
         func grants(_ stage: String) throws -> Data {
             let reply = try #require(try body("permissions_list_" + stage)["result"] as? [String: Any])
             let rows = try #require(reply["grants"] as? [[String: Any]])
-            return try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list(rows, version: stage),
-                                                       method: FedOperation.permissionsListAll.rawValue)
+            return ConnectionsFixture.permissionList(rows, version: stage)
         }
         let agent = try added("rules_add_agent")
         let everyone = try added("rules_add_any_local")
@@ -279,45 +282,41 @@ struct ConnectionsWireTests {
         await client.respond(.permissionsListAll, .body(try grants("before")))
         let outcome = try #require(try body("permissions_revoke")["result"] as? [String: Any])
         await client.respond(.permissionsRevoke, .body(ConnectionsFixture.data(outcome)))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let driver = ConnectionsFixture.permissionDriver(client)
+        let model = ConnectionsModel()
+        model.permissions = driver
         defer { model.close() }
         model.updateComputers([client.source], accountID: "signed-in")
         model.open()
         model.show(.init(computerID: client.id, connectionID: "shared"))
         try await readTestProgress {
-            model.policies.value != nil && model.inventory.value != nil && model.operations.contains(.permissionsRevoke)
+            model.policies.value != nil && driver.serviceRules(on: client.id).count == 2 && model.operations.contains(.permissionsRevoke)
         }
         let page = try #require(model.presentation)
         let before = try #require(model.policies.value)
-        let inventory = try #require(model.inventory.value)
-        #expect(before.rules.count == 2 && inventory.count == 2 && agent != everyone)
+        #expect(before.rules.count == 2 && Set(driver.serviceRules(on: client.id).map(\.id)) == [agent, everyone] && agent != everyone)
         let rule = try #require(before.uniqueRule(for: agent))
         let other = try #require(before.uniqueRule(for: everyone))
         #expect(rule.holder == .agent("agent-a") && other.holder == .anyLocal)
-        #expect(other.joinedGrant(in: inventory)?.holderKind == "any")
-        guard case .available(let review) = model.removal(of: rule, in: page) else {
+        guard model.askToRemove(rule, in: page) === driver else {
             Issue.record("The recorded agent rule must be removable")
             return
         }
-        #expect(review.grant.id == agent && review.grant.effect == "deny")
-        // The last check before removal must still see both rules. Only the
-        // two fresh reads after the reply see the remaining refusal alone.
-        await client.enqueue(.policiesList, .body(ConnectionsFixture.data(try body("policies_list_before"))))
-        await client.enqueue(.permissionsListAll, .body(try grants("before")))
+        try await readTestProgress { if case .question? = driver.asking() { return true }; return false }
+        guard case let .question(question) = driver.asking() else { return }
+        let choice = try #require(question.choices.first)
         await client.respond(.policiesList, .body(ConnectionsFixture.data(try body("policies_list_after"))))
         await client.respond(.permissionsListAll, .body(try grants("after")))
-        try #require(model.confirmRemoval(review))
-        try await readTestProgress { model.feedback == .saved && model.inventory.value != nil }
+        driver.tell(.confirm(id: question.id, choice: choice.id))
+        try await readTestProgress { driver.asking() == nil }
+        model.reloadPolicies(for: page.key)
+        try await readTestProgress { model.policies.value?.rules == [other] }
         let writes = await client.writes
         #expect(writes.count == 1)
         let write = try #require(writes.first)
         #expect(write.method == FedOperation.permissionsRevoke.rawValue)
         #expect(write.params as? [String: String] == ["module": "plexus", "id": agent])
-        let remaining = try #require(model.inventory.value)
-        #expect(remaining.map(\.id) == [everyone])
-        #expect(model.policies.value?.rules == [other])
-        #expect(other.joinedGrant(in: remaining)?.id == everyone)
-        #expect(!model.removals.isPending(computerID: client.id, ruleID: agent))
+        #expect(driver.serviceRules(on: client.id).filter { if case .offered = $0.removable { true } else { false } }.map(\.id) == [everyone])
     }
 
     @Test func recordedRefusalsUseTheirCodeFieldAndActualModuleRoute() throws {

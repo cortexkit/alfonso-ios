@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import Testing
 import UIKit
 @testable import Alfonso
@@ -34,8 +35,15 @@ struct SpendingRunCardTests {
         let page = try ElicitationReplyParser.page(from: Self.result("phone-list-reply"))
         #expect(page.unreadable.isEmpty && page.records.map(\.title) == [
             "Allow $5.80 extra for this step?", "Allow up to $1.00 extra for this run?", "Allow up to $5.00 extra for this run?"])
-        let history = try AnswerHistoryReader.page(from: JSONSerialization.data(withJSONObject: Self.result("phone-history-reply")))
-        #expect(history.entries.map { $0.choice?.answer } == ["Not allowed", "Allowed for this run", "Allowed once"])
+        let rules = try HistoryRules(start: .init(languages: ["en"], device: .iPhone, check: .screenLock))
+        _ = try rules.handle(.computers(computers: [.init(key: "studio", name: "Studio", keepsHistory: true)], now: 0))
+        let turn = try rules.handle(.open(about: nil, now: 0))
+        let question = try #require(turn.asks.first)
+        let body = try JSONSerialization.data(withJSONObject: Self.result("phone-history-reply"))
+        _ = try rules.handle(.heard(id: question.id, end: .answer(body: body), now: 1))
+        let history = try #require(try rules.page(now: 1))
+        let says = PermissionSays(now: .now)
+        #expect(history.rows.map { says.history($0.answer).map(\.text).joined(separator: "\n") } == ["Not allowed", "Allowed for this run", "Allowed once"])
     }
 
     @Test(arguments: [("remaining", "allow_run"), ("over", "allow_run"), ("once", "allow_once")])

@@ -2,21 +2,19 @@ import Foundation
 import SignedKit
 
 extension AccountLosses {
-    /// Reads what the phone would lose now. `roomPosts` are the posts of the
-    /// app's one room outbox, which lives with the app's environment.
+    /// Reads what the phone would lose now.
     ///
     /// Something that may have arrived already stands under what is on its way,
     /// and never under what is lost.
     @MainActor
-    static func read(from stores: AppStores, roomPosts: [RoomPostOutbox.Entry]) async -> AccountLosses {
-        var reader = AccountLossReader(stores: stores)
-        reader.readPosts(roomPosts)
-        reader.readMessages()
+    static func read(from stores: AppStores, computer: String? = nil) async -> AccountLosses {
+        var reader = AccountLossReader(stores: stores, computer: computer)
+        reader.readOutbox()
         reader.readShares()
         await reader.readDrafts()
         reader.readNotes()
         reader.readAnswers()
-        reader.readVoiceMessages()
+        if computer == nil { reader.readVoiceMessages() }
         reader.readApprovals()
         reader.readRoomActionsMovesAndResets()
         reader.readCallsUnderWay()
@@ -29,6 +27,7 @@ extension AccountLosses {
 @MainActor
 private struct AccountLossReader {
     let stores: AppStores
+    let computer: String?
     private var posts: [AccountLosses.Lost] = []
     private var messages: [AccountLosses.Lost] = []
     private var drafts: [AccountLosses.Lost] = []
@@ -38,9 +37,8 @@ private struct AccountLossReader {
     private var onTheWay: [ThingOnTheWay] = []
     /// Shares that another store holds already.
     private var takenShares: Set<String> = []
-    /// Lost replies that a store has counted, by the transport's name for them.
 
-    init(stores: AppStores) { self.stores = stores }
+    init(stores: AppStores, computer: String?) { (self.stores, self.computer) = (stores, computer) }
 
     var losses: AccountLosses {
         AccountLosses(lost: posts + messages + drafts + notes + answers + voice, onTheWay: onTheWay)
@@ -51,24 +49,25 @@ private struct AccountLossReader {
         return (directory.entry(agentID: agent) ?? directory.entry(session: session))?.name
     }
 
-    mutating func readPosts(_ entries: [RoomPostOutbox.Entry]) {
-        for entry in entries {
-            if entry.phase == .sending || entry.mayHaveArrived == true { onTheWay.append(.post) }
-            else { posts.append(.post(text: entry.request.text)) }
-        }
-        for share in stores.unknownRoomShares.all {
-            takenShares.insert(share.shareId)
-            onTheWay.append(.post)
+    mutating func readOutbox() {
+        for message in stores.outbox.messages() {
+            takenShares.formUnion([message.id, message.firstID])
+            if let computer, stores.outbox.draft(of: message.to)?.computer != computer { continue }
+            // A computer has it.
+            if case .taken = message.state { continue }
+            switch message.to {
+            case .room:
+                if message.hasLeftUnanswered { onTheWay.append(.post) } else { posts.append(.post(text: message.text)) }
+            case let .fonso(fonso, _): readMessage(message, to: name(agent: fonso))
+            case let .chat(chat, _): readMessage(message, to: name(agent: nil, session: chat.session))
+            case .other: break
+            }
         }
     }
 
-    mutating func readMessages() {
-        for message in stores.messageOutbox.unsent {
-            takenShares.insert(message.recordID)
-            let name = name(agent: message.agentID, session: message.session)
-            if message.mayHaveArrived { onTheWay.append(.message(to: name)) }
-            else { messages.append(.message(to: name, text: message.text, files: message.files)) }
-        }
+    private mutating func readMessage(_ message: SendingRules.Message, to name: String?) {
+        if message.hasLeftUnanswered { onTheWay.append(.message(to: name)) }
+        else { messages.append(.message(to: name, text: message.text, files: message.files.count)) }
     }
 
     /// What the share sheet left for the app and the app hasn't taken yet.
@@ -81,17 +80,20 @@ private struct AccountLossReader {
     private mutating func take(_ item: ShareInboxItem, mayHaveArrived: Bool) {
         guard takenShares.insert(item.id).inserted else { return }
         switch item.target {
-        case let .agent(agentID, session, _, _):
+        case let .agent(agentID, session, _, target):
+            if let computer, target != computer { return }
             let name = name(agent: agentID, session: session)
             if mayHaveArrived { onTheWay.append(.message(to: name)) }
             else { messages.append(.message(to: name, text: item.text, files: item.attachmentCount)) }
-        case .room:
+        case let .room(_, target):
+            if let computer, target != computer { return }
             if mayHaveArrived { onTheWay.append(.post) } else { posts.append(.post(text: item.text)) }
         }
     }
 
     mutating func readDrafts() async {
         for draft in await stores.unsentDrafts.all() {
+            if let computer, draft.key.computer != computer { continue }
             switch draft.key.place {
             case .room: drafts.append(.roomDraft(text: draft.text, files: draft.files))
             case .chat:
@@ -103,6 +105,7 @@ private struct AccountLossReader {
     mutating func readNotes() {
         guard let store = stores.reviews.drafts else { return }
         for entry in store.all {
+            if let computer, entry.key.computer != computer { continue }
             guard let unsent = ReviewUnsentNotes(entry), unsent.count > 0 else { continue }
             let agent: String? = switch (entry.pending?.target, entry.key.subject) {
             case (.create(let agent, _)?, _): agent
@@ -122,6 +125,7 @@ private struct AccountLossReader {
     mutating func readAnswers() {
         let answered = Set(stores.callsUnderWay.all.filter { $0.operation == .askPersistAnswer }.compactMap(\.ask))
         for (key, draft) in stores.askDrafts.all {
+            if let computer, key.computerID != computer { continue }
             let questionLeft = draft.clarification != nil && draft.clarificationSentAtMs != nil
             if questionLeft, !isUnderWay(.askRequestClarification, ask: key.requestID) { onTheWay.append(.question) }
             let keepsAnswer = draft.answer != nil && !answered.contains(key.requestID)

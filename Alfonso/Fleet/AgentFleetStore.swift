@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import SubcFed
 
 struct AgentFleetIdentityRow: Decodable, Sendable {
@@ -130,17 +131,16 @@ struct AgentFleetInvalidResponse: Error, Equatable, LocalizedError {
 struct AgentFleetSnapshot: Sendable {
     enum Source: String, Hashable, Sendable {
         case identity, residence
-        /// Where the agents run (`agent.where_many`). Usually only asked with
-        /// several computers paired, unless a chat operation reveals a move.
+        /// Where the agents run (`agent.where_many`).
         case location
     }
     let rows: [AgentFleetRow]
     let staleSources: Set<Source>
-    /// The computer holding each agent, as an index into the store's clients;
-    /// see `MergedAgentFleet.holders`.
+    /// The computer holding each agent, as an index into the store's clients. An
+    /// agent missing here is one whose location is unknown, or one no computer runs.
     var holders: [String: Int] = [:]
     /// The computer that supplied each agent's identity, as an index into the
-    /// store's clients; see `MergedAgentFleet.identitySources`.
+    /// store's clients. It also has the data that the agent's creature is drawn from.
     var identitySources: [String: Int] = [:]
     /// Computers whose directory and prefrontal reads failed, or whose dial has been
     /// pending longer than the connection allowance. Indexes name the clients;
@@ -150,6 +150,8 @@ struct AgentFleetSnapshot: Sendable {
     var computerStates: [Int: ComputerReadState] = [:]
 }
 
+/// What one computer has last said about its agents: their names from its directory, and what they do from its prefrontal.
+///
 /// The per-half tokens and source arrays live in memory only. Both servers build
 /// their token from a per-process nonce, so after a server restart an old token
 /// never validates even when the rows are unchanged. The disk cache therefore
@@ -159,14 +161,17 @@ struct AgentFleetJoinCache: Sendable {
     private var restoredIdentityRows: [AgentFleetIdentityRow]?
     private var restoredCoreRows: [AgentFleetCoreRow]?
     /// The identity-log position the held identity rows reflect.
-    private var identityLogPosition: Int64 = 0
+    private(set) var identityLogPosition: Int64 = 0
     private var coreRows: [AgentFleetCoreRow]?
     private var identityToken: String?
     private var coreToken: String?
-    private(set) var snapshot: AgentFleetSnapshot?
     private var statusWatch = FleetStatusWatch()
     var unreadNoticeCount: Int? { statusWatch.unreadNoticeCount }
     private(set) var watchRevision = 0
+
+    /// Restored rows stand in until a read succeeds, and a failed read keeps the last ones.
+    var identity: [AgentFleetIdentityRow]? { identityRows ?? restoredIdentityRows }
+    var core: [AgentFleetCoreRow]? { coreRows ?? restoredCoreRows }
 
     var statusWatchRequest: [String: any Sendable] { statusWatch.request }
     mutating func reconnectStatusWatch() { statusWatch.reconnect() }
@@ -175,7 +180,6 @@ struct AgentFleetJoinCache: Sendable {
         guard let rows = try statusWatch.apply(body) else { return false }
         coreRows = rows
         watchRevision += 1
-        rebuildJoin()
         return true
     }
 
@@ -188,14 +192,6 @@ struct AgentFleetJoinCache: Sendable {
         }
         statusWatch = current.statusWatch
         watchRevision = current.watchRevision
-        rebuildJoin()
-    }
-
-    private mutating func rebuildJoin() {
-        guard identityRows != nil, coreRows != nil else { return }
-        let fleet = AgentFleetMerge.merge([computerRead])
-        snapshot = AgentFleetSnapshot(rows: fleet.rows, staleSources: [],
-                                      holders: fleet.holders, identitySources: fleet.identitySources)
     }
 
     func heldCoreReply() -> Result<Data, Error> {
@@ -206,8 +202,7 @@ struct AgentFleetJoinCache: Sendable {
     }
 
     mutating func restore(rows: [AgentFleetRow], residenceRows: [AgentFleetRow]? = nil) {
-        guard snapshot == nil else { return }
-        snapshot = AgentFleetSnapshot(rows: rows, staleSources: [.identity, .residence])
+        guard identity == nil, core == nil else { return }
         restoredIdentityRows = rows.map {
             AgentFleetIdentityRow(
                 agentId: $0.agentId, displayName: $0.displayName ?? $0.agentId,
@@ -228,48 +223,6 @@ struct AgentFleetJoinCache: Sendable {
             ? (identityRows == nil ? nil : identityToken)
             : (coreRows == nil ? nil : coreToken)
         return token.map { ["token": $0] } ?? [:]
-    }
-
-    /// What this computer last served, as input to merging several computers.
-    /// A part is nil until a read or disk restore supplies it. Restored rows
-    /// seed the merge but cannot validate a wire token; failed reads retain rows.
-    var computerRead: ComputerFleetRead {
-        ComputerFleetRead(
-            identity: (identityRows ?? restoredIdentityRows).map { AgentFleetIdentityRead(rows: $0, logPosition: identityLogPosition) },
-            residence: coreRows ?? restoredCoreRows)
-    }
-
-    mutating func update(
-        identity: Result<Data, Error>, residence: Result<Data, Error>
-    ) throws -> AgentFleetSnapshot {
-        let failures = apply(identity: identity, residence: residence)
-        if !failures.isEmpty {
-            if let previous = snapshot {
-                snapshot = AgentFleetSnapshot(
-                    rows: previous.rows, staleSources: Set(failures.map { $0.0 }),
-                    holders: previous.holders, identitySources: previous.identitySources)
-            }
-            // Invalid replies throw even when cached rows are available. Ordinary
-            // read failures return the last complete joined rows and mark which
-            // source failed; they never publish only the successful source.
-            if let invalid = failures.first(where: { $0.1 is AgentFleetInvalidResponse }) {
-                throw invalid.1
-            }
-            if let snapshot { return snapshot }
-            throw failures[0].1
-        }
-        guard identityRows != nil, coreRows != nil else {
-            throw AgentFleetInvalidResponse(message: "fleet has no full payload")
-        }
-        // Merge the two reads as one computer's, so the phone joins identity
-        // and residence by the same rules whether it is paired with one
-        // computer or several.
-        let merged = AgentFleetMerge.merge([computerRead])
-        let joined = AgentFleetSnapshot(
-            rows: merged.rows, staleSources: [],
-            holders: merged.holders, identitySources: merged.identitySources)
-        snapshot = joined
-        return joined
     }
 
     /// Applies one computer's two replies, and returns each source whose read
@@ -336,11 +289,9 @@ struct AgentFleetJoinCache: Sendable {
 /// Each computer's replies publish independently. Routine fetches reuse its
 /// pending reads; deliberate refreshes supersede them without cancelling them.
 ///
-/// Each computer's agent directory (`agent.fleet_identity`) and prefrontal
-/// (`fleet.status`, its record of where each agent runs) are read, and with several computers each is also
-/// asked where the agents run (`agent.where_many`); `AgentFleetMerge` combines
-/// the answers. One computer holds every agent it lists, so it is never asked
-/// where they run. With several computers, a computer whose read fails or is
+/// Each computer's agent directory (`agent.fleet_identity`, `agent.where_many`) and prefrontal
+/// (`fleet.status`, its record of what each agent does) are read, and `JoinedLists` makes one list of
+/// the answers. A computer whose read fails or is
 /// invalid keeps what it last served, marked stale, so one computer can't hide
 /// the others' agents.
 @MainActor final class AgentFleetStore {
@@ -351,26 +302,31 @@ struct AgentFleetJoinCache: Sendable {
     /// Each computer's last answer to where the agents run; nil until one
     /// succeeds.
     private var locations: [[AgentLocation]?]
-    /// The last list merged from several computers.
+    let joined: JoinedLists
+    /// The last list, with this store's rows.
     private var merged: AgentFleetSnapshot?
-    /// Only claim-backed published holders can survive a stale directory
-    /// claim; a restored snapshot or prefrontal-only fallback is not confirmation.
-    private var confirmedHolders: [String: AgentFleetConfirmedHolder] = [:]
 
-    func confirmedHolder(of agentID: String) -> Int? { confirmedHolders[agentID]?.computer }
-
-    /// The member id of the computer that holds the agent, by a fresh answer of the directories. With one computer the
-    /// directory is asked only after `refreshLocation(for:)`.
+    /// The member id of the computer that holds the agent, by a fresh answer of the directories.
     func confirmedMember(of agentID: String) -> String? {
         let machineIDs = self.machineIDs()
-        return AgentFleetMerge.confirmedMember(of: agentID, in: clients.indices.map { (machineIDs[computerKeys[$0]], locations[$0]) })
+        return AgentLocation.confirmedMember(
+            of: agentID, in: clients.indices.map { (machineIDs[computerKeys[$0]], locations[$0]) })
     }
 
-    func confirmedResidenceEpoch(for agentID: String, on computer: Int) -> Int64? {
-        guard let holder = confirmedHolders[agentID], holder.computer == computer else { return nil }
-        return holder.epoch
+    /// Why no paired computer has the agent. Nil when one has it, or when that isn't certain, because messages for it stop at once.
+    func absence(of agentID: String) -> AgentAbsence? {
+        switch joined.fonso(agentID)?.at {
+        case .archived: .archived
+        case .elsewhere(_, notPaired: true): .onUnpairedComputer
+        default: nil
+        }
     }
-    private var restored: AgentFleetSnapshot?
+
+    /// How often the agent had moved when it came to this computer, by a directory's sure word. Nil when it isn't there.
+    func confirmedResidenceEpoch(for agentID: String, on computer: Int) -> Int64? {
+        guard let fonso = joined.fonso(agentID), case let .on(holder) = fonso.at, joined.index(of: holder) == computer else { return nil }
+        return fonso.epoch
+    }
     private let reads: ComputerReadBatch<FleetReply>
     private var sourceFailures: [Int: Set<AgentFleetSnapshot.Source>] = [:]
     private var answered = Set<Int>()
@@ -378,7 +334,6 @@ struct AgentFleetJoinCache: Sendable {
     /// they sent this session doesn't offer the list.
     private var listNotOffered = Set<Int>()
     private var locationRequestedIDs: [Int: Set<String>] = [:]
-    private var singleComputerLocationIDs = Set<String>()
     private let disk: AgentFleetDiskCache?
     private let computerKeys: [String]
     /// The machine ID each paired computer gave when the phone connected to
@@ -417,7 +372,7 @@ struct AgentFleetJoinCache: Sendable {
     /// start on one computer. It defaults to the regular poll's interval
     /// (`NoticeReadPacer`).
     nonisolated init(
-        clients: [any ManagementClient], disk: AgentFleetDiskCache? = nil,
+        clients: [any ManagementClient], disk: AgentFleetDiskCache? = nil, joined: JoinedLists? = nil,
         now: @escaping @Sendable () -> Date = { Date() },
         readSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         readSilenceSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
@@ -429,6 +384,7 @@ struct AgentFleetJoinCache: Sendable {
         locationNoticeReads = NoticeReadPacer(gap: noticeReadGap)
         precondition(!clients.isEmpty, "the agent list needs a computer to read")
         self.clients = clients
+        self.joined = joined ?? JoinedLists(clients: clients)
         caches = Array(repeating: AgentFleetJoinCache(), count: clients.count)
         locations = Array(repeating: nil, count: clients.count)
         reads = ComputerReadBatch(count: clients.count * 2, now: now, sleep: readSleep, sleepUntilStuck: readSilenceSleep)
@@ -438,7 +394,7 @@ struct AgentFleetJoinCache: Sendable {
     }
 
     var snapshot: AgentFleetSnapshot? {
-        guard var snapshot = merged ?? (clients.count == 1 ? caches[0].snapshot : nil) else { return nil }
+        guard var snapshot = merged else { return nil }
         snapshot.unreachable = unreachable
         snapshot.computerStates = computerStates
         return snapshot
@@ -458,7 +414,7 @@ struct AgentFleetJoinCache: Sendable {
     /// their list still runs. Nothing says that such a one is connected, or when it was seen last.
     var unheard: Set<Int> {
         Set(clients.indices.filter { index in
-            let evidence = (clients[index] as? FedManagementClient)?.reachabilitySnapshot
+            let evidence = (clients[index] as? any PairedComputerClient)?.reachabilitySnapshot
             return evidence?.state != .ready && evidence?.lastAnswer == nil && reads.lastAnswer(of: index) == nil
         }).subtracting(unreachable)
     }
@@ -473,12 +429,15 @@ struct AgentFleetJoinCache: Sendable {
         listNotOffered.filter { clients[$0].ownProofReading?.leavesAppUnconfirmed == true }.subtracting(unreachable)
     }
 
+    /// Computers that answer, and whose list is held because they're being brought back from a backup.
+    var comingBack: Set<Int> {
+        Set(clients.indices.filter { (reads.failures[$0] as? ManagementCallError)?.computerIsComingBack == true })
+    }
+
     /// Restores rows before any dial. Keys, rather than saved array positions,
     /// decide which still-paired computer owns and describes each agent.
     func restore() -> AgentFleetSnapshot? {
         guard merged == nil, let restored = disk?.load(computerKeys: computerKeys) else { return snapshot }
-        merged = restored
-        self.restored = restored
         for index in clients.indices {
             caches[index].restore(
                 rows: restored.rows.filter { restored.identitySources[$0.agentId] == index },
@@ -486,7 +445,9 @@ struct AgentFleetJoinCache: Sendable {
                     restored.holders[$0.agentId] == index
                         || (restored.holders[$0.agentId] == nil && restored.identitySources[$0.agentId] == index)
                 })
+            locations[index] = disk?.locations(saidBy: computerKeys[index])
         }
+        join(staleSources: restored.staleSources)
         return snapshot
     }
 
@@ -494,25 +455,16 @@ struct AgentFleetJoinCache: Sendable {
         startLists(fresh: fresh)
         startLocations(fresh: fresh, newPoll: true)
         await reads.wait(untilStuck: !fresh)
-        if clients.count == 1, let error = reads.failures[0] as? AgentFleetInvalidResponse { throw error }
         guard let snapshot else {
             throw reads.failures.values.first ?? AgentFleetInvalidResponse(message: "no computer served its agent list")
         }
         return snapshot
     }
 
-    /// A chat operation refused after a move is evidence against the single-computer
-    /// shortcut. Keep checking that agent on later polls so a return is seen.
-    func refreshLocation(for agentID: String) async {
-        if clients.count == 1 { singleComputerLocationIDs.insert(agentID) }
+    /// Asks every directory again, because something shows that an agent isn't where the list has it.
+    func refreshLocation() async {
         startLocations(fresh: true)
         await reads.wait()
-    }
-
-    /// With one paired computer nobody asks where its agents run until something shows that one of them moves. Then every poll does.
-    func followMove(of agentID: String) {
-        guard clients.count == 1, singleComputerLocationIDs.insert(agentID).inserted else { return }
-        startLocations(fresh: true)
     }
 
     func freshlyClaimedHolder(for agentID: String) -> Int? {
@@ -546,14 +498,6 @@ struct AgentFleetJoinCache: Sendable {
             async let residence = pausedStatus.contains(index)
                 ? cache.heldCoreReply()
                 : Self.read(client, FedOperation.fleetStatus.rawValue, params: residenceParams)
-            if clients.count == 1 {
-                let identityResult = await identity
-                let residenceResult = await residence
-                let snapshot = try cache.update(identity: identityResult, residence: residenceResult)
-                if snapshot.staleSources.isSuperset(of: [.identity, .residence]),
-                   case let .failure(error) = identityResult { throw error }
-                return .list(cache, cache.snapshot?.staleSources ?? [])
-            }
             let failures = await cache.apply(identity: identity, residence: residence)
             if failures.count == 2 { throw failures[0].1 }
             return .list(cache, Set(failures.map(\.0)))
@@ -580,6 +524,7 @@ struct AgentFleetJoinCache: Sendable {
             }
             self.startLocations(fresh: false)
             self.publish()
+            if case .success(.list) = reply { self.joined.wasRead(.fonsos, of: index) }
         })
         fullIdentityOwed.subtract(started)
     }
@@ -596,14 +541,12 @@ struct AgentFleetJoinCache: Sendable {
     /// watch says when the move takes another step, but not how long the move
     /// has been waiting for the other computer.
     private func startLocations(fresh: Bool, newPoll: Bool = false, computers: [Int]? = nil) {
-        let agentIDs = clients.count > 1
-            ? caches.flatMap { $0.computerRead.identity?.rows.map(\.agentId) ?? [] }
-            : singleComputerLocationIDs.sorted()
+        let agentIDs = caches.flatMap { $0.identity?.map(\.agentId) ?? [] }
         guard !agentIDs.isEmpty else { return }
         let clients = self.clients
         let ids = Set(agentIDs)
         let coverage = locationWatches.coverage
-        let retryStale = newPoll && clients.count > 1 && hasStaleUnlocatedAgent
+        let retryStale = newPoll && hasStaleUnlocatedAgent
         let slots = (computers ?? Array(clients.indices)).filter { index in
             let slot = index + clients.count
             let polled = newPoll && (!locationWatches.isOpen(index) ||
@@ -662,8 +605,7 @@ struct AgentFleetJoinCache: Sendable {
         async let residence: Void = residenceWatches.run(all) { index, openChanged in
             makeResidenceLoop(index, openChanged: openChanged)
         }
-        // Locations matter only with several computers to choose between.
-        async let location: Void = locationWatches.run(clients.count > 1 ? all : []) { index, openChanged in
+        async let location: Void = locationWatches.run(all) { index, openChanged in
             makeLocationLoop(index, openChanged: openChanged)
         }
         _ = await (identity, residence, location)
@@ -768,71 +710,55 @@ struct AgentFleetJoinCache: Sendable {
     private func publish() {
         var stale = Set(sourceFailures.values.flatMap { $0 })
         if answered.count < clients.count { stale.formUnion([.identity, .residence]) }
+        // An agent of the only computer is on it, unless that one says otherwise.
         if clients.count > 1, clients.indices.contains(where: { reads.states[$0 + clients.count] != .answered }) {
             stale.insert(.location)
         }
-        let machineIDs = clients.count > 1 ? self.machineIDs() : [:]
-        let reads = clients.indices.map { index -> ComputerFleetRead in
-            var read = caches[index].computerRead
-            read.locations = locations[index]
-            read.machineID = machineIDs[computerKeys[index]]
-            return read
-        }
+        join(staleSources: stale)
+        guard let snapshot else { return }
+        disk?.save(snapshot, computerKeys: computerKeys, locations: locations)
+        onChange?(snapshot)
+    }
+
+    /// Hands in what the computers have said, and makes the rows from the list that comes back.
+    private func join(staleSources: Set<AgentFleetSnapshot.Source>) {
+        let machineIDs = self.machineIDs(), unreachable = self.unreachable
+        joined.hears(clients.indices.flatMap { index -> [(computer: Int, part: OneList.Said.Part)] in
+            var parts: [OneList.Said.Part] = [
+                .box(machineIDs[computerKeys[index]]),
+                .silent(unreachable.contains(index) ? (reads.lastAnswer(of: index)?.timeIntervalSince1970).map { Int64($0 * 1000) } ?? 0 : nil),
+            ]
+            let cache = caches[index]
+            if let rows = cache.identity { parts.append(.names(logPosition: cache.identityLogPosition, fonsos: rows.map(\.agentId))) }
+            if let rows = cache.core { parts.append(.running(rows.map(OneList.Run.init))) }
+            if let rows = locations[index] { parts.append(.places(rows.map(OneList.Place.init))) }
+            return parts.map { (index, $0) }
+        })
         // Until some computer has served its agent list there is nothing to
         // show, and an empty list would read as a computer with no agents.
-        guard reads.contains(where: { $0.identity != nil }) else { return }
-        let fleet: MergedAgentFleet
-        if clients.count == 1, let joined = caches[0].snapshot {
-            // A single computer keeps its last complete identity/prefrontal join
-            // when either half fails, rather than publishing a partial update.
-            let movedAway = Set((locations[0] ?? []).filter {
-                $0.known && !$0.stale && $0.status == AgentLocation.heldElsewhere
-            }.map(\.agentId))
-            let leaving = Dictionary((locations[0] ?? []).compactMap { answer in answer.leaving.map { (answer.agentId, $0) } },
-                                     uniquingKeysWith: { first, _ in first })
-            if movedAway.isEmpty, leaving.isEmpty {
-                fleet = MergedAgentFleet(rows: joined.rows, holders: joined.holders,
-                                         identitySources: joined.identitySources)
-            } else {
-                let identities = Dictionary((reads[0].identity?.rows ?? []).map { ($0.agentId, $0) },
-                                            uniquingKeysWith: { first, _ in first })
-                let rows = joined.rows.map { row in
-                    guard movedAway.contains(row.agentId), let identity = identities[row.agentId] else {
-                        var row = row
-                        row.computerMove = leaving[row.agentId]
-                        return row
-                    }
-                    return AgentFleetRow(identity: identity, core: nil)
-                }
-                fleet = MergedAgentFleet(rows: rows, holders: joined.holders.filter { !movedAway.contains($0.key) },
-                                         identitySources: joined.identitySources)
+        guard caches.contains(where: { $0.identity != nil }) else { return }
+        // A reply lists each agent once; were one to repeat an agent, its first entry would count.
+        func byAgent<Row>(_ rows: [Row]?, _ id: KeyPath<Row, String>) -> [String: Row] {
+            Dictionary((rows ?? []).map { ($0[keyPath: id], $0) }, uniquingKeysWith: { first, _ in first })
+        }
+        let names = caches.map { byAgent($0.identity, \.agentId) }, cores = caches.map { byAgent($0.core, \.agentId) }
+        let places = locations.map { byAgent($0, \.agentId) }
+        var rows: [AgentFleetRow] = [], holders: [String: Int] = [:], sources: [String: Int] = [:]
+        for fonso in joined.fonsos {
+            guard let source = joined.index(of: fonso.nameFrom), let identity = names[source][fonso.fonso] else { continue }
+            sources[fonso.fonso] = source
+            if case let .on(computer) = fonso.at { holders[fonso.fonso] = joined.index(of: computer) }
+            var core = joined.index(of: fonso.runsOn).flatMap { cores[$0][fonso.fonso] }
+            if core == nil, case .elsewhere = fonso.at {
+                // The computer it has left says since when.
+                core = cores.compactMap { $0[fonso.fonso] }.filter { $0.releasedHere?.hasMoved == true }
+                    .max { $0.releasedHere!.atMs < $1.releasedHere!.atMs }
             }
-        } else {
-            fleet = AgentFleetMerge.merge(reads, previousHolders: confirmedHolders)
+            var row = AgentFleetRow(identity: identity, core: core)
+            row.computerMove = joined.index(of: fonso.placeFrom).flatMap { places[$0][fonso.fonso]?.leaving }
+            rows.append(row)
         }
-        confirmedHolders = fleet.confirmedHolders
-        var holders = fleet.holders
-        let rows = fleet.rows.map { row -> AgentFleetRow in
-            // A cached holding computer may not have answered yet. A peer's
-            // partial location view must not erase its last known residence.
-            guard holders[row.agentId] == nil,
-                  let holder = restored?.holders[row.agentId], !answered.contains(holder),
-                  let cached = restored?.rows.first(where: { $0.agentId == row.agentId }) else { return row }
-            holders[row.agentId] = holder
-            let identity = AgentFleetIdentityRow(
-                agentId: row.agentId, displayName: row.displayName ?? row.agentId,
-                tag: row.tag ?? "", labels: row.labels, role: row.role ?? "",
-                avatar: row.avatar, project: row.project, workspace: row.workspace)
-            let core = caches[holder].computerRead.residence?.first { $0.agentId == cached.agentId }
-            return AgentFleetRow(identity: identity, core: core)
-        }
-        let snapshot = AgentFleetSnapshot(
-            rows: rows, staleSources: stale,
-            holders: holders, identitySources: fleet.identitySources,
-            unreachable: self.unreachable)
-        merged = snapshot
-        disk?.save(snapshot, computerKeys: computerKeys)
-        if let snapshot = self.snapshot { onChange?(snapshot) }
+        merged = AgentFleetSnapshot(rows: rows, staleSources: staleSources, holders: holders, identitySources: sources)
     }
 
     private static func read(
@@ -840,5 +766,27 @@ struct AgentFleetJoinCache: Sendable {
     ) async -> Result<Data, Error> {
         do { return .success(try await client.call(method: method, params: params)) }
         catch { return .failure(error) }
+    }
+}
+
+extension OneList.Run {
+    init(_ row: AgentFleetCoreRow) {
+        let board: OneList.Board? = row.board.map { ["blocked": .blocked, "working": .working][$0.statusState] ?? .other }
+        self.init(fonso: row.agentId, running: row.residence != nil, board: board,
+                  questions: row.pendingAskCount.map { UInt32(clamping: $0) }, active: row.latestActivityMs)
+    }
+}
+
+extension OneList.Place {
+    init(_ row: AgentLocation) {
+        let status: OneList.PlaceStatus = switch row.status {
+        case AgentLocation.heldHere: .heldHere
+        case AgentLocation.heldElsewhere: .heldElsewhere
+        case AgentLocation.archived: .archived
+        case AgentLocation.unclaimed: .unclaimed
+        default: .other(row.status)
+        }
+        self.init(fonso: row.agentId, status: status, known: row.known, stale: row.stale, epoch: row.epoch,
+                  holderBox: row.holderBox, holderName: row.holderName)
     }
 }

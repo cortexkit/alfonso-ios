@@ -3,40 +3,6 @@ import Observation
 import SubcChatAskSupport
 import UIKit
 
-/// Leaves the availability follow-up pending after an attachment send fails, so
-/// the failure state can be inspected without depending on a live daemon.
-///
-/// The launch argument `-send-failure-mode` picks the failure: `unreachable`
-/// (nothing reached the computer, so the message waits and is retried),
-/// `dropped` (the connection dropped mid-send), or by default a refusal.
-private actor AttachmentSendFailureFixtureSender: AlfonChatSender {
-    private var availabilityChecks = 0
-
-    func availability() async -> AlfonChatAvailability {
-        availabilityChecks += 1
-        guard availabilityChecks > 1 else { return .available }
-        try? await Task.sleep(for: .seconds(600))
-        return .available
-    }
-
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        switch UserDefaults.standard.string(forKey: "send-failure-mode") {
-        case "unreachable":
-            throw UndispatchedCallError(ManagementCallError(
-                message: "no dialable candidates (relay: rendezvous connect failed: "
-                    + "upgradeFailed(urlErrorCode: Optional(-1009)) in phase connecting)"))
-        case "dropped":
-            throw ManagementCallError(message: "the session closed before the reply arrived")
-        default:
-            throw ManagementCallError(
-                message: "session.enqueue_user_message: invalid_request: the message text or attached file was refused by the host",
-                code: "invalid_request")
-        }
-    }
-}
-
 private actor AttachmentSendFailureFixtureClient: ManagementClient {
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         try JSONSerialization.data(withJSONObject: [
@@ -56,6 +22,7 @@ private actor AttachmentSendFailureFixtureClient: ManagementClient {
     func isOperationAvailable(_ method: String) async -> Bool { true }
 }
 
+/// A chat whose computer isn't paired, with a photo that is ready to be sent, to look at how a message waits.
 @MainActor
 enum ChatLaunchFixtures {
     static func attachmentFailure() -> UIViewController {
@@ -70,7 +37,7 @@ enum ChatLaunchFixtures {
         }
         return UINavigationController(rootViewController: ConversationScreenController(
             label: "Attachment failure fixture", session: session,
-            sender: AttachmentSendFailureFixtureSender(), client: AttachmentSendFailureFixtureClient(),
+            client: AttachmentSendFailureFixtureClient(),
             levelWiring: .fixture(level: nil)))
     }
 }

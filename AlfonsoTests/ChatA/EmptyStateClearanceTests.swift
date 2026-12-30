@@ -81,22 +81,16 @@ struct EmptyStateClearanceTests {
         func isOperationAvailable(_ method: String) async -> Bool { true }
     }
 
-    private actor SilentSender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(
-            _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-        ) async throws -> EnqueueMessageOutcome { .delivered }
-    }
 
     private func makeLoadingScreen() throws -> LoadingScreen {
         let session = "ses_empty_state_\(UUID().uuidString)"
         let controller = AlfonChatViewController(
-            agentLabel: "Test agent", session: session, sender: SilentSender(),
+            agentLabel: "Test agent", session: session,
             client: NeverRepliesClient(),
             harness: ConversationHarness.chat, levelWiring: .fixture(),
             store: SentMessageStore(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)),
-            copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
+            outbox: .scratch(), copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)))
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,

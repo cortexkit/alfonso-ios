@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// What the line under a reply says about how the reply ended or what it waits for.
 extension TranscriptLastRun {
@@ -11,6 +12,12 @@ extension TranscriptLastRun {
         "provider_error", "cyber_policy", "bio_policy", "misalignment_policy_violation", "content_filter",
         "access_terminated_error", "output_ceiling", "response_deadline", "context_overflow",
     ]
+
+    /// Today only the time, on another day its day, too.
+    static func accountTime(_ date: Date, now: Date = Date(), calendar: Calendar = .current, locale: Locale = .current) -> String {
+        let values = SentenceValues(now: now, locale: locale, calendar: calendar)
+        return calendar.isDate(date, inSameDayAs: now) ? values.time(date) : values.dayAndTime(date, year: .always)
+    }
 
     private static let scopeEndedText = String(localized: .Chat.replyConnectionEnded)
 
@@ -47,7 +54,7 @@ extension TranscriptLastRun {
             if reason == "spend_limit" { return spendLimitText(now: now, calendar: calendar, locale: locale) }
             if reason == "account_limit" {
                 guard let resumeNotBeforeMs else { return String(localized: .Chat.waitAccount) }
-                let time = SendProblem.accountTime(Date(timeIntervalSince1970: Double(resumeNotBeforeMs) / 1000),
+                let time = Self.accountTime(Date(timeIntervalSince1970: Double(resumeNotBeforeMs) / 1000),
                                                    now: now, calendar: calendar, locale: locale)
                 // The time is when the runner asks again, which can be well
                 // before the account's own reset, so it is never worded as one.
@@ -61,6 +68,7 @@ extension TranscriptLastRun {
                 ? String(localized: .Chat.waitMakingRoom)
                 : String(localized: .Chat.waitForRoom)
         case "error", "failed":
+            if let refused = error?.refusedEffort() { return refused }
             if let check = SpendingCheck(code: error?.providerCode) { return check.stoppedReply }
             switch error?.providerCode {
             case "output_limit": return String(localized: .Chat.replyOutputLimits)
@@ -78,7 +86,7 @@ extension TranscriptLastRun {
             case "concurrency_full":
                 let sentence = String(localized: .Chat.replyAccountBusy)
                 guard let reset = error?.resetsAtMs else { return sentence }
-                let time = SendProblem.accountTime(Date(timeIntervalSince1970: Double(reset) / 1000),
+                let time = Self.accountTime(Date(timeIntervalSince1970: Double(reset) / 1000),
                                                    now: now, calendar: calendar, locale: locale)
                 return "\(sentence) \(String(localized: .Chat.replyCheckedAgain(time: time)))"
             case "account_selection_refused": return String(localized: .Chat.replyNoAccountYet)
@@ -150,7 +158,7 @@ extension TranscriptLastRun {
         guard awaits.party == "runner", !searches.contains(awaits.reason ?? ""), SpendingCheck(code: awaits.reason) == nil,
               let deadline = awaits.deadlineMs.map({ Date(timeIntervalSince1970: Double($0) / 1000) }), deadline > now
         else { return "" }
-        let time = SendProblem.accountTime(deadline, now: now, calendar: calendar, locale: locale)
+        let time = Self.accountTime(deadline, now: now, calendar: calendar, locale: locale)
         return " \(String(localized: .Chat.waitGivesUp(time: time)))"
     }
 
@@ -164,7 +172,7 @@ extension TranscriptLastRun {
         let time = awaits.nextMs.flatMap { milliseconds -> String? in
             let date = Date(timeIntervalSince1970: Double(milliseconds) / 1000)
             guard date > now else { return nil }
-            return SendProblem.accountTime(date, now: now, calendar: calendar, locale: locale)
+            return Self.accountTime(date, now: now, calendar: calendar, locale: locale)
         }
         if awaits.party == "person" {
             switch awaits.person?.action {
@@ -414,5 +422,26 @@ extension TranscriptLastRun {
             }
             return shapes.map { Self.sentence(seconds: $0, attempt: attempt) } + [String(localized: .Chat.replyRetrying)]
         }
+    }
+}
+
+extension TranscriptLastRun.RunError {
+    /// That the chat's program couldn't use the chosen effort with its model. Nil unless the computer has named all four: the chat may be
+    /// set to another model by now, so nothing is taken from there.
+    func refusedEffort(languages: [String] = Bundle.main.preferredLocalizations) -> String? {
+        let code = "effort_unavailable"
+        guard cause == code, let program = detail?.program, let effort = detail?.effort, let model = detail?.model,
+              let provider = detail?.provider else { return nil }
+        let name = HeadModelPresentation.modelName(provider: provider, model: model, answer: nil)
+        let reason: [String: Any] = ["code": code, "group": "settings", "started": "unknown", "values": [
+            "program": ["id": program], "effort": effort, "model": ["id": model, "name": name], "provider": ["id": provider],
+        ]]
+        guard let object = try? JSONSerialization.data(withJSONObject: ["causes": [reason]]),
+              let line = CauseWords.tell(object, .init(module: ChatRouting.Runner.thalamus, changes: true, computer: nil, languages: languages)).first,
+              line.isKnown else { return nil }
+        let words = CauseText()
+        // Chinese sentences follow each other without a space.
+        let space = line.says.language.hasPrefix("zh") ? "" : " "
+        return ([line.says] + [line.help].compactMap(\.self)).map(words.string).joined(separator: space)
     }
 }

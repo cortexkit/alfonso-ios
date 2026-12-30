@@ -249,7 +249,8 @@ final class AgentWorkCard: UIViewController {
         let detailsUnreadable: Bool
         let hasButtons: Bool
         let state: WorkerControlWords.State?
-        let pausedReason: String?
+        /// Why it's paused or hasn't started yet.
+        let stillReason: String?
         let failure: TroubleNote?
         /// How wide the failure is drawn. Without one the card follows its width by itself.
         let failureWidth: CGFloat
@@ -273,7 +274,9 @@ final class AgentWorkCard: UIViewController {
         speak(state?.word, notice: choice.notice)
         let failure = entry.flatMap { AgentHistoryPresentation.failure(of: $0, on: names.computer) }
         let content = Content(entry: entry, details: details, detailsUnreadable: detailsUnreadable, hasButtons: !choice.isEmpty,
-                              state: state, pausedReason: entry.flatMap { WorkerControlWords.pausedReason($0, control: control.state) },
+                              state: state, stillReason: entry.flatMap {
+                                  WorkerControlWords.pausedReason($0, control: control.state) ?? AgentHistoryPresentation.waitReason($0, on: names.computer, now: now())
+                              },
                               failure: failure, failureWidth: failure == nil ? 0 : max(0, view.bounds.width - 44),
                               expanded: expanded, times: times.flatMap { [$0.0, $0.1] })
         guard content != rendered else { return }
@@ -288,9 +291,9 @@ final class AgentWorkCard: UIViewController {
         if let failure, content.failureWidth > 0 { column.addArrangedSubview(reason(failure, width: content.failureWidth)) }
         if content.hasButtons { column.addArrangedSubview(buttons) }
         if let brief = AgentHistoryPresentation.prompt(of: entry) { column.addArrangedSubview(prompt(brief)) }
-        if let reason = content.pausedReason {
+        if let reason = content.stillReason {
             let label = text(reason, font: Self.meta, color: AgentPagePalette.UIColors.inkSoft)
-            label.numberOfLines = 2
+            label.numberOfLines = entry.wait == nil ? 2 : 0
             column.addArrangedSubview(stack(.vertical, spacing: 0, alignment: .leading, [label]))
         }
         if let name = AgentHistoryPresentation.modelName(entry)

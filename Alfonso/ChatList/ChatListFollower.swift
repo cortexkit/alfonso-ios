@@ -96,6 +96,16 @@ final class ChatListFollower {
         let entriesAbove: Int?
     }
 
+    struct End: Equatable, Sendable {
+        let log: String
+        let asOf: UInt64
+
+        init?(_ raw: [String: Any]) {
+            guard let log = raw["log"] as? String, let asOf = raw["asOf"] as? NSNumber else { return nil }
+            (self.log, self.asOf) = (log, asOf.uint64Value)
+        }
+    }
+
     enum Failure: Error { case unreadable }
 
     /// How many entries an answer has at most, how near the screen's edge may
@@ -109,6 +119,9 @@ final class ChatListFollower {
     /// The chat's own state: working, waiting, stopped, its model. Nil until
     /// the watch is open, because a kept one would be wrong by now.
     private(set) var state: ChatListState?
+    /// The log of the chat and how far this copy of it is, while it's whole
+    /// at the chat's end and the computer goes on telling.
+    private(set) var end: End?
     /// Why nothing new comes at the moment.
     private(set) var trouble: Trouble?
     /// Why no app may read this chat.
@@ -155,6 +168,7 @@ final class ChatListFollower {
         self.runs = runs.map(Run.init)
         guard self.runs.reduce(0, { $0 + $1.count }) == entries.count else { throw Failure.unreadable }
         if let raw = drawing["chat"] as? [String: Any] { state = ChatListState(raw) }
+        end = (drawing["end"] as? [String: Any]).flatMap(End.init)
         trouble = try drawing["trouble"].map(Trouble.init)
         refused = try drawing["refused"].map(Trouble.init)
     }

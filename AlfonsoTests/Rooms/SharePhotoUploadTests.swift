@@ -94,21 +94,29 @@ struct SharePhotoUploadTests {
         #expect(registry.shareRoute(computerID: Self.computerID, session: "s", harness: "opencode") == nil)
     }
 
-    @Test func routedTextMatchesTheAppsActualRequestBuilding() async throws {
+    @MainActor @Test func routedTextMatchesTheAppsActualRequestBuilding() async throws {
         var item = ShareCallTestsHelpers.agentShare(computer: Self.computerID)
         item.route = Self.route
-        let capture = PhotoShareAppCapture(caller: ShareCallTestsHelpers.caller)
-        let session: String
-        if case let .agent(_, value, _, _) = item.target { session = value } else { throw CocoaError(.fileReadCorruptFile) }
-        let actual = LiveAlfonChatSender(client: try #require(ModuleRoutedClient.sessionSender(over: capture)), session: session,
-            route: .occipital, harness: Self.route.harness)
-        _ = try await actual.send(item.text, [], clientMessageID: item.id)
+        guard case let .agent(agent, session, _, _) = item.target else { Issue.record("Expected an agent"); return }
+        let rig = SendingRig()
+        let computer = PretendSendingComputer(Self.computerID)
+        rig.computers.follow([computer])
+        rig.fonsos[agent] = .at(chat: .init(computer: Self.computerID, harness: Self.route.harness, session: session))
+        computer.comes(.init(serial: 1))
+        let letter = SendingRig.letter(item.text, to: agent, id: item.id)
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: item.id))
+        try #require(await rig.eventually { computer.asked(ShareCall.enqueueMethod).count == 1 })
+        let call = try #require(computer.asked(ShareCall.enqueueMethod).first)
         let request = try ShareCall.request(for: item, caller: ShareCallTestsHelpers.caller)
         #expect(request.module == ModuleRoutedClient.sessionReaderModule)
-        #expect(request.module == (await capture.module))
-        #expect(request.body == (await capture.body))
+        #expect(request.module == call.service)
         let object = try #require(JSONSerialization.jsonObject(with: request.body) as? [String: Any])
         let params = try #require(object["params"] as? [String: Any])
+        #expect(object["method"] as? String == call.operation)
+        for field in ["session", "text", "clientMessageId", "mode", "harness"] {
+            let sent = try #require(call[field] as? String, "Missing \(field) in the app request")
+            #expect(params[field] as? String == sent)
+        }
         #expect(params["harness"] as? String == "opencode")
         #expect(params["sessionId"] as? String == ShareCallTestsHelpers.caller.sessionId)
         #expect(params["callerDirectory"] as? String == ShareCallTestsHelpers.caller.callerDirectory)
@@ -257,7 +265,7 @@ extension SharePhotoUploadTests {
         #expect(!FileManager.default.fileExists(atPath: try file.url(in: fixture.root).path))
     }
 
-    @Test func aDirectFileShareLandsAsWordsAndPillsAlsoAfterARelaunch() async throws {
+    @MainActor @Test func aDirectFileShareLandsAsWordsAndPillsAlsoAfterARelaunch() async throws {
         let fixture = try await Self.fixture()
         let root = fixture.root
         defer { try? FileManager.default.removeItem(at: root) }
@@ -279,10 +287,6 @@ extension SharePhotoUploadTests {
         let receipt = try #require(ShareDeliveredPhotos.load(from: root).first)
         #expect(receipt.clientMessageID == id)
         #expect(receipt.item.text == "Log")
-        let prefix = "Uploaded file: "
-        let wirePaths = text.components(separatedBy: "\n").filter { $0.hasPrefix(prefix) }
-            .map { String($0.dropFirst(prefix.count)) }
-        #expect(receipt.uploadedPaths == wirePaths)
         #expect(receipt.item.files == nil)
         #expect(receipt.files == [
             .init(name: "notes.txt", mime: "text/plain", byteCount: notesBytes.count),
@@ -294,19 +298,18 @@ extension SharePhotoUploadTests {
 
         let sentDirectory = root.appendingPathComponent("Sent")
         let store = SentMessageStore(directory: sentDirectory)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
+        let outbox = OutboxDriver.scratch()
+        await outbox.start()
         let importer = ShareInboxImporter(root: root, outbox: outbox, store: store,
-            client: { _ in Issue.record("A settled share went to the outbox"); return nil },
+            isPaired: { _ in true },
             onShareRefused: { Issue.record(Comment(rawValue: $0)) })
         await importer.drain()
+        #expect(outbox.messages().isEmpty, "A settled share went to the outbox")
         #expect(ShareDeliveredPhotos.load(from: root).isEmpty)
         let session = "ses_chat"
         let records = await store.messages(forSession: session)
         let record = try #require(records.first)
-        #expect(record.clientMessageID == id)
-        #expect(record.deliveredAt != nil)
-        #expect(record.uploadedPaths == wirePaths)
+        #expect(record.id == id && record.text == receipt.item.text)
         #expect(record.attachments.allSatisfy { $0.thumbnail == nil })
 
         // A fresh store reads the records back from disk, as after a relaunch.
@@ -330,7 +333,7 @@ extension SharePhotoUploadTests {
         let root = ShareCallTestsHelpers.folder("corrupt-receipt")
         defer { try? FileManager.default.removeItem(at: root) }
         let item = try Self.item(root: root)
-        try ShareDeliveredPhotos(item: item, clientMessageID: item.id, confirmed: true).save(to: root)
+        try ShareDeliveredPhotos(item: item, clientMessageID: item.id).save(to: root)
         let folder = ShareDeliveredPhotos.folder(root)
         let corrupt = folder.appendingPathComponent("corrupt.json")
         let writing = folder.appendingPathComponent(".writing.tmp")
@@ -340,7 +343,7 @@ extension SharePhotoUploadTests {
         let receipts = ShareDeliveredPhotos.load(from: root)
         #expect(receipts.map(\.clientMessageID) == [item.id])
         #expect(receipts.first?.item.photos == item.photos)
-        #expect(receipts.first?.uploadedPaths == nil)
+        #expect(receipts.first?.files == nil)
         #expect(!FileManager.default.fileExists(atPath: corrupt.path))
         #expect(FileManager.default.fileExists(atPath: writing.path))
     }
@@ -477,7 +480,7 @@ extension SharePhotoUploadTests {
         #expect(await model.plannedSharesOffMain().isEmpty)
     }
 
-    @Test func theAppResumesTheFileUploadWithTheSameVisibleMessage() async throws {
+    @MainActor @Test func theAppResumesTheFileUploadWithTheSameVisibleMessage() async throws {
         let fixture = try await Self.fixture()
         defer { try? FileManager.default.removeItem(at: fixture.root) }
         let model = try await logModel(in: fixture.root)
@@ -491,13 +494,14 @@ extension SharePhotoUploadTests {
         try #require(SharePending.loadAll(from: fixture.root).first?.upload?.id == uploadID)
 
         let resumed = PhotoSharePeer(filePath: Self.uploadedLog)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
+        let outbox = OutboxDriver.scratch()
+        await outbox.start()
         let importer = ShareInboxImporter(root: fixture.root, outbox: outbox,
             store: SentMessageStore(directory: fixture.root.appendingPathComponent("Sent")),
-            client: { _ in Issue.record("Pending upload went to the outbox"); return nil },
+            isPaired: { _ in true },
             onShareRefused: { Issue.record(Comment(rawValue: $0)) }, uploadSender: try fixture.sender(resumed))
         await importer.drain()
+        #expect(outbox.messages().isEmpty, "Pending upload went to the outbox")
 
         #expect(await resumed.frames.first == original)
         let visible = try #require(try await resumed.calls().last)
@@ -558,17 +562,21 @@ extension SharePhotoUploadTests {
         var pending = try #require(try sender.record([item], caller: ShareCallTestsHelpers.caller).first)
         pending.upload?.id = FedShareCodec.mintShareID()
         try pending.save(to: fixture.root)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let store = SentMessageStore(directory: fixture.root.appendingPathComponent("Sent"))
-        let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: store,
-            client: { _ in Issue.record("An uncertain share went to an ordinary client"); return nil },
-            onShareRefused: { Issue.record(Comment(rawValue: $0)) }, uploadSender: sender)
-
-        await importer.drain()
+        let outbox = OutboxDriver.scratch()
+        try await withOwnStoresInUse {
+            let stores = AppStores(temporaryFolder: fixture.root.appendingPathComponent("App"))
+            AppStores.use(stores)
+            let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: stores.sentMessages,
+                isPaired: { _ in true }, onShareRefused: { Issue.record(Comment(rawValue: $0)) }, uploadSender: sender)
+            await importer.drain()
+        }
         #expect(SharePending.loadAll(from: fixture.root).isEmpty)
         #expect(ShareInboxItem.loadAll(from: fixture.root).isEmpty)
-        #expect(await store.messages(forSession: "ses_chat").map(\.id) == [item.id])
+        let stopped = try #require(outbox.message(item.id))
+        guard case .stopped(why: .mayHaveArrived, code: _, since: _) = stopped.state else {
+            Issue.record("The share without evidence was not stopped as uncertain")
+            return
+        }
         #expect(await peer.frames.isEmpty)
     }
 
@@ -589,11 +597,11 @@ extension SharePhotoUploadTests {
         #expect(originalFrames.count == 2)
         let next = PhotoSharePeer()
         let appSender = try fixture.sender(next)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
+        let outbox = OutboxDriver.scratch()
+        await outbox.start()
         let store = SentMessageStore(directory: fixture.root.appendingPathComponent("Sent"))
         let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: store,
-            client: { _ in Issue.record("Upload recovery used an ordinary app client"); return nil },
+            isPaired: { _ in true },
             onShareRefused: { Issue.record(Comment(rawValue: $0)) }, uploadSender: appSender)
         await importer.drain()
         let replayed = await next.frames
@@ -602,7 +610,7 @@ extension SharePhotoUploadTests {
         #expect(try await fixture.ledger.upload(id: uploadID)?.visibleSent == true)
         #expect(SharePending.loadAll(from: fixture.root).isEmpty)
         #expect(ShareInboxItem.loadAll(from: fixture.root).isEmpty)
-        #expect(!outbox.holds(recordID: item.id))
+        #expect(outbox.messages().isEmpty)
         #expect(await store.messages(forSession: "ses_chat").isEmpty)
     }
 
@@ -817,23 +825,6 @@ extension SharePhotoUploadTests {
         #expect(model.successLine == "Sent to WHEAT")
         #expect(ShareSheetModel.confirmationHold == .milliseconds(3_500))
     }
-}
-
-private actor PhotoShareAppCapture: ModuleRoutingClient {
-    let caller: ShareCaller
-    var module: String?
-    var body: Data?
-    init(caller: ShareCaller) { self.caller = caller }
-    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw FedFailure.disconnected }
-    func call(method: String, params: [String: any Sendable], module: String) async throws -> Data {
-        self.module = module
-        let wire = try FedManagementClient.wireParams(params, harness: caller.harness,
-            sessionID: caller.sessionId, callerDirectory: caller.callerDirectory, method: method)
-        body = try FedManagementCallBody.encode(method: method, params: wire)
-        return Data(#"{"ok":true}"#.utf8)
-    }
-    func watch(method: String, params: [String: any Sendable], module: String) async throws -> any ManagementWatch { throw FedFailure.disconnected }
-    func isOperationAvailable(_ method: String, module: String) async -> Bool { true }
 }
 
 private actor PhotoSharePeer: FedSessionByteTransport {
@@ -1105,6 +1096,40 @@ extension SharePhotoUploadTests {
         #expect((try? item.photos?.first?.read(in: fixture.root)) != nil)
     }
 
+    /// The share sheet and the app have the same refused share in hand. Each would send it under a new id of its own.
+    @Test func twoThatSeeTheSameRefusalSendTheMessageOnce() async throws {
+        let fixture = try await Self.fixture()
+        defer { try? FileManager.default.removeItem(at: fixture.root) }
+        let item = try Self.item(root: fixture.root)
+        let peer = PhotoSharePeer(refuse: "session.enqueue_user_message", code: "media_too_large", neverRan: false, promptSupport: true, refuseOnce: true)
+        let sender = try fixture.sender(peer)
+        let pending = try sender.record([item], caller: ShareCallTestsHelpers.caller)
+        // What the slower one has read before the other one went on with it.
+        let old = try #require(pending.first)
+        #expect(await sender.send(pending)[item.id] == .sent)
+        let sent = try await peer.calls().count
+        #expect(await sender.send([old])[item.id] == .willSend)
+        #expect(try await peer.calls().count == sent)
+        #expect(SharePending.loadAll(from: fixture.root).isEmpty)
+        #expect(ShareInboxItem.loadAll(from: fixture.root).isEmpty, "the app would send it once more")
+    }
+
+    /// The other one has already given the share a new upload when this one gives up on the old one.
+    @Test func anUploadThatWasReplacedNeverHandsItsShareToTheApp() async throws {
+        let fixture = try await Self.fixture()
+        defer { try? FileManager.default.removeItem(at: fixture.root) }
+        let item = try Self.item(root: fixture.root)
+        let sender = try fixture.sender(PhotoSharePeer())
+        let old = try #require(try sender.record([item], caller: ShareCallTestsHelpers.caller).first)
+        var current = old
+        current.upload?.id = try fixture.ledger.withLedgerLock { try $0.createUpload(memberCount: 4).id }
+        try current.save(to: fixture.root)
+        try await fixture.ledger.abandonUpload(id: #require(old.upload?.id))
+        #expect(try await sender.resumeUpload(old) == .willSend)
+        #expect(ShareInboxItem.loadAll(from: fixture.root).isEmpty)
+        #expect(SharePending.loadAll(from: fixture.root).map(\.upload?.id) == [current.upload?.id])
+    }
+
     @Test func captionlessShareWithUnknownMediaOnlyTriesThePromptBeforePlacing() async throws {
         let fixture = try await Self.fixture()
         defer { try? FileManager.default.removeItem(at: fixture.root) }
@@ -1130,34 +1155,5 @@ extension SharePhotoUploadTests {
         let wireID = try #require(calls[5].params["clientMessageId"] as? String)
         #expect(wireID != item.id)
         #expect(ShareDeliveredPhotos.load(from: fixture.root).first?.clientMessageID == wireID)
-    }
-
-    @MainActor @Test func captionlessPromptSharePlacesAndAppKeepsThePhotoBeforeDeletingTheShareCopy() async throws {
-        let fixture = try await Self.fixture()
-        defer { try? FileManager.default.removeItem(at: fixture.root) }
-        var item = try Self.item(root: fixture.root)
-        item.text = ""
-        let peer = PhotoSharePeer(promptSupport: true, mediaOnly: false)
-        let sender = try fixture.sender(peer)
-        #expect(await sender.send(try sender.record([item], caller: ShareCallTestsHelpers.caller))[item.id] == .sent)
-        let calls = try await peer.calls()
-        #expect(calls.map(\.method) == ["upload.begin", "upload.chunk", "upload.finish", "upload.place", "session.enqueue_user_message"])
-        #expect(calls.first?.params["prompt"] as? Bool == true)
-        #expect(calls.last?.params["text"] as? String == "Uploaded file: /uploads/1/photo.jpg")
-        #expect(calls.last?.params["parts"] == nil)
-        #expect(ShareDeliveredPhotos.load(from: fixture.root).count == 1)
-        let store = SentMessageStore(directory: fixture.root.appendingPathComponent("Sent"))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let importer = ShareInboxImporter(root: fixture.root, outbox: outbox, store: store, client: { _ in nil },
-            onShareRefused: { Issue.record("Unexpected share refusal: \($0)") })
-        await importer.drain()
-        #expect(ShareDeliveredPhotos.load(from: fixture.root).isEmpty)
-        guard case .agent(_, let session, _, _) = item.target else { Issue.record("Expected an agent"); return }
-        let record = try #require(await store.messages(forSession: session).first)
-        #expect(record.id == item.id && record.deliveredAt != nil)
-        #expect(record.attachments.count == 1)
-        #expect(record.uploadedPaths == nil)
-        #expect(await SentPhotoStore.shared.bytes(message: item.id, index: 0) == Data(repeating: 1, count: 7))
     }
 }

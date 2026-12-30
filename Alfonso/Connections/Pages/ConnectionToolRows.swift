@@ -184,7 +184,7 @@ extension ConnectionPageCopy {
             default: String(localized: .Connections.connToolsRefOther)
             }
             return .init(line: line)
-        case .saved, .unchanged, .removalUnverifiable, .removalChanged, .removalPending: return nil
+        case .saved, .unchanged: return nil
         }
     }
 }

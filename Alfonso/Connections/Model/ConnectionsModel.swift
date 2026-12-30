@@ -141,13 +141,18 @@ final class ConnectionDispatchGate: Sendable {
 
 @MainActor @Observable
 final class ConnectionsModel {
+    final class AccountVisit: Sendable {}
+
     struct Context {
         let id = UUID()
         let gate = ConnectionDispatchGate()
         let listing: ConnectionListing
     }
 
-    private(set) var removals: PermissionRuleRemovalCoordinator
+    /// Another one with every other account, so that what belongs to the last account ends.
+    private(set) var accountVisit = AccountVisit()
+    /// The permissions of all computers, which also hold the rules of a connection. The router keeps them.
+    @ObservationIgnored weak var permissions: PermissionDriver?
     private(set) var computerIDs: [String] = []
     private(set) var computerNames: [String: String] = [:]
     private(set) var overviews: [String: ConnectionOverviewState] = [:]
@@ -158,13 +163,13 @@ final class ConnectionsModel {
     private var sandboxPage: ConnectionPresentation?
     private var sandbox: ConnectionSandbox?
     var policies: ConnectionRead<ConnectionWire.PolicyList> = .loading
-    var inventory: ConnectionRead<[PermissionGrant]> = .loading
     var roster: ConnectionRead<[AgentFleetAvatarRow]> = .loading
     var operations: Set<FedOperation> = []
     private(set) var isCheckingEditOperations = true
     var recent = ConnectionHistory()
     var history = ConnectionHistory()
     var draft: ConnectionRuleDraft?
+    @ObservationIgnored var ruleSigningPhone = ConnectionRuleSigning.Phone()
     var mutationFeedback: [ConnectionKey: ConnectionMutationFeedback] = [:]
     var mutationOperations: [ConnectionKey: FedOperation] = [:]
     var pending: [ConnectionKey: ConnectionPendingMutation] = [:]
@@ -193,11 +198,7 @@ final class ConnectionsModel {
     @ObservationIgnored private var isHistoryOpen = false
     @ObservationIgnored var decisionID = UUID()
 
-    private enum DetailRead: Hashable { case policies, permissions, roster, operations, recent, history, tools }
-
-    init(removals: PermissionRuleRemovalCoordinator = PermissionRuleRemovalCoordinator()) {
-        self.removals = removals
-    }
+    private enum DetailRead: Hashable { case policies, roster, operations, recent, history, tools }
 
     var rows: [ConnectionRow] { computerIDs.flatMap { overviews[$0]?.rows ?? [] } }
 
@@ -229,8 +230,7 @@ final class ConnectionsModel {
         let oldIDs = Set(computerIDs)
         let switchedAccount = self.accountID != accountID
         if switchedAccount, self.accountID != nil || !computerIDs.isEmpty {
-            removals.retire()
-            removals = PermissionRuleRemovalCoordinator()
+            accountVisit = AccountVisit()
         }
         self.accountID = accountID
         var paired: [String: PermissionsComputer] = [:]
@@ -318,9 +318,10 @@ final class ConnectionsModel {
     }
 
     func showHistory(_ presentation: ConnectionPresentation) {
-        guard accepts(presentation), !isHistoryOpen else { return }
+        guard isCurrentVisit(presentation), !isHistoryOpen else { return }
         isHistoryOpen = true
-        loadAudit(.full, restart: true)
+        // While the list of connections is read again, nothing is read for one of them. The history comes right after it.
+        if accepts(presentation) { loadAudit(.full, restart: true) }
     }
 
     func closeHistory() {
@@ -474,7 +475,6 @@ final class ConnectionsModel {
         decisionID = UUID()
         detailState = .loading
         policies = .loading
-        inventory = .loading
         roster = .loading
         operations = []
         isCheckingEditOperations = true
@@ -580,7 +580,7 @@ extension ConnectionsModel {
         guard let key = selectedKey, let source = source(for: key) else { return }
         let reads = readsID
         reloadPolicies(for: key, manual: manual)
-        reloadInventory(for: key, on: source, manual: manual)
+        permissions?.read(only: key.computerID)
         reloadTools(for: key)
         roster = .loading
         detailTasks[.roster] = Task { [weak self] in
@@ -667,41 +667,12 @@ extension ConnectionsModel {
     var sandboxReadInProgress: Task<Void, Never>? { sandbox?.readInProgress }
     #endif
 
-    func readInventory(on source: PermissionsComputer) async -> ConnectionRead<[PermissionGrant]> {
-        guard !Task.isCancelled, await source.client.isOperationAvailable(FedOperation.permissionsListAll.rawValue),
-              !Task.isCancelled else { return .unavailable }
-        guard case let .inventory(_, modules, _)? = try? await removals.readInventory(on: source),
-              let grants = PermissionRuleRemovalCoordinator.completePlexusGrants(in: modules) else { return .failed }
-        return .loaded(grants)
-    }
-
-    private func reloadInventory(for key: ConnectionKey, on source: PermissionsComputer, manual: Bool = false) {
-        detailTasks[.permissions]?.cancel()
-        inventory = .loading
-        let reads = readsID
-        let review = manual && pending[key]?.isUnconfirmed == true ? pending[key]?.id : nil
-        detailTasks[.permissions] = Task { [weak self] in
-            let result = await self?.readInventory(on: source)
-            guard let self, let result, self.readsID == reads, !Task.isCancelled else { return }
-            self.inventory = result
-            self.detailTasks[.permissions] = nil
-            self.revalidateQueuedEdit(for: key)
-            if let review, self.pending[key]?.id == review { self.releaseAfterManualReview(key) }
-            if case .removalPending(let grant, _) = self.mutationFeedback[key], let grants = result.value,
-               !grants.contains(where: { $0.id == grant.id && $0.revokePending }),
-               !self.removals.isPending(computerID: key.computerID, ruleID: grant.id) {
-                self.mutationFeedback[key] = nil
-                self.mutationOperations[key] = nil
-            }
-        }
-    }
-
     func refreshAfterMutation(for key: ConnectionKey) {
         guard readsActive, presentation?.key == key, overviewTasks[key.computerID] == nil,
-              let source = source(for: key) else { return }
+              source(for: key) != nil else { return }
         reloadPolicies(for: key)
         switch pending[key]?.edit {
-        case .add, .remove: reloadInventory(for: key, on: source)
+        case .add: permissions?.read(only: key.computerID)
         case .approve: reloadTools(for: key)
         case .set, nil: break
         }

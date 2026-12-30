@@ -123,12 +123,6 @@ private final class FakeAuthorization: PhotoLibraryAuthorizing {
     }
 }
 
-private actor AcceptingSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome { .delivered }
-}
 
 @MainActor
 private struct GridScreen {
@@ -163,13 +157,13 @@ private func openScreen(
         UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
     let controller = AlfonChatViewController(
         agentLabel: "Grid", session: "ses_photo_grid_\(UUID().uuidString)",
-        sender: AcceptingSender(), client: occipitalTestReader(ChatListComputer([
+        client: occipitalTestReader(ChatListComputer([
             .chat(isWorking: false, ["acceptsAttachments": true, "acceptedMimeTypes": acceptedMimeTypes]),
         ])),
         harness: ConversationHarness.chat, levelWiring: .fixture(),
         store: SentMessageStore(directory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)),
-        copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
+        outbox: .scratch(), copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
             .appendingPathComponent(UUID().uuidString)),
         photoPreparation: photoPreparation, sessionRoute: .occipital)
     let window = UIWindow(windowScene: scene)
@@ -599,16 +593,18 @@ struct ComposerPhotoPreviewTests {
             mime: "image/png", filename: "image.png", data: solidImage(.blue).pngData()!))
         edited.sourceImageData = photoData()
         edited.isEdited = true
-        ChatCompositionCache.shared.setStagedAttachments([edited], for: session)
-        defer { ChatCompositionCache.shared.removeComposition(for: session) }
+        let compositions = ChatCompositionCache()
+        compositions.setStagedAttachments([edited], for: session)
         let controller = AlfonChatViewController(
-            agentLabel: "Draft", session: session, sender: AcceptingSender(), client: ChatListComputer(),
-            harness: ConversationHarness.chat, levelWiring: .fixture())
+            agentLabel: "Draft", session: session, client: ChatListComputer(),
+            harness: ConversationHarness.chat, levelWiring: .fixture(),
+            store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+            outbox: .scratch(), compositions: compositions)
         controller.loadViewIfNeeded()
         let chip = try #require(descendants(of: AttachmentTrayChip.self, in: controller.view).first)
         #expect(chip.attachment == edited)
         #expect(UIImage(data: chip.attachment.photoData!)?.cgImage?.width == 4200)
-        let composition = ChatCompositionCache.shared.composition(for: session)
+        let composition = compositions.composition(for: session)
         #expect(composition.attachments == [edited.preparedAttachment!])
         controller.viewWillDisappear(false)
     }

@@ -1,5 +1,6 @@
 import Foundation
 import QuartzCore
+import SignedKit
 
 /// Keeps a turn's wait alive when its screen is replaced. It follows only
 /// local sends, and retains no views or animation objects.
@@ -13,26 +14,27 @@ final class ThinkingSendTracker {
         let at: TimeInterval
         let connection: String
         let receiptConnection: (@MainActor () async -> String?)?
-        var knownToOutbox = false
     }
+    /// How the outbox last had a message that was tapped or is waited for.
+    private enum Stand { case onItsWay, waiting, stopped, taken, takenBack }
     private struct Observer {
         weak var owner: AnyObject?
         let event: (ThinkingState.Event) -> Void
     }
     private final class Connection {
-        weak var outbox: MessageOutbox?
+        weak var outbox: OutboxDriver?
         var sessions: [String: ThinkingSendTracker] = [:]
-        init(outbox: MessageOutbox) { self.outbox = outbox }
+        init(outbox: OutboxDriver) { self.outbox = outbox }
     }
     private static var connections: [ObjectIdentifier: Connection] = [:]
-    static func session(_ session: String, computer: String?, outbox: MessageOutbox) -> ThinkingSendTracker {
+    static func session(_ session: String, computer: String?, outbox: OutboxDriver) -> ThinkingSendTracker {
         let key = "\(computer ?? "")/\(session)"
         let identity = ObjectIdentifier(outbox)
         connections = connections.filter { $0.value.outbox != nil }
         let connection = connections[identity] ?? Connection(outbox: outbox)
         connections[identity] = connection
         if let tracker = connection.sessions[key] { return tracker }
-        let tracker = ThinkingSendTracker(session: session, outbox: outbox)
+        let tracker = ThinkingSendTracker(outbox: outbox)
         connection.sessions[key] = tracker
         return tracker
     }
@@ -47,50 +49,70 @@ final class ThinkingSendTracker {
     // reply, so it must not fold the bubble or take the space kept for it.
     var replyWait: Wait? { queueGrace == nil ? wait : nil }
     private var suspended: Wait?
-    private weak var outbox: MessageOutbox?
+    private weak var outbox: OutboxDriver?
+    private var listener: UUID?
+    private var stands: [String: Stand] = [:]
     private var queuedIDs: Set<String> = []
     private var agentIsWorking = false
     private var queueGrace: (deadline: TimeInterval, task: Task<Void, Never>)?
     var queueNow: @MainActor () -> TimeInterval = { CACurrentMediaTime() }
     var waitForQueueGrace: @MainActor (Duration) async throws -> Void = { try await Task.sleep(for: $0) }
 
-    private init(session: String, outbox: MessageOutbox) {
+    private init(outbox: OutboxDriver) {
         self.outbox = outbox
-        outbox.observe(session: session, owner: self) { [weak self, weak outbox] event in
-            guard let self else { return }
-            switch event {
-            case let .delivered(id, _):
-                let now = CACurrentMediaTime()
-                if let tap = self.taps.removeValue(forKey: id) {
-                    let elapsed = now - tap.at
-                    Task { [latency = self.latency] in
-                        let connection = await tap.receiptConnection?() ?? tap.connection
-                        latency.record(elapsed, connection: connection)
-                    }
-                }
-                if self.wait?.id == id, self.wait?.acceptedAt == nil {
-                    self.wait?.acceptedAt = now
-                    self.emit(.accepted(id: id, at: now))
-                    self.startTimeout(id: id, at: now)
-                } else if self.suspended?.id == id {
-                    self.suspended?.acceptedAt = now
-                }
-                self.reconcile()
-            case .attachmentLimitsChanged:
-                break
-            case .changed, .failed, .replaced, .relocated:
-                for (id, tap) in self.taps {
-                    if outbox?.holds(recordID: id) == true { self.taps[id]?.knownToOutbox = true }
-                    else if tap.knownToOutbox, outbox?.hasAcceptance(recordID: id) != true {
-                        self.fail(id: id)
-                    }
-                }
-                self.reconcile()
-            }
+        listener = outbox.observe { [weak self] news in
+            if news.isStart || !news.messages.isEmpty { self?.follow() }
         }
     }
 
-    deinit { queueGrace?.task.cancel() }
+    /// Looks how the outbox has the messages that count here. One that it has
+    /// let go of while it was on its way has arrived.
+    private func follow() {
+        let ids = Set(taps.keys).union([wait?.id, suspended?.id].compactMap(\.self))
+        guard let outbox, !ids.isEmpty else { return }
+        let messages = outbox.messages()
+        for id in ids {
+            guard let message = messages.first(where: { $0.firstID == id || $0.id == id }) else {
+                switch stands.removeValue(forKey: id) {
+                case .onItsWay: accepted(id)
+                case .waiting, .stopped, .takenBack: fail(id: id)
+                case .taken, nil: break
+                }
+                continue
+            }
+            let stand: Stand = if message.takingBack != nil { .takenBack } else {
+                switch message.state {
+                case .onItsWay, .other: .onItsWay
+                case .waiting: .waiting
+                case .stopped: .stopped
+                case .taken: .taken
+                }
+            }
+            stands[id] = stand
+            if stand == .taken { accepted(id) }
+        }
+        reconcile()
+    }
+
+    private func accepted(_ id: String) {
+        let now = CACurrentMediaTime()
+        if let tap = taps.removeValue(forKey: id) {
+            let elapsed = now - tap.at
+            Task { [latency] in latency.record(elapsed, connection: await tap.receiptConnection?() ?? tap.connection) }
+        }
+        if wait?.id == id, wait?.acceptedAt == nil {
+            wait?.acceptedAt = now
+            emit(.accepted(id: id, at: now))
+            startTimeout(id: id, at: now)
+        } else if suspended?.id == id, suspended?.acceptedAt == nil {
+            suspended?.acceptedAt = now
+        }
+    }
+
+    isolated deinit {
+        queueGrace?.task.cancel()
+        if let listener { outbox?.stopObserving(listener) }
+    }
 
     func observe(owner: AnyObject, event: @escaping (ThinkingState.Event) -> Void) {
         observers.removeAll { $0.owner == nil || $0.owner === owner }
@@ -104,17 +126,12 @@ final class ThinkingSendTracker {
     func reconcile(queuedIDs: Set<String>? = nil, agentIsWorking: Bool? = nil) {
         if let queuedIDs { self.queuedIDs = queuedIDs }
         if let agentIsWorking { self.agentIsWorking = agentIsWorking }
-        if let id = wait?.id ?? suspended?.id, outbox?.wasWithdrawn(recordID: id) == true {
-            fail(id: id)
-        }
         if let wait {
-            let waitingForDispatch = wait.acceptedAt == nil && taps[wait.id]?.knownToOutbox == true
-                && outbox?.isAwaitingAcceptance(recordID: wait.id) != true
-                && outbox?.hasAcceptance(recordID: wait.id) != true
-            let dispatchFailed = waitingForDispatch && outbox?.visibleProblem(for: wait.id)
-                .map { $0.kind != .waiting } == true
-            let queued = waitingForDispatch || self.queuedIDs.contains(wait.id)
-            if dispatchFailed || (queued && queueGraceExpired()) {
+            let stand = wait.acceptedAt == nil ? stands[wait.id] : nil
+            // The outbox says that a message waits only once it has done so for six seconds, and then its row says so, too.
+            let hasNotLeft = stand == .stopped || stand == .waiting
+            let queued = self.queuedIDs.contains(wait.id)
+            if hasNotLeft || (queued && queueGraceExpired()) {
                 clearQueueGrace()
                 suspended = wait
                 self.wait = nil

@@ -124,6 +124,8 @@ public enum CauseWords {
         case repairRoom = "repair_room"
         /// The page with the person's automations, where a restore has left some of them paused.
         case openAutomations = "open_automations"
+        /// The list of the person's computers, where a lost one can be removed.
+        case openComputers = "open_computers"
     }
 
     private struct Told: Decodable { let told: [Line] }
@@ -138,5 +140,16 @@ public enum CauseWords {
             Bridge.withBytes(request) { rules_causes($0, $1, reply) }
         }.1
         return (try? answer.get().told) ?? []
+    }
+
+    private struct NextTry: Encodable { let at: Int64, now: Int64, languages: [String] }
+
+    /// When something that waits is tried again, in Unix milliseconds of one clock. Nil once that time has passed. It's no promise that it works then.
+    public static func nextTry(at: Int64, now: Int64, languages: [String]) -> SharedSentence? {
+        guard let request = try? Bridge.encode(NextTry(at: at, now: now, languages: languages)) else { return nil }
+        let answer: Result<SharedSentence?, Refusal> = Bridge.call { reply in
+            Bridge.withBytes(request) { rules_next_try($0, $1, reply) }
+        }.1
+        return (try? answer.get()) ?? nil
     }
 }

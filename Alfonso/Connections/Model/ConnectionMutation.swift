@@ -5,7 +5,6 @@ enum ConnectionMutationFeedback: Equatable {
     case saved, savedRefreshUnavailable, unchanged
     /// The causes only say why. What the app does goes by the code and the field.
     case declined, checkUnavailable, failed(code: String?, field: ConnectionWire.Refusal.Field?, causes: Trouble.Causes? = nil)
-    case removalUnverifiable, removalChanged, removalPending(PermissionGrant, PermissionPendingAnswer = .init())
     /// The tools on the screen are no longer the ones that wait, so none was approved.
     case toolsChanged
     /// The answer to an approval was lost, and the list still has its tools.
@@ -22,22 +21,23 @@ struct ConnectionPolicyDecision {
 }
 
 struct ConnectionRuleDecision {
-    fileprivate let draftID: UUID
-    fileprivate let revision: UUID
-    fileprivate let request: ConnectionWire.RuleAdd
+    let draftID: UUID
+    let revision: UUID
+    let request: ConnectionWire.RuleAdd
+    let presentation: ConnectionPresentation
+    let subject: String?
+    let policy: ConnectionWire.Policy?
 }
 
 enum ConnectionEdit {
     case set(action: String, effect: ConnectionWire.PolicyEffect)
     case add(ConnectionWire.RuleAdd)
-    case remove(ConnectionRemovalReview)
     case approve([ConnectionWire.WaitingTool])
 
     var operation: FedOperation {
         switch self {
         case .set: .policiesSet
         case .add: .rulesAdd
-        case .remove: .permissionsRevoke
         case .approve: .connectionsToolsApprove
         }
     }
@@ -47,7 +47,6 @@ enum ConnectionEdit {
         case .set(let action, let effect): .setPolicy(connectionID: key.connectionID, action: action, effect: effect)
         case .add(let add): .addRule(add)
         case .approve(let tools): .approveTools(connectionID: key.connectionID, tools: tools)
-        case .remove: nil
         }
     }
 
@@ -60,7 +59,7 @@ enum ConnectionEdit {
             return after.uniquePolicy(for: action)?.setting == .explicit(effect)
         case .add(let add):
             return !before.rules.contains(where: add.matches) && after.rules.contains(where: add.matches)
-        case .remove, .approve: return false
+        case .approve: return false
         }
     }
 
@@ -92,7 +91,6 @@ struct ConnectionPendingMutation {
     let edit: ConnectionEdit
     let baseline: ConnectionWire.PolicyList?
     var phase: Phase = .sending
-    var removalReceipt: PermissionRuleRemovalCoordinator.Receipt?
 
     var readbackID: UUID? {
         if case .readback(let id, _) = phase { id } else { nil }
@@ -143,8 +141,20 @@ extension ConnectionsModel {
     }
 
     func ruleDecision(in id: UUID) -> ConnectionRuleDecision? {
-        guard canAdd(in: id), let request = addRequest(for: id) else { return nil }
-        return .init(draftID: id, revision: decisionID, request: request)
+        guard canAdd(in: id), let draft, let request = addRequest(for: id) else { return nil }
+        return .init(draftID: id, revision: decisionID, request: request, presentation: draft.presentation,
+                     subject: selectedConnection?.plugin, policy: policyRow(for: request.action))
+    }
+
+    func isCurrentRule(_ decision: ConnectionRuleDecision) -> Bool {
+        guard let current = ruleDecision(in: decision.draftID), current.revision == decision.revision,
+              current.presentation == decision.presentation, current.policy == decision.policy,
+              current.subject.map({ Data($0.utf8) }) == decision.subject.map({ Data($0.utf8) }),
+              current.request.connectionID.utf8.elementsEqual(decision.request.connectionID.utf8),
+              current.request.action.utf8.elementsEqual(decision.request.action.utf8) else { return false }
+        if case .agent(let currentID) = current.request.holder, case .agent(let chosenID) = decision.request.holder,
+           !currentID.utf8.elementsEqual(chosenID.utf8) { return false }
+        return current.request == decision.request
     }
 
     @discardableResult
@@ -152,6 +162,25 @@ extension ConnectionsModel {
         guard decision.revision == decisionID, let draft, draft.id == decision.draftID,
               canAdd(in: draft.id), addRequest(for: draft.id) == decision.request else { return false }
         return begin(.add(decision.request), in: draft.presentation)
+    }
+
+    func ruleSigningFinished(_ result: ConnectionRuleSending.Result, for decision: ConnectionRuleDecision) {
+        let key = decision.presentation.key
+        guard accepts(decision.presentation), draft?.id == decision.draftID else { return }
+        mutationOperations[key] = .rulesAdd
+        switch result {
+        case .accepted(_, let unchanged), .acceptedHereOnly(_, let unchanged):
+            mutationFeedback[key] = unchanged ? .unchanged : .saved
+            reloadPolicies(for: key)
+            permissions?.read(only: key.computerID)
+        case .refused(let error):
+            let refusal = ConnectionWire.Refusal(error)
+            if refusal?.code == "email_rule_required" { draft?.requireAccount(for: decision.request) }
+            if refusal?.code == "unknown_connection" { connectionWasRefused(key); return }
+            mutationFeedback[key] = .failed(code: refusal?.code, field: refusal?.field, causes: Trouble.Causes(refusal: error))
+            if refusal?.code == "action_unavailable" { reloadPolicies(for: key) }
+        default: break
+        }
     }
 
     func canEdit(_ operation: FedOperation, in presentation: ConnectionPresentation) -> Bool {
@@ -184,9 +213,7 @@ extension ConnectionsModel {
         // tracked call alive for the existing presence sheet, even off screen.
         Task {
             defer { if invalidatedSends[key] == mutation.id { invalidatedSends[key] = nil } }
-            if case .remove(let review) = edit {
-                await performRemoval(review, on: source, mutation: mutation, dispatchAllowed: mayDispatch)
-            } else if let request = edit.request(for: key) {
+            if let request = edit.request(for: key) {
                 var isOffered = true
                 if mayDispatch() { isOffered = await source.client.isOperationAvailable(edit.operation.rawValue) }
                 guard isOffered, mayDispatch() else {
@@ -234,10 +261,6 @@ extension ConnectionsModel {
             if let list = policies.value, list.uniquePolicy(for: action) != mutation.baseline?.uniquePolicy(for: action) {
                 mutation.gate.invalidate()
             }
-        case .remove(let review):
-            if let policies = policies.value, policies.uniqueRule(for: review.rule.id) != review.rule { mutation.gate.invalidate() }
-            if case .loading = inventory { return }
-            if inventory.value.flatMap({ review.rule.joinedGrant(in: $0) }) != review.grant { mutation.gate.invalidate() }
         case .approve: break
         }
     }
@@ -275,15 +298,10 @@ extension ConnectionsModel {
 
     private func settle(_ settlement: SettledMutation, key: ConnectionKey, id: UUID) {
         guard let mutation = pending[key], mutation.id == id else { return }
-        if let receipt = mutation.removalReceipt { removals.recordSettlement(settlement, for: receipt) }
         switch settlement {
         case .unknown: return
         case .indeterminate: startReadback(.uncertain, key: key)
         case .notSent(let error), .refused(let error):
-            if error.unwrappingUndispatched is ManagementDispatchVeto, case .remove = mutation.edit {
-                finish(.removalChanged, key: key, id: id)
-                return
-            }
             if case .approve = mutation.edit, error.unwrappingUndispatched is ManagementDispatchVeto {
                 approvalWasRefused(.toolsChanged, key: key, id: id)
                 return
@@ -320,9 +338,6 @@ extension ConnectionsModel {
                 case .declined: finish(.declined, key: key, id: id)
                 default: startReadback(.uncertain, key: key)
                 }
-            case .remove(let review):
-                concludeRemoval(try? PermissionsReplyParser.revokeOutcome(from: body), PermissionsReplyParser.revokeCauses(from: body),
-                                review: review, id: id)
             case .approve(let tools):
                 switch try? JSONDecoder().decode(ConnectionWire.ToolApprovalOutcome.self, from: body) {
                 case .approved(let names) where names == Set(tools.map { Data($0.name.utf8) }):
@@ -359,7 +374,6 @@ extension ConnectionsModel {
                     reply?.uniquePolicy(for: action)?.setting == .explicit(effect)
                         || mutation.edit.narrowedRowIsAbsent(from: mutation.baseline, to: reply)
                 case .add: ruleID.flatMap { reply?.uniqueRule(for: $0) } != nil
-                case .remove(let review): reply?.isComplete == true && reply?.uniqueRule(for: review.rule.id) == nil
                 case .approve: false
                 }
                 finish(unchanged ? .unchanged : refreshed ? .saved : .savedRefreshUnavailable, key: key, id: mutation.id)
@@ -376,9 +390,8 @@ extension ConnectionsModel {
         }
     }
 
-    /// Permissions lists all rules when the connection's reply is too short.
-    /// Its labels can't prove which change landed. A fresh inventory permits
-    /// a new decision only after the previous call is no longer in flight.
+    /// The person has read the list again, and the previous call is no longer in flight, so they can decide anew. In a list that is too
+    /// short for all rules the added one can be missing. Adding it once more changes nothing then.
     func releaseAfterManualReview(_ key: ConnectionKey) {
         guard let mutation = pending[key], mutation.isUnconfirmed,
               let list = policies.value, !list.hasUnreadableRows else { return }
@@ -388,8 +401,8 @@ extension ConnectionsModel {
             // even if the unavailable action is no longer listed.
             guard list.uniquePolicy(for: action) != nil
                     || mutation.edit.narrowedRowIsAbsent(from: mutation.baseline, to: list) else { return }
-        case .add, .remove:
-            guard list.isComplete || (list.rulesOmitted != nil && inventory.value != nil) else { return }
+        case .add:
+            guard list.isComplete || list.rulesOmitted != nil else { return }
         case .approve: return
         }
         pending[key] = nil

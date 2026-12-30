@@ -85,24 +85,10 @@ struct ChatLoadProblemTests {
             var fields = ["cause": "session_restoring", "path": "/home/ada/garden"]
             fields["reason"] = reason
             #expect(words(fields) == sentence)
-            // A message meanwhile waits, and says the same.
-            var refusal: [String: FedJSONValue] = [
-                "runnerCode": .string("session_restoring"), "class": .string("transient"), "path": .string("/home/ada/garden"),
-            ]
-            if let reason { refusal["cause"] = .string(reason) }
-            let error = FedFailure.moduleError(code: "runner_refused", message: "", detail: .object(FedJSONObject(refusal)))
-            let now = Date(timeIntervalSince1970: 1_800_000_000)
-            let waits = SendProblem.forError(error, phoneIsOnline: true, at: now, computerName: "Studio")
-            #expect(waits.kind == .waiting && waits.title == "Waiting for this chat to come back")
-            #expect(waits.explanation == sentence + " This message goes out when the chat is back and Alfonso is open.")
         }
         let gone = FedFailure.moduleError(code: "session_not_backed_up", message: "", detail: nil)
         #expect(ChatLoadProblem(gone).sentence(computerName: "Studio")
             == "This chat's messages are missing on Studio, and the backup doesn't hold them.")
-        let final = FedFailure.moduleError(code: "runner_refused", message: "", detail: .object([
-            "runnerCode": .string("session_not_backed_up"), "class": .string("permanent"),
-        ]))
-        #expect(SendProblem.forError(final, phoneIsOnline: true, at: Date(), computerName: "Studio").kind == .refused)
         #expect(words(["cause": "a_later_cause"]) == nil)
     }
 

@@ -89,9 +89,13 @@ struct SecretTroubleTests {
             await page.revoke(try #require(page.entries.first?.grants.first), on: page.session)
             return try #require(page.notice)
         }
-        let now = try await notice(try Self.refusal("store_error", Self.unreadable)), before = try await notice(try Self.refusal("store_error"))
+        let code = "pairing_unavailable"
+        let now = try await notice(try Self.refusal(code, Self.unreadable)), before = try await notice(try Self.refusal(code))
         #expect(now.short == "Not revoked. The vault can’t read its data.")
         #expect(before.reason == nil && now.text == before.text)
+        // After `store_error` the permission may have ended all the same, so no reason may follow that sounds as if it hadn't.
+        let unsure = try await notice(try Self.refusal("store_error", Self.unreadable))
+        #expect(unsure.reason == nil && unsure.text == "It isn't known whether this was revoked. Pull down to check.")
     }
 
     @Test func aDeletionThatWasRefusedKeepsItsOutcomeBeforeTheReason() async throws {

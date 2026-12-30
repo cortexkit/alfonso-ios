@@ -23,6 +23,8 @@ struct LocatedFlow: Equatable, Identifiable {
     let flow: FlowSummary
     let computerID: String
     let computerName: String
+    /// Set while a review after a restore holds it back.
+    var held: AutomationReview.Held?
 
     var id: ID { ID(computer: computerID, flow: flow.flowId) }
     var group: FlowGroupID {

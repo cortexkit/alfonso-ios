@@ -45,12 +45,12 @@ struct AppStoresSwapTests {
 
     @Test func everyStoreIsAnotherOne() async throws {
         let stores: [(name: String, instance: @MainActor () -> AnyObject)] = [
-            ("UnsentDraftStore", { UnsentDraftStore.shared }), ("OutboxPersistence", { OutboxPersistence.standard }),
-            ("MessageOutbox", { MessageOutbox.shared }), ("ChatUploadStore", { ChatUploadStore.shared }),
+            ("UnsentDraftStore", { UnsentDraftStore.shared }), ("WrittenStore", { AppStores.current.written }),
+            ("OutboxDriver", { AppStores.current.outbox }), ("SendingComputers", { AppStores.current.sendingComputers }),
             ("ChatListCopies", { AppStores.current.chatCopies }), ("SentMessageStore", { SentMessageStore.shared }),
             ("SentPhotoStore", { SentPhotoStore.shared }), ("SessionRouteRegistry", { SessionRouteRegistry.shared }),
             ("AgentFleetDiskCache", { AgentFleetDiskCache.standard }), ("AskDraftStore", { AskDraftStore.standard }),
-            ("UnknownRoomShares", { UnknownRoomShares.shared }), ("AccountDeletionCenter", { AccountDeletionCenter.live }),
+            ("AccountDeletionCenter", { AccountDeletionCenter.live }),
             ("AttachmentRefusalLog", { AttachmentRefusalLog.shared }), ("PushWakeLog", { PushWakeLog.shared }),
             ("AvatarRenderDiagnosticLog", { AvatarRenderDiagnosticLog.shared }),
             ("VoiceRecordingStore", { VoiceRecordingStore.shared }),
@@ -58,7 +58,7 @@ struct AppStoresSwapTests {
             ("OccipitalThumbnailStore", { OccipitalThumbnailStore.shared }), ("BoardSnapshotStore", { BoardSnapshotStore.shared }),
             ("RoomCacheStore", { RoomCacheStore.shared }), ("CatalogLogoStore", { CatalogLogoStore.shared }),
             ("CatalogPluginFaces", { CatalogPluginFaces.shared }), ("SiteIconStore", { SiteIconStore.shared }),
-            ("PermissionsCache", { PermissionsCache.shared }), ("ShareTargetsPublisher", { ShareTargetsPublisher.shared }),
+            ("PermissionsMemory", { AppStores.current.permissions }), ("ShareTargetsPublisher", { ShareTargetsPublisher.shared }),
             ("AccountDeletionGate", { AccountDeletionGate.live }), ("DeviceTokenRenewal", { DeviceTokenRenewal.shared }),
             ("AppearancePreference", { AppearancePreference.shared }), ("SharedPreferences", { SharedPreferences.current }),
             ("AgentHistoryPreferences", { AgentHistoryPreferences.shared }), ("SendEffectSettings", { SendEffectSettings.shared }),
@@ -70,7 +70,7 @@ struct AppStoresSwapTests {
             ("ConfigConsentKeyRegistry", { ConfigConsentKeyRegistry.shared }), ("DeviceApprovalModel", { DeviceApprovalModel.shared }),
             ("DeviceApprovalNoticeInbox", { DeviceApprovalNoticeInbox.shared }),
             ("AgentCreatureDirectory", { AgentCreatureDirectory.shared }), ("ChatLinks", { ChatLinks.shared }),
-            ("ChatAttachmentLimitsStore", { ChatAttachmentLimitsStore.shared }), ("VoiceWordListCache", { VoiceWordListCache.shared }),
+            ("VoiceWordListCache", { VoiceWordListCache.shared }),
         ]
         try await withTwoContainers { _, second in
             let before = stores.map { $0.instance() }
@@ -90,20 +90,16 @@ struct AppStoresSwapTests {
         let drafts = UnsentDraftStore.shared
         drafts.setText("draft", for: .init(computer: "computer", place: .chat, id: "session"))
         await drafts.settledForTesting()
-        let staged = try await OutboxPersistence.standard.storeDraft(
-            MessageAttachment(mime: "text/plain", filename: "a.txt", data: Data("a".utf8)))
-        try await ChatUploadStore.shared.preparing(computer: "computer", session: "session", message: "message")
-        let outbox = RoomPostOutbox(directory: RoomPostOutbox.standardDirectory) { _ in nil }
-        _ = try outbox.enqueue(.init(destination: .init(computer: "computer", roomId: "room"), sendId: UUID().uuidString,
-                                     text: "post", urgent: false))
         await AppStores.current.chatCopies.write(
             Data("chat".utf8), for: .init(computer: "computer", harness: "harness", session: "session"))
         AppStores.current.toolDesigns.keep(ToolDisplayCache(templates: ["template": "{}"]))
-        _ = await SentMessageStore.shared.append(SentMessage(id: "message", text: "sent"), forSession: "session")
+        await SentMessageStore.shared.keep(SentMessage(id: "message", text: "sent"), forSession: "session")
         await SentPhotoStore.shared.keep(Data("photo".utf8), message: "message", index: 0)
         SessionRouteRegistry.shared.publish(
             SessionRouteBinding(computer: 0, harness: "harness", session: "session", route: .occipital), computerID: "computer")
         AgentFleetDiskCache.standard.save(try await readTestCacheSnapshot(), computerKeys: ["key-a", "key-b"])
+        AppStores.current.joinedLists.save(.init(order: ["key-a"]))
+        try #require(AppStores.current.removedComputerKeyLists).save("{}", for: "computer")
         let picker = ModelPickerCacheWriter()
         picker.save(["model"], to: ModelPickerCache.file(computer: "computer", name: "names"))
         await picker.flush()
@@ -114,9 +110,6 @@ struct AppStoresSwapTests {
         var values = level.values
         values.time.toggle()
         #expect(ChatLevelTuningStore(table: table).set(values, for: level.id))
-        try UnknownRoomShares.shared.add(.init(
-            shareId: "share", roomId: "room", computer: "computer", text: "text", sendId: "share", sharedAt: Date(),
-            problem: .shareMayHaveArrived(since: Date())))
         let pending = PendingEnrollmentFile.live
         try pending.access.write(pending.url, Data("{}".utf8))
         await LiveLocalNetworkPermissionWarmer(browse: {}).warm()
@@ -138,8 +131,8 @@ struct AppStoresSwapTests {
         RoomCacheStore.shared.saveList(.init(rows: []))
         await RoomCacheStore.shared.settle()
         AvatarGenomeDiskStore.standard.save(.init(genome: "ab", type: "wild", version: 1), fingerprint: String(repeating: "a", count: 16))
-        await PermissionsCache.shared.write(
-            .init(version: "1", modules: [], checkedAt: Date(), agentNames: [:]), computerID: "computer")
+        AppStores.current.permissions.keep(Data("list".utf8), for: "computer")
+        _ = await AppStores.current.permissions.found(["computer"])
 
         ShareTargetsPublisher.shared.publishAgents(
             [.init(agentId: "agent", name: "Agent", computer: "computer", computerName: "Studio", session: "session")],
@@ -149,12 +142,12 @@ struct AppStoresSwapTests {
         // What tools look like is written a second after it was learned.
         let designs = AppStores.current.places.toolDesigns.path
         try #require(await ChatScreenSupport.eventually { FileManager.default.fileExists(atPath: designs) })
-        withExtendedLifetime(staged) {}
 
-        // The rest need a computer's or the account's reply, a connection or a
-        // drawing. Their places are checked by name below.
+        // The other places either belong to an earlier build or need a reply,
+        // a connection, or a drawing to be written.
         return (Set(InstalledPlaces.support.keys).subtracting(
-                    ["account deletion notice", "account deletion view", "room actions", "review reads", "connection state"]),
+                    ["unsent drafts", "outbox", "chat uploads", "room post outbox", "unknown room shares",
+                     "account deletion notice", "account deletion view", "room actions", "review reads", "connection state"]),
                 ["thumbnails", "boards", "rooms", "avatar genomes", "permissions"],
                 Set(InstalledPlaces.group.keys).subtracting(["notification pictures"]))
     }
@@ -172,6 +165,10 @@ struct AppStoresSwapTests {
                 }
             }
             check(written.support, InstalledPlaces.support, in: second.places.support)
+            for name in ["written.sqlite", "written.sqlite-wal", "written.sqlite-shm"] {
+                let path = second.places.support.appendingPathComponent("Alfonso/Written/\(name)").path
+                #expect(FileManager.default.fileExists(atPath: path), "\(name)")
+            }
             check(written.caches, InstalledPlaces.caches, in: second.places.caches)
             check(written.group, InstalledPlaces.group, in: try #require(second.places.group()))
 
@@ -278,11 +275,11 @@ struct AppStoresSwapTests {
 
             drafts.setText("draft", for: .init(computer: "computer", place: .chat, id: "session"))
             await drafts.settledForTesting()
-            _ = await sent.append(SentMessage(id: "message", text: "sent"), forSession: "session")
+            await sent.keep(SentMessage(id: "message", text: "sent"), forSession: "session")
             try tokens.store("token")
 
             #expect(try files(of: second) == [])
-            #expect(FileManager.default.fileExists(atPath: first.places.unsentDrafts.path))
+            #expect(FileManager.default.fileExists(atPath: first.places.written.path))
             #expect(FileManager.default.fileExists(atPath: first.places.sentMessages.path))
             #expect(second.settings.dictionaryRepresentation().isEmpty)
             #expect(tokens.load() == "token")

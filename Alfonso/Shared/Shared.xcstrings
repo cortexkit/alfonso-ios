@@ -1,6 +1,24 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "cancel_action": {
+      "comment": "Button that closes a confirmation without taking its action.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vazgeç"
+          }
+        }
+      }
+    },
     "span_hours": {
       "comment": "A span of time, alone or inside a sentence such as “Ends in 4 min”. h stands for hours. hours: a number, 1 or more.",
       "extractionState": "manual",

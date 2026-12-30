@@ -17,10 +17,10 @@ struct ChatLevelsTableTests {
             try #require(parts.count == 2)
             digests[String(parts[1])] = String(parts[0])
         }
-        for resource in [ChatLevelsTable.Resource.levels, .toolKinds] {
-            let expected = try #require(digests["\(resource.rawValue).json"])
-            #expect(digest(try ChatLevelsTable.readBundledResource(resource)) == expected)
-        }
+        let kinds = ChatLevelsTable.Resource.toolKinds
+        #expect(try digest(ChatLevelsTable.readBundledResource(kinds)) == #require(digests["\(kinds.rawValue).json"]))
+        // The levels come from the shared library, so its own recording says what they are.
+        #expect(try ChatLevelsTable.readBundledResource(.levels) == Data(Self.recordedLevels().utf8))
         #expect(Bundle.main.url(forResource: "chat-levels", withExtension: "json") == nil)
         #expect(Bundle.main.url(forResource: "README", withExtension: "md") == nil)
         #expect(Bundle.main.url(forResource: "SHA256SUMS", withExtension: nil) == nil)
@@ -29,7 +29,7 @@ struct ChatLevelsTableTests {
 
     @Test func decodedDefaultsAndLabelsMatchPinnedLevels() throws {
         let table = try loadTable()
-        let expected = try fixtureObject("chat-levels.json")
+        let expected = try #require(JSONSerialization.jsonObject(with: Data(Self.recordedLevels().utf8)) as? [String: Any])
         #expect(table.defaultLevel == expected["default_level"] as? String)
 
         let kinds = table.kinds.map { kind -> [String: Any] in
@@ -85,6 +85,25 @@ struct ChatLevelsTableTests {
         #expect(table.kind(for: "not-a-pinned-tool") == "other")
     }
 
+    /// The app has the table's names in its own languages. In English they stay the library's, so a new one there is noticed here.
+    @Test func theAppsNamesAreTheLibrarysInEnglish() throws {
+        let table = try loadTable()
+        for level in table.levels {
+            #expect(level.title == level.name)
+            #expect(level.about("Ada") == level.sentence.replacingOccurrences(of: "{agent}", with: "Ada"))
+        }
+        for kind in table.kinds {
+            // The library's own name for this one changes with its next version.
+            #expect(kind.title == (kind.id == "commentary" ? "Work notes" : kind.label), "\(kind.id)")
+            #expect(kind.shortTitle == kind.shortForm, "\(kind.id)")
+        }
+        for stretch in table.stretches { #expect(stretch.title == stretch.label) }
+        for width in table.widths { #expect(width.title == width.label) }
+        // What a newer library adds stands as it writes it.
+        let new = ChatLevelsTable.Kind(id: "new", label: "Something new", shortForm: "Two lines", canStandApart: true)
+        #expect(new.title == "Something new" && new.shortTitle == "Two lines")
+    }
+
     @Test(arguments: [ChatLevelsTable.Resource.levels, .toolKinds])
     func damagedResourceReportsFailureWithoutReturningATable(_ damaged: ChatLevelsTable.Resource) throws {
         var failures: [Error] = []
@@ -105,6 +124,12 @@ struct ChatLevelsTableTests {
     private func fixtureObject(_ name: String) throws -> [String: Any] {
         let data = try Data(contentsOf: Self.fixtures.appendingPathComponent(name))
         return try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
+    }
+
+    private static func recordedLevels() throws -> String {
+        let call = try Data(contentsOf: TestFolders.repository
+            .appendingPathComponent("AlfonsoTests/Fixtures/occipital-ffi-vectors/chat-levels.json"))
+        return try #require((JSONSerialization.jsonObject(with: call) as? [String: Any])?["response"] as? String)
     }
 
     private func digest(_ data: Data) -> String {

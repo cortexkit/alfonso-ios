@@ -38,10 +38,11 @@ struct CardAuditPreviewTests {
 
     private func prepareBasalPage(_ card: BasalFlowCardSamples.Card, record: ElicitationRecord,
                                   window: UIWindow) async throws {
-        let heading = card == .flowSecrets ? "Install sample-vault" : record.prompt
+        let heading = card == .flowSecrets ? "Install the automation “sample-vault”?" : record.prompt
         let appeared = await WatchTestSupport.eventually { basalElement(heading, in: window) != nil }
         try #require(appeared, "\(card.rawValue) labels: \(SecretUseSamples.accessibilityLabels(in: window))")
-        #expect(basalElement("Automations asks", in: window) != nil)
+        // The signed card says where the automation runs, and the others say who asks.
+        #expect(basalElement(card == .flowSecrets ? "Runs on Studio" : "Automations asks", in: window) != nil, "\(SecretUseSamples.accessibilityLabels(in: window))")
         let viewport = window.convert(window.bounds, to: window.screen.coordinateSpace)
         if card == .flowSecrets {
             for name in ["inventory-token", "status-token"] {

@@ -349,18 +349,13 @@ struct ChatSayPictureTests {
     }
 
     private func controller(over host: PictureHost) -> AlfonChatViewController {
-        AlfonChatViewController(agentLabel: "Pictures", session: SayPictureSamples.session, sender: PictureSender(),
-                                client: host, harness: "broca", levelWiring: .fixture())
+        AlfonChatViewController(agentLabel: "Pictures", session: SayPictureSamples.session,
+                                client: host, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
     }
 
     private static func picture(in root: UIView) -> TranscriptSpokenImageView? {
         (root as? TranscriptSpokenImageView) ?? root.subviews.lazy.compactMap(picture(in:)).first
     }
-}
-
-private struct PictureSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
 }
 
 /// Serves the small version from recorded replies, in order and then the last

@@ -21,6 +21,8 @@ import UIKit
         let model = environment.connections
         model.updateComputers([client.source, second.source], accountID: "signed-in")
         router.startHome()
+        let inventory = ConnectionsFixture.permissionDriver(client)
+        router.usePermissionsForTesting(inventory)
         let navigation = router.navigation
         let host = try ConnectionsPageHost(navigation, category: appearance.category)
         defer { router.stop(); host.close() }
@@ -57,7 +59,7 @@ import UIKit
 
         try host.tap("connection-overview-0")
         let page = try #require(navigation.topViewController as? ConnectionPage)
-        try await readTestProgress { model.policies.value != nil && model.inventory.value != nil &&
+        try await readTestProgress { model.policies.value != nil && !model.removals.isEmpty &&
             model.roster.value != nil && model.recent.hasReadPage && !model.isCheckingEditOperations }
         _ = host.texts()
         try await capture("04-connection-top")
@@ -103,14 +105,11 @@ import UIKit
         try await readTestProgress { model.feedback == .failed(code: "public_mail_domain", field: nil) }
         _ = host.texts()
         try await capture("13-add-domain-error")
-        try host.tap(label: "Cancel")
+        try await host.cancelAndDiscard(from: page)
         try await readTestProgress { page.presentedViewController == nil }
         try host.tap(label: "Back")
         try host.tap(label: "Back")
 
-        let inventory = PermissionsFleetViewModel(computers: [client.source], resolveAgentNames: { _ in ["ale": "ALE"] },
-                                                    fleet: PermissionsFleetContext(), cache: nil)
-        router.usePermissionsInventoryForTesting(inventory)
         UIView.performWithoutAnimation { router.open(.permissions(.holders)) }
         try await readTestProgress { host.texts().contains("Any Fonso") }
         try await capture("14-permissions")
@@ -199,7 +198,7 @@ import UIKit
                                                                   rules: [card, domain, whole, deny, any])))
 
         func grant(_ id: String, _ scope: String, _ label: String, holder: [String: String]) -> [String: Any] {
-            var row = RemovalInventoryFixture.row(id: id, scope: scope)
+            var row = ConnectionsFixture.permissionRow(id: id, scope: scope)
             row["holder"] = holder
             row["scope_label"] = label
             row["subject_label"] = "Gmail · work: Send mail"
@@ -213,8 +212,7 @@ import UIKit
         let grants = [cardGrant, grant("agent-domain", "target_rule", "ALE may send mail to anyone at aab.com", holder: agent),
                       grant("agent-whole", "action_rule", "ALE may send mail every time", holder: agent), refusal,
                       grant("any-domain", "target_rule", "Any Fonso may send mail to anyone at aab.com", holder: ["kind": "any"])]
-        let inventory = try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list(grants),
-                                                            method: FedOperation.permissionsListAll.rawValue)
+        let inventory = ConnectionsFixture.permissionList(grants)
         await client.respond(.permissionsListAll, .body(inventory))
         await client.respond(.rulesAdd, .refused("public_mail_domain"))
 

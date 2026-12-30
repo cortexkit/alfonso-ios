@@ -166,8 +166,8 @@ import UIKit
         let source = try #require(message.wakeResolution?.notice)
         message.noticeMeasurement = try #require(await NoticeCardView.prepare(source,
             width: 402 - 2 * TranscriptRowView.horizontalPadding, textSize: RichTextStyleTable.contentSizeCategory))
-        let chat = AlfonChatViewController(agentLabel: "ALE", session: "ses_head", sender: ChatScreenSupport.SilentSender(),
-            client: set.computer, harness: "opencode2", levelWiring: .fixture(), isForeground: { true })
+        let chat = AlfonChatViewController(agentLabel: "ALE", session: "ses_head",
+            client: set.computer, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), isForeground: { true })
         var presentation: ToolPagePresentation?
         chat.toolPagePresent = { presentation = $0 }
         let row = drawRow(.turn(message), linkScope: chat.linkScope)

@@ -101,11 +101,15 @@ enum ChatLoadProblem: Equatable, Sendable {
         }
     }
 
+    static func moved(_ fonso: String?, to computer: String? = nil) -> String {
+        String(localized: computer.map { .Chat.stopMovedTo(name: fonso, computer: $0) } ?? .Chat.stopMoved(name: fonso))
+    }
+
     /// `hasMessages`: the chat shows what the phone still has, so only what is new can't be read.
     func sentence(computerName: String?, hasMessages: Bool = false) -> String {
         switch self {
         case .agentMoved:
-            return SendProblem.moved(agentName: nil)
+            return Self.moved(nil)
         case .chatNotReadable:
             return String(localized: .Chat.chatPrivate)
         case .unlockingAfterRestart:

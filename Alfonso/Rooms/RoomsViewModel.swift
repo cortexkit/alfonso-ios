@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// Drives the Rooms surface: a rooms list plus one open room's transcript.
 /// The list is read from every paired computer, and each room is read and
@@ -30,7 +31,10 @@ final class RoomsViewModel {
     private(set) var status: Status = .idle
     let lifecycle: RoomLifecycleActions
     private let sharedActivity = SharedRoomActivity()
-    let postOutbox: RoomPostOutbox
+    let outbox: OutboxDriver
+    /// The posts that the outbox has for each room, oldest first.
+    private var outboxPosts: [String: [SendingRules.Message]] = [:]
+    @ObservationIgnored private var outboxListener: UUID?
     private(set) var waitingForCreate = false
     private var createWaitGeneration: UUID?
     private(set) var canRepair = false
@@ -112,6 +116,11 @@ final class RoomsViewModel {
     private func restoreDraft(in roomId: String) {
         guard !restoredDrafts.contains(roomId), let key = savedDraftKey(roomId) else { return }
         restoredDrafts.insert(roomId)
+        // From now on this room has its draft in memory. So the words of a post that couldn't be sent have to come here as well, and not
+        // only into the storage.
+        for key in [key] + otherDraftKeys(than: key) {
+            savedDrafts?.open(key, on: self) { [weak self] in self?.putBack($0.text, in: roomId) }
+        }
         guard drafts[roomId] == nil else { return saveDraft(in: roomId) }
         guard let savedDrafts else { return }
         if savedDrafts.text(for: key).isEmpty,
@@ -123,7 +132,7 @@ final class RoomsViewModel {
     }
 
     private func otherDraftKeys(than key: UnsentDraftStore.Key) -> [UnsentDraftStore.Key] {
-        clients.compactMap(\.computerID).filter { $0 != key.computer }
+        computerKeys.filter { $0 != key.computer }
             .map { .init(computer: $0, place: key.place, id: key.id) }
     }
 
@@ -132,8 +141,8 @@ final class RoomsViewModel {
     private func savedDraftKey(_ roomId: String) -> UnsentDraftStore.Key? {
         guard savedDrafts != nil,
               let index = sharedActivity.pinnedComputers[roomId] ?? roomComputers[roomId] ?? (clients.count == 1 ? 0 : nil),
-              clients.indices.contains(index), let computer = clients[index].computerID else { return nil }
-        return UnsentDraftStore.Key(computer: computer, place: .room, id: roomId)
+              computerKeys.indices.contains(index) else { return nil }
+        return UnsentDraftStore.Key(computer: computerKeys[index], place: .room, id: roomId)
     }
 
     /// Whom `text` addresses in the open room: everyone, its named members,
@@ -163,6 +172,9 @@ final class RoomsViewModel {
     /// Each computer's last rooms list that was read, so a computer that
     /// can't be read keeps its rooms listed.
     private var lastLists: [[RoomsListRow]?]
+    /// Makes one list of them, and says which computer serves a room that several list.
+    @ObservationIgnored private let joined: JoinedLists
+    @ObservationIgnored private var isHandingIn = false
     private var listHubs: [Int: RoomHubAvailability] = [:]
     private var openRoomHub: RoomHubAvailability?
     /// The computers whose latest list read failed, as indexes into the
@@ -379,17 +391,18 @@ final class RoomsViewModel {
     convenience init(client: any ManagementClient,
                      cache: RoomCacheStore? = nil,
                      creatures: AgentCreatureDirectory = .shared,
-                     postOutbox: RoomPostOutbox? = nil,
+                     outbox: OutboxDriver? = nil,
                      sleep: @escaping @MainActor (Duration) async -> Void = { try? await Task.sleep(for: $0) }) {
-        self.init(clients: [client], cache: cache, creatures: creatures, sleep: sleep, postOutbox: postOutbox)
+        self.init(clients: [client], cache: cache, creatures: creatures, sleep: sleep, outbox: outbox)
     }
 
     /// `clients` holds every paired computer's client, and at least one;
     /// `computerNames` their names and `computerKeys` their public keys, in
-    /// the same order. Without keys, the computers are named by their place
-    /// in `clients`. With a `cache`, the model opens on the rooms list it
+    /// the same order. Without keys, each computer is known by its client's
+    /// `computerID`, or by its place in `clients` when that has none. With a `cache`, the model opens on the rooms list it
     /// stored last.
     init(clients: [any ManagementClient],
+         joined: JoinedLists? = nil,
          computerNames: [String] = [],
          computerKeys: [String] = [],
          machineIDs: @escaping () -> [String: String] = { ComputerMachineIDs.load() },
@@ -401,7 +414,7 @@ final class RoomsViewModel {
            listNoticeReadGap: Duration = .seconds(10),
            lifecycleActions: RoomLifecycleActions? = nil,
            shareTargets: ShareTargetsPublisher? = nil,
-           postOutbox: RoomPostOutbox? = nil,
+           outbox: OutboxDriver? = nil,
            savedDrafts: UnsentDraftStore? = nil,
            seenInApp: SeenInApp? = nil) {
         precondition(!clients.isEmpty, "the rooms model needs a computer to read")
@@ -410,9 +423,10 @@ final class RoomsViewModel {
         self.savedDrafts = savedDrafts
         listNoticeReads = NoticeReadPacer(gap: listNoticeReadGap)
         self.clients = clients
+        self.joined = joined ?? JoinedLists(clients: clients)
         self.computerNames = computerNames
         self.computerKeys = computerKeys.count == clients.count
-            ? computerKeys : clients.indices.map { "computer \($0)" }
+            ? computerKeys : clients.enumerated().map { $1.computerID ?? "computer \($0)" }
         self.machineIDs = machineIDs
         self.cache = cache
         lifecycle = lifecycleActions ?? RoomLifecycleActions(storageURL: cache == nil ? nil : RoomLifecycleActions.defaultURL)
@@ -420,15 +434,21 @@ final class RoomsViewModel {
         listReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
         self.creatures = creatures
         self.sleep = sleep
-        let keys = self.computerKeys
-        self.postOutbox = postOutbox ?? RoomPostOutbox(now: now) { key in
-            guard let index = keys.firstIndex(of: key) else { return nil }
-            return .init(client: clients[index], name: computerNames.indices.contains(index) ? computerNames[index] : nil)
+        self.outbox = outbox ?? AppStores.current.outbox
+        // The list can change without a rooms list being read: when the fleet's reads find a computer silent, its shared rooms go to one
+        // that answers.
+        self.joined.observe { [weak self] news in
+            guard let self, news.rooms != nil, self.listRead, !self.isHandingIn else { return }
+            self.joinRooms()
         }
         restoreList()
         cache?.pruneStale()
-        self.postOutbox.onReceipt = { [weak self] entry, receipt in self?.postReceived(entry, receipt: receipt) }
-        self.postOutbox.retryAllNow()
+        outboxListener = self.outbox.observe { [weak self] news in
+            if news.isStart || !news.messages.isEmpty { self?.readOutboxPosts() }
+        }
+        readOutboxPosts()
+        // The app starts the outbox by itself, and this finds it running.
+        Task { [outbox = self.outbox] in await outbox.start() }
     }
 
     /// Shows the rooms list stored at the last launch, each row with the
@@ -444,10 +464,30 @@ final class RoomsViewModel {
             lists[computer]?.append(entry.row)
         }
         lastLists = lists
-        let merged = Self.merged(lists)
-        rooms = merged.rows
-        roomComputers = merged.computers
+        joinRooms(read: Array(lists.indices))
         listRead = true
+    }
+
+    /// Makes the one list of every computer's, after the lists of `read` have come.
+    private func joinRooms(read: [Int] = []) {
+        isHandingIn = true
+        joined.hears(read.compactMap { index in
+            lastLists[index].map { rows in
+                (index, .rooms(rows.map {
+                    .init(id: $0.id, headSeq: $0.headSeq ?? 0, active: $0.lastActivityAt.flatMap { Int64(exactly: $0.rounded()) })
+                }))
+            }
+        })
+        isHandingIn = false
+        let read = lastLists.map { Dictionary(($0 ?? []).map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first }) }
+        var served: [String: Int] = [:]
+        rooms = joined.rooms.compactMap { room in
+            guard let index = joined.index(of: room.computer), let row = read[index][room.room] else { return nil }
+            served[room.room] = index
+            return row
+        }
+        // A room that nobody lists any more can still be open, and a tapped notification can have named one that isn't listed yet.
+        roomComputers.merge(served) { _, listed in listed }
         publishShareRooms()
     }
 
@@ -663,74 +703,19 @@ final class RoomsViewModel {
                     return
                 }
             }
-            self.publishRooms()
+            self.publishRooms(read: [index])
         })
     }
 
-    private func publishRooms() {
-        let merged = Self.merged(lastLists)
-        rooms = merged.rows
-        roomComputers.merge(merged.computers) { _, listed in listed }
+    private func publishRooms(read: [Int] = []) {
+        joinRooms(read: read)
         listRead = true
-        publishShareRooms()
         if case .failed = status { status = .live }
         if status == .idle { status = .live }
         if let cache {
             let keys = computerKeys
-            cache.saveList(RoomCacheStore.StoredList(rows: merged.rows.map {
-                .init(row: $0, computer: keys[merged.computers[$0.id] ?? 0])
-            }))
+            cache.saveList(RoomCacheStore.StoredList(rows: rooms.map { .init(row: $0, computer: keys[roomComputers[$0.id] ?? 0]) }))
         }
-    }
-
-    /// Every computer's rooms as one list, with the computer that serves each
-    /// room, as an index into `lists`.
-    ///
-    /// One computer's list is kept exactly as it served it, so the list
-    /// matches every other client. With several, each computer's rows keep
-    /// their own order, and the lists interleave by last activity, newest
-    /// first: a row without a time counts as older than any row with one, and
-    /// equal times go to the earlier computer. A room that two computers both
-    /// list (as can happen after the agents in it move to another computer)
-    /// is listed once, from the copy with the higher `headSeq`, which has more
-    /// posts and so is the copy still in use (the earlier computer on a tie);
-    /// that computer serves it.
-    static func merged(_ lists: [[RoomsListRow]?]) -> (rows: [RoomsListRow], computers: [String: Int]) {
-        if lists.count == 1 {
-            let rows = lists.first.flatMap { $0 } ?? []
-            return (rows, Dictionary(rows.map { ($0.id, 0) }, uniquingKeysWith: { first, _ in first }))
-        }
-        var chosen: [String: (computer: Int, head: UInt64)] = [:]
-        for (computer, rows) in lists.enumerated() {
-            for row in rows ?? [] {
-                let head = row.headSeq ?? 0
-                if let held = chosen[row.id], held.head >= head { continue }
-                chosen[row.id] = (computer, head)
-            }
-        }
-        let queues = lists.enumerated().map { computer, rows in
-            (rows ?? []).filter { chosen[$0.id]?.computer == computer }
-        }
-        var next = Array(repeating: 0, count: queues.count)
-        var rows: [RoomsListRow] = []
-        var listed = Set<String>()
-        while true {
-            var pick: Int?
-            for computer in queues.indices where next[computer] < queues[computer].count {
-                guard let current = pick else {
-                    pick = computer
-                    continue
-                }
-                let candidate = queues[computer][next[computer]].lastActivityAt
-                let held = queues[current][next[current]].lastActivityAt
-                if let candidate, held.map({ candidate > $0 }) ?? true { pick = computer }
-            }
-            guard let computer = pick else { break }
-            let row = queues[computer][next[computer]]
-            next[computer] += 1
-            if listed.insert(row.id).inserted { rows.append(row) }
-        }
-        return (rows, chosen.mapValues(\.computer))
     }
 
     /// What the rooms list says about computers whose rooms couldn't be
@@ -996,7 +981,7 @@ final class RoomsViewModel {
         roomComputers[roomId] = computer
         snapshot = stored.snapshot
         events = stored.events
-        reconcilePosts([], events: stored.events, computer: computer, roomId: roomId)
+        tellOutbox(of: [], stored.events, in: .init(computer: computerKeys[computer], room: roomId))
         lastSeq = stored.lastSeq
         reachedStart = stored.reachedStart
         roomTakesPosts = stored.canPost
@@ -1106,6 +1091,7 @@ final class RoomsViewModel {
             openRoomHub = result.hub
             merge(result.events)
             reconcileSharedWrites(result.pending, scope: scope)
+            tellOutbox(of: result.pending, result.events, in: .init(computer: computerKeys[scope.computer], room: scope.roomId))
             settleRemovals(in: scope)
             // Only a read moves the cursor, because only a read returns everything
             // up to the point it served. A reply without that point falls back to
@@ -1227,7 +1213,7 @@ final class RoomsViewModel {
                 roomId: scope.roomId, sinceSeq: since, limit: Int(first - 1 - since))
             guard isCurrent(scope), !Task.isCancelled else { return }
             merge(result.events.filter { $0.seq < first })
-            reconcilePosts(result.pending, events: result.events, computer: scope.computer, roomId: scope.roomId)
+            tellOutbox(of: result.pending, result.events, in: .init(computer: computerKeys[scope.computer], room: scope.roomId))
             if since == 0 { reachedStart = true }
         } catch {
             guard isCurrent(scope), !Task.isCancelled else { return }
@@ -1363,8 +1349,8 @@ final class RoomsViewModel {
             for: .other, computer: computerName(openRoomScope?.computer ?? 0))
     }
 
-    /// Hands the draft to the outbox before clearing it. The room can draw the
-    /// post while the computer is still working on its first attempt.
+    /// Hands the draft to the outbox. The room draws the post at once, and the
+    /// words are in the field again when they couldn't be stored.
     func post(onAccepted: () -> Void = {}) async {
         guard let roomId = activeRoomId, let draft = drafts[roomId], !isSending else { return }
         let text = draft.text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -1377,19 +1363,54 @@ final class RoomsViewModel {
             return
         }
         let urgent = draft.urgent && offersUrgency && addressing(of: text) != .nobody
-        let computer = computer(for: roomId)
-        let request = RoomPostOutbox.Request(destination: .init(computer: computerKeys[computer], roomId: roomId),
-                                             sendId: UUID().uuidString, text: text, urgent: urgent)
-        do {
-            let firstAttempt = try postOutbox.enqueue(request)
-            drafts[roomId] = nil
-            saveDraft(in: roomId)
-            status = .live
-            onAccepted()
-            await firstAttempt?.value
-        } catch {
+        let computer = computer(for: roomId), key = savedDraftKey(roomId)
+        let letter = SendingRules.Letter(
+            id: OutboxDriver.newID(), to: .room(room: .init(computer: computerKeys[computer], room: roomId), urgent: urgent, answers: nil),
+            text: text, files: [], written: Int64(Date().timeIntervalSince1970 * 1000))
+        if let key { savedDrafts?.holdSending(text, id: letter.id, for: key) }
+        drafts[roomId] = nil
+        saveDraft(in: roomId)
+        status = .live
+        onAccepted()
+        guard case .done = await outbox.send(letter, from: .init()) else {
+            savedDrafts?.finishSending(letter.id)
+            putBack(text, urgent: draft.urgent, in: roomId)
             status = .failed(Self.postSaveFailure)
+            return
         }
+        // Until the room shows it, the room is read from the computer that has it.
+        sharedActivity.pinnedComputers[roomId] = computer
+    }
+
+    /// The words of a post are in its room's field again, before any that are there already.
+    private func putBack(_ words: String, urgent: Bool = false, in roomId: String) {
+        let now = drafts[roomId]
+        drafts[roomId] = RoomDraft(text: [words, now?.text ?? ""].filter { !$0.isEmpty }.joined(separator: "\n\n"),
+                                   urgent: urgent || now?.urgent == true)
+        saveDraft(in: roomId)
+    }
+
+    private func readOutboxPosts() {
+        var posts: [String: [SendingRules.Message]] = [:]
+        for message in outbox.messages() {
+            guard case let .room(room, _, _) = message.to else { continue }
+            posts[room.room, default: []].append(message)
+        }
+        if posts != outboxPosts { outboxPosts = posts }
+    }
+
+    /// What a computer has shown of a room says which posts have arrived. A
+    /// shared room has the same posts on each of its computers.
+    private func tellOutbox(of writes: [PendingRoomWrite], _ shown: [RoomEvent], in room: SendingRules.Room) {
+        guard outboxPosts[room.room]?.isEmpty == false else { return }
+        let pending = writes.map { write in
+            ["kind": write.isPost ? "post" : write.kind ?? "", "state": write.state.rawValue, "eventId": write.eventId, "sendId": write.sendId,
+             "reason": write.reason, "waiting": write.waiting?.rawValue].compactMapValues { $0 }
+        }
+        let answer = (try? JSONEncoder().encode(["pending": pending])).map { String(decoding: $0, as: UTF8.self) }
+        outbox.tell(.roomShows(room: room, events: shown.compactMap(\.eventId),
+                               posts: shown.filter { $0.beat == .post }.compactMap { $0.body?.sendId },
+                               oldest: events.compactMap(\.createdAt).min().map { Int64($0) }, answer: answer))
     }
 
     private static let postSaveFailure = String(localized: .Rooms.roomPostNotSaved)
@@ -2070,27 +2091,25 @@ extension RoomsViewModel {
     private var needsSharedRoomRead: Bool {
         guard let roomId = activeRoomId else { return false }
         return hubFault != nil || pendingRoomWrites.contains { $0.state != .rejected }
-            || postOutbox.posts(in: roomId).contains { $0.problem?.kind != .refused }
+            || outboxPosts[roomId]?.contains { !$0.hasStopped } == true
             // A removal that got no answer waits for the person's next tap.
             || pendingRoomActions.contains { $0.kind != .remove || $0.removalReceipt != nil }
     }
 
     var pendingPosts: [RoomPendingPost] {
         guard let origin = sharedOrigin else { return [] }
-        let server = pendingRoomWrites.filter { $0.isPost && $0.text != nil }.map { write in
-            let problem = write.state == .rejected ? RoomPostOutbox.refusal(write.reason,
-                at: Date(timeIntervalSince1970: (write.createdAt ?? 0) / 1_000),
-                computerName: computerName(origin.computer), reply: write.replyToSeq != nil) : nil
-            return RoomPendingPost(write: write, reasonLine: problem?.explanation,
-                removalFailure: sharedActivity.removalFailure(write.eventId, origin: origin), problem: problem)
+        let own = Set((outboxPosts[origin.roomId] ?? []).map(\.id))
+        let server = pendingRoomWrites.filter { $0.isPost && $0.text != nil && $0.sendId.map(own.contains) != true }.map { write in
+            RoomPendingPost(write: write, trouble: write.state == .rejected ? refusal(of: write, computer: origin.computer) : nil)
         }
-        let local = postOutbox.posts(in: origin.roomId).map { entry in
-            let write = PendingRoomWrite(eventId: entry.id, kind: "post",
-                state: entry.problem?.kind == .refused ? .rejected : .sending,
-                sendId: entry.id, text: entry.request.text, createdAt: entry.createdAt.timeIntervalSince1970 * 1_000)
-            let problem = postOutbox.visibleProblem(for: entry)
-            return RoomPendingPost(write: write, reasonLine: problem?.explanation, problem: problem,
-                                   local: true, urgent: entry.request.urgent)
+        let known = Set(server.compactMap(\.write.sendId))
+        let local = (outboxPosts[origin.roomId] ?? []).filter { !known.contains($0.id) }.map { message in
+            let write = PendingRoomWrite(eventId: message.id, kind: "post", state: message.hasStopped ? .rejected : .sending,
+                                         sendId: message.id, text: message.text, createdAt: Double(message.written))
+            let trouble = message.trouble()
+            // The room's hub has it, and the line below the post says what it waits for.
+            guard case .taken = message.state else { return RoomPendingPost(write: write, trouble: trouble, local: true) }
+            return RoomPendingPost(write: write, line: trouble?.title, local: true)
         }
         return server + local
     }
@@ -2248,31 +2267,35 @@ extension RoomsViewModel {
         }
     }
 
-    func dismissPost(_ row: RoomPendingPost, edit: Bool = false) async {
-        guard let origin = sharedOrigin, let id = row.write.sendId,
-              let current = pendingPosts.first(where: { $0.id == row.id && $0.local == row.local }),
-              !edit || current.problem?.kind == .refused else { return }
-        if current.local {
-            do {
-                guard try postOutbox.delete(id) else { return }
-            } catch {
-                status = .failed(String(localized: .Rooms.refusalNotCleared) + " " + RoomLifecycleWording.failure(error, computer: lifecycleComputerName(origin.computer)))
-                return
-            }
-        } else {
-            guard current.write.state == .rejected else { return }
-        }
-        if edit, let text = current.write.text {
-            let draft = composerText
-            composerText = draft + (draft.isEmpty || draft.hasSuffix("\n") ? "" : "\n") + text
-            if draft.isEmpty, current.urgent { composerUrgent = true }
-        }
-        if !current.local { _ = await dismissWrite(row.id, sendId: id, origin: origin) }
+    /// A refused post of another device: the person can take its words over, or let it go everywhere.
+    private func refusal(of write: PendingRoomWrite, computer: Int) -> MessageTrouble {
+        let reason = SharedRoomWording.reason(write.reason, for: .post(reply: write.replyToSeq != nil), computer: computerName(computer))
+        let failure = sharedOrigin.flatMap { sharedActivity.removalFailure(write.eventId, origin: $0) }
+        return MessageTrouble(title: SharedRoomWording.refusedPost, text: [reason, failure].compactMap(\.self).joined(separator: "\n\n"),
+                              detail: write.reason, buttons: write.sendId == nil ? [] : [
+                                  .init(command: .edit, title: String(localized: .Rooms.postEdit)),
+                                  .init(command: .delete, title: String(localized: .Rooms.postDelete)),
+                              ], isStopped: true)
     }
 
-    func resendPost(_ row: RoomPendingPost) {
-        guard row.local, row.problem?.kind == .waiting, let id = row.write.sendId else { return }
-        postOutbox.tryNow(id)
+    func carryOut(_ command: SendingRules.Command, on row: RoomPendingPost) async {
+        guard let origin = sharedOrigin, let id = row.write.sendId, pendingPosts.contains(where: { $0.id == row.id }) else { return }
+        if row.local {
+            let message = outbox.message(id)
+            let answer: SendingRules.Answer = switch command {
+            case .tryNow: await outbox.tryNow(id)
+            case .sendAgain: await outbox.sendAgain(id)
+            case .edit: await outbox.edit(id)
+            case .delete: await outbox.delete(id)
+            case .agree: await outbox.agree(id)
+            case .send, .takeIn, .other: .notNow
+            }
+            if command == .edit, case .done = answer, case .room(_, urgent: true, _)? = message?.to { drafts[origin.roomId]?.urgent = true }
+            return
+        }
+        guard row.write.state == .rejected, command == .edit || command == .delete else { return }
+        if command == .edit, let text = row.write.text { putBack(text, in: origin.roomId) }
+        _ = await dismissWrite(row.id, sendId: id, origin: origin)
     }
 
     func dismissLifecycleRefusal(_ row: RoomPendingRefusal) async {
@@ -2309,25 +2332,6 @@ extension RoomsViewModel {
         sharedActivity.add(write, origin: origin)
     }
 
-    private func postReceived(_ entry: RoomPostOutbox.Entry, receipt: RoomWriteReceipt) {
-        let destination = entry.request.destination
-        guard let computer = computerKeys.firstIndex(of: destination.computer) else { return }
-        let origin = SharedRoomOrigin(computer: computer, roomId: destination.roomId)
-        guard sharedOrigin != origin || !events.contains(where: { $0.body?.sendId == entry.id }) else { return }
-        recordReceipt(receipt, kind: "post", sendId: entry.id, origin: origin,
-                      text: entry.request.text, createdAt: entry.createdAt)
-    }
-
-    private func reconcilePosts(_ writes: [PendingRoomWrite], events: [RoomEvent], computer: Int, roomId: String) {
-        let ids = Set(writes.filter(\.isPost).compactMap(\.sendId) + events.compactMap { $0.body?.sendId })
-        guard !ids.isEmpty else { return }
-        postOutbox.computerHas(ids, at: .init(computer: computerKeys[computer], roomId: roomId))
-        // Every computer's copy of a shared room has the same posts. One in the
-        // log arrived, even if it was sent through another computer.
-        let own = events.filter { $0.beat == .post && isSelf($0.author) }.compactMap { $0.body?.sendId }
-        postOutbox.roomHas(Set(own), roomId: roomId)
-    }
-
     private func reconcileSharedWrites(_ writes: [PendingRoomWrite], scope: OpenRoom) {
         let origin = SharedRoomOrigin(computer: scope.computer, roomId: scope.roomId)
         let committed = committedEventIds
@@ -2348,7 +2352,6 @@ extension RoomsViewModel {
                 || (write.kind == "invite" && write.state != .rejected && Self.matchesInviteMember(write.invitee, members: members))
         }
         lifecycle.reconcileWrites(computer: computerKeys[scope.computer], roomId: scope.roomId, writes: writes)
-        reconcilePosts(writes, events: events, computer: scope.computer, roomId: scope.roomId)
     }
 
     /// Says that a Fonso was added once a read of the room shows it: the invite

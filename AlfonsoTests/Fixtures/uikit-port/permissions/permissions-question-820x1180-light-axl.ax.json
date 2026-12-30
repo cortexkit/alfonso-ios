@@ -1,0 +1,615 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        405.99931037425995,
+        47.833333333333336
+      ],
+      [
+        48.0013792514801,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        126
+      ],
+      [
+        262.5,
+        48
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        178
+      ],
+      [
+        185,
+        38.5
+      ]
+    ],
+    "label" : "Broad access",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        220.5
+      ],
+      [
+        167,
+        38.5
+      ]
+    ],
+    "label" : "work-laptop",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        269
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        362.5
+      ],
+      [
+        414,
+        48
+      ]
+    ],
+    "label" : "Create calendar events",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        414.5
+      ],
+      [
+        167,
+        38.5
+      ]
+    ],
+    "label" : "work-laptop",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        457
+      ],
+      [
+        363.5,
+        38.5
+      ]
+    ],
+    "label" : "Until December 4 at 10:49",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        505.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        599
+      ],
+      [
+        386,
+        48
+      ]
+    ],
+    "label" : "Read calendar events",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        651
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        699.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        793
+      ],
+      [
+        176,
+        48
+      ]
+    ],
+    "label" : "Read files",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        845
+      ],
+      [
+        319.5,
+        38.5
+      ]
+    ],
+    "label" : "One of Cedar’s workers",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        887.5
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        936
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1029.5
+      ],
+      [
+        202,
+        48
+      ]
+    ],
+    "label" : "Read notes",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1081.5
+      ],
+      [
+        319.5,
+        38.5
+      ]
+    ],
+    "label" : "One of Cedar’s workers",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1124
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        1172.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1266
+      ],
+      [
+        282.5,
+        48
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1318
+      ],
+      [
+        151.5,
+        38.5
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        1366.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1460
+      ],
+      [
+        365.5,
+        48
+      ]
+    ],
+    "label" : "Run the backup flow",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        1512
+      ],
+      [
+        158.5,
+        38.5
+      ]
+    ],
+    "label" : "mac-studio",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        1560.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 26,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        402.5
+      ],
+      [
+        477.5,
+        53
+      ]
+    ],
+    "label" : "Revoke this permission?",
+    "readingOrder" : 27,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        465.5
+      ],
+      [
+        160,
+        43
+      ]
+    ],
+    "label" : "For: Cedar",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        518.5
+      ],
+      [
+        224,
+        43
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        573.5
+      ],
+      [
+        432.5,
+        43
+      ]
+    ],
+    "label" : "Cedar will have to ask again.",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        636.5
+      ],
+      [
+        536,
+        76
+      ]
+    ],
+    "label" : "Revoke on work-laptop",
+    "readingOrder" : 31,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        722.5
+      ],
+      [
+        536,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 32,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        369.5
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 33,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

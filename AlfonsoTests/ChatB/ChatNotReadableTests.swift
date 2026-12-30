@@ -29,7 +29,7 @@ struct ChatNotReadableTests {
         await chat.refreshWhileHidden()
         #expect(await !chat.goTo(.message("m1")))
         #expect(await chat.wholeCall(for: Fixture.toolCall) == nil)
-        chat.sessionStop.refreshDetails()
+        chat.sessionStop.observe(.init(runID: "another-run", state: "active", reason: nil, error: nil))
         #expect(chat.sessionStop.detailsReadTaskForTesting == nil)
         try await Task.sleep(for: .milliseconds(300))
         #expect(fixture.chatReads == asked)
@@ -43,17 +43,20 @@ struct ChatNotReadableTests {
         let chat = fixture.chat
         try #require(await ChatScreenSupport.eventually { !chat.collectionController.drawnEntriesForTesting.isEmpty })
         try #require(await WatchTestSupport.eventually(seconds: 20) { await fixture.copies.has(fixture.key) })
-        let unsent = SentMessage(text: "A message the phone hasn't sent yet.")
-        fixture.outbox.enqueue(record: unsent, session: fixture.session, computer: nil, attachments: [],
-                                sender: fixture.sender, store: fixture.sentStore, route: .occipital)
-        try #require(fixture.outbox.holds(recordID: unsent.id))
+        let unsent = SendingRig.letter("A message the phone hasn't sent yet.")
+        try #require(await fixture.rig.driver.send(unsent, from: .init()) == .done(id: unsent.id))
+        try #require(fixture.rig.driver.message(unsent.id) != nil)
 
         try await fixture.meets(.chat)
         try #require(await ChatScreenSupport.eventually { chat.chatNotReadable })
         #expect(await ChatScreenSupport.eventually { chat.collectionView.isHidden })
         #expect(chat.heldMessages.isEmpty)
         #expect(await ChatScreenSupport.eventually { chat.collectionController.drawnEntriesForTesting.isEmpty })
-        #expect(fixture.outbox.holds(recordID: unsent.id))
+        guard case let .value(messages) = await fixture.rig.store.messages() else {
+            Issue.record("Couldn't read the unsent messages")
+            return
+        }
+        #expect(messages.map(\.id) == [unsent.id])
         #expect(await WatchTestSupport.eventually(seconds: 20) { await !fixture.copies.has(fixture.key) })
         // Nothing that was under way writes it again.
         try await Task.sleep(for: .milliseconds(300))
@@ -198,13 +201,6 @@ private struct RefusalSample: Decodable {
     }
 }
 
-private struct UnsentFixtureSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        throw UndispatchedCallError(URLError(.notConnectedToInternet))
-    }
-}
-
 private struct TestEvent: Sendable {
     private let events: AsyncStream<Void>
     private let continuation: AsyncStream<Void>.Continuation
@@ -233,10 +229,9 @@ private final class Fixture {
     let registry = SessionRouteRegistry()
     let chat: AlfonChatViewController
     let window: UIWindow
-    let outbox: MessageOutbox
+    let rig = SendingRig()
     let sentStore: SentMessageStore
     let copies: ChatListCopies
-    let sender = UnsentFixtureSender()
     private let directory: URL
 
     var key: ChatListCopies.Key { .init(computer: computer.computerID, harness: harness, session: session) }
@@ -256,14 +251,14 @@ private final class Fixture {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("chat-not-readable-\(UUID())")
         copies = ChatListCopies(directory: directory.appendingPathComponent("chats"))
         sentStore = SentMessageStore(directory: directory.appendingPathComponent("sent"))
-        outbox = MessageOutbox(persistence: OutboxPersistence(directory: directory.appendingPathComponent("outbox")))
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: harness, session: session))
         let binding = SessionRouteBinding(computer: 0, harness: harness, session: session, route: .occipital)
         registry.publish(binding, computerID: nil)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 393, height: 852)
-        chat = AlfonChatViewController(agentLabel: "Ada", session: session, sender: sender, client: self.computer,
-            harness: harness, levelWiring: .fixture(), store: sentStore, outbox: outbox, copies: copies,
+        chat = AlfonChatViewController(agentLabel: "Ada", session: session, fonso: "mila", client: self.computer,
+            harness: harness, levelWiring: .fixture(), store: sentStore, outbox: rig.driver, compositions: ChatCompositionCache(), copies: copies,
             isForeground: { true }, routeLifetime: binding.lifetime, pacesWords: false)
     }
 
@@ -294,7 +289,7 @@ private final class Fixture {
         case .details:
             let error = try RefusalSample("02-details").error(for: .sessionDetails)
             computer.answer(.sessionDetails) { _ in throw error }
-            chat.sessionStop.refreshDetails()
+            chat.sessionStop.observe(.init(runID: "next-run", state: "active", reason: nil, error: nil))
             let read = try #require(chat.sessionStop.detailsReadTaskForTesting)
             await read.value
         case .wholeMessage:
@@ -308,7 +303,7 @@ private final class Fixture {
         window.isHidden = true
         window.rootViewController = nil
         chat.list.close(keeping: false)
-        outbox.stop()
+        Task { [rig] in await rig.driver.stop() }
         try? FileManager.default.removeItem(at: directory)
     }
 }

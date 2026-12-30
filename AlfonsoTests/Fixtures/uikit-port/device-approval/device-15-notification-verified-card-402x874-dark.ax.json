@@ -232,5 +232,23 @@
     "label" : "Approve",
     "readingOrder" : 12,
     "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        34,
+        395.3333333333333
+      ],
+      [
+        334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "If you cancel, this device can ask again only after 24 hours.",
+    "readingOrder" : 13,
+    "traits" : 64
   }
 ]

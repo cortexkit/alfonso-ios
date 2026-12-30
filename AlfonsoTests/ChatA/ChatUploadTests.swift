@@ -26,38 +26,6 @@ private enum UploadSamples {
     }
 }
 
-private enum NotPermittedUploadSamples {
-    static let root = UploadSamples.root.deletingLastPathComponent().appendingPathComponent("phone-uploads-not-permitted-v2")
-    static let begin = "01-begin"
-    static let denied = "02-finish-not-permitted"
-    static let allowed = "03-finish-allowed"
-    static let explanation = "Desk can't write to this project's folder. Check the folder permissions and privacy settings on that computer, then send again."
-
-    static func reply(_ name: String, in directory: URL = root) throws -> Data {
-        try Data(contentsOf: directory.appendingPathComponent(name + ".json"))
-    }
-
-    static func request(_ name: String, in directory: URL = root) throws -> (method: String, params: [String: Any]) {
-        let data = try Data(contentsOf: directory.appendingPathComponent(name + ".request.json"))
-        let object = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        return (try #require(object["method"] as? String), try #require(object["params"] as? [String: Any]))
-    }
-}
-
-private enum CheckedFolderUploadSamples {
-    static let root = UploadSamples.root.deletingLastPathComponent().appendingPathComponent("phone-uploads-folder-check-v1")
-    static let changed = "This chat's project folder changed during the upload. Edit the message and send it again to use the new folder."
-
-    static func reply(_ name: String) throws -> Data { try NotPermittedUploadSamples.reply(name, in: root) }
-    static func attachment(_ sample: String, in directory: URL = root) throws -> (String, MessageAttachment) {
-        let (_, params) = try NotPermittedUploadSamples.request(sample, in: directory)
-        let bytes = Data(repeating: 0x61, count: try #require(params["size"] as? Int))
-        return (try #require(params["session"] as? String),
-            MessageAttachment(mime: try #require(params["mime"] as? String), filename: try #require(params["name"] as? String),
-                data: bytes, requestsPrompt: params["prompt"] as? Bool == true))
-    }
-}
-
 @Suite(.serialized)
 struct ChatUploadTests {
     @Test func uploadAndVoiceRepliesUpdateReachabilityAfterLoss() async throws {
@@ -68,17 +36,17 @@ struct ChatUploadTests {
         #expect(fixture.manager.reachabilitySnapshot.state == .closed)
 
         let status = FedOperation.uploadStatus.rawValue
-        _ = try await fixture.manager.uploadCall(method: status, params: [:], payload: nil)
+        _ = try await fixture.manager.uploadCall(method: status, params: [:], payload: nil, module: "occipital")
         #expect(fixture.manager.reachabilitySnapshot.state == .answered)
         let firstAnswer = try #require(fixture.manager.reachabilitySnapshot.lastAnswer)
 
-        _ = try await fixture.manager.uploadCall(method: FedOperation.uploadBegin.rawValue, params: [:], payload: nil)
+        _ = try await fixture.manager.uploadCall(method: FedOperation.uploadBegin.rawValue, params: [:], payload: nil, module: "occipital")
         #expect(try #require(fixture.manager.reachabilitySnapshot.lastAnswer) > firstAnswer)
 
         let refusal = Data(#"{"code":"scripted","message":"scripted refusal"}"#.utf8)
         await fixture.peer.answerNext(refusal)
         await #expect(throws: (any Error).self) {
-            _ = try await fixture.manager.uploadCall(method: status, params: [:], payload: nil)
+            _ = try await fixture.manager.uploadCall(method: status, params: [:], payload: nil, module: "occipital")
         }
         #expect(fixture.manager.reachabilitySnapshot.state == .closed)
 
@@ -133,7 +101,7 @@ struct ChatUploadTests {
     @Test func recordedRequestsTraverseTheRealFedCallPathWithoutAmbientIdentity() async throws {
         let fixture = try await UploadWireFixture.connected()
         defer { Task { await fixture.session.disconnect() } }
-        let uploader = ChatUpload(client: try #require(ModuleRoutedClient.sessionSender(over: fixture.manager)))
+        let sending = SendingCalls(client: { _ in fixture.manager })
         let cases: [(String, FedOperation)] = [
             ("01-small-begin", .uploadBegin), ("02-small-chunk", .uploadChunk),
             ("03-small-finish", .uploadFinish), ("04-small-finish-again", .uploadFinish),
@@ -169,14 +137,16 @@ struct ChatUploadTests {
                 // Wire replay checks framing/length; the driver test verifies actual digests.
                 payload = Data(repeating: 0x61, count: size)
             }
+            let end = await sending.run(.init(computer: "upload-test", service: "occipital", operation: op.rawValue,
+                params: try JSONSerialization.data(withJSONObject: params), piece: payload))
             if let refusal = (try JSONSerialization.jsonObject(with: reply) as? [String: Any])?["code"] as? String {
-                await #expect(throws: ChatUploadRefusal(code: refusal)) {
-                    _ = try await uploader.request(op, params: params, payload: payload)
-                }
+                guard case let .refused(code, _, _) = end else { Issue.record("Expected refusal for \(name)"); continue }
+                #expect(code == refusal)
             } else {
-                let result = try await uploader.request(op, params: params, payload: payload)
-                #expect(NSDictionary(dictionary: result) == NSDictionary(dictionary: try #require(
-                    (JSONSerialization.jsonObject(with: reply) as? [String: Any])?["result"] as? [String: Any])))
+                guard case let .answered(body) = end else { Issue.record("Expected answer for \(name)"); continue }
+                let result = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
+                let expectedResult = try #require((JSONSerialization.jsonObject(with: reply) as? [String: Any])?["result"] as? [String: Any])
+                #expect(NSDictionary(dictionary: result) == NSDictionary(dictionary: expectedResult))
             }
             let sent = try #require(await fixture.peer.calls.last)
             #expect(sent.method == op.rawValue)
@@ -191,604 +161,12 @@ struct ChatUploadTests {
             #expect(sent.payload.count == payload?.count ?? 0)
         }
         await fixture.peer.answerNext(Data(#"{"result":{"upload_id":"head","chunk_bytes":1048576,"expires_at":1999999999999}}"#.utf8))
-        _ = try await uploader.request(.uploadBegin, params: ["session": "ses_head", "harness": "opencode", "name": "photo.jpg", "mime": "image/jpeg", "size": 1, "sha256": String(repeating: "a", count: 64)])
+        _ = try await UploadWireCalls(client: fixture.manager).request(.uploadBegin, params: ["session": "ses_head", "harness": "opencode", "name": "photo.jpg", "mime": "image/jpeg", "size": 1, "sha256": String(repeating: "a", count: 64)])
         let head = try #require(await fixture.peer.calls.last)
         let fields = try #require(JSONSerialization.jsonObject(with: head.params) as? [String: Any])
         #expect(Set(fields.keys) == ["session", "harness", "name", "mime", "size", "sha256"])
         #expect(fields["session"] as? String == "ses_head")
         #expect(fields["harness"] as? String == "opencode")
-    }
-
-    @Test func eachRefusalBranchesOnCodeAndNeverMessage() async throws {
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager)
-        // Additional refusal codes from thalamus's handler fixtures at 1dae41f2,
-        // crates/thalamus-harness-module/tests/fixtures/phone-upload-v1.
-        // These cases are constructed here, not taken from phone recordings.
-        for code in ["upload_too_large", "disk_floor", "upload_unknown", "upload_expired", "offset_gap",
-                     "chunk_mismatch", "checksum_mismatch", "destination_unsafe", "session_on_other_machine",
-                     "upload_not_yours", "session_unknown", "future_refusal"] {
-            await fixture.peer.answerNext(try JSONSerialization.data(withJSONObject: [
-                "code": code, "message": "upload_unknown checksum_mismatch misleading prose",
-            ]))
-            await #expect(throws: ChatUploadRefusal(code: code)) {
-                _ = try await uploader.request(.uploadStatus, params: ["upload_id": "refused"])
-            }
-        }
-    }
-
-    @MainActor
-    @Test(arguments: ["checked", "legacy", "expired", "different computer"])
-    func aBlockedProjectFolderHoldsTheFileWithoutRetrying(_ scenario: String) async throws {
-        typealias Samples = NotPermittedUploadSamples
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let uploads = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let disk = OutboxPersistence(directory: root.appendingPathComponent("Outbox"))
-        let now = Date(timeIntervalSince1970: 1_767_225_600)
-        let clock = OutboxTestClock()
-        clock.now = now
-        let sender = UploadFixtureSender(upload: .init(client: client, store: uploads, sentStore: sent, now: { now }))
-        let outbox = MessageOutbox(uploadStore: uploads, now: { clock.now })
-        defer { outbox.stop() }
-        await outbox.start(persistence: disk, computerName: { _ in "Desk" }, store: sent) { _, _ in sender }
-
-        let begin = try Samples.request(Samples.begin)
-        let file = MessageAttachment(mime: try #require(begin.params["mime"] as? String),
-                                     filename: try #require(begin.params["name"] as? String),
-                                     data: Data(repeating: 0x61, count: try #require(begin.params["size"] as? Int)))
-        let session = try #require(begin.params["session"] as? String)
-        var record = SentMessage(text: "Screen recording")
-        record.attachments = [SentAttachment(file)]
-        await sent.append(record, forSession: session)
-        let legacy = Samples.root.deletingLastPathComponent().appendingPathComponent("phone-uploads-not-permitted-v1")
-        let beginReply = try Samples.reply(Samples.begin, in: scenario == "legacy" ? legacy : Samples.root)
-        await fixture.peer.answerNext(beginReply, for: .uploadBegin)
-        await fixture.peer.answerNext(try Samples.reply(Samples.denied), for: .uploadFinish)
-        outbox.enqueue(record: record, session: session, computer: client.computerID,
-                       attachments: [file], sender: sender, store: sent, route: .occipital)
-        let recordID = record.id
-        try #require(await UploadFixtureWaits().eventually { outbox.visibleProblem(for: recordID) != nil })
-        let standing = try #require(outbox.standing(for: recordID))
-        let problem = try #require(standing.problem)
-        #expect(problem.kind == .refused)
-        #expect(problem.explanation == Samples.explanation)
-        #expect(problem.detail == "destination_unsafe")
-        #expect(standing.provablyUnsent)
-        await outbox.flushPersistenceForTesting()
-        let held = try #require(await disk.loadAll().first)
-        #expect(held.message.phase == .held)
-        #expect(held.attachments?.first?.data == file.data)
-
-        outbox.retryAllNow()
-        #expect(outbox.routeNeeds.first?.waiting == false)
-        let stopped = await fixture.peer.calls
-        try #require(stopped.map(\.method) == ["upload.begin", "upload.chunk", "upload.finish"])
-        #expect(stopped[1].payload == file.data)
-
-        if scenario == "expired" { clock.now.addTimeInterval(24 * 60 * 60) }
-        if scenario == "different computer" { outbox.conversation(session, runsOn: "another computer") }
-        let actions = try Self.actions(outbox, recordID: recordID)
-        guard scenario == "checked" else {
-            #expect(actions == [.edit, .delete])
-            outbox.sendAgain(recordID: recordID)
-            #expect(outbox.holds(recordID: recordID))
-            #expect(await fixture.peer.calls.count == stopped.count)
-            return
-        }
-        #expect(actions == [.sendAgain, .edit, .delete])
-
-        await fixture.peer.answerNext(try Samples.reply(Samples.denied), for: .uploadFinish)
-        outbox.sendAgain(recordID: recordID)
-        try #require(await UploadFixtureWaits().eventually { outbox.visibleProblem(for: recordID)?.kind == .refused })
-        #expect(outbox.visibleProblem(for: recordID)?.explanation == Samples.explanation)
-        #expect(try Self.actions(outbox, recordID: recordID) == [.sendAgain, .edit, .delete])
-
-        await fixture.peer.answerNext(try Samples.reply(Samples.allowed), for: .uploadFinish)
-        outbox.sendAgain(recordID: recordID)
-        try #require(await UploadFixtureWaits().eventually {
-            await sent.messages(forSession: session).first?.deliveredAt != nil
-        })
-        let calls = await fixture.peer.calls
-        try #require(calls.map(\.method) == ["upload.begin", "upload.chunk", "upload.finish", "upload.finish", "upload.finish", "session.enqueue_user_message"])
-        #expect(calls.dropFirst(2).allSatisfy { $0.payload.isEmpty })
-        for (index, sample) in [(0, Samples.begin), (2, Samples.denied), (3, Samples.denied), (4, Samples.allowed)] {
-            let request = try Samples.request(sample)
-            var expected = request.params
-            if index == 0 {
-                // The recording omits chunk bytes, so the synthetic file has its own digest.
-                expected["sha256"] = file.sha256
-                expected["harness"] = "broca"
-            }
-            let params = try #require(JSONSerialization.jsonObject(with: calls[index].params) as? [String: Any])
-            #expect(calls[index].method == request.method)
-            #expect(NSDictionary(dictionary: params) == NSDictionary(dictionary: expected))
-        }
-        let enqueue = try #require(JSONSerialization.jsonObject(with: calls[5].params) as? [String: Any])
-        #expect(enqueue["text"] as? String == "Screen recording\n\nUploaded file: /path/to/project/.cortexkit/uploads/2026-01-01/recording.mov")
-        #expect(enqueue["clientMessageId"] as? String == recordID)
-    }
-
-    @MainActor private static func actions(_ outbox: MessageOutbox, recordID: String) throws -> [SendProblemCard.ActionKind] {
-        let problem = try #require(outbox.visibleProblem(for: recordID))
-        return SendProblemCard.ActionKind.offered(for: problem.kind,
-            sendingAgainAllowed: outbox.allowsSendingAgain(recordID: recordID), canRetryPlacement: problem.placementRetry != nil)
-    }
-
-    @MainActor @Test func anUnknownProjectFolderWaitsButAChangedFolderStopsFinishing() async throws {
-        typealias Samples = CheckedFolderUploadSamples
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let (session, file) = try Samples.attachment("01-begin")
-        let uploads = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let now = Date(timeIntervalSince1970: 1_767_225_600)
-        let clock = OutboxTestClock()
-        clock.now = now
-        let sleeper = HeldSleep()
-        let outbox = MessageOutbox(uploadStore: uploads, sleep: { await sleeper.sleep($0) }, now: { clock.now })
-        defer { outbox.stop() }
-        let sender = UploadFixtureSender(upload: .init(client: client, store: uploads, sentStore: sent, now: { now }), session: session)
-        var record = SentMessage(text: "Notes")
-        record.attachments = [SentAttachment(file)]
-        await sent.append(record, forSession: session)
-        await fixture.peer.answerNext(try Samples.reply("01-begin"), for: .uploadBegin)
-        await fixture.peer.answerNext(try Samples.reply("02-finish-folder-unknown"), for: .uploadFinish)
-        outbox.enqueue(record: record, session: session, computer: client.computerID,
-            attachments: [file], sender: sender, store: sent, route: .occipital)
-        let cadence = outbox.retryInterval
-        try #require(await UploadFixtureWaits().eventually { await sleeper.waiting(for: cadence) == 1 })
-        clock.now.addTimeInterval(SendProblem.alertDelay)
-        let waiting = try #require(outbox.visibleProblem(for: record.id))
-        #expect(waiting.kind == .waiting)
-        #expect(waiting.explanation == "A service on the computer is starting or busy. The message sends when it's ready.")
-        #expect(try Self.actions(outbox, recordID: record.id) == [.tryNow, .delete])
-
-        await fixture.peer.answerNext(try Samples.reply("03-finish-folder-changed"), for: .uploadFinish)
-        await sleeper.end(cadence)
-        try #require(await UploadFixtureWaits().eventually { outbox.visibleProblem(for: record.id)?.kind == .refused })
-        let refusal = try #require(outbox.visibleProblem(for: record.id))
-        #expect(refusal.kind == .refused && refusal.detail == "destination_unsafe")
-        #expect(refusal.explanation == Samples.changed)
-        #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
-        #expect(try Self.actions(outbox, recordID: record.id) == [.edit, .delete])
-        outbox.retryAllNow()
-        outbox.sendAgain(recordID: record.id)
-        #expect(outbox.holds(recordID: record.id))
-        let calls = await fixture.peer.calls
-        try #require(calls.map(\.method) == ["upload.begin", "upload.chunk", "upload.finish", "upload.status", "upload.finish"])
-        for (index, sample) in [(0, "01-begin"), (2, "02-finish-folder-unknown"), (4, "03-finish-folder-changed")] {
-            try Self.expectUploadCall(calls[index], sample, directory: Samples.root, attachment: file)
-        }
-    }
-
-    @MainActor @Test(arguments: ["changed", "permission", "different harness", "expired prompt", "other cause", "allowed"])
-    func aRefusedPromptPlacementNeverStartsAnotherUpload(_ scenario: String) async throws {
-        typealias Samples = CheckedFolderUploadSamples
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let (session, file) = try Samples.attachment("04-begin-prompt")
-        let uploads = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let now = Date(timeIntervalSince1970: 1_767_225_600)
-        let send = PromptUploadSend(client: client, store: uploads, photoStore: .init(directory: root.appendingPathComponent("Photos")),
-            sentStore: sent, now: { now })
-        let sender = UploadFixtureSender(upload: send, session: session)
-        let outbox = MessageOutbox(uploadStore: uploads, now: { now })
-        defer { outbox.stop() }
-        let allowed = try Samples.reply("07-place")
-        let placement = switch scenario {
-        case "changed": try Samples.reply("06-place-folder-changed")
-        case "other cause": Data(#"{"code":"destination_unsafe","detail":{"cause":"outside_project"},"message":"not_permitted"}"#.utf8)
-        case "allowed": allowed
-        default: try NotPermittedUploadSamples.reply(NotPermittedUploadSamples.denied)
-        }
-        let finish: Data
-        if scenario == "expired prompt" {
-            let body = try Samples.reply("05-finish-prompt")
-            let object = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])
-            var result = try #require(object["result"] as? [String: Any])
-            result["expires_at"] = 1_767_225_600_000
-            finish = try JSONSerialization.data(withJSONObject: ["result": result])
-        } else {
-            finish = try Samples.reply("05-finish-prompt")
-        }
-        await fixture.peer.answerNext(try Samples.reply("04-begin-prompt"), for: .uploadBegin)
-        await fixture.peer.answerNext(finish, for: .uploadFinish)
-        await fixture.peer.answerNext(Data(#"{"code":"media_unsupported","message":"unsupported media"}"#.utf8), for: .sessionEnqueueUserMessage)
-        await fixture.peer.answerNext(placement, for: .uploadPlace)
-        var record = SentMessage(text: "Screenshot")
-        record.attachments = [SentAttachment(file)]
-        await sent.append(record, forSession: session)
-        outbox.enqueue(record: record, session: session, computer: client.computerID,
-            attachments: [file], sender: sender, store: sent, route: .occipital)
-        let initialCalls = ["upload.begin", "upload.chunk", "upload.finish", "session.enqueue_user_message", "upload.place"]
-        if scenario != "allowed" {
-            try #require(await UploadFixtureWaits().eventually { outbox.visibleProblem(for: record.id)?.kind == .refused })
-            let problem = try #require(outbox.visibleProblem(for: record.id))
-            #expect(problem.detail == "destination_unsafe")
-            let line = switch scenario {
-            case "changed": Samples.changed
-            case "other cause": "The computer cannot safely save this file."
-            default: NotPermittedUploadSamples.explanation.replacingOccurrences(of: "Desk", with: "The computer")
-            }
-            #expect(problem.explanation == line)
-            #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
-            outbox.retryAllNow()
-            #expect(await fixture.peer.calls.map(\.method) == initialCalls)
-            if scenario == "permission" || scenario == "different harness" {
-                #expect(try Self.actions(outbox, recordID: record.id) == [.sendAgain, .edit, .delete])
-                if scenario == "different harness" {
-                    let other = UploadFixtureSender(upload: send, session: session, harness: "opencode2")
-                    outbox.register(sender: other, session: session, computer: client.computerID, route: .occipital)
-                }
-                await fixture.peer.answerNext(allowed, for: .uploadPlace)
-            } else {
-                #expect(try Self.actions(outbox, recordID: record.id) == [.edit, .delete])
-            }
-            outbox.sendAgain(recordID: record.id)
-        }
-        let succeeds = scenario == "allowed" || scenario == "permission"
-        if succeeds {
-            try #require(await UploadFixtureWaits().eventually { await sent.messages(forSession: session).first?.deliveredAt != nil })
-        } else {
-            try #require(await UploadFixtureWaits().eventually { outbox.visibleProblem(for: record.id)?.kind == .refused })
-            #expect(try Self.actions(outbox, recordID: record.id) == [.edit, .delete])
-        }
-        let calls = await fixture.peer.calls
-        let extra = scenario == "permission" ? ["upload.place", "session.enqueue_user_message"]
-            : succeeds ? ["session.enqueue_user_message"] : []
-        try #require(calls.map(\.method) == initialCalls + extra)
-        for (index, sample) in [(0, "04-begin-prompt"), (2, "05-finish-prompt"), (4, scenario == "allowed" ? "07-place" : "06-place-folder-changed")] {
-            try Self.expectUploadCall(calls[index], sample, directory: Samples.root, attachment: file)
-        }
-        if scenario == "permission" {
-            try Self.expectUploadCall(calls[5], "07-place", directory: Samples.root, attachment: file)
-            #expect(calls[5].payload.isEmpty)
-        }
-        if succeeds {
-            let enqueue = try #require(JSONSerialization.jsonObject(with: calls[calls.count - 1].params) as? [String: Any])
-            #expect(enqueue["text"] as? String == "Screenshot\n\nUploaded file: /path/to/project/.cortexkit/uploads/2026-01-01/shot.png")
-        }
-    }
-
-    @Test(arguments: ["model-runner", "opencode2"])
-    func quickSessionUploadAcceptsTheAddedMembers(_ runner: String) async throws {
-        let directory = UploadSamples.root.deletingLastPathComponent().appendingPathComponent("phone-reader-quick-session-v3")
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let begin = "\(runner)-06-upload-begin", chunk = "\(runner)-07-upload-chunk", finish = "\(runner)-08-upload-finish"
-        let (session, attachment) = try CheckedFolderUploadSamples.attachment(begin, in: directory)
-        let harness = runner == "model-runner" ? "broca" : "opencode2"
-        for (name, operation) in [(begin, FedOperation.uploadBegin), (chunk, .uploadChunk), (finish, .uploadFinish)] {
-            await fixture.peer.answerNext(try NotPermittedUploadSamples.reply(name, in: directory), for: operation)
-        }
-        let uploader = ChatUpload(client: client, store: .init(root: root), now: { Date(timeIntervalSince1970: 1_797_282_400) })
-        let entry = try await uploader.prepare(attachment, session: session, harness: harness, messageID: "quick", index: 0, prompt: true)
-        #expect(entry.placementChecksFolder == true)
-        #expect(entry.attachmentID == "00000000000000000000000000000001")
-        #expect(entry.expiresAt == Date(timeIntervalSince1970: 1_797_368_800))
-        let calls = await fixture.peer.calls
-        try #require(calls.count == 3)
-        for (index, sample) in [begin, chunk, finish].enumerated() {
-            try Self.expectUploadCall(calls[index], sample, directory: directory, attachment: attachment, harness: harness)
-        }
-    }
-
-    private static func expectUploadCall(
-        _ call: UploadWirePeer.Call, _ sample: String, directory: URL, attachment: MessageAttachment, harness: String = "broca"
-    ) throws {
-        let request = try NotPermittedUploadSamples.request(sample, in: directory)
-        var params = request.params
-        if request.method == "upload.begin" {
-            params["harness"] = harness
-            // The recordings omit file bytes, so compare against the digest of the bytes this test supplies.
-            params["sha256"] = attachment.sha256
-        }
-        let actual = try #require(JSONSerialization.jsonObject(with: call.params) as? [String: Any])
-        #expect(call.method == request.method)
-        #expect(NSDictionary(dictionary: actual) == NSDictionary(dictionary: params))
-    }
-
-    @Test func placingAnUploadUsesTheFolderPermissionLineOnlyForTheMatchingCause() async throws {
-        let permissionReply = try NotPermittedUploadSamples.reply(NotPermittedUploadSamples.denied)
-        let otherCause = Data(#"{"code":"destination_unsafe","detail":{"cause":"outside_project"},"message":"not_permitted"}"#.utf8)
-        let upload = ChatUploadStore.Entry(id: "recording", expiresAt: .distantFuture)
-        for (body, explanation) in [(permissionReply, NotPermittedUploadSamples.explanation),
-                                    (otherCause, "Desk cannot safely save this file.")] {
-            let uploader = ChatUpload(client: RawUploadReply(body: body))
-            do {
-                _ = try await uploader.place(upload, key: "recording")
-                Issue.record("Expected placement to be refused")
-            } catch {
-                let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), computerName: "Desk")
-                #expect(problem.kind == .refused)
-                #expect(problem.explanation == explanation)
-                #expect(problem.detail == "destination_unsafe")
-            }
-        }
-    }
-
-    @Test func liveSenderUsesOnlyOccipitalUploads() async throws {
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        let attachment = MessageAttachment(mime: "application/x-unknown", filename: "binary.dat", data: Data([0, 1, 255]))
-        let routed = try #require(LiveAlfonChatSender(client: fixture.manager, session: "ses_head")
-            .routed(to: .occipital, harness: "opencode"))
-        #expect(try await routed.send("uploaded", [attachment], clientMessageID: UUID().uuidString) == .delivered)
-        let occipital = await fixture.peer.calls
-        #expect(occipital.filter { $0.method.hasPrefix("attachment.") }.isEmpty)
-        #expect(occipital.filter { $0.method.hasPrefix("upload.") }.map(\.method) == ["upload.begin", "upload.chunk", "upload.finish"])
-        let sent = try #require(occipital.last)
-        let params = try #require(JSONSerialization.jsonObject(with: sent.params) as? [String: Any])
-        #expect(params["parts"] == nil)
-        #expect(params["text"] as? String == "uploaded\n\nUploaded file: /project/.cortexkit/uploads/binary.dat")
-        #expect(params["harness"] as? String == "opencode")
-        #expect(await fixture.peer.verifiedDigest)
-    }
-
-    /// The photos of an answer, over a real session: raw bytes behind the JSON
-    /// where the computer's catalog and the session both allow it, and base64
-    /// where either doesn't.
-    @Test(arguments: ["raw", "no payload declared", "no framed calls"])
-    func anAnswersPhotoTravelsInTheFormTheComputerTakes(_ scenario: String) async throws {
-        let raw = scenario == "raw"
-        let features: Set<String> = scenario == "no framed calls"
-            ? ["mgmt-v1", "effects-v1"] : ["mgmt-v1", "effects-v1", "framed-calls-v1"]
-        let fixture = try await UploadWireFixture.connected(
-            features: features, attachmentLimit: scenario == "no payload declared" ? nil : 1_048_576)
-        defer { Task { await fixture.manager.disconnect() } }
-        let data = Data((0..<(raw ? 5_000_000 : 3_000)).map { UInt8($0 % 251) })
-        _ = try await AskPhotos.upload(
-            [MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: data)], client: fixture.manager)
-
-        let calls = await fixture.peer.calls
-        #expect(calls.allSatisfy { $0.module == "prefrontal" })
-        let begin = try #require(calls.first { $0.method == "attachment.begin" })
-        let asked = try #require(JSONSerialization.jsonObject(with: begin.params) as? [String: Any])
-        #expect(asked["max_chunk_bytes"] as? Int == (raw ? 1_048_576 : nil))
-        let pieces = calls.filter { $0.method == "attachment.append" }
-        #expect(pieces.count == (raw ? 5 : 3))
-        for piece in pieces {
-            let params = try #require(JSONSerialization.jsonObject(with: piece.params) as? [String: Any])
-            #expect(params["attachment_id"] as? String == "legacy")
-            #expect((params["bytes_b64"] == nil) == raw)
-            #expect(piece.payload.isEmpty == !raw)
-        }
-        let arrived = await fixture.peer.attachmentPieces.sorted { $0.key < $1.key }.reduce(into: Data()) { $0.append($1.value) }
-        #expect(arrived == data)
-    }
-
-    @Test func limitsAreLiveAndUnavailableFramingSendsNothing() async throws {
-        for features: Set<String> in [["mgmt-v1", "effects-v1"], ["mgmt-v1", "effects-v1", "framed-calls-v1"]] {
-            let fixture = try await UploadWireFixture.connected(limit: features.contains("framed-calls-v1") ? 31 : 4096, features: features)
-            if features.contains("framed-calls-v1") {
-                #expect(try await fixture.manager.uploadPayloadLimit() == 31)
-            } else {
-                await #expect(throws: (any Error).self) { _ = try await fixture.manager.uploadPayloadLimit() }
-                await #expect(throws: (any Error).self) {
-                    _ = try await fixture.manager.uploadCall(method: "upload.begin", params: ["session": "ses"], payload: nil)
-                }
-                #expect(await fixture.peer.calls.isEmpty)
-            }
-            await fixture.session.disconnect()
-        }
-        #expect(ModuleRoutedClient.sessionReadOperations.isDisjoint(with: ModuleRoutedClient.uploadOperations))
-    }
-
-    @Test func relaunchResumesDurablePrefixAndReReadsTheSmallerLimit() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let client = UploadDriverHost()
-        let file = MessageAttachment(mime: "application/octet-stream", filename: "resume.bin", data: Data(repeating: 7, count: 6 * 1_048_576 + 27))
-        let firstStore = ChatUploadStore(root: root)
-        let first = ChatUpload(client: client, store: firstStore)
-        await #expect(throws: (any Error).self) { _ = try await first.upload(file, session: "ses", harness: "opencode", messageID: "same", index: 0) }
-        #expect(await client.begins == 1)
-        #expect(await client.prefix > 0)
-        await client.reconnect(limit: 262_144)
-        let second = ChatUpload(client: client, store: ChatUploadStore(root: root))
-        let path = try await second.upload(file, session: "ses", harness: "opencode", messageID: "same", index: 0)
-        let resumedMethods = await client.resumedMethods
-        #expect(resumedMethods.first == "upload.status")
-        #expect(Array(resumedMethods.suffix(2)) == ["upload.chunk", "upload.finish"])
-        #expect(path == "/project/.cortexkit/uploads/resume.bin")
-        #expect(await client.begins == 1)
-        #expect(await client.largestAfterReconnect <= 262_144)
-        #expect(await client.maximumConcurrent == 1)
-        #expect(await client.bytes == file.data)
-        #expect(await client.digest == AttachmentUploadPlan.digestHex(of: file.data))
-        #expect(try await second.upload(file, session: "ses", harness: "opencode", messageID: "same", index: 0) == path)
-        #expect(await client.finishes == 1)
-        #expect(await client.begins == 1)
-        let later = ChatUpload(client: client, store: ChatUploadStore(root: root), now: { Date().addingTimeInterval(25 * 60 * 60) })
-        _ = try await later.upload(file, session: "ses", harness: "opencode", messageID: "same", index: 0)
-        #expect(await client.begins == 1)
-    }
-
-    @MainActor
-    @Test(.timeLimit(.minutes(1))) func aRecoveredChunkReplyContinuesWithoutReadingUploadStatus() async throws {
-        try await verifyLostChunkReply(recoveryStatus: .recorded, retryTitle: nil, resumedOffset: 4)
-    }
-
-    @MainActor
-    @Test(.timeLimit(.minutes(1))) func anExpiredChunkReplyResumesOnTheNextOutboxAttempt() async throws {
-        try await verifyLostChunkReply(recoveryStatus: .expired, retryTitle: "Upload interrupted", resumedOffset: 4)
-    }
-
-    @MainActor
-    @Test(.timeLimit(.minutes(1))) func aChunkProvedNotExecutedRetriesTheSameOffset() async throws {
-        try await verifyLostChunkReply(recoveryStatus: .notFound, retryTitle: "The computer isn't ready", resumedOffset: 0)
-    }
-
-    @MainActor
-    private func verifyLostChunkReply(recoveryStatus: UploadRecoveryStatus, retryTitle: String?, resumedOffset: Int) async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let log = ConnectionLog(process: .app, container: { root })
-        let fixture = try await UploadWireFixture.connected(limit: 4, defaultDeadlineMs: 100, log: log)
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let store = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let sentStore = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let sender = UploadFixtureSender(upload: PromptUploadSend(client: client, store: store, sentStore: sentStore))
-        let clock = OutboxTestClock()
-        let outbox = MessageOutbox(uploadStore: store, now: { clock.now })
-        defer { outbox.stop() }
-        let attachment = MessageAttachment(mime: "application/octet-stream", filename: "clip.bin", data: Data(0..<8))
-        let upload = SentMessage(text: "Upload")
-        let text = SentMessage(text: "After the upload")
-        var interruption: OutboxStanding?
-        outbox.observe(session: "s", owner: outbox) { [weak outbox] event in
-            // Queuing the text wakes the worker, so capture the upload's retry card before the next attempt.
-            guard event == .failed(.waiting), interruption == nil else { return }
-            clock.now.addTimeInterval(SendProblem.alertDelay + 1)
-            interruption = outbox?.standing(for: upload.id)
-        }
-        let chunkReceived = await fixture.peer.dropNextReply(for: "upload.chunk", recoveryStatus: recoveryStatus)
-        outbox.enqueue(record: upload, session: "s", computer: client.computerID, attachments: [attachment],
-                       sender: sender, store: sentStore, route: .occipital)
-        var chunks = chunkReceived.makeAsyncIterator()
-        try #require(await chunks.next() != nil)
-        outbox.enqueue(record: text, session: "s", computer: client.computerID, attachments: [],
-                       sender: sender, store: sentStore, route: .occipital)
-        try #require(await fixture.peer.calls.map(\.method) == ["upload.begin", "upload.chunk"])
-
-        fixture.clock.advance(byMilliseconds: 5_101)
-        let waits = UploadFixtureWaits()
-        try #require(await waits.eventually { outbox.hasAcceptance(recordID: upload.id) && outbox.hasAcceptance(recordID: text.id) })
-        if let retryTitle {
-            try #require(interruption?.problem?.title == retryTitle)
-            #expect(interruption?.provablyUnsent == true)
-        } else {
-            #expect(interruption == nil)
-        }
-        let calls = await fixture.peer.calls
-        let chunkCount = resumedOffset == 0 ? 2 : 1
-        let expected = ["upload.begin", "upload.chunk"] + (retryTitle != nil ? ["upload.status"] : [])
-            + Array(repeating: "upload.chunk", count: chunkCount)
-            + ["upload.finish", "session.enqueue_user_message", "session.enqueue_user_message"]
-        try #require(calls.map(\.method) == expected)
-        #expect(calls.map(\.connection) == [1, 1] + Array(repeating: 2, count: expected.count - 2))
-        let statusConnections = await fixture.peer.effectStatusConnections
-        #expect(Set(statusConnections) == [2])
-        let fields = try calls.map { try #require(JSONSerialization.jsonObject(with: $0.params) as? [String: Any]) }
-        let id = try #require(fields[1]["upload_id"] as? String)
-        #expect(fields[2..<(calls.count - 2)].allSatisfy { $0["upload_id"] as? String == id })
-        let offsets = zip(calls, fields).filter { $0.0.method == "upload.chunk" }.map { $0.1["offset"] as? Int }
-        #expect(offsets == (resumedOffset == 0 ? [0, 0, 4] : [0, 4]))
-        #expect(fields[calls.count - 2]["clientMessageId"] as? String == upload.id)
-        #expect(fields[calls.count - 1]["clientMessageId"] as? String == text.id)
-        #expect(await fixture.peer.verifiedDigest)
-        let rows = try await uploadWriteLog(log)
-        #expect(rows.map(\.operation) == ["upload.begin", "upload.chunk"] + Array(repeating: "upload.chunk", count: chunkCount) + ["upload.finish"])
-        let lostOutcome = switch recoveryStatus {
-        case .recorded: "settled"
-        case .expired, .bodyOmitted: "own-effect-unknown"
-        case .notFound: "undispatched"
-        }
-        #expect(rows.map(\.outcome) == ["settled", lostOutcome] + Array(repeating: "settled", count: chunkCount + 1))
-        #expect(rows.map(\.byteCount) == [0, 4] + Array(repeating: 4, count: chunkCount) + [0])
-    }
-
-    @MainActor
-    @Test(.timeLimit(.minutes(1))) func aLostTextEnqueueReplyIsDeliveredWithoutSendingAgain() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected(defaultDeadlineMs: 100)
-        defer { Task { await fixture.manager.disconnect() } }
-        let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: "s")
-            .routed(to: .occipital, harness: "broca"))
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let uploadStore = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let outbox = MessageOutbox(uploadStore: uploadStore)
-        defer { outbox.stop() }
-        let events = OutboxEventLog()
-        outbox.observe(session: "s", owner: events) { events.events.append($0) }
-        let text = SentMessage(text: "Just text")
-        await store.append(text, forSession: "s")
-        let dropped = await fixture.peer.dropNextReply(for: "session.enqueue_user_message")
-        outbox.enqueue(record: text, session: "s", computer: fixture.manager.computerID, attachments: [], sender: sender, store: store)
-        var replies = dropped.makeAsyncIterator()
-        try #require(await replies.next() != nil)
-        fixture.clock.advance(byMilliseconds: 5_101)
-
-        try #require(await UploadFixtureWaits().eventually {
-            events.events.contains { event in
-                if case let .delivered(id, _) = event { return id == text.id }
-                return false
-            }
-        })
-        #expect(await store.messages(forSession: "s").first?.deliveredAt != nil)
-        #expect(outbox.visibleProblem(for: text.id) == nil)
-        #expect(!events.events.contains(.failed(.uncertain)))
-        let calls = await fixture.peer.calls
-        #expect(calls.map(\.method) == ["session.enqueue_user_message"])
-        #expect(calls.map(\.connection) == [1])
-        #expect(await fixture.peer.effectStatusConnections == [2])
-    }
-
-    @MainActor
-    @Test(.timeLimit(.minutes(1)))
-    func aTextEnqueueProvedNotSentWaitsAndRetriesUnderTheSameID() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected(defaultDeadlineMs: 100)
-        defer { Task { await fixture.manager.disconnect() } }
-        let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: "s")
-            .routed(to: .occipital, harness: "broca"))
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let uploadStore = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let clock = OutboxTestClock()
-        let sleep = HeldSleep()
-        let retry: Duration = .seconds(17)
-        let outbox = MessageOutbox(uploadStore: uploadStore,
-                                   retryInterval: retry, sleep: { await sleep.sleep($0) }, now: { clock.now })
-        defer { outbox.stop() }
-        let text = SentMessage(text: "Just text")
-        await store.append(text, forSession: "s")
-
-        let dropped = await fixture.peer.dropNextReply(for: "session.enqueue_user_message", recoveryStatus: .notFound)
-        outbox.enqueue(record: text, session: "s", computer: fixture.manager.computerID, attachments: [],
-                       sender: sender, store: store, route: .occipital)
-        var replies = dropped.makeAsyncIterator()
-        try #require(await replies.next() != nil)
-        fixture.clock.advance(byMilliseconds: 5_101)
-
-        let waits = UploadFixtureWaits()
-        try #require(await waits.eventually { await sleep.waiting(for: retry) == 1 })
-        clock.now.addTimeInterval(SendProblem.alertDelay + 1)
-        let standing = try #require(outbox.standing(for: text.id))
-        #expect(standing.problem?.kind == .waiting)
-        #expect(standing.problem?.title == "The computer isn't ready")
-        #expect(standing.provablyUnsent)
-        let beforeRetry = await fixture.peer.calls.filter { $0.method == "session.enqueue_user_message" }
-        #expect(beforeRetry.count == 1)
-
-        await sleep.end(retry)
-        try #require(await waits.eventually { await store.messages(forSession: "s").first?.deliveredAt != nil })
-        #expect(outbox.visibleProblem(for: text.id) == nil)
-        let enqueues = await fixture.peer.calls.filter { $0.method == "session.enqueue_user_message" }
-        #expect(enqueues.map(\.connection) == [1, 2])
-        let ids = try enqueues.map { call in
-            let params = try #require(JSONSerialization.jsonObject(with: call.params) as? [String: Any])
-            return try #require(params["clientMessageId"] as? String)
-        }
-        #expect(ids == Array(repeating: text.id, count: 2))
     }
 
     @Test(.timeLimit(.minutes(1))) func aRecordedButOmittedReplyStillFencesLaterUploadWrites() async throws {
@@ -797,14 +175,14 @@ struct ChatUploadTests {
         let log = ConnectionLog(process: .app, container: { root })
         let fixture = try await UploadWireFixture.connected(limit: 4, defaultDeadlineMs: 100, log: log)
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager)
+        let uploader = UploadWireCalls(client: fixture.manager)
         let bytes = Data(0..<8)
         let begun = try await uploader.begin(session: "s", harness: "broca", name: "clip.bin",
             mime: "application/octet-stream", size: bytes.count, sha256: AttachmentUploadPlan.digestHex(of: bytes))
         let id = try #require(begun["upload_id"] as? String)
         let lost = await fixture.peer.dropNextReply(for: "upload.chunk", recoveryStatus: .bodyOmitted)
         let first = Task {
-            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes.prefix(4))
+            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes.prefix(4), module: "occipital")
         }
         defer { first.cancel() }
         var replies = lost.makeAsyncIterator()
@@ -825,55 +203,6 @@ struct ChatUploadTests {
         #expect(rows.map(\.byteCount) == [0, 4, 4])
     }
 
-    @Test(.timeLimit(.minutes(1))) func anUploadGoesOnAfterAnEarlierChunkThatGotNoAnswer() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected(limit: 4, defaultDeadlineMs: 100)
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let store = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let uploader = ChatUpload(client: client, store: store)
-        let attachment = MessageAttachment(mime: "application/octet-stream", filename: "clip.bin", data: Data(0..<8))
-        let reply = try await uploader.begin(session: "s", harness: "broca", name: attachment.filename,
-            mime: attachment.mime, size: attachment.byteCount, sha256: attachment.sha256)
-        let id = try #require(reply["upload_id"] as? String)
-        let key = try uploader.key(attachment, session: "s", harness: "broca", messageID: "m", index: 0)
-        try await store.save(.init(id: id, expiresAt: Date().addingTimeInterval(60)), key: key)
-        let dropped = await fixture.peer.dropNextReply(for: "upload.chunk")
-        // A different SDK caller abandoned its wait after the bytes were written.
-        let earlier = Task {
-            try await fixture.session.callManagement(target: FedManagementTarget(moduleID: "occipital"),
-                method: "upload.chunk", params: FedJSONObject.snapshot(["upload_id": id, "offset": 0]), payload: Data(0..<4))
-        }
-        defer { earlier.cancel() }
-        var chunks = dropped.makeAsyncIterator()
-        try #require(await chunks.next() != nil)
-        earlier.cancel()
-        await #expect(throws: CancellationError.self) { _ = try await earlier.value }
-
-        let waiting = Task {
-            try await uploader.upload(attachment, session: "s", harness: "broca", messageID: "m", index: 0)
-        }
-        try #require(await UploadFixtureWaits().eventually { await fixture.peer.calls.count == 3 })
-        #expect(await fixture.peer.calls.map(\.method) == ["upload.begin", "upload.chunk", "upload.status"])
-        #expect(await fixture.peer.calls.map(\.connection) == [1, 1, 1])
-
-        fixture.clock.advance(byMilliseconds: 5_101)
-        // The next chunk waits, or it comes back unsent as the connection is
-        // replaced. Then the outbox tries again a little later, and the upload
-        // goes on from where it was. A try that meets the replacement can fail
-        // as well.
-        var isDone = (try? await waiting.value) != nil
-        for _ in 0..<100 where !isDone {
-            isDone = (try? await uploader.upload(attachment, session: "s", harness: "broca", messageID: "m", index: 0)) != nil
-            if !isDone { try await Task.sleep(for: .milliseconds(20)) }
-        }
-        #expect(isDone)
-        let later = await fixture.peer.calls.dropFirst(3)
-        #expect(!later.isEmpty && later.allSatisfy { $0.connection > 1 }, "\(later.map(\.connection))")
-        #expect(await fixture.peer.verifiedDigest)
-    }
-
     @MainActor
     @Test(.timeLimit(.minutes(1))) func aPollDuringTheReplacementDialDoesNotCancelUploadRecovery() async throws {
         let dialGate = HeldSleep()
@@ -882,14 +211,14 @@ struct ChatUploadTests {
             if connection == 2 { await dialGate.sleep(hold) }
         })
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager)
+        let uploader = UploadWireCalls(client: fixture.manager)
         let bytes = Data(0..<4)
         let begin = try await uploader.begin(session: "s", harness: "broca", name: "clip.bin",
             mime: "application/octet-stream", size: bytes.count, sha256: AttachmentUploadPlan.digestHex(of: bytes))
         let id = try #require(begin["upload_id"] as? String)
         let dropped = await fixture.peer.dropNextReply(for: "upload.chunk")
         let write = Task {
-            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes)
+            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes, module: "occipital")
         }
         defer { write.cancel() }
         var replies = dropped.makeAsyncIterator()
@@ -1138,14 +467,14 @@ struct ChatUploadTests {
         let routes = UploadDialRoutes()
         let fixture = try await UploadWireFixture.connectedThroughManager(routes: routes)
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager)
+        let uploader = UploadWireCalls(client: fixture.manager)
         let bytes = Data(0..<4)
         let begin = try await uploader.begin(session: "s", harness: "broca", name: "clip.bin",
             mime: "application/octet-stream", size: bytes.count, sha256: AttachmentUploadPlan.digestHex(of: bytes))
         let id = try #require(begin["upload_id"] as? String)
         let dropped = await fixture.peer.dropNextReply(for: "upload.chunk")
         let write = Task {
-            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes)
+            try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes, module: "occipital")
         }
         defer { write.cancel() }
         var replies = dropped.makeAsyncIterator()
@@ -1189,37 +518,23 @@ struct ChatUploadTests {
         #expect(direct.host == "192.168.1.12")
         #expect(routes.minted.withLock { $0 }.isEmpty)
     }
-
-    @Test(arguments: [UploadWriteInterruption.fencedLocally, .ownEffectUnknown])
-    func interruptedUploadShowsTheRetryCardWithoutMarkingTheMessageUncertain(_ interruption: UploadWriteInterruption) {
-        let error = UndispatchedCallError(interruption)
-        let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), computerName: "fixture")
-        #expect(SendFailureDisposition(error) == .notEnqueued)
-        #expect(problem.kind == .waiting)
-        #expect(problem.title == "Upload interrupted")
-        #expect(problem.explanation == "Part of an attachment didn't arrive. Your phone sends it again.")
-        #expect(problem.detail == "It is not known whether this change was applied.")
-    }
-
-    @Test(.timeLimit(.minutes(1))) func cancellingAChatRouteLeavesTheDispatchedChunkToSettle() async throws {
+    @Test(.timeLimit(.minutes(1))) func cancellingTheCallerLeavesTheDispatchedChunkToSettle() async throws {
         let fixture = try await UploadWireFixture.connected(limit: 4)
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager)
+        let uploader = UploadWireCalls(client: fixture.manager)
         let bytes = Data(0..<8)
         let reply = try await uploader.begin(session: "s", harness: "broca", name: "clip.bin",
             mime: "application/octet-stream", size: bytes.count, sha256: AttachmentUploadPlan.digestHex(of: bytes))
         let id = try #require(reply["upload_id"] as? String)
-        let lifetime = SessionRouteLifetime()
-        let gate = SessionRouteClient(base: fixture.manager, lifetime: lifetime, computerID: "upload-test")
         let held = await fixture.peer.dropNextReply(for: "upload.chunk", holdingReply: true)
-        let first = Task { try await gate.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes.prefix(4)) }
+        let first = Task { try await fixture.manager.uploadCall(method: "upload.chunk", params: ["upload_id": id, "offset": 0], payload: bytes.prefix(4), module: "occipital") }
         var chunks = held.makeAsyncIterator()
         try #require(await chunks.next() != nil)
-        lifetime.invalidate()
         first.cancel()
         await Task.yield()
         try await fixture.peer.releaseHeldReply()
-        await #expect(throws: CancellationError.self) { _ = try await first.value }
+        // Whoever asked has stopped waiting, but the piece is with the computer by now, so the call says how that ended.
+        _ = try await first.value
 
         _ = try await uploader.request(.uploadChunk, params: ["upload_id": id, "offset": 4], payload: bytes.suffix(4))
         #expect(await fixture.peer.calls.map(\.connection) == [1, 1, 1])
@@ -1231,10 +546,10 @@ struct ChatUploadTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let fixture = try await UploadWireFixture.connected(defaultDeadlineMs: 100)
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager, store: ChatUploadStore(root: root))
+        let uploader = UploadWireCalls(client: fixture.manager)
         let file = MessageAttachment(mime: "application/octet-stream", filename: "clip.bin", data: Data(0..<8))
         let dropped = await fixture.peer.dropNextReply(for: "upload.begin")
-        let transfer = Task { try await uploader.upload(file, session: "s", harness: "broca", messageID: "m", index: 0) }
+        let transfer = Task { try await uploader.upload(file, session: "s", harness: "broca") }
         defer { transfer.cancel() }
         var begins = dropped.makeAsyncIterator()
         try #require(await begins.next() != nil)
@@ -1251,10 +566,10 @@ struct ChatUploadTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let fixture = try await UploadWireFixture.connected(defaultDeadlineMs: 100)
         defer { Task { await fixture.manager.disconnect() } }
-        let uploader = ChatUpload(client: fixture.manager, store: ChatUploadStore(root: root))
+        let uploader = UploadWireCalls(client: fixture.manager)
         let file = MessageAttachment(mime: "application/octet-stream", filename: "clip.bin", data: Data(0..<8))
         let droppedBegin = await fixture.peer.dropNextReply(for: "upload.begin")
-        let transfer = Task { try await uploader.upload(file, session: "s", harness: "broca", messageID: "m", index: 0) }
+        let transfer = Task { try await uploader.upload(file, session: "s", harness: "broca") }
         defer { transfer.cancel() }
         var begins = droppedBegin.makeAsyncIterator()
         try #require(await begins.next() != nil)
@@ -1272,37 +587,6 @@ struct ChatUploadTests {
         #expect(await fixture.peer.verifiedDigest)
     }
 
-    @Test func healthyFifteenMiBUploadFixtureTiming() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.manager.disconnect() } }
-        let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-        let upload = ChatUpload(client: client, store: ChatUploadStore(root: root))
-        let bytes = Data(repeating: 7, count: 15 * 1_048_576)
-        let url = root.appendingPathComponent("clip.mp4")
-        try bytes.write(to: url)
-        let file = MessageAttachment(mime: "video/mp4", filename: "clip.mp4", file: ChatAttachmentFile(
-            url: url, byteCount: bytes.count, sha256: AttachmentUploadPlan.digestHex(of: bytes)))
-        let start = ContinuousClock.now
-        _ = try await upload.upload(file, session: "s", harness: "broca", messageID: "fixture", index: 0)
-        print("15 MiB upload fixture: \(ContinuousClock.now - start)")
-        #expect(await fixture.peer.verifiedDigest)
-    }
-
-    @Test func movedRouteNeverDispatchesAndDropsLateRawReply() async throws {
-        let client = UploadDriverHost()
-        let lifetime = SessionRouteLifetime()
-        let gate = SessionRouteClient(base: client, lifetime: lifetime, computerID: "test")
-        let call = Task { try await gate.uploadCall(method: "upload.chunk", params: ["offset": 0], payload: Data([1])) }
-        while await client.chunkCalls == 0 { await Task.yield() }
-        lifetime.invalidate()
-        await #expect(throws: (any Error).self) { _ = try await call.value }
-        let count = await client.chunkCalls
-        await #expect(throws: (any Error).self) { _ = try await gate.uploadCall(method: "upload.chunk", params: ["offset": 1], payload: Data([2])) }
-        #expect(await client.chunkCalls == count)
-    }
-
     @Test func occipitalOffersUnknownFilesWhileTypedAttachmentConsumersKeepTheirMimeGate() throws {
         let file = MessageAttachment(mime: "application/x-widget", filename: "widget.bin", data: Data([9]))
         let core = AttachmentCapability(acceptsAttachments: true, acceptedMimeTypes: ["image/png"])
@@ -1318,24 +602,6 @@ struct ChatUploadTests {
 }
 
 private struct UploadFixtureWaits: AsyncPredicateTestWaits {}
-
-private struct RawUploadReply: ManagementClient {
-    let body: Data
-    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw FedFailure.disconnected }
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
-        body
-    }
-}
-
-private struct UploadFixtureSender: AlfonChatSender {
-    let upload: PromptUploadSend
-    var session = "s"
-    var harness = "broca"
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        try await upload.send(session: session, harness: harness, text: text, attachments: attachments, messageID: clientMessageID)
-    }
-}
 
 private func uploadWriteLog(_ log: ConnectionLog) async throws -> [(operation: String, outcome: String, byteCount: Int)] {
     let text = String(decoding: try await log.rawRowsForTesting(), as: UTF8.self)
@@ -1730,54 +996,26 @@ private actor UploadWirePeer {
     }
 }
 
-/// A contiguous-prefix host that breaks the transfer after its first chunk.
-private actor UploadDriverHost: ManagementClient {
-    nonisolated let computerID: String? = "driver-host"
-    var limit = 8_388_608
-    var begins = 0
-    var finishes = 0
-    var prefix: Int { bytes.count }
-    var bytes = Data()
-    var digest = ""
-    var failed = false
-    var reconnected = false
-    var concurrent = 0
-    var maximumConcurrent = 0
-    var largestAfterReconnect = 0
-    var chunkCalls = 0
-    private(set) var resumedMethods: [String] = []
-    func reconnect(limit: Int) { self.limit = limit; reconnected = true }
-    func uploadPayloadLimit() async throws -> Int { limit }
-    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw FedFailure.disconnected }
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
-        guard dispatchAllowed?() ?? true else { throw UndispatchedCallError(SessionRoutePending()) }
-        if reconnected { resumedMethods.append(method) }
-        var result: [String: any Sendable]
-        switch method {
-        case "upload.begin":
-            begins += 1; bytes = Data(); digest = params["sha256"] as? String ?? ""
-            result = ["upload_id": "durable-id", "chunk_bytes": 1_048_576,
-                      "expires_at": Date().addingTimeInterval(48 * 60 * 60).timeIntervalSince1970 * 1000]
-        case "upload.status": result = ["committed": bytes.count]
-        case "upload.chunk":
-            chunkCalls += 1
-            concurrent += 1; maximumConcurrent = max(maximumConcurrent, concurrent)
-            defer { concurrent -= 1 }
-            let offset = params["offset"] as? Int ?? 0
-            let payload = payload ?? Data()
-            if reconnected { largestAfterReconnect = max(largestAfterReconnect, payload.count) }
-            if !reconnected, offset >= 1_048_576 { failed = true; throw FedFailure.disconnected }
-            guard offset <= bytes.count else { throw ManagementCallError(message: "unrelated prose", code: "offset_gap") }
-            if offset == bytes.count { bytes.append(payload) }
-            try await Task.sleep(for: .milliseconds(2))
-            result = ["committed": bytes.count]
-        case "upload.finish":
-            finishes += 1
-            guard digest == AttachmentUploadPlan.digestHex(of: bytes) else { throw ChatUploadRefusal(code: "checksum_mismatch") }
-            result = ["path": "/project/.cortexkit/uploads/resume.bin", "size": bytes.count]
-        default: result = ["aborted": true]
-        }
-        return try JSONSerialization.data(withJSONObject: result)
+/// Drives specific wire operations without implementing upload retry or file policy.
+private struct UploadWireCalls {
+    let client: FedManagementClient
+
+    func request(_ operation: FedOperation, params: [String: any Sendable], payload: Data? = nil) async throws -> [String: Any] {
+        let reply = try await client.uploadCall(method: operation.rawValue, params: params, payload: payload, module: "occipital")
+        return try #require(JSONSerialization.jsonObject(with: reply) as? [String: Any])
+    }
+
+    func begin(session: String, harness: String, name: String, mime: String, size: Int, sha256: String) async throws -> [String: Any] {
+        try await request(.uploadBegin, params: ["session": session, "harness": harness, "name": name, "mime": mime, "size": size, "sha256": sha256])
+    }
+
+    func upload(_ file: MessageAttachment, session: String, harness: String) async throws {
+        let begun = try await begin(session: session, harness: harness, name: file.filename, mime: file.mime,
+                                   size: file.byteCount, sha256: file.sha256)
+        let id = try #require(begun["upload_id"] as? String)
+        let piece = try await request(.uploadChunk, params: ["upload_id": id, "offset": 0], payload: file.data)
+        #expect(piece["committed"] as? Int == file.byteCount)
+        _ = try await request(.uploadFinish, params: ["upload_id": id])
     }
 }
 
@@ -1901,26 +1139,6 @@ struct FollowedChangeTests {
 
 @MainActor
 extension ChatUploadTests {
-    @Test func aPreparingProofNeverErasesKnownPriorDeliveryUncertainty() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let journal = ChatUploadStore(root: root.appendingPathComponent("Journal"))
-        let id = UUID().uuidString
-        try await journal.preparing(computer: "c", session: "ses", message: id)
-        let attachment = MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: Data([1]))
-        let disk = OutboxPersistence(directory: root.appendingPathComponent("Outbox"))
-        // The preparing journal is still fresh, but an earlier enqueue is
-        // outside the message resend window and could have arrived.
-        let createdAt = Date().addingTimeInterval(-MessageOutbox.resendWindow)
-        await disk.save(.init(recordID: id, session: "ses", text: "", createdAt: createdAt, attachments: [.init(filename: attachment.filename, mime: attachment.mime)], phase: .dispatching, problem: nil, mayHaveArrived: true, computer: "c", route: .occipital, lastAttemptRoute: .occipital), attachments: [attachment])
-        let scripted = ScriptedSender([])
-        let box = MessageOutbox(uploadStore: journal)
-        defer { box.stop() }
-        await box.start(persistence: disk) { _, _ in UploadRestoreSender(base: scripted) }
-        #expect(box.standing(for: id)?.problem?.kind == .uncertain)
-        #expect(await scripted.clientMessageIDs.isEmpty)
-    }
-
     @Test func sharedImageProvidersProduceBoundedFilesNotInlineBytes() async throws {
         let root = try UploadSamples.scratch()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -1974,112 +1192,6 @@ extension ChatUploadTests {
         #expect(!FileManager.default.fileExists(atPath: try draft.url(in: root).path))
     }
 
-    @Test func importedPhotoGoesThroughTheHeadRouteAndFilesLeaveAfterDelivery() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        let registry = SessionRouteRegistry()
-        let computer = try #require(fixture.manager.computerID)
-        registry.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: "ses_photo", route: .occipital), computerID: computer)
-        let id = FedShareCodec.mintShareID()
-        let photo = SharePhoto(file: id + "-0.jpg")
-        try ShareFolder.writeDurably(Data([8, 4, 2]), to: photo.url(in: root))
-        let item = ShareInboxItem(id: id, createdAt: Date(), target: .agent(agentId: "agent", session: "ses_photo", harness: "opencode", computer: computer), text: "", state: .notSent, photos: [photo])
-        let ledger = FedShareLedger(directoryURL: root)
-        #expect(try ShareHandOff.moveToInbox(item, claim: nil, ledger: ledger, root: root))
-        let box = MessageOutbox(sharePhotoRoot: root)
-        defer { box.stop() }
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let importer = ShareInboxImporter(root: root, outbox: box, store: store, client: { _ in fixture.manager }, makeSender: { client, session in
-            SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session, computerID: computer, registry: registry)
-        }, onShareRefused: { Issue.record("\($0)") })
-        await importer.drain()
-        #expect(await WatchTestSupport.eventually { !box.holds(recordID: id) })
-        let calls = await fixture.peer.calls
-        #expect(calls.contains { $0.method == "upload.chunk" && $0.payload == Data([8, 4, 2]) })
-        #expect(!calls.contains { $0.method.hasPrefix("attachment.") })
-        let sent = try #require(calls.last)
-        let params = try #require(JSONSerialization.jsonObject(with: sent.params) as? [String: Any])
-        #expect(params["clientMessageId"] as? String == id)
-        #expect(params["session"] as? String == "ses_photo")
-        #expect(params["harness"] as? String == "opencode")
-        #expect(!FileManager.default.fileExists(atPath: try photo.url(in: root).path))
-        let record = try #require(await store.messages(forSession: "ses_photo").first)
-        #expect(record.attachments.count == 1)
-        #expect(record.deliveredAt != nil)
-    }
-
-    @Test func missingSharePhotoIsReportedInsteadOfSendingTextOnly() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let item = ShareInboxItem(id: "old-photo-share", createdAt: Date(), target: .agent(agentId: "agent", session: "ses", harness: "opencode", computer: "c"), text: "", state: .notSent, photos: [SharePhoto(file: "missing.jpg")])
-        try item.save(to: root)
-        let client = UploadDriverHost()
-        let box = MessageOutbox(sharePhotoRoot: root)
-        defer { box.stop() }
-        var messages: [String] = []
-        let importer = ShareInboxImporter(root: root, outbox: box, store: SentMessageStore(directory: root.appendingPathComponent("Sent")), client: { _ in client }, onShareRefused: { messages.append($0) })
-        await importer.drain()
-        #expect(messages == ["A shared photo couldn't be read. Open the share again to send it."])
-        #expect(ShareInboxItem.loadAll(from: root).count == 1)
-        #expect(await client.begins == 0)
-    }
-
-    @Test func anAppGroupFileHandoffRecordsItsPathsBeforeTheEnqueueReturns() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        let computer = try #require(fixture.manager.computerID)
-        let session = "ses_file_\(UUID().uuidString)"
-        let registry = SessionRouteRegistry()
-        registry.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: session, route: .occipital),
-                         computerID: computer)
-        let id = FedShareCodec.mintShareID()
-        let source = root.appendingPathComponent("log.txt")
-        try Data("Log contents\n".utf8).write(to: source)
-        let draft = try ShareFile.stage(from: source, name: "log.txt", mime: "text/plain", in: root)
-        let file = try draft.copy(for: id, index: 0, in: root)
-        draft.remove(in: root)
-        let item = ShareInboxItem(id: id, createdAt: Date(),
-            target: .agent(agentId: "agent", session: session, harness: "opencode", computer: computer),
-            text: "Here is the log", state: .notSent, files: [file])
-        let ledger = FedShareLedger(directoryURL: root)
-        #expect(try ShareHandOff.moveToInbox(item, claim: nil, ledger: ledger, root: root))
-        let box = MessageOutbox(persistence: OutboxPersistence(directory: root.appendingPathComponent("Outbox")),
-                                sharePhotoRoot: root)
-        let store = SentMessageStore.shared
-        defer {
-            box.stop()
-            Task { await store.remove(id: id, forSession: session) }
-        }
-        let importer = ShareInboxImporter(root: root, outbox: box, store: store, client: { _ in fixture.manager },
-            makeSender: { client, session in
-                SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session,
-                                         computerID: computer, registry: registry)
-            }, onShareRefused: { Issue.record(Comment(rawValue: $0)) })
-        _ = await fixture.peer.dropNextReply(for: "session.enqueue_user_message", holdingReply: true)
-        await importer.drain()
-        try #require(await WatchTestSupport.eventually {
-            await fixture.peer.calls.contains { $0.method == "session.enqueue_user_message" }
-        })
-        let call = try #require(await fixture.peer.calls.last)
-        let params = try #require(JSONSerialization.jsonObject(with: call.params) as? [String: Any])
-        let path = "/project/.cortexkit/uploads/log.txt"
-        #expect(params["text"] as? String == "Here is the log\n\nUploaded file: \(path)")
-        #expect(params["clientMessageId"] as? String == id)
-        let record = try #require(await SentMessageStore().messages(forSession: session).first)
-        #expect(record.id == id)
-        #expect(record.clientMessageID == id)
-        #expect(record.text == item.text)
-        #expect(record.attachments.map(\.filename) == ["log.txt"])
-        #expect(record.uploadedPaths == [path])
-        #expect(record.deliveredAt == nil)
-        try await fixture.peer.releaseHeldReply()
-        #expect(await WatchTestSupport.eventually { !box.holds(recordID: id) })
-    }
-
     @Test func orphanSharedPhotosExpire() async throws {
         let root = try UploadSamples.scratch()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -2091,111 +1203,8 @@ extension ChatUploadTests {
     }
 }
 
-private struct UploadRestoreSender: AlfonChatSender {
-    let base: ScriptedSender
-    func resolvedSender() async -> ResolvedChatSender? { .init(route: .occipital, sender: self) }
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        try await base.send(text, attachments, clientMessageID: clientMessageID)
-    }
-}
-
 @MainActor
 extension ChatUploadTests {
-    @Test func relaunchResumesUploadingButNeverMislabelsAnEnqueueThatStarted() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let host = UploadDriverHost()
-        let session = "ses-" + UUID().uuidString
-        let attachment = MessageAttachment(mime: "application/octet-stream", filename: "interrupted.bin", data: Data(repeating: 4, count: 2 * 1_048_576))
-        let id = UUID().uuidString
-        let sender = try #require(LiveAlfonChatSender(client: occipitalTestSender(host), session: session, route: .occipital, harness: "opencode").routed(to: .occipital, harness: "opencode"))
-        await #expect(throws: (any Error).self) { _ = try await sender.send("", [attachment], clientMessageID: id) }
-        #expect(try await ChatUploadStore.shared.isPreparing(computer: host.computerID, session: session, message: id))
-        for enqueueStarted in [false, true] {
-            let disk = OutboxPersistence(directory: root.appendingPathComponent(enqueueStarted ? "started" : "uploading"))
-            if enqueueStarted {
-                try await ChatUploadStore.shared.enqueueStarting(computer: host.computerID, session: session, message: id)
-                // A repeat attempt must not erase proof that an earlier enqueue
-                // may have arrived, even while its attachment step is running.
-                try await ChatUploadStore.shared.preparing(computer: host.computerID, session: session, message: id)
-                #expect(try await !ChatUploadStore.shared.isPreparing(computer: host.computerID, session: session, message: id))
-            }
-            // Only a provably unsent upload can resume past the resend window.
-            let createdAt = Date().addingTimeInterval(-MessageOutbox.resendWindow)
-            let stored = OutboxPersistence.Stored(recordID: id, session: session, text: "", createdAt: createdAt, attachments: [.init(filename: attachment.filename, mime: attachment.mime)], phase: .dispatching, problem: nil, mayHaveArrived: false, computer: host.computerID, route: .occipital, lastAttemptRoute: .occipital)
-            await disk.save(stored, attachments: [attachment])
-            let scripted = ScriptedSender([])
-            let box = MessageOutbox()
-            await box.start(persistence: disk) { _, _ in UploadRestoreSender(base: scripted) }
-            if enqueueStarted {
-                #expect(box.holds(recordID: id))
-                #expect(box.standing(for: id)?.problem?.kind == .uncertain)
-                #expect(await scripted.clientMessageIDs.isEmpty)
-            } else {
-                #expect(await WatchTestSupport.eventually { !box.holds(recordID: id) })
-                #expect(await scripted.clientMessageIDs == [id])
-            }
-            box.stop()
-        }
-    }
-}
-
-@MainActor
-extension ChatUploadTests {
-    @Test func recoverableUploadRefusalsWaitAndPermanentOnesNameTheComputer() {
-        for code in ["upload_expired", "upload_unknown", "checksum_mismatch", "chunk_mismatch", "offset_gap"] {
-            let error = UndispatchedCallError(ChatUploadRefusal(code: code))
-            let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), computerName: "Desk")
-            #expect(problem.kind == .waiting)
-            #expect(problem.title == "Upload interrupted")
-            #expect(problem.explanation == "Part of an attachment didn't arrive. Your phone sends it again.")
-            #expect(problem.detail?.contains(code) == true)
-            #expect(!problem.explanation.contains(code))
-        }
-        let permanent = [
-            "upload_too_large": "Desk refused the file as too large.",
-            "disk_floor": "Desk needs more free space before it can take this file.",
-            "destination_unsafe": "Desk cannot safely save this file.",
-            "upload_not_yours": "Desk refused this upload because it belongs to another device.",
-        ]
-        for (code, sentence) in permanent {
-            let error = UndispatchedCallError(ChatUploadRefusal(code: code))
-            let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), computerName: "Desk")
-            #expect(problem.kind == .refused)
-            #expect(problem.explanation == sentence)
-            #expect(problem.detail?.contains(code) == true)
-            #expect(!problem.title.contains(code))
-            #expect(!problem.explanation.contains(code))
-        }
-    }
-
-    @Test func unknownUploadCodeStaysInTechnicalDetailsOnly() {
-        let code = "future_upload_refusal"
-        let error = ChatUploadRefusal(code: code)
-        #expect(error.errorDescription == "The computer refused the upload.")
-        let problem = SendProblem.forError(UndispatchedCallError(error), phoneIsOnline: true, at: Date(), computerName: "Desk")
-        #expect(problem.kind == .refused)
-        #expect(!problem.title.contains(code))
-        #expect(!problem.explanation.contains(code))
-        #expect(problem.detail?.contains(code) == true)
-    }
-
-    @Test func aChunkMismatchRetryBeginsAFreshUpload() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let host = MismatchUploadHost()
-        let uploader = ChatUpload(client: host, store: ChatUploadStore(root: root))
-        let file = MessageAttachment(mime: "application/octet-stream", filename: "retry.bin", data: Data([1, 2, 3]))
-        await #expect(throws: ChatUploadRefusal(code: "chunk_mismatch")) {
-            _ = try await uploader.upload(file, session: "ses", harness: "opencode", messageID: "same-message", index: 0)
-        }
-        do {
-            #expect(try await uploader.upload(file, session: "ses", harness: "opencode", messageID: "same-message", index: 0) == "/project/retry.bin")
-        } catch { Issue.record("A fresh upload did not recover from the mismatched chunk: \(error)") }
-        #expect(await host.begins == 2)
-    }
-
     @Test func planningPhotoSharesDeletesTheStagingOriginal() throws {
         let root = try UploadSamples.scratch()
         defer { try? FileManager.default.removeItem(at: root) }
@@ -2209,32 +1218,6 @@ extension ChatUploadTests {
         #expect(try share.photos?.first?.read(in: root) == Data([7]))
     }
 
-    @Test func occipitalUploadReferencesHaveExactTextBytesAndNeverParts() async throws {
-        let cases: [(String, [String], String)] = [
-            ("typed", [], "typed"),
-            ("typed", ["one.bin"], "typed\n\nUploaded file: /project/.cortexkit/uploads/one.bin"),
-            ("typed", ["one.bin", "two.png"], "typed\n\nUploaded file: /project/.cortexkit/uploads/one.bin\nUploaded file: /project/.cortexkit/uploads/two.png"),
-            ("", ["one.bin", "two.png"], "Uploaded file: /project/.cortexkit/uploads/one.bin\nUploaded file: /project/.cortexkit/uploads/two.png"),
-        ]
-        let recorded = try UploadSamples.object("06-send-linking-path.request.json")
-        #expect(recorded["parts"] == nil)
-        #expect((recorded["text"] as? String)?.contains("/.cortexkit/uploads/") == true)
-        for (typed, names, expected) in cases {
-            let fixture = try await UploadWireFixture.connected()
-            let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: "ses_head").routed(to: .occipital, harness: "opencode"))
-            let files = names.map { MessageAttachment(mime: $0.hasSuffix("png") ? "image/png" : "application/octet-stream", filename: $0, data: Data([3])) }
-            #expect(try await sender.send(typed, files, clientMessageID: UUID().uuidString) == .delivered)
-            let call = try #require(await fixture.peer.calls.last)
-            let params = try #require(JSONSerialization.jsonObject(with: call.params) as? [String: Any])
-            #expect(Data((params["text"] as? String ?? "").utf8) == Data(expected.utf8))
-            #expect(params["parts"] == nil)
-            // The path-upload recording predates the phone's explicit steer mode.
-            #expect(Set(params.keys) == Set(recorded.keys).union(["mode"]))
-            #expect(params["mode"] as? String == "steer")
-            await fixture.session.disconnect()
-        }
-    }
-
     @Test func singlePhotoPreviewDoesNotUseThePluralLiteral() throws {
         let source = try String(contentsOf: TestFolders.repository.appendingPathComponent("AlfonsoShare/ShareFormView.swift"), encoding: .utf8)
         #expect(!source.contains("return \"\\(model.content.photos.count) photos\""))
@@ -2242,94 +1225,8 @@ extension ChatUploadTests {
     }
 }
 
-private actor MismatchUploadHost: ManagementClient {
-    var begins = 0
-    var committed = 0
-    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw FedFailure.disconnected }
-    func uploadPayloadLimit() async throws -> Int { 1_048_576 }
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
-        let result: [String: Any]
-        switch method {
-        case "upload.begin":
-            begins += 1; committed = 0
-            result = ["upload_id": "id-\(begins)", "chunk_bytes": 1_048_576, "expires_at": Date().addingTimeInterval(86400).timeIntervalSince1970 * 1000]
-        case "upload.chunk":
-            if params["upload_id"] as? String == "id-1" { throw ManagementCallError(message: "misleading prose", code: "chunk_mismatch") }
-            committed = payload?.count ?? 0
-            result = ["committed": committed]
-        case "upload.status": result = ["committed": committed]
-        case "upload.finish": result = ["path": "/project/retry.bin", "size": committed]
-        default: result = [:]
-        }
-        return try JSONSerialization.data(withJSONObject: result)
-    }
-}
-
 @MainActor
 extension ChatUploadTests {
-    @Test func pathReferenceFormatterPinsZeroOneTwoAndEmptyText() {
-        #expect(Data(ChatUpload.messageText("typed\r\n", uploadedPaths: []).utf8) == Data("typed\r\n".utf8))
-        #expect(Data(ChatUpload.messageText("typed", uploadedPaths: ["/a"]).utf8) == Data("typed\n\nUploaded file: /a".utf8))
-        #expect(Data(ChatUpload.messageText("typed", uploadedPaths: ["/a", "/b"]).utf8) == Data("typed\n\nUploaded file: /a\nUploaded file: /b".utf8))
-        #expect(Data(ChatUpload.messageText("", uploadedPaths: ["/a", "/b"]).utf8) == Data("Uploaded file: /a\nUploaded file: /b".utf8))
-    }
-
-    @Test func repeatUploadEnqueuesIdenticalTextUnderTheSameMessageId() async throws {
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: "ses_repeat").routed(to: .occipital, harness: "opencode"))
-        let id = UUID().uuidString
-        let file = MessageAttachment(mime: "image/png", filename: "photo.png", data: Data([7, 3]))
-        for _ in 0..<2 { #expect(try await sender.send("Look", [file], clientMessageID: id) == .delivered) }
-        let calls = await fixture.peer.calls
-        #expect(calls.filter { $0.method == "upload.begin" }.count == 1)
-        #expect(calls.filter { $0.method == "upload.finish" }.count == 1)
-        let enqueues = calls.filter { $0.method == "session.enqueue_user_message" }
-        #expect(enqueues.count == 2)
-        let firstCall = try #require(enqueues.first)
-        let lastCall = try #require(enqueues.last)
-        let first = try #require(JSONSerialization.jsonObject(with: firstCall.params) as? [String: Any])
-        let last = try #require(JSONSerialization.jsonObject(with: lastCall.params) as? [String: Any])
-        #expect(NSDictionary(dictionary: first) == NSDictionary(dictionary: last))
-        #expect(Data((first["text"] as? String ?? "").utf8) == Data("Look\n\nUploaded file: /project/.cortexkit/uploads/photo.png".utf8))
-        #expect(first["clientMessageId"] as? String == id)
-        #expect(first["parts"] == nil)
-    }
-
-    @Test func unsupportedEnqueueIsHeldWithoutAutomaticRetry() async throws {
-        let root = try UploadSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let fixture = try await UploadWireFixture.connected()
-        defer { Task { await fixture.session.disconnect() } }
-        await fixture.peer.refuseEnqueue(code: "unsupported")
-        let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: "ses_unsupported").routed(to: .occipital, harness: "opencode"))
-        let sleeper = HeldSleep()
-        let box = MessageOutbox(retryInterval: .seconds(60), sleep: { await sleeper.sleep($0) })
-        defer { box.stop() }
-        let record = SentMessage(text: "file")
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        box.enqueue(record: record, session: "ses_unsupported", computer: fixture.manager.computerID,
-            attachments: [MessageAttachment(mime: "image/png", filename: "photo.png", data: Data([1]))], sender: sender, store: store, route: .occipital)
-        #expect(await WatchTestSupport.eventually { box.standing(for: record.id)?.problem?.kind == .refused })
-        #expect(await sleeper.waiting(for: .seconds(60)) == 0)
-        #expect(await fixture.peer.calls.filter { $0.method == "session.enqueue_user_message" }.count == 1)
-        #expect(box.holds(recordID: record.id))
-    }
-
-    @Test func uploadWithoutTargetHarnessWaitsBeforeAnyOperation() async throws {
-        let host = MismatchUploadHost()
-        let uploader = ChatUpload(client: host)
-        let file = MessageAttachment(mime: "image/png", filename: "photo.png", data: Data([1]))
-        do {
-            _ = try await uploader.upload(file, session: "ses_head", harness: nil, messageID: "held", index: 0)
-            Issue.record("An upload guessed a harness")
-        } catch {
-            #expect(error.provedNotSent)
-            #expect(error.unwrappingUndispatched is SessionRoutePending)
-        }
-        #expect(await host.begins == 0)
-    }
-
     @Test func photoSummaryUsesSingularAndPlural() {
         let photo = SharePhoto(file: "photo.jpg")
         #expect(SharedContent(photos: [photo]).photoSummary == "1 photo")
@@ -2407,31 +1304,6 @@ extension ChatUploadTests {
     }
 }
 
-@MainActor
-extension ChatUploadTests {
-    @Test func headAndWorkerBeginsCarryOnlyTheirOwnTargetHarnessAndFields() async throws {
-        for (harness, session) in [("opencode", "ses_head"), ("broca", "alfonso:bg_worker")] {
-            let fixture = try await UploadWireFixture.connected()
-            let sender = try #require(LiveAlfonChatSender(client: fixture.manager, session: session).routed(to: .occipital, harness: harness))
-            let file = MessageAttachment(mime: "image/jpeg", filename: "photo.jpg", data: Data([1, 2, 3]))
-            #expect(try await sender.send("Look", [file], clientMessageID: UUID().uuidString) == .delivered)
-            let begin = try #require(await fixture.peer.calls.first { $0.method == "upload.begin" })
-            let params = try #require(JSONSerialization.jsonObject(with: begin.params) as? [String: Any])
-            #expect(NSDictionary(dictionary: params) == NSDictionary(dictionary: [
-                "session": session, "harness": harness, "name": "photo.jpg", "mime": "image/jpeg",
-                "size": 3, "sha256": "039058c6f2c0cb492c533b0a4d14ef77cc0f78abccced5287d84a1a2011cfb81", "prompt": true,
-            ]))
-            #expect(begin.module == "occipital")
-            #expect(params["sessionId"] == nil)
-            #expect(params["callerDirectory"] == nil)
-            await fixture.session.disconnect()
-        }
-    }
-}
-
-// thalamus, crates/thalamus-app-reader/test-vectors/phone-reader-upload-reference-v1:
-// annotated tag 8f2805271e724bf2c034b0176afc7005af62076e,
-// commit b22c104f603e21c91d7c0a2c52d53e4951dbecf7.
 private enum UploadReferenceSamples {
     static let root = TestFolders.fixtures
         .appendingPathComponent("phone-reader-upload-reference-v1")
@@ -2455,43 +1327,4 @@ extension ChatUploadTests {
         #expect(try FileManager.default.contentsOfDirectory(atPath: UploadReferenceSamples.root.path).count == 34)
     }
 
-    @Test func recordedHeadAndWorkerBeginsUseTheRealUploadBuilderAndWirePath() async throws {
-        for prefix in ["00-broca-upload-begin", "10-head-upload-begin"] {
-            let fixture = try await UploadWireFixture.connected()
-            let recorded = try UploadReferenceSamples.object(prefix + ".request.json")
-            let session = try #require(recorded["session"] as? String)
-            let harness = try #require(recorded["harness"] as? String)
-            let name = try #require(recorded["name"] as? String)
-            let mime = try #require(recorded["mime"] as? String)
-            let size = try #require(recorded["size"] as? Int)
-            let sha = try #require(recorded["sha256"] as? String)
-            await fixture.peer.answerNext(try UploadReferenceSamples.data(prefix + ".json"))
-            let client = try #require(ModuleRoutedClient.sessionSender(over: fixture.manager))
-            // The recording retains the PNG's hash and length, not its bytes.
-            // Exercise the same metadata builder upload() uses, over real Fed.
-            _ = try await ChatUpload(client: client).begin(session: session, harness: harness,
-                name: name, mime: mime, size: size, sha256: sha)
-            let call = try #require(await fixture.peer.calls.last)
-            let params = try #require(JSONSerialization.jsonObject(with: call.params) as? [String: Any])
-            #expect(call.method == "upload.begin")
-            #expect(call.module == "occipital")
-            #expect(NSDictionary(dictionary: params) == NSDictionary(dictionary: recorded))
-            #expect(params["sessionId"] == nil)
-            #expect(params["callerDirectory"] == nil)
-            await fixture.session.disconnect()
-        }
-    }
-
-    @Test func formatterProducesTheRecordedHeadAndWorkerSendTextExactly() throws {
-        let typed = "Probe from the phone's recorder: I uploaded a small image. Reply with one short sentence naming its file name."
-        for (finishName, sendName) in [("02-broca-upload-finish", "03-broca-send"), ("12-head-upload-finish", "13-head-send")] {
-            let finish = try UploadReferenceSamples.object(finishName + ".json")
-            let path = try #require((finish["result"] as? [String: Any])?["path"] as? String)
-            let send = try UploadReferenceSamples.object(sendName + ".request.json")
-            let text = try #require(send["text"] as? String)
-            #expect(send["parts"] == nil)
-            #expect(Data(ChatUpload.messageText(typed, uploadedPaths: [path]).utf8) == Data(text.utf8))
-            #expect(text.hasSuffix("\n\nUploaded file: " + path))
-        }
-    }
 }

@@ -80,6 +80,8 @@ struct AgentFleetWork: Codable, Equatable, Sendable {
 struct AgentFleetRelease: Codable, Equatable, Sendable {
     let atMs: Int64
     let reason: String
+
+    var hasMoved: Bool { ["held_elsewhere", "moved"].contains(reason) }
 }
 
 /// A runner head's plan change that waits to apply, as prefrontal reports it
@@ -118,11 +120,30 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
     let text: String
     /// Why, when the computer has a word for it. Nil in what an older one sent.
     let code: String?
+    /// The same for the shared words. Nil in what an older one sent.
+    let causes: Trouble.Causes?
+    /// Why a Fonso that has a chat takes no messages: its computer was replaced, or its data restored, and something is still open.
+    /// Nil when it's about a chat's first start. `code` can't tell the two apart, because both know a folder that isn't approved.
+    let admissionReason: String?
 
     /// The chat can't start before the person allows a module that it needs. In every other wait it starts by itself.
-    var waitsForAPermission: Bool { state == .waiting && ["waiting_for_permission", "not_allowed"].contains(code) }
+    var waitsForAPermission: Bool { admissionReason == nil && state == .waiting && ["waiting_for_permission", "not_allowed"].contains(code) }
 
-    private enum CodingKeys: String, CodingKey { case state, text, code }
+    private enum CodingKeys: String, CodingKey { case state, text, code, causes }
+
+    private struct Cause: Decodable {
+        struct Values: Decodable { let reason: String? }
+        let code: String
+        let values: Values?
+    }
+
+    func encode(to encoder: Encoder) throws {
+        var fields = encoder.container(keyedBy: CodingKeys.self)
+        try fields.encode(state, forKey: .state)
+        try fields.encode(text, forKey: .text)
+        try fields.encodeIfPresent(code, forKey: .code)
+        try fields.encodeIfPresent(causes, forKey: .causes)
+    }
 
     init(from decoder: Decoder) throws {
         let fields = try decoder.container(keyedBy: CodingKeys.self)
@@ -135,6 +156,9 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
         }
         text = cleaned
         code = try? fields.decode(String.self, forKey: .code)
+        causes = try? fields.decode(Trouble.Causes.self, forKey: .causes)
+        let admission = (try? fields.decode([Cause].self, forKey: .causes))?.first { $0.code == "fonso_admission_wait" }
+        admissionReason = admission.map { $0.values?.reason ?? "" }
     }
 }
 

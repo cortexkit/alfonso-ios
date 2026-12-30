@@ -1,0 +1,471 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        50.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        385.99931037425995,
+        47.833333333333336
+      ],
+      [
+        48.0013792514801,
+        20.333333333333336
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        126
+      ],
+      [
+        198.5,
+        48
+      ]
+    ],
+    "label" : "Send email",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        178
+      ],
+      [
+        513,
+        38.5
+      ]
+    ],
+    "label" : "Sending email to anna@example.com",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        220.5
+      ],
+      [
+        748,
+        77.5
+      ]
+    ],
+    "label" : "That computer isn’t paired with this iPad. · Laptop: Also allowed, as far as the other computers know",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        302
+      ],
+      [
+        476.5,
+        38.5
+      ]
+    ],
+    "label" : "Needs your confirmation for Studio",
+    "readingOrder" : 5,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        350.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        633.5,
+        406
+      ],
+      [
+        150.5,
+        51.5
+      ]
+    ],
+    "label" : "Confirm…",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        499.5
+      ],
+      [
+        198.5,
+        48
+      ]
+    ],
+    "label" : "Send email",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        551.5
+      ],
+      [
+        520.5,
+        38.5
+      ]
+    ],
+    "label" : "Sending email to press@example.com",
+    "readingOrder" : 9,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        594
+      ],
+      [
+        89.5,
+        38.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        636.5
+      ],
+      [
+        397,
+        38.5
+      ]
+    ],
+    "label" : "Doesn’t count at the moment",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        679
+      ],
+      [
+        721,
+        77.5
+      ]
+    ],
+    "label" : "Stopped by “No Fonso may send email with Gmail to press@example.com.”",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        766.5
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        860
+      ],
+      [
+        198.5,
+        48
+      ]
+    ],
+    "label" : "Send email",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        912
+      ],
+      [
+        520.5,
+        38.5
+      ]
+    ],
+    "label" : "Sending email to press@example.com",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        954.5
+      ],
+      [
+        89.5,
+        38.5
+      ]
+    ],
+    "label" : "Studio",
+    "readingOrder" : 16,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        651,
+        1003
+      ],
+      [
+        133,
+        51.5
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 17,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        87,
+        1079
+      ],
+      [
+        594,
+        39.5
+      ]
+    ],
+    "label" : "Has no effect now: a \"Don't allow\" stops it.",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        352.5
+      ],
+      [
+        492,
+        53
+      ]
+    ],
+    "label" : "Confirm this permission?",
+    "readingOrder" : 19,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        415.5
+      ],
+      [
+        160,
+        43
+      ]
+    ],
+    "label" : "For: Cedar",
+    "readingOrder" : 20,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        488.5
+      ],
+      [
+        454.5,
+        86
+      ]
+    ],
+    "label" : "Cedar may send email with Gmail to anna@example.com.",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        158,
+        579.5
+      ],
+      [
+        492.5,
+        39.5
+      ]
+    ],
+    "label" : "On Studio and Laptop · 20000000",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        653
+      ],
+      [
+        536,
+        109.921875
+      ]
+    ],
+    "label" : "Confirm with your screen lock",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        142,
+        772.921875
+      ],
+      [
+        536,
+        67
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 24,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        372,
+        319.5
+      ],
+      [
+        76,
+        25
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 25,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

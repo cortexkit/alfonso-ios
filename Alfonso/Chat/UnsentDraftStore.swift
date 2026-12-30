@@ -1,16 +1,11 @@
-import CryptoKit
 import Foundation
-import os
 import UIKit
 
 /// Keeps what is written in a chat or a room but not sent yet, so the words,
 /// photos and files are in the field again after iOS closes the app.
 ///
-/// Each draft is a small record of its own, with its files in a folder beside
-/// it. The record is read on the main thread the first time its chat or room
-/// asks, which is before the person can type there, and written by an actor
-/// after typing pauses. Under Application Support and left out of backups,
-/// like the messages the outbox holds.
+/// A draft is read on the main thread when its chat or room opens, before the
+/// person can type. Writes go to the store's queue after typing pauses.
 @MainActor
 final class UnsentDraftStore {
     struct Key: Hashable, Codable, Sendable {
@@ -23,12 +18,9 @@ final class UnsentDraftStore {
         let id: String
     }
 
-    nonisolated static var standardDirectory: URL { AppStores.current.places.unsentDrafts }
-
     static var shared: UnsentDraftStore { AppStores.current.unsentDrafts }
 
-    /// The app sets no length limit on a typed message. This is far more than
-    /// anyone types, and still quick to read on the main thread.
+    /// Bounds the JSON records read from builds that stored each draft in a file.
     nonisolated static let largestFile = 1_048_576
 
     private struct State {
@@ -37,8 +29,7 @@ final class UnsentDraftStore {
         /// Whether a saved photo or file couldn't be brought back and the
         /// person hasn't been told yet.
         var lostAttachments = false
-        /// Messages that left the field and that the outbox doesn't hold on
-        /// disk yet, oldest first.
+        /// Messages that left the field and that aren't stored yet, oldest first.
         var sending: [(id: String, text: String, attachments: [StagedComposerAttachment])] = []
         /// The Fonso whose chat this is, when known.
         var agent: String?
@@ -53,23 +44,50 @@ final class UnsentDraftStore {
         }
 
         var isEmpty: Bool { savedText.isEmpty && savedAttachments.isEmpty }
+
+        func change(for key: Key) -> WrittenStore.DraftChange {
+            .init(key: key, agent: agent, text: savedText, attachments: savedAttachments)
+        }
+
+        /// The older words come first, and an empty line between.
+        mutating func takeBack(_ words: ComesBack) {
+            text = [words.text, text].filter { !$0.isEmpty }.joined(separator: "\n\n")
+            attachments = UnsentDraftStore.withoutPixels(words.files) + attachments
+            lostAttachments = lostAttachments || words.hasLostFiles
+        }
     }
 
-    private let files: UnsentDraftFiles
+    /// What a message that didn't go has to give back.
+    struct ComesBack: Sendable {
+        var text: String
+        var files: [StagedComposerAttachment] = []
+        /// Some of its files are gone from this phone, which the person hears once.
+        var hasLostFiles = false
+    }
+
+    /// A field that is open. It gets what comes back into its draft itself, because the person may be writing in it.
+    private struct Field {
+        weak var owner: AnyObject?
+        let takesBack: (ComesBack) -> Void
+    }
+
+    private let storage: WrittenStore
     private let holdsBackgroundTime: Bool
     private let pairedComputers: (@MainActor () -> Set<String>?)?
     private let pause: Duration
     private var states: [Key: State] = [:]
+    private var fields: [Key: Field] = [:]
+    /// Words came back into a draft whose field isn't open.
+    var draftChanged: ((Key) -> Void)?
     private var unsaved: Set<Key> = []
     /// Drafts the last write couldn't save. They go with the next write.
     private var failed: Set<Key> = []
-    /// Drafts whose file on disk can't be used. It is moved aside, not
-    /// replaced, when new words need its name.
-    private var unusable: Set<Key> = []
     private var typingPause: Task<Void, Never>?
     private var writer: Task<Void, Never>?
     /// Finishes what the app was closed in the middle of the last time.
     private var launchCleanup: Task<Void, Never>?
+    /// While a message and its draft are being stored together, no draft is stored alone.
+    private var pauses = 0
     /// While drafts are being deleted, none is read back from disk.
     private var deletions = 0
     private let notifications: NotificationCenter
@@ -78,26 +96,60 @@ final class UnsentDraftStore {
     /// `pairedComputers` names the computers whose drafts may be saved, and
     /// answers nil when that isn't known. Without it every draft is saved.
     /// `beforeDiskChange` lets a test end the app's work at any step.
-    init(directory: URL, holdsBackgroundTime: Bool = false,
+    convenience init(directory: URL, legacy: URL? = nil, holdsBackgroundTime: Bool = false,
          pairedComputers: (@MainActor () -> Set<String>?)? = nil,
          pause: Duration = .milliseconds(500), notifications: NotificationCenter = .default,
          beforeDiskChange: @escaping @Sendable () throws -> Void = {}) {
-        files = UnsentDraftFiles(directory: directory, beforeChange: beforeDiskChange)
+        let storage = WrittenStore(directory: directory, legacy: legacy,
+                                   protectedDataAvailable: UIApplication.shared.isProtectedDataAvailable) { _ in try beforeDiskChange() }
+        self.init(storage: storage, holdsBackgroundTime: holdsBackgroundTime, pairedComputers: pairedComputers,
+                  pause: pause, notifications: notifications)
+    }
+
+    init(storage: WrittenStore, holdsBackgroundTime: Bool = false,
+         pairedComputers: (@MainActor () -> Set<String>?)? = nil,
+         pause: Duration = .milliseconds(500), notifications: NotificationCenter = .default) {
+        self.storage = storage
         self.holdsBackgroundTime = holdsBackgroundTime
         self.pairedComputers = pairedComputers
         self.pause = pause
         self.notifications = notifications
         for name in [UIApplication.willResignActiveNotification, UIApplication.didEnterBackgroundNotification] {
-            observers.append(notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self] _ in
-                MainActor.assumeIsolated { self?.write(holdingTime: true) }
+            observers.append(notifications.addObserver(forName: name, object: nil, queue: .main) { [weak self, storage] _ in
+                MainActor.assumeIsolated {
+                    self?.write(holdingTime: true)
+                    Task { [pending = self?.writer] in
+                        await pending?.value
+                        await storage.checkpoint()
+                    }
+                }
             })
         }
+        observers.append(notifications.addObserver(forName: UIApplication.protectedDataDidBecomeAvailableNotification,
+                                                   object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.unlocked() }
+        })
+        observers.append(notifications.addObserver(forName: UIApplication.protectedDataWillBecomeUnavailableNotification,
+                                                   object: nil, queue: .main) { _ in
+            storage.protectedDataChanged(available: false)
+        })
+        cleanUpAtLaunch()
+    }
+
+    private func cleanUpAtLaunch() {
         let paired = pairedComputers?()
-        launchCleanup = Task { [files] in
-            await DraftFileSweep.emptyOnce(in: directory)?.value
-            if let paired { await files.keepOnly(computers: paired) }
-            await files.deleteAbandonedFiles()
+        launchCleanup = Task { [storage] in
+            await DraftFileSweep.emptyOnce(in: storage.directory)?.value
+            if let paired { _ = await storage.keepDrafts(on: paired) }
+            else { _ = await storage.prepare() }
         }
+    }
+
+    private func unlocked() {
+        storage.protectedDataChanged(available: true)
+        guard deletions == 0 else { return }
+        cleanUpAtLaunch()
+        write(holdingTime: false)
     }
 
     isolated deinit {
@@ -117,6 +169,7 @@ final class UnsentDraftStore {
     }
 
     func setDraft(_ text: String, attachments: [StagedComposerAttachment], for key: Key) {
+        guard deletions == 0 else { return }
         var state = state(for: key)
         let changesText = state.text != text
         let changesFiles = !Self.sameFiles(state.attachments, attachments)
@@ -150,7 +203,7 @@ final class UnsentDraftStore {
 
     /// The full-size source and the decoded picture are for the running
     /// screen, and holding them here would keep their memory in use.
-    private static func withoutPixels(_ attachments: [StagedComposerAttachment]) -> [StagedComposerAttachment] {
+    private nonisolated static func withoutPixels(_ attachments: [StagedComposerAttachment]) -> [StagedComposerAttachment] {
         attachments.map {
             var kept = $0
             kept.sourceImageData = nil
@@ -161,11 +214,11 @@ final class UnsentDraftStore {
 
     // MARK: Messages being sent
 
-    /// Keeps a message's words and files from the tap on Send until the outbox
-    /// has the message. If the app closes before that, they are the start of
-    /// the draft at the next launch.
+    /// Keeps a message's words and files from the tap on Send until the message
+    /// is stored. If the app closes before that, they are the start of the
+    /// draft at the next launch.
     func holdSending(_ text: String, id: String, attachments: [StagedComposerAttachment] = [], for key: Key) {
-        guard !text.isEmpty || !attachments.isEmpty else { return }
+        guard deletions == 0, !text.isEmpty || !attachments.isEmpty else { return }
         var state = state(for: key)
         state.sending.append((id, text, Self.withoutPixels(attachments)))
         states[key] = state
@@ -185,12 +238,83 @@ final class UnsentDraftStore {
         }
     }
 
-    /// The outbox has the message on disk, or it is in the field again.
-    func finishSending(_ id: String) {
+    /// The message is stored, or it is in the field again. `isWritten`: the
+    /// draft without it is on the disk already (``draft(for:without:with:)``).
+    func finishSending(_ id: String, isWritten: Bool = false) {
         for (key, state) in states where state.sending.contains(where: { $0.id == id }) {
             states[key]?.sending.removeAll { $0.id == id }
-            changed([key], atOnce: true)
+            if !isWritten { changed([key], atOnce: true) }
         }
+    }
+
+    // MARK: Messages and their drafts in one write
+
+    /// The draft that a message is being sent from. The Fonso can have got a
+    /// new chat since the tap on Send, and its draft goes there with it.
+    func place(ofSending id: String) -> Key? {
+        states.first { $0.value.sending.contains { $0.id == id } }?.key
+    }
+
+    /// What a draft is once these messages have left it and these words have
+    /// come back into it. It's written together with the messages, so that the
+    /// words are never in both places and never in none. After that follow
+    /// ``finishSending(_:isWritten:)`` and ``takeBack(_:for:)``.
+    func draft(for key: Key, without sent: Set<String>, with returned: [ComesBack]) -> WrittenStore.DraftChange {
+        var state = state(for: key)
+        state.sending.removeAll { sent.contains($0.id) }
+        for words in returned { state.takeBack(words) }
+        return state.change(for: key)
+    }
+
+    /// Stores no draft while `body` runs, and waits for one that is just being
+    /// stored. What is written into the fields meanwhile is stored afterwards.
+    ///
+    /// A draft that was made before a message left it, and is stored after it,
+    /// would have its words once more. The person would find a message in the
+    /// field that has gone.
+    func withoutWrites<Value>(_ body: () async -> Value) async -> Value {
+        pauses += 1
+        await settled()
+        let value = await body()
+        pauses -= 1
+        if !unsaved.isEmpty { write(holdingTime: true) }
+        return value
+    }
+
+    /// Stores words that come back into a draft, and only then shows them
+    /// there. Without a yes they are nowhere here. After it, the files that
+    /// they came with may go.
+    func keep(_ words: ComesBack, for key: Key) async -> Bool {
+        guard await withoutWrites({ await storage.write(drafts: [draft(for: key, without: [], with: [words])]) }) else { return false }
+        var words = words
+        if !words.files.isEmpty, case let .value(saved?) = storage.draft(key) {
+            words.files = words.files.map { file in saved.attachments.first { $0.id == file.id } ?? file }
+        }
+        takeBack(words, for: key)
+        return true
+    }
+
+    func takeBack(_ words: ComesBack, for key: Key) {
+        if let field = fields[key], field.owner != nil {
+            if words.hasLostFiles {
+                var state = state(for: key)
+                state.lostAttachments = true
+                states[key] = state
+            }
+            return field.takesBack(words)
+        }
+        var state = state(for: key)
+        state.takeBack(words)
+        states[key] = state
+        // Something can have been written since.
+        changed([key], atOnce: true)
+        draftChanged?(key)
+    }
+
+    /// `owner` shows the field of this draft now, until it's gone or another one comes.
+    func open(_ key: Key, on owner: AnyObject, takesBack: @escaping (ComesBack) -> Void) {
+        fields = fields.filter { $0.value.owner != nil }
+        fields[key] = Field(owner: owner, takesBack: takesBack)
     }
 
     // MARK: A Fonso's new session
@@ -207,7 +331,7 @@ final class UnsentDraftStore {
     /// The chat that a Fonso's last saved draft on `computer` belongs to.
     func lastChat(ofAgent agent: String, on computer: String) -> Key? {
         guard deletions == 0 else { return nil }
-        return files.chat(ofAgent: agent, on: computer).map { Key(computer: computer, place: .chat, id: $0) }
+        return storage.lastChat(ofAgent: agent, on: computer).map { Key(computer: computer, place: .chat, id: $0) }
     }
 
     /// Moves a draft, and the messages still being sent, to the chat that
@@ -238,7 +362,8 @@ final class UnsentDraftStore {
         deletions += 1
         defer { deletions -= 1 }
         await settled()
-        await files.delete(computer: computer)
+        await launchCleanup?.value
+        _ = await storage.forgetDrafts(on: computer)
     }
 
     func forgetAll() async {
@@ -246,7 +371,8 @@ final class UnsentDraftStore {
         deletions += 1
         defer { deletions -= 1 }
         await settled()
-        await files.deleteAll()
+        await launchCleanup?.value
+        try? await storage.erase()
     }
 
     /// A draft as far as leaving the account asks.
@@ -261,8 +387,9 @@ final class UnsentDraftStore {
     /// included.
     func all() async -> [Summary] {
         await settled()
-        var found = Dictionary(await files.all().map { ($0.key, $0) }, uniquingKeysWith: { first, _ in first })
-        for (key, state) in states where !unusable.contains(key) {
+        let saved: [Summary] = if case .value(let drafts) = await storage.drafts() { drafts } else { [] }
+        var found = Dictionary(uniqueKeysWithValues: saved.map { ($0.key, $0) })
+        for (key, state) in states {
             found[key] = state.isEmpty ? nil : Summary(
                 key: key, agent: state.agent ?? found[key]?.agent, text: state.savedText, files: state.savedAttachments.count)
         }
@@ -273,7 +400,6 @@ final class UnsentDraftStore {
         for key in Array(states.keys) where matches(key) { states[key] = nil }
         unsaved = unsaved.filter { !matches($0) }
         failed = failed.filter { !matches($0) }
-        unusable = unusable.filter { !matches($0) }
     }
 
     // MARK: Disk
@@ -281,22 +407,21 @@ final class UnsentDraftStore {
     private func state(for key: Key) -> State {
         if let known = states[key] { return known }
         guard deletions == 0 else { return State() }
-        switch files.read(key) {
-        case .nothing:
+        switch storage.draft(key) {
+        case .value(nil):
             states[key] = State()
-        case let .draft(text, attachments, lostAttachments):
-            states[key] = State(text: text, attachments: attachments, lostAttachments: lostAttachments)
-        case .unusable:
-            unusable.insert(key)
-            states[key] = State()
-        case .locked:
-            // The phone hasn't been unlocked since it started. Ask again later.
+        case .value(let draft?):
+            states[key] = State(text: draft.words, attachments: draft.attachments,
+                                lostAttachments: draft.lostAttachments, agent: draft.agent)
+        case .locked, .unavailable:
+            // A read that couldn't happen isn't an empty field on disk.
             return State()
         }
         return states[key] ?? State()
     }
 
     private func changed(_ keys: [Key], atOnce: Bool) {
+        guard deletions == 0 else { return }
         unsaved.formUnion(keys)
         guard !atOnce else { return write(holdingTime: true) }
         typingPause?.cancel()
@@ -310,15 +435,16 @@ final class UnsentDraftStore {
     /// Starts the writer, or leaves the change to the one already running: it
     /// takes the newest state of every changed draft when it gets there.
     private func write(holdingTime: Bool) {
+        guard deletions == 0, pauses == 0 else { return }
         typingPause?.cancel()
         typingPause = nil
         unsaved.formUnion(failed)
         failed = []
         if writer == nil, !unsaved.isEmpty {
             writer = Task {
-                while !unsaved.isEmpty {
-                    let missed = await files.apply(nextChanges())
-                    failed.formUnion(missed)
+                while pauses == 0, !unsaved.isEmpty {
+                    let changes = nextChanges()
+                    if !(await storage.write(drafts: changes)), deletions == 0 { failed.formUnion(changes.map(\.key)) }
                 }
                 writer = nil
             }
@@ -331,16 +457,13 @@ final class UnsentDraftStore {
         }
     }
 
-    private func nextChanges() -> [UnsentDraftFiles.Change] {
+    private func nextChanges() -> [WrittenStore.DraftChange] {
         let keys = unsaved
         unsaved = []
         let paired = pairedComputers.map { $0() ?? [] }
         return keys.compactMap { key in
             guard paired?.contains(key.computer) != false, let state = states[key] else { return nil }
-            // An unusable file is left alone until there is something to save.
-            if state.isEmpty, unusable.contains(key) { return nil }
-            return .init(key: key, agent: state.agent, text: state.savedText, attachments: state.savedAttachments,
-                         movesOldFileAside: unusable.remove(key) != nil)
+            return state.change(for: key)
         }
     }
 
@@ -357,374 +480,4 @@ final class UnsentDraftStore {
         await settled()
     }
     #endif
-}
-
-/// The files behind `UnsentDraftStore`: one folder per computer, holding a
-/// record per draft, a folder with that draft's photos and files, and a
-/// pointer per Fonso to the chat of its last draft. All names are hashes or
-/// ids, so none shows a chat's id or what a file is called.
-///
-/// Every step may be the last before iOS closes the app. So a file is on disk
-/// before a record names it, and is deleted only after no record does. What
-/// is left over that way is deleted at the next launch.
-actor UnsentDraftFiles {
-    struct Change: Sendable {
-        let key: UnsentDraftStore.Key
-        let agent: String?
-        let text: String
-        let attachments: [StagedComposerAttachment]
-        let movesOldFileAside: Bool
-
-        /// Deletes the draft.
-        var isEmpty: Bool { text.isEmpty && attachments.isEmpty }
-    }
-
-    enum Found {
-        case nothing
-        /// `lostAttachments` says that the record names a file that is
-        /// missing or has another size. The others are here.
-        case draft(text: String, attachments: [StagedComposerAttachment], lostAttachments: Bool)
-        /// Damaged, or larger than any draft.
-        case unusable
-        case locked
-    }
-
-    /// A build that knows only the words ignores `attachments`, and a record
-    /// it wrote has none.
-    private struct SavedDraft: Codable {
-        let key: UnsentDraftStore.Key
-        let text: String
-        var attachments: [SavedAttachment]?
-    }
-
-    private struct SavedAttachment: Codable {
-        /// The staged attachment's id, which also names its files.
-        let id: UUID
-        let mime: String
-        let filename: String
-        let byteCount: Int
-        let sha256: String
-        let requestsPrompt: Bool
-        let libraryReference: SentPhotoLibraryReference?
-        let libraryVideo: ChatLibraryVideo?
-        let hasThumbnail: Bool
-
-        var bytesName: String { id.uuidString + ".bin" }
-        var thumbnailName: String { id.uuidString + ".thumb" }
-        var names: [String] { hasThumbnail ? [bytesName, thumbnailName] : [bytesName] }
-    }
-
-    private struct SavedPointer: Codable {
-        let agent: String
-        let chat: String
-    }
-
-    private static let log = Logger(subsystem: "com.cortexkit.alfonso", category: "UnsentDraftStore")
-    private let directory: URL
-    private let beforeChange: @Sendable () throws -> Void
-    /// Digests of the attachments written from memory in this run, by
-    /// `MessageAttachment.id`, so a pause in typing doesn't hash a photo again.
-    private var writtenDigests: [UUID: String] = [:]
-
-    init(directory: URL, beforeChange: @escaping @Sendable () throws -> Void = {}) {
-        self.directory = directory
-        self.beforeChange = beforeChange
-    }
-
-    // MARK: Reading, on the caller's thread
-
-    /// Reads the record and looks at each file's size, and no more: this runs
-    /// while a chat opens. The upload checks the digest.
-    nonisolated func read(_ key: UnsentDraftStore.Key) -> Found {
-        let url = file(for: key)
-        guard let size = Self.size(of: url) else { return .nothing }
-        guard size <= UnsentDraftStore.largestFile else { return .unusable }
-        guard let data = try? Data(contentsOf: url) else { return .locked }
-        guard let saved = try? JSONDecoder().decode(SavedDraft.self, from: data), saved.key == key else {
-            Self.log.error("An unsent draft couldn't be read")
-            return .unusable
-        }
-        let described = saved.attachments ?? []
-        let attachments = described.compactMap { restored($0, from: attachmentFolder(for: key)) }
-        if attachments.count < described.count { Self.log.error("A photo or file of an unsent draft is gone") }
-        return .draft(text: saved.text, attachments: attachments, lostAttachments: attachments.count < described.count)
-    }
-
-    /// Links the file instead of handing out the draft's own, so removing it
-    /// from the field, sending it and deleting the draft can happen in any
-    /// order. The link has the file's own type at its end, which playing a
-    /// video needs.
-    private nonisolated func restored(_ saved: SavedAttachment, from folder: URL) -> StagedComposerAttachment? {
-        let source = folder.appending(path: saved.bytesName)
-        guard Self.size(of: source) == saved.byteCount,
-              let link = try? ChatAttachmentFile.draftLink(
-                to: source, in: directory, pathExtension: (saved.filename as NSString).pathExtension) else { return nil }
-        let file = ChatAttachmentFile(url: link, byteCount: saved.byteCount, sha256: saved.sha256, removeOnRelease: true)
-        var attachment = MessageAttachment(
-            mime: saved.mime, filename: saved.filename, file: file, requestsPrompt: saved.requestsPrompt)
-        attachment.libraryReference = saved.libraryReference
-        attachment.libraryVideo = saved.libraryVideo
-        var thumbnail: SavedThumbnail?
-        if saved.hasThumbnail {
-            thumbnail = try? SavedThumbnail(linking: folder.appending(path: saved.thumbnailName), in: directory)
-        }
-        return StagedComposerAttachment(restoring: attachment, id: saved.id, thumbnail: thumbnail)
-    }
-
-    nonisolated func chat(ofAgent agent: String, on computer: String) -> String? {
-        guard let data = try? Data(contentsOf: pointer(for: agent, on: computer)),
-              let saved = try? JSONDecoder().decode(SavedPointer.self, from: data), saved.agent == agent else { return nil }
-        return saved.chat
-    }
-
-    // MARK: Writing
-
-    /// Saves before it deletes: closing the app during a move leaves a draft
-    /// twice rather than not at all. Returns the drafts it couldn't change,
-    /// or couldn't save whole.
-    func apply(_ changes: [Change]) -> Set<UnsentDraftStore.Key> {
-        var failed: Set<UnsentDraftStore.Key> = []
-        for change in changes where !change.isEmpty {
-            do {
-                if try !save(change) { failed.insert(change.key) }
-            } catch {
-                Self.log.error("Couldn't save an unsent draft")
-                failed.insert(change.key)
-            }
-        }
-        for change in changes where change.isEmpty {
-            do { try remove(change) } catch {
-                Self.log.error("Couldn't delete an unsent draft")
-                failed.insert(change.key)
-            }
-        }
-        return failed
-    }
-
-    /// Answers false when the words are saved but not every file is, as when
-    /// the phone has no space for one. That file stays in memory only.
-    private func save(_ change: Change) throws -> Bool {
-        let url = file(for: change.key)
-        let folder = url.deletingLastPathComponent()
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        var values = URLResourceValues()
-        values.isExcludedFromBackup = true
-        var root = directory
-        try? root.setResourceValues(values)
-        if change.movesOldFileAside, FileManager.default.fileExists(atPath: url.path) {
-            try beforeChange()
-            try FileManager.default.moveItem(at: url, to: url.appendingPathExtension("\(UUID().uuidString).unreadable"))
-        }
-        var saved: [SavedAttachment] = []
-        let files = attachmentFolder(for: change.key)
-        let hasFiles = FileManager.default.fileExists(atPath: files.path)
-        if hasFiles || !change.attachments.isEmpty {
-            saved = try saveFiles(of: change, in: files)
-        }
-        guard !change.text.isEmpty || !saved.isEmpty else {
-            try remove(change)
-            return false
-        }
-        try writeRecord(SavedDraft(key: change.key, text: change.text, attachments: saved.isEmpty ? nil : saved), to: url)
-        if let agent = change.agent, change.key.place == .chat {
-            try writeRecord(SavedPointer(agent: agent, chat: change.key.id), to: pointer(for: agent, on: change.key.computer))
-        }
-        if hasFiles { try deleteFiles(notNamedBy: saved, in: files) }
-        return saved.count == change.attachments.count
-    }
-
-    private func saveFiles(of change: Change, in folder: URL) throws -> [SavedAttachment] {
-        let url = file(for: change.key)
-        let recorded = record(at: url)?.attachments ?? []
-        let known = recorded.filter { old in
-            change.attachments.contains { $0.id == old.id && $0.preparedAttachment.map { hasBytes($0, of: old) } == true }
-        }
-        let isReplaced = recorded.contains { old in
-            !known.contains { $0.id == old.id } && change.attachments.contains { $0.id == old.id }
-        }
-        if isReplaced {
-            // An edited photo keeps its id and so its file's name. No record
-            // may name that file while its bytes change.
-            try writeRecord(SavedDraft(key: change.key, text: change.text, attachments: known.isEmpty ? nil : known), to: url)
-        }
-        return change.attachments.compactMap { stage in
-            do { return try save(stage, known: known.first { $0.id == stage.id }, in: folder) } catch {
-                // The kind of failure only: a description can name the file.
-                let failure = error as NSError
-                Self.log.error("Couldn't save a photo or file of an unsent draft (\(failure.domain, privacy: .public) \(failure.code))")
-                return nil
-            }
-        }
-    }
-
-    private func save(
-        _ stage: StagedComposerAttachment, known: SavedAttachment?, in folder: URL
-    ) throws -> SavedAttachment? {
-        guard let attachment = stage.preparedAttachment else { return nil }
-        let url = folder.appending(path: stage.id.uuidString + ".bin")
-        let isKnown = known.map { $0.byteCount == Self.size(of: url) } == true
-        var digest = known?.sha256
-        if !isKnown {
-            try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            try removeIfPresent(url)
-            if let file = attachment.file {
-                try link(file.url, to: url)
-                digest = file.sha256
-            } else {
-                try ChatAttachmentFile.checkSpace(for: attachment.byteCount, in: folder)
-                try write(attachment.data, to: url)
-                digest = try ChatAttachmentFile.measure(url).sha256
-                writtenDigests[attachment.id] = digest
-            }
-        }
-        return SavedAttachment(
-            id: stage.id, mime: attachment.mime, filename: attachment.filename, byteCount: attachment.byteCount,
-            sha256: digest ?? attachment.sha256, requestsPrompt: attachment.requestsPrompt,
-            libraryReference: attachment.libraryReference, libraryVideo: attachment.libraryVideo,
-            hasThumbnail: saveThumbnail(of: stage, isKnown: isKnown && known?.hasThumbnail == true, in: folder))
-    }
-
-    /// A photo without its thumbnail is still worth keeping, so a failure here
-    /// only says that there is none.
-    private func saveThumbnail(of stage: StagedComposerAttachment, isKnown: Bool, in folder: URL) -> Bool {
-        let url = folder.appending(path: stage.id.uuidString + ".thumb")
-        if isKnown, FileManager.default.fileExists(atPath: url.path) { return true }
-        do {
-            if let data = stage.transcriptThumbnail {
-                try write(data, to: url)
-            } else if let saved = stage.savedThumbnail {
-                try removeIfPresent(url)
-                try link(saved.url, to: url)
-            } else {
-                return false
-            }
-            return true
-        } catch {
-            return false
-        }
-    }
-
-    private func hasBytes(_ attachment: MessageAttachment, of saved: SavedAttachment) -> Bool {
-        attachment.byteCount == saved.byteCount
-            && (attachment.file?.sha256 ?? writtenDigests[attachment.id]) == saved.sha256
-    }
-
-    private func remove(_ change: Change) throws {
-        try removeIfPresent(file(for: change.key))
-        if let agent = change.agent, chat(ofAgent: agent, on: change.key.computer) == change.key.id {
-            try removeIfPresent(pointer(for: agent, on: change.key.computer))
-        }
-        try removeIfPresent(attachmentFolder(for: change.key))
-    }
-
-    private func record(at url: URL) -> SavedDraft? {
-        (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode(SavedDraft.self, from: $0) }
-    }
-
-    private func writeRecord(_ value: some Encodable, to url: URL) throws {
-        try write(JSONEncoder().encode(value), to: url)
-    }
-
-    private func write(_ data: Data, to url: URL) throws {
-        try beforeChange()
-        try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-    }
-
-    private func link(_ source: URL, to url: URL) throws {
-        try beforeChange()
-        try FileManager.default.linkItem(at: source, to: url)
-    }
-
-    private func removeIfPresent(_ url: URL) throws {
-        try beforeChange()
-        do { try FileManager.default.removeItem(at: url) } catch CocoaError.fileNoSuchFile {}
-    }
-
-    /// Every saved draft, read without linking its files.
-    func all() -> [UnsentDraftStore.Summary] {
-        computerFolders().flatMap { folder -> [UnsentDraftStore.Summary] in
-            let records = Self.contents(of: folder).filter { $0.pathExtension == "json" }
-            let bytes = records.compactMap { try? Data(contentsOf: $0) }
-            let agents = Dictionary(
-                bytes.compactMap { try? JSONDecoder().decode(SavedPointer.self, from: $0) }.map { ($0.chat, $0.agent) },
-                uniquingKeysWith: { first, _ in first })
-            return bytes.compactMap { try? JSONDecoder().decode(SavedDraft.self, from: $0) }.map { saved in
-                .init(key: saved.key, agent: saved.key.place == .chat ? agents[saved.key.id] : nil,
-                      text: saved.text, files: saved.attachments?.count ?? 0)
-            }
-        }
-    }
-
-    // MARK: Deleting
-
-    func delete(computer: String) { delete(folder(for: computer)) }
-
-    func deleteAll() { delete(directory) }
-
-    func keepOnly(computers: Set<String>) {
-        let kept = Set(computers.map(Self.hash))
-        for folder in computerFolders() where !kept.contains(folder.lastPathComponent) { delete(folder) }
-    }
-
-    /// Deletes the files that no record names, which a run of the app left
-    /// when it was closed while saving or deleting a draft.
-    func deleteAbandonedFiles() {
-        for files in computerFolders().flatMap({ Self.contents(of: $0) }) where files.pathExtension == "files" {
-            let url = files.deletingPathExtension().appendingPathExtension("json")
-            guard FileManager.default.fileExists(atPath: url.path) else {
-                delete(files)
-                continue
-            }
-            // A record that can't be read now may name them all.
-            guard let saved = record(at: url) else { continue }
-            do { try deleteFiles(notNamedBy: saved.attachments ?? [], in: files) } catch {
-                Self.log.error("Couldn't delete an unsent draft's old files")
-            }
-        }
-    }
-
-    private func deleteFiles(notNamedBy saved: [SavedAttachment], in folder: URL) throws {
-        guard !saved.isEmpty else { return try removeIfPresent(folder) }
-        let named = Set(saved.flatMap(\.names))
-        for file in Self.contents(of: folder) where !named.contains(file.lastPathComponent) { try removeIfPresent(file) }
-    }
-
-    /// Without `.drafts`, which holds the links of the running app.
-    private func computerFolders() -> [URL] {
-        Self.contents(of: directory).filter { !$0.lastPathComponent.hasPrefix(".") }
-    }
-
-    private static func contents(of folder: URL) -> [URL] {
-        (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
-    }
-
-    private func delete(_ url: URL) {
-        do { try removeIfPresent(url) } catch { Self.log.error("Couldn't delete a removed draft's files") }
-    }
-
-    // MARK: Names
-
-    private nonisolated func folder(for computer: String) -> URL {
-        directory.appending(path: Self.hash(computer), directoryHint: .isDirectory)
-    }
-
-    private nonisolated func file(for key: UnsentDraftStore.Key) -> URL {
-        folder(for: key.computer).appending(path: Self.hash("\(key.place.rawValue):\(key.id)") + ".json")
-    }
-
-    private nonisolated func attachmentFolder(for key: UnsentDraftStore.Key) -> URL {
-        file(for: key).deletingPathExtension().appendingPathExtension("files")
-    }
-
-    private nonisolated func pointer(for agent: String, on computer: String) -> URL {
-        folder(for: computer).appending(path: Self.hash("agent:\(agent)") + ".json")
-    }
-
-    private nonisolated static func size(of url: URL) -> Int? {
-        try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize
-    }
-
-    private static func hash(_ identity: String) -> String {
-        SHA256.hash(data: Data(identity.utf8)).map { String(format: "%02x", $0) }.joined()
-    }
 }

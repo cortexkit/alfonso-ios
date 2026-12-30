@@ -73,6 +73,474 @@
         }
       }
     },
+    "again_blocked_asker_gone": {
+      "comment": "On a closed question, in the place of the button “Open again”. The Fonso or worker that asked was retired or has ended.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nobody who asked this is there any more, so it can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soruyu soran artık yok, bu yüzden yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_blocked_fonso": {
+      "comment": "On a closed question, in the place of the button “Open again”. The question was whether to hire, change or retire a Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A decision about a Fonso can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir Fonso hakkındaki karar yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_blocked_other": {
+      "comment": "On a closed question, in the place of the button “Open again”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This question can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soru yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_blocked_permission": {
+      "comment": "On a closed question, in the place of the button “Open again”. The question was about a permission.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A decision about a permission can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir izin hakkındaki karar yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_blocked_review": {
+      "comment": "On a closed question, in the place of the button “Open again”. The question asked for the person's verdict on a document.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The verdict of a review can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir incelemenin sonucu yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_blocked_work": {
+      "comment": "On a closed question, in the place of the button “Open again”. The question was whether a larger piece of planned work may start.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A decision about planned work can't be opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Planlanan bir iş hakkındaki karar yeniden açılamaz."
+          }
+        }
+      }
+    },
+    "again_by_asker": {
+      "comment": "A line on an open question that had been closed before. The Fonso or worker that asked opened it again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ opened this question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ bu soruyu yeniden açtı"
+          }
+        }
+      }
+    },
+    "again_by_asker__the_fonso": {
+      "comment": "A line on an open question that had been closed before. The Fonso or worker that asked opened it again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso opened this question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso bu soruyu yeniden açtı"
+          }
+        }
+      }
+    },
+    "again_by_asker__the_worker": {
+      "comment": "A line on an open question that had been closed before. The Fonso or worker that asked opened it again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The worker opened this question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajan bu soruyu yeniden açtı"
+          }
+        }
+      }
+    },
+    "again_by_asker__worker_of": {
+      "comment": "A line on an open question that had been closed before. The Fonso or worker that asked opened it again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(lead)@'s worker opened this question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(lead)@ için çalışan yardımcı ajan bu soruyu yeniden açtı"
+          }
+        }
+      }
+    },
+    "again_by_you": {
+      "comment": "A line on an open question that the person had answered or closed before.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You opened this question again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu soruyu yeniden açtınız"
+          }
+        }
+      }
+    },
+    "again_earlier_answer": {
+      "comment": "A small label above the answer that the person gave before the question was opened again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your earlier answer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Önceki cevabınız"
+          }
+        }
+      }
+    },
+    "again_earlier_default": {
+      "comment": "A small label above what the Fonso went ahead with, because the person hadn't answered in time. The question was opened again since.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without your answer, it went ahead with"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cevabınız olmadan devam edilen seçenek"
+          }
+        }
+      }
+    },
+    "again_earlier_dismissed": {
+      "comment": "A line on a question that was opened again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It had been dismissed without an answer."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soru cevaplanmadan kapatılmıştı."
+          }
+        }
+      }
+    },
+    "again_explained": {
+      "comment": "Under the button “Open again” on a closed question. The Fonso or worker that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ waits for your new answer then. What is done already stays done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ yeni cevabınızı bekler. Yapılmış olanlar olduğu gibi kalır."
+          }
+        }
+      }
+    },
+    "again_explained__the_fonso": {
+      "comment": "Under the button “Open again” on a closed question. The Fonso or worker that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso waits for your new answer then. What is done already stays done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso yeni cevabınızı bekler. Yapılmış olanlar olduğu gibi kalır."
+          }
+        }
+      }
+    },
+    "again_explained__the_worker": {
+      "comment": "Under the button “Open again” on a closed question. The Fonso or worker that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The worker waits for your new answer then. What is done already stays done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajan yeni cevabınızı bekler. Yapılmış olanlar olduğu gibi kalır."
+          }
+        }
+      }
+    },
+    "again_explained__worker_of": {
+      "comment": "Under the button “Open again” on a closed question. The Fonso or worker that asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(lead)@'s worker waits for your new answer then. What is done already stays done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(lead)@ için çalışan yardımcı ajan yeni cevabınızı bekler. Yapılmış olanlar olduğu gibi kalır."
+          }
+        }
+      }
+    },
+    "again_move_not_opened": {
+      "comment": "After a sentence that says that the Fonso may have moved to another computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The question wasn't opened again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soru yeniden açılmadı."
+          }
+        }
+      }
+    },
+    "again_moving": {
+      "comment": "Opening a closed question again was refused, because its Fonso is on the way to another computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ is moving to another computer, so this wasn't opened again. Try again once the move is done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ başka bir bilgisayara taşınıyor, bu yüzden soru yeniden açılmadı. Taşınma bitince yeniden deneyin."
+          }
+        }
+      }
+    },
+    "again_moving__the_fonso": {
+      "comment": "Opening a closed question again was refused, because its Fonso is on the way to another computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso is moving to another computer, so this wasn't opened again. Try again once the move is done."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso başka bir bilgisayara taşınıyor, bu yüzden soru yeniden açılmadı. Taşınma bitince yeniden deneyin."
+          }
+        }
+      }
+    },
+    "again_not_done": {
+      "comment": "The button “Open again” didn't work. The question is still closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't open it again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden açılamadı"
+          }
+        }
+      }
+    },
+    "again_note": {
+      "comment": "The empty field above “Open again”. Whoever asked reads this line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Why, if you want to say it"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsterseniz nedenini yazın"
+          }
+        }
+      }
+    },
+    "again_open": {
+      "comment": "A button on a question that is answered or closed. It opens the question again, so that the person can answer it anew.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeniden aç"
+          }
+        }
+      }
+    },
+    "again_park_explained": {
+      "comment": "Under the button “Park for later” on a question that is answered or closed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opens the question again and parks it. You answer it when you want to."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soruyu yeniden açar ve sonraya bırakır. İstediğiniz zaman cevaplarsınız."
+          }
+        }
+      }
+    },
+    "again_settling": {
+      "comment": "Below a closed question whose button “Open again” was pressed. The app keeps asking, and this line goes away by itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The connection dropped, so it's not known yet whether the question is open again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bağlantı koptu, bu yüzden sorunun yeniden açılıp açılmadığı henüz bilinmiyor."
+          }
+        }
+      }
+    },
     "answer_elsewhere": {
       "comment": "Detail under a heading that says an ask or approval can't be shown here. computer: the name of the paired computer that has it.",
       "extractionState": "manual",

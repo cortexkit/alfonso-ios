@@ -43,11 +43,11 @@ struct ApprovalCalls: Sendable {
             let tracked = error as? ManagementTrackedCallError
             let cause = tracked?.underlying ?? error
             if cause.provedNotSent { return .notSent }
-            if let code = cause.managementCode { return .refused(code: code, message: cause.refusalText) }
+            if let code = cause.managementCode { return .refused(code: code, message: cause.managementMessage ?? "") }
             if let effect = tracked?.lostReplyEffect {
                 switch await client.settledMutation(effect: effect, method: method) {
                 case let .reply(body): return .answered(body: Self.ordered(body), age: age)
-                case let .refused(error): return .refused(code: error.managementCode ?? "", message: error.refusalText)
+                case let .refused(error): return .refused(code: error.managementCode ?? "", message: error.managementMessage ?? "")
                 case .notSent: return .notSent
                 // It can still be on its way, so a request that waits now says nothing yet.
                 case .unknown: return .notKnown(card: nil)
@@ -58,7 +58,8 @@ struct ApprovalCalls: Sendable {
         }
     }
 
-    /// Brings a signed yes to its vault, or tells the request that the vault has allowed it (`VaultAnswers`). It only says how this one try
+    /// Brings a signed yes to its vault, tells the request that the vault has allowed it, or brings signed records to their computer
+    /// (`VaultAnswers`). It only says how this one try
     /// ended; whether the same bytes go once more is for the shared rules to say. Nothing leaves any more after so many milliseconds.
     func send(_ call: Rules.Call, within milliseconds: Int64) async -> SignedAnswers.Outcome {
         guard let (client, method, params) = await target(of: call) else { return .didNotRun(updating: false) }
@@ -104,7 +105,7 @@ struct ApprovalCalls: Sendable {
     /// Which module serves an operation. The two of the vault are for a signed yes that goes there first.
     private static let operations: [String: String] = Dictionary(uniqueKeysWithValues: [
         FedOperation.consentGet.rawValue, FedOperation.consentAnswer.rawValue, FedOperation.consentPreviewOpen.rawValue,
-        FedOperation.consentPickedGrants.rawValue,
+        FedOperation.consentPickedGrants.rawValue, FedOperation.fleetRecordPublish.rawValue,
     ].compactMap { operation in CingulateWire.moduleOverrides[operation].map { (operation, $0) } }
         + [FedOperation.secretApprove, .accessApprove].map { ($0.rawValue, SecretModule.moduleID) })
 
@@ -129,14 +130,6 @@ struct ApprovalCalls: Sendable {
 private extension Error {
     /// A refusal as the vault's rules read it.
     var refusal: SignedAnswers.Answer {
-        .refused(code: managementCode ?? "", detail: managementDetail.flatMap { try? JSONEncoder().encode($0) }, message: refusalText)
-    }
-
-    /// What the service has written to its refusal. When the choices in one list of the request weren't valid, it names that list, so the rules
-    /// look for it there. Nobody sees the text itself.
-    var refusalText: String {
-        if let call = unwrappingUndispatched as? ManagementCallError { return call.message }
-        if case let .moduleError(_, message, _, _)? = unwrappingUndispatched.managementFedFailure { return message ?? "" }
-        return ""
+        .refused(code: managementCode ?? "", detail: managementDetail.flatMap { try? JSONEncoder().encode($0) }, message: managementMessage ?? "")
     }
 }

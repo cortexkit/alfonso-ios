@@ -56,13 +56,10 @@ struct SentRecordMatchingTests {
     }
 
     static func record(_ text: String, _ seconds: Double, delivered: Bool, preview: UInt8) -> SentMessage {
-        var message = SentMessage(
-            text: text, sentAt: Date(timeIntervalSince1970: base + seconds),
+        SentMessage(
+            id: "fixture-\(text)", text: text, sentAt: Date(timeIntervalSince1970: base + seconds),
             attachments: [SentAttachment(filename: "image.png", mime: "image/png",
                                          encodedByteCount: 10, thumbnail: Data([preview]))])
-        message.clientMessageID = "fixture-\(text)"
-        if delivered { message.deliveredAt = Date(timeIntervalSince1970: base + seconds + 5) }
-        return message
     }
 
     static func userTurns(_ entries: [AlfonChatEntry]) -> [AgentTranscriptMessage] {
@@ -86,18 +83,16 @@ struct SentRecordMatchingTests {
         let firstPreview = Data("FIRST".utf8)
         let secondPreview = Data("SECOND".utf8)
         let file: [String: Any] = ["mime": "image/png", "filename": "image.png", "byteCount": 10]
-        var captioned = SentMessage(
+        let captioned = SentMessage(
             id: "cap-shot", text: Self.captioned, sentAt: Date(timeIntervalSince1970: 1_800_006_511),
             attachments: [
                 SentAttachment(filename: "image.png", mime: "image/png", encodedByteCount: 10, thumbnail: firstPreview),
             ])
-        captioned.deliveredAt = captioned.sentAt
-        var bare = SentMessage(
+        let bare = SentMessage(
             id: "bare-shot", text: "", sentAt: Date(timeIntervalSince1970: 1_800_006_540),
             attachments: [
                 SentAttachment(filename: "image.png", mime: "image/png", encodedByteCount: 10, thumbnail: secondPreview),
             ])
-        bare.deliveredAt = bare.sentAt
 
         let rows = try await ChatScreenSupport.drawnRows([
             .person("While we wait", message: 1, id: "desktop-note"),
@@ -132,11 +127,8 @@ struct SentRecordMatchingTests {
     /// that row and nowhere else.
     @Test func aStoredEchoKeepsItsPhotoWhateverTextTheComputerStored() async throws {
         let preview = Data("PHOTO".utf8)
-        var photo = SentMessage(id: "injected-echo", text: "", sentAt: Date(timeIntervalSince1970: 1))
-        photo.deliveredAt = photo.sentAt
-        photo.attachments = [
-            SentAttachment(filename: "photo.png", mime: "image/png", encodedByteCount: 1, thumbnail: preview),
-        ]
+        let photo = SentMessage(id: "injected-echo", text: "", sentAt: Date(timeIntervalSince1970: 1),
+            attachments: [.init(filename: "photo.png", mime: "image/png", encodedByteCount: 1, thumbnail: preview)])
         let rows = try await ChatScreenSupport.drawnRows(
             [.person(Self.injected, message: 1, id: photo.id)], sent: [photo])
 
@@ -154,29 +146,26 @@ struct SentRecordMatchingTests {
     /// or its photo to an entry with the same words under another id, and its
     /// own row stays on screen.
     @Test func anUnmatchedRecordIsNeverPairedByWordsAndStaysVisible() async throws {
-        let session = UUID().uuidString
+        let rig = SendingRig()
         let preview = Data("OWN-PHOTO".utf8)
-        let record = SentMessage(
-            id: "unmatched-phone", text: "same words", sentAt: Date(timeIntervalSince1970: 100),
-            attachments: [SentAttachment(filename: "photo.png", mime: "image/png", encodedByteCount: 1, thumbnail: preview)])
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        await store.append(record, forSession: session)
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        let sender = RecordMatchingOfflineSender()
-        outbox.enqueue(record: record, session: session, computer: nil, attachments: [],
-                       sender: sender, store: store, route: .occipital)
+        let record = SendingRig.letter("same words", id: "unmatched-phone")
+        let look = SentLook(attachments: [.init(filename: "photo.png", mime: "image/png", encodedByteCount: 1, thumbnail: preview)])
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: "ses_1"))
+        rig.studio.answers("session.enqueue_user_message", .held(then: #"{"ok":true}"#))
+        rig.studio.comes()
+        defer { rig.studio.letGo() }
+        #expect(await rig.driver.send(record, from: .init(about: try JSONEncoder().encode(look))) == .done(id: record.id))
         let computer = ChatListComputer([.person("same words", message: 1, id: "other-phone"), .chat(isWorking: false)])
-        let screen = try ChatScreenSupport.makeScreen(
-            client: computer, session: session, sender: sender, store: store, outbox: outbox)
+        rig.studio.chat = computer
+        let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         let chat = screen.controller
         defer {
             chat.invalidateSessionRoute()
             screen.window.isHidden = true
             screen.window.rootViewController = nil
-            outbox.stop()
         }
 
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.hasAnswered && chat.sentMessages.count == 1 && !chat.isPreparingRows
                 && chat.drawnRows.contains { $0.id == "s:other-phone" }
@@ -195,36 +184,34 @@ struct SentRecordMatchingTests {
         let own = try #require(rows.first { $0.sentRecord != nil }?.sentRecord)
         #expect(own.id == record.id && own.text == "same words")
         #expect(own.attachments.first?.thumbnail == preview)
+
+        try #require(await rig.eventually { rig.studio.asked("session.enqueue_user_message").count == 1 })
+        computer.put(.person("same words", message: 2, id: record.id))
+        try #require(await ChatScreenSupport.eventually {
+            let ownRows = chat.drawnRows.filter { $0.id == AlfonChatEntry.sentID(record.id) }
+            return ownRows.count == 1 && ownRows.first?.replyTurn?.clientMessageID == record.id
+        })
+        #expect(chat.drawnRows.contains { $0.id == "s:other-phone" })
     }
 
     /// Pending rows stand in the order their records were written on the
     /// phone, even when the phone's clock went backwards between the two sends.
     @Test func pendingRecordsKeepSendOrderDespiteClockReversal() async throws {
-        let session = UUID().uuidString
-        let first = SentMessage(id: "first-send", text: "first send", sentAt: Date(timeIntervalSince1970: 200))
-        let second = SentMessage(id: "second-send", text: "second send", sentAt: Date(timeIntervalSince1970: 100))
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        for record in [first, second] {
-            await store.append(record, forSession: session)
-        }
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        let sender = RecordMatchingOfflineSender()
-        for record in [first, second] {
-            outbox.enqueue(record: record, session: session, computer: nil, attachments: [],
-                           sender: sender, store: store, route: .occipital)
-        }
-        let screen = try ChatScreenSupport.makeScreen(
-            client: ChatListComputer([.passage("reply", message: 1), .chat(isWorking: false)]),
-            session: session, sender: sender, store: store, outbox: outbox)
+        let rig = SendingRig()
+        let first = SendingRig.letter("first send", id: "first-send")
+        let second = SendingRig.letter("second send", id: "second-send", written: TurnedClock.begin - 1_000)
+        #expect(await rig.driver.send(first, from: .init()) == .done(id: first.id))
+        #expect(await rig.driver.send(second, from: .init()) == .done(id: second.id))
+        rig.studio.chat = ChatListComputer([.passage("reply", message: 1), .chat(isWorking: false)])
+        let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         let chat = screen.controller
         defer {
             chat.invalidateSessionRoute()
             screen.window.isHidden = true
             screen.window.rootViewController = nil
-            outbox.stop()
         }
 
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.hasAnswered && chat.sentMessages.count == 2 && !chat.isPreparingRows
                 && chat.drawnRows.compactMap(\.sentRecord).count == 2
@@ -252,16 +239,5 @@ struct SentRecordMatchingTests {
         }
         #expect(run.state == "failed" && run.reason == "provider_failure")
         #expect(rows[2].id == AlfonChatEntry.sentID("wait-1"))
-    }
-}
-
-/// Fails each attempt before anything leaves the phone, so the outbox keeps
-/// holding the record for an hour.
-private actor RecordMatchingOfflineSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        throw UndispatchedCallError(ManagementCallError(message: "offline"))
     }
 }

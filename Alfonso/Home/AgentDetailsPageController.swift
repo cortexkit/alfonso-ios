@@ -303,8 +303,9 @@ final class AgentDetailsPageController: UIViewController, HomeDetailsPage, UICol
         let selected = AgentHistoryTab.drawn(chosen: preferences.tab, shown: tabs)
         let choice = preferences.workFilter
         let open = source.needsYou ?? []
-        let counts = AgentHistoryPresentation.counts(
-            running: AgentHistoryPresentation.runningTotal(counts: history.runningCounts, loaded: history.work), open: open.count)
+        // What waits to start counts as work, too, although it isn't running.
+        let running = AgentHistoryPresentation.runningTotal(counts: history.runningCounts, loaded: history.work)
+        let counts = AgentHistoryPresentation.counts(current: running + history.waiting.count, open: open.count)
         let content: AgentDetailsInput.Content
         switch (history.phase, selected) {
         case (.unavailable, _): content = .unavailable
@@ -315,8 +316,8 @@ final class AgentDetailsPageController: UIViewController, HomeDetailsPage, UICol
             let running = history.running ?? history.work.filter(AgentHistoryPresentation.isRunning)
             let paused = history.paused ?? history.work.filter { $0.status == "paused" }
             let ancestors = history.parents.filter { AgentHistoryPresentation.isRunning($0) || $0.status == "paused" }
-            content = .work(.init(entries: history.work, running: history.running, paused: history.paused, parents: history.parents,
-                                  kinds: kinds, filter: filter, counts: history.runningCounts, pausedCounts: history.pausedCounts,
+            content = .work(.init(entries: history.work, running: history.running, paused: history.paused, waiting: history.waiting, parents: history.parents,
+                                  kinds: kinds, filter: filter, counts: AgentHistoryPresentation.current(history.runningCounts, waiting: history.waiting), pausedCounts: history.pausedCounts,
                                   switching: history.switchingWorkKinds, more: history.workCursor != nil,
                                   loading: history.loadingMoreWork, transcripts: availableTranscripts(in: running + paused + ancestors)))
         case (.read, .asks):

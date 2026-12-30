@@ -1,0 +1,3153 @@
+{
+  "deleted": {
+    "turns": [
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          },
+          {
+            "id": 2,
+            "computer": "cabin",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16000,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16000,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "reason": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete the history of your answers on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "operation": "consent.history_delete",
+            "params": "{\"userPresence\":\"verified\"}",
+            "until": 26000
+          }
+        ],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 6,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": null,
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [
+          {
+            "key": "studio\nel_3",
+            "at": 11000,
+            "fonso": null,
+            "refusal": true,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $5.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Not allowed"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_2",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $1.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed for this run"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_1",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow $5.80 extra for this step?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed once"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "delete": [
+          {
+            "computer": "studio",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete history on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletions": []
+      },
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": {
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "The list isn’t complete."
+                }
+              }
+            ]
+          },
+          "reset": null
+        },
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Still reading "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s answers…"
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [],
+        "delete": [],
+        "deletions": [
+          {
+            "computer": "studio",
+            "words": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "The history on "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " was deleted."
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "is_over": true
+          }
+        ]
+      },
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": null,
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [
+          {
+            "key": "studio\nhd_1800028800000_12",
+            "at": 1800028800000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 1800028800000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 1800028800000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "ours": [
+                [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "History deleted"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            "asker": [],
+            "answer": {
+              "ours": [
+                [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "Deleted"
+                        }
+                      }
+                    ]
+                  }
+                ]
+              ]
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "delete": [
+          {
+            "computer": "studio",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete history on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletions": [
+          {
+            "computer": "studio",
+            "words": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "The history on "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " was deleted."
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "is_over": true
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "key": "studio\nel_3",
+        "at": 11000,
+        "fonso": null,
+        "plugin": null,
+        "allowed_heading": null,
+        "refused_heading": null,
+        "page": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered request"
+              }
+            }
+          ]
+        },
+        "title": {
+          "as_written": "Allow up to $5.00 extra for this run?"
+        },
+        "head": [
+          {
+            "ours": [
+              [
+                {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "On "
+                      }
+                    },
+                    {
+                      "name": {
+                        "text": "Studio",
+                        "of": "computer",
+                        "id": "studio"
+                      }
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "for_whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For a Fonso"
+              }
+            }
+          ]
+        },
+        "prompt": [
+          {
+            "parts": [
+              {
+                "words": {
+                  "text": "Your $5.00 daily limit has $2.20 left after reservations. The next step could cost $4.00. Allow this run to go up to $5.00 over the limit today?"
+                }
+              }
+            ]
+          }
+        ],
+        "prompt_reading": null,
+        "target": {
+          "as_written": "Spending Tracker"
+        },
+        "facts": [
+          {
+            "label": {
+              "as_written": "Daily limit"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$5.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Paid today"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$1.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Reserved"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$1.80"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Estimated, price pending"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$0.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Estimated step cost"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$4.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Extra for this run only"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$5.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          }
+        ],
+        "details": [],
+        "refused": [],
+        "picked": [],
+        "heading": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Your answer"
+              }
+            }
+          ]
+        },
+        "answer": {
+          "as_written": "Not allowed"
+        },
+        "when": {
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "When"
+                }
+              }
+            ]
+          },
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "time": {
+                  "at": 11000,
+                  "form": "moment"
+                }
+              }
+            ]
+          }
+        },
+        "from": {
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "From"
+                }
+              }
+            ]
+          },
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This iPhone"
+                }
+              }
+            ]
+          }
+        },
+        "verified": null,
+        "notes": [],
+        "permissions": [],
+        "worker_title": null
+      }
+    ],
+    "questions": [
+      {
+        "id": 3,
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete the history on "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": "studio"
+              }
+            },
+            {
+              "words": {
+                "text": "?"
+              }
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Deletes the list of your answers that "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              },
+              {
+                "words": {
+                  "text": " keeps."
+                }
+              }
+            ]
+          },
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Your permissions stay as they are."
+                }
+              }
+            ]
+          },
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Backups keep these entries until newer backups replace them. One line stays in the list: that you deleted it, when, and on which device."
+                }
+              }
+            ]
+          }
+        ],
+        "button": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete with Face ID"
+              }
+            }
+          ]
+        },
+        "reason": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete the history of your answers on "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": "studio"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "lost": {
+    "turns": [
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          },
+          {
+            "id": 2,
+            "computer": "cabin",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16000,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16000,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "reason": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete the history of your answers on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "operation": "consent.history_delete",
+            "params": "{\"userPresence\":\"verified\"}",
+            "until": 26000
+          }
+        ],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 6,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": null,
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [
+          {
+            "key": "studio\nel_3",
+            "at": 11000,
+            "fonso": null,
+            "refusal": true,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $5.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Not allowed"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_2",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $1.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed for this run"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_1",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow $5.80 extra for this step?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed once"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "delete": [
+          {
+            "computer": "studio",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete history on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletions": []
+      },
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": null,
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [
+          {
+            "key": "studio\nel_3",
+            "at": 11000,
+            "fonso": null,
+            "refusal": true,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $5.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Not allowed"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_2",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $1.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed for this run"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_1",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow $5.80 extra for this step?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed once"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "delete": [],
+        "deletions": [
+          {
+            "computer": "studio",
+            "words": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": "’s reply was lost. Checking whether the history was deleted…"
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "is_over": false
+          }
+        ]
+      },
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "you",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": null,
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Cabin Computer",
+                    "of": "computer",
+                    "id": "cabin"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s history couldn’t be read just now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [
+          {
+            "key": "studio\nel_3",
+            "at": 11000,
+            "fonso": null,
+            "refusal": true,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $5.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Not allowed"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_2",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow up to $1.00 extra for this run?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed for this run"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "key": "studio\nel_1",
+            "at": 11000,
+            "fonso": null,
+            "refusal": false,
+            "day": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "day"
+                  }
+                }
+              ]
+            },
+            "time": {
+              "language": "en",
+              "pieces": [
+                {
+                  "time": {
+                    "at": 11000,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "as_written": "Allow $5.80 extra for this step?"
+            },
+            "asker": [
+              {
+                "ours": [
+                  [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "It isn’t known who asked · For a Fonso"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                ]
+              }
+            ],
+            "answer": {
+              "as_written": "Allowed once"
+            },
+            "by": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "this iPhone"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "delete": [
+          {
+            "computer": "studio",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Delete history on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "deletions": [
+          {
+            "computer": "studio",
+            "words": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "It isn’t known whether "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": "studio"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " has deleted it. Check when it’s back."
+                    }
+                  }
+                ]
+              },
+              "text": null,
+              "reasons": []
+            },
+            "is_over": true
+          }
+        ]
+      }
+    ],
+    "answers": [
+      {
+        "key": "studio\nel_3",
+        "at": 11000,
+        "fonso": null,
+        "plugin": null,
+        "allowed_heading": null,
+        "refused_heading": null,
+        "page": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered request"
+              }
+            }
+          ]
+        },
+        "title": {
+          "as_written": "Allow up to $5.00 extra for this run?"
+        },
+        "head": [
+          {
+            "ours": [
+              [
+                {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "On "
+                      }
+                    },
+                    {
+                      "name": {
+                        "text": "Studio",
+                        "of": "computer",
+                        "id": "studio"
+                      }
+                    }
+                  ]
+                }
+              ]
+            ]
+          }
+        ],
+        "for_whom": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "For a Fonso"
+              }
+            }
+          ]
+        },
+        "prompt": [
+          {
+            "parts": [
+              {
+                "words": {
+                  "text": "Your $5.00 daily limit has $2.20 left after reservations. The next step could cost $4.00. Allow this run to go up to $5.00 over the limit today?"
+                }
+              }
+            ]
+          }
+        ],
+        "prompt_reading": null,
+        "target": {
+          "as_written": "Spending Tracker"
+        },
+        "facts": [
+          {
+            "label": {
+              "as_written": "Daily limit"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$5.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Paid today"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$1.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Reserved"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$1.80"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Estimated, price pending"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$0.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Estimated step cost"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$4.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          },
+          {
+            "label": {
+              "as_written": "Extra for this run only"
+            },
+            "filed": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "$5.00"
+                    }
+                  }
+                ]
+              }
+            ],
+            "reading": null,
+            "is_command": false
+          }
+        ],
+        "details": [],
+        "refused": [],
+        "picked": [],
+        "heading": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Your answer"
+              }
+            }
+          ]
+        },
+        "answer": {
+          "as_written": "Not allowed"
+        },
+        "when": {
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "When"
+                }
+              }
+            ]
+          },
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "time": {
+                  "at": 11000,
+                  "form": "moment"
+                }
+              }
+            ]
+          }
+        },
+        "from": {
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "From"
+                }
+              }
+            ]
+          },
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This iPhone"
+                }
+              }
+            ]
+          }
+        },
+        "verified": null,
+        "notes": [],
+        "permissions": [],
+        "worker_title": null
+      }
+    ],
+    "questions": [
+      {
+        "id": 3,
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete the history on "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": "studio"
+              }
+            },
+            {
+              "words": {
+                "text": "?"
+              }
+            }
+          ]
+        },
+        "paragraphs": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Deletes the list of your answers that "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              },
+              {
+                "words": {
+                  "text": " keeps."
+                }
+              }
+            ]
+          },
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Your permissions stay as they are."
+                }
+              }
+            ]
+          },
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Backups keep these entries until newer backups replace them. One line stays in the list: that you deleted it, when, and on which device."
+                }
+              }
+            ]
+          }
+        ],
+        "button": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete with Face ID"
+              }
+            }
+          ]
+        },
+        "reason": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Delete the history of your answers on "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": "studio"
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "filtered": {
+    "turns": [
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50,\"answered_by\":\"person\"}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16000,
+        "unexpected": []
+      },
+      {
+        "asks": [
+          {
+            "id": 2,
+            "computer": "studio",
+            "operation": "consent.history",
+            "params": "{\"limit\":50}"
+          }
+        ],
+        "checks": [],
+        "deletes": [],
+        "forget": [
+          1
+        ],
+        "wake_at": 16001,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": 16001,
+        "unexpected": []
+      },
+      {
+        "asks": [],
+        "checks": [],
+        "deletes": [],
+        "forget": [],
+        "wake_at": null,
+        "unexpected": [
+          {
+            "computer": "studio",
+            "reason": "`entries` isn't a list"
+          }
+        ]
+      }
+    ],
+    "pages": [
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "History"
+              }
+            }
+          ]
+        },
+        "answered_by": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Answered by"
+              }
+            }
+          ]
+        },
+        "by_choices": [
+          {
+            "by": "you",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "You"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "your_fonsos",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Your Fonsos"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "by": "everybody",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Everybody"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "by": "everybody",
+        "selected_fonso": null,
+        "fonso": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "all_fonsos": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "All Fonsos"
+              }
+            }
+          ]
+        },
+        "is_about_one": false,
+        "fonsos": [],
+        "is_reading": false,
+        "is_refreshing": false,
+        "more": "none",
+        "empty": {
+          "words": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "The list isn’t complete."
+                }
+              }
+            ]
+          },
+          "reset": null
+        },
+        "older": null,
+        "notes": [
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "Studio",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "’s answers can’t be shown right now."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          },
+          {
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Pull down to try again."
+                  }
+                }
+              ]
+            },
+            "text": null,
+            "reasons": []
+          }
+        ],
+        "rows": [],
+        "delete": [],
+        "deletions": []
+      }
+    ],
+    "answers": [],
+    "questions": [],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  }
+}

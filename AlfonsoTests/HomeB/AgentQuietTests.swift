@@ -38,7 +38,7 @@ struct AgentQuietTests {
         #expect(AgentQuietWords.detail(.doNotDisturb, state: source.row.quiet.doNotDisturb, name: "ALE")
                 == "All Fonsos are quiet until Do not disturb is turned off.")
         #expect(source.quietNotices.isEmpty)
-        let items = HomeFleetAssembler.assemble(rows: [source.row], pendingAsks: [], activeID: row.id,
+        let items = HomeFleetAssembler.assemble(rows: [source.row], pendingAsks: [], order: nil,
                                                 filter: FleetFilter(), face: { _ in nil }).dockItems
         #expect(items.map(\.quietMark) == [.doNotDisturb])
         #expect(await client.operations == [.dndClear])
@@ -231,47 +231,6 @@ struct AgentQuietTests {
         #expect((morning?.params(agentID: "ALE")["scope"] as? [String: String]) == ["kind": "agent_move", "agent_id": "ALE"])
     }
 
-    /// With words, and as a photo alone.
-    @Test(arguments: ["Hello ALE", ""], [false, true])
-    func aMessageWaitsForWakeThenSendsEvenIfWakeIsRefused(_ text: String, _ refuse: Bool) async throws {
-        let wake = try FedManagementClient.decodeReply(body: AgentQuietTestsHelpers.vector("person-clear"), method: FedOperation.dndClear.rawValue)
-        let error = try Self.refusal(["code": "operator_required", "message": "Never put this in the interface"])
-        let client = QuietTestClient(tracked: refuse ? .failure(error) : .success(wake))
-        let row = try Self.fleetRow("person-hold")
-        let source = AgentPageSource(row: row, client: client, computerName: nil)
-        let gate = WakeGate()
-        source.writeQuiet = { change in
-            await gate.waitForReply()
-            let confirmation = try await client.changeAgentQuiet(change, agentID: row.id)
-            return confirmation.layers(updating: row.quietLayers)
-        }
-        let sender = QuietTestSender(source: source)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        outbox.wakeBeforeSend = { id, written in
-            #expect(id == row.id && written == nil)
-            await source.wakeBeforeSending()
-        }
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let store = SentMessageStore(directory: directory)
-        let message = SentMessage(text: text)
-        let photos = text.isEmpty ? [MessageAttachment(mime: "image/png", filename: "image.png", data: Data([1]))] : []
-        await store.append(message, forSession: "chat")
-        outbox.enqueue(record: message, session: "chat", computer: nil, attachments: photos, sender: sender,
-                       store: store, route: .occipital, agentID: row.id)
-        try #require(await WatchTestSupport.eventually { gate.waiting })
-        #expect(await sender.sent == [])
-        #expect(source.row.quiet.sleep == .person(nil))
-        gate.reply()
-        try #require(await WatchTestSupport.eventually { await sender.sent.count == 1 })
-        #expect(await client.operations == [.dndClear])
-        #expect(await sender.sent == [text])
-        #expect(await sender.sleepWhenSent == (refuse ? .person(nil) : nil))
-        #expect(source.quietNotices[.sleep] == (refuse ? "This phone doesn't have permission to change this." : nil))
-        #expect(source.quietNotices[.doNotDisturb] == nil)
-    }
-
     /// A phone without a network at 21:00 sends its message at 23:00. A Sleep from 22:00 goes on; one that was there when the
     /// person wrote ends.
     @Test(arguments: [(-3600.0, false), (3600.0, true)])
@@ -286,7 +245,34 @@ struct AgentQuietTests {
         source.update(row: asleep, needsYou: nil, creature: nil)
         let began = try #require(source.fellAsleepAt)
 
-        await source.wakeBeforeSending(messageFrom: began.addingTimeInterval(writtenAfterTheSleep))
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let store = WrittenStore(directory: folder)
+        let studio = PretendSendingComputer("studio")
+        let computers = SendingComputers(hasEnded: { _ in false })
+        computers.follow([studio])
+        let outbox = OutboxDriver(store: store, drafts: UnsentDraftStore(storage: store), computers: computers,
+                                  clock: .init(real: { began.addingTimeInterval(7200) }))
+        outbox.hands.place = { _ in .at(chat: .init(computer: "studio", harness: "opencode2", session: "ses_quiet")) }
+        var wakesReported = 0
+        var handledWake = false
+        let written = Int64(began.addingTimeInterval(writtenAfterTheSleep).timeIntervalSince1970 * 1000)
+        outbox.hands.wake = { id, messageDate in
+            #expect(id == asleep.id)
+            #expect(abs(messageDate.timeIntervalSince1970 * 1000 - Double(written)) < 0.001)
+            wakesReported += 1
+            Task {
+                await source.wakeBeforeSending(messageFrom: messageDate)
+                handledWake = true
+            }
+        }
+        let letter = SendingRig.letter("Are you free?", to: asleep.id, written: written)
+        try #require(await outbox.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await WatchTestSupport.eventually { studio.reaches > 0 })
+        #expect(wakesReported == 0)
+        studio.comes(.init(serial: 1))
+        try #require(await WatchTestSupport.eventually { handledWake && studio.asked("session.enqueue_user_message").count == 1 })
+        #expect(wakesReported == 1)
         #expect(ended == (wakes ? 1 : 0))
         if !wakes {
             // A message that goes out right away always wakes the Fonso.
@@ -326,28 +312,5 @@ struct AgentQuietTests {
             _ = try FedManagementClient.decodeReply(body: data, method: operation.rawValue)
             throw CocoaError(.fileReadCorruptFile)
         } catch { return error }
-    }
-}
-
-@MainActor private final class WakeGate {
-    private var resume: CheckedContinuation<Void, Never>?
-    var waiting: Bool { resume != nil }
-    func waitForReply() async { await withCheckedContinuation { resume = $0 } }
-    func reply() { resume?.resume(); resume = nil }
-}
-
-private actor QuietTestSender: AlfonChatSender {
-    let source: AgentPageSource
-    private(set) var sent: [String] = []
-    private(set) var sleepWhenSent: AgentQuiet.State?
-
-    init(source: AgentPageSource) { self.source = source }
-
-    func availability() async -> AlfonChatAvailability { .available }
-
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        sleepWhenSent = await source.row.quiet.sleep
-        sent.append(message)
-        return .delivered
     }
 }

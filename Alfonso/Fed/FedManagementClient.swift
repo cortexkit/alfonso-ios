@@ -671,15 +671,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         try await call(method: method, params: params, routedTo: nil, payload: payload)
     }
 
-    func uploadPayloadLimit() async throws -> Int {
-        try await uploadPayloadLimit(module: ModuleRoutedClient.sessionReaderModule)
-    }
-
-    func uploadPayloadLimit(module: String) async throws -> Int {
-        let client = try await ensureClient(waitForRelay: false)
-        return try await uploadPayloadLimit(module: module, on: client)
-    }
-
     /// The upload limit the share sheet's directory lists, read only over a
     /// session that is already installed; nil when there is none. Keeping the
     /// share sheet's directory current must never open a connection: the
@@ -690,6 +681,24 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         return try? await uploadPayloadLimit(module: module, on: client)
     }
 
+    /// What the installed session can do for messages that wait to be sent. Nil when there is none, or before its catalog is here; the next
+    /// change of either is announced by `reachabilityChanges`. Never opens a connection.
+    func sendingSession() async -> SendingSession? {
+        guard let serial = presenceSessionSerial(), let session = await installedPairingSession(),
+              let catalog = try? await session.fed.appliedCatalog(), presenceSessionSerial() == serial else { return nil }
+        let chats = ModuleRoutedClient.sessionReaderModule, service = target.moduleID
+        let photos = try? catalog.lookupOperation(moduleID: service, method: FedOperation.attachmentAppend.rawValue)
+        return SendingSession(
+            serial: serial,
+            wakesSleeping: catalog.provides(moduleID: chats).contains(SendingSession.wakesSleeping)
+                && catalog.provides(moduleID: service).contains(SendingSession.takesAge),
+            pieceBytes: (try? catalog.lookupOperation(moduleID: chats, method: FedOperation.uploadChunk.rawValue))?.payload?.maxBytes,
+            photos: photos.map { $0.payload.map { .pieces(maxBytes: $0.maxBytes) } ?? .asText })
+    }
+
+    /// Opens a connection when there is none, for something that waits to be sent.
+    func reach() async { _ = try? await ensureClient(caller: .send, waitForRelay: false) }
+
     private func uploadPayloadLimit(module: String, on client: SubcFedClient) async throws -> Int {
         let target = try self.target(for: FedOperation.uploadChunk.rawValue, module: module)
         let operation = try await lookupOperation(FedOperation.uploadChunk.rawValue, target: target, on: client)
@@ -697,11 +706,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             throw UndispatchedCallError(ManagementCallError(message: "Framed project uploads are unavailable."))
         }
         return limit
-    }
-
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
-        try await uploadCall(method: method, params: params, payload: payload,
-                             module: ModuleRoutedClient.sessionReaderModule, dispatchAllowed: dispatchAllowed)
     }
 
     func uploadCall(method: String, params: [String: any Sendable], payload: Data?, module: String, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
@@ -1052,6 +1056,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         dispatchAllowed: (@Sendable () -> Bool)? = nil
     ) async throws -> ManagementTrackedReply {
         try await backgroundTime.during {
+            if Self.devicePageMutations.contains(method) {
+                // A Devices action belongs to the session that offered it, even
+                // when the transport proves the first write didn't happen.
+                guard dispatchAllowed != nil else {
+                    throw ManagementTrackedCallError(effect: nil, underlying: UndispatchedCallError(ManagementDispatchVeto()))
+                }
+                return try await attemptTracked(method, params, module, dispatchAllowed, resendable: false)
+            }
             do {
                 return try await attemptTracked(method, params, module, dispatchAllowed, resendable: true)
             } catch is SessionLostBeforeSend {
@@ -1108,7 +1120,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                 client = try await ensureClient(caller: Self.logCaller(method, fallback: .send), waitForRelay: false) {
                     dialID = $0
                 }
-                guard dispatchAllowed?() != false else { throw ManagementDispatchVeto() }
+                // The device-page check is a one-use permit. Only the part
+                // that writes the request may ask for it, after all waits.
+                if !Self.devicePageMutations.contains(method), dispatchAllowed?() == false { throw ManagementDispatchVeto() }
                 fedParams = try Self.wireParams(
                     params, harness: harness, sessionID: sessionID, callerDirectory: callerDirectory, method: method)
                 target = try self.target(for: method, module: module)
@@ -1387,6 +1401,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     /// Consent replies and prefrontal's ask records are returned verbatim (see
     /// `verbatimReplyOperations`); every other result is camelized.
     static func decodeReply(body: Data, method: String, module: String? = nil) throws -> Data {
+        // The device rules validate the original bytes, including duplicate
+        // identity members. Callosum sends these bodies without an envelope.
+        if method == FedOperation.computerPageRead.rawValue || Self.devicePageMutations.contains(method) { return body }
         if let result = try CallsStrictReply.decode(body, method: method) { return result }
         do {
             return try ConfigurationWire.decodeOutcome(body, method: method) { body, method in
@@ -1436,7 +1453,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                         isPermanent: (errorObject["terminal"] as? Bool) ?? false,
                         code: code,
                         routeHint: ManagementRouteHint.decode(errorObject["detail"]),
-                        attachmentCounts: AttachmentCountRefusal.decode(errorObject["detail"]),
                         detail: ManagementCallError.decodeDetail(errorObject["detail"]))
                 } else {
                     detail = String(describing: error)
@@ -1454,7 +1470,6 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                     isPermanent: (object["terminal"] as? Bool) ?? false,
                     code: code,
                     routeHint: ManagementRouteHint.decode(object["detail"]),
-                    attachmentCounts: AttachmentCountRefusal.decode(object["detail"]),
                     detail: ManagementCallError.decodeDetail(object["detail"]))
             }
             // Name the top-level keys (never values) so a shape mismatch is

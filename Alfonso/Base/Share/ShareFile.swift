@@ -96,10 +96,8 @@ package struct ShareFile: Codable, Equatable, Sendable {
         }
     }
 
-    package static func prune(root: URL, now: Date = Date(), preserving: Set<String> = []) {
-        let kept = preserving.union(ShareInboxItem.refusedAfterDeletion(in: root).flatMap {
-            ($0.files ?? []).compactMap { try? $0.url(in: root).lastPathComponent }
-        })
+    package static func prune(root: URL, now: Date = Date()) {
+        guard let kept = ShareRecords.files(in: root) else { return }
         let files = (try? FileManager.default.contentsOfDirectory(at: folder(root),
             includingPropertiesForKeys: [.contentModificationDateKey])) ?? []
         for file in files where !kept.contains(file.lastPathComponent) {

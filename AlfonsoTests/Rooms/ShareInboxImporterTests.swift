@@ -10,168 +10,178 @@ import Testing
 @MainActor
 @Suite(.serialized)
 struct ShareInboxImporterTests: AsyncPredicateTestWaits {
-    private static let computer = "k1"
-    private static let session = "ses_share"
+    private let enqueue = "session.enqueue_user_message"
 
     private static func folder(_ name: String) -> URL {
         FileManager.default.temporaryDirectory
             .appendingPathComponent("\(name)-\(UUID().uuidString)", isDirectory: true)
     }
 
-    private func outbox() -> MessageOutbox {
-        MessageOutbox(retryInterval: .seconds(60))
-    }
-
-    private func agentShare(_ id: String, state: ShareInboxItem.State = .notSent,
-                            createdAt: Date = Date(timeIntervalSince1970: 100)) -> ShareInboxItem {
+    private func agentShare(_ id: String) -> ShareInboxItem {
         ShareInboxItem(
-            id: id, createdAt: createdAt,
-            target: .agent(agentId: "a1", session: Self.session, harness: "opencode", computer: Self.computer),
-            text: "Look\n\n[Page](https://example.com)", state: state)
+            id: id, createdAt: Date(timeIntervalSince1970: Double(TurnedClock.begin) / 1000),
+            target: .agent(agentId: "mila", session: "ses_1", harness: "opencode2", computer: "studio"),
+            text: "Look\n\n[Page](https://example.com)", state: .notSent)
     }
 
-    private func roomShare(_ id: String) -> ShareInboxItem {
-        ShareInboxItem(
-            id: id, createdAt: Date(timeIntervalSince1970: 100),
-            target: .room(roomId: "room_1", computer: Self.computer), text: "For the room", state: .notSent)
+    private func importer(root: URL, rig: SendingRig, says: @escaping @MainActor (String) -> Void = { Issue.record(Comment(rawValue: $0)) })
+        -> ShareInboxImporter {
+        ShareInboxImporter(root: root, outbox: rig.driver,
+            store: SentMessageStore(directory: rig.folder.appendingPathComponent("Sent")),
+            isPaired: { $0 == "studio" }, onShareRefused: says)
     }
 
-    private func importer(
-        root: URL, outbox: MessageOutbox, store: SentMessageStore, client: (any ManagementClient)?,
-        sender: ScriptedSender, said: SaidLog
-    ) -> ShareInboxImporter {
-        ShareInboxImporter(
-            root: root, outbox: outbox, store: store,
-            client: { $0 == Self.computer ? client : nil },
-            makeSender: { _, _ in sender },
-            onShareRefused: { said.lines.append($0) })
+    /// The Fonso can have moved to another computer before the first one was removed.
+    @Test func aShareGoesToTheComputerWhereItsFonsoLivesNow() async throws {
+        let rig = SendingRig()
+        let root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        var item = agentShare(OutboxDriver.newID())
+        item.target = .agent(agentId: "mila", session: "ses_1", harness: "opencode2", computer: "removed")
+        try item.save(to: root)
+        rig.studio.comes()
+
+        await importer(root: root, rig: rig).drain()
+
+        #expect(await rig.eventually { rig.studio.asked(enqueue).compactMap { $0["clientMessageId"] as? String } == [item.id] })
+        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
     }
 
+    private func photoShare(in root: URL, photos count: Int) throws -> ShareInboxItem {
+        var item = agentShare(OutboxDriver.newID())
+        item.photos = try (0..<count).map { index in
+            let photo = SharePhoto(file: item.id + "-\(index).jpg")
+            try ShareFolder.writeDurably(Data(repeating: UInt8(index + 1), count: 40), to: photo.url(in: root))
+            return photo
+        }
+        try item.save(to: root)
+        return item
+    }
 
-    // MARK: Agents
+    /// Every return to the app would fail in the same way, and the person would never see the words again.
+    @Test func aShareThatHasLostAPhotoStandsInItsChatWithWhatIsLeft() async throws {
+        let rig = SendingRig(), root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = try photoShare(in: root, photos: 2)
+        try FileManager.default.removeItem(at: #require(item.photos?.first).url(in: root))
+        rig.studio.comes()
+        await importer(root: root, rig: rig).drain()
+        let message = try #require(rig.driver.message(item.id))
+        if case .stopped(why: .file(.lost), _, _) = message.state {} else { Issue.record("\(message.state)") }
+        #expect(message.text == item.text && message.files.count == 1)
+        #expect(ShareInboxItem.loadAll(from: root).isEmpty && rig.studio.asked.isEmpty)
+    }
 
-    @Test func aShareForAnAgentIsSentThroughTheOutboxUnderItsOwnID() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try agentShare("share-1").save(to: root)
-        let sender = ScriptedSender([])
-        let store = SentMessageStore(directory: Self.folder("share-records"))
-        let said = SaidLog()
-        // Held for the whole test: the outbox's sending task holds it weakly,
-        // as the app's one shared outbox never goes away.
-        let box = outbox()
-        await importer(root: root, outbox: box, store: store, client: ShareRoomsClient(),
-                       sender: sender, said: said).drain()
+    @Test(arguments: [false, true])
+    func aPhotoThatCanNotBeReadNowKeepsItsShareForALaterPass(mayHaveArrived: Bool) async throws {
+        let rig = SendingRig(), root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = try photoShare(in: root, photos: 1), photo = try #require(item.photos?.first).url(in: root)
+        if mayHaveArrived {
+            ShareInboxItem.remove(id: item.id, from: root)
+            try SharePending(item: item, state: .mayHaveArrived).save(to: root)
+        }
+        try FileManager.default.setAttributes([.posixPermissions: 0], ofItemAtPath: photo.path)
+        let importer = importer(root: root, rig: rig)
+        await importer.drain()
+        #expect(rig.driver.messages().isEmpty)
+        #expect(ShareInboxItem.loadAll(from: root).count + SharePending.loadAll(from: root).count == 1)
+        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: photo.path)
+        await importer.drain()
+        #expect(rig.driver.message(item.id)?.files.count == 1)
+        #expect(ShareInboxItem.loadAll(from: root).isEmpty && SharePending.loadAll(from: root).isEmpty)
+    }
 
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty, "the share stayed in the inbox")
-        #expect(await eventually { await sender.clientMessageIDs == ["share-1"] })
-        #expect(await sender.sent == ["Look\n\n[Page](https://example.com)"])
-        #expect(await store.messages(forSession: Self.session).map(\.id) == ["share-1"],
-                "the chat has no record of the share")
-        #expect(said.lines.isEmpty)
-        withExtendedLifetime(box) {}
+    /// The person hasn't opened the app for more than a month.
+    @Test func thePhotosOfAnOldShareWaitForTheAppHoweverLongItTakes() async throws {
+        let rig = SendingRig(), root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = try photoShare(in: root, photos: 1), long = Date().addingTimeInterval(-40 * 86_400)
+        let photo = try #require(item.photos?.first).url(in: root), nobodys = SharePhoto(file: "nobodys.jpg")
+        try ShareFolder.writeDurably(Data([1]), to: nobodys.url(in: root))
+        for url in [photo, try nobodys.url(in: root)] {
+            try FileManager.default.setAttributes([.modificationDate: long], ofItemAtPath: url.path)
+        }
+        // The share sheet cleans up, too, each time it opens.
+        SharePhoto.prune(root: root)
+        #expect(FileManager.default.fileExists(atPath: photo.path))
+        #expect(!FileManager.default.fileExists(atPath: try nobodys.url(in: root).path))
+        await importer(root: root, rig: rig).drain()
+        #expect(rig.driver.message(item.id)?.files.count == 1)
+    }
+
+    @Test func aShareForARoomOnARemovedComputerIsSaidAndKeepsItsWords() async throws {
+        let rig = SendingRig()
+        let root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = ShareInboxItem(id: OutboxDriver.newID(), createdAt: Date(timeIntervalSince1970: Double(TurnedClock.begin) / 1000),
+            target: .room(roomId: "room_1", computer: "removed"), text: "For the room", state: .notSent)
+        try item.save(to: root)
+        var said: [String] = []
+
+        await importer(root: root, rig: rig) { said.append($0) }.drain()
+
+        #expect(said.count == 1 && ShareInboxItem.loadAll(from: root).isEmpty)
+        #expect(await rig.eventually {
+            if case .stopped(why: .notPaired, _, _)? = rig.driver.message(item.id)?.state { true } else { false }
+        })
+        #expect(rig.driver.message(item.id)?.text == item.text)
+    }
+
+    @Test func anAgentShareKeepsItsIDWordsAndWrittenTime() async throws {
+        let rig = SendingRig()
+        let root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = agentShare(OutboxDriver.newID())
+        try item.save(to: root)
+        rig.studio.answers(enqueue, .held(then: #"{"ok":true}"#))
+        rig.studio.comes()
+        defer { rig.studio.letGo() }
+
+        await importer(root: root, rig: rig).drain()
+
+        try #require(await rig.eventually { rig.studio.asked(enqueue).count == 1 })
+        let call = try #require(rig.studio.asked(enqueue).first)
+        #expect(call["clientMessageId"] as? String == item.id && call["text"] as? String == item.text)
+        #expect(rig.driver.message(item.id)?.written == TurnedClock.begin)
+        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
     }
 
     @Test func aRunningImporterTakesANewShareOnTheExtensionSignal() async throws {
-        let root = Self.folder("share-inbox")
-        let records = Self.folder("share-records")
-        defer {
-            try? FileManager.default.removeItem(at: root)
-            try? FileManager.default.removeItem(at: records)
-        }
-        try agentShare("at-start").save(to: root)
-        let box = outbox()
-        let sender = ScriptedSender([])
-        let inbox = importer(root: root, outbox: box, store: SentMessageStore(directory: records),
-                             client: ShareRoomsClient(), sender: sender, said: SaidLog())
+        let rig = SendingRig()
+        let root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let first = agentShare(OutboxDriver.newID()), next = agentShare(OutboxDriver.newID())
+        try first.save(to: root)
+        rig.studio.comes()
+        let inbox = importer(root: root, rig: rig)
         inbox.start()
-        try #require(await eventually { await sender.clientMessageIDs == ["at-start"] })
-        try agentShare("while-running").save(to: root)
+        try #require(await rig.eventually { rig.studio.asked(enqueue).compactMap { $0["clientMessageId"] as? String } == [first.id] })
+
+        try next.save(to: root)
         ShareInboxSignal.post()
-        #expect(await eventually { await sender.clientMessageIDs == ["at-start", "while-running"] })
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-        withExtendedLifetime((inbox, box)) {}
+        #expect(await rig.eventually {
+            rig.studio.asked(enqueue).compactMap { $0["clientMessageId"] as? String } == [first.id, next.id]
+                && ShareInboxItem.loadAll(from: root).isEmpty
+        })
+        withExtendedLifetime(inbox) {}
     }
-
-    /// The extension may have sent the share through a different session,
-    /// whose first receipt cannot be recovered by repeating it in this chat.
-    @Test func aShareFromAnUncertainExtensionSendIsHeld() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try agentShare("share-2", state: .uncertain, createdAt: Date()).save(to: root)
-        let sender = ScriptedSender([])
-        let box = outbox()
-        await importer(root: root, outbox: box, store: SentMessageStore(directory: Self.folder("share-records")),
-                       client: ShareRoomsClient(), sender: sender, said: SaidLog()).drain()
-
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-        #expect(box.visibleProblem(for: "share-2")?.kind == .uncertain
-                    || box.standing(for: "share-2")?.problem?.kind == .uncertain,
-                "an uncertain share wasn't held")
-        #expect(!box.allowsSendingAgain(recordID: "share-2"))
-        box.retryAllNow()
-        try? await Task.sleep(for: .milliseconds(100))
-        #expect(await sender.clientMessageIDs.isEmpty, "a share that may have arrived was sent again")
-        withExtendedLifetime(box) {}
-    }
-
-    @Test func aShareForAComputerNoLongerPairedIsDroppedAndSaid() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try agentShare("share-4").save(to: root)
-        let said = SaidLog()
-        await importer(root: root, outbox: outbox(), store: SentMessageStore(directory: Self.folder("share-records")),
-                       client: nil, sender: ScriptedSender([]), said: said).drain()
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-        #expect(said.lines.count == 1)
-    }
-
-    // MARK: Rooms
 
     @Test func aRoomShareIsPostedUnderItsSendID() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try roomShare("share-5").save(to: root)
-        let client = ShareRoomsClient()
-        await importer(root: root, outbox: outbox(), store: SentMessageStore(directory: Self.folder("share-records")),
-                       client: client, sender: ScriptedSender([]), said: SaidLog()).drain()
-        #expect(client.posts.map(\.sendId) == ["share-5"])
-        #expect(client.posts.map(\.text) == ["For the room"])
-        #expect(client.posts.map(\.roomId) == ["room_1"])
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-    }
+        let rig = SendingRig()
+        let root = rig.folder.appendingPathComponent("Share")
+        defer { try? FileManager.default.removeItem(at: rig.folder) }
+        let item = ShareInboxItem(id: OutboxDriver.newID(), createdAt: Date(timeIntervalSince1970: Double(TurnedClock.begin) / 1000),
+            target: .room(roomId: "room_1", computer: "studio"), text: "For the room", state: .notSent)
+        try item.save(to: root)
+        rig.studio.comes()
 
-    @Test func aRoomShareThatCantReachItsComputerStaysForTheNextTry() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try roomShare("share-6").save(to: root)
-        let client = ShareRoomsClient(failure: UndispatchedCallError(
-            ManagementCallError(message: "no dialable candidates")))
-        let said = SaidLog()
-        let inbox = importer(root: root, outbox: outbox(),
-                             store: SentMessageStore(directory: Self.folder("share-records")),
-                             client: client, sender: ScriptedSender([]), said: said)
-        await inbox.drain()
-        #expect(ShareInboxItem.loadAll(from: root).map(\.id) == ["share-6"], "a passing failure dropped the share")
-        #expect(said.lines.isEmpty)
+        await importer(root: root, rig: rig).drain()
 
-        client.failure = nil
-        await inbox.drain()
-        #expect(client.posts.map(\.sendId) == ["share-6", "share-6"], "the retry didn't keep the share's id")
+        try #require(await rig.eventually { rig.studio.asked("rooms.post").count == 1 })
+        let call = try #require(rig.studio.asked("rooms.post").first)
+        #expect(call["sendId"] as? String == item.id && call["roomId"] as? String == "room_1" && call["text"] as? String == item.text)
         #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-    }
-
-    @Test func aRefusedRoomShareIsDroppedAndSaid() async throws {
-        let root = Self.folder("share-inbox")
-        defer { try? FileManager.default.removeItem(at: root) }
-        try roomShare("share-7").save(to: root)
-        let client = ShareRoomsClient(failure: ManagementCallError(
-            message: "rooms.post: invalid_request: not a member", code: "invalid_request"))
-        let said = SaidLog()
-        await importer(root: root, outbox: outbox(), store: SentMessageStore(directory: Self.folder("share-records")),
-                       client: client, sender: ScriptedSender([]), said: said).drain()
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-        #expect(said.lines.count == 1)
     }
 
     // MARK: The share sheet's list
@@ -219,14 +229,9 @@ struct ShareInboxImporterTests: AsyncPredicateTestWaits {
 
         _ = RoomsViewModel(
             clients: [RoomsFixtureClient()], computerNames: ["home-mac"], computerKeys: ["AB12"],
-            cache: cache, shareTargets: ShareTargetsPublisher(root: root))
+            cache: cache, shareTargets: ShareTargetsPublisher(root: root), outbox: .scratch())
         #expect(ShareTargets.load(from: root)?.rooms == [
             ShareTargets.Room(roomId: "open", title: "#open", computer: "ab12", computerName: "home-mac"),
         ])
     }
-}
-
-@MainActor
-final class SaidLog {
-    var lines: [String] = []
 }

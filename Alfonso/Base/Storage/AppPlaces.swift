@@ -29,6 +29,7 @@ package struct AppPlaces: Sendable {
     package var own: URL { support.appendingPathComponent("Alfonso", isDirectory: true) }
 
     package var unsentDrafts: URL { support.appending(path: "Alfonso/UnsentDrafts", directoryHint: .isDirectory) }
+    package var written: URL { support.appending(path: "Alfonso/Written", directoryHint: .isDirectory) }
     package var outbox: URL { support.appendingPathComponent("Alfonso/Outbox", isDirectory: true) }
     /// Keeps the name it had when a service called Thalamus took the uploads,
     /// so unfinished uploads survive app updates.
@@ -40,6 +41,7 @@ package struct AppPlaces: Sendable {
     package var sentPhotos: URL { support.appendingPathComponent("Alfonso/SentPhotos", isDirectory: true) }
     package var sessionRoutes: URL { support.appendingPathComponent("Alfonso/SessionRoutes/proofs.json") }
     package var agentFleet: URL { support.appendingPathComponent("Alfonso/agent-fleet.json") }
+    package var joinedLists: URL { support.appendingPathComponent("Alfonso/joined-lists.json") }
     /// Where earlier builds kept the fleet. Only ever removed.
     package var formerFleet: URL { support.appendingPathComponent("Alfonso/Fleet", isDirectory: true) }
     package var modelPicker: URL { support.appendingPathComponent("Alfonso/ModelPicker", isDirectory: true) }
@@ -55,6 +57,8 @@ package struct AppPlaces: Sendable {
     package var localNetworkWarmed: URL { support.appendingPathComponent("Alfonso/local-network-warmed") }
     package var voiceRecordings: URL { support.appendingPathComponent("VoiceRecordings", isDirectory: true) }
     package var vaultAnswers: URL { support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true) }
+    package var removedComputerKeyLists: URL { own.appendingPathComponent("removed-computer-key-lists.json") }
+    package var recoveryKeys: URL { support.appendingPathComponent("Alfonso/RecoveryKeys", isDirectory: true) }
     package var roomActions: URL { support.appendingPathComponent("RoomActions/pending.json") }
     package var reviewDrafts: URL { support.appendingPathComponent("reviews/drafts.json") }
     package var reviewReads: URL { support.appendingPathComponent("reviews/reads.json") }
@@ -72,10 +76,10 @@ package struct AppPlaces: Sendable {
     /// here or in `ofThePhone`, except `connectionState`, whose database the
     /// connection library replaces itself.
     package var ofTheAccount: [URL] {
-        [unsentDrafts, outbox, chatUploads, roomPostOutbox, toolDesigns, conversations, sentMessages, sentPhotos,
-         sessionRoutes.deletingLastPathComponent(), agentFleet, formerFleet, modelPicker, askDrafts, unknownRoomShares,
+        [unsentDrafts, written, outbox, chatUploads, roomPostOutbox, toolDesigns, conversations, sentMessages, sentPhotos,
+         sessionRoutes.deletingLastPathComponent(), agentFleet, joinedLists, formerFleet, modelPicker, askDrafts, unknownRoomShares,
          pendingEnrollment.deletingLastPathComponent(), accountDeletionNotice, accountDeletionView, voiceRecordings,
-         vaultAnswers, roomActions.deletingLastPathComponent(),
+         vaultAnswers, removedComputerKeyLists, recoveryKeys, roomActions.deletingLastPathComponent(),
          reviewDrafts.deletingLastPathComponent(), reviewReads,
          thumbnails, boards, rooms, transcriptVideos, formerSentPhotos, avatarGenomes, catalogLogos, catalogPluginFaces,
          siteIcons, permissions]

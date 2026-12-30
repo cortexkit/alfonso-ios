@@ -34,8 +34,10 @@ by Plexus, not copied from cingulate and not included in its `SHA256SUMS`.
 They illustrate the module-holder rules in cingulate's
 `docs/contracts/permissions-v1.md` at commit `5f9a598`: a bare `module_id`, no
 agent fields, and no display label without an authoritative module name.
-The list includes agent bot rows and the `web_search` and `code_search`
-capabilities held by `broca`. Three web provider grants fold into one row.
+The list includes agent bot rows, the web search and GitHub code search
+capabilities held by `broca`, and one revocable `github_bot_default` row
+per bot held by `basal`. Three web provider grants fold into one row; the
+GitHub code search row retains the `code_search` scope identifier.
 
 The generator binds a cingulate route and calls the real permissions handler
 against a file-backed fixture store with fixed grant mint times. `.json` is
@@ -48,8 +50,23 @@ of the copied vectors.
 Regenerate from the repository root (on the Linux build server):
 
 ```sh
-PLEXUS_REGENERATE_PERMISSIONS_FIXTURES=1 cargo test --locked -p plexus-module --lib permissions_tests::plexus_module_search_list_vector_matches_handler -- --exact --nocapture
+PLEXUS_REGENERATE_PERMISSIONS_FIXTURES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib permissions_tests::plexus_module_search_list_vector_matches_handler -- --exact --nocapture
 ```
 
 Return the three generated files from the remote job, then check without
 the regeneration variable using the same command.
+
+## Plexus-generated label grant samples
+
+`plexus-label-grant-list` shows one `label_poll` row held by Basal. Its scope
+label reports the number of named actions and connections with the label.
+`plexus-label-grant-revoke` revokes the same row by id, after one connection
+has lost the label. The id belongs to the grant and is independent of the
+number of matching connections.
+
+Generate the `.json`, `.jcs`, and `.sha256` files for both samples from the
+real handler on the Linux build server:
+
+```sh
+PLEXUS_REGENERATE_PERMISSIONS_FIXTURES=1 cargo test --locked -p plexus-module --features plexus-module/test-support --lib permissions_tests::plexus_label_grant_vectors_match_handler -- --exact --nocapture
+```

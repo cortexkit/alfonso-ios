@@ -12,70 +12,6 @@ extension ProcessPasteboardTests {
     /// The composer still accepts writing after a message send settles.
     @Suite("composer survives send", .serialized)
     struct ComposerSurvivesSendTests {
-        private actor FailingAttachmentSender: AlfonChatSender {
-            private var availabilityCalls = 0
-            private var recheckContinuation: CheckedContinuation<AlfonChatAvailability, Never>?
-            private var recheckWaiters: [CheckedContinuation<Void, Never>] = []
-            private(set) var sentAttachmentCount = 0
-
-            func availability() async -> AlfonChatAvailability {
-                availabilityCalls += 1
-                guard availabilityCalls > 1 else { return .available }
-                return await withCheckedContinuation { continuation in
-                    recheckContinuation = continuation
-                    let waiters = recheckWaiters
-                    recheckWaiters.removeAll()
-                    waiters.forEach { $0.resume() }
-                }
-            }
-
-            func send(
-                _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-            ) async throws -> EnqueueMessageOutcome {
-                sentAttachmentCount = attachments.count
-                throw ManagementCallError(
-                    message: "session.enqueue_user_message: invalid_request: text or attachment was refused",
-                    code: "invalid_request")
-            }
-
-            func waitForAvailabilityRecheck() async {
-                guard availabilityCalls < 2 else { return }
-                await withCheckedContinuation { continuation in
-                    recheckWaiters.append(continuation)
-                }
-            }
-
-            func finishAvailabilityRecheck() {
-                recheckContinuation?.resume(returning: .available)
-                recheckContinuation = nil
-            }
-        }
-
-        private actor RecordingSender: AlfonChatSender {
-            private var sent: [[MessageAttachment]] = []
-            private var sendWaiters: [CheckedContinuation<Void, Never>] = []
-
-            func availability() async -> AlfonChatAvailability { .available }
-
-            func send(
-                _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-            ) async throws -> EnqueueMessageOutcome {
-                sent.append(attachments)
-                let waiters = sendWaiters
-                sendWaiters.removeAll()
-                waiters.forEach { $0.resume() }
-                return .delivered
-            }
-
-            func waitForSend() async {
-                guard sent.isEmpty else { return }
-                await withCheckedContinuation { sendWaiters.append($0) }
-            }
-
-            var sendCount: Int { sent.count }
-            var lastAttachments: [MessageAttachment] { sent.last ?? [] }
-        }
-
         private actor PreparationGate {
             private var continuation: CheckedContinuation<MessageAttachment?, Never>?
             private var started = false
@@ -104,8 +40,13 @@ extension ProcessPasteboardTests {
 
         private actor TranscriptClient: ManagementClient {
             let acceptedMimeTypes: [String]
+            let availabilityGate: SecretTestGate?
+            private var hasAnsweredAvailability = false
 
-            init(acceptedMimeTypes: [String] = ["image/jpeg"]) { self.acceptedMimeTypes = acceptedMimeTypes }
+            init(acceptedMimeTypes: [String] = ["image/jpeg"], availabilityGate: SecretTestGate? = nil) {
+                self.acceptedMimeTypes = acceptedMimeTypes
+                self.availabilityGate = availabilityGate
+            }
 
             func call(method: String, params: [String: any Sendable]) async throws -> Data {
                 try JSONSerialization.data(withJSONObject: [
@@ -116,7 +57,13 @@ extension ProcessPasteboardTests {
                 ])
             }
 
-            func isOperationAvailable(_ method: String) async -> Bool { true }
+            func isOperationAvailable(_ method: String) async -> Bool {
+                if method == InstantSendTests.enqueue {
+                    if hasAnsweredAvailability, let availabilityGate { await availabilityGate.wait() }
+                    hasAnsweredAvailability = true
+                }
+                return true
+            }
         }
 
         /// An item provider whose registered bytes remain unavailable until a test
@@ -164,11 +111,8 @@ extension ProcessPasteboardTests {
         private struct FailureScreen {
             let window: UIWindow
             let controller: AlfonChatViewController
-            let sender: FailingAttachmentSender
-            /// The screen's own outbox, so a refused message is never left in the
-            /// shared one.
-            let outbox: MessageOutbox
-            let session: String
+            let rig: SendingRig
+            let availabilityGate: SecretTestGate
             let field: ComposerTextField
             let sendButton: UIButton
             let collectionView: TranscriptCollectionView
@@ -179,7 +123,7 @@ extension ProcessPasteboardTests {
         private struct LifecycleScreen {
             let window: UIWindow
             let controller: AlfonChatViewController
-            let sender: RecordingSender
+            let rig: SendingRig
             let gate: PreparationGate
             let session: String
             let field: ComposerTextField
@@ -247,23 +191,23 @@ extension ProcessPasteboardTests {
             let session = "ses_attachment_failure_\(UUID().uuidString)"
             let attachment = MessageAttachment(
                 mime: "image/jpeg", filename: "large.jpg", data: Data(count: attachmentBytes))
-            ChatCompositionCache.shared.setDraft("caption", for: session)
-            ChatCompositionCache.shared.setAttachments([attachment], for: session)
-
-            let sender = FailingAttachmentSender()
-            let outbox = MessageOutbox(retryInterval: .seconds(3600))
+            let rig = sending(to: session)
+            rig.studio.answers("upload.begin", .refused("invalid_request"))
+            let compositions = ChatCompositionCache(savedDrafts: rig.drafts)
+            compositions.setDraft("caption", for: session, on: "studio")
+            compositions.setAttachments([attachment], for: session, on: "studio")
+            let availabilityGate = SecretTestGate()
             let rows = (1...14).map { message -> ChatListSample in
                 let text = "Transcript row \(message) remains readable above the composer."
                 return message.isMultiple(of: 3) ? .person(text, message: message) : .passage(text, message: message)
             }
+            let client = ChatListHost(chat: ChatListComputer(rows + [.chat(isWorking: false)]),
+                                      other: TranscriptClient(availabilityGate: availabilityGate))
             let controller = AlfonChatViewController(
-                agentLabel: "Test agent", session: session, sender: sender,
-                client: ChatListHost(chat: ChatListComputer(rows + [.chat(isWorking: false)]), other: TranscriptClient()),
+                agentLabel: "Test agent", session: session, fonso: "mila",
+                client: SessionRouteClient(base: client, lifetime: SessionRouteLifetime(), computerID: "studio"),
                 harness: ConversationHarness.chat, levelWiring: .fixture(),
-                store: SentMessageStore(
-                    directory: FileManager.default.temporaryDirectory
-                        .appendingPathComponent(UUID().uuidString)),
-                outbox: outbox)
+                store: .scratch(), outbox: rig.driver, compositions: compositions, copies: .scratch)
             let scene = try #require(
                 UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
                 "no window scene to attach the composer fixture to")
@@ -295,8 +239,8 @@ extension ProcessPasteboardTests {
             let collectionView = try #require(descendant(of: TranscriptCollectionView.self, in: window))
             let banner = try #require(descendant(of: ComposerBannerView.self, in: window))
             return FailureScreen(
-                window: window, controller: controller, sender: sender, outbox: outbox,
-                session: session, field: field, sendButton: sendButton,
+                window: window, controller: controller, rig: rig, availabilityGate: availabilityGate,
+                field: field, sendButton: sendButton,
                 collectionView: collectionView, banner: banner)
         }
 
@@ -330,31 +274,43 @@ extension ProcessPasteboardTests {
         }
 
         @MainActor
+        private func sending(to session: String, rig: SendingRig = SendingRig()) -> SendingRig {
+            rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
+            rig.studio.comes(.init(serial: 1, wakesSleeping: true, pieceBytes: 1_048_576, photos: .pieces(maxBytes: 1_048_576)))
+            return rig
+        }
+
+        @MainActor
+        private func scriptPhoto(_ size: Int, on rig: SendingRig) {
+            rig.studio.answers("upload.begin", .body(#"{"upload_id":"photo","chunk_bytes":\#(size),"destination":"prompt"}"#))
+            rig.studio.answers("upload.chunk", .body(#"{"committed":\#(size)}"#))
+            rig.studio.answers("upload.finish", .body(#"{"attachment_id":"photo","size":\#(size)}"#))
+        }
+
+        @MainActor
         private func makeLifecycleScreen(
             cachedAttachment: MessageAttachment? = nil,
             acceptedMimeTypes: [String] = ["image/jpeg"],
-            computer: String? = nil,
-            outbox: MessageOutbox = .shared,
-            compositions: ChatCompositionCache = .shared,
+            rig: SendingRig = SendingRig(),
             photoPreparation: PhotoAttachmentPreparation? = nil
         ) async throws -> LifecycleScreen {
             let session = "ses_attachment_lifecycle_\(UUID().uuidString)"
-            compositions.setDraft("caption", for: session, on: computer)
+            _ = sending(to: session, rig: rig)
+            let compositions = ChatCompositionCache(savedDrafts: rig.drafts)
+            compositions.setDraft("caption", for: session, on: "studio")
             if let cachedAttachment {
-                ChatCompositionCache.shared.setAttachments([cachedAttachment], for: session)
+                compositions.setAttachments([cachedAttachment], for: session, on: "studio")
+                scriptPhoto(cachedAttachment.data.count, on: rig)
             }
-            let sender = RecordingSender()
             let gate = PreparationGate()
             let preparation: PhotoAttachmentPreparation = photoPreparation
                 ?? { _, _, _ in await gate.prepare() }
             let reader = occipitalTestReader(TranscriptClient(acceptedMimeTypes: acceptedMimeTypes))
             let controller = AlfonChatViewController(
-                agentLabel: "Test agent", session: session, sender: sender,
-                client: SessionRouteClient(base: reader, lifetime: SessionRouteLifetime(), computerID: computer),
+                agentLabel: "Test agent", session: session, fonso: "mila",
+                client: SessionRouteClient(base: reader, lifetime: SessionRouteLifetime(), computerID: "studio"),
                 harness: ConversationHarness.chat, levelWiring: .fixture(),
-                store: SentMessageStore(directory: FileManager.default.temporaryDirectory
-                    .appendingPathComponent(UUID().uuidString)),
-                outbox: outbox, compositions: compositions,
+                store: .scratch(), outbox: rig.driver, compositions: compositions, copies: .scratch,
                 photoPreparation: preparation, sessionRoute: .occipital)
             let scene = try #require(
                 UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first,
@@ -398,7 +354,7 @@ extension ProcessPasteboardTests {
                 name: UIPasteboard.Name("io.cortexkit.alfonso.tests.\(session)"), create: true))
             field.pasteboard = pasteboard
             return LifecycleScreen(
-                window: window, controller: controller, sender: sender, gate: gate,
+                window: window, controller: controller, rig: rig, gate: gate,
                 session: session, field: field, sendButton: sendButton,
                 attachButton: attachButton, bar: bar,
                 pasteboard: pasteboard)
@@ -407,7 +363,8 @@ extension ProcessPasteboardTests {
         @MainActor
         private func finish(_ screen: LifecycleScreen) {
             UIPasteboard.remove(withName: screen.pasteboard.name)
-            ChatCompositionCache.shared.removeComposition(for: screen.session)
+            screen.controller.invalidateSessionRoute()
+            Task { await screen.rig.driver.stop() }
             screen.controller.viewWillDisappear(false)
             screen.window.isHidden = true
             screen.window.rootViewController = nil
@@ -416,19 +373,20 @@ extension ProcessPasteboardTests {
         @MainActor
         private func reachBlockedAvailabilityRecheck() async throws -> FailureScreen {
             let screen = try await makeFailureScreen()
+            screen.controller.refreshAvailability()
+            await screen.availabilityGate.waitUntilEntered()
             screen.sendButton.sendActions(for: .touchUpInside)
-            await screen.sender.waitForAvailabilityRecheck()
-            #expect(await screen.sender.sentAttachmentCount == 1,
-                    "the forced failure did not exercise the attachment send path")
+            #expect(await eventually { screen.rig.studio.asked("upload.begin").count == 1 })
+            #expect(screen.rig.studio.asked(InstantSendTests.enqueue).isEmpty)
             return screen
         }
 
         @MainActor
         private func finish(_ screen: FailureScreen) async {
-            await screen.sender.finishAvailabilityRecheck()
+            await screen.availabilityGate.release()
             _ = await eventually { screen.field.isEditable }
-            screen.outbox.stop()
-            ChatCompositionCache.shared.removeComposition(for: screen.session)
+            screen.controller.invalidateSessionRoute()
+            await screen.rig.driver.stop()
             screen.controller.viewWillDisappear(false)
             screen.window.isHidden = true
             screen.window.rootViewController = nil
@@ -650,7 +608,7 @@ extension ProcessPasteboardTests {
             let pastedAt = ContinuousClock.now
             screen.field.paste(nil)
             let prepared = await eventually {
-                ChatCompositionCache.shared.composition(for: screen.session).attachments.count == 1
+                screen.controller.compositions.composition(for: screen.session, on: "studio").attachments.count == 1
             }
             // The fixture is a 1200x800 flat colour, which transcodes in well under a
             // second, so a miss here is not the transcode being slow. The message
@@ -671,7 +629,7 @@ extension ProcessPasteboardTests {
                 preparation: \(trace.summary(since: pastedAt))
                 """)
             let attachment = try #require(
-                ChatCompositionCache.shared.composition(for: screen.session).attachments.first)
+                screen.controller.compositions.composition(for: screen.session, on: "studio").attachments.first)
             #expect(attachment.mime == "image/png")
             #expect(attachment.filename == "image.heic")
             #expect(attachment.data.prefix(8) == Data([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]))
@@ -713,8 +671,8 @@ extension ProcessPasteboardTests {
             #expect(screen.field.text == "caption", "the image branch changed the field's text")
             #expect(descendants(of: AttachmentTrayChip.self, in: screen.bar).isEmpty,
                     "a rich-text image rendition became an attachment chip")
-            #expect(ChatCompositionCache.shared.composition(
-                for: screen.session).attachments.isEmpty)
+            #expect(screen.controller.compositions.composition(
+                for: screen.session, on: "studio").attachments.isEmpty)
         }
 
         /// Separate pasteboard items represent separate copied values. An image-only item
@@ -784,8 +742,8 @@ extension ProcessPasteboardTests {
             #expect(ordinaryPasteSender as? NSObject === sender)
             #expect(screen.field.text == "caption", "the image branch changed the field's text")
             #expect(descendants(of: AttachmentTrayChip.self, in: screen.bar).isEmpty)
-            #expect(ChatCompositionCache.shared.composition(
-                for: screen.session).attachments.isEmpty)
+            #expect(screen.controller.compositions.composition(
+                for: screen.session, on: "studio").attachments.isEmpty)
 
             #expect(imagePasteCount == 0, "text paste was mistaken for an image attachment")
             let source = try String(
@@ -944,14 +902,16 @@ extension ProcessPasteboardTests {
             // screen and a reader must be able to type the next one.
             let waiting = await eventually { !screen.sendButton.isEnabled }
             #expect(waiting, "the send never entered its wait for preparation")
-            #expect(await screen.sender.sendCount == 0, "the sender ran before photo bytes existed")
+            #expect(screen.rig.studio.asked("upload.begin").isEmpty, "the upload began before photo bytes existed")
+            #expect(screen.rig.studio.asked(InstantSendTests.enqueue).isEmpty)
 
             let prepared = MessageAttachment(
                 mime: "image/jpeg", filename: "image.jpg", data: Data([1, 2, 3, 4]))
+            scriptPhoto(prepared.data.count, on: screen.rig)
             await screen.gate.finish(with: prepared)
-            await screen.sender.waitForSend()
+            try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
 
-            #expect(await screen.sender.lastAttachments.map(\.data) == [prepared.data])
+            #expect(screen.rig.studio.asked("upload.chunk").map(\.piece) == [prepared.data])
             #expect(screen.field.isEditable, "the field was closed by a send in flight")
             finish(screen)
         }
@@ -1001,7 +961,7 @@ extension ProcessPasteboardTests {
                 #expect(abs(after.maxY - before.maxY) <= 0.5)
                 #expect(abs(after.minY - (before.minY + removedHeight)) <= 0.5)
             }
-            await screen.sender.waitForSend()
+            try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
         }
 
         /// A successful attachment send shrinks the live bar and keeps tap routing on the field.
@@ -1017,7 +977,7 @@ extension ProcessPasteboardTests {
             let tapBefore = screen.bar.convert(
                 screen.bar.currentTapRedirectRegion, to: screen.window)
             screen.sendButton.sendActions(for: .touchUpInside)
-            await screen.sender.waitForSend()
+            try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
             let settled = await eventually {
                 screen.field.isEditable
                     && descendant(of: AttachmentTrayChip.self, in: screen.bar) == nil
@@ -1096,14 +1056,14 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
         #expect(screen.field.selectedRange == NSRange(location: "caption\n\n".utf16.count + 3, length: 0),
                 "the caret left the words the person was writing")
         #expect(screen.field.quoteParts == expected)
-        #expect(ChatCompositionCache.shared.composition(for: screen.session).quoteDocument == expected)
+        #expect(screen.controller.compositions.composition(for: screen.session, on: "studio").quoteDocument == expected)
         let notice = try #require(descendant(of: UILabel.self, identifiedBy: "message-composer-error", in: screen.window))
         #expect(notice.text == "That image is too large to send, even after resizing.")
         #expect(!screen.controller.composerBanner.isHidden)
         let chip = try #require(descendant(of: AttachmentTrayChip.self, in: screen.bar))
         #expect(chip.attachment.preparation == .failed)
         #expect(chip.removeButton.isEnabled)
-        #expect(await screen.sender.sendCount == 0)
+        #expect(screen.rig.studio.asked(InstantSendTests.enqueue).isEmpty)
 
         chip.removeButton.sendActions(for: .touchUpInside)
         #expect(screen.controller.stagedAttachments.isEmpty)
@@ -1114,18 +1074,12 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
     /// outbox only when the photo is ready. The app can close in between.
     @MainActor @Test(arguments: ["", "The next message"])
     func anInterruptedPhotoSendKeepsItsWordsUntilTheOutboxHasThem(_ newer: String) async throws {
-        let directory = FileManager.default.temporaryDirectory.appending(path: "photo-send-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let folder = directory.appending(path: "Drafts")
-        let drafts = UnsentDraftStore(directory: folder)
-        let compositions = ChatCompositionCache(savedDrafts: drafts)
-        let outbox = MessageOutbox(persistence: OutboxPersistence(directory: directory.appending(path: "Outbox")))
-        defer { outbox.stop() }
-        let screen = try await makeLifecycleScreen(computer: "mac", outbox: outbox, compositions: compositions)
+        let rig = SendingRig()
+        let screen = try await makeLifecycleScreen(rig: rig)
         defer { finish(screen) }
         func afterARestart() -> String {
-            ChatCompositionCache(savedDrafts: UnsentDraftStore(directory: folder))
-                .composition(for: screen.session, on: "mac").draft
+            ChatCompositionCache(savedDrafts: UnsentDraftStore(storage: WrittenStore(directory: rig.folder)))
+                .composition(for: screen.session, on: "studio").draft
         }
         #expect(screen.controller.stagePickedPhotoData(selectedPhotoData()) == nil)
         await screen.gate.waitUntilStarted()
@@ -1135,9 +1089,9 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
             screen.field.text = newer
             screen.controller.textViewDidChange(screen.field)
         }
-        await drafts.settledForTesting()
+        await rig.drafts.settledForTesting()
         #expect(afterARestart() == (newer.isEmpty ? "caption" : "caption\n\n" + newer))
-        #expect(compositions.composition(for: screen.session, on: "mac").draft == newer,
+        #expect(screen.controller.compositions.composition(for: screen.session, on: "studio").draft == newer,
                 "reopening the chat would show the sent words again")
 
         await screen.gate.finish(with: MessageAttachment(mime: "image/jpeg", filename: "image.jpg", data: Data([1, 2, 3])))
@@ -1162,7 +1116,7 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
         try #require(await eventually { !screen.controller.isSending })
         let expected: [ChatComposerPart] = [.text("caption"), .quote("A line from the transcript")]
         #expect(screen.field.quoteParts == expected)
-        #expect(ChatCompositionCache.shared.composition(for: screen.session).quoteDocument == expected)
+        #expect(screen.controller.compositions.composition(for: screen.session, on: "studio").quoteDocument == expected)
         #expect(ChatQuotes.message(parts: screen.field.quoteParts) == "caption\n\n> A line from the transcript")
         #expect(screen.controller.stagedAttachments.map(\.preparation) == [.failed])
     }
@@ -1193,9 +1147,10 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
         #expect(ready, "the pasted image never became ready")
         #expect(screen.controller.isSending, "the earlier message no longer waited for its photo")
 
+        scriptPhoto(sent.data.count, on: screen.rig)
         await gate.release()
-        await screen.sender.waitForSend()
-        #expect(await screen.sender.lastAttachments.map(\.data) == [sent.data])
+        try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+        #expect(screen.rig.studio.asked("upload.chunk").map(\.piece) == [sent.data])
         #expect(screen.controller.stagedAttachments.compactMap(\.preparedAttachment).map(\.data) == [next.data])
         #expect(screen.controller.sendError == nil)
     }
@@ -1210,7 +1165,7 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
 
         let send = try #require(screen.controller.submit(startedAt: CACurrentMediaTime()))
         await send.value
-        await screen.sender.waitForSend()
+        try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
 
         #expect(donations.count == 1)
         let intent = try #require(donations.first?.intent as? INSendMessageIntent)
@@ -1234,7 +1189,8 @@ extension ProcessPasteboardTests.ComposerSurvivesSendTests {
                 && descendant(of: AttachmentTrayChip.self, in: screen.bar)?.attachment.preparation == .failed
                 && screen.field.text == "caption"
         })
-        #expect(await screen.sender.sendCount == 0)
+        #expect(screen.rig.studio.asked(InstantSendTests.enqueue).isEmpty)
+        #expect(screen.rig.studio.asked("upload.begin").isEmpty)
         #expect(await eventually { screen.field.isEditable })
     }
 }

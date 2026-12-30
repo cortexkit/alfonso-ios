@@ -7,7 +7,7 @@ import Testing
 /// What a paired phone gets from Third-Party Harnesses, recorded over the route of a phone that proved it
 /// runs the released app. The set has no tag yet.
 @Suite struct HarnessInstallPhoneSampleTests {
-    private let samples = HarnessInstallSamples("thalamus-harness-install-phone-v1-pretag")
+    private let samples = HarnessInstallSamples("thalamus-harness-install-phone-v1.1")
 
     @Test func theSamplesAreTheRecordedOnes() throws {
         let sums = try samples.checkSums()

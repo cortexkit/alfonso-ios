@@ -91,12 +91,12 @@ struct PageTimesTests {
 
     @Test func permissions() throws {
         let read = try Self.moment(13, 33), tomorrow = try Self.moment(9, 0, day: 28)
-        #expect(Self.plain(PermissionsPresentation.notChecked(read, now: read, locale: Self.american)) == "Not checked since 1:33 PM")
-        #expect(Self.plain(PermissionsPresentation.notChecked(read, now: tomorrow, locale: Self.american))
-                == "Not checked since Dec 27, 1:33 PM")
-        #expect(PermissionsPresentation.notChecked(read, now: read, locale: Self.german) == "Not checked since 13:33")
-        #expect(Self.plain(AnswerHistoryWords.time(read, locale: Self.american)) == "1:33 PM")
-        #expect(Self.plain(AnswerHistoryWords.fullTime(read, locale: Self.american)) == "December 27, 2026, 1:33:09 PM")
+        #expect(Self.plain(CheckedTime.clock(read, locale: Self.american)) == "1:33 PM")
+        #expect(CheckedTime.otherDay(read, now: read, locale: Self.american) == nil)
+        #expect(CheckedTime.otherDay(read, now: tomorrow, locale: Self.american) == "Dec 27")
+        #expect(CheckedTime.clock(read, locale: Self.german) == "13:33")
+        #expect(Self.plain(HistoryTime.row(Self.milliseconds(read), language: "en", region: Self.american).text) == "1:33 PM")
+        #expect(Self.plain(HistoryTime.answer(Self.milliseconds(read), language: "en", region: Self.american).text) == "December 27, 2026, 1:33:09 PM")
     }
 
     @Test func sleepAndDoNotDisturb() throws {

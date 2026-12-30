@@ -12,13 +12,6 @@ private func scrollingChat() -> ChatListComputer {
     } + [.chat(isWorking: false)])
 }
 
-private actor AcceptingSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome { .delivered }
-}
-
 /// Runs a closure right after every Core Animation commit on the main run
 /// loop: once per frame the app hands to the screen, with the geometry that
 /// frame shows. Core Animation commits at order 2,000,000 before the run loop
@@ -146,10 +139,10 @@ struct ComposerLineChangeFrameTests {
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let controller = AlfonChatViewController(
             agentLabel: "Line change", session: "ses_line_change_\(UUID().uuidString)",
-            sender: AcceptingSender(), client: scrollingChat(),
+            client: scrollingChat(),
             harness: ConversationHarness.chat, levelWiring: .fixture(),
             store: SentMessageStore(directory: FileManager.default.temporaryDirectory
-                .appendingPathComponent(UUID().uuidString)),
+                .appendingPathComponent(UUID().uuidString)), outbox: .scratch(),
             copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)))
         let window = UIWindow(windowScene: scene)
@@ -383,10 +376,10 @@ struct ComposerPhotoRowFrameTests {
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let controller = AlfonChatViewController(
             agentLabel: "Photo row", session: "ses_photo_row_\(UUID().uuidString)",
-            sender: AcceptingSender(), client: scrollingChat(),
+            client: scrollingChat(),
             harness: ConversationHarness.chat, levelWiring: .fixture(),
             store: SentMessageStore(directory: FileManager.default.temporaryDirectory
-                .appendingPathComponent(UUID().uuidString)),
+                .appendingPathComponent(UUID().uuidString)), outbox: .scratch(),
             copies: ChatListCopies(directory: FileManager.default.temporaryDirectory
                 .appendingPathComponent(UUID().uuidString)))
         let window = UIWindow(windowScene: scene)
@@ -594,11 +587,13 @@ struct ComposerRestingStateTests {
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         // The conversation's own screen inside a stack with a control above
         // it, as the agent detail shows it.
-        let screen = ConversationScreenController(label: "Resting", session: "ses_resting_\(UUID().uuidString)",
-            sender: AcceptingSender(), client: scrollingChat(),
-            store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
-            copies: ChatListCopies(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
-            levelWiring: .fixture())
+        let screen = withIsolatedChatStores {
+            ConversationScreenController(label: "Resting", session: "ses_resting_\(UUID().uuidString)",
+                client: scrollingChat(),
+                store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                copies: ChatListCopies(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                levelWiring: .fixture())
+        }
         let host = UIViewController()
         let sections = UILabel()
         sections.text = "Sections"

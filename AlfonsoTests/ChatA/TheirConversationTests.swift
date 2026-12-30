@@ -298,9 +298,9 @@ struct TheirConversationTests: AsyncPredicateTestWaits {
         var pages: HomePages?
         switch mount {
         case .home:
-            chat = AlfonChatViewController(agentLabel: "CORAL", session: "a", sender: ReadOnlyChatSender(), client: client,
+            chat = AlfonChatViewController(agentLabel: "CORAL", session: "a", client: client,
                 harness: "opencode2", levelWiring: ChatLevelWiring(agentID: Self.a, profile: profile, stores: stores),
-                copies: .scratch, isForeground: { true }, readOnly: true)
+                store: .scratch(), outbox: .scratch(), copies: .scratch, isForeground: { true }, readOnly: true)
             chat.pushPeerThread = push
             let provider = HomePages(chat: chat)
             pages = provider
@@ -310,10 +310,12 @@ struct TheirConversationTests: AsyncPredicateTestWaits {
             host = home
             navigation.setViewControllers([home], animated: false)
         case .pushed:
-            let screen = ConversationScreenController(label: "CORAL", session: "a", sender: ReadOnlyChatSender(), client: client,
-                harness: "opencode2", copies: .scratch, readOnly: true,
-                levelWiring: ChatLevelWiring(agentID: nil, profile: profile, stores: stores),
-                referenceDirectory: directory, pushPeerThread: push)
+            let screen = makeIsolatedConversationScreen {
+                ConversationScreenController(label: "CORAL", session: "a", client: client,
+                    harness: "opencode2", copies: .scratch, readOnly: true,
+                    levelWiring: ChatLevelWiring(agentID: nil, profile: profile, stores: stores),
+                    referenceDirectory: directory, pushPeerThread: push)
+            }
             chat = screen.chat
             host = screen
             navigation.setViewControllers([UIViewController(), screen], animated: false)
@@ -417,9 +419,9 @@ private extension TheirConversationTests {
     func makeChat(client: any ManagementClient, ownID: String?) throws -> AlfonChatViewController {
         let profile = UserProfileStore(computers: { [] })
         let stores = ChatLevelWiring.Stores(table: try ChatLevelTestSupport.table())
-        return AlfonChatViewController(agentLabel: "CORAL", session: "a", sender: ReadOnlyChatSender(), client: client,
+        return AlfonChatViewController(agentLabel: "CORAL", session: "a", client: client,
             harness: "opencode2", levelWiring: ChatLevelWiring(agentID: ownID, profile: profile, stores: stores),
-            copies: .scratch, isForeground: { false }, readOnly: true)
+            store: .scratch(), outbox: .scratch(), copies: .scratch, isForeground: { false }, readOnly: true)
     }
 
     func directory(runningB: Bool = true) -> AgentCreatureDirectory {

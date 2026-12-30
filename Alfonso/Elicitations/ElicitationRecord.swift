@@ -1036,6 +1036,9 @@ struct UnreadableElicitationRow: Equatable, Sendable, Identifiable {
     let reason: String
     /// The paired computer that served the row, as on `ElicitationRecord`.
     var computer: Int = 0
+    /// Only the shared rules can decide what the bell may say about this value.
+    var card: Data? = nil
+    var expiresAtMs: Int64? = nil
     var id: String { ElicitationRecord.key(elicitationID ?? reason, computer: computer) }
 }
 
@@ -1108,8 +1111,12 @@ enum ElicitationReplyParser {
                 if let served = record.served { all.append(served.json) }
                 records.append(record)
             } catch {
-                if let served = ServedCard(row, asked: asked) { all.append(served.json) }
-                unreadable.append(salvagedRow(from: row, reason: error.localizedDescription))
+                var unread = salvagedRow(from: row, reason: error.localizedDescription)
+                if let served = ServedCard(row, asked: asked) {
+                    all.append(served.json)
+                    unread.card = served.json
+                }
+                unreadable.append(unread)
             }
         }
         return ElicitationListPage(records: records, unreadable: unreadable, served: all)
@@ -1127,7 +1134,7 @@ enum ElicitationReplyParser {
             elicitationID: text(object, K.elicitationID),
             headAgentID: text(subject, K.subjectHeadAgentID),
             prompt: (object[K.kind] as? String) == RecoveryPasskeyPhoneCard.kind ? RecoveryPasskeyPhoneCard.title : text(object, K.prompt),
-            reason: reason)
+            reason: reason, expiresAtMs: Wire.int64(object, K.expiresAtMs))
     }
 
     /// Reads the reply to `consent.answer`.

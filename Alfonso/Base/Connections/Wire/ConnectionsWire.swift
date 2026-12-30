@@ -7,6 +7,7 @@ package enum ConnectionsWire {
         FedOperation.policiesList.rawValue,
         FedOperation.auditList.rawValue,
         FedOperation.policiesSet.rawValue,
+        FedOperation.rulesPrepare.rawValue,
         FedOperation.rulesAdd.rawValue,
         FedOperation.connectionsTools.rawValue,
         FedOperation.connectionsToolsApprove.rawValue,
@@ -86,7 +87,9 @@ package enum ConnectionsWire {
         case policies(connectionID: String)
         case audit(connectionID: String, limit: AuditLimit, cursor: UInt64?)
         case setPolicy(connectionID: String, action: String, effect: PolicyEffect)
+        case prepareRule(RuleAdd)
         case addRule(RuleAdd)
+        case addSharedRule(RuleAdd, container: String)
         case tools(connectionID: String)
         case approveTools(connectionID: String, tools: [WaitingTool])
         case setAskForAccess(connectionID: String, on: Bool)
@@ -97,7 +100,8 @@ package enum ConnectionsWire {
             case .policies: FedOperation.policiesList.rawValue
             case .audit: FedOperation.auditList.rawValue
             case .setPolicy: FedOperation.policiesSet.rawValue
-            case .addRule: FedOperation.rulesAdd.rawValue
+            case .prepareRule: FedOperation.rulesPrepare.rawValue
+            case .addRule, .addSharedRule: FedOperation.rulesAdd.rawValue
             case .tools: FedOperation.connectionsTools.rawValue
             case .approveTools: FedOperation.connectionsToolsApprove.rawValue
             case .setAskForAccess: FedOperation.connectionsAskForAccessSet.rawValue
@@ -119,7 +123,7 @@ package enum ConnectionsWire {
             case .setPolicy(let id, let action, let effect):
                 try check(connectionID: id, action: action)
                 return ["connection_id": id, "action": action, "effect": effect.rawValue]
-            case .addRule(let rule):
+            case .prepareRule(let rule), .addRule(let rule), .addSharedRule(let rule, _):
                 let holder: [String: String] = switch rule.holder {
                 case .agent(let id): ["kind": "agent", "agent_id": id]
                 case .anyLocal: ["kind": "any_local"]
@@ -129,6 +133,7 @@ package enum ConnectionsWire {
                 if let target = rule.target {
                     params["target"] = ["kind": target.kind.rawValue, "scope": target.scope.rawValue, "value": target.value]
                 }
+                if case .addSharedRule(_, let container) = self { params["container_b64url"] = container }
                 return params
             case .approveTools(let id, let tools):
                 try check(connectionID: id)

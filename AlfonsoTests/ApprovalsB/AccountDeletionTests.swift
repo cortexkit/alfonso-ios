@@ -478,10 +478,16 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
     }
 
 @Test func signInReplacesBothKeysAndKeepsLocalData() async throws {
+        try await withOwnStoresInUse { try await checkSignInReplacesBothKeysAndKeepsLocalData() }
+    }
+
+    private func checkSignInReplacesBothKeysAndKeepsLocalData() async throws {
         let files = FileManager.default
         let base = files.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let shareRoot = base.appendingPathComponent("Share")
-        let support = base.appendingPathComponent("Application Support")
+        let stores = AppStores(temporaryFolder: base)
+        AppStores.use(stores)
+        let support = stores.places.support
         let keys = FedKeychainPrivateKeyStore(service: "io.cortexkit.alfonso.tests.deletion-identity.\(UUID())")
         defer {
             SecItemDelete([
@@ -492,7 +498,7 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
             try? files.removeItem(at: base)
         }
         let oldNoise = try await keys.staticPublicKey()
-        try DeviceKeys.replaceCompanionKey(service: keys.service)
+        try DeviceKeys.replaceCompanionKey(service: keys.service, calls: SystemKeychainCalls())
         let oldCompanion = try await companionPublicKey(keys)
         let gate = try AccountDeletionVectors.gate()
         let link = PhoneLink(stateStoreNamespace: "deletion-old", deletionGate: gate, stateStoreBaseURL: support)
@@ -507,13 +513,14 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
         try #require(files.fileExists(atPath: directory.fileURL.path))
         try #require(files.fileExists(atPath: ledger.fileURL.path))
 
-        let chatsURL = support.appendingPathComponent("Alfonso/SentMessages")
+        let chatsURL = stores.places.sentMessages
         let chat = SentMessage(text: "A previous conversation")
-        _ = await SentMessageStore(directory: chatsURL).append(chat, forSession: "chat")
-        let outbox = OutboxPersistence(directory: support.appendingPathComponent("Alfonso/Outbox"))
-        let queued = OutboxPersistence.Stored(recordID: "waiting", session: "chat", text: "Unsent text",
-            createdAt: Date(), attachments: [], phase: .held, problem: nil, mayHaveArrived: false)
-        try #require(await outbox.save(queued, attachments: []) != nil)
+        await SentMessageStore(directory: chatsURL).keep(chat, forSession: "chat")
+        let written = Int64(Date().timeIntervalSince1970 * 1000)
+        let queued = SendingRig.letter("Unsent text", written: written)
+        let outbox = stores.outbox
+        await outbox.start()
+        try #require(await outbox.send(queued, from: .init()) == .done(id: queued.id))
         let photo = SharePhoto(file: "refused.jpg")
         let photoBytes = Data([1, 2, 3])
         try ShareFolder.writeDurably(photoBytes, to: photo.url(in: shareRoot))
@@ -547,7 +554,10 @@ private func waitingCenter(then replies: [EnrollFlowSamples.Case]) async throws 
         #expect(!files.fileExists(atPath: directory.fileURL.path))
         #expect(!files.fileExists(atPath: ledger.fileURL.path))
         #expect(await SentMessageStore(directory: chatsURL).messages(forSession: "chat").map(\.id) == [chat.id])
-        #expect(await outbox.loadAll().map(\.message.text) == [queued.text])
+        await outbox.stop()
+        let reopenedOutbox = AppStores(relaunching: stores).outbox
+        await reopenedOutbox.start()
+        #expect(reopenedOutbox.messages().map(\.text) == [queued.text])
         #expect(ShareInboxItem.loadAll(from: shareRoot) == [inbox])
         #expect(SharePending.loadAll(from: shareRoot) == [pending])
         #expect(try photo.read(in: shareRoot) == photoBytes)

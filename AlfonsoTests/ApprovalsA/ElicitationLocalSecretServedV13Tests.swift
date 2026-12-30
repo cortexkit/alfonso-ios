@@ -6,17 +6,14 @@ import Testing
 @MainActor
 struct ElicitationLocalSecretServedV13Tests {
     @Test func workerSudoShowsStampedAttributionSeparatelyFromTheVaultScope() async throws {
-        let (store, record) = try await LocalSecretServedV13Samples.loaded(LocalSecretServedV13Samples.worker)
+        let (_, record) = try await LocalSecretServedV13Samples.loaded(LocalSecretServedV13Samples.worker)
         #expect(record.subject.agentID == "agent-A")
         #expect(record.subject.viaWorker)
         #expect(record.subject.workerTitle == "Update packages")
-        let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-        let statement = try #require(items.first?.statement)
+        let bytes = try #require(record.secretUseItems?.first?.statementB64URL.flatMap(Base64URL.decode))
+        let statement = try SecretUseStatement(bytes: bytes)
         #expect(statement.scope.kind == "worker")
         #expect(statement.agentID == nil)
-        #expect(SecretUseCard.asker(record, members: store.secretVaultMembers, lookup: { _ in nil }).title
-            == "Build coordinator ‹agent-A› asks")
-        #expect(SecretUseCard.workerLine(record, items: items) == "A worker asked: ‹Update packages›.")
     }
 
     @Test func entireReplacementFolderIsPinnedIndependentlyOfV1() throws {
@@ -92,7 +89,7 @@ struct ElicitationLocalSecretServedV13Tests {
 
     @Test(arguments: LocalSecretServedV13Samples.vault)
     func vaultStatementsAreCanonicalAndReadableWithoutChangingTheirBytes(_ name: String) async throws {
-        let (store, record) = try await LocalSecretServedV13Samples.loaded(name)
+        let (_, record) = try await LocalSecretServedV13Samples.loaded(name)
         #expect(record.isSecretUse)
         #expect(record.options.map(\.id) == ["allow", "decline"])
         let wire = try #require(record.secretUseItems?.first)
@@ -114,10 +111,7 @@ struct ElicitationLocalSecretServedV13Tests {
         let sample = try SecretLocalVectors.cases()[name == "sudo-vault" ? 0 : 2]
         let expected = try SecretLocalVectors.object(sample["statement"])
         #expect(bytes == (try SecretLocalVectors.bytes(expected)))
-        let items = SecretUseCard.items(record, members: store.secretVaultMembers)
-        #expect(items.count == 1)
-        let item = try #require(items.first?.readable)
-        #expect(item.vaultComputer == record.computer)
+        #expect(record.secretUseItems?.count == 1)
         #expect(LocalSecretServedSamples.digest(bytes) == expected["sha256"] as? String)
     }
     @Test(arguments: LocalSecretServedV13Samples.ordinary)

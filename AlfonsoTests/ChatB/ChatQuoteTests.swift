@@ -29,47 +29,37 @@ struct ChatQuoteTextTests {
 @MainActor
 @Suite(.serialized)
 struct ChatQuoteTests {
-actor Sender: AlfonChatSender {
-        private(set) var messages: [String] = []
-        private(set) var ids: [String] = []
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            messages.append(message)
-            ids.append(clientMessageID)
-            return .delivered
-        }
-    }
-
 @MainActor
     struct Screen {
         let session: String
         let controller: AlfonChatViewController
-        let sender: Sender
-        let outbox: MessageOutbox
+        let rig: SendingRig
         let window: UIWindow
         let directory: URL
         var bar: ScreenComposerContainer { ChatQuoteTestsHelpers.views(ScreenComposerContainer.self, in: controller.view)[0] }
         var field: ComposerTextField { ChatQuoteTestsHelpers.views(ComposerTextField.self, in: bar)[0] }
         var cards: [ComposerQuoteCard] { ChatQuoteTestsHelpers.views(ComposerQuoteCard.self, in: bar) }
         func finish() {
-            outbox.stop()
+            controller.invalidateSessionRoute()
+            Task { [rig] in await rig.driver.stop() }
             controller.viewWillDisappear(false)
             window.isHidden = true
             window.rootViewController = nil
-            ChatCompositionCache.shared.removeComposition(for: session)
             try? FileManager.default.removeItem(at: directory)
         }
     }
 
-func screen(session: String = UUID().uuidString, readOnly: Bool = false) throws -> Screen {
+ func screen(session: String = UUID().uuidString, readOnly: Bool = false, rig: SendingRig = SendingRig(),
+             compositions: ChatCompositionCache? = nil) throws -> Screen {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("quotes-\(UUID().uuidString)")
-        let sender = Sender()
-        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
+        rig.studio.chat = InstantSendTestsHelpers.Client(rows: 0).chat
+        rig.studio.comes()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
         let controller = AlfonChatViewController(
-            agentLabel: "Alfonso", session: session, sender: sender,
-            client: InstantSendTestsHelpers.Client(rows: 0), harness: ConversationHarness.chat, levelWiring: .fixture(),
+            agentLabel: "Alfonso", session: session, fonso: "mila", client: rig.studio,
+            harness: ConversationHarness.chat, levelWiring: .fixture(),
             store: SentMessageStore(directory: directory.appendingPathComponent("sent")),
-            outbox: outbox,
+            outbox: rig.driver, compositions: compositions ?? ChatCompositionCache(savedDrafts: rig.drafts),
             copies: ChatListCopies(directory: directory.appendingPathComponent("conversation")),
             isForeground: { true }, readOnly: readOnly)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -80,7 +70,7 @@ func screen(session: String = UUID().uuidString, readOnly: Bool = false) throws 
         controller.loadViewIfNeeded()
         controller.viewDidAppear(false)
         window.layoutIfNeeded()
-        return Screen(session: session, controller: controller, sender: sender, outbox: outbox, window: window, directory: directory)
+        return Screen(session: session, controller: controller, rig: rig, window: window, directory: directory)
     }
 
 func eventually(_ predicate: @MainActor () async -> Bool) async -> Bool {
@@ -289,7 +279,7 @@ func menu(for text: UITextView, length: Int, suggestions: [UIMenuElement]) throw
         #expect(screen.bar.hitTest(point, with: nil) === card.removeButton)
         card.removeButton.sendActions(for: .touchUpInside)
         #expect(screen.field.quoteParts == [.text("First comment"), .quote("Second passage"), .text("Second comment")])
-        #expect(ChatCompositionCache.shared.composition(for: screen.session).quoteDocument == screen.field.quoteParts)
+        #expect(screen.controller.compositions.composition(for: screen.session, on: "studio").quoteDocument == screen.field.quoteParts)
     }
 
 @Test func quoteDraftSurvivesReopeningTheConversation() throws {
@@ -298,7 +288,7 @@ func menu(for text: UITextView, length: Int, suggestions: [UIMenuElement]) throw
         first.field.insertText("Kept reply\n\nSecond paragraph")
         first.controller.appendQuote("Another passage")
         first.field.insertText("Another reply")
-        let next = try screen(session: first.session)
+        let next = try screen(session: first.session, rig: first.rig, compositions: first.controller.compositions)
         defer { first.finish(); next.finish() }
         #expect(next.field.quoteParts == [.quote("Kept passage"), .text("Kept reply\n\nSecond paragraph"), .quote("Another passage"), .text("Another reply")])
     }
@@ -313,14 +303,15 @@ func menu(for text: UITextView, length: Int, suggestions: [UIMenuElement]) throw
             screen.controller.appendQuote("Second")
             let submitted = try #require(screen.controller.submitForTesting())
             #expect(screen.field.quoteParts.isEmpty)
-            #expect(ChatCompositionCache.shared.composition(for: screen.session).quoteDocument == nil)
+            #expect(screen.controller.compositions.composition(for: screen.session, on: "studio").quoteDocument == nil)
             await submitted.value
-            #expect(await eventually { await screen.sender.messages.count == 1 })
+            try #require(await eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
             let expected = "> First\n>\n> last" + (draft.isEmpty ? "" : "\n\n  My reply  ") + "\n\n> Second"
-            #expect(await screen.sender.messages == [expected])
-            let records = await screen.controller.sentStoreForTesting.messages(forSession: screen.session)
+            let requests = screen.rig.studio.asked(InstantSendTests.enqueue)
+            #expect(requests.compactMap { $0["text"] as? String } == [expected])
+            let records = screen.rig.driver.messages()
             #expect(records.map(\.text) == [expected])
-            #expect(await screen.sender.ids == records.map(\.id))
+            #expect(requests.compactMap { $0["clientMessageId"] as? String } == records.map(\.id))
         }
     }
 }

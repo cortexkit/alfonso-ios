@@ -1,10 +1,12 @@
 import SignedKit
 import UIKit
 
-/// A fleet's permission holders, or one holder's inventory on the same navigation stack.
-/// The holders' page has a second part, the history of answers, once a paired
-/// computer keeps one.
+/// Everybody who has a permission, or what one of them has. The shared rules say all of it (`PermissionDriver`); here it's only drawn.
+///
+/// The first page has a second part, the history of answers, once a paired computer keeps one.
 final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
+    typealias Rules = PermissionRules
+
     override var reusesTextMeasurements: Bool { true }
     enum Part: CaseIterable {
         case allowedNow, history
@@ -17,20 +19,23 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         }
     }
 
-    private let model: PermissionsFleetViewModel
+    private let driver: PermissionDriver
+    private let fleet: PermissionsFleetContext
     private let route: PermissionsRoute
     private let navigator: ScreenNavigator?
-    private let history: AnswerHistoryModel?
+    private let history: HistoryDriver?
     private(set) var part = Part.allowedNow
-    /// Where the rows of the history that is drawn start.
-    private var rowTops: [(id: LocatedAnswer.Key, top: CGFloat)] = []
+    private var timeline = AnswerHistoryTimeline()
     private var rowWidth: CGFloat = 0
     private var rowCategory = UIContentSizeCategory.unspecified
+    private var readingMore = false
+    private var answerWasOpened = false
+    private var historyBackgrounded = false
     private lazy var parts = PaperTabs(Part.allCases.map(\.title)) { [weak self] in self?.choose(Part.allCases[$0]) }
-    private lazy var filters = AnswerHistoryFilters(onAnswerer: { [weak self] answerer in
-        self?.askHistory { await $0.choose(answerer) }
+    private lazy var filters = HistoryFilterBar(onAnswerer: { [weak self] answerer in
+        self?.filterHistory { $0.choose(answerer) }
     }, onFonso: { [weak self] fonso in
-        self?.askHistory { await $0.choose(fonsoID: fonso) }
+        self?.filterHistory { $0.choose(fonso: fonso) }
     })
     private lazy var more = AnswerHistoryMoreButton { [weak self] in self?.confirmDeletion(on: $0) }
     private let search = PaperSearchRow(prompt: String(localized: .Permissions.permSearch))
@@ -38,22 +43,23 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     private var query = ""
     private var snapshot = Snapshot()
     private var sceneState: UIScene.ActivationState
-    private var reloadTask: Task<Void, Never>?
+    private var following: Task<Void, Never>?
     private var appeared = false
-    private var pendingRevoke: LocatedPermissionGrant?
     private let pull = UIRefreshControl()
+    private var pulledAt: Date?
     /// Where each row of a holder's page starts, for a line that leads to one.
-    private var grantTops: [LocatedPermissionGrant.Key: CGFloat] = [:]
-    private var rowToShow: LocatedPermissionGrant.Key?
+    private var permissionTops: [String: CGFloat] = [:]
+    private var rowToShow: String?
+    private lazy var asking = PermissionAsking(on: self, driver: driver)
+    #if DEBUG
+    /// For a picture of the question.
+    var pressesTheFirstRow = false
+    #endif
 
-    init(model: PermissionsFleetViewModel, route: PermissionsRoute = .holders, pendingRevoke: LocatedPermissionGrant? = nil,
-          sceneState: UIScene.ActivationState = .foregroundActive, navigator: ScreenNavigator? = nil,
-          clock: MenuPageClock = MenuPageClock(), history: AnswerHistoryModel? = nil) {
-        self.model = model
-        self.route = route
-        self.navigator = navigator
-        self.history = history
-        self.pendingRevoke = pendingRevoke
+    init(driver: PermissionDriver, fleet: PermissionsFleetContext, route: PermissionsRoute = .holders,
+         sceneState: UIScene.ActivationState = .foregroundActive, navigator: ScreenNavigator? = nil,
+         clock: MenuPageClock = MenuPageClock(), history: HistoryDriver? = nil) {
+        (self.driver, self.fleet, self.route, self.navigator, self.history) = (driver, fleet, route, navigator, history)
         self.sceneState = sceneState
         if case let .row(_, key) = route { rowToShow = key }
         super.init(clock: clock, cadence: .periodic(30))
@@ -67,7 +73,6 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        updateBar()
         pull.tintColor = PaperPalette.ink
         pull.addAction(UIAction { [weak self] _ in self?.pulled() }, for: .valueChanged)
         scroll.refreshControl = pull
@@ -89,35 +94,54 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         appeared = true
-        if sceneState == .foregroundActive, route == .holders || !model.hasLoaded { reload() }
-        // An answer that was opened comes back to the list as it was left, so
-        // appearing again reads no history.
-        if let history { Task { await history.findOffers() } }
+        follow()
+        // Returning from an answer keeps the same list and the same place in it.
+        if answerWasOpened {
+            answerWasOpened = false
+            history?.tell(.closeAnswer)
+        }
+        resumeHistory()
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         showRow(animated: false)
-        if let pendingRevoke {
-            self.pendingRevoke = nil
-            confirmRevoke(pendingRevoke, animated: false)
-        }
+        readOnNearEnd()
     }
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         appeared = false
-        reloadTask?.cancel()
-        reloadTask = nil
+        follow()
+        // What only a reader of the page had to know goes with it.
+        if route == .holders, isMovingFromParent || navigationController == nil {
+            driver.tell(.closeOverTheRules)
+            if part == .history { history?.close() }
+        }
     }
 
     func setSceneState(_ state: UIScene.ActivationState) {
-        let wasActive = sceneState == .foregroundActive
+        if state == .background, part == .history { historyBackgrounded = true }
         sceneState = state
-        guard wasActive != (state == .foregroundActive) else { return }
-        reloadTask?.cancel()
-        reloadTask = nil
-        if appeared && state == .foregroundActive { reload() }
+        follow()
+        resumeHistory()
+    }
+
+    private func resumeHistory() {
+        guard historyBackgrounded, part == .history, appeared, sceneState == .foregroundActive else { return }
+        historyBackgrounded = false
+        history?.cameBack()
+    }
+
+    /// The computers are read while the page is on the screen of an app that is in front.
+    private func follow() {
+        guard appeared, sceneState == .foregroundActive else {
+            following?.cancel()
+            following = nil
+            return
+        }
+        guard following == nil else { return }
+        following = Task { [driver] in await driver.follow() }
     }
 
     // MARK: History
@@ -126,38 +150,65 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         guard part != self.part, let history else { return }
         view.endEditing(true)
         self.part = part
+        historyBackgrounded = false
         pull.endRefreshing()
+        timeline = .init()
         scroll.setContentOffset(.zero, animated: false)
+        if part == .history { history.open() } else { history.close() }
         refresh()
         UIAccessibility.post(notification: .layoutChanged, argument: nil)
-        if part == .history, !history.hasOpened { askHistory { await $0.refresh() } }
     }
 
     private func pulled() {
-        guard part == .history else { return reload() }
-        askHistory { [weak self] history in
-            await history.refresh()
-            self?.pull.endRefreshing()
+        guard part == .history else {
+            driver.read()
+            pulledAt = .now
+            // It ends with the first answer (`refresh`), or here when nobody answers.
+            Task { [weak self] in
+                try? await Task.sleep(for: .seconds(10))
+                self?.endPull()
+            }
+            return
         }
+        history?.refresh()
+        refresh()
     }
 
-    private func askHistory(_ question: @escaping (AnswerHistoryModel) async -> Void) {
+    private func endPull() {
+        guard pulledAt != nil else { return }
+        pulledAt = nil
+        pull.endRefreshing()
+    }
+
+    private func filterHistory(_ choice: (HistoryDriver) -> Void) {
         guard let history else { return }
-        Task { await question(history) }
+        timeline = .init()
+        scroll.setContentOffset(.zero, animated: false)
+        choice(history)
     }
 
     override func refresh() {
         // A computer that answers late can add rows above the one being read,
         // and the lines about absent computers come and go. That row stays put.
         let offset = scroll.contentOffset.y
-        let anchor = part == .history && offset >= 0 ? rowTops.last { $0.top <= offset } ?? rowTops.first : nil
-        let width = rowWidth, category = rowCategory
+        let anchor = part == .history && offset >= 0 ? timeline.firstVisible(at: offset) : nil
+        let width = rowWidth, category = rowCategory, checked = snapshot.checked
         super.refresh()
-        if let anchor, width == rowWidth, category == rowCategory, let top = rowTops.first(where: { $0.id == anchor.id })?.top, top != anchor.top {
-            scroll.contentOffset.y = max(0, offset + top - anchor.top)
+        asking.follow()
+        if let anchor, width == rowWidth, category == rowCategory, let delta = timeline.displacement(of: anchor), delta != 0 {
+            let bottom = max(0, scroll.contentSize.height + scroll.adjustedContentInset.bottom - scroll.bounds.height)
+            scroll.contentOffset.y = max(0, min(bottom, offset + delta))
         }
+        if part == .history, snapshot.history?.page.isRefreshing != true { pull.endRefreshing() }
+        if pulledAt != nil, snapshot.checked != checked { endPull() }
         readOnNearEnd()
         if rowToShow != nil, view.window != nil { showRow(animated: false) }
+        #if DEBUG
+        if pressesTheFirstRow, view.window != nil, let row = snapshot.holder?.rows.first, let button = row.buttons.first {
+            pressesTheFirstRow = false
+            press(button.command, on: row)
+        }
+        #endif
     }
 
     func scrollViewDidScroll(_ scrollView: UIScrollView) { readOnNearEnd() }
@@ -165,62 +216,50 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     /// Reads on while less than a screen of rows is left below, so that the
     /// next ones usually stand there before the person arrives.
     private func readOnNearEnd() {
-        guard part == .history, let history, view.window != nil, scroll.bounds.height > 0,
+        guard part == .history, !readingMore, appeared, view.window != nil, scroll.bounds.height > 0,
+              snapshot.history?.page.more == .can,
               scroll.contentSize.height - scroll.bounds.maxY < scroll.bounds.height else { return }
-        history.readOn()
-    }
-
-    private func open(_ answer: LocatedAnswer) {
-        guard let history, answer.entry.opensPage else { return }
-        navigator?.open(.answeredRequest(.init(answer: answer, names: history.names)))
-    }
-
-    private func confirmDeletion(on computer: PermissionsComputer) {
-        guard presentedViewController == nil, let history else { return }
-        DeleteHistorySheet(history: history, computer: computer).present(from: self)
-    }
-
-    private func reload() {
-        guard reloadTask == nil else { return }
-        let model = model
-        reloadTask = Task { [weak self] in
-            await model.reload()
-            guard !Task.isCancelled else { return }
-            if self?.part == .allowedNow { self?.pull.endRefreshing() }
-            self?.reloadTask = nil
+        readingMore = true
+        Task { [weak self] in
+            guard let self else { return }
+            defer { readingMore = false }
+            if part == .history, appeared, let history, history.page()?.more == .can { history.more() }
         }
     }
 
-    private struct Entry: Equatable {
-        let id: PermissionSection.Holder
-        let title: String
-        let creature: UIImage?
-        var count: Int
-        var projectDetail: String? = nil
-        var rows: [PermissionRowPresentation] = []
+    private func open(_ key: String) {
+        guard let history, let navigator else { return }
+        history.tell(.openAnswer(row: key))
+        guard history.answer()?.key == key else { return }
+        answerWasOpened = true
+        navigator.open(.answeredRequest(.init(key: key)))
     }
 
+    private func confirmDeletion(on computer: String) {
+        guard presentedViewController == nil, let history else { return }
+        history.tell(.pressDelete(computer: computer))
+        guard let question = history.question() else { return }
+        DeleteHistorySheet(driver: history, question: question).present(from: self)
+    }
+
+    // MARK: What is drawn
+
     private struct Snapshot: Equatable {
-        var checked: String?
-        var coverage: String?
+        var isWaiting = false
+        var page: Rules.Page?
+        /// The groups that always stand there, in case the page doesn't have them.
+        var empty: [Rules.Holder] = []
+        var found: Rules.Search?
+        var holder: Rules.HolderPage?
+        var creatures: [String: UIImage] = [:]
         var query = ""
-        var loading = false
-        var waiting = false
-        var showNoticesFirst = false
-        var entries: [Entry] = []
-        var groups: [String?] = []
-        var rows: [PermissionRowPresentation] = []
-        var workers = 0
-        var hasWorkerRows = false
-        var lastRead: [TroubleNote] = []
-        /// What the page of a holder without permissions says, with what couldn't be read.
-        var nothing: [TroubleNote] = []
-        var confirmable: [PermissionsFleetViewModel.Waiting] = []
-        var notices: [TroubleNote] = []
-        var wentBack: [PermissionsFleetViewModel.WentBack] = []
+        /// The times in the sentences move on.
+        var minute = 0
         var hasParts = false
         var history: AnswerHistoryList?
         var deletable: [AnswerHistoryMoreButton.Computer] = []
+
+        var checked: SharedSentence? { (page?.checked ?? holder?.checked)?.words }
     }
 
     override func renderToken() -> MenuRenderToken {
@@ -228,302 +267,218 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         if let history {
             next.hasParts = history.isOffered || part == .history
             if part == .history {
-                next.history = AnswerHistoryList(history, now: now) { [model] in model.fleet.agents[$0]?.creature }
-                next.deletable = AnswerHistoryMoreButton.computers(of: history)
+                if let page = history.page() {
+                    let says = PermissionSays(now: now)
+                    next.history = AnswerHistoryList(page, says: says) { [fleet] in fleet.agents[$0]?.creature }
+                    next.deletable = page.delete.map { .init(id: $0.computer, title: says($0.label).text) }
+                }
                 snapshot = next
                 return MenuRenderToken(next)
             }
         }
-        let sections = model.sections
-        next.loading = model.shouldShowSpinner
-        next.waiting = model.isWaitingForInventory
-        next.notices = model.revokeNotices
+        next.isWaiting = !driver.hasBegun
+        next.minute = Int(now.timeIntervalSince1970 / 60)
+        var shown: [Rules.Holder] = []
         switch route {
         case .holders:
-            if let date = model.checkedAt { next.checked = PermissionsPresentation.checked(date, now: now) }
-            let coverage = model.coverageLines
-            if !coverage.isEmpty { next.coverage = coverage.joined(separator: " ") }
-            next.wentBack = model.wentBack(now: now)
             next.query = query
-            let filter = PermissionSearch(query)
-            next.entries = sections.compactMap { section in
-                var entry = Entry(id: section.holder, title: section.title,
-                                  creature: creature(for: section.holder),
-                                  count: section.directGrants.count { !$0.grant.keptRemoval.isKept && $0.grant.hold == nil })
-                if case let .project(root, _) = entry.id {
-                    entry.projectDetail = root
-                    if model.showsComputerNames, let computer = section.grants.first?.computerName {
-                        entry.projectDetail = String(localized: .Permissions.permProjectOn(project: root, computer: computer))
-                    }
-                }
-                if !filter.isEmpty {
-                    entry.rows = section.grants.map { model.rowPresentation($0, now: now, namesHolder: true) }
-                        .filter { $0.matches(filter) }
-                    let heading = [entry.title, entry.projectDetail].compactMap { $0 }.joined(separator: " ")
-                    if !filter.matches(heading), entry.rows.isEmpty { return nil }
-                }
-                return entry
+            next.page = driver.page()
+            if PermissionSearch(query).isEmpty {
+                let there = Set(next.page?.holders.map(\.key) ?? [])
+                next.empty = Rules.HolderKey.standing.filter { !there.contains($0) }.compactMap { driver.holder($0)?.holder }
+                shown = next.page?.holders ?? []
+            } else {
+                next.found = driver.search(query)
+                shown = next.found?.groups.map(\.holder) ?? []
             }
-            if filter.isEmpty, !next.waiting {
-                let present = Set(next.entries.map(\.id))
-                for id in PermissionSection.Holder.otherHolders where id != .other && !present.contains(id) {
-                    next.entries.append(Entry(id: id, title: id.listTitle, creature: nil, count: 0))
-                }
-                next.lastRead = model.lastReadNotes
-                next.notices += model.computerNotices + model.emptyLines.map { TroubleNote($0) } + model.unreadableModules
-                next.showNoticesFirst = sections.isEmpty
-            }
-        case let .holder(id), let .workers(id), let .row(id, _):
-            let section = sections.first { $0.holder == id }
-            updateBar(section: section)
-            if let section {
-                let isWorkerList = route == .workers(id)
-                let workers = section.sourceGroups.first?.grants ?? []
-                let grants = isWorkerList ? workers : section.directGrants
-                next.hasWorkerRows = !isWorkerList && !workers.isEmpty
-                next.workers = workers.count { !$0.grant.keptRemoval.isKept && $0.grant.hold == nil }
-                if id == .enrolled || id == .modules {
-                    for group in section.programGroups(for: grants) {
-                        for (index, row) in group.grants.enumerated() {
-                            next.groups.append(index == 0 ? group.title : nil)
-                            next.rows.append(present(row))
-                        }
-                    }
-                } else {
-                    next.rows = grants.map(present)
-                }
-                next.lastRead = model.lastReadNotes(for: grants)
-                next.confirmable = model.waiting(among: grants)
-            }
-            if next.rows.isEmpty, !next.hasWorkerRows, next.lastRead.isEmpty, !next.loading, !next.waiting {
-                next.nothing = [TroubleNote(String(localized: .Permissions.permNoneHeld))] + model.computerNotices + model.unreadableModules
-            }
+        case let .holder(key), let .row(key, _):
+            next.holder = driver.holder(key)
+            shown = (next.holder?.holder).map { [$0] } ?? []
         }
+        for id in shown.compactMap(\.fonso) { next.creatures[id] = fleet.agents[id]?.creature }
         snapshot = next
         return MenuRenderToken(next)
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let layout = PermissionsLayout(width: width, category: category)
-        let places = navigator?.places(besides: .permissions) ?? [:]
+        let layout = PermissionsLayout(width: width, category: category, says: PermissionSays(now: now))
+        updateBar(layout.says)
         var result: [MenuBox] = []
-        if let history { more.show(snapshot.deletable, among: history.computers, on: view) }
+        if history != nil { more.show(snapshot.deletable, on: view) }
         if snapshot.hasParts {
             let height = parts.configure(selected: part == .history ? 1 : 0,
                                          font: PaperText.font(.subheadline, category: category, weight: .semibold), width: width)
             result.append(MenuBox(size: CGSize(width: width, height: height)) { [parts] in parts }.retainingView(for: "permissions-parts"))
             if snapshot.history == nil { result.append(.empty(16)) }
         }
-        if let history = snapshot.history {
-            let height = filters.configure(history.filters, width: width, category: category)
+        if let list = snapshot.history, let history {
+            let historyLayout = AnswerHistoryLayout(width: width, category: category, says: layout.says)
+            let height = filters.configure(list.page, says: layout.says, width: width, category: category)
             result.append(.empty(10))
             result.append(MenuBox(size: CGSize(width: width, height: height)) { [filters] in filters }.retainingView(for: "history-filters"))
-            result += history.boxes(width: width, category: category) { [weak self] in self?.open($0) }
-            rowTops = history.tops(in: result, from: topPadding)
+            result += list.boxes(historyLayout, driver: history) { [weak self] in self?.open($0) }
+            timeline = .init(keys: list.page.rows.map(\.key), boxes: result, top: topPadding)
             (rowWidth, rowCategory) = (width, category)
             return result
         }
-        rowTops = []
-        switch route {
-        case .holders:
-            if let checked = snapshot.checked {
-                checkedLabel.text = checked
-                checkedLabel.font = PaperText.font(.footnote, category: category)
-                checkedLabel.textColor = PaperPalette.inkSoft
-                checkedLabel.accessibilityHint = snapshot.coverage
-                checkedLabel.numberOfLines = 0
-                checkedLabel.lineBreakMode = .byWordWrapping
-                let height = MenuBox.text(checked, checkedLabel.font, PaperPalette.inkSoft, width: width).size.height + 12
-                result.append(MenuBox(size: CGSize(width: width, height: height)) { [checkedLabel] in
-                    // The label's own bounds exclude the space before search.
-                    let container = UIView()
-                    checkedLabel.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-                    container.bounds.size = CGSize(width: width, height: height)
-                    checkedLabel.frame = CGRect(x: 0, y: 0, width: width, height: height - 12)
-                    container.addSubview(checkedLabel)
-                    return container
-                }.retainingView(for: "permissions-checked"))
-            }
-            for note in snapshot.wentBack {
-                result.append(layout.wentBack(note) { [model] in Task { await model.dismissWentBack(on: note.id) } }.inset(bottom: 12))
-            }
-            search.configure(query: query, category: category)
-            result.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
-                .retainingView(for: "permissions-search"))
-            if snapshot.loading { result.append(reading(width: width, category: category).inset(top: 28)) }
-            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead, places: places).inset(top: 16)) }
-            if snapshot.showNoticesFirst, !snapshot.notices.isEmpty {
-                result.append(layout.notices(snapshot.notices, places: places).inset(top: 16))
-            }
-            if PermissionSearch(query).isEmpty {
-                result += roster(layout: layout)
-            } else {
-                result += searchResults(layout: layout)
-            }
-        case let .holder(id), let .workers(id), let .row(id, _):
-            if snapshot.loading { result.append(reading(width: width, category: category).inset(top: 12)) }
-            if !snapshot.lastRead.isEmpty { result.append(layout.notices(snapshot.lastRead, places: places).inset(bottom: snapshot.rows.isEmpty ? 0 : 10)) }
-            for waiting in snapshot.confirmable {
-                result.append(layout.waiting(PermissionSigningWords.needConfirmation(waiting.rows.count, on: waiting.computerName),
-                                             button: PermissionSigningWords.confirm(waiting.covered, of: waiting.rows.count)) { [weak self] in
-                    self?.sign(.confirm, waiting.taken, among: waiting.rows)
-                }.inset(bottom: 10))
-            }
-            if !snapshot.nothing.isEmpty { result.append(layout.notices(snapshot.nothing, places: places)) }
-            grantTops = [:]
-            var top = topPadding + result.map(\.size.height).reduce(0, +)
-            func add(_ box: MenuBox) {
-                result.append(box)
-                top += box.size.height
-            }
-            for (index, row) in snapshot.rows.enumerated() {
-                if snapshot.groups.indices.contains(index), let heading = snapshot.groups[index] {
-                    add(layout.heading(heading).inset(top: index == 0 ? 0 : 14, bottom: 8))
-                }
-                let action: (() -> Void)? = row.canRevoke ? { [weak self] in self?.confirmRevoke(row.located) } : nil
-                let sign: (() -> Void)? = row.signing.map { action in { [weak self] in self?.sign(action, [row.located]) } }
-                let showStop: (() -> Void)? = row.stoppedBy.map { stopping in { [weak self] in self?.show(stopping) } }
-                grantTops[row.located.id] = top
-                add(layout.grant(row, revoke: action, sign: sign, showStop: showStop).inset(top: index == 0 ? 0 : 10))
-            }
-            if snapshot.hasWorkerRows {
-                let title = "\(PermissionSourceGroupKind.workersAccess.title) · \(snapshot.workers)"
-                result.append(layout.link(title) { [weak self] in self?.open(.workers(id)) }.card(.paper).inset(top: 20))
-            }
-        }
-        if !snapshot.showNoticesFirst, !snapshot.notices.isEmpty {
-            result.append(layout.notices(snapshot.notices, places: places).inset(top: 16))
-        }
+        timeline = .init()
+        if part == .history { return result }
+        if route == .holders { result += holders(layout) } else { result += permissions(layout, below: result) }
         return result
     }
 
-    /// Shown in the list's place until the first list arrives, as the other
-    /// menu pages show their first read. It only shows while nothing is known
-    /// yet, so it never pushes rows down.
-    private func reading(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
-        .column([.spinner(PaperPalette.inkSoft, category: category),
-                 .text(String(localized: .Permissions.permReading), PaperText.font(.footnote, category: category), PaperPalette.inkSoft,
-                       width: width, alignment: .center)],
-                gap: 12, centered: true, width: width)
-    }
-
-    private func roster(layout: PermissionsLayout) -> [MenuBox] {
-        var alfonsos: [Entry] = []
-        var projects: [Entry] = []
-        var other: [PermissionSection.Holder: Entry] = [:]
-        for entry in snapshot.entries {
-            switch entry.id {
-            case .agent, .agentAndWorkers, .anyAlfonso: alfonsos.append(entry)
-            case .project: projects.append(entry)
-            default: other[entry.id] = entry
-            }
-        }
-        func links(_ entries: [Entry], agents: Bool) -> [MenuBox] {
-            entries.enumerated().map { index, entry in
-                let count = "\(entry.count)"
-                let detail = agents ? String(localized: .Elicitations.permCount(count: entry.count)) : entry.projectDetail
-                return layout.link(entry.title, detail: detail,
-                                    count: agents ? nil : count, creature: entry.creature, divider: index < entries.count - 1) {
-                    [weak self] in self?.open(.holder(entry.id))
-                }
-            }
-        }
-        func group(_ title: String, _ entries: [Entry], agents: Bool) -> [MenuBox] {
-            guard !entries.isEmpty else { return [] }
-            return [layout.heading(title).inset(top: 20),
-                    .scrollGroup(links(entries, agents: agents), width: layout.width, top: 10, style: .paper)]
-        }
-        let projectLinks = projects.isEmpty ? [] : [MenuBox.scrollGroup(links(projects, agents: false),
-                                                                       width: layout.width, top: 20, style: .paper)]
-        return group(String(localized: .Permissions.permHeadingFonsos), alfonsos, agents: true)
-            + projectLinks
-            + group(String(localized: .Permissions.permHeadingOther), PermissionSection.Holder.otherHolders.compactMap { other[$0] }, agents: false)
-    }
-
-    private func searchResults(layout: PermissionsLayout) -> [MenuBox] {
-        let query = PermissionSearch(query)
-        if snapshot.entries.isEmpty, !snapshot.waiting {
-            return [PaperSearchRow.emptyResult(String(localized: .Permissions.permNoMatch(query: snapshot.query)), width: layout.width,
-                                               category: layout.category).inset(top: 18)]
-        }
+    private func holders(_ layout: PermissionsLayout) -> [MenuBox] {
         var result: [MenuBox] = []
-        for entry in snapshot.entries {
-            result.append(layout.resultHeading(entry.title, detail: entry.projectDetail, creature: entry.creature, search: query) { [weak self] in
-                self?.open(.holder(entry.id))
-            }.inset(top: 20))
-            let rows = entry.rows.enumerated().map { index, row in
-                layout.grant(row, search: query, divider: index < entry.rows.count - 1, open: { [weak self] in
-                    self?.open(row.located.grant.isThroughWorker ? .workers(entry.id) : .holder(entry.id))
-                })
-            }
-            if !rows.isEmpty { result.append(.scrollGroup(rows, width: layout.width, top: 8, style: .paper)) }
+        let width = layout.width, category = layout.category, page = snapshot.page
+        if let checked = page?.checked?.words { result.append(self.checked(checked, layout)) }
+        for card in page?.restored ?? [] {
+            result.append(layout.restored(card) { [driver] in
+                driver.tell(.dismissWentBack(computer: card.computer, noticedAtMs: card.noticedAtMs))
+            }.inset(bottom: 12))
         }
+        search.configure(query: query, category: category)
+        result.append(MenuBox(size: CGSize(width: width, height: PaperSearchRow.height(category)), make: { [search] in search })
+            .retainingView(for: "permissions-search"))
+        guard !snapshot.isWaiting, let page else { return result + [reading(layout).inset(top: 28)] }
+        if !page.said.isEmpty { result.append(layout.said(page.said).inset(top: 16)) }
+        if let found = snapshot.found { return result + results(found, layout) }
+        // Without anybody in the list, what isn't known is the first thing to say.
+        let notes = page.notes.isEmpty ? [] : [layout.notes(page.notes).inset(top: 16)]
+        let empty = page.empty.map { [layout.notes([], below: $0).inset(top: 16)] } ?? []
+        return result + (page.holders.isEmpty ? notes + empty + roster(page, layout) : roster(page, layout) + notes)
+    }
+
+    private func checked(_ words: SharedSentence, _ layout: PermissionsLayout) -> MenuBox {
+        let line = layout.says(words), width = layout.width
+        checkedLabel.attributedText = PermissionText.spoken([line])
+        checkedLabel.font = PaperText.font(.footnote, category: layout.category)
+        checkedLabel.textColor = PaperPalette.inkSoft
+        checkedLabel.numberOfLines = 0
+        checkedLabel.lineBreakMode = .byWordWrapping
+        let height = MenuBox.text(line.text, checkedLabel.font, PaperPalette.inkSoft, width: width).size.height + 12
+        return MenuBox(size: CGSize(width: width, height: height)) { [checkedLabel] in
+            // The label's own bounds exclude the space before search.
+            let container = UIView()
+            checkedLabel.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+            container.bounds.size = CGSize(width: width, height: height)
+            checkedLabel.frame = CGRect(x: 0, y: 0, width: width, height: height - 12)
+            container.addSubview(checkedLabel)
+            return container
+        }.retainingView(for: "permissions-checked")
+    }
+
+    /// Stands there until the list from the last start or the first answer is there, so it never pushes rows down.
+    private func reading(_ layout: PermissionsLayout) -> MenuBox {
+        .column([.spinner(PaperPalette.inkSoft, category: layout.category),
+                 .text(String(localized: .Permissions.permReading), PaperText.font(.footnote, category: layout.category), PaperPalette.inkSoft,
+                       width: layout.width, alignment: .center)],
+                gap: 12, centered: true, width: layout.width)
+    }
+
+    private func roster(_ page: Rules.Page, _ layout: PermissionsLayout) -> [MenuBox] {
+        let holders = page.holders + snapshot.empty
+        func isFonso(_ holder: Rules.Holder) -> Bool { holder.fonso != nil || holder.key == .anyFonso }
+        func isProject(_ holder: Rules.Holder) -> Bool { if case .project = holder.key { true } else { false } }
+        func group(_ title: SharedSentence?, _ holders: [Rules.Holder], detailed: Bool) -> [MenuBox] {
+            guard !holders.isEmpty else { return [] }
+            let links = holders.enumerated().map { index, holder in
+                layout.link(holder, detailed: detailed, counted: page.checked != nil, creature: holder.fonso.flatMap { snapshot.creatures[$0] }, divider: index < holders.count - 1) {
+                    [weak self] in self?.open(.holder(holder.key))
+                }
+            }
+            let card = MenuBox.scrollGroup(links, width: layout.width, top: title == nil ? 20 : 10, style: .paper)
+            return (title.map { [layout.heading(layout.says($0).text).inset(top: 20)] } ?? []) + [card]
+        }
+        let others = holders.filter { !isFonso($0) && !isProject($0) }
+        // Those that always stand there keep their places, whether they have something or not.
+        let standing = Rules.HolderKey.standing.compactMap { key in others.first { $0.key == key } }
+        return group(page.fonsos, holders.filter(isFonso), detailed: true) + group(nil, holders.filter(isProject), detailed: false)
+            + group(page.other, standing + others.filter { !Rules.HolderKey.standing.contains($0.key) }, detailed: false)
+    }
+
+    private func results(_ found: Rules.Search, _ layout: PermissionsLayout) -> [MenuBox] {
+        if let empty = found.empty {
+            return [PaperSearchRow.emptyResult(layout.says(empty).text, width: layout.width, category: layout.category).inset(top: 18)]
+        }
+        let query = PermissionSearch(query)
+        return found.groups.flatMap { group -> [MenuBox] in
+            let heading = layout.resultHeading(group.holder, creature: group.holder.fonso.flatMap { snapshot.creatures[$0] }, search: query) { [weak self] in
+                self?.open(.holder(group.holder.key))
+            }.inset(top: 20)
+            let rows = group.rows.enumerated().map { index, row in
+                layout.result(row, search: query, divider: index < group.rows.count - 1) { [weak self] in self?.open(.row(group.holder.key, row.key)) }
+            }
+            return [heading] + (rows.isEmpty ? [] : [.scrollGroup(rows, width: layout.width, top: 8, style: .paper)])
+        }
+    }
+
+    private func permissions(_ layout: PermissionsLayout, below head: [MenuBox]) -> [MenuBox] {
+        guard !snapshot.isWaiting, let page = snapshot.holder else { return [reading(layout).inset(top: 12)] }
+        var result: [MenuBox] = []
+        if !page.said.isEmpty { result.append(layout.said(page.said).inset(bottom: 10)) }
+        for all in page.confirmAll {
+            result.append(layout.confirmAll(all) { [weak self] in
+                self?.asking.ask(.pressConfirmAll(holder: page.holder.key, computer: all.computer))
+            }.inset(bottom: 10))
+        }
+        if let empty = page.empty { result.append(layout.notes(page.notes, below: empty)) }
+        permissionTops = [:]
+        var top = topPadding + (head + result).map(\.size.height).reduce(0, +)
+        // A row that ends with another one stands on that one's card. Should the other one not be there, it has a card of its own.
+        let keys = Set(page.rows.map(\.key)), linked = Dictionary(grouping: page.rows) { row in row.parent.flatMap { keys.contains($0) ? $0 : nil } }
+        for (index, row) in (linked[nil] ?? []).enumerated() {
+            let card = layout.permission(row, linked: linked[row.key] ?? [], press: { [weak self] in self?.press($0, on: $1) },
+                                         show: { [weak self] in self?.show($0) })
+            let box = card.box.inset(top: index == 0 ? 0 : 10)
+            for (key, offset) in card.tops { permissionTops[key] = top + offset }
+            result.append(box)
+            top += box.size.height
+        }
+        if page.empty == nil, !page.notes.isEmpty { result.append(layout.notes(page.notes).inset(top: 16)) }
         return result
     }
 
-    private func creature(for holder: PermissionSection.Holder) -> UIImage? {
-        guard let id = holder.fonsoID else { return nil }
-        return model.fleet.agents[id]?.creature
-    }
-
-    private func updateBar(section: FleetPermissionSection? = nil) {
+    private func updateBar(_ says: PermissionSays) {
+        if let history = snapshot.history { return setBar(says(history.page.title).text) }
         switch route {
-        case .holders: setBar(String(localized: .Permissions.permTitle))
-        case .holder(let id), .row(let id, _): setBar(section?.title ?? id.listTitle, image: creature(for: id))
-        case .workers(let id): setBar(PermissionSourceGroupKind.workersAccess.title, image: creature(for: id))
+        case .holders: setBar(snapshot.page.map { says($0.title).text } ?? String(localized: .Permissions.permTitle))
+        case .holder, .row:
+            guard let holder = snapshot.holder?.holder else { return setBar(String(localized: .Permissions.permTitle)) }
+            setBar(says(holder.title).text, image: holder.fonso.flatMap { snapshot.creatures[$0] })
         }
     }
+
+    // MARK: What the person does
 
     private func open(_ route: PermissionsRoute) {
         view.endEditing(true)
         navigator?.open(.permissions(route))
     }
 
-    /// Leads to a row, on this page or on that of its holder.
-    private func show(_ row: LocatedPermissionGrant) {
-        guard grantTops[row.id] == nil else {
-            rowToShow = row.id
+    /// Leads to the refusal that stops a row, on this page or on that of its holder.
+    private func show(_ key: String) {
+        guard permissionTops[key] == nil else {
+            rowToShow = key
             return showRow(animated: true)
         }
-        let holder = PermissionsViewModel.holder(of: row.grant, computerID: row.computerID)
-        navigator?.open(.permissions(.row(holder, row.id)))
+        guard let holder = driver.page()?.holders.map(\.key).first(where: { holder in driver.holder(holder)?.rows.contains { $0.key == key } == true }) else { return }
+        navigator?.open(.permissions(.row(holder, key)))
     }
 
     private func showRow(animated: Bool) {
-        guard let key = rowToShow, let top = grantTops[key], scroll.bounds.height > 0 else { return }
+        guard let key = rowToShow, let top = permissionTops[key], scroll.bounds.height > 0 else { return }
         rowToShow = nil
         let lowest = max(0, scroll.contentSize.height + scroll.contentInset.bottom - scroll.bounds.height)
         scroll.setContentOffset(CGPoint(x: 0, y: min(max(0, top - topPadding), lowest)), animated: animated)
         UIAccessibility.post(notification: .layoutChanged, argument: nil)
     }
 
-    private func sign(_ action: PreparedRecords.Action, _ rows: [LocatedPermissionGrant], among waiting: [LocatedPermissionGrant] = []) {
-        guard presentedViewController == nil, let signing = model.signing(action, rows, among: waiting) else { return }
-        PermissionSigningSheet(signing, names: { [model] in model.computerDisplayNames }).present(from: self)
+    private func press(_ command: Rules.Command, on row: Rules.Row) {
+        switch command {
+        case .revoke, .allowAgain: asking.ask(.press(row: row.key))
+        case let .confirm(computer): asking.ask(.pressConfirm(row: row.key, computer: computer))
+        case .other: break
+        }
     }
 
-    private func present(_ row: LocatedPermissionGrant) -> PermissionRowPresentation {
-        model.rowPresentation(row, now: now)
-    }
-
-    private func confirmRevoke(_ row: LocatedPermissionGrant, animated: Bool = true) {
-        guard presentedViewController == nil, model.canRevoke(row), !model.isRevoking(row) else { return }
-        if let question = model.revokeQuestion(for: row) {
-            let sheet = PermissionRevokeSheet(question) { [model] choice in Task { await model.revoke(choice) } }
-            return sheet.present(from: self, animated: animated)
-        }
-        var message = model.revokeConfirmationMessage(for: row)
-        if row.grant.isPlexusRule {
-            let grant = row.grant
-            let context = grant.scopeLabel.isEmpty || grant.scopeLabel == grant.subjectLabel
-                ? grant.subjectLabel : "\(grant.subjectLabel)\n\(grant.scopeLabel)"
-            message = "\(context)\n\n\(message)"
-        }
-        let prompt = PaperConfirmationContent.Prompt(title: model.revokeConfirmationTitle(for: row),
-            message: message, confirmTitle: model.revokeConfirmButtonTitle(for: row))
-        let confirmation = PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [model] in
-            Task { await model.revoke(row) }
-        }
-        confirmation.present(from: self, animated: animated)
-    }
 }

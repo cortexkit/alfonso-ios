@@ -55,6 +55,78 @@ struct FlowPauseSampleTests {
         #expect(await FlowSwitchOutcome.sending(.pause, flowID: "another", through: computer) == .failed(.unknown))
     }
 
+    /// The answer to Resume when the automation needs the person's approval first, as Automations has described it.
+    static func waiting(_ detail: String = #""card_filed":true,"elicitation_id":"el_7""#) throws -> any Error {
+        let causes = #""causes":[{"code":"waiting_for_card","group":"wait"}]"#
+        let body = #"{"error":{"code":"waiting_for_card","message":"The automation is still paused.","detail":{\#(causes),\#(detail)}}}"#
+        do { _ = try FedManagementClient.decodeReply(body: Data(body.utf8), method: FedOperation.flowEnable.rawValue) } catch { return error }
+        throw ManagementCallError(message: "a refusal decoded as a reply")
+    }
+
+    /// Without the word that it has been filed there may be no request to open.
+    @Test func onlyAFiledRequestCanBeOpened() throws {
+        #expect(FlowCallFailure(try Self.waiting()) == .waitsForCard(id: "el_7"))
+        #expect(FlowActionLedger.Notice.waitsForCard(id: "el_7").place(on: "studio") == .approval(computerKey: "studio", id: "el_7"))
+        for detail in [#""card_filed":false,"elicitation_id":"el_7""#, #""elicitation_id":"el_7""#, #""card_filed":true"#, #""card_filed":true,"elicitation_id":"""#] {
+            guard case let .refused(code, causes) = FlowCallFailure(try Self.waiting(detail)) else {
+                Issue.record("\(detail) names a request to open")
+                continue
+            }
+            let notice = FlowActionLedger.Notice.refused(code: code, causes: causes)
+            #expect(notice.place(on: "studio") == nil && notice.trouble(on: "studio") != nil)
+        }
+    }
+
+    /// Automations' recordings of Resume after a restore, when the automation has to be approved anew.
+    @Test func aResumeAfterARestoreSaysWhatTheAutomationWaitsFor() throws {
+        let folder = TestFolders.fixtures.appendingPathComponent("restore-resume-v1-pretag")
+        func sample(_ name: String) throws -> [String: Any] {
+            try #require(JSONSerialization.jsonObject(with: Data(contentsOf: folder.appendingPathComponent(name + ".json"))) as? [String: Any])
+        }
+        func said(_ name: String, _ member: String = "enable") throws -> String {
+            let body = try JSONSerialization.data(withJSONObject: #require(sample(name)[member]))
+            do { _ = try FedManagementClient.decodeReply(body: body, method: FedOperation.flowEnable.rawValue) } catch {
+                let key = FlowActionLedger.Key(computerID: "studio", flowID: "saved-report")
+                var ledger = FlowActionLedger()
+                let began = ledger.begin(.resume, key)
+                #expect(began)
+                ledger.end(.failed(FlowCallFailure(error)), key)
+                let notice = try #require(ledger.notices[key])
+                #expect(notice.place(on: "studio") == (name == "card-confirmed" ? .approval(computerKey: "studio", id: "example-card") : nil))
+                return notice.trouble(on: "studio").map { CauseText().string($0.first.says) } ?? notice.message(computerName: "studio")
+            }
+            return "resumed"
+        }
+        #expect(try said("card-confirmed") == "This automation needs your approval.")
+        #expect(try said("card-confirmed", "enable_repeat") == "This automation needs your approval.")
+        #expect(try said("delivery-unconfirmed") == "This automation needs your approval.")
+        #expect(try said("waiting-for-key") == "A key this automation needs hasn’t been confirmed yet.")
+        #expect(try said("provider-refused") == "studio refused the request.")
+        #expect(try said("temporarily-unsent") == "It's still paused. Try Resume again.")
+        for file in try FileManager.default.contentsOfDirectory(atPath: folder.path) where file.hasSuffix(".json") && file != "ordinary-resume.json" {
+            let all = try sample(String(file.dropLast(5)))
+            let row = try JSONDecoder().decode(FlowSummary.self, from: JSONSerialization.data(withJSONObject: #require(all["overview"])))
+            let page = try FlowDetails(reply: JSONSerialization.data(withJSONObject: #require(all["details"]))).flow
+            let served = try #require((all["overview"] as? [String: Any])?["allowed_actions"] as? [String])
+            #expect(FlowPresentation.offered(row, served: Set(FlowAction.allCases)).map(\.rawValue) == served && page.state == row.state, "\(file)")
+        }
+    }
+
+    /// The row's word about the approval is newer than why the automation was paused.
+    @Test(arguments: [("card-confirmed", "This automation needs your approval."), ("no-request", nil as String?)])
+    func thePausedRowSaysWhatBecameOfItsApproval(name: String, says: String?) throws {
+        let url = TestFolders.fixtures.appendingPathComponent("restore-resume-v1-pretag/\(name).json")
+        let all = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        for before in [nil, "agent_retired"] {
+            var row = try #require(all["overview"] as? [String: Any]), off = try #require(row["disabled"] as? [String: Any])
+            if let before { off["causes"] = [["code": before, "group": "not_found"]] }
+            row["disabled"] = off
+            let flow = try JSONDecoder().decode(FlowSummary.self, from: JSONSerialization.data(withJSONObject: row))
+            let said = flow.trouble(on: "studio").map { CauseText().string($0.first.says) }
+            #expect(says == nil ? (said == nil) == (before == nil) : said == says)
+        }
+    }
+
     @Test func eachRefusalGivesItsSentence() throws {
         let vouched = " couldn't confirm this request came from your paired phone, so it refused it."
         let recorded: [(String, FedOperation, String)] = [
@@ -187,6 +259,45 @@ struct FlowActionLedgerTests {
         #expect(ledger.corrected(row("enabled"), computerID: "studio") == row("enabled"))
         begin(.pause, &ledger)
         #expect(ledger.notices.isEmpty, "a new tap kept the old sentence")
+    }
+
+    /// The link leads to one request. It goes with that request, also when the automation then waits for something else.
+    @Test(arguments: ["runs", "waits_for_key", "declined"])
+    func theLinkToTheApprovalGoesWithItsRequest(then: String) {
+        func waits(_ code: String) -> FlowSummary {
+            var waiting = row("disabled")
+            waiting.causes = .init(object: Data(#"{"causes":[{"code":"\#(code)","group":"wait"}]}"#.utf8))
+            return waiting
+        }
+        var ledger = FlowActionLedger()
+        begin(.resume, &ledger)
+        let before = ledger.moment
+        ledger.end(.failed(.waitsForCard(id: "el_7")), key)
+        ledger.listed([row("disabled")], computerID: "studio", asked: before)
+        #expect(ledger.notices[key] != nil, "a list from before the press knows nothing about the request")
+        ledger.listed([waits("waiting_for_card")], computerID: "studio", asked: ledger.moment)
+        #expect(ledger.underway.isEmpty && ledger.notices[key] == .waitsForCard(id: "el_7"))
+        let after = switch then {
+        case "runs": row("enabled")
+        case "waits_for_key": waits("waiting_for_key")
+        default: waits("approval_declined")
+        }
+        ledger.listed([after], computerID: "studio", asked: ledger.moment)
+        #expect(ledger.notices.isEmpty)
+    }
+
+    /// The computer was brought back from a backup after the list was read, so its automations wait until the person has chosen
+    /// whether they go on. The newer row says that itself.
+    @Test func aRefusalForAnOpenChoiceGoesOnceTheRowSaysIt() {
+        var ledger = FlowActionLedger()
+        begin(.resume, &ledger)
+        ledger.end(.failed(.refused(code: "restore_pending")), key)
+        ledger.listed([row("disabled")], computerID: "studio", asked: ledger.moment)
+        #expect(ledger.notices[key] == .refused(code: "restore_pending"), "nothing else on the page would say why")
+        var held = row("disabled")
+        held.restore = Data("{}".utf8)
+        ledger.listed([held], computerID: "studio", asked: ledger.moment)
+        #expect(ledger.notices.isEmpty)
     }
 
     @Test func onlyOneThingIsUnderWayForAFlow() {

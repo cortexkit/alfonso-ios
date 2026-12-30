@@ -15,7 +15,10 @@ final class ChatLevelTuningStore {
     private let canWriteFile: Bool
     private var overrides: [String: ChatLevelsTable.Values]
 
-    init(table: ChatLevelsTable, file: URL = ChatLevelTuningStore.defaultURL) {
+    static let notesInPlaceKey = "chatLevels.workNotesInPlace"
+
+    /// `settings` remembers that `keepNotesInPlace` has run.
+    init(table: ChatLevelsTable, file: URL = ChatLevelTuningStore.defaultURL, settings: UserDefaults? = nil) {
         let defaults = Dictionary(uniqueKeysWithValues: table.levels.map { ($0.id, $0.values) })
         let stretchIDs = Set(table.stretches.map(\.id))
         self.file = file
@@ -34,6 +37,22 @@ final class ChatLevelTuningStore {
             overrides = [:]
             canWriteFile = false
         }
+        if let settings, canWriteFile { keepNotesInPlace(settings) }
+    }
+
+    /// Work notes were grouped with the work around them by default and now stay where they were written. A changed level is stored
+    /// whole, so without this a person who once changed anything on it would never get the new default. It runs once,
+    /// so a person who groups the notes afterwards keeps that choice.
+    private func keepNotesInPlace(_ settings: UserDefaults) {
+        let notes = ChatToolKinds.NonTool.commentary.rawValue
+        guard !settings.bool(forKey: Self.notesInPlaceKey), defaults.values.allSatisfy({ $0.kinds[notes]?.group == false }) else { return }
+        for (level, stored) in overrides where stored.kinds[notes]?.group == true {
+            var values = stored
+            values.kinds[notes]?.group = false
+            // A file that couldn't be written is tried again at the next start.
+            guard set(values, for: level) else { return }
+        }
+        settings.set(true, forKey: Self.notesInPlaceKey)
     }
 
     func values(for level: String) -> ChatLevelsTable.Values? {

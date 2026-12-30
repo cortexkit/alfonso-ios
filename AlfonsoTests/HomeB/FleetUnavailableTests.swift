@@ -44,8 +44,7 @@ struct FleetUnavailableTests {
         _ = try Self.update(&cache, Self.healthy)
         let snapshot = try Self.update(&cache, Self.sample())
         let assembly = HomeFleetAssembler.assemble(
-            rows: snapshot.rows, pendingAsks: [], activeID: nil, filter: FleetFilter(), face: { _ in nil })
-        #expect(assembly.inputs.first { $0.agentID == "agent-a" }?.pendingAskCount == 3)
+            rows: snapshot.rows, pendingAsks: [], order: nil, filter: FleetFilter(), face: { _ in nil })
         #expect(assembly.dockItems.first { $0.agentID == "agent-a" }?.waitingCount == 3)
     }
 
@@ -75,7 +74,7 @@ struct FleetUnavailableTests {
             with: FleetStatusSamples.watch("degraded-resync")) as? [String: Any])
         resync["agents"] = try #require(pollReply["agents"] as? [[String: Any]])
         #expect(try restored.applyStatusNotice(FleetStatusSamples.data(resync)))
-        let watched = try #require(AgentFleetMerge.merge([restored.computerRead]).rows.first)
+        let watched = try #require(restored.snapshot?.rows.first)
         #expect(watched.board == healthy.rows[0].board)
         #expect(watched.pendingAskCount == 3)
         #expect(watched.unavailableGroups == ["board", "asks"])

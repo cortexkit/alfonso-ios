@@ -11,7 +11,7 @@ final class ChatDetailGearFixture {
         init(wiring: ChatLevelWiring, client: any ManagementClient) {
             let session = UUID().uuidString
             chat = AlfonChatViewController(agentLabel: "CORAL", session: session,
-                sender: LiveAlfonChatSender(client: client, session: session), client: client, harness: "pi", levelWiring: wiring)
+                client: client, harness: "pi", levelWiring: wiring, outbox: .scratch())
         }
 
         func boardController(for agentID: String) -> UIViewController {
@@ -89,7 +89,7 @@ final class ChatDetailGearFixture {
         let navigation = UINavigationController(rootViewController: root)
         window.rootViewController = navigation
         let screen = ConversationScreenController(label: "CORAL", session: UUID().uuidString,
-            sender: ReadOnlyChatSender(), client: client, harness: "pi", readOnly: true,
+            client: client, harness: "pi", readOnly: true,
             levelWiring: ChatLevelWiring(agentID: nil, profile: profile, stores: stores), referenceDirectory: directory)
         navigation.pushViewController(screen, animated: false)
         window.layoutIfNeeded()

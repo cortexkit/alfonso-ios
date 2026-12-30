@@ -242,10 +242,13 @@ struct DemoEntranceTests: AsyncPredicateTestWaits {
         let drafts = UnsentDraftStore.shared
         drafts.setText("draft", for: .init(computer: DemoTestWorld.key, place: .chat, id: "session"))
         await drafts.settledForTesting()
-        let stored = await MessageOutbox.shared.adoptUnknownShare(
-            record: SentMessage(id: "message", text: "message that waits"), session: "session", computer: DemoTestWorld.key,
-            store: .shared)
-        #expect(stored)
+        let outbox = AppStores.current.outbox
+        let id = OutboxDriver.newID()
+        let stored = await outbox.send(.init(id: id, to: .room(
+            room: .init(computer: DemoTestWorld.key, room: "an-unavailable-room"), urgent: false, answers: nil),
+            text: "post that waits", files: [], written: Int64(Date().timeIntervalSince1970 * 1000)), from: .init())
+        #expect(stored == .done(id: id))
+        try #require(outbox.message(id) != nil)
         AppearancePreference.shared.select(.dark)
         AccountEmailStore().save("demo@example.com")
         try DeviceTokenStore().store("token")

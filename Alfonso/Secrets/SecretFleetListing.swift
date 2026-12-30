@@ -2,7 +2,8 @@ import Foundation
 
 /// What `secret.list` adds once the computer's vault keeps permissions for the
 /// whole fleet (`mode: "fleet"`): whether it has caught up with the other
-/// computers, and copies of permissions that serve on other computers.
+/// computers, copies of permissions that serve on other computers, and what
+/// other computers report that this vault can't check.
 ///
 /// A vault still forwarding to one home sends no `mode` and none of this, and
 /// its reply is read exactly as before. Any other `mode` is refused, so a
@@ -15,10 +16,20 @@ struct SecretFleetListing: Equatable, Sendable {
     /// The vault's copies of permissions that serve on other computers, one
     /// entry per computer, in the vault's order.
     let otherComputers: [SecretOtherComputer]
+    /// Permissions that other computers say they allow and that this vault
+    /// can't check. Never mixed with the ones above.
+    let reported: [SecretReportedGrant]
+    /// How many of those this version of the app can't read.
+    let unreadReports: Int
+    /// The vault can't read which revokes another computer hasn't confirmed yet, so a reported permission may be one of them without saying so.
+    let hasUnknownRevokes: Bool
 
-    init(catchUpComplete: Bool, otherComputers: [SecretOtherComputer]) {
+    init(catchUpComplete: Bool, otherComputers: [SecretOtherComputer], reported: [SecretReportedGrant] = [], unreadReports: Int = 0) {
         self.catchUpComplete = catchUpComplete
         self.otherComputers = otherComputers
+        self.reported = reported
+        self.unreadReports = unreadReports
+        hasUnknownRevokes = false
     }
 
     /// Whether the reply comes from a fleet vault: false when it carries no
@@ -44,6 +55,8 @@ struct SecretFleetListing: Equatable, Sendable {
             }
         }
         otherComputers = computers
+        (reported, unreadReports) = SecretReportedGrant.list(root["shown_grants"])
+        hasUnknownRevokes = root["shown_grants_incomplete"] as? Bool == true
     }
 }
 

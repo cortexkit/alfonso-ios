@@ -197,44 +197,26 @@ struct HomeSeveralComputersTests {
         #expect(coordinator.faceIndexRowVisits == indexed + 1)
     }
 
-    @Test func anUnchangedPollReroutesAMessageQueuedAfterTheFleetWasAdopted() async throws {
+    @Test func aMessageQueuedAfterFleetAdoptionUsesTheVerifiedDestination() async throws {
         let (studio, vm) = computers()
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("quiet-home-outbox-\(UUID().uuidString)", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let outbox = MessageOutbox(retryInterval: .seconds(600))
-        defer { outbox.stop() }
-        let asked = ComputerRequests()
-        let delivering = ScriptedSender([])
-        await outbox.start(persistence: OutboxPersistence(directory: directory)) { _, computer in
-            asked.computers.append(computer)
-            return delivering
-        }
-        let (coordinator, _) = home(studio, vm, outbox: outbox)
+        await vm.serveHead(of: "kim")
+        let rig = SendingRig()
+        let destination = PretendSendingComputer(vm.id)
+        destination.comes()
+        rig.computers.follow([rig.studio, destination])
+        let (coordinator, controller) = home(studio, vm, outbox: rig.driver)
         defer { coordinator.stopPolling(); coordinator.stopWatches(); coordinator.releaseToasts() }
-        #expect(await coordinator.pollOnce())
-        let adoptions = coordinator.fleetAdoptionCount
+        try #require(await coordinator.pollOnce())
 
-        let store = SentMessageStore(directory: directory.appendingPathComponent("records"))
-        let record = SentMessage(text: "queued after adoption")
-        await store.append(record, forSession: kim)
-        let unreachable = UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
-        let studioSender = ScriptedSender([.failure(unreachable)])
-        outbox.enqueue(record: record, session: kim, computer: "studio", attachments: [], sender: studioSender, store: store)
-        #expect(await WatchTestSupport.eventually { await studioSender.sent.count == 1 })
-        // The sender records the attempt before the outbox has taken its
-        // failure; only a message back to waiting can be moved, so the poll
-        // must come after that.
-        #expect(await WatchTestSupport.eventually {
-            outbox.routeNeeds.contains { $0.session == kim && $0.waiting }
-        })
+        let letter = SendingRig.letter("queued after adoption", to: "kim")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
 
-        #expect(await coordinator.pollOnce())
-        #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: record.id) })
-        #expect(coordinator.fleetAdoptionCount == adoptions)
-        #expect(asked.computers == ["vm"])
-        #expect(await delivering.sent == ["queued after adoption"])
-        #expect(await studioSender.sent.count == 1)
+        let operation = "session.enqueue_user_message"
+        try #require(await rig.eventually { destination.asked(operation).count == 1 })
+        let request = try #require(destination.asked(operation).first)
+        #expect(request["session"] as? String == kim && request["text"] as? String == letter.text)
+        #expect(rig.studio.asked(operation).isEmpty)
+        withExtendedLifetime(controller) {}
     }
 
     /// Opt-in fixture for a Time Profiler recording, not a timing assertion.
@@ -318,9 +300,10 @@ struct HomeSeveralComputersTests {
     @Test func aChangedApprovalWithTheSameIDRefreshesItsNote() async throws {
         let studio = HostedComputer(id: "studio", agents: ["ada"], running: ["ada": ada])
         func card(_ prompt: String) throws -> ElicitationRecord {
-            try ElicitationRecord(wire: ["elicitationId": "same-card", "kind": "action", "state": "pending",
-                "prompt": prompt, "subject": ["label": "Ada", "headAgentId": "ada"],
-                "options": [["id": "allow_once", "label": "Allow once", "effect": "grant"]]])
+            var wire = ConsentFixture.record(id: "same-card", head: "ada")
+            wire["prompt"] = prompt
+            wire["expiresAtMs"] = Int64(Date().timeIntervalSince1970 * 1_000) + 3_600_000
+            return try ElicitationRecord(wire: wire)
         }
         var cards = [try card("First question")]
         let coordinator = HomeShellLiveCoordinator(client: studio, attention: { ([], cards) }, fleetCache: nil)
@@ -845,7 +828,7 @@ struct HomeSeveralComputersTests {
 
     private func home(
         _ studio: HostedComputer, _ vm: HostedComputer,
-        outbox: MessageOutbox = MessageOutbox()
+        outbox: OutboxDriver = .scratch()
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
         home([studio, vm], outbox: outbox)
     }
@@ -855,7 +838,7 @@ struct HomeSeveralComputersTests {
     private func home(
         _ computers: [HostedComputer], names: [String] = [], now: @escaping @Sendable () -> Date = { Date() },
         asksStale: @escaping @MainActor () -> [Int: Bool] = { [:] },
-        outbox: MessageOutbox = MessageOutbox(),
+        outbox: OutboxDriver = .scratch(),
         compositions: ChatCompositionCache = .shared
     ) -> (HomeShellLiveCoordinator, HomeViewController) {
         let directory = FileManager.default.temporaryDirectory
@@ -974,7 +957,7 @@ struct HomeSeveralComputersTests {
     /// keyboard stays up over it.
     @Test func aRunnerSwitchKeepsTheUnsentMessageAndTheKeyboard() async throws {
         let (studio, vm) = computers()
-        let (coordinator, controller) = home(studio, vm)
+        let (coordinator, controller) = home([studio, vm], compositions: ChatCompositionCache())
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
@@ -986,10 +969,6 @@ struct HomeSeveralComputersTests {
         let agent = try #require(controller.focusedAgentID)
         let (session, computer) = agent == "ada" ? (ada, studio) : (kim, vm)
         let switched = "ses_switched_\(UUID().uuidString)"
-        defer {
-            ChatCompositionCache.shared.removeComposition(for: session, on: computer.id)
-            ChatCompositionCache.shared.removeComposition(for: switched, on: computer.id)
-        }
         func settledChat(_ session: String) async throws -> AlfonChatViewController {
             try #require(await WatchTestSupport.eventually {
                 let chat = coordinator.chatController(for: agent) as? AlfonChatViewController
@@ -1068,15 +1047,12 @@ struct HomeSeveralComputersTests {
     /// the same computer.
     @Test func aChangedSessionNeverOverwritesNewerWordsOrCrossesComputers() async throws {
         let (studio, vm) = computers()
-        let (coordinator, controller) = home(studio, vm)
+        let cache = ChatCompositionCache()
+        let (coordinator, controller) = home([studio, vm], compositions: cache)
         await coordinator.pollOnce()
         let agent = try #require(controller.focusedAgentID)
         let (session, from, to) = agent == "ada" ? (ada, studio, vm) : (kim, vm, studio)
         let second = "ses_second_\(UUID().uuidString)", third = "ses_third_\(UUID().uuidString)"
-        let cache = ChatCompositionCache.shared
-        defer {
-            for id in [session, second] { cache.removeComposition(for: id, on: from.id) }
-        }
         _ = controller.openChat(agent)
         cache.setDraft("Older words", for: session, on: from.id)
         cache.setDraft("Newer words", for: second, on: from.id)
@@ -1252,50 +1228,38 @@ struct HomeSeveralComputersTests {
         #expect(afterCache.composition(for: ada, on: studio.id).draft.isEmpty)
     }
 
-    /// A message still waiting to reach its computer follows its
-    /// conversation: each poll tells the outbox which computer runs each
-    /// conversation, and the next try goes there. Here a message for Kim's
-    /// conversation was queued for the studio, but the virtual machine runs
-    /// Kim.
     @Test func aWaitingMessageFollowsItsConversationToTheComputerRunningIt() async throws {
         let (studio, vm) = computers()
-        let directory = FileManager.default.temporaryDirectory
-            .appendingPathComponent("home-outbox-\(UUID().uuidString)", isDirectory: true)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        // A long retry, so only the poll can prompt the next try.
-        let outbox = MessageOutbox(
-            retryInterval: .seconds(600))
-        defer { outbox.stop() }
-        let asked = ComputerRequests()
-        let delivering = ScriptedSender([])
-        await outbox.start(persistence: OutboxPersistence(directory: directory)) { _, computer in
-            asked.computers.append(computer)
-            return delivering
-        }
-        let store = SentMessageStore(directory: directory.appendingPathComponent("records"))
-        let record = SentMessage(text: "hello")
-        await store.append(record, forSession: kim)
-        let unreachable = UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
-        let studioSender = ScriptedSender([.failure(unreachable)])
-        outbox.enqueue(
-            record: record, session: kim, computer: "studio", attachments: [],
-            sender: studioSender, store: store)
-        // The first try must have failed on the studio, and the outbox must have
-        // marked the message waiting, before the poll: a poll that arrives while
-        // the try is still being settled moves nothing, and the next try would
-        // wait out the long retry.
-        let waitingOnStudio = await eventually {
-            outbox.routeNeeds.contains { $0.session == kim && $0.waiting }
-        }
-        try #require(waitingOnStudio, "the message never waited after the studio try")
+        await vm.serveHead(of: "kim")
+        let rig = SendingRig()
+        let destination = PretendSendingComputer(vm.id)
+        let operation = "session.enqueue_user_message"
+        rig.fonsos["kim"] = .at(chat: .init(computer: studio.id, harness: "opencode", session: kim))
+        rig.studio.answers(operation, .notRun("session_lost_before_write"))
+        rig.studio.comes()
+        destination.comes()
+        rig.computers.follow([rig.studio, destination])
+        let letter = SendingRig.letter("hello", to: "kim")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try await rig.showsWaits(after: operation)
+        try #require(await rig.eventually {
+            guard case .waiting(_, _, false)? = rig.driver.message(letter.id)?.state else { return false }
+            return true
+        })
+        // It can't be tried there once more while the app finds out where the Fonso runs.
+        rig.studio.goes()
+        let tries = rig.studio.asked(operation).count
 
-        let (coordinator, _) = home(studio, vm, outbox: outbox)
-        await coordinator.pollOnce()
-        let delivered = await eventually { !outbox.holds(recordID: record.id) }
-        #expect(delivered, "the message wasn't sent after the poll")
-        #expect(asked.computers == ["vm"], "the next try didn't go to the computer running Kim")
-        #expect(await delivering.sent == ["hello"])
-        #expect(await studioSender.sent.count == 1, "the message was tried on the studio again")
+        let (coordinator, controller) = home(studio, vm, outbox: rig.driver)
+        defer { coordinator.stopPolling(); coordinator.stopWatches(); coordinator.releaseToasts() }
+        try #require(await coordinator.pollOnce())
+
+        try #require(await rig.eventually { destination.asked(operation).count == 1 })
+        let request = try #require(destination.asked(operation).first)
+        #expect(request["clientMessageId"] as? String == letter.id && request["session"] as? String == kim)
+        #expect(request["text"] as? String == letter.text)
+        #expect(rig.studio.asked(operation).count == tries)
+        withExtendedLifetime(controller) {}
     }
 
     /// An agent's page reads its board from the computer now running the
@@ -1529,6 +1493,7 @@ struct HomeSeveralComputersTests {
     @Test func aNamelessHolderWithNoCoreRowIsStillKnown() async throws {
         let key = "studio"
         let studio = HostedComputer(id: key, agents: ["ada"], running: [:])
+        await studio.claim("ada")
         let (coordinator, _) = home([studio], names: [" "])
         #expect(await coordinator.pollOnce())
         let page = try #require(coordinator.boardController(for: "ada") as? AgentBoardPageController)
@@ -1599,6 +1564,14 @@ private actor HostedComputer: ModuleRoutingClient {
     /// Claim the agent in the location reply without adding it to the status reply.
     func claim(_ agentID: String) { claimed.insert(agentID) }
     func unclaim(_ agentID: String) { claimed.remove(agentID) }
+    /// The directory lists the chat that this computer runs for the agent.
+    func serveHead(of agent: String) {
+        directoryChats[agent] = .success(FleetTestReplies.data(["incarnation": "fixture", "nextCursor": NSNull(), "sessions": [[
+            "session": running[agent] ?? "", "harness": "opencode", "runner": "broca", "ref": "ref", "refKind": "opencode-session",
+            "liveness": "active", "network": "no", "projectRoot": "/fixture", "registeredAtMs": 700, "endedAtMs": NSNull(),
+        ]]]))
+    }
+
     func serveDirectoryChats(_ result: Result<Data, ManagementCallError>, agent: String, runners: [String: String] = [:]) {
         directoryChats[agent] = result
         for (session, runner) in runners { directoryRunners[session] = (agent, runner) }
@@ -1643,7 +1616,9 @@ private actor HostedComputer: ModuleRoutingClient {
         case FedOperation.agentWhereMany.rawValue:
             let ids = params["agentIds"] as? [String] ?? []
             return FleetTestReplies.data(["agents": ids.map { id -> [String: Any] in
-                let holds = claimed.contains(id) || running[id] != nil
+                // An agent whose chat has ended is still there.
+                let hasStopped = released[id].map { !["moved", "held_elsewhere"].contains($0.reason) } ?? false
+                let holds = claimed.contains(id) || running[id] != nil || hasStopped
                 return ["agentId": id, "known": true, "status": holds ? "held_here" : "held_elsewhere",
                         "epoch": 1, "stale": false, "readAtMs": 1]
             }])
@@ -1717,13 +1692,6 @@ private actor HostedComputer: ModuleRoutingClient {
     }
 
     func isOperationAvailable(_ method: String, module: String) async -> Bool { module == "occipital" }
-}
-
-/// The computer named in each request the outbox made for a sender (the
-/// `makeSender` closure given to `MessageOutbox.start`), in order.
-@MainActor
-private final class ComputerRequests {
-    var computers: [String?] = []
 }
 
 private actor HomeProfileComputer: ManagementClient {

@@ -5,8 +5,11 @@ import UIKit
 /// The sheet keeps its stack when a save replaces the client's home stack.
 final class AddComputerSheet: UINavigationController, UINavigationControllerDelegate {
     private let page: AddComputerSheetPage
+    private let removeComputer: OpenComputerRemoval?
 
-    init(environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil, close: (() -> Void)? = nil) {
+    init(environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil, close: (() -> Void)? = nil,
+         removeComputer: OpenComputerRemoval? = nil) {
+        self.removeComputer = removeComputer
         page = AddComputerSheetPage(environment: environment, fixtureComputers: fixtureComputers, close: close)
         super.init(navigationBarClass: nil, toolbarClass: nil)
         page.open = { [weak self] in self?.open($0) }
@@ -47,7 +50,8 @@ final class AddComputerSheet: UINavigationController, UINavigationControllerDele
             present(scanner, animated: true)
         case let .account(computer):
             guard let model = page.remotePairing, let target = page.remoteTarget(for: computer) else { return }
-            let next = RemotePairingInstructions(target: target, model: model, computerList: page)
+            let next = RemotePairingInstructions(target: target, model: model, computerList: page,
+                canRemove: { [weak page] in page?.canRemoveFromAccount == true }, removeComputer: removeComputer)
             pushViewController(next, animated: true)
         case .unfinished:
             guard let model = page.remotePairing, model.openUnfinished() != nil else { return }
@@ -103,6 +107,7 @@ private final class AddComputerSheetPage: UITableViewController {
         return list.phoneKeyHex
     }
     var remotePairing: RemotePairingModel? { list.remotePairing }
+    var canRemoveFromAccount: Bool { RemoveComputerOffer.allowed(in: environment) }
 
     init(environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture?, close: (() -> Void)?) {
         self.environment = environment

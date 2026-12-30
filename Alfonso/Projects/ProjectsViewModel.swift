@@ -49,9 +49,7 @@ final class ProjectsViewModel {
     @ObservationIgnored private let clearsAlerts = AppStores.current.reachesOutside
 
     let client: any ManagementClient
-    /// The agent directory (`agent.fleet_identity` joined with
-    /// prefrontal's fleet status), read only to name agents on the Permissions
-    /// page.
+    /// The agents of all computers, the same store as Home's. Read here only to name agents on the Permissions page.
     private let fleet: AgentFleetStore
     @ObservationIgnored private var pollTask: Task<Void, Never>?
     @ObservationIgnored private let reads = ModelOwnedRefresh()
@@ -60,16 +58,17 @@ final class ProjectsViewModel {
     /// `computerClients` holds every paired computer's client; the agent
     /// directory and the asks are read from all of them. When it is empty,
     /// `client` is the only computer read.
-    init(client: any ManagementClient, computerClients: [any ManagementClient] = [], liveHub: LiveUpdateHub? = nil,
+    init(client: any ManagementClient, computerClients: [any ManagementClient] = [], fleet: AgentFleetStore? = nil, liveHub: LiveUpdateHub? = nil,
          askDrafts: AskDraftStore = AskDraftStore()) {
         self.client = client
         self.liveHub = liveHub
         let computers = computerClients.isEmpty ? [client] : computerClients
-        self.fleet = AgentFleetStore(clients: computers)
-        self.askEngine = AskListViewModel(clients: computers, askDrafts: askDrafts)
-        self.elicitations = ElicitationStore(clients: computers)
-        // Both read the same computers in the same order, so an index means the same computer in each.
-        self.askEngine.confirmedHolder = { [fleet] in fleet.confirmedHolder(of: $0) }
+        let fleet = fleet ?? AgentFleetStore(clients: computers)
+        self.fleet = fleet
+        self.askEngine = AskListViewModel(clients: computers, joined: fleet.joined, askDrafts: askDrafts)
+        self.elicitations = ElicitationStore(clients: computers, joined: fleet.joined)
+        self.askEngine.fonsoOfChat = { [fleet] session in fleet.snapshot?.rows.first { $0.residence?.session == session }?.agentId }
+        self.askEngine.refreshPlaces = { [fleet] in await fleet.refreshLocation() }
         // An answer recorded anywhere is read back at once, so badges and
         // lists drop it without waiting for the next poll.
         self.askEngine.onAnswerRecorded = { [weak self] in

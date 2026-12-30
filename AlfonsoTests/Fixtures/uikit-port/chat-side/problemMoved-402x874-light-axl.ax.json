@@ -28,10 +28,10 @@
       ],
       [
         268,
-        172
+        301.00000000000006
       ]
     ],
-    "label" : "The connection ended before the message could be confirmed.",
+    "label" : "The connection ended before the message could be confirmed. Sending again makes a new message.",
     "readingOrder" : 1,
     "traits" : 64
   },
@@ -42,16 +42,16 @@
     "frame" : [
       [
         26,
-        434.66875
+        563.66875
       ],
       [
-        209,
-        120.00000000000006
+        268,
+        62
       ]
     ],
-    "label" : "Sending again makes a new message.",
+    "label" : "Send again",
     "readingOrder" : 2,
-    "traits" : 64
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -60,14 +60,14 @@
     "frame" : [
       [
         26,
-        566.66875
+        633.66875
       ],
       [
         268,
         62
       ]
     ],
-    "label" : "Send again",
+    "label" : "Edit",
     "readingOrder" : 3,
     "traits" : 1
   },
@@ -78,14 +78,14 @@
     "frame" : [
       [
         26,
-        636.66875
+        703.66875
       ],
       [
         268,
         62
       ]
     ],
-    "label" : "Edit",
+    "label" : "Delete",
     "readingOrder" : 4,
     "traits" : 1
   },
@@ -96,25 +96,7 @@
     "frame" : [
       [
         26,
-        706.66875
-      ],
-      [
-        268,
-        62
-      ]
-    ],
-    "label" : "Delete",
-    "readingOrder" : 5,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        26,
-        780.66875
+        777.66875
       ],
       [
         268,
@@ -122,7 +104,7 @@
       ]
     ],
     "label" : "Details",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 1
   }
 ]

@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 final class CatalogProjectPage: MenuScrollPage {
@@ -77,9 +78,13 @@ final class CatalogProjectPage: MenuScrollPage {
     func stop() { model.stop() }
 
     func setSceneState(_ state: UIScene.ActivationState) {
+        let prior = sceneState
         sceneState = state
         if state == .background || state == .unattached { model.setFoldersVisible(false) }
-        else if state == .foregroundActive, viewIfLoaded?.window != nil { model.setFoldersVisible(true) }
+        else if state == .foregroundActive, state != prior, viewIfLoaded?.window != nil {
+            if let visit = model.folderApprovals { visit.look() }
+            else { model.setFoldersVisible(true) }
+        }
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -159,48 +164,24 @@ final class CatalogProjectPage: MenuScrollPage {
     }
 
     private func folderSection(_ layout: FolderApprovalLayout, computer: String) -> MenuBox {
-        let approvals = model.folderApprovals.flatMap { $0.isPresented ? $0 : nil }
-        let currentRows = approvals?.scopedProjectRows
-        // While the folders are read, each known folder says so in the line
-        // where its state appears, so nothing below it moves.
-        let isReading = currentRows == nil && approvals.map { $0.state == .idle || $0.state == .reading } == true
-        let presentation = approvals.map { FolderApprovalLayout.Presentation(model: $0, rows: currentRows ?? []) }
+        let visit = model.folderApprovals
+        let page = visit?.page
+        let press: (String) -> Void = { [weak self] key in
+            if let self { visit?.press(key, from: self) }
+        }
         var boxes = [layout.heading(String(localized: .Catalog.projectFolders))]
-        if let currentRows, let presentation {
-            if !currentRows.isEmpty {
-                boxes.append(layout.group(presentation.entries(currentRows), computer: computer, placement: .belowPath))
-            } else {
-                boxes.append(layout.message(String(localized: .Catalog.projectNoFolders)))
-            }
-        } else if !route.roots.isEmpty {
-            let entries = route.roots.map { root in
-                let path = FolderApprovalPath(root)?.value
-                let row = FolderApprovalRow(kind: .project, displayName: nil, displayPath: path, target: nil, status: .unverified)
-                return FolderApprovalLayout.Entry(row: row, action: path == nil ? .unverified : .blocked, approve: nil,
-                                                  isReading: isReading && path != nil)
-            }
-            boxes.append(layout.group(entries, computer: computer, placement: .belowPath))
+        if let page, !page.projects.isEmpty {
+            boxes.append(layout.group(page.projects, computer: computer, placement: .belowPath, press: press))
+        } else if page?.nothing != true, !route.roots.isEmpty {
+            let status = page?.isReading == true ? String(localized: .FolderApprovals.foldersChecking) : nil
+            boxes.append(layout.knownPaths(route.roots.map(model.knownFolderPath), computer: computer, status: status))
         }
-        boxes.append(layout.warning)
-
-        // An unresolved attempt still belongs to the captured path, even if a
-        // new listing loses that path or shows a different registration there.
-        if let approvals, let presentation, !presentation.separate.isEmpty {
-            boxes.append(layout.statuses(presentation.separate, computer: computer) { [weak approvals] status in
-                Task { await approvals?.checkStatus(status) }
-            })
-        }
-        if let notice = approvals?.notice { boxes.append(layout.message(notice.message)) }
-        switch approvals?.state {
-        case .idle, .reading:
-            if isReading, route.roots.isEmpty { boxes.append(layout.message(String(localized: .Catalog.projectReadingFolders))) }
-        case .unreadable, .loaded:
-            if currentRows == nil {
-                boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: String(localized: .Catalog.tryAgain)) { [weak model] in
-                    model?.readFolders()
-                })
+        boxes.append(layout.warning(page?.warning))
+        if let page {
+            if !page.tapped.isEmpty { boxes.append(layout.group(page.tapped, computer: computer, placement: .belowPath, press: press)) }
+            if let visit, let notes = layout.notes(page, computer: computer, look: visit.look) {
+                boxes.append(notes)
             }
-        default: break
         }
         return .column(boxes, gap: 6, width: layout.width)
     }

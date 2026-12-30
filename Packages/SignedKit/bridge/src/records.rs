@@ -20,8 +20,9 @@ use std::{collections::BTreeSet, ptr, slice};
 
 use phone_signed::{
     ApprovalKey, CantSign, ChoiceGrant, HistoryNames, Lift, OnlyNo, PluginAccess, PressedRecord,
-    PublicKey, RecordsToSign, Timing, choice_timing, confirmations, containers_size, history_names,
-    history_names_of_all, lift, plugin_access, sign_confirmations,
+    PublicKey, RecordsToSign, Timing, ToolRule, ToolTarget, choice_timing, confirmations,
+    containers_size, history_names, history_names_of_all, lift, plugin_access, sign_confirmations,
+    tool_rule,
 };
 use serde::Deserialize;
 use serde_json::{Value, json, value::RawValue};
@@ -116,6 +117,16 @@ struct AskedPlugins {
     fonso: String,
     /// One for each reply, in their order.
     packages: Vec<String>,
+    place: PlaceSays,
+}
+
+/// A rule can be shared only when it names one Fonso, one package and one tool.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct AskedRule {
+    fonso: Option<String>,
+    subject: Option<String>,
+    tool: Option<String>,
     place: PlaceSays,
 }
 
@@ -260,6 +271,50 @@ fn read_plugins(replies: &[&[u8]], asked: &[u8]) -> Result<(Records, Value), Ref
     Ok((records, says))
 }
 
+fn read_rule(reply: &[u8], asked: &[u8]) -> Result<(Records, Value), Refused> {
+    let asked: AskedRule = request(asked, "request")?;
+    let (place, is_judged_by_app) = asked.place.read();
+    if is_judged_by_app {
+        return Err(Refused::BadRequest("fonsos"));
+    }
+    let target = match (&asked.subject, &asked.fonso, &asked.tool) {
+        (Some(package), Some(fonso), Some(action)) => Some(ToolTarget {
+            package,
+            fonso,
+            action,
+        }),
+        _ => None,
+    };
+    let reply = served(reply).map_err(|_| OnlyNo::Unreadable("records"));
+    let read = reply.and_then(|reply| Ok((reply, tool_rule(reply, target, &place)?)));
+    let (signed, says) = match read {
+        Ok((_, ToolRule::ThisComputerOnly)) => {
+            (None, json!({"only_here": {"reason": "this_computer_only"}}))
+        }
+        Ok((_, ToolRule::StaysHere { from_ms })) => (
+            None,
+            json!({"only_here": {"reason": "stays_here", "from_ms": from_ms}}),
+        ),
+        Ok((reply, ToolRule::Shared(grant))) => {
+            let says = json!({"shared": {
+                "grant": grant.say(), "digest": grant.digest(), "containers_size": containers_size(std::slice::from_ref(&*grant)),
+            }});
+            (Some((*grant, history_names(reply))), says)
+        }
+        Err(why) => (None, json!({"only_no": {"why": why.say()}})),
+    };
+    let (grants, names) = signed.map_or((Vec::new(), None), |(grant, names)| (vec![grant], names));
+    Ok((
+        Records {
+            what: What::Confirms(grants),
+            names,
+            #[cfg(test)]
+            _alive: tests::Alive::new(),
+        },
+        says,
+    ))
+}
+
 fn sign(records: &Records, at: &[u8]) -> Result<(Signing, Value), Refused> {
     let at: SignAt = request(at, "request")?;
     match &records.what {
@@ -390,6 +445,27 @@ pub unsafe extern "C" fn signed_kit_plugin_access(
         // SAFETY: the caller promises it.
         read_plugins(&replies, unsafe { input(request, request_len) })
     });
+    // SAFETY: the caller promises that `reply` can be written.
+    unsafe { reply.write(says) };
+    records.map_or(ptr::null_mut(), |records| Box::into_raw(Box::new(records)))
+}
+
+/// Reads the reply of `rules.prepare` for the one rule the person chose.
+///
+/// # Safety
+/// As in [`signed_kit_records`], including how to free the result.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn signed_kit_rule_access(
+    prepared: *const u8,
+    prepared_len: usize,
+    request: *const u8,
+    request_len: usize,
+    reply: *mut Reply,
+) -> *mut Records {
+    // SAFETY: the caller promises both.
+    let (prepared, request) =
+        unsafe { (input(prepared, prepared_len), input(request, request_len)) };
+    let (records, says) = guarded(|| read_rule(prepared, request));
     // SAFETY: the caller promises that `reply` can be written.
     unsafe { reply.write(says) };
     records.map_or(ptr::null_mut(), |records| Box::into_raw(Box::new(records)))

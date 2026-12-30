@@ -45,10 +45,19 @@ impl Wire {
         (Self(handle), reply)
     }
 
+    /// Has heard nothing yet of what the storage holds.
+    fn started() -> Self {
+        let (wire, reply) = Self::start(&json!({"now": now(0)}).to_string());
+        assert!(!wire.0.is_null());
+        assert_eq!(reply, json!({"ok":{"actions":[],"wake_at":null}}));
+        wire
+    }
+
     fn new(at: i64) -> Self {
         let (wire, reply) = Self::start(&json!({"now": now(at)}).to_string());
         assert!(!wire.0.is_null());
         assert_eq!(reply, json!({"ok":{"actions":[],"wake_at":null}}));
+        assert!(actions(&wire.event(at, records_found([]))).is_empty());
         wire
     }
 
@@ -523,24 +532,102 @@ fn unreadable_card_text_is_refused_and_the_vault_line_can_still_recover() {
     to_card(&telling(&wire, change, 7));
 }
 
+fn records() -> Value {
+    json!({"records": {"computer": VAULT, "ids": ["r-one", "r-two"], "params": PARAMS, "about": "{\"kind\":\"confirm\"}", "until": REAL + 900_000}})
+}
+
+fn records_stored() -> Value {
+    json!({"stored": {"key": {"records": {"computer": VAULT, "key": "r-one r-two"}}}})
+}
+
+fn records_found<const N: usize>(lines: [Value; N]) -> Value {
+    json!({"records_found": {"lines": lines.as_slice()}})
+}
+
+fn to_publish(reply: &Value) -> u64 {
+    let send = &actions(reply).last().unwrap()["send"];
+    assert_eq!(
+        send["call"],
+        json!({"computer": VAULT, "service": "cingulate", "operation": "fleet.record_publish", "params": PARAMS})
+    );
+    send["change"].as_u64().unwrap()
+}
+
+fn records_state(reply: &Value, state: Value) {
+    let said = actions(reply).iter().find_map(|one| one.get("records"));
+    assert_eq!(
+        said,
+        Some(
+            &json!({"computer": VAULT, "key": "r-one r-two", "about": "{\"kind\":\"confirm\"}", "state": state})
+        )
+    );
+}
+
+const TAKEN: &str =
+    r#"{"records":[{"id":"r-one","state":"queued"},{"id":"r-two","state":"queued"}]}"#;
+
 #[test]
-fn records_and_lock_do_not_cross_the_wire() {
-    let wire = Wire::new(0);
-    assert!(actions(&wire.event(0, submitted())).is_empty());
-    for event in [
-        json!({"records_found": {"lines": []}}),
-        json!({"records": {"computer": VAULT, "ids": ["record"], "params": PARAMS, "about": "records", "until": REAL + 900_000}}),
-        json!({"stored": {"key": {"records": {"computer": VAULT, "key": "record"}}}}),
-        json!({"locked": {}}),
-    ] {
-        assert_eq!(wire.event(0, event), bad("event"));
+fn signed_records_leave_once_their_line_is_kept_and_go_when_they_are_taken() {
+    let wire = Wire::connected();
+    let written = wire.event(0, records());
+    assert_eq!(names(&written), ["store"]);
+    let kept = &actions(&written)[0]["store"];
+    assert_eq!(
+        kept["key"],
+        json!({"records": {"computer": VAULT, "key": "r-one r-two"}})
+    );
+    assert_eq!(kept["line"]["records"]["line"]["computer"], VAULT);
+
+    let sent = wire.event(1, records_stored());
+    records_state(&sent, json!({"under_way": {}}));
+    let taken = wire.event(2, ended(to_publish(&sent), ran(TAKEN)));
+    assert_eq!(names(&taken), ["delete", "records"]);
+    records_state(&taken, json!({"taken": {}}));
+}
+
+#[test]
+fn records_from_before_a_start_go_again_with_the_same_bytes() {
+    let old = Wire::connected();
+    let line = actions(&old.event(0, records()))[0]["store"]["line"]["records"]["line"].clone();
+    old.event(1, records_stored());
+
+    // Another handle gives the computers other numbers.
+    let wire = Wire::started();
+    assert!(actions(&wire.event(5, found_vaults([]))).is_empty());
+    assert!(actions(&wire.event(5, session("session_up", CARD))).is_empty());
+    records_state(&wire.event(5, records_found([line])), json!({"unsure": {}}));
+    let again = wire.event(6, session("session_up", VAULT));
+    let refused = wire.event(
+        7,
+        ended(
+            to_publish(&again),
+            refused("elicitation_request_conflict", None, None),
+        ),
+    );
+    records_state(
+        &refused,
+        json!({"refused": {"code": "elicitation_request_conflict"}}),
+    );
+}
+
+#[test]
+fn a_records_line_that_cannot_be_read_or_belongs_elsewhere_is_deleted() {
+    let old = Wire::connected();
+    let line = actions(&old.event(0, records()))[0]["store"]["line"]["records"]["line"].clone();
+    let mut elsewhere = line.clone();
+    elsewhere["computer"] = json!(CARD);
+    let mut broken = line;
+    broken["content"] = json!("{broken");
+    for line in [elsewhere, broken] {
+        let wire = Wire::started();
+        assert_eq!(names(&wire.event(0, records_found([line]))), ["delete"]);
     }
-    let found = wire.event(1, found_vaults([]));
-    assert_eq!(names(&found), ["store"]);
-    assert!(actions(&wire.event(1, session("session_up", VAULT))).is_empty());
-    let stored = wire.event(2, stored());
-    assert_eq!(names(&stored), ["vault", "receipt", "send"]);
-    to_vault(&stored, PARAMS);
+}
+
+#[test]
+fn a_lock_does_not_cross_the_wire() {
+    let wire = Wire::new(0);
+    assert_eq!(wire.event(0, json!({"locked": {}})), bad("event"));
 }
 
 #[test]

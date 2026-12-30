@@ -71,7 +71,14 @@ extension AlfonChatViewController {
     /// Wires the bar to the voice session, which the first hold makes
     /// (`voiceSession`).
     func wireVoiceMessages() {
-        composerContainer.onVoiceHold = { [weak self] event in self?.voiceSession.handle(event) }
+        composerContainer.onVoiceHold = { [weak self] event in
+            guard let self else { return }
+            // An answer to a quote most likely has its words in it.
+            if event == .began {
+                voiceRead = (composer.quoteDocument ?? []).compactMap { if case let .quote(text) = $0 { text } else { nil } }
+            }
+            voiceSession.handle(event)
+        }
         composerContainer.configureVoiceStrip = { [weak self] strip in
             self?.wireVoiceStrip(strip)
         }
@@ -93,7 +100,7 @@ extension AlfonChatViewController {
         }
         session.onLevel = { [weak self] level in self?.composerContainer.voiceStripIfLoaded?.levelBars.push(level) }
         session.onText = { [weak self] text in self?.insertTranscribedText(text) }
-        session.wordList = { [weak self] in self?.voiceWordList }
+        session.wordList = { [weak self] in self.flatMap { $0.voiceWordList?.spelled(from: $0.voiceRead) } }
         session.agentID = { [weak self] in self?.voiceAgentID }
         // One microphone: nothing is recorded during a call.
         session.startBlocked = { CallCoordinator.shared.isActive }

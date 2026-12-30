@@ -5,6 +5,10 @@ import Foundation
 /// goes out exactly as the caller built it. Kept apart from the transport
 /// itself, which reads these tables when it sends a call and reads its reply.
 extension FedManagementClient {
+    static let devicePageMutations: Set<String> = Set([
+        FedOperation.phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave,
+    ].map(\.rawValue))
+
     /// Operations this peer serves from a module OTHER than the executive one,
     /// mapped to the module that serves them.
     ///
@@ -26,6 +30,7 @@ extension FedManagementClient {
         FedOperation.sessionChatWatch.rawValue: "occipital",
         FedOperation.sessionChatRead.rawValue: "occipital",
         FedOperation.sessionChatTakeBack.rawValue: "occipital",
+        FedOperation.sessionRetryUnsent.rawValue: "occipital",
         FedOperation.displayViews.rawValue: "occipital",
         FedOperation.displayTemplate.rawValue: "occipital",
         FedOperation.displayModelNames.rawValue: "occipital",
@@ -57,6 +62,15 @@ extension FedManagementClient {
         FedOperation.ownDeclaredOperationsRead.rawValue: "callosum",
         FedOperation.ownProofRead.rawValue: "callosum",
         FedOperation.ownDeclaredOperationsWatch.rawValue: "callosum",
+        FedOperation.restoreRead.rawValue: "callosum",
+        FedOperation.restoreWatch.rawValue: "callosum",
+        FedOperation.restoreTodoSet.rawValue: "callosum",
+        FedOperation.computerPageRead.rawValue: "callosum",
+        FedOperation.computerPageWatch.rawValue: "callosum",
+        FedOperation.phoneRename.rawValue: "callosum",
+        FedOperation.phoneUnpair.rawValue: "callosum",
+        FedOperation.phoneIntroduce.rawValue: "callosum",
+        FedOperation.phoneLeave.rawValue: "callosum",
         // insula holds the quota readings `ck quota` shows.
         FedOperation.usageGet.rawValue: "insula",
         FedOperation.usageWatch.rawValue: "insula",
@@ -84,6 +98,8 @@ extension FedManagementClient {
         FedOperation.flowEnable.rawValue: "basal",
         FedOperation.flowUninstall.rawValue: "basal",
         FedOperation.flowTemplates.rawValue: "basal",
+        FedOperation.flowRestoreStatus.rawValue: "basal",
+        FedOperation.flowRestoreResume.rawValue: "basal",
         // The vault (claustrum) holds the person's agent secrets and serves
         // the whole phone channel; no other module answers these.
         FedOperation.secretPhoneKeysRegister.rawValue: SecretModule.moduleID,
@@ -94,6 +110,8 @@ extension FedManagementClient {
         FedOperation.accessApprove.rawValue: SecretModule.moduleID,
         FedOperation.recoveryPasskeySealPhone.rawValue: SecretModule.moduleID,
         FedOperation.secretList.rawValue: SecretModule.moduleID,
+        FedOperation.secretCopiesCheck.rawValue: SecretModule.moduleID,
+        FedOperation.secretCopies.rawValue: SecretModule.moduleID,
         FedOperation.pushSecretsRead.rawValue: SecretModule.moduleID,
         FedOperation.secretDelete.rawValue: SecretModule.moduleID,
         FedOperation.secretRevokeGrant.rawValue: SecretModule.moduleID,
@@ -186,6 +204,7 @@ extension FedManagementClient {
         FedOperation.headReaderEnd.rawValue,
         FedOperation.headReaderList.rawValue,
         FedOperation.permissionsListAll.rawValue,
+        FedOperation.rulesPrepare.rawValue,
         // Tool display replies carry opaque call keys, schema pins and provider
         // data. Camelizing would detach records or rename template inputs.
         FedOperation.sessionToolDetail.rawValue,
@@ -233,15 +252,21 @@ extension FedManagementClient {
         FedOperation.ownDeclaredOperationsWatch.rawValue,
         // Callosum's proof reply keeps `session_proven` in its wire spelling.
         FedOperation.ownProofRead.rawValue,
+        // The shared rules read a computer's return as Callosum has written it.
+        FedOperation.restoreRead.rawValue, FedOperation.restoreWatch.rawValue, FedOperation.restoreTodoSet.rawValue,
+        FedOperation.computerPageRead.rawValue, FedOperation.computerPageWatch.rawValue,
+        FedOperation.phoneRename.rawValue, FedOperation.phoneUnpair.rawValue,
+        FedOperation.phoneIntroduce.rawValue, FedOperation.phoneLeave.rawValue,
         FedOperation.askListPendingForUser.rawValue,
         FedOperation.askGet.rawValue,
         FedOperation.askPersistAnswer.rawValue,
-        FedOperation.askKeepForLater.rawValue,
+        FedOperation.askKeepForLater.rawValue, FedOperation.askReopen.rawValue,
         FedOperation.askWatchPendingForUser.rawValue,
         FedOperation.flowOverview.rawValue, FedOperation.flowOverviewWatch.rawValue,
         FedOperation.flowDetails.rawValue,
         FedOperation.flowDisable.rawValue, FedOperation.flowEnable.rawValue, FedOperation.flowUninstall.rawValue,
         FedOperation.flowTemplates.rawValue,
+        FedOperation.flowRestoreStatus.rawValue, FedOperation.flowRestoreResume.rawValue,
         FedOperation.secretPhoneKeysRegister.rawValue,
         FedOperation.secretDepositKeys.rawValue,
         FedOperation.secretDeposit.rawValue,
@@ -250,6 +275,8 @@ extension FedManagementClient {
         FedOperation.accessApprove.rawValue,
         FedOperation.recoveryPasskeySealPhone.rawValue,
         FedOperation.secretList.rawValue,
+        FedOperation.secretCopiesCheck.rawValue,
+        FedOperation.secretCopies.rawValue,
         FedOperation.secretDelete.rawValue,
         FedOperation.secretRevokeGrant.rawValue,
         FedOperation.secretHome.rawValue,
@@ -364,7 +391,7 @@ extension FedManagementClient {
     /// identity fields would both get the call refused and name the wrong
     /// session.
     static let identityFreeOperations = Set<String>([
-        FedOperation.askKeepForLater.rawValue,
+        FedOperation.askKeepForLater.rawValue, FedOperation.askReopen.rawValue,
         // The paired route identifies the person whose profile is being read or edited.
         FedOperation.userGet.rawValue,
         FedOperation.userSet.rawValue,
@@ -424,6 +451,7 @@ extension FedManagementClient {
         FedOperation.agentSwitchTargets.rawValue,
         FedOperation.sessionStop.rawValue,
         FedOperation.sessionChatTakeBack.rawValue,
+        FedOperation.sessionRetryUnsent.rawValue,
         FedOperation.agentSessions.rawValue,
         FedOperation.agentSessionForHarness.rawValue,
         // Artifact range requests have a closed parameter schema. The route
@@ -481,6 +509,7 @@ extension FedManagementClient {
         FedOperation.flowDetails.rawValue,
         FedOperation.flowDisable.rawValue, FedOperation.flowEnable.rawValue, FedOperation.flowUninstall.rawValue,
         FedOperation.flowTemplates.rawValue,
+        FedOperation.flowRestoreStatus.rawValue, FedOperation.flowRestoreResume.rawValue,
         FedOperation.pageBundle.rawValue,
         FedOperation.secretPhoneKeysRegister.rawValue,
         FedOperation.secretDepositKeys.rawValue,
@@ -490,6 +519,8 @@ extension FedManagementClient {
         FedOperation.accessApprove.rawValue,
         FedOperation.recoveryPasskeySealPhone.rawValue,
         FedOperation.secretList.rawValue,
+        FedOperation.secretCopiesCheck.rawValue,
+        FedOperation.secretCopies.rawValue,
         FedOperation.secretDelete.rawValue,
         FedOperation.secretRevokeGrant.rawValue,
         FedOperation.secretHome.rawValue,
@@ -508,6 +539,11 @@ extension FedManagementClient {
         FedOperation.ownDeclaredOperationsRead.rawValue,
         FedOperation.ownDeclaredOperationsWatch.rawValue,
         FedOperation.ownProofRead.rawValue,
+        // These take exactly `{}` and `{id, done}`.
+        FedOperation.restoreRead.rawValue, FedOperation.restoreWatch.rawValue, FedOperation.restoreTodoSet.rawValue,
+        FedOperation.computerPageRead.rawValue, FedOperation.computerPageWatch.rawValue,
+        FedOperation.phoneRename.rawValue, FedOperation.phoneUnpair.rawValue,
+        FedOperation.phoneIntroduce.rawValue, FedOperation.phoneLeave.rawValue,
         // Occipital's command relay takes exactly the members user-commands/v1
         // names and refuses any other field. The session a command acts on is
         // the request's `subject`; the attested route identifies the phone.

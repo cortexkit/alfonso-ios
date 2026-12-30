@@ -1,4 +1,5 @@
 import Foundation
+import SubcFed
 
 /// The sentence the Flows screens show for each of basal's refusal codes.
 ///
@@ -9,6 +10,12 @@ enum FlowRefusal {
     /// serves flows only to the person's own paired phone, through a route
     /// the computer vouches for.
     static let unavailableCodes: Set<String> = ["not_permitted", "operator_carrier_required"]
+
+    /// Refusal of a resume while the choice after a restore is still open.
+    static let restorePending = "restore_pending"
+
+    /// Refusal of a resume that needs the person's approval first.
+    static let waitingForCard = "waiting_for_card"
 
     /// Refusals of a pause or resume. A code this build doesn't know, or one
     /// that only an uninstall should get, reads as a plain refusal.
@@ -24,6 +31,8 @@ enum FlowRefusal {
             String(localized: .Flows.flowSwitchGone(computer: computerName))
         case "not_permitted", "operator_carrier_required":
             sentence(for: code, computerName: computerName)
+        case "consent_unavailable":
+            String(localized: .Flows.flowSwitchTryAgain)
         default:
             String(localized: .Flows.flowRefusedOther(computer: computerName))
         }
@@ -67,6 +76,8 @@ enum FlowRefusal {
 enum FlowCallFailure: Equatable, Sendable {
     /// basal refused, with its code. The causes only say why.
     case refused(code: String, causes: Trouble.Causes? = nil)
+    /// The automation stays paused until the person has approved it. `id` is the computer's id of the request for that.
+    case waitsForCard(id: String)
     /// The request never reached the computer, so nothing changed.
     case notSent
     /// The reply was lost or couldn't be read: the request may have gone through.
@@ -77,7 +88,13 @@ enum FlowCallFailure: Equatable, Sendable {
     /// reply to a request that went through.
     init(_ error: any Error) {
         if let code = error.managementCode {
-            self = .refused(code: code, causes: Trouble.Causes(refusal: error))
+            // Only a request that basal has seen filed can be opened.
+            if code == FlowRefusal.waitingForCard, case let .object(detail)? = error.managementDetail,
+               detail["card_filed"] == .boolean(true), case let .string(id)? = detail["elicitation_id"], !id.isEmpty {
+                self = .waitsForCard(id: id)
+            } else {
+                self = .refused(code: code, causes: Trouble.Causes(refusal: error))
+            }
         } else if SendFailureDisposition(error) == .notEnqueued {
             self = .notSent
         } else {
@@ -90,6 +107,7 @@ extension FlowActionLedger.Notice {
     func message(computerName: String?) -> String {
         switch self {
         case let .refused(code, _): FlowRefusal.switchSentence(for: code, computerName: computerName)
+        case .waitsForCard: FlowRefusal.switchSentence(for: FlowRefusal.waitingForCard, computerName: computerName)
         case .notSent: String(localized: .Flows.flowSwitchNotSent(computer: computerName))
         case .unsure: String(localized: .Flows.flowSwitchUnsure)
         }
@@ -130,6 +148,7 @@ enum FlowUninstallOutcome: Equatable, Sendable {
     init(failure error: any Error) {
         self = switch FlowCallFailure(error) {
         case let .refused(code, causes): .refused(code: code, causes: causes)
+        case .waitsForCard: .refused(code: FlowRefusal.waitingForCard)
         case .notSent: .notSent
         case .unknown: .unknown
         }

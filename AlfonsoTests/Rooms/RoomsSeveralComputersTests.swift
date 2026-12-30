@@ -18,42 +18,38 @@ struct RoomsSeveralComputersTests: AsyncPredicateTestWaits {
 
     // MARK: The merged list
 
-    /// Each computer's rows keep the order that computer served them in. The
-    /// lists interleave by last activity, newest first; a row without a time
-    /// counts as older than any row with one, and equal times go to the
-    /// earlier computer.
-    @Test func listsInterleaveByActivityAndKeepEachComputersOrder() throws {
-        let home = try [Self.row("a1", head: 1, activity: 100), Self.row("a2", head: 1, activity: 40)]
-        let studio = try [Self.row("b1", head: 1, activity: 90), Self.row("b2", head: 1)]
-        let merged = RoomsViewModel.merged([home, studio])
-        #expect(merged.rows.map(\.id) == ["a1", "b1", "a2", "b2"])
-        #expect(merged.computers == ["a1": 0, "a2": 0, "b1": 1, "b2": 1])
+    /// What the one list looks like is decided by the shared rules (`phone-merge` in alfonso-rules). A room that several computers list, as
+    /// all of them do with a shared one, is there once, and its reads and posts go to the computer that serves it. That one stays the same
+    /// while it answers, although the other one is a little further.
+    @Test func aRoomThatSeveralComputersListStaysWithOne() async throws {
+        let home = RoomComputer(rooms: [try Self.row("shared", head: 9, activity: 10), try Self.row("mine", head: 1, activity: 9)])
+        let studio = RoomComputer(rooms: [try Self.row("shared", head: 5, activity: 8), try Self.row("ops", head: 1)])
+        let joined = JoinedLists(clients: [home, studio])
+        let model = RoomsViewModel(clients: [home, studio], joined: joined)
+        // The one that answers first serves it.
+        await studio.setFailing(true)
+        await model.refreshRooms()
+        await studio.setFailing(false)
+        await model.refreshRooms()
+        #expect(model.rooms.map(\.id) == ["shared", "mine", "ops"])
+        await studio.advanceHead(to: 12)
+        await model.refreshRooms()
+        #expect(model.rooms.first { $0.id == "shared" }?.headSeq == 9)
+        await model.openRoom("shared")
+        #expect(await home.calls(for: "shared").contains("read"))
+        #expect(await studio.calls(for: "shared").isEmpty)
 
-        let untimed = try [[Self.row("x", head: 1)], [Self.row("y", head: 1)]]
-        #expect(RoomsViewModel.merged(untimed).rows.map(\.id) == ["x", "y"], "untimed rows left computer order")
-
-        let tied = try [[Self.row("x", head: 1, activity: 5)], [Self.row("y", head: 1, activity: 5)]]
-        #expect(RoomsViewModel.merged(tied).rows.map(\.id) == ["x", "y"], "a tie didn't go to the earlier computer")
-    }
-
-    /// A room that two computers both list (as can happen after the agents in
-    /// it move to another computer) is listed once: the copy with the higher
-    /// `headSeq`, which has more posts and so is the copy still in use. Its
-    /// computer serves the room from then on.
-    @Test func aRoomTwoComputersListIsListedOnceFromTheBusierCopy() throws {
-        let merged = RoomsViewModel.merged([
-            [try Self.row("shared", head: 5, activity: 10), try Self.row("mine", head: 1, activity: 9)],
-            [try Self.row("shared", head: 9, activity: 8)],
-        ])
-        #expect(merged.rows.map(\.id) == ["mine", "shared"])
-        #expect(merged.rows.first { $0.id == "shared" }?.headSeq == 9)
-        #expect(merged.computers["shared"] == 1)
+        // The fleet has found the first computer silent.
+        joined.hears([(0, .silent(1_000))])
+        #expect(model.rooms.first { $0.id == "shared" }?.headSeq == 12)
     }
 
     /// One computer's list is used exactly as it served it, without sorting.
-    @Test func oneComputersListIsKeptAsServed() throws {
-        let rows = try [Self.row("late", head: 1, activity: 1), Self.row("early", head: 1, activity: 99)]
-        #expect(RoomsViewModel.merged([rows]).rows.map(\.id) == ["late", "early"])
+    @Test func oneComputersListIsKeptAsServed() async throws {
+        let home = RoomComputer(rooms: [try Self.row("late", head: 1, activity: 1), try Self.row("early", head: 1, activity: 99)])
+        let model = RoomsViewModel(clients: [home])
+        await model.refreshRooms()
+        #expect(model.rooms.map(\.id) == ["late", "early"])
     }
 
     // MARK: Routing
@@ -90,7 +86,7 @@ struct RoomsSeveralComputersTests: AsyncPredicateTestWaits {
     @Test func aRoomsReadsAndWritesGoToTheComputerThatListedIt() async throws {
         let home = RoomComputer(rooms: [try Self.row("kitchen", head: 3, activity: 50)])
         let studio = RoomComputer(rooms: [try Self.row("ops", head: 12, activity: 60)])
-        let model = RoomsViewModel(clients: [home, studio], sleep: { _ in })
+        let model = RoomsViewModel(clients: [home, studio], sleep: { _ in }, outbox: RoomSendingFixture([home, studio]).outbox)
         await model.refreshRooms()
         #expect(model.rooms.map(\.id) == ["ops", "kitchen"])
 
@@ -233,7 +229,10 @@ private actor RoomComputer: ManagementClient {
         switch method {
         case FedOperation.roomsListForUser.rawValue:
             if failing { throw URLError(.networkConnectionLost) }
-            return try JSONEncoder().encode(["rooms": rooms])
+            let list = try JSONEncoder().encode(["rooms": rooms])
+            guard let headOverride, var reply = try JSONSerialization.jsonObject(with: list) as? [String: [[String: Any]]] else { return list }
+            for index in rooms.indices { reply["rooms"]?[index]["headSeq"] = headOverride }
+            return try JSONSerialization.data(withJSONObject: reply)
         case FedOperation.roomsReadForUser.rawValue:
             log[roomId, default: []].append("read")
             let head = headOverride ?? rooms.first { $0.id == roomId }?.headSeq ?? 0

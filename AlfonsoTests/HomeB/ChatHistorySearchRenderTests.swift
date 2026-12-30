@@ -10,8 +10,10 @@ struct ChatHistorySearchRenderTests {
     final class Pages: HomePageProviding {
         let chat: AlfonChatViewController
         init(client: any ManagementClient) {
-            chat = AlfonChatViewController(agentLabel: "Alfonso", session: "search-render", sender: ReadOnlyChatSender(),
-                                           client: client, harness: "pi", levelWiring: .fixture())
+            chat = AlfonChatViewController(agentLabel: "Alfonso", session: "search-render",
+                client: client, harness: "pi", levelWiring: .fixture(),
+                store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                outbox: .scratch())
         }
         func chatController(for agentID: String) -> UIViewController { chat }
         func boardController(for agentID: String) -> UIViewController { UIViewController() }

@@ -760,7 +760,7 @@ struct ConsentPresenceTests {
         } else {
             #expect(!phone.asked.contains { if case .check = $0 { true } else { false } })
         }
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else {
             Issue.record("No answer action was produced"); throw CocoaError(.coderInvalidValue)
         }
         let now = phone.now

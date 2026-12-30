@@ -23,6 +23,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// question that changed.
     case askResolveUserAskChecked = "ask.resolve_user_ask_checked"
     case askKeepForLater = "ask.keep_for_later"
+    case askReopen = "ask.reopen"
     /// The watch that stands in for `ask.list_pending_for_user` on a computer
     /// that offers it.
     case askWatchPendingForUser = "ask.watch_pending_for_user"
@@ -64,6 +65,19 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// Whether this computer has recorded proof that this phone runs the
     /// official app, and from newer Callosum whether this session proved its key.
     case ownProofRead = "callosum.own_proof_read"
+    /// How far a computer is with taking over from a lost one, and what is left for the person to do afterwards: one reading, the
+    /// watch that stands in for it, and a tick on one of the tasks.
+    case restoreRead = "callosum.restore_read"
+    case restoreWatch = "callosum.restore_watch"
+    case restoreTodoSet = "callosum.restore_todo_set"
+    case computerPageRead = "callosum.computer_page_read"
+    case computerPageWatch = "callosum.computer_page_watch"
+    case phoneRename = "callosum.phone_rename"
+    case phoneUnpair = "callosum.phone_unpair"
+    // The computer waits for “Verify it’s you” on an approval device. Keep the
+    // transport's full five-minute deadline; this is not a short UI request.
+    case phoneIntroduce = "callosum.phone_introduce"
+    case phoneLeave = "callosum.phone_leave"
 
     case permissionsListAll = "permissions.list_all"
     case permissionsRevoke = "permissions.revoke"
@@ -89,6 +103,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case sessionChatWatch = "session.chat_watch"
     case sessionChatRead = "session.chat_read"
     case sessionChatTakeBack = "session.chat_take_back"
+    case sessionRetryUnsent = "session.retry_unsent"
     case sessionDetails = "session.details"
 
     /// The commands a person can run on a chat's session, which Occipital
@@ -237,6 +252,11 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case flowUninstall = "flow.uninstall"
     /// The approved flow templates and their maker rules, served by basal.
     case flowTemplates = "flow.templates"
+    /// After a computer was brought back, its flows stay off until the person has chosen once. This reads what waits for that choice,
+    /// the reminders from before, and which choice was recorded.
+    case flowRestoreStatus = "flow.restore_status"
+    /// Makes that choice: switches the flows back on, or keeps all of them off.
+    case flowRestoreResume = "flow.restore_resume"
 
     case roomsListForUser = "rooms.list_for_user"
     case roomsWatchForUser = "rooms.watch_for_user"
@@ -332,6 +352,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// Where this account's agent secrets live. The phone asks paired computers
     /// whose live operation list offers it, to find the one that holds them.
     case secretHome = "secret.home"
+    case secretCopiesCheck = "secret.copies_check"
+    case secretCopies = "secret.copies"
     case connectDescribe = "connect.describe"
 
     /// The vault's Sign-ins & keys list and its eight changes on the paired
@@ -416,6 +438,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case policiesList = "policies.list"
     case auditList = "audit.list"
     case policiesSet = "policies.set"
+    case rulesPrepare = "rules.prepare"
     case rulesAdd = "rules.add"
     /// The tools one connection's server lists, and the person's yes to those
     /// that wait for it.
@@ -459,7 +482,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
 
         case .noticeList, .askListPendingForUser, .askGet, .askAttachmentContent,
              .consentListPending, .consentGet, .consentPreviewOpen, .consentPickedGrants, .consentHistory, .consentKeyStatus, .tapKeyStatus, .permissionsListAll, .permissionsPrepare,
-             .ownDeclaredOperationsRead, .ownProofRead, .presenceRequestStatus,
+             .ownDeclaredOperationsRead, .ownProofRead, .restoreRead, .presenceRequestStatus,
+             .computerPageRead,
              .sessionMedia, .sessionTranscriptPage, .sessionChatRead, .sessionDetails,
              .commandsList, .commandsPreview, .sessionToolDetail,
              .sessionRequestContext, .sessionViewRead,
@@ -471,19 +495,21 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .projectKinds, .projectGetDomain, .catalogInstalled,
              .usageGet, .usageStepsRead, .usageCacheSteps, .usageStepsContext, .sessionDataRead, .spendLimitsStatus, .spendLimitsEvents,
              .spendLimitsMediaCheck,
-             .contextCacheWhy, .contextStates, .contextSearch, .flowOverview, .flowDetails, .flowTemplates,
+             .contextCacheWhy, .contextStates, .contextSearch, .flowOverview, .flowDetails, .flowTemplates, .flowRestoreStatus,
              .roomsListForUser, .roomsReadForUser, .boardState, .boardVersions,
              .artifactGet, .artifactRead, .artifactStat, .artifactReadRange, .artifactListForUser,
              .shellsList, .shellsOutput, .operatorFileStatus, .operatorFileRead, .operatorFileReadRange,
              .reviewGet, .reviewList, .reviewWatch, .reviewDiff,
-             .pushSenderKeys, .pushSecretsRead, .secretList, .secretHome, .connectDescribe, .connectorsList, .planPrices, .harnessStatus,
+             .pushSenderKeys, .pushSecretsRead, .secretList, .secretHome, .secretCopiesCheck, .secretCopies,
+             .connectDescribe, .connectorsList, .planPrices, .harnessStatus,
              .contextForAgent,
              .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
              .userGet, .userScopeInventory, .projectComputers:
             return .queuedRead
 
         case .noticeWatch, .askWatchPendingForUser, .consentWatchPending,
-             .ownDeclaredOperationsWatch, .presenceWatch, .contextWatch,
+             .ownDeclaredOperationsWatch, .restoreWatch, .presenceWatch, .contextWatch,
+             .computerPageWatch,
              .sessionChatWatch,
              .fleetStatusWatch, .agentFleetIdentityWatch, .agentWhereWatch, .usageWatch, .usageStepsSubscribe,
              .spendLimitsSubscribe,
@@ -494,9 +520,11 @@ package enum FedOperation: String, CaseIterable, Sendable {
             return .unqueuedRead
 
         case .noticeRead, .noticeDismiss, .noticeMute, .noticeUnmute, .presenceReport,
-             .askPersistAnswer, .askRequestClarification, .askResolveUserAskChecked, .askKeepForLater,
+             .askPersistAnswer, .askRequestClarification, .askResolveUserAskChecked, .askKeepForLater, .askReopen,
              .consentAnswer, .consentHistoryDelete, .consentKeyRegister, .tapKeyRegister, .presenceAnswer, .permissionsRevoke, .permissionsWentBackSeen, .fleetRecordPublish,
-             .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
+             .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .sessionRetryUnsent, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
+             .restoreTodoSet, .flowRestoreResume,
+             .phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave,
              .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,
              .dndSet, .dndClear,
@@ -519,7 +547,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
 
         // These queries prepare or resume an active write. They must fail as
         // promptly as the write itself if the computer cannot be reached.
-        case .secretDepositKeys, .attachmentStatus, .uploadStatus, .mediaUploadStatus, .abilityAccessChoices:
+        case .secretDepositKeys, .attachmentStatus, .uploadStatus, .mediaUploadStatus, .abilityAccessChoices, .rulesPrepare:
             return .writeFlowRead
 
         case .headReaderList:

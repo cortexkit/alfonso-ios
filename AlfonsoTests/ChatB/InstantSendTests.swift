@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import Testing
 import SwiftUI
@@ -9,14 +8,19 @@ import UIKit
 @Suite("instant optimistic send", .serialized)
 @MainActor
 struct InstantSendTests {
-actor Gate {
-        private var continuation: CheckedContinuation<Void, Never>?
-        private(set) var started = false
-        func wait() async {
-            started = true
-            await withCheckedContinuation { continuation = $0 }
+    final class WriteGate: Sendable {
+        private let proceed = DispatchSemaphore(value: 0)
+        private let entered = AsyncStream<Void>.makeStream()
+
+        func hold(_ store: WrittenStore) async {
+            await store.onWriter {
+                self.entered.continuation.yield(())
+                self.entered.continuation.finish()
+                _ = self.proceed.wait(timeout: .now() + 30)
+            }
         }
-        func release() { continuation?.resume(); continuation = nil }
+        func waitUntilHeld() async { for await _ in entered.stream { break } }
+        func release() { proceed.signal() }
     }
 
 actor PhotoGate {
@@ -33,9 +37,7 @@ actor PhotoGate {
 
 struct Screen {
         let controller: AlfonChatViewController
-        /// The screen's own outbox, so a message these tests leave unsent is
-        /// never left in the shared one.
-        let outbox: MessageOutbox
+        let rig: SendingRig
         let window: UIWindow
         let session: String
         let field: ComposerTextField
@@ -63,18 +65,23 @@ func descendant<T: UIView>(_ type: T.Type, in root: UIView) -> T? {
     /// The chat's screen with "Instant words" in its message field, once it has
     /// drawn what the computer holds. The cloud that says that the Fonso
     /// thinks stays away: it moves the chat too, and has tests of its own.
-    func screen(session: String, store: SentMessageStore, sender: any AlfonChatSender, rows: Int = 0,
-                client: (any ManagementClient)? = nil,
+    nonisolated static let enqueue = "session.enqueue_user_message"
+
+    func screen(session: String, store: SentMessageStore = .scratch(), rig: SendingRig = SendingRig(), rows: Int = 0,
+                client: ChatListComputer? = nil, answer: PretendSendingComputer.Answer = .held(then: #"{"ok":true}"#),
                 values: ChatLevelsTable.Values = ChatTranscriptFixture.everything,
                 copies: ChatListCopies = .scratch,
                 preparation: PhotoAttachmentPreparation? = nil) async throws -> Screen {
-        ChatCompositionCache.shared.setDraft("Instant words", for: session)
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
+        let compositions = ChatCompositionCache(savedDrafts: rig.drafts)
+        compositions.setDraft("Instant words", for: session, on: "studio")
+        rig.studio.chat = client ?? InstantSendTestsHelpers.Client(rows: rows).chat
+        rig.studio.answers(Self.enqueue, answer)
+        rig.studio.comes(.init(serial: 1, wakesSleeping: true, pieceBytes: 1_048_576, photos: .pieces(maxBytes: 1_048_576)))
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
         let foreground = Foreground()
         let controller = AlfonChatViewController(
-            agentLabel: "Instant fixture", session: session, sender: sender,
-            client: client ?? InstantSendTestsHelpers.Client(rows: rows), harness: ConversationHarness.chat,
-            levelWiring: .fixture(values: values), store: store, outbox: outbox, copies: copies,
+            agentLabel: "Instant fixture", session: session, fonso: "mila", client: rig.studio, harness: ConversationHarness.chat,
+            levelWiring: .fixture(values: values), store: store, outbox: rig.driver, compositions: compositions, copies: copies,
             photoPreparation: preparation ?? { data, filename, capability in
                 await Task.detached { AttachmentPreparer.prepare(data: data, filename: filename, capability: capability) }.value
             }, isForeground: { foreground.isOn }, pacesWords: false)
@@ -99,7 +106,7 @@ func descendant<T: UIView>(_ type: T.Type, in root: UIView) -> T? {
         foreground.isOn = false
         controller.updateThinkingVisibility()
         window.layoutIfNeeded()
-        return Screen(controller: controller, outbox: outbox, window: window, session: session,
+        return Screen(controller: controller, rig: rig, window: window, session: session,
                       field: try #require(descendant(ComposerTextField.self, in: controller.composerSearchRoot)),
                       collection: try #require(descendant(TranscriptCollectionView.self, in: window)),
                       diagnostic: diagnostic)
@@ -115,11 +122,12 @@ func sendButton(in controller: AlfonChatViewController) -> UIButton? {
     }
 
 func finish(_ screen: Screen) {
-        screen.outbox.stop()
+        screen.controller.invalidateSessionRoute()
+        screen.rig.studio.letGo()
+        Task { await screen.rig.driver.stop() }
         screen.controller.viewWillDisappear(false)
         screen.window.isHidden = true
         screen.window.rootViewController = nil
-        ChatCompositionCache.shared.removeComposition(for: screen.session)
     }
 
 func bubble(in screen: Screen) -> UserMessageBubbleView? {
@@ -135,21 +143,6 @@ func photo() -> UIImage {
         }
     }
 
-func seedStore(directory: URL, session: String, count: Int = 3) throws {
-        let preview = try #require(photo().jpegData(compressionQuality: 0.7))
-        let records = (0..<count).map { index in
-            var record = SentMessage(text: "Saved message \(index)", sentAt: Date().addingTimeInterval(-3600 + Double(index)),
-                        attachments: index == count - 1 ? [SentAttachment(filename: "image.jpg", mime: "image/jpeg",
-                            encodedByteCount: 100_000, thumbnail: preview)] : [])
-            record.deliveredAt = Date()
-            return record
-        }
-        let encoder = JSONEncoder(); encoder.dateEncodingStrategy = .iso8601
-        let data = try encoder.encode(records)
-        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-        let name = SHA256.hash(data: Data(session.utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
-        try data.write(to: directory.appendingPathComponent(name + ".json"))
-    }
 }
 
 extension InstantSendTests {
@@ -170,48 +163,25 @@ extension InstantSendTests {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
             let store = SentMessageStore(directory: directory)
-            let sender = InstantSendTestsHelpers.Sender()
-            let screen = try await fixture.screen(session: UUID().uuidString, store: store, sender: sender, rows: 500)
+            let screen = try await fixture.screen(session: UUID().uuidString, store: store, rows: 500)
             defer { fixture.finish(screen) }
-            let gate = Gate()
-            await store.holdAppend { await gate.wait() }
+            let gate = WriteGate()
+            let writing = Task { await gate.hold(screen.rig.store) }
+            defer { gate.release() }
+            await gate.waitUntilHeld()
             fixture.sendButton(in: screen.controller)?.sendActions(for: .touchUpInside)
             #expect(screen.field.text.isEmpty)
-            #expect(ChatCompositionCache.shared.composition(for: screen.session).draft.isEmpty)
+            #expect(screen.controller.draft.isEmpty)
             #expect(await fixture.eventually { fixture.bubble(in: screen)?.text == "Instant words" })
-            #expect(await sender.calls == 0)
-            let blocked = await fixture.eventually { await gate.started }
-            #expect(blocked)
-            #expect(await fixture.eventually { fixture.bubble(in: screen)?.text == "Instant words" })
-            #expect(await sender.calls == 0)
-            await gate.release()
-            _ = await fixture.eventually { await sender.calls == 1 }
+            #expect(screen.rig.studio.asked(InstantSendTests.enqueue).isEmpty)
+            gate.release()
+            await writing.value
+            try #require(await fixture.eventually { screen.rig.studio.asked(InstantSendTests.enqueue).count == 1 })
             #expect(fixture.bubble(in: screen)?.text == "Instant words")
-            await sender.finish()
             #expect(await fixture.eventually { screen.field.isEditable })
         }
     }
 
-    @Suite("persist before dispatch", .serialized)
-    @MainActor
-    struct PersistBeforeDispatchTests {
-        @Test func durableRecordExistsWhenSenderIsEntered() async throws {
-            let fixture = InstantSendTests()
-            let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            defer { try? FileManager.default.removeItem(at: directory) }
-            let session = UUID().uuidString
-            let sender = InstantSendTestsHelpers.Sender(directory: directory, session: session)
-            let screen = try await fixture.screen(session: session,
-                store: SentMessageStore(directory: directory), sender: sender)
-            defer { fixture.finish(screen) }
-            let submit = screen.controller.submitForTesting()
-            let entered = await fixture.eventually { await sender.calls == 1 }
-            #expect(entered)
-            #expect(await sender.persistedBeforeSend)
-            await sender.finish()
-            await submit?.value
-        }
-    }
 
     /// In a long chat a send costs one row, drawn at the height it was
     /// measured at. Every other row stays as it is, and nothing is drawn again
@@ -219,10 +189,10 @@ extension InstantSendTests {
     @Test(arguments: [false, true]) func sendAppendsOnePremeasuredRowToLongTranscript(withPhoto: Bool) async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let sender = InstantSendTestsHelpers.Sender()
         let store = SentMessageStore(directory: directory)
-        let screen = try await screen(session: UUID().uuidString, store: store, sender: sender, rows: 1_000)
+        let screen = try await screen(session: UUID().uuidString, store: store, rows: 1_000)
         defer { finish(screen) }
+        screen.rig.studio.answers("upload.begin", .held(then: "{}"))
         let chat = screen.controller
         if withPhoto {
             let image = try #require(photo().pngData())
@@ -245,9 +215,10 @@ extension InstantSendTests {
         var reloaded: [Set<String>] = []
         list.didReloadTranscriptEntriesForTesting = { reloaded.append($0) }
         defer { list.didReloadTranscriptEntriesForTesting = nil }
-        let gate = Gate()
-        await store.holdAppend { await gate.wait() }
-        defer { Task { await gate.release() } }
+        let gate = WriteGate()
+        let writing = Task { await gate.hold(screen.rig.store) }
+        defer { gate.release() }
+        await gate.waitUntilHeld()
         let submission = chat.submitForTesting()
 
         #expect(screen.field.text.isEmpty)
@@ -264,27 +235,24 @@ extension InstantSendTests {
         let cellHeight = screen.collection.layoutAttributesForItem(at: IndexPath(item: sentIndex, section: 0))?.frame.height
         #expect(cellHeight == cachedHeight)
 
-        // The row is drawn before the submission's save starts, and the gate
-        // only holds a save that has started.
-        try #require(await eventually { await gate.started })
         if !withPhoto {
             #expect(list.tailSnapshotsForTesting == tailSnapshots + 1)
         }
         // The empty last row goes back under the sent row unchanged, so it
         // keeps its cell instead of being drawn again.
         #expect(reloaded.allSatisfy { $0.isDisjoint(with: ids) })
-        await gate.release()
-        #expect(await eventually { await sender.calls == 1 })
-        await sender.finish()
+        gate.release()
+        await writing.value
+        let operation = withPhoto ? "upload.begin" : Self.enqueue
+        #expect(await eventually { screen.rig.studio.asked(operation).count == 1 })
         await submission?.value
     }
 
     @Test func clearingMultilineDraftDoesOneComposerPassInTheTap() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let sender = InstantSendTestsHelpers.Sender()
         let screen = try await screen(session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender, rows: 16)
+            store: SentMessageStore(directory: directory), rows: 16)
         defer { finish(screen) }
         screen.field.insertText("\nOne more line\nAnd another one")
         screen.window.layoutIfNeeded()
@@ -296,20 +264,21 @@ extension InstantSendTests {
         #expect(composer.updatesForTesting == updatesBefore + 1)
         #expect(screen.field.text.isEmpty)
         #expect(await eventually { bubble(in: screen)?.text.contains("And another one") == true })
-        #expect(await eventually { await sender.calls == 1 })
-        await sender.finish()
+        #expect(await eventually { screen.rig.studio.asked(Self.enqueue).count == 1 })
         await submission?.value
     }
 
     @Test func photoBubbleUsesChipImageWhilePreparationIsHeld() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let sender = InstantSendTestsHelpers.Sender()
         let gate = PhotoGate()
         let screen = try await screen(session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender,
+            store: SentMessageStore(directory: directory),
             preparation: { _, _, _ in await gate.prepare() })
         defer { finish(screen) }
+        screen.rig.studio.answers("upload.begin", .body(#"{"upload_id":"photo","chunk_bytes":2,"destination":"prompt"}"#))
+        screen.rig.studio.answers("upload.chunk", .body(#"{"committed":2}"#))
+        screen.rig.studio.answers("upload.finish", .body(#"{"attachment_id":"photo","size":2}"#))
         let image = photo()
         let data = try #require(image.pngData())
         screen.controller.stageGridPhotos([PhotoGridPick(
@@ -322,11 +291,11 @@ extension InstantSendTests {
         #expect(descendant(AttachmentTrayChip.self, in: screen.controller.composerSearchRoot) == nil)
         #expect(await eventually { bubble(in: screen)?.text == "Instant words" })
         #expect(descendant(UIImageView.self, in: screen.collection)?.image === image)
-        #expect(await sender.calls == 0)
+        #expect(screen.rig.studio.asked(Self.enqueue).isEmpty)
+        #expect(screen.rig.studio.asked("upload.begin").isEmpty)
         await gate.release(MessageAttachment(mime: "image/jpeg", filename: "image.jpg", data: Data([1, 2])))
-        _ = await eventually { await sender.calls == 1 }
-        #expect(await sender.attachments.count == 1)
-        await sender.finish()
+        try #require(await eventually { screen.rig.studio.asked(Self.enqueue).count == 1 })
+        #expect(screen.rig.studio.asked("upload.chunk").map(\.piece) == [Data([1, 2])])
         await submit?.value
     }
 
@@ -334,9 +303,8 @@ extension InstantSendTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SentMessageStore(directory: directory)
-        let sender = InstantSendTestsHelpers.Sender()
         let gate = PhotoGate()
-        let screen = try await screen(session: UUID().uuidString, store: store, sender: sender,
+        let screen = try await screen(session: UUID().uuidString, store: store,
             preparation: { _, _, _ in await gate.prepare() })
         defer { finish(screen) }
         screen.controller.stagePickedPhotoData(try #require(photo().pngData()))
@@ -353,43 +321,11 @@ extension InstantSendTests {
         #expect(restored.attachment.id == originalChip.attachment.id)
         #expect(restored.attachment.preparation == .failed)
         #expect(restored.detail == "Could not prepare")
-        #expect(await sender.calls == 0)
+        #expect(screen.rig.studio.asked(Self.enqueue).isEmpty)
+        #expect(screen.rig.driver.messages().isEmpty)
         #expect(await store.messages(forSession: screen.session).isEmpty)
     }
 
-    @Test func storeDecodesOnceAcrossReadsAndMutations() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let session = UUID().uuidString
-        try seedStore(directory: directory, session: session)
-        let store = SentMessageStore(directory: directory)
-        #expect(await store.messages(forSession: session).count == 3)
-        let first = SentMessage(text: "first")
-        _ = await store.append(first, forSession: session)
-        _ = await store.append(SentMessage(text: "second"), forSession: session)
-        _ = await store.markDelivered(id: first.id, forSession: session)
-        _ = await store.remove(id: first.id, forSession: session)
-        _ = await store.messages(forSession: session)
-        #expect(await store.decodePasses[session] == 1)
-        let reopened = SentMessageStore(directory: directory)
-        let messages = await reopened.messages(forSession: session)
-        #expect(messages.count == 4)
-        #expect(messages.last?.text == "second")
-        #expect(await reopened.decodePasses[session] == 1)
-    }
-
-    @Test func appendingAtTheRecordLimitEvictsOnlyTheOldest() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let session = UUID().uuidString
-        try seedStore(directory: directory, session: session, count: 200)
-        let store = SentMessageStore(directory: directory)
-        _ = await store.append(SentMessage(text: "newest"), forSession: session)
-        let messages = await SentMessageStore(directory: directory).messages(forSession: session)
-        #expect(messages.count == 200)
-        #expect(messages.first?.text == "Saved message 1")
-        #expect(messages.last?.text == "newest")
-    }
 }
 
 extension InstantSendTests {
@@ -397,44 +333,35 @@ extension InstantSendTests {
     /// composer by themselves, and its bubble stays, also before the chat's
     /// list has the message. One that wasn't delivered is marked, and stays
     /// until the reader edits or deletes it or the outbox gets it through.
-    @Test(arguments: ["delivered", "refused", "notEnqueued", "unknown"])
+    @Test(arguments: ["delivered", "refused", "unknown"])
     func sendOutcomesKeepTheMessageOnScreen(_ scenario: String) async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let session = UUID().uuidString
-        let attachment = MessageAttachment(mime: "image/jpeg", filename: "selected.jpg", data: Data([1]))
-        ChatCompositionCache.shared.setAttachments([attachment], for: session)
-        let error: ManagementCallError?
+        let answer: PretendSendingComputer.Answer
         switch scenario {
-        case "notEnqueued": error = ManagementCallError(message: "refused", code: "invalid_request")
-        case "unknown": error = ManagementCallError(message: "connection lost")
-        default: error = nil
+        case "refused": answer = .refused("session_released")
+        case "unknown": answer = .lost
+        default: answer = .body(#"{"ok":true}"#)
         }
-        let sender = InstantSendTestsHelpers.Sender(error: error)
-        let screen = try await screen(session: session, store: SentMessageStore(directory: directory), sender: sender)
+        let screen = try await screen(session: session, store: SentMessageStore(directory: directory), answer: answer)
         defer { finish(screen) }
-        let submit = screen.controller.submitForTesting()
-        #expect(await eventually { bubble(in: screen)?.text == "Instant words" })
-        let entered = await eventually { await sender.calls == 1 }
-        #expect(entered)
-        await sender.finish(scenario == "delivered" ? .delivered : .notAuthorized)
-        await submit?.value
+        let submit = try #require(screen.controller.submitForTesting())
+        let id = try #require(screen.controller.sentMessages.last?.id)
+        await submit.value
+        if scenario == "unknown" { try await screen.rig.showsWaits(after: Self.enqueue) }
+        try #require(await eventually {
+            let state = screen.rig.driver.message(id)?.state
+            switch (scenario, state) {
+            case ("delivered", .taken?), ("refused", .stopped?), ("unknown", .waiting(_, _, true)?): return true
+            default: return false
+            }
+        })
         #expect(screen.field.text == "", "the words came back into the composer")
-        #expect(descendant(AttachmentTrayChip.self, in: screen.controller.composerSearchRoot) == nil,
-                "the attachment came back into the composer")
-        let saved: @MainActor () async -> [SentMessage] = {
-            await SentMessageStore(directory: directory).messages(forSession: session)
-        }
-        let record = try #require(await saved().first, "the message's record was dropped")
-        if scenario == "delivered" {
-            #expect(await eventually { await saved().first?.deliveredAt != nil })
-        } else {
-            #expect(await eventually { screen.outbox.visibleProblem(for: record.id) != nil },
-                    "a message that didn't get through was not marked")
-            #expect(await saved().first?.deliveredAt == nil)
-        }
-        #expect(screen.controller.drawnRows.filter { $0.id == AlfonChatEntry.sentID(record.id) }.count == 1)
-        #expect(bubble(in: screen)?.text == "Instant words")
+        #expect(await eventually {
+            screen.controller.drawnRows.filter { $0.id == AlfonChatEntry.sentID(id) }.count == 1
+                && bubble(in: screen)?.text == "Instant words"
+        })
         screen.field.text = "Next draft"
         screen.controller.textViewDidChange(screen.field)
         #expect(await eventually {
@@ -442,91 +369,6 @@ extension InstantSendTests {
         }, "the composer did not reset after \(scenario)")
     }
 
-    /// From the tap until the Fonso has answered it, a message is one row that
-    /// never goes away: drawn from this phone's record at first, then waiting
-    /// in the chat's list, then at its place in the chat. When the answer to
-    /// the send was lost, the message is marked only until the list shows that
-    /// it arrived.
-    @Test(arguments: [false, true])
-    func aSentMessageIsOneRowUntilItHasItsPlace(answerIsLost: Bool) async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let client = InstantSendTestsHelpers.Client(rows: 3)
-        let computer = client.chat
-        let sender = InstantSendTestsHelpers.Sender(error: answerIsLost ? ManagementCallError(message: "connection lost") : nil)
-        let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                      sender: sender, client: client)
-        defer { finish(screen) }
-        let chat = screen.controller
-        let submission = chat.submitForTesting()
-        let id = try #require(chat.sentMessages.last?.id)
-        let row = AlfonChatEntry.sentID(id)
-        try #require(await eventually { chat.drawnRows.contains { $0.id == row } })
-        var drawings: [[String]] = []
-        chat.onTranscriptRedrawForTesting = { [weak chat] in
-            guard let chat else { return }
-            drawings.append(chat.drawnRows.map(\.id))
-        }
-        defer { chat.onTranscriptRedrawForTesting = nil }
-
-        try #require(await eventually { await sender.calls == 1 })
-        await sender.finish(.delivered)
-        await submission?.value
-        if answerIsLost { try #require(await eventually { screen.outbox.visibleProblem(for: id) != nil }) }
-        computer.put(.waiting("Instant words", id: id), .chat(isWorking: true))
-        try #require(await eventually { chat.waitingEntries[id] != nil })
-        #expect(await eventually {
-            guard case .sent(let record)? = chat.drawnRows.first(where: { $0.id == row }) else { return false }
-            return record.outboxStanding?.problem == nil && screen.outbox.visibleProblem(for: id) == nil
-        }, "a message that arrived still says that it may not have")
-        #expect(bubble(in: screen)?.text == "Instant words")
-        computer.store(id, message: 4)
-        computer.put(.passage("Here is the answer.", message: 5), .chat(isWorking: false))
-        try #require(await eventually { chat.drawnRows.contains { $0.id == "e:passage:m5#0" } })
-        #expect(bubble(in: screen)?.text == "Instant words")
-        #expect(chat.drawnRows.map(\.id).filter { $0 == row || $0.hasPrefix("e:passage:") }
-                == ["e:passage:m1#0", "e:passage:m2#0", "e:passage:m3#0", row, "e:passage:m5#0"])
-        #expect(drawings.allSatisfy { rows in rows.filter { $0 == row }.count == 1 }, "the message went away or stood twice")
-    }
-
-    /// The computer has the message, but the copy of the chat that this phone
-    /// keeps is from before it. Somebody who opens the chat again sees what
-    /// they wrote while the computer hasn't answered yet.
-    @Test func aDeliveredMessageStandsInAChatThatIsOpenedAgain() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let session = UUID().uuidString
-        let store = SentMessageStore(directory: directory)
-        let copies = ChatListCopies.scratch
-        let conversation: [ChatListSample] = [
-            .person("How is the build?", message: 1), .passage("All tests pass.", message: 2), .chat(isWorking: false),
-        ]
-        let first = try ChatScreenSupport.makeScreen(client: ChatListComputer(conversation), session: session,
-                                                     store: store, copies: copies)
-        try #require(await eventually { first.controller.drawnRows.contains { $0.id == "e:passage:m2#0" } })
-        first.controller.viewWillDisappear(false)
-        first.window.rootViewController = nil
-        first.controller.viewDidDisappear(false)
-        first.window.isHidden = true
-        first.controller.list.close()
-        let kept = ChatListCopies.Key(computer: nil, harness: ConversationHarness.chat, session: session)
-        try #require(await eventually { await copies.has(kept) })
-        // The outbox gets it through while no screen shows the chat.
-        let sentAt = Date(timeIntervalSince1970: 1_797_940_860)
-        let record = SentMessage(text: "And the release?", sentAt: sentAt)
-        _ = await store.append(record, forSession: session)
-        _ = await store.markDelivered(id: record.id, forSession: session)
-
-        let silent = ChatListComputer(conversation)
-        silent.refuse("runner_unavailable")
-        let second = try ChatScreenSupport.makeScreen(client: silent, session: session, store: store, copies: copies)
-        defer { second.window.isHidden = true }
-        try #require(await eventually { second.controller.drawnRows.contains { $0.id == "e:passage:m2#0" } })
-        await second.controller.sentReadTask?.value
-        #expect(await eventually {
-            second.controller.drawnRows.filter { $0.id == AlfonChatEntry.sentID(record.id) }.count == 1
-        }, "a message that was delivered is missing until the computer answers")
-    }
 
     /// Nothing says of an old record whether its message arrived. It's from
     /// long before anything the screen holds, so it must not stand at the
@@ -537,29 +379,13 @@ extension InstantSendTests {
         let session = UUID().uuidString
         let store = SentMessageStore(directory: directory)
         let old = SentMessage(text: "Earlier send", sentAt: Date(timeIntervalSince1970: 1_700_000_000))
-        _ = await store.append(old, forSession: session)
-        let screen = try await screen(session: session, store: store, sender: InstantSendTestsHelpers.Sender(), rows: 30)
+        await store.keep(old, forSession: session)
+        let screen = try await screen(session: session, store: store, rows: 30)
         defer { finish(screen) }
-        await screen.controller.sentReadTask?.value
-        #expect(screen.controller.sentMessages.map(\.id) == [old.id])
+        await screen.controller.own.reading?.value
+        #expect(await store.messages(forSession: session).map(\.id) == [old.id])
         screen.controller.refreshScreen()
         #expect(!screen.controller.drawnRows.contains { $0.id == AlfonChatEntry.sentID(old.id) })
-    }
-
-    @Test func failedLocalWriteDoesNotRefuseTransport() async throws {
-        let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: directory) }
-        try Data("not a directory".utf8).write(to: directory)
-        let sender = InstantSendTestsHelpers.Sender()
-        let screen = try await screen(session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
-        defer { finish(screen) }
-        let submit = screen.controller.submitForTesting()
-        let entered = await eventually { await sender.calls == 1 }
-        #expect(entered)
-        await sender.finish(.delivered)
-        await submit?.value
-        #expect(screen.field.text.isEmpty)
     }
 
     @Test func chipDisplayImageIsTransientInPersistedAttachments() throws {
@@ -575,35 +401,28 @@ extension InstantSendTests {
 }
 
 extension InstantSendTests {
-    @Test func connectionReadoutShowsLatestSendLatencyAndStoreSize() async throws {
+    @Test func connectionReadoutShowsLatestSendLatency() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
-        let sender = InstantSendTestsHelpers.Sender()
         let screen = try await screen(session: UUID().uuidString,
-            store: SentMessageStore(directory: directory), sender: sender)
+            store: SentMessageStore(directory: directory))
         defer { finish(screen) }
         #expect(screen.diagnostic.latest == nil)
         sendButton(in: screen.controller)?.sendActions(for: .touchUpInside)
         let measured = await eventually {
-            screen.diagnostic.latest?.milliseconds != nil && screen.diagnostic.latest?.storeBytes != nil
+            screen.diagnostic.latest?.milliseconds != nil
         }
         try #require(measured)
         let sample = try #require(screen.diagnostic.latest)
-        #expect(try #require(sample.milliseconds) >= 0)
-        let file = try #require(FileManager.default.contentsOfDirectory(at: directory,
-            includingPropertiesForKeys: nil).first)
-        let bytes = try Data(contentsOf: file).count
-        #expect(sample.storeBytes == bytes)
-        let facts = DiagnosticsLocalFacts.messageSnapshot(send: sample, interval: nil, refusals: [])
         let milliseconds = try #require(sample.milliseconds)
+        #expect(milliseconds >= 0)
+        let facts = DiagnosticsLocalFacts.messageSnapshot(send: sample, interval: nil, refusals: [])
         #expect(facts.timeToAppearMilliseconds == .recorded(milliseconds))
-        #expect(facts.sendHistoryBytes == .recorded(bytes))
         let root = TestFolders.repository
         let source = try String(contentsOf: root.appendingPathComponent("Alfonso/Diagnostics/DiagnosticsLocalFacts.swift"),
                                 encoding: .utf8)
         #expect(source.contains("let send = SendBubbleDiagnostics.shared.latest"),
                 "the live Messages and files reader must use the recorded send measurement")
-        await sender.finish()
         _ = await eventually { screen.field.isEditable }
     }
 
@@ -612,50 +431,35 @@ extension InstantSendTests {
         diagnostic.begin(id: "older")
         diagnostic.begin(id: "newer")
         diagnostic.bubbleBecameVisible(id: "older", milliseconds: 800)
-        diagnostic.recordStoreSize(id: "older", bytes: 3000)
         #expect(diagnostic.latest == SendBubbleDiagnostics.Sample(id: "newer"))
         diagnostic.bubbleBecameVisible(id: "newer", milliseconds: 4)
-        diagnostic.recordStoreSize(id: "newer", bytes: 200)
         #expect(diagnostic.latest?.milliseconds == 4)
-        #expect(diagnostic.latest?.storeBytes == 200)
     }
 }
 
 extension InstantSendTests {
-    @Test func reopenedDefaultControllersRetainBothRecordsAfterLateDelivery() async throws {
+    @Test func reopenedControllersShareTheSameStoreForSentPreviews() async throws {
         let session = "shared-default-\(UUID().uuidString)"
-        let sender = InstantSendTestsHelpers.Sender()
         let client = InstantSendTestsHelpers.Client(rows: 0)
-        let first = AlfonChatViewController(
-            agentLabel: "First screen", session: session, sender: sender,
-            client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
-        let reopened = AlfonChatViewController(
-            agentLabel: "Reopened screen", session: session, sender: sender,
-            client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
-        let route = ConversationScreenController(
-            label: "Route", session: session,
-            sender: sender, client: client, levelWiring: .fixture())
-        let transcript = WorkTranscriptViewController.make(
-            route: .init(computerKey: nil, harness: ConversationHarness.chat, session: session, title: "Read only"),
-            client: SharedStoreTranscriptClient(), levelWiring: .fixture(), pushPeerThread: { _ in })
+        let (first, reopened, route, transcript) = withIsolatedChatStores {
+            let first = AlfonChatViewController(agentLabel: "First screen", session: session,
+                client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
+            let reopened = AlfonChatViewController(agentLabel: "Reopened screen", session: session,
+                client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
+            let route = ConversationScreenController(label: "Route", session: session, client: client, levelWiring: .fixture())
+            let transcript = WorkTranscriptViewController.make(
+                route: .init(computerKey: nil, harness: ConversationHarness.chat, session: session, title: "Read only"),
+                client: SharedStoreTranscriptClient(), levelWiring: .fixture(), pushPeerThread: { _ in })
+            return (first, reopened, route, transcript)
+        }
         let readOnly = try #require(transcript as? ConversationScreenController)
-        #expect(first.sentStoreForTesting === SentMessageStore.shared)
-        #expect(reopened.sentStoreForTesting === SentMessageStore.shared)
-        #expect(route.chat.sentStoreForTesting === SentMessageStore.shared)
-        #expect(readOnly.chat.sentStoreForTesting === SentMessageStore.shared)
-
-        let original = SentMessage(text: "First screen's in-flight message")
-        let newer = SentMessage(text: "Reopened screen's message")
-        _ = await first.sentStoreForTesting.append(original, forSession: session)
-        _ = await reopened.sentStoreForTesting.append(newer, forSession: session)
-        // The older screen finishes last, after the reopened screen's append.
-        let afterDelivery = await first.sentStoreForTesting.markDelivered(id: original.id, forSession: session)
-        #expect(afterDelivery.map(\.id) == [original.id, newer.id])
-        #expect(afterDelivery.first?.deliveredAt != nil)
-        let onDisk = await SentMessageStore().messages(forSession: session)
-        #expect(onDisk.map(\.id) == [original.id, newer.id])
-        #expect(onDisk.first?.deliveredAt != nil)
-        _ = await first.sentStoreForTesting.remove(id: original.id, forSession: session)
-        _ = await reopened.sentStoreForTesting.remove(id: newer.id, forSession: session)
+        let original = SentMessage(text: "First screen's message", sentAt: Date(timeIntervalSince1970: 1))
+        let newer = SentMessage(text: "Reopened screen's message", sentAt: Date(timeIntervalSince1970: 2))
+        await reopened.store.keep(newer, forSession: session)
+        await first.store.keep(original, forSession: session)
+        for chat in [route.chat, readOnly.chat] {
+            #expect(chat.store === first.store)
+            #expect(await chat.store.messages(forSession: session).map(\.id) == [original.id, newer.id])
+        }
     }
 }

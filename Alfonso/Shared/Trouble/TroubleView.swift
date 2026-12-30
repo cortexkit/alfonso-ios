@@ -18,11 +18,12 @@ final class TroubleView: UIView {
     /// - Parameters:
     ///   - lead: What the page itself says before the reason, such as what became of the request, with the space or mark that
     ///     follows it. It stands on the same line in ``Look/line(_:_:_:isCentered:)`` and nowhere else.
+    ///   - place: Where the page knows that the step leads, when it's more exact than what the reason says.
     ///   - open: Opens a place of the app. Without it there's no button for a step.
     ///   - openPage: Opens a web page that helps, in the person's browser.
     ///   - tryAgain: Sends the same request again. The button only shows when that does no harm.
     static func box(_ trouble: Trouble, look: Look = .card, after lead: String? = nil, width: CGFloat, category: UIContentSizeCategory,
-                    text: CauseText = CauseText(), open: ((TroublePlace) -> Void)? = nil,
+                    text: CauseText = CauseText(), place: TroublePlace? = nil, open: ((TroublePlace) -> Void)? = nil,
                     openPage: @escaping (URL) -> Void = { UIApplication.shared.open($0) }, tryAgain: (() -> Void)? = nil,
                     copyDestination: TextCopyDestination? = nil) -> MenuBox {
         let padding: CGFloat = look == .card ? 16 : 0
@@ -34,7 +35,7 @@ final class TroubleView: UIView {
         if let page = trouble.first.page.flatMap(URL.init(string:)) {
             layout.addButton(String(localized: .Trouble.openProviderPage)) { openPage(page) }
         }
-        if let open, let place = trouble.first.step?.place { layout.addButton(place.title) { open(place) } }
+        if let open, let place = place ?? trouble.first.step?.place { layout.addButton(place.title) { open(place) } }
         if let tryAgain, trouble.first.canTryAgain { layout.addButton(String(localized: .Trouble.tryAgain), action: tryAgain) }
         let content = MenuBox(size: CGSize(width: layout.width, height: layout.height)) { [layout] in TroubleView(layout) }
         guard look == .card else { return content }

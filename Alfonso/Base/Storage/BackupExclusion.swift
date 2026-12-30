@@ -26,7 +26,7 @@ package enum BackupExclusion {
         }
     }
 
-    private static func exclude(_ url: URL, fileManager: FileManager) {
+    package static func exclude(_ url: URL, fileManager: FileManager = .default) {
         var url = url
         guard fileManager.fileExists(atPath: url.path),
               (try? url.resourceValues(forKeys: [.isExcludedFromBackupKey]))?.isExcludedFromBackup != true else { return }

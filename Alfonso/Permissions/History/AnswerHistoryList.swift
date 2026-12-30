@@ -1,117 +1,81 @@
+import SignedKit
 import UIKit
 
-/// What the Permissions page shows while "History" is chosen, as one value: the
-/// page draws again only when it changed.
+/// The history as drawn, without changing the order or the meaning of the rules' rows.
 @MainActor
 struct AnswerHistoryList: Equatable {
+    typealias Rules = HistoryRules
+
     struct Row: Equatable {
-        let answer: String?
-        let tone: AnswerHistoryWords.Tone
-        let title: String
-        let asker: String?
-        let place: String?
-        let time: String
+        let key: String
+        let title: [PermissionText]
+        let asker: [PermissionText]
+        let answer: [PermissionText]
+        let by: PermissionText
+        let day: PermissionText
+        let time: PermissionText
+        let refusal: Bool
         let creature: UIImage?
-        let day: String
-        let opens: Bool
-        let located: LocatedAnswer
-        var titleLanguage: String? = nil
-        var answerLanguage: String? = nil
-        var askerLanguage: String? = nil
 
-        /// VoiceOver reads a row as one button, with the day that a glance finds in the heading.
-        var spoken: String { spokenParts.map(\.text).joined(separator: ", ") }
-
-        var spokenParts: [PermissionText] {
-            [PermissionText(title, language: titleLanguage), asker.map { PermissionText($0, language: askerLanguage) },
-             answer.map { PermissionText($0, language: answerLanguage) }, place.map { PermissionText($0) },
-             PermissionText(day), PermissionText(time)].compactMap { $0 }
-        }
+        var spoken: [PermissionText] { (title + asker + answer + [by, day, time]).filter { !$0.text.isEmpty } }
     }
 
     struct Day: Equatable {
-        let title: String
+        let title: PermissionText
         var rows: [Row]
     }
 
-    static let reading = String(localized: .Permissions.answersReading)
-    static let empty = String(localized: .Permissions.answersEmpty)
-    static let emptyFiltered = String(localized: .Permissions.answersEmptyFiltered)
+    let page: Rules.Page
+    private(set) var days: [Day] = []
 
-    var days: [Day] = []
-    var absences: [TroubleNote] = []
-    var unreachable: TroubleNote?
-    var isLoading = false
-    var isReadingOn = false
-    var isEmpty = false
-    var filters = AnswerHistoryFilters.Choice()
-
-    init(_ model: AnswerHistoryModel, now: Date, languages: [String] = Bundle.main.preferredLocalizations, creature: (String) -> UIImage?) {
-        let names = model.names
-        for located in model.answers {
-            let entry = located.entry
-            let text = AnswerHistoryText(located, names: names, languages: languages)
-            let summary = text.summary, answer = text.answer, asker = text.asker(names: names)
-            let day = AnswerHistoryWords.day(entry.answeredAt, now: now)
-            let row = Row(answer: answer?.text, tone: AnswerHistoryWords.tone(entry), title: summary.text,
-                          asker: asker?.text, place: AnswerHistoryWords.place(located, names: names),
-                          time: AnswerHistoryWords.time(entry.answeredAt), creature: entry.shownFonsoID.flatMap(creature),
-                          day: day, opens: entry.opensPage, located: located,
-                          titleLanguage: summary.language, answerLanguage: answer?.language, askerLanguage: asker?.language)
-            if days.last?.title == day { days[days.count - 1].rows.append(row) } else { days.append(Day(title: day, rows: [row])) }
+    init(_ page: Rules.Page, says: PermissionSays, creature: (String) -> UIImage?) {
+        self.page = page
+        for row in page.rows {
+            let day = says(row.day)
+            let shown = Row(key: row.key, title: says.history(row.title), asker: row.asker.flatMap(says.history), answer: says.history(row.answer),
+                            by: says(row.by), day: day, time: HistoryTime.row(row.at, language: row.time.language),
+                            refusal: row.refusal, creature: row.fonso.flatMap(creature))
+            if days.last?.title == day { days[days.count - 1].rows.append(shown) } else { days.append(Day(title: day, rows: [shown])) }
         }
-        absences = model.absences
-        unreachable = model.unreachable
-        isLoading = model.isLoading
-        isReadingOn = model.isReadingOn
-        isEmpty = model.isEmpty
-        filters = .init(answerer: model.answerer, fonsoID: model.fonsoID, fonsos: model.fonsos)
     }
 
-    func boxes(width: CGFloat, category: UIContentSizeCategory, open: @escaping (LocatedAnswer) -> Void) -> [MenuBox] {
-        let layout = AnswerHistoryLayout(width: width, category: category)
-        var result: [MenuBox] = absences.enumerated().map { index, line in layout.note(line).inset(top: index == 0 ? 12 : 4) }
+    func boxes(_ layout: AnswerHistoryLayout, driver: HistoryDriver, open: @escaping (String) -> Void) -> [MenuBox] {
+        let width = layout.width, category = layout.category
+        let permissions = PermissionsLayout(width: width, category: category, says: layout.says)
+        var result: [MenuBox] = []
+        for deletion in page.deletions {
+            var boxes = [permissions.notes([deletion.words])]
+            if deletion.isOver {
+                boxes.append(.capsule(String(localized: .Asks.askPageClose), font: PaperText.font(.footnote, category: category, weight: .semibold),
+                                      width: width) { driver.tell(.putAway(computer: deletion.computer)) })
+            }
+            result.append(.column(boxes, gap: 6, width: width).inset(top: 12))
+        }
+        result += page.notes.enumerated().map { index, note in
+            let lines = [note.title, note.text].compactMap(\.self).map { layout.note(layout.says($0)) }
+            return .column(lines, gap: 2, width: width).inset(top: index == 0 ? 12 : 4)
+        }
         for day in days {
             result.append(layout.heading(day.title).inset(top: 20))
             result.append(.scrollGroup(day.rows.enumerated().map { index, row in
-                layout.row(row, divider: index < day.rows.count - 1) { open(row.located) }
+                layout.row(row, divider: index < day.rows.count - 1) { open(row.key) }
             }, width: width, top: 10, style: .paper))
         }
-        if let unreachable {
-            result.append(PermissionsLayout(width: width, category: category).notices([unreachable]).inset(top: 16))
-        }
-        if isLoading {
-            result.append(Self.reading(width: width, category: category).inset(top: 28))
-        } else if isEmpty {
-            result.append(MenuBox.text(filters.isStart ? Self.empty : Self.emptyFiltered, PaperText.font(.subheadline, category: category),
-                                       PaperPalette.inkSoft, width: width, alignment: .center).inset(top: 28, width: width, centered: true))
-        } else if isReadingOn {
-            result.append(MenuBox.column([.spinner(PaperPalette.inkSoft, category: category)], gap: 0, centered: true, width: width).inset(top: 16))
-        }
-        return result
-    }
-
-    /// Where each answer's row starts in a column of `boxes`, in the list's order.
-    func tops(in boxes: [MenuBox], from start: CGFloat) -> [(id: LocatedAnswer.Key, top: CGFloat)] {
-        var ids = days.flatMap(\.rows).map(\.located.id)[...]
-        var result: [(id: LocatedAnswer.Key, top: CGFloat)] = []
-        var y = start
-        for box in boxes {
-            defer { y += box.size.height }
-            guard let group = box.group else { continue }
-            var top = y + group.top
-            for row in group.rows {
-                guard let id = ids.popFirst() else { return result }
-                result.append((id, top))
-                top += row.size.height
+        if let empty = page.empty {
+            let words = layout.says(empty.words)
+            var boxes = [MenuBox.text(words.text, PaperText.font(.subheadline, category: category), PaperPalette.inkSoft,
+                                      width: width, alignment: .center).speaking(words.language)]
+            if page.isReading { boxes.insert(.spinner(PaperPalette.inkSoft, category: category), at: 0) }
+            if let reset = empty.reset {
+                let words = layout.says(reset)
+                boxes.append(.capsule(words.text, font: PaperText.font(.subheadline, category: category, weight: .semibold),
+                                      width: width, perform: driver.showAll).speaking(words.language))
             }
+            result.append(.column(boxes, gap: 12, centered: true, width: width).inset(top: 28))
+        } else if let older = page.older {
+            result.append(.column([.spinner(PaperPalette.inkSoft, category: category), layout.note(layout.says(older))],
+                                  gap: 8, centered: true, width: width).inset(top: 16))
         }
         return result
-    }
-
-    private static func reading(width: CGFloat, category: UIContentSizeCategory) -> MenuBox {
-        .column([.spinner(PaperPalette.inkSoft, category: category),
-                 .text(reading, PaperText.font(.footnote, category: category), PaperPalette.inkSoft, width: width, alignment: .center)],
-                gap: 12, centered: true, width: width)
     }
 }

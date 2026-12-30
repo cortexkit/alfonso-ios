@@ -50,16 +50,19 @@ struct VaultAnswersTests {
     /// One run of the app. Its folder stays for the next one.
     private final class Run: Sendable {
         let hands: Hands, answers: VaultAnswers, folder: URL
-        let news = Synchronization.Mutex<[ApprovalMachine.VaultNews]>([]), handed = Synchronization.Mutex<[ApprovalMachine.Handed]>([])
+        let news = Synchronization.Mutex<[ApprovalMachine.VaultNews]>([]), ofRecords = Synchronization.Mutex<[VaultAnswers.RecordsNews]>([])
+        let handed = Synchronization.Mutex<[ApprovalMachine.Handed]>([])
         private let work: [Task<Void, Never>]
 
         init(_ folder: URL, computers: Set<String> = [vault, cards], ends: [SignedAnswers.Outcome]) {
             let hands = Hands(folder), answers = VaultAnswers(hands: hands, store: VaultAnswerStore(folder: folder), computers: computers)
             hands.state.withLock { $0.ends = ends }
             (self.hands, self.answers, self.folder) = (hands, answers, folder)
-            let (told, more) = AsyncStream<ApprovalMachine.VaultNews>.makeStream()
-            work = [Task { await answers.run() }, Task { for await one in answers.news { more.yield(one) } }]
+            let (told, more) = AsyncStream<ApprovalMachine.VaultNews>.makeStream(), (toldOfRecords, moreOfRecords) = AsyncStream<VaultAnswers.RecordsNews>.makeStream()
+            work = [Task { await answers.run() }, Task { for await one in answers.news { more.yield(one) } },
+                    Task { for await one in answers.recordsNews() { moreOfRecords.yield(one) } }]
             let news = self
+            Task { [weak news] in for await one in toldOfRecords { news?.ofRecords.withLock { $0.append(one) } } }
             Task { [weak news] in for await one in told { news?.news.withLock { $0.append(one) } } }
             for computer in computers { answers.tell(computer, isHere: true) }
         }
@@ -69,6 +72,10 @@ struct VaultAnswersTests {
         func allow() {
             answers.take(.init(card: .init(computer: cards, id: "card:fiction", round: 2), vault: vault, call: .secretApprove, params: params, requests: ["r1"],
                                allOrNothing: false, answer: answer, tapped: 0, until: 10_900_000)) { [weak self] end in self?.handed.withLock { $0.append(end) } }
+        }
+
+        func confirm() {
+            answers.take(.init(computer: vault, ids: ["r-one", "r-two"], params: params, about: "about them", until: 10_900_000))
         }
 
         var sent: [ApprovalMachine.Call] { hands.state.withLock { $0.sent } }
@@ -134,6 +141,23 @@ struct VaultAnswersTests {
         try await run.until("the page heard") { !run.handed.withLock { $0 }.isEmpty }
         await run.answers.finishForTest()
         #expect(run.handed.withLock { $0 } == [.notSent] && run.sent.isEmpty)
+    }
+
+    @Test func signedRecordsAreKeptBeforeTheyLeaveAndGoAgainAfterANewStart() async throws {
+        let folder = Self.folder()
+        var run: Run? = Run(folder, ends: [.unknown])
+        run?.confirm()
+        try await run?.until("they left twice") { run?.sent.count == 2 }
+        #expect(run?.hands.state.withLock { $0.kept[0] }.contains { $0.hasSuffix(".records.json") } == true)
+        #expect(run?.sent.allSatisfy { $0.operation == "fleet.record_publish" && $0.computer == Self.vault && $0.params == Self.params } == true)
+        run = nil
+
+        let taken = Data(#"{"records":[{"id":"r-one","state":"queued"},{"id":"r-two","state":"queued"}]}"#.utf8)
+        let next = Run(folder, ends: [.ran(answer: .body(body: taken))])
+        try await next.until("the computer has them") { next.files.isEmpty && next.ofRecords.withLock { $0 }.last?.state == .taken }
+        #expect(next.sent.map(\.params) == [Self.params])
+        #expect(next.ofRecords.withLock { $0 }.allSatisfy { $0.about == "about them" && $0.computer == Self.vault })
+        #expect(next.hands.state.withLock { $0.failures } == 0)
     }
 
     @Test func whatIsLeftOfARemovedComputerGoes() async throws {

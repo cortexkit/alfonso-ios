@@ -143,6 +143,9 @@ actor SecretFakeVault: ManagementClient {
         case lost
         /// No answer for a long while, so a screen stays in its loading state.
         case hang
+
+        /// Three ends that don't say whether a change was made: no answer, one of the computer in place of the vault, and a failed write.
+        static let provingNothing: [Self] = [.lost, .errorFrame("fed_reply_timeout"), .refusal("store_error", "transient")]
     }
 
     struct Call: Sendable, Equatable {
@@ -175,6 +178,7 @@ actor SecretFakeVault: ManagementClient {
     private var withheld: Set<String> = []
     /// What the vault module says that it can do beyond its operations.
     private var provided: Set<String> = []
+    private var catalogued: Set<String> = []
 
     /// When true, every tracked call is given a new effect id, as SubcFed
     /// gives a mutation one; otherwise tracked calls carry none.
@@ -273,6 +277,7 @@ actor SecretFakeVault: ManagementClient {
     func setOffered(_ value: Bool) { offered = value }
     func withhold(_ method: FedOperation) { withheld.insert(method.rawValue) }
     func provide(_ capabilities: Set<String>) { provided = capabilities }
+    func advertise(_ operations: [FedOperation]) { catalogued.formUnion(operations.map(\.rawValue)) }
 
     func calls(_ method: FedOperation) -> [Call] {
         calls.filter { $0.method == method.rawValue }
@@ -289,6 +294,11 @@ actor SecretFakeVault: ManagementClient {
     func isOperationAvailable(_ method: String) async -> Bool {
         await catalogGate?.wait()
         return offered && !withheld.contains(method)
+    }
+
+    func listsOperation(_ method: String) async -> Bool? {
+        guard catalogued.contains(method) else { return nil }
+        return await isOperationAvailable(method)
     }
 
     func moduleProvides(_ capability: String, module: String) async -> Bool {

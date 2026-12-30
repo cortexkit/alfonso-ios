@@ -4832,7 +4832,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Önceki değişiklikler eksik olabilir."
+            "value": "Daha önceki değişiklikler burada olmayabilir."
           }
         }
       }
@@ -8270,7 +8270,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Neler yeni"
+            "value": "Yenilikler"
           }
         }
       }
@@ -9021,24 +9021,6 @@
         }
       }
     },
-    "project_no_folders": {
-      "comment": "In place of a project’s folders.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No folders for this project."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu projenin klasörü yok."
-          }
-        }
-      }
-    },
     "project_no_replacement": {
       "comment": "Before a change of the project’s memory pack back to the default.",
       "extractionState": "manual",
@@ -9341,24 +9323,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Okunuyor…"
-          }
-        }
-      }
-    },
-    "project_reading_folders": {
-      "comment": "In place of a project’s folders while the computer is asked.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reading folders…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klasörler okunuyor…"
           }
         }
       }

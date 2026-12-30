@@ -1,0 +1,2090 @@
+{
+  "answered": {
+    "turns": [
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [
+          {
+            "id": 3,
+            "operation": "flow.restore_resume",
+            "params": "{\"run\":\"finish-repeat\",\"review_id\":\"d98940eb77fb402fd2169aa5eca55d8a0aaebfbd8ffef6882198a7770ab02bdd\",\"choice\":\"keep_all_off\"}"
+          }
+        ],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": 3
+      }
+    ],
+    "cards": [
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": false,
+          "sending": "keep_all_off"
+        },
+        "notice": {
+          "kind": "waiting",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Checking your choice."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": null,
+          "check_again": null
+        }
+      },
+      {
+        "status": "empty",
+        "card": null,
+        "notice": {
+          "kind": "confirmed",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Choice recorded: Keep all off."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": "keep_all_off",
+          "check_again": null
+        }
+      }
+    ],
+    "reminders": [],
+    "rows": []
+  },
+  "lost": {
+    "turns": [
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [
+          {
+            "id": 3,
+            "operation": "flow.restore_resume",
+            "params": "{\"run\":\"finish-repeat\",\"review_id\":\"d98940eb77fb402fd2169aa5eca55d8a0aaebfbd8ffef6882198a7770ab02bdd\",\"choice\":\"switch_back_on\"}"
+          }
+        ],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 4,
+            "operation": "flow.restore_status",
+            "params": "{\"run\":\"finish-repeat\"}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": 3
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      }
+    ],
+    "cards": [
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": false,
+          "sending": "switch_back_on"
+        },
+        "notice": {
+          "kind": "waiting",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Checking your choice."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": null,
+          "check_again": null
+        }
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": false,
+          "sending": "switch_back_on"
+        },
+        "notice": {
+          "kind": "waiting",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Checking your choice."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": null,
+          "check_again": null
+        }
+      },
+      {
+        "status": "empty",
+        "card": null,
+        "notice": {
+          "kind": "confirmed",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Choice recorded: Keep all off."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": "keep_all_off",
+          "check_again": null
+        }
+      }
+    ],
+    "reminders": [],
+    "rows": []
+  },
+  "replaced": {
+    "turns": [
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 3,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 5,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [
+          {
+            "id": 7,
+            "operation": "flow.restore_resume",
+            "params": "{\"run\":\"restore-run\",\"review_id\":\"bdf46a27a5a5e88b465367d8fb91bc0015d3ceffe2fcc7b60951cb6096560029\",\"choice\":\"keep_all_off\"}"
+          }
+        ],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      }
+    ],
+    "cards": [
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 2
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 2
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": false,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "There are no automations to switch back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 4,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "reminders": {
+            "key": 4,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 4,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Done"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": null,
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": {
+          "kind": "changed",
+          "words": {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "This has changed since you looked. Check it again."
+                  }
+                }
+              ]
+            },
+            "causes": []
+          },
+          "confirmed": null,
+          "check_again": null
+        }
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "There are no automations to switch back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 6,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "reminders": {
+            "key": 6,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 0
+          },
+          "buttons": [
+            {
+              "key": 6,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Done"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": null,
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      }
+    ],
+    "reminders": [],
+    "rows": []
+  },
+  "details": {
+    "turns": [
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "operation": "flow.restore_status",
+            "params": "{}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [
+          {
+            "id": 3,
+            "operation": "flow.restore_status",
+            "params": "{\"run\":\"restore-run\",\"review_id\":\"0b5eb2d7298e60d2710c26918a67825b5c08b15250980518fbd241d7a7d2d536\",\"offset\":0}"
+          }
+        ],
+        "changes": [],
+        "unexpected": null
+      },
+      {
+        "asks": [],
+        "changes": [],
+        "unexpected": null
+      }
+    ],
+    "cards": [
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 2
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": null,
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 2
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": {
+            "can_go_on": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Can go on"
+                    }
+                  }
+                ]
+              },
+              "intro": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Off since "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": null
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " was brought back. They go on from now when you switch them back on."
+                    }
+                  }
+                ]
+              },
+              "count": 1
+            }
+          },
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      },
+      {
+        "status": "pending",
+        "card": {
+          "heading": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Studio",
+                  "of": "computer",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " was brought back"
+                }
+              }
+            ]
+          },
+          "intro": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Its automations are off. Choose whether to switch them back on."
+                }
+              }
+            ]
+          },
+          "can_go_on": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Automations that can go on"
+                  }
+                }
+              ]
+            },
+            "count": 1
+          },
+          "reminders": {
+            "key": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminders to check"
+                  }
+                }
+              ]
+            },
+            "count": 2
+          },
+          "buttons": [
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Switch "
+                    }
+                  },
+                  {
+                    "count": {
+                      "count": 1
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " back on"
+                    }
+                  }
+                ]
+              },
+              "choice": "switch_back_on"
+            },
+            {
+              "key": 2,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Keep all off"
+                    }
+                  }
+                ]
+              },
+              "choice": "keep_all_off"
+            }
+          ],
+          "advice": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "If you switch them back on, they resume from now. Missed runs aren’t repeated. You can also switch them on one at a time later."
+                }
+              }
+            ]
+          },
+          "detail": {
+            "reminders": {
+              "title": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Reminders to check"
+                    }
+                  }
+                ]
+              },
+              "intro": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "They were due before "
+                    }
+                  },
+                  {
+                    "name": {
+                      "text": "Studio",
+                      "of": "computer",
+                      "id": null
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": " was brought back. They don’t come again by themselves."
+                    }
+                  }
+                ]
+              },
+              "incomplete": null,
+              "next_offset": null,
+              "next_key": null,
+              "rows": [
+                {
+                  "flow_id": "reminder-note",
+                  "agent_id": "Fonso",
+                  "heading": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "Reminder for "
+                        }
+                      },
+                      {
+                        "time": {
+                          "at": 90,
+                          "form": "moment"
+                        }
+                      }
+                    ]
+                  },
+                  "title": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "“"
+                        }
+                      },
+                      {
+                        "quote": {
+                          "text": "Café 🧭 Send a note",
+                          "from": null
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": "”"
+                        }
+                      }
+                    ]
+                  },
+                  "note": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "“"
+                        }
+                      },
+                      {
+                        "quote": {
+                          "text": "Café 🧭 Send a note",
+                          "from": null
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": "”"
+                        }
+                      }
+                    ]
+                  },
+                  "outcome": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "The backup shows no start. The old computer may have sent it later."
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "flow_id": "reminder-unknown",
+                  "agent_id": null,
+                  "heading": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "Reminder for "
+                        }
+                      },
+                      {
+                        "time": {
+                          "at": 91,
+                          "form": "moment"
+                        }
+                      }
+                    ]
+                  },
+                  "title": null,
+                  "note": null,
+                  "outcome": {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "It started, but the backup has no result. You may already have received it."
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "can_press": true,
+          "sending": null
+        },
+        "notice": null
+      }
+    ],
+    "reminders": [
+      {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Reminders to check"
+              }
+            }
+          ]
+        },
+        "intro": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "They were due before "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " was brought back. They don’t come again by themselves."
+              }
+            }
+          ]
+        },
+        "incomplete": null,
+        "next_offset": null,
+        "next_key": null,
+        "rows": [
+          {
+            "flow_id": "reminder-note",
+            "agent_id": "Fonso",
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminder for "
+                  }
+                },
+                {
+                  "time": {
+                    "at": 90,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "“"
+                  }
+                },
+                {
+                  "quote": {
+                    "text": "Café 🧭 Send a note",
+                    "from": null
+                  }
+                },
+                {
+                  "words": {
+                    "text": "”"
+                  }
+                }
+              ]
+            },
+            "note": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "“"
+                  }
+                },
+                {
+                  "quote": {
+                    "text": "Café 🧭 Send a note",
+                    "from": null
+                  }
+                },
+                {
+                  "words": {
+                    "text": "”"
+                  }
+                }
+              ]
+            },
+            "outcome": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "The backup shows no start. The old computer may have sent it later."
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "flow_id": "reminder-unknown",
+            "agent_id": null,
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Reminder for "
+                  }
+                },
+                {
+                  "time": {
+                    "at": 91,
+                    "form": "moment"
+                  }
+                }
+              ]
+            },
+            "title": null,
+            "note": null,
+            "outcome": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "It started, but the backup has no result. You may already have received it."
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "rows": [
+      {
+        "would_resume": true,
+        "can_go_on": true,
+        "restore_pending": true,
+        "label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Off since "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " was brought back"
+              }
+            }
+          ]
+        },
+        "causes": []
+      },
+      {
+        "would_resume": false,
+        "can_go_on": false,
+        "restore_pending": true,
+        "label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Off since "
+              }
+            },
+            {
+              "name": {
+                "text": "Studio",
+                "of": "computer",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " was brought back"
+              }
+            }
+          ]
+        },
+        "causes": [
+          {
+            "text": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "The restored computer couldn’t verify this automation."
+                  }
+                }
+              ]
+            },
+            "advice": null,
+            "step": null
+          }
+        ]
+      }
+    ]
+  }
+}

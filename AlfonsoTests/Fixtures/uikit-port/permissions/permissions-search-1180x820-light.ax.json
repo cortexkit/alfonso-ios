@@ -49,7 +49,7 @@
         16
       ]
     ],
-    "label" : "Checked 3 min ago",
+    "label" : "Checked just now",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -121,7 +121,7 @@
         63.5
       ]
     ],
-    "label" : "Read the shared calendar",
+    "label" : "Read reminders",
     "readingOrder" : 6,
     "traits" : 1,
     "value" : "home-mac"
@@ -133,16 +133,17 @@
     "frame" : [
       [
         20,
-        333.5
+        313.5
       ],
       [
         1140,
-        36
+        64
       ]
     ],
-    "label" : "Cedar",
+    "label" : "Read the shared calendar",
     "readingOrder" : 7,
-    "traits" : 1
+    "traits" : 1,
+    "value" : "home-mac"
   },
   {
     "customActions" : [
@@ -155,13 +156,13 @@
       ],
       [
         1140,
-        64
+        63.5
       ]
     ],
-    "label" : "Create calendar events",
+    "label" : "Show the weather",
     "readingOrder" : 8,
     "traits" : 1,
-    "value" : "work-laptop · Ends tomorrow"
+    "value" : "home-mac"
   },
   {
     "customActions" : [
@@ -170,14 +171,14 @@
     "frame" : [
       [
         20,
-        441.5
+        441
       ],
       [
         1140,
-        63.5
+        63
       ]
     ],
-    "label" : "Read calendar events",
+    "label" : "Write a note",
     "readingOrder" : 9,
     "traits" : 1,
     "value" : "home-mac"
@@ -189,14 +190,14 @@
     "frame" : [
       [
         20,
-        525
+        524
       ],
       [
         1140,
         36
       ]
     ],
-    "label" : "Dune",
+    "label" : "Bram",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -207,15 +208,166 @@
     "frame" : [
       [
         20,
-        569
+        568
       ],
       [
         1140,
         63.5
       ]
     ],
-    "label" : "Update calendar events",
+    "label" : "Read reminders",
     "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        631.5
+      ],
+      [
+        1140,
+        63
+      ]
+    ],
+    "label" : "Read the inbox",
+    "readingOrder" : 12,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        714.5
+      ],
+      [
+        1140,
+        36
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 13,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        758.5
+      ],
+      [
+        1140,
+        82
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 14,
+    "traits" : 1,
+    "value" : "Broad access, work-laptop"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        840.5
+      ],
+      [
+        1140,
+        82.5
+      ]
+    ],
+    "label" : "Create calendar events",
+    "readingOrder" : 15,
+    "traits" : 1,
+    "value" : "work-laptop, Until December 4 at 10:49"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        923
+      ],
+      [
+        1140,
+        64
+      ]
+    ],
+    "label" : "Read calendar events",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        987
+      ],
+      [
+        1140,
+        82
+      ]
+    ],
+    "label" : "Read files",
+    "readingOrder" : 17,
+    "traits" : 1,
+    "value" : "One of Cedar’s workers, home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1069
+      ],
+      [
+        1140,
+        82
+      ]
+    ],
+    "label" : "Read notes",
+    "readingOrder" : 18,
+    "traits" : 1,
+    "value" : "One of Cedar’s workers, home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1151
+      ],
+      [
+        1140,
+        63.5
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 19,
     "traits" : 1,
     "value" : "home-mac"
   }

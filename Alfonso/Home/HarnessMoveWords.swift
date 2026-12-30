@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 enum HarnessMoveWords {
     enum Harness: String, CaseIterable {
@@ -272,9 +273,15 @@ enum HarnessMoveWords {
 
     static func stoppedReason(_ move: HarnessMoveRecord, name: String) -> String? {
         if move.stopped?.code == "cancelled" { return String(localized: .Home.setupMoveStoppedByYou) }
+        let by = stoppedBy(move.stopped)
+        // A reason that the app knows says more than the step at which the move stopped. Only that a part refused a step doesn't.
+        if let why = Trouble(move.stopped?.causes, module: "prefrontal", on: nil), why.first.isKnown, by == nil || why.reason != nil {
+            return [why.first.says, why.reason?.says, why.first.help ?? why.reason?.help]
+                .compactMap { $0.map { CauseText().string($0) } }.joined(separator: " ")
+        }
         guard let failed = move.steps.first(where: { $0.state == "failed" }),
               let words = stoppedWhile(failed.name, name: name, harness: move.to.harness) else { return nil }
-        return [words, stoppedBy(move.stopped)].compactMap(\.self).joined(separator: " ")
+        return [words, by].compactMap(\.self).joined(separator: " ")
     }
 
     /// At which step a move stopped. Nil for a step that `knownStep` doesn't name either.

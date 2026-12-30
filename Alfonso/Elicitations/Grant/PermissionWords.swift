@@ -21,16 +21,6 @@ extension PermissionCard {
         }
     }
 
-    /// The card in one line, for a list of cards. Their question is often the
-    /// same, so the line also says who asks for what, or how much there is to
-    /// read. It uses the same rows and names as the opened card, never the
-    /// served prompt, which nothing ties to what is signed.
-    var attentionLine: String {
-        let rows = rows
-        guard rows.count == 1, let row = rows.first else { return String(localized: .Elicitations.permissionMany(question: title, count: rows.count)) }
-        let names = [row.holder.shownName, row.subject.shownName, row.resource?.label].compactMap(\.self)
-        return "\(title) \(names.joined(separator: " · "))"
-    }
 }
 
 extension SignedCard.Row {

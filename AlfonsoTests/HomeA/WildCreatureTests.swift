@@ -725,17 +725,17 @@ struct WildCreatureTests {
             guard let poll = source.range(of: "func pollOnce()") else { return false }
             let rest = poll.upperBound..<source.endIndex
             guard let prepare = source.range(of: "avatarRenderer.prepare(", range: rest),
-                  let apply = source.range(of: "apply(rearrange:", range: rest)
+                  let apply = source.range(of: " apply()", range: rest)
             else { return false }
             return prepare.lowerBound < apply.lowerBound
         }
         // First, check the check: it must pass a poll that prepares first,
         // and fail one that prepares after laying out, or not at all.
         #expect(preparesBeforeApplying(
-            "func pollOnce() { await avatarRenderer.prepare(r); apply(rearrange: true) }"))
+            "func pollOnce() { await avatarRenderer.prepare(r); apply() }"))
         #expect(!preparesBeforeApplying(
-            "func pollOnce() { apply(rearrange: true); await avatarRenderer.prepare(r) }"))
-        #expect(!preparesBeforeApplying("func pollOnce() { apply(rearrange: true) }"))
+            "func pollOnce() { apply(); await avatarRenderer.prepare(r) }"))
+        #expect(!preparesBeforeApplying("func pollOnce() { apply() }"))
 
         let source = try Self.text(Self.tests.deletingLastPathComponent()
             .appendingPathComponent("Alfonso/Home/HomeShellLiveHost.swift"))

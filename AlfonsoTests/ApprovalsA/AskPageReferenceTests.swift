@@ -170,6 +170,10 @@ struct AskPageReferenceTests {
         }
         // The system places a text's own element for VoiceOver a moment after the text, on a slow machine later than all of the waits above.
         try #require(await WatchTestSupport.eventually { UIKitComparison.accessibility(in: window).allSatisfy { $0.frame?.isEmpty == false } })
+        // Attached files arrive one after the other. If something is still missing after that, the comparison names it.
+        if let count = try? UIKitComparison.readAccessibility(from: Self.references, named: name).count {
+            _ = await WatchTestSupport.eventually { UIKitComparison.accessibility(in: window).count == count }
+        }
         let capture = try UIKitComparison.capture(window)
         if state == .loading { await client.releaseGets() }
         let labels = capture.accessibility.compactMap(\.label)

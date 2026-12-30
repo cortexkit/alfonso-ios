@@ -63,8 +63,9 @@ struct UnsentDraftStoreTests {
         let after = relaunchedCache()
         #expect(after.composition(for: "shared-session", on: "mac-one").draft == "For one")
         #expect(after.composition(for: "shared-session", on: "mac-two").draft == "For two")
+        #expect(after.lastSession(ofAgent: "agent_ada", on: "mac-one") == "shared-session")
+        #expect(after.lastSession(ofAgent: "agent_ada", on: "mac-two") == nil)
         let paths = try files().map { $0.pathComponents.suffix(2).joined(separator: "/") }
-        #expect(paths.count == 3, "two drafts and one Fonso's pointer")
         for id in ["shared-session", "mac-one", "mac-two", "agent_ada"] {
             #expect(paths.allSatisfy { !$0.contains(id) })
         }
@@ -82,7 +83,7 @@ struct UnsentDraftStoreTests {
         let after = relaunchedCache()
         #expect(after.composition(for: "new", on: "mac").draft == "Half a thought")
         #expect(after.composition(for: "old", on: "mac").draft.isEmpty)
-        #expect(try files().count == 1)
+        #expect(await store().all().map(\.key.id) == ["new"])
     }
 
     /// Quote cards can't be saved, so their words come back the way Send
@@ -113,8 +114,8 @@ struct UnsentDraftStoreTests {
         #expect(relaunchedCache().composition(for: "chat", on: "mac-two").draft == "Unsent")
 
         await cache.forgetEverything()
-        #expect(cache.composition(for: "chat", on: "mac-two").draft.isEmpty)
         #expect(try files().isEmpty)
+        #expect(cache.composition(for: "chat", on: "mac-two").draft.isEmpty)
     }
 
     /// A chat still on screen can write once more after its computer was
@@ -128,10 +129,11 @@ struct UnsentDraftStoreTests {
         await first.settledForTesting()
 
         let drafts = UnsentDraftStore(directory: directory, pairedComputers: { ["paired"] })
-        try #require(await WatchTestSupport.eventually { (try? files().count) == 1 })
+        await drafts.settledForTesting()
+        #expect(await drafts.all().map(\.key.computer) == ["paired"])
         drafts.setText("Written late", for: .init(computer: "removed", place: .chat, id: "chat"))
         await drafts.settledForTesting()
-        #expect(try files().count == 1)
+        #expect(await store().all().map(\.key.computer) == ["paired"])
         #expect(store().text(for: .init(computer: "paired", place: .chat, id: "chat")) == "Unsent")
     }
 
@@ -139,21 +141,18 @@ struct UnsentDraftStoreTests {
     func aFileThatCannotBeUsedIsKeptAndDoesNotBlock(isTooLarge: Bool) async throws {
         defer { removeFiles() }
         let key = UnsentDraftStore.Key(computer: "mac", place: .chat, id: "chat")
-        let first = store()
-        first.setText("Unsent", for: key)
-        await first.settledForTesting()
-        let file = try #require(try files().first)
         let bytes = isTooLarge ? Data(count: UnsentDraftStore.largestFile + 1) : Data("{damaged".utf8)
-        try bytes.write(to: file)
+        let legacy = directory.appending(path: "Legacy")
+        let written = directory.appending(path: "Written")
+        let file = try WrittenStoreTests.placeLegacyDraft(in: legacy, place: key, words: bytes)
 
-        let drafts = store()
+        let drafts = UnsentDraftStore(directory: written, legacy: legacy)
         #expect(drafts.text(for: key).isEmpty)
         #expect(try Data(contentsOf: file) == bytes, "opening the chat changed the file")
         drafts.setText("New words", for: key)
         await drafts.settledForTesting()
-        #expect(store().text(for: key) == "New words")
-        let kept = try files().filter { $0.lastPathComponent != file.lastPathComponent }
-        #expect(try kept.map { try Data(contentsOf: $0) } == [bytes])
+        #expect(UnsentDraftStore(directory: written, legacy: legacy).text(for: key) == "New words")
+        #expect(try Data(contentsOf: file) == bytes)
     }
 
     /// Between the tap on Send and the outbox, the words are only on disk.
@@ -181,17 +180,17 @@ struct UnsentDraftStoreTests {
     @Test(arguments: [false, true])
     func theOutboxSaysWhetherAMessageReachedTheDisk(fails: Bool) async throws {
         defer { removeFiles() }
-        let folder = directory.appending(path: "Outbox")
-        let outbox = MessageOutbox(persistence: fails
-            ? OutboxPersistence(directory: folder, writeRecord: { _, _ in throw CocoaError(.fileWriteOutOfSpace) })
-            : OutboxPersistence(directory: folder))
-        defer { outbox.stop() }
-        let unreachable = UndispatchedCallError(ManagementCallError(message: "no dialable candidates"))
-        let written = outbox.enqueue(
-            record: SentMessage(text: "hello"), session: "chat", computer: "mac", attachments: [],
-            sender: ScriptedSender([.failure(unreachable)]),
-            store: SentMessageStore(directory: directory.appending(path: "Sent")))
-        #expect(await written.value == !fails)
+        let storage = WrittenStore(directory: directory.appending(path: "Written")) { step in
+            if case .beforeCommit = step, fails { throw CocoaError(.fileWriteOutOfSpace) }
+        }
+        let computers = SendingComputers(hasEnded: { _ in false })
+        computers.follow([PretendSendingComputer("studio")])
+        let outbox = OutboxDriver(store: storage, drafts: UnsentDraftStore(storage: storage), computers: computers)
+        defer { Task { await outbox.stop() } }
+        let letter = SendingRig.letter("hello")
+        #expect(await outbox.send(letter, from: .init()) == (fails ? .notStored : .done(id: letter.id)))
+        guard case let .value(records) = await storage.messages() else { Issue.record("Couldn't read the message records"); return }
+        #expect(records.map(\.id) == (fails ? [] : [letter.id]))
     }
 
     // MARK: Rooms
@@ -204,22 +203,41 @@ struct UnsentDraftStoreTests {
         }
     }
 
-    private func rooms(on computer: String, _ drafts: UnsentDraftStore) -> RoomsViewModel {
-        RoomsViewModel(clients: [NamedRoomsClient(computerID: computer)], savedDrafts: drafts)
+    /// The words of the rooms and the posts under way. The app keeps both in one storage, so that they change in one write.
+    private struct Written {
+        let drafts: UnsentDraftStore
+        let outbox: OutboxDriver
+
+        @MainActor init(in folder: URL) {
+            let storage = WrittenStore(directory: folder)
+            drafts = UnsentDraftStore(storage: storage)
+            outbox = OutboxDriver(store: storage, drafts: drafts, computers: SendingComputers(hasEnded: { _ in false }))
+        }
+
+        @MainActor func settled() async {
+            _ = await WatchTestSupport.eventually { !outbox.isWriting }
+            await drafts.settledForTesting()
+        }
+    }
+
+    private func written() -> Written { Written(in: directory) }
+
+    private func rooms(on computer: String, _ written: Written) -> RoomsViewModel {
+        RoomsViewModel(clients: [NamedRoomsClient(computerID: computer)], outbox: written.outbox, savedDrafts: written.drafts)
     }
 
     @Test func roomWordsComeBackOnTheirOwnComputerUntilTheyArePosted() async throws {
         defer { removeFiles() }
         let room = "room_fixture_channel"
-        let drafts = store()
+        let before = written()
         for computer in ["mac-one", "mac-two"] {
-            let model = rooms(on: computer, drafts)
+            let model = rooms(on: computer, before)
             await model.openRoom(room)
             model.composerText = "For \(computer)"
         }
-        await drafts.settledForTesting()
+        await before.settled()
 
-        let relaunched = store()
+        let relaunched = written()
         let model = rooms(on: "mac-one", relaunched)
         // Before anything is read from the computer, as in the screen's first frame.
         model.prepareRoom(room)
@@ -227,9 +245,9 @@ struct UnsentDraftStoreTests {
         await model.openRoom(room)
         await model.post()
         #expect(model.composerText.isEmpty)
-        await relaunched.settledForTesting()
+        await relaunched.settled()
 
-        let last = store()
+        let last = written()
         for (computer, text) in [("mac-one", ""), ("mac-two", "For mac-two")] {
             let model = rooms(on: computer, last)
             model.prepareRoom(room)
@@ -243,28 +261,30 @@ struct UnsentDraftStoreTests {
     @Test func wordsForASharedRoomFollowTheComputerThatServesIt() async throws {
         defer { removeFiles() }
         let room = "room_fixture_channel"
-        func model(servedBy computer: String, _ drafts: UnsentDraftStore) async -> RoomsViewModel {
+        func model(servedBy computer: String, _ written: Written) async -> RoomsViewModel {
             let clients: [any ManagementClient] = ["mac-one", "mac-two"].map { id in
                 if id == computer { return NamedRoomsClient(computerID: id) }
                 return SilentRoomsClient(computerID: id)
             }
-            let model = RoomsViewModel(clients: clients, savedDrafts: drafts)
+            let model = RoomsViewModel(clients: clients, outbox: written.outbox, savedDrafts: written.drafts)
             await model.refreshRooms()
             model.prepareRoom(room)
             return model
         }
-        let first = store()
+        let first = written()
         await model(servedBy: "mac-one", first).composerText = "See you at noon"
-        await first.settledForTesting()
+        await first.settled()
 
-        let second = store()
+        let second = written()
         let moved = await model(servedBy: "mac-two", second)
         #expect(moved.composerText == "See you at noon")
         await moved.openRoom(room)
         await moved.post()
-        await second.settledForTesting()
+        #expect(moved.composerText.isEmpty)
+        #expect(second.outbox.messages().map(\.text) == ["See you at noon"])
+        await second.settled()
 
-        #expect(await model(servedBy: "mac-one", store()).composerText.isEmpty)
+        #expect(await model(servedBy: "mac-one", written()).composerText.isEmpty)
     }
 
     private struct SilentRoomsClient: ManagementClient {

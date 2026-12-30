@@ -42,7 +42,7 @@ struct SessionStopTests {
         for style in [UIUserInterfaceStyle.light, .dark] {
             let client = StopClient(details: try StopSamples.body("52-stop-details-running.json"), refusal: "unsupported")
             let controller = AlfonChatViewController(agentLabel: "Alfonso", session: UUID().uuidString,
-                sender: StopScreenSender(), client: client, harness: "opencode", levelWiring: .fixture(), isForeground: { false },
+                client: client, harness: "opencode", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), isForeground: { false },
                 sessionRoute: .occipital)
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             let window = UIWindow(windowScene: scene)
@@ -563,9 +563,11 @@ struct SessionStopTests {
 
     @Test func pushedReadOnlyChatOpensStopStateWithoutShowingTheComposer() async throws {
         let client = StopClient(details: try StopSamples.body("52-stop-details-running.json"))
-        let screen = ConversationScreenController(label: "Worker", session: "read-only-\(UUID())",
-            sender: StopScreenSender(), client: client, harness: "broca", readOnly: true,
-            levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] })))
+        let screen = withIsolatedChatStores {
+            ConversationScreenController(label: "Worker", session: "read-only-\(UUID())",
+                client: client, harness: "broca", readOnly: true,
+                levelWiring: ChatLevelWiring(agentID: nil, profile: UserProfileStore(computers: { [] })))
+        }
         // Outside a window the chat itself isn't read, whose running reply would
         // ask for the details once more.
         screen.loadViewIfNeeded()
@@ -700,13 +702,6 @@ private actor StopClient: ManagementClient {
         }
         if failures > 0 { failures -= 1; throw URLError(.networkConnectionLost) }
         return stopReply ?? Data("{\"state\":\"\(answer)\",\"runId\":\"\(StopSamples.run)\"}".utf8)
-    }
-}
-
-private struct StopScreenSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        .delivered
     }
 }
 

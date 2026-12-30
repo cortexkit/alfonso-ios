@@ -389,7 +389,7 @@ struct TransientPreviewTests {
 
     private func answer(on phone: ApprovalPageTestsHelpers.Phone) throws -> (UInt64, ApprovalPageTestsHelpers.Rules.Call) {
         let answers: [(UInt64, ApprovalPageTestsHelpers.Rules.Call)] = phone.asked.compactMap {
-            if case let .answer(number, call, _, _, _) = $0 { return (number, call) }
+            if case let .answer(number, call, _, _, _, _) = $0 { return (number, call) }
             return nil
         }
         try #require(answers.count == 1)

@@ -1,19 +1,21 @@
 import UIKit
 
-/// Pending requests appear at every chat detail level, even when tool calls
+/// Pending requests, and why the Fonso takes no messages, appear at every chat detail level, even when tool calls
 /// are hidden. They sit above the activity line and never enter saved history.
 struct ChatApprovalSection: Sendable, Equatable {
     let rows: [ChatApproval]
+    /// Why the Fonso takes no messages. An empty chat has it, too, in the place of the words that it's empty.
+    var wait: ChatStartWords? = nil
     let activity: String?
 
-    static func take(_ rows: [ChatApproval], from entries: inout [AlfonChatEntry]) -> Self? {
-        guard !rows.isEmpty else { return nil }
+    static func take(_ rows: [ChatApproval], wait: ChatStartWords? = nil, from entries: inout [AlfonChatEntry]) -> Self? {
+        guard !rows.isEmpty || wait != nil else { return nil }
         var activity: String?
         if case .fold(let line)? = entries.last, line.style == .now {
             activity = line.title
             entries.removeLast()
         }
-        return Self(rows: rows, activity: activity)
+        return Self(rows: rows, wait: wait, activity: activity)
     }
 }
 
@@ -38,6 +40,7 @@ final class ChatApprovalSectionView: UIView {
         let detailFont: UIFont
         let heading: CGRect
         let buttons: [Button]
+        let wait: CGRect?
         let activity: (entry: AlfonChatEntry, frame: CGRect)?
         let height: CGFloat
 
@@ -53,7 +56,7 @@ final class ChatApprovalSectionView: UIView {
             let headingWidth = max(1, width - 48)
             heading = CGRect(x: 24, y: 12, width: headingWidth, height: ceil(PaperText.size(
                 ChatApprovalSectionView.heading, font: headingFont, width: headingWidth).height))
-            var y = heading.maxY + 10
+            var y = content.rows.isEmpty ? 8 : heading.maxY + 10
             let words = max(1, width - 110)
             var buttons: [Button] = []
             for item in content.rows {
@@ -67,6 +70,13 @@ final class ChatApprovalSectionView: UIView {
                 y = frame.maxY + 8
             }
             self.buttons = buttons
+            if let words = content.wait {
+                let size = ChatApprovalSectionView.card(words, width: max(1, width - 32), category: category).size
+                wait = CGRect(origin: CGPoint(x: 16, y: y), size: size)
+                y += size.height + 8
+            } else {
+                wait = nil
+            }
             if let text = content.activity {
                 let entry = ChatFoldApplier.nowLine(text)
                 let height = TranscriptRowView.height(entry: entry, width: width, runOutcomeSize: category)
@@ -79,12 +89,32 @@ final class ChatApprovalSectionView: UIView {
         }
     }
 
-    init(layout: Layout, open: @escaping (ChatApproval) -> Void) {
+    /// Why the Fonso takes no messages, with the button for what the person can do.
+    private static func card(_ words: ChatStartWords, width: CGFloat, category: UIContentSizeCategory,
+                             open: @escaping (TroublePlace) -> Void = { _ in }) -> MenuBox {
+        let inside = max(1, width - 32)
+        let title = MenuBox.text(words.title, PaperText.font(.subheadline, category: category, weight: .semibold), PaperPalette.ink, width: inside)
+        let more = MenuBox.text(words.text, PaperText.font(.subheadline, category: category), PaperPalette.inkSoft, width: inside)
+        var parts = [MenuBox.column(words.text.isEmpty ? [title] : [title, more], gap: 4, width: inside)
+            .combined([words.title, words.text].filter { !$0.isEmpty }.joined(separator: " "))]
+        var below: CGFloat = 16
+        if let way = words.way {
+            let label = MenuBox.text(way.title, PaperText.font(.subheadline, category: category, weight: .semibold), PaperPalette.info, width: inside)
+            let room = max(0, (44 - label.size.height) / 2)
+            parts.append(label.inset(top: room, bottom: room).action(way.title) { open(way.place) })
+            below -= min(room, 12)
+        }
+        return MenuBox.column(parts, gap: 0, width: inside).inset(x: 16, top: 16, bottom: below).card(.warm(radius: 18))
+    }
+
+    init(layout: Layout, open: @escaping (ChatApproval) -> Void, openPlace: @escaping (TroublePlace) -> Void = { _ in }) {
         super.init(frame: CGRect(x: 0, y: 0, width: layout.width, height: layout.height))
-        let heading = PaperText.label(Self.heading, header: true)
-        heading.font = layout.headingFont
-        heading.frame = layout.heading
-        addSubview(heading)
+        if !layout.buttons.isEmpty {
+            let heading = PaperText.label(Self.heading, header: true)
+            heading.font = layout.headingFont
+            heading.frame = layout.heading
+            addSubview(heading)
+        }
         for item in layout.buttons {
             let request = item.approval
             let button = UIControl(frame: item.frame)
@@ -114,6 +144,11 @@ final class ChatApprovalSectionView: UIView {
             button.addSubview(title)
             button.addSubview(detail)
             addSubview(button)
+        }
+        if let words = layout.content.wait, let frame = layout.wait {
+            let card = Self.card(words, width: frame.width, category: layout.category, open: openPlace).make()
+            card.frame = frame
+            addSubview(card)
         }
         if let activity = layout.activity {
             let row = TranscriptRowView()

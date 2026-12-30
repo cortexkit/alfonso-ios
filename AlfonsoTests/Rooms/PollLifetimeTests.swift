@@ -177,7 +177,7 @@ private actor PollClient: ManagementClient {
         HomeShellLiveController(environment: environment(client), activity: activity, sceneState: .foregroundActive,
             sleep: { await sleeper.sleep($0) }, push: { _ in }, pushConsent: { _ in }, openBoardNote: { _ in },
             pushRoom: { _ in }, pushTranscript: { _ in }, pushGraph: { _ in }, pushDetails: { _ in },
-            pushPeerThread: { _ in }, openMenuDestination: { _ in }, attentionList: AttentionModel(),
+            pushPeerThread: { _ in }, openMenuDestination: { _ in }, openPlace: { _ in }, attentionList: AttentionModel(),
             computersList: ComputersModel(), permissionsFleet: PermissionsFleetContext(), pushComputer: { _ in },
             openAddComputer: {}, agentMessageLink: nil, agentCallLink: nil, revealCallHome: {})
     }

@@ -1,4 +1,5 @@
 import AvatarKit
+import SignedKit
 import UIKit
 
 final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
@@ -8,6 +9,12 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     private let keyboardEdge = UIView()
     private var switchMessage: String?
     private var submitted: ConnectionRuleDraft?
+    private var preparation: Task<Void, Never>?
+    private var preparationMessage: String?
+    private var localScope: String?
+    private var seenShared: [ConnectionWire.RuleAdd] = []
+    /// The rule of which the sheet has said that it counts on this computer only. Pressing Add again takes it like that.
+    private var seenLocal: ConnectionWire.RuleAdd?
     private var isDismissing = false
     private var avatarRequests: [AvatarRenderer.Request] = []
     private lazy var unsaved = UnsavedForm(self) { [weak self] in self?.holdsInput == true }
@@ -78,7 +85,10 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isBeingDismissed || presentingViewController == nil { model.closeRuleDraft(draftID) }
+        if isBeingDismissed || presentingViewController == nil {
+            preparation?.cancel()
+            model.closeRuleDraft(draftID)
+        }
     }
 
     private var submissionFeedback: ConnectionMutationFeedback? {
@@ -93,7 +103,7 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     private var isClosing: Bool { isDismissing || isBeingDismissed || didSave }
 
     private var canSubmit: Bool {
-        !isClosing && submissionFeedback != .unchanged && model.canAdd(in: draftID)
+        !isClosing && preparation == nil && submissionFeedback != .unchanged && model.canAdd(in: draftID)
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -146,6 +156,9 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
             boxes += layout.feedback(status, id: "connection-rule-feedback", refresh: { [weak self] in self?.model.refresh() })
                 .map { $0.inset(top: 8) }
         }
+        if preparation != nil { boxes.append(layout.note(PermissionSigningWords.reading).inset(top: 8)) }
+        if let preparationMessage { boxes.append(layout.note(preparationMessage, color: PaperPalette.brick).inset(top: 8)) }
+        if let localScope { boxes.append(layout.note(localScope).inset(top: 8)) }
         if !model.isCheckingEditOperations, !model.operations.contains(.rulesAdd), let computer {
             boxes.append(layout.note(ConnectionPageCopy.unavailable(computer, rules: true)).inset(top: 8))
         }
@@ -307,7 +320,11 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
         switchMessage = nil
         change(model, draftID)
         // Reselecting a choice or changing only trimmed whitespace does not change the rule.
-        if model.addRequest(for: draftID) != priorRequest { submitted = nil }
+        if model.addRequest(for: draftID) != priorRequest {
+            submitted = nil
+            preparationMessage = nil
+            localScope = nil
+        }
         refresh()
     }
 
@@ -316,11 +333,81 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     }
 
     private func submit() {
-        guard canSubmit, let draft = model.draft, let decision = model.ruleDecision(in: draftID), model.submit(decision) else { return }
-        submitted = draft
+        guard canSubmit, let draft = model.draft, let decision = model.ruleDecision(in: draftID) else { return }
         switchMessage = nil
         input.resignFirstResponder()
+        guard decision.request.effect == .allow else {
+            if model.submit(decision) { submitted = draft; refresh() }
+            return
+        }
+        guard let computer = model.source(for: decision.presentation.key) else { return }
+        submitted = nil
+        preparationMessage = nil
+        if seenLocal != decision.request { localScope = nil }
+        let phone = model.ruleSigningPhone
+        preparation = Task { [weak self] in
+            let reading = await ConnectionRuleSigning.read(decision, on: computer, phone: phone)
+            guard !Task.isCancelled, let self else { return }
+            preparation = nil
+            guard !isClosing, viewIfLoaded?.window != nil, model.isCurrentRule(decision) else {
+                preparationMessage = ConnectionRuleSigning.notAdded(PermissionSigningWords.changed)
+                return refresh()
+            }
+            apply(reading, to: decision, draft: draft, on: computer)
+        }
         refresh()
+    }
+
+    private func apply(_ read: ConnectionRuleSigning.Reading, to decision: ConnectionRuleDecision,
+                       draft: ConnectionRuleDraft, on computer: PermissionsComputer) {
+        switch read {
+        case .local(let reason, let fromMs):
+            if seenShared.contains(decision.request) {
+                preparationMessage = ConnectionRuleSigning.notAdded(PermissionSigningWords.changed)
+            } else {
+                localScope = Self.localScopeLine(reason, fromMs: fromMs, now: model.ruleSigningPhone.now())
+                // The person reads this before the rule exists, and decides with it.
+                guard localScope == nil || seenLocal == decision.request else {
+                    seenLocal = decision.request
+                    UIAccessibility.post(notification: .announcement, argument: localScope)
+                    break
+                }
+                if model.submit(decision) { submitted = draft }
+            }
+        case .shared(let access):
+            let signing = ConnectionRuleSigning(decision, on: computer, model: model)
+            signing.review(access)
+            guard signing.stage == .ready else {
+                preparationMessage = ConnectionRuleSigning.notAdded(PermissionSigningWords.unreadable)
+                return refresh()
+            }
+            seenShared.append(decision.request)
+            signing.onClose = { [weak self] in
+                Task { @MainActor in self?.refresh() }
+            }
+            model.mutationFeedback[decision.presentation.key] = nil
+            submitted = draft
+            PermissionSigningSheet(signing, names: { [weak model] in
+                .init(names: model?.computerNames ?? [:], machineIDs: model?.ruleSigningPhone.machineIDs() ?? [:])
+            }, unnamedComputer: String(localized: .Connections.connWhoOtherComputer)).present(from: self)
+        case .refused(let error):
+            submitted = draft
+            model.ruleSigningFinished(.refused(error), for: decision)
+        case .unreadable:
+            preparationMessage = ConnectionRuleSigning.notAdded(PermissionSigningWords.unreadable)
+        case .timedOut:
+            preparationMessage = ConnectionRuleSigning.notAdded(PermissionSigningWords.notReached(computer.name))
+        }
+        refresh()
+    }
+
+    static func localScopeLine(_ reason: RuleAccess.OnlyHereReason?, fromMs: Int64?, now: Date) -> String? {
+        guard reason != .thisComputerOnly else { return nil }
+        if let fromMs {
+            let time = Date(timeIntervalSince1970: ceil(Double(fromMs) / 60_000) * 60)
+            return String(localized: .Connections.connRuleOnlyHereFrom(time: SentenceValues(now: now).moment(time)))
+        }
+        return reason == .staysHere ? String(localized: .Connections.connRuleOnlyHere) : nil
     }
 
     private func scheduleDismiss() {

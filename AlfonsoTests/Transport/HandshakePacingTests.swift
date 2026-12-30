@@ -246,16 +246,6 @@ struct HandshakePacingPresentationTests {
         #expect(summary.contains("reach") == false)
     }
 
-    /// A message held back by the pacing waits for its next try, and its mark
-    /// says a reconnect is coming rather than that the computer can't be reached.
-    @Test func aPacedMessageSaysAReconnectIsComing() {
-        for error in [paced, UndispatchedCallError(paced)] as [any Error] {
-            let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date())
-            #expect(problem.kind == .waiting)
-            #expect(problem.title == "Reconnecting")
-        }
-    }
-
     /// Nothing was sent, so the message is safe to send again.
     @Test func aPacedSendWasNeverSent() {
         #expect(SendFailureDisposition(paced) == .notEnqueued)

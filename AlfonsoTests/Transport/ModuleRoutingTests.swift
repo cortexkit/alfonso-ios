@@ -1,5 +1,6 @@
 import Foundation
 import Network
+import SignedKit
 import SubcFed
 import Testing
 @testable import Alfonso
@@ -115,12 +116,15 @@ struct ModuleRoutingTests {
         // nothing.
         #expect(sources.count > 20, "the source scan found \(sources.count) files")
         let references = try FedOperationVocabularyTestsHelpers.references(in: sources)
+        // The shared rules name these themselves in the calls that they order.
+        let ordered = Set([PermissionRules.Operation.listAll, .revoke].map(\.wireName) + [HistoryRules.Operation.history, .delete].map(\.wireName)
+            + [FolderRules.Operation.enumerate, .approveRootConfirmed, .approveWorkspaceRootConfirmed].map(\.wireName))
 
         for (method, moduleID) in FedManagementClient.moduleOverrides {
             let operation = try #require(FedOperation.allCases.first { $0.rawValue == method })
             // Count vocabulary references: each routed operation must appear in
             // both the override map and a call site, rejecting stale overrides.
-            #expect(references[String(describing: operation), default: 0] >= 2, """
+            #expect(references[String(describing: operation), default: 0] >= 2 || ordered.contains(method), """
                 \(method) is routed to \(moduleID) and nothing calls it — remove \
                 the override rather than leaving a route to a module this device \
                 may no longer be granted on

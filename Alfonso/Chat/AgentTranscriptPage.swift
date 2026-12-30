@@ -273,10 +273,9 @@ struct AgentTranscriptMessage: Identifiable, Equatable, Sendable {
     /// Never read from the wire and never cached: the stored copy of such a
     /// message is text only, so without these the files vanish when it lands.
     var localFiles: [AgentMessageFile] = []
-    /// The words and upload paths THIS DEVICE sent for the turn, when its sent
-    /// record knows them. Used only to hide the `Uploaded file:` lines the
-    /// phone appended (`showingTypedWords`). Never read from the wire.
-    var sentUploadText: SentUploadText? = nil
+    /// The words that the person typed on this phone, for a message that had
+    /// files with it (`showingTypedWords`). Never read from the wire.
+    var typedText: String? = nil
     /// True when THIS DEVICE sent the turn from a voice recording, read from
     /// its local sent record (`SentMessage.fromRecording`), matched by the
     /// turn's `clientMessageId`. Never read from the wire. Its bubble draws a
@@ -661,6 +660,24 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         var providerCode: String? = nil
         var limitWindow: String? = nil
         var cause: String? = nil
+        var detail: RunErrorDetail? = nil
+    }
+
+    /// What the runner names of the error. Only a refused effort has a line that needs more than the codes.
+    struct RunErrorDetail: Codable, Equatable, Hashable, Sendable {
+        var program: String?, effort: String?, model: String?, provider: String?
+
+        private init(_ named: (String) -> String?) {
+            (program, effort, model, provider) = (named("program"), named("effort"), named("model"), named("provider"))
+        }
+
+        init(_ detail: [String: Any]) { self.init { detail[$0] as? String } }
+
+        /// Other errors give other details, which mustn't cost the chat its line.
+        init(from decoder: Decoder) throws {
+            let values = try? decoder.container(keyedBy: CodingKeys.self)
+            self.init { name in CodingKeys(stringValue: name).flatMap { try? values?.decodeIfPresent(String.self, forKey: $0) } }
+        }
     }
 
     /// Not an outcome that a computer sends. It stands under the unfinished words of a reply that the person stopped, which
@@ -919,7 +936,8 @@ enum AgentTranscriptDecoder {
                     providerCode: error["providerCode"] as? String,
                     limitWindow: error["limitWindow"] as? String,
                     // A cause that isn't text is an unknown one, not a missing one.
-                    cause: error["cause"].flatMap { $0 is NSNull ? nil : ($0 as? String ?? "") })
+                    cause: error["cause"].flatMap { $0 is NSNull ? nil : ($0 as? String ?? "") },
+                    detail: (error["detail"] as? [String: Any]).map(TranscriptLastRun.RunErrorDetail.init))
             },
             awaits: object["awaits"].flatMap { raw in
                 guard JSONSerialization.isValidJSONObject(raw),

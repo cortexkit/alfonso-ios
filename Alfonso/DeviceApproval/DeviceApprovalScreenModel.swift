@@ -196,6 +196,8 @@ final class DeviceApprovalScreenModel {
         }
     }
 
+    func isLastApprover() async -> Bool { await center.isLastApprover() }
+
     func removeThisPhone() async {
         guard !isRemovingPhone else { return }
         isRemovingPhone = true

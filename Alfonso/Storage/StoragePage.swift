@@ -3,11 +3,12 @@ import UIKit
 final class StoragePage: MenuScrollPage {
     private struct Sizes: Equatable {
         var counts: [StorageRow: Int64] = [:]
+        var withoutRow: Int64?
         var isClearing = false
 
         var total: Int64? {
-            guard counts.count == StorageRow.allCases.count else { return nil }
-            return counts.values.reduce(0, +)
+            guard counts.count == StorageRow.allCases.count, let withoutRow else { return nil }
+            return counts.values.reduce(withoutRow, +)
         }
     }
 
@@ -43,6 +44,7 @@ final class StoragePage: MenuScrollPage {
     private func countMissingRows() {
         let rows = StorageRow.allCases.filter { sizes.counts[$0] == nil }
         countTask = Task { [weak self, usage] in
+            self?.sizes.withoutRow = await Task.detached { usage.bytesWithoutRow() }.value
             await withTaskGroup(of: (StorageRow, Int64).self) { group in
                 for row in rows {
                     group.addTask { (row, await usage.bytes(for: row)) }

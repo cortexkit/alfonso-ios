@@ -85,7 +85,7 @@ struct QuotaVectorTests {
 
     @Test func theSamplesMatchTheirPinnedDigests() throws {
         let sums = try QuotaSamples.data("SHA256SUMS")
-        #expect(QuotaSamples.sha256(sums) == "f900be079f327aee5508914f9414481b2422d6bf22f3d4a47fa437845e4b338f",
+        #expect(QuotaSamples.sha256(sums) == "73f8cccd5fb117fe475db294f15de08635697570aa853f728f29f15e3e36f48d",
                 "quota-phone-v1's SHA256SUMS changed")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 4, "SHA256SUMS no longer lists the four files")

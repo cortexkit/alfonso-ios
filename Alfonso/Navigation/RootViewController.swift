@@ -1,4 +1,6 @@
 import Observation
+import SignedKit
+import SubcFed
 import UIKit
 
 /// Native root surface: pairing gate, the one home navigation stack, root
@@ -27,6 +29,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     enum Cover {
         case connectionSettings
         case addComputer
+        case removeComputer
         case securityNotice
         case bell
     }
@@ -60,6 +63,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var contentController: UIViewController?
     private var toastHost: ToastHostView?
     private var setupGear: SetupGear?
+    private var approvalsBeforePairing: ApprovalsBeforePairing?
     private var homeClient: ObjectIdentifier?
     private var homeComputerClients: [ObjectIdentifier] = []
     private var homeHasComputers = false
@@ -134,6 +138,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             confirmationTaps: confirmationTaps,
             catalogAccountID: environment.pages.account ? { RemotePairingScope.accountID(account: FedSettings.load()) } : { "" },
             onAddComputer: { [weak self] in self?.showAddComputer() },
+            onRemoveComputer: { [weak self] target, didRemove in self?.offerComputerRemoval(target, didRemove: didRemove) },
             onUncoverHome: { [weak self] in self?.uncoverHome() },
             onRevealCallHome: { [weak self] in self?.dismissAllCovers() },
             onPresentSecurityNotice: { [weak self] in self?.showSecurityNotice() },
@@ -244,7 +249,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             model: model,
             environment: environment,
             sceneState: sceneState,
-            openDiagnostics: { [weak self] in self?.showConnectionSettings() }, lookAround: lookAround)
+            openDiagnostics: { [weak self] in self?.showConnectionSettings() }, lookAround: lookAround,
+            removeComputer: { [weak self] target, didRemove in self?.offerComputerRemoval(target, didRemove: didRemove) })
         installContent(host)
         let gear = SetupGear { [weak self] in self?.openSettingsBeforePairing() }
         setupGear = gear
@@ -252,6 +258,22 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         view.accessibilityElements = [host.view as UIView, gear]
         view.setNeedsLayout()
         observePairingState(model)
+        guard environment.pages.account else { return }
+        let approvals = ApprovalsBeforePairing(work: .init(
+            refresh: { [environment] in await environment.refreshDeviceApprovals() },
+            waiting: { [environment] in environment.deviceApprovalScreen.pendingSubjects },
+            takeTaps: { [pushReport] in pushReport.takeTaps() },
+            canShow: { [weak self] in
+                guard let self else { return false }
+                return isOnAccount() && sceneState == .foregroundActive && contentController is PairingFlowController
+                    && currentCover == nil && presentedViewController == nil && !pairingBatchLocked
+            },
+            show: { [weak self] opening in
+                self?.environment.deviceApprovalScreen.model.pushOpening = opening
+                self?.showSecurityNotice()
+            }))
+        approvalsBeforePairing = approvals
+        approvals.start()
     }
 
     override func viewDidLayoutSubviews() {
@@ -306,7 +328,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private func observeHomeClient() {
         let (client, computers) = withObservationTracking {
             (ObjectIdentifier(environment.managementClient as AnyObject),
-             environment.computerClients.map { ObjectIdentifier($0.client) } + [ObjectIdentifier(environment.connections.removals)])
+             environment.computerClients.map { ObjectIdentifier($0.client) } + [ObjectIdentifier(environment.connections.accountVisit)])
         } onChange: { [weak self] in
             Task { @MainActor in self?.replaceHomeAfterTransition() }
         }
@@ -330,8 +352,11 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         homeClient = nil
         observesBell = false
         environment.toasts.dismiss()
-        dismissCurrentCover(animated: false)
-        if presentedViewController != nil { dismiss(animated: false) }
+        // Keep the removal result available to read even when the last pairing closes home.
+        if currentCover != .removeComputer || !(presentedViewController is RemoveComputerSheet) {
+            dismissCurrentCover(animated: false)
+            if presentedViewController != nil { dismiss(animated: false) }
+        }
         router.stop()
         removeContent()
         showSpinner()
@@ -364,6 +389,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         toastHost = nil
         setupGear?.removeFromSuperview()
         setupGear = nil
+        approvalsBeforePairing?.stop()
+        approvalsBeforePairing = nil
         view.accessibilityElements = nil
         if let old = contentController {
             old.willMove(toParent: nil)
@@ -477,8 +504,82 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
 
     func showAddComputer() {
         guard environment.pages.account else { return }
-        let host = AddComputerSheet(environment: environment, close: { [weak self] in self?.dismissCurrentCover() })
+        let host = AddComputerSheet(environment: environment, close: { [weak self] in self?.dismissCurrentCover() },
+            removeComputer: { [weak self] target, didRemove in self?.offerComputerRemoval(target, didRemove: didRemove) })
         presentCover(.addComputer, controller: host)
+    }
+
+    private func offerComputerRemoval(_ target: RemoveComputerTarget, didRemove: @escaping () -> Void) {
+        let client = AccountClient()
+        guard currentCover != .removeComputer, RemoveComputerOffer.allowed(in: environment, client: client),
+              let scope = client.removalScope else { return }
+        let environment = environment
+        Task { [weak self] in
+            let stores = client.removalOfferStores
+            var removedFromList: Set<String> = []
+            let work = RemoveComputerVisit.Work(request: { await client.removeOther($0, body: $1, scope: scope) },
+                sign: { challenge, target in
+                    guard client.removalScope == scope else { return .refused }
+                    return await environment.deviceApprovals.signRemoval(challenge, target: target.id, name: target.name, account: scope.account)
+                }, removed: { entry in
+                    guard client.removalScope == scope else { return [] }
+                    if entry.id == target.id { didRemove() }
+                    if PairedComputerList.load().contains(where: { $0.id == entry.id }) {
+                        await environment.removePairedComputer(key: entry.id)
+                    }
+                    guard client.removalScope == scope else { return [] }
+                    removedFromList.insert(entry.id)
+                    // The account may be busy telling the other devices, and without this list the page can't name what is left.
+                    for pause in [Duration.seconds(1), .seconds(4), .zero] {
+                        let rows = try? await FedManagementClient.accountDevices(
+                            account: FedSettings.load(preferences: stores.sharedPreferences), link: environment.linkForPairing())
+                        guard client.removalScope == scope else { return [] }
+                        if let rows { return rows.filter { !removedFromList.contains($0.x25519PubkeyHex) } }
+                        try? await Task.sleep(for: pause)
+                    }
+                    return []
+                })
+            @MainActor func open(_ target: RemoveComputerTarget, nameForPage: String? = nil) async -> RemoveComputerVisit? {
+                let losses = await environment.accountLosses(computer: target.id)
+                guard client.removalScope == scope else { return nil }
+                let keys = PairedComputerList.load().map(\.id)
+                let fleet = stores.agentFleet.load(computerKeys: keys)
+                let fonsos = fleet?.rows.compactMap { row -> String? in
+                    guard let index = fleet?.holders[row.agentId], keys.indices.contains(index), keys[index] == target.id else { return nil }
+                    return row.displayName
+                } ?? []
+                let computers = environment.computerClients.map {
+                    SecretHomeComputer(key: $0.computer.id, name: $0.computer.name, client: $0.client)
+                }
+                let vault = stores.removedComputerKeyLists.map { lists in
+                    RemoveComputerVisit.VaultWork(lists: lists, findHome: { removing in
+                        await SecretCopiesVault.findHome(in: computers, main: computers.first?.key, removing: removing)
+                    }, isCurrent: { client.removalScope == scope }, isPaired: { key in
+                        PairedComputerList.load().contains { $0.id == key }
+                    })
+                }
+                return try? RemoveComputerVisit(target: target, nameForPage: nameForPage, fonsos: fonsos,
+                    losses: RemovedPhonePresentation.lostLines(losses), work: work, vault: vault)
+            }
+            let originalName = PairedComputerList.load().first { $0.id == target.id }?.name ?? target.name
+            guard let visit = await open(.init(id: target.id, name: originalName), nameForPage: target.name),
+                  let self, currentCover != .removeComputer,
+                  RemoveComputerOffer.allowed(in: environment, client: client) else { return }
+            let sheet = RemoveComputerSheet(visit: visit, openEntry: { other in
+                await open(.init(id: other.row.x25519PubkeyHex, name: other.row.name), nameForPage: other.name)
+            }, canOpenKeys: { !environment.computerClients.isEmpty }, openKeys: { [weak self] in
+                self?.router.open(.signIns)
+            }, openKeyList: { [weak self] key in
+                guard client.removalScope == scope else { return }
+                self?.router.open(.removedComputerKeys(.init(computerKey: key)))
+            })
+            presentComputerRemoval(sheet)
+        }
+    }
+
+    func presentComputerRemoval(_ sheet: RemoveComputerSheet) {
+        sheet.didClose = { [weak self] in self?.finishDismissalIfDetached() }
+        presentCover(.removeComputer, controller: sheet)
     }
 
     private func showBell() {
@@ -538,6 +639,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
 
     private func presentCover(_ cover: Cover, controller: UIViewController) {
         guard !environment.deletionGate.isDeleted else { return }
+        if let sheet = coverController as? RemoveComputerSheet, !sheet.canDismiss { return }
         coverRetry?.cancel()
         coverRetry = nil
         finishDismissalIfDetached()
@@ -549,6 +651,10 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             dismissCurrentCover(animated: false) { [weak self] in
                 self?.presentCover(cover, controller: controller)
             }
+            return
+        }
+        if cover == .removeComputer, presentedViewController != nil {
+            presentLater(cover, controller: controller)
             return
         }
         // A page can have a sheet of its own open, such as a chat's panel, when
@@ -640,7 +746,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             router.attentionList.isPresented = false
         case .securityNotice:
             environment.deviceApprovalScreen.model.pushOpening = nil
-        case .connectionSettings, .addComputer:
+        case .connectionSettings, .addComputer, .removeComputer:
             break
         }
         let completions = dismissalCompletions
@@ -649,6 +755,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     }
 
     func presentationControllerDidDismiss(_ presentationController: UIPresentationController) {
+        (presentationController.presentedViewController as? RemoveComputerSheet)?.dismissedInteractively()
         if presentationController.presentedViewController === coverController, let cover = currentCover {
             finishDismissal(of: cover)
         }
@@ -658,6 +765,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         switch cover {
         case .connectionSettings: coverage.connectionSettings = covered
         case .addComputer: coverage.addComputer = covered
+        case .removeComputer: coverage.otherRootSheet = covered
         case .securityNotice: coverage.securityNotice = covered
         case .bell: coverage.bell = covered
         }
@@ -673,7 +781,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         switch currentCover {
         case .connectionSettings, .bell:
             dismissCurrentCover()
-        case .addComputer, .securityNotice, nil:
+        case .addComputer, .removeComputer, .securityNotice, nil:
             break
         }
         router.attentionList.isPresented = false
@@ -682,11 +790,13 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
 
     private func dismissAllCovers() {
         router.attentionList.isPresented = false
+        if let sheet = coverController as? RemoveComputerSheet, !sheet.canDismiss { return }
         dismissCurrentCover()
     }
 
     func setSceneState(_ state: UIScene.ActivationState) {
         sceneState = state
+        if state == .background { approvalsBeforePairing?.enteredBackground() }
         updatePairingBatchScene()
         router?.setSceneState(state)
         if let contentController { updateHostedSceneState(in: contentController) }
@@ -735,7 +845,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         pairingBatchLocked = !UIApplication.shared.isProtectedDataAvailable
         let presentation = RootPairingBatchPresentation(batches: environment.pairingBatches, root: self) { [weak self] in
             guard let self else { return false }
-            return sceneState == .foregroundActive && !pairingBatchLocked && !dismissingCover
+            return sceneState == .foregroundActive && !pairingBatchLocked && !dismissingCover && currentCover != .removeComputer
         }
         pairingBatchPresentation = presentation
         presentation.start()

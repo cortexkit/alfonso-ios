@@ -247,7 +247,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         label.text = String(localized: .ChatLevels.detailWidth)
         label.accessibilityTraits.insert(.header)
         widthButtons = table.widths.map { width in
-            let button = ChatDetailUI.textButton(width.label, style: .footnote, id: "chat-detail.width.\(width.id)")
+            let button = ChatDetailUI.textButton(width.title, style: .footnote, id: "chat-detail.width.\(width.id)")
             button.accessibilityValue = String(localized: .ChatLevels.detailWidthPoints(points: SentenceValues().number(width.points, decimals: 0...2)))
             button.addAction(UIAction { [weak self] _ in
                 guard let self else { return }
@@ -330,7 +330,7 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
     private func fillAdvanced() {
         let id = currentLevelID
         guard let level = table.levels.first(where: { $0.id == id }), let values = tuningStore.values(for: id) else { return }
-        advanced.apply(values, levelName: level.name)
+        advanced.apply(values, levelName: level.title)
     }
 
     private func updateValues(_ change: (inout ChatLevelsTable.Values) -> Void) {
@@ -358,10 +358,10 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
                           textSize: traitCollection.preferredContentSizeCategory)
         guard state != shown else { return }
         shown = state
-        let detail = changed ? String(localized: .ChatLevels.detailChanged) : level.sentence.replacingOccurrences(of: "{agent}", with: agentName)
+        let detail = changed ? String(localized: .ChatLevels.detailChanged) : level.about(agentName)
         let font = ChatDetailUI.font(.subheadline, maximum: 27, traits: traitCollection)
         let titleFont = ChatDetailUI.font(.subheadline, weight: .semibold, maximum: 27, traits: traitCollection)
-        let text = NSMutableAttributedString(string: "\(level.name): ", attributes: [.font: titleFont, .foregroundColor: PaperPalette.ink])
+        let text = NSMutableAttributedString(string: "\(level.title): ", attributes: [.font: titleFont, .foregroundColor: PaperPalette.ink])
         text.append(NSAttributedString(string: detail, attributes: [.font: font, .foregroundColor: PaperPalette.inkSoft]))
         sentence.attributedText = text
         reset.isHidden = !changed
@@ -371,10 +371,10 @@ final class ChatDetailSheet: UIViewController, UIPopoverPresentationControllerDe
         )
         for (width, button) in zip(table.widths, widthButtons) {
             ChatDetailUI.select(width.id == widthID, button)
-            button.configuration?.attributedTitle = ChatDetailUI.title(width.label, font: widthFont)
+            button.configuration?.attributedTitle = ChatDetailUI.title(width.title, font: widthFont)
             button.configuration?.background.backgroundColor = button.isSelected ? PaperPalette.card : .clear
         }
-        if advancedOpen { advanced.apply(values, levelName: level.name) }
+        if advancedOpen { advanced.apply(values, levelName: level.title) }
         updateAdvancedButton()
         fitPopover()
     }
@@ -476,12 +476,12 @@ private final class ChatDetailStops: UIView {
 
         stops = levels.map { level in
             let button = UIButton(type: .custom)
-            button.accessibilityLabel = level.name
+            button.accessibilityLabel = level.title
             button.accessibilityIdentifier = "chat-detail.level.\(level.id)"
             button.addAction(UIAction { _ in pick(level.id) }, for: .touchUpInside)
             let name = ChatDetailUI.label(.footnote)
             name.adjustsFontForContentSizeCategory = false
-            name.text = level.name
+            name.text = level.title
             name.isAccessibilityElement = false
             let dot = UIView()
             let marker = UIView()

@@ -758,8 +758,8 @@ struct PeerWakeTests {
 
         for (style, appearance) in [(UIUserInterfaceStyle.light, "light"), (.dark, "dark")] {
             let chat = AlfonChatViewController(agentLabel: "CORAL", session: "peer-render-\(UUID())",
-                sender: ChatScreenSupport.SilentSender(), client: client, harness: "opencode2", levelWiring: .fixture(),
-                copies: .scratch, isForeground: { true })
+                client: client, harness: "opencode2", levelWiring: .fixture(),
+                store: .scratch(), outbox: .scratch(), copies: .scratch, isForeground: { true })
             let host = RootNavigationController(rootViewController: chat)
             host.setNavigationBarHidden(true, animated: false)
             var pushed: PeerThreadRoute?
@@ -966,8 +966,8 @@ struct PeerWakeTests {
     private func mount(_ computer: ChatListComputer, style: UIUserInterfaceStyle,
                        prepare: (AlfonChatViewController) -> Void = { _ in }) throws -> (UIWindow, AlfonChatViewController) {
         let chat = AlfonChatViewController(agentLabel: "CORAL", session: UUID().uuidString,
-            sender: ChatScreenSupport.SilentSender(), client: computer, harness: "opencode2", levelWiring: .fixture(),
-            copies: .scratch, isForeground: { true })
+            client: computer, harness: "opencode2", levelWiring: .fixture(),
+            store: .scratch(), outbox: .scratch(), copies: .scratch, isForeground: { true })
         prepare(chat)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)

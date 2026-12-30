@@ -63,11 +63,11 @@
         220
       ],
       [
-        315,
+        330,
         116.33333333333337
       ]
     ],
-    "label" : "Studio isn't answering, so its grants aren't listed here.",
+    "label" : "Studio isn’t answering, so its permissions aren’t listed here.",
     "readingOrder" : 3,
     "traits" : 64
   },
@@ -100,13 +100,12 @@
       ],
       [
         362,
-        116.66666666666669
+        137.33333333333331
       ]
     ],
-    "label" : "Modules",
+    "label" : "Services of CortexKit",
     "readingOrder" : 5,
-    "traits" : 1,
-    "value" : "0"
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -115,17 +114,16 @@
     "frame" : [
       [
         20,
-        537.3333333333334
+        558
       ],
       [
         362,
-        116.66666666666663
+        89.33333333333337
       ]
     ],
     "label" : "Programs",
     "readingOrder" : 6,
-    "traits" : 1,
-    "value" : "0"
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -134,17 +132,16 @@
     "frame" : [
       [
         20,
-        654
+        647.3333333333334
       ],
       [
         362,
-        116.66666666666663
+        89.33333333333337
       ]
     ],
     "label" : "Automations",
     "readingOrder" : 7,
-    "traits" : 1,
-    "value" : "0"
+    "traits" : 1
   },
   {
     "customActions" : [
@@ -153,16 +150,15 @@
     "frame" : [
       [
         20,
-        770.6666666666666
+        736.6666666666667
       ],
       [
         362,
-        116.33333333333337
+        89
       ]
     ],
     "label" : "Yours",
     "readingOrder" : 8,
-    "traits" : 1,
-    "value" : "0"
+    "traits" : 1
   }
 ]

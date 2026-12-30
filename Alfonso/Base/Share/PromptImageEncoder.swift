@@ -33,6 +33,14 @@ package enum PromptImageEncoder {
         throw Failure.tooLarge
     }
 
+    /// The longest side in pixels. Nil when it's no picture.
+    package static func longSide(of data: Data) -> Int? {
+        guard let source = CGImageSourceCreateWithData(data as CFData, nil),
+              let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = properties[kCGImagePropertyPixelWidth] as? Int, let height = properties[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        return max(width, height)
+    }
+
     private static func canReuse(_ source: CGImageSource, maxDimension: Int) -> Bool {
         // Keep fitting bytes to avoid compressing the photo twice. Changing the bytes
         // after the upload has begun changes their hash, so the caller has to start a new upload.

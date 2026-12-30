@@ -9,6 +9,7 @@ final class PairingFlowController: UINavigationController {
     private let environment: AppEnvironment
     private let openDiagnostics: (() -> Void)?
     private let lookAround: (() -> Void)?
+    private let removeComputer: OpenComputerRemoval?
     private var sceneState: UIScene.ActivationState
     #if DEBUG
     private let fixtureComputers: PairingComputerList.Fixture?
@@ -17,11 +18,12 @@ final class PairingFlowController: UINavigationController {
 
     init(model: PairingFlowModel, environment: AppEnvironment, sceneState: UIScene.ActivationState,
          openDiagnostics: (() -> Void)? = nil, lookAround: (() -> Void)? = nil,
-         fixtureComputers: PairingComputerList.Fixture? = nil) {
+         fixtureComputers: PairingComputerList.Fixture? = nil, removeComputer: OpenComputerRemoval? = nil) {
         self.model = model
         self.environment = environment
         self.openDiagnostics = openDiagnostics
         self.lookAround = lookAround
+        self.removeComputer = removeComputer
         self.sceneState = sceneState
         #if DEBUG
         self.fixtureComputers = fixtureComputers
@@ -75,9 +77,9 @@ final class PairingFlowController: UINavigationController {
                                     notNow: { [weak model] in model?.declineWhereWordsGo() })
         case .pairComputer:
             #if DEBUG
-            page = PairComputerController(model: model, environment: environment, fixtureComputers: fixtureComputers)
+            page = PairComputerController(model: model, environment: environment, fixtureComputers: fixtureComputers, removeComputer: removeComputer)
             #else
-            page = PairComputerController(model: model, environment: environment)
+            page = PairComputerController(model: model, environment: environment, removeComputer: removeComputer)
             #endif
         case .paired: page = PairingPairedController(model: model)
         case .revoked: page = PairingRevokedController(model: model)

@@ -47,9 +47,8 @@ struct SecureEnclaveDeviceApprovalSigner: DeviceApprovalSigning {
     }
 }
 
-/// The fixed text iOS shows with each Face ID or passcode prompt. Always the
-/// app's own words for the action, never a device name or anything else the
-/// service sent, so nobody can put words in the prompt.
+/// The app's words for each Face ID or passcode prompt. A computer name comes
+/// from the page the person agreed to, not from the signing challenge.
 enum DeviceApprovalPromptReason {
     static let approve = String(localized: .DeviceApproval.reasonApprove)
     static let cancel = String(localized: .DeviceApproval.reasonCancel)
@@ -58,5 +57,8 @@ enum DeviceApprovalPromptReason {
     static let cancelRemoval = String(localized: .DeviceApproval.reasonKeep)
     static let vetoMerge = String(localized: .DeviceApproval.reasonStopMerge)
     static let removeThisPhone = String(localized: .DeviceApproval.reasonRemoveThis)
+    static func removeComputer(_ name: String) -> String {
+        String(localized: .DeviceApproval.reasonRemoveComputer(name: VisibleCodes.display(name)))
+    }
     static let register = String(localized: .DeviceApproval.reasonSetUp)
 }

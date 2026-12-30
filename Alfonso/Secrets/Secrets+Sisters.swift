@@ -2,9 +2,9 @@
 import Foundation
 
 nonisolated extension LocalizedStringResource.Secrets {
-    static func localUseSudoAsk(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return localUseSudoAskTheComputer }
-        return localUseSudoAsk(computer: computer)
+    static func secretAccessMayWork(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return secretAccessMayWorkUnpairedComputer }
+        return secretAccessMayWork(computer: computer)
     }
 
     static func secretAllowedOn(computer: String?) -> LocalizedStringResource {
@@ -27,9 +27,24 @@ nonisolated extension LocalizedStringResource.Secrets {
         return secretRemovedOn(computer: computer)
     }
 
+    static func secretReportedBy(computer: String?) -> LocalizedStringResource {
+        guard let computer else { return secretReportedByUnpairedComputer }
+        return secretReportedBy(computer: computer)
+    }
+
+    static func secretReportedWhy(computer: String?, here: String) -> LocalizedStringResource {
+        guard let computer else { return secretReportedWhyUnpairedComputer(here: here) }
+        return secretReportedWhy(computer: computer, here: here)
+    }
+
     static func secretRevokeAsk(name: String?) -> LocalizedStringResource {
         guard let name else { return secretRevokeAskNoName }
         return secretRevokeAsk(name: name)
+    }
+
+    static func secretRevokeAsks(computer: String?, holder: String) -> LocalizedStringResource {
+        guard let computer else { return secretRevokeAsksUnpairedComputer(holder: holder) }
+        return secretRevokeAsks(computer: computer, holder: holder)
     }
 
     static func secretStillCountsOn(computer: String?) -> LocalizedStringResource {

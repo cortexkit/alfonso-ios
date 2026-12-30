@@ -213,6 +213,14 @@ final class SecretsOnOneComputer {
                    uniquingKeysWith: { $0.union($1) })
     }
 
+    /// The permissions on those cards, by the vault's member id: the ones the
+    /// page has from the computer itself.
+    var keptGrants: [String: Set<String>] {
+        Dictionary(cards.compactMap { card in
+            computer(card.place.key)?.client.vaultMemberID.map { ($0, Set(card.entry.fleetGrants.map(\.grantID))) }
+        }, uniquingKeysWith: { $0.union($1) })
+    }
+
     /// Reads the other computers for as long as the page can be seen, each as
     /// soon as it's known that its vault lists its own secrets. `asksSilent`
     /// also asks the ones that didn't answer the page's check; without a new

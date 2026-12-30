@@ -259,16 +259,18 @@ struct FleetUnchangedRetentionTests {
 }
 
 struct FleetRefusalRetentionTests {
-    @Test func refusalNeverReplacesLastCompleteJoin() throws {
+    /// The refused half keeps its last answer, and the other one goes on.
+    @Test func aRefusedHalfKeepsItsLastAnswer() throws {
         for source in [AgentFleetSnapshot.Source.identity, .residence] {
             var cache = AgentFleetJoinCache()
             let vector = try FleetVectors.success()
             let prior = try FleetVectors.update(&cache, vector: vector)
             let error = ManagementCallError(message: "storage refusal", code: "storage_error")
             let result = try cache.update(
-                identity: source == .identity ? .failure(error) : .success(FleetTestReplies.half([], method: FedOperation.agentFleetIdentity.rawValue)),
+                identity: source == .identity ? .failure(error) : .success(FleetVectors.unchanged(.identity)),
                 residence: source == .residence ? .failure(error) : .success(FleetTestReplies.half([], method: FedOperation.fleetStatus.rawValue)))
-            #expect(result.rows == prior.rows)
+            #expect(result.rows.map(\.agentId) == prior.rows.map(\.agentId))
+            #expect(source == .identity ? result.rows.allSatisfy { !$0.residenceIsKnown } : result.rows == prior.rows)
             #expect(result.staleSources == [source])
         }
     }

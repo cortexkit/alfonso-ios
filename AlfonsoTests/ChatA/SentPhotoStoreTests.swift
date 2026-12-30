@@ -93,21 +93,6 @@ struct SentPhotoStoreTests {
         #expect(UIImage(data: thumbnail.bytes) != nil)
     }
 
-    /// An Occipital prompt upload links its attachment id to the kept original.
-    @Test func anUploadedPhotoIsKeptUnderItsAttachmentID() async throws {
-        let (store, directory) = temporaryStore()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        // Small enough to upload in one chunk, which is all this stand-in
-        // reports as landed.
-        let bytes = photo(.systemTeal, size: CGSize(width: 120, height: 90))
-        let client = StagingClient()
-        _ = try await occipitalTestSender(client).enqueueUserMessage(
-            session: "ses_photo", text: "",
-            attachments: [MessageAttachment(mime: "image/jpeg", filename: "a.jpg", data: bytes)],
-            photoStore: store, harness: "broca")
-        #expect(await eventually { await store.bytes(attachmentID: StagingClient.attachmentID) == bytes },
-                "the uploaded photo was not kept under its attachment id")
-    }
 
     /// A photo this phone sent opens full size from its own copy, and the
     /// computer is not asked for it.
@@ -142,7 +127,7 @@ struct SentPhotoStoreTests {
     private func makeController(client: FullImageClient, store: SentPhotoStore) -> AlfonChatViewController {
         let controller = AlfonChatViewController(
             agentLabel: "Photo fixture", session: "ses_photo_\(UUID().uuidString)",
-            sender: QuietSender(), client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
+            client: client, harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.photoStore = store
         return controller
     }
@@ -187,12 +172,6 @@ private final class Clock: @unchecked Sendable {
     }
 }
 
-private actor QuietSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID _: String) async throws -> EnqueueMessageOutcome {
-        .delivered
-    }
-}
 
 /// Answers `session.media` with one photo, and counts the reads.
 private actor FullImageClient: ManagementClient {
@@ -327,8 +306,8 @@ struct SentPhotoLibraryTests {
         let store = SentPhotoStore(directory: directory, libraryLoader: SentPhotoLibraryLoader(library: library))
         await store.keep(full, message: "asset-message", index: 0, libraryReference: reference)
         let client = FullImageClient(full: full)
-        let controller = AlfonChatViewController(agentLabel: "Photos", session: "s", sender: QuietSender(),
-                                                client: client, harness: ConversationHarness.chat, levelWiring: .fixture())
+        let controller = AlfonChatViewController(agentLabel: "Photos", session: "s",
+                                                client: client, harness: ConversationHarness.chat, levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.photoStore = store
         let initial = try #require(TranscriptImageSource(identity: .attachment(.mediaDigest(AttachmentUploadPlan.digestHex(of: full))), bytes: thumbnail,
             keptPhotoKey: .init(message: "asset-message", index: 0)))
@@ -409,7 +388,7 @@ extension SentPhotoStoreTests {
 }
 
 extension SentPhotoLibraryTests {
-    @Test func uploadedLibraryPhotoRegistersOnlyItsAssetVersion() async throws {
+    @Test func aSubmittedLibraryPhotoKeepsOnlyItsAssetVersion() async throws {
         let bytes = UIGraphicsImageRenderer(size: CGSize(width: 120, height: 90)).jpegData(withCompressionQuality: 0.9) {
             UIColor.systemBlue.setFill(); $0.fill(CGRect(x: 0, y: 0, width: 120, height: 90))
         }
@@ -417,11 +396,24 @@ extension SentPhotoLibraryTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         defer { try? FileManager.default.removeItem(at: directory) }
         let store = SentPhotoStore(directory: directory, libraryLoader: SentPhotoLibraryLoader(library: library))
-        _ = try await occipitalTestSender(StagingClient()).enqueueUserMessage(session: "library", text: "", attachments: [
-            MessageAttachment(mime: "image/jpeg", filename: "a.jpg", data: bytes, libraryReference: reference)
-        ], photoStore: store, harness: "broca")
+        let rig = SendingRig()
+        rig.studio.chat = ChatListComputer([.chat(isWorking: false)])
+        rig.studio.comes()
+        let compositions = ChatCompositionCache()
+        compositions.setAttachments([MessageAttachment(mime: "image/jpeg", filename: "a.jpg", data: bytes, libraryReference: reference)],
+            for: "library", on: "studio")
+        let chat = AlfonChatViewController(agentLabel: "Photos", session: "library", client: rig.studio,
+            harness: "opencode", levelWiring: .fixture(), store: .scratch(), outbox: rig.driver, compositions: compositions,
+            copies: .scratch, isForeground: { true })
+        chat.photoStore = store
+        let window = try ChatScreenSupport.mountChat(chat)
+        defer { window.isHidden = true; window.rootViewController = nil }
+        try #require(await rig.eventually { chat.isReadyForSubmitTesting })
+        let task = try #require(chat.submitForTesting())
+        await task.value
+        let id = try #require(chat.sentMessages.first?.id)
         let reopened = SentPhotoStore(directory: directory, libraryLoader: SentPhotoLibraryLoader(library: library))
-        #expect(await reopened.bytes(attachmentID: StagingClient.attachmentID) == bytes)
+        #expect(await reopened.bytes(message: id, index: 0) == bytes)
         #expect(try FileManager.default.contentsOfDirectory(atPath: directory.appendingPathComponent("contents").path).isEmpty)
     }
 }

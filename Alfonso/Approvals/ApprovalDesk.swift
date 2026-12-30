@@ -67,7 +67,8 @@ final class ApprovalDesk {
     @ObservationIgnored private var away = Set<String>()
     /// The computers whose last reading succeeded. What waits to go to a vault goes when its computer answers again.
     @ObservationIgnored private var here = Set<String>()
-    @ObservationIgnored private let answers: VaultAnswers?
+    /// Brings signed answers and signed records on their way. There's only this one, because it goes on with what the disk has.
+    @ObservationIgnored let answers: VaultAnswers?
     @ObservationIgnored private let running = Running()
 
     /// Ends the tasks with the desk.
@@ -82,7 +83,7 @@ final class ApprovalDesk {
 
     /// `date` is the phone's time of day.
     convenience init(computers: [Computer], registry: ConfigConsentKeyRegistry, names: @escaping () -> Names, date: @escaping @Sendable () -> Date,
-                     kept: VaultAnswerStore = AppStores.current.vaultAnswers, canCheckOwner: Bool = true,
+                     kept: VaultAnswerStore = AppStores.current.vaultAnswers, recoveryKeys: RecoveryKeyLog = AppStores.current.recoveryKeys, canCheckOwner: Bool = true,
                      fingerprint: @escaping @Sendable () async -> String?) {
         let byID = Dictionary(computers.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         let field = ApprovalField(), now: @Sendable () -> Rules.Now = { AppApprovalHands.moment(date()) }
@@ -92,7 +93,7 @@ final class ApprovalDesk {
         let keys = ApprovalKeys(registry: registry, client: { byID[$0]?.client }, clock: { byID[$0]?.clock }, now: now, vaults: vaults,
                                 hasPasscode: { canCheckOwner && DeviceOwnerCheck.passcodeIsSet() })
         let answers = VaultAnswers(hands: AppVaultAnswerHands(calls: calls, keys: keys, moment: now), store: kept, computers: Set(byID.keys))
-        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers,
+        self.init(computers: computers, hands: AppApprovalHands(calls: calls, keys: keys, field: field, answers: answers, recoveryKeys: recoveryKeys,
                                                                canCheckOwner: canCheckOwner, now: now), field: field,
                   answers: answers, names: names, now: now, fingerprint: fingerprint)
     }
@@ -269,31 +270,45 @@ final class ApprovalDesk {
 
     private func sayNames() {
         let names = names()
-        // A signed permission names a computer by its machine id, or by its vault.
-        var computers: [String: String] = [:]
-        for computer in self.computers {
-            guard let name = names.computers[computer.id] else { continue }
-            for id in [names.machineIDs[computer.id], computer.client.vaultMemberID].compactMap({ $0 }) { computers[id] = name }
-        }
-        driver.tell(Rules.App(languages: Bundle.main.preferredLocalizations,
-                              device: UIDevice.current.userInterfaceIdiom == .pad ? .ipad : .iphone, check: DeviceOwnerCheck.current().inWords, computers: computers,
-                              fonsos: names.fonsos, projects: names.projects, workspaces: names.workspaces, providers: ProviderNames.byID,
-                              saved: names.saved))
+        driver.tell(Self.appWords(names, vaultIDs: vaultIDs, computerKeys: computers.map(\.id)))
         if let open { driver.tell(.names(ruleNames(for: open.computer))) }
     }
 
+    private var vaultIDs: [String: String] {
+        Dictionary(computers.compactMap { computer in computer.client.vaultMemberID.map { (computer.id, $0) } },
+                   uniquingKeysWith: { first, _ in first })
+    }
+
+    static func appWords(_ names: Names, vaultIDs: [String: String], computerKeys: [String]) -> Rules.App {
+        // A signed permission names a computer by its machine id, or by its vault.
+        var computers: [String: String] = [:]
+        for key in computerKeys {
+            guard let name = names.computers[key] else { continue }
+            for id in [names.machineIDs[key], vaultIDs[key]].compactMap({ $0 }) { computers[id] = name }
+        }
+        return Rules.App(languages: Bundle.main.preferredLocalizations, device: UIDevice.current.userInterfaceIdiom == .pad ? .ipad : .iphone,
+                         check: DeviceOwnerCheck.current().inWords, computers: computers, fonsos: names.fonsos, projects: names.projects,
+                         workspaces: names.workspaces, providers: ProviderNames.byID, saved: names.saved)
+    }
+
     private func ruleNames(for id: String) -> Rules.Names {
-        let names = names(), here = computers.first { $0.id == id }
+        Self.ruleNames(for: id, names: names(), vaultIDs: vaultIDs, computerKeys: computers.map(\.id))
+    }
+
+    static func ruleNames(for id: String, names: Names, vaultIDs: [String: String], computerKeys: [String]) -> Rules.Names {
         return .init(
             computer: names.computers[id] ?? "",
-            vaults: computers.compactMap { computer in
-                guard let vault = computer.client.vaultMemberID, let name = names.computers[computer.id] else { return nil }
+            vaults: computerKeys.compactMap { key in
+                guard let vault = vaultIDs[key], let name = names.computers[key] else { return nil }
                 return .init(id: vault, name: name)
             },
             computers: .init(
-                thisComputer: names.machineIDs[id].map { .known(id: $0) } ?? .notKnown, thisVault: here?.client.vaultMemberID,
-                ownNames: names.machineIDs.compactMap { key, machine in names.computers[key].map { .init(machineID: machine, name: $0) } },
-                ownFonsos: names.fonsos.map { .init(agentID: $0.key, name: $0.value) }))
+                thisComputer: names.machineIDs[id].map { .known(id: $0) } ?? .notKnown, thisVault: vaultIDs[id],
+                ownNames: computerKeys.compactMap { key in
+                    guard let machine = names.machineIDs[key], let name = names.computers[key] else { return nil }
+                    return .init(machineID: machine, name: name)
+                },
+                ownFonsos: names.fonsos.keys.sorted().compactMap { id in names.fonsos[id].map { .init(agentID: id, name: $0) } }))
     }
 }
 

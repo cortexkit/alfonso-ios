@@ -20,7 +20,7 @@ struct RoomActionAvailabilityTests {
     /// Posting is not attempted when the daemon does not offer it.
     @Test func aPostIsNotSentWhenTheOperationIsNotOffered() async {
         let client = RoomActionClient(offers: [])
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
 
         await model.openRoom("rm_1")
         model.composerText = "hello"
@@ -49,13 +49,13 @@ struct RoomActionAvailabilityTests {
     /// When the daemon does offer the action, it goes through unchanged.
     @Test func aPostIsSentWhenTheOperationIsOffered() async {
         let client = RoomActionClient(offers: ["rooms.post", "rooms.signal"])
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
 
         await model.openRoom("rm_1")
         model.composerText = "hello"
         await model.post()
 
-        #expect(client.postCalls == 1)
+        #expect(await WatchTestSupport.eventually { client.postCalls == 1 })
         #expect(model.composerText.isEmpty, "a sent message clears the composer")
     }
 

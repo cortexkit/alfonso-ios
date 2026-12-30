@@ -35,6 +35,9 @@ struct AgentDetailsPage: Decodable, Equatable, Sendable {
     /// Owner-paused work and its unfiltered census, on the first work page.
     var paused: [AgentWorkEntry]?
     var pausedCounts: [String: Int]?
+    /// Work that hasn't started, because no model is free for it yet or a person has to decide first. It's on the first work page only, and
+    /// absent there when nothing waits. The same rows can also stand in `work`.
+    var waiting: [AgentWorkEntry]?
     /// Full off-page ancestors, kept separate from the paginated work list.
     var parents: [AgentWorkEntry] = []
     var workCursor: String?
@@ -78,6 +81,7 @@ struct AgentDetailsPage: Decodable, Equatable, Sendable {
         running = try container.decodeIfPresent([AgentWorkEntry].self, forKey: .running)
         paused = try container.decodeIfPresent([AgentWorkEntry].self, forKey: .paused)
         pausedCounts = try container.decodeIfPresent([String: Int].self, forKey: .pausedCounts)
+        waiting = try container.decodeIfPresent([AgentWorkEntry].self, forKey: .waiting)
         parents = try container.decodeIfPresent([AgentWorkEntry].self, forKey: .parents) ?? []
         workCursor = try container.decodeIfPresent(String.self, forKey: .workCursor)
         asksCursor = try container.decodeIfPresent(String.self, forKey: .asksCursor)
@@ -91,7 +95,7 @@ struct AgentDetailsPage: Decodable, Equatable, Sendable {
         case persona
         case reportsTo = "reports_to"
         case chatStartStatus = "status"
-        case project, work, closedAsks, timeline, workCounts, runningCounts, running, paused, pausedCounts, parents, workCursor, asksCursor
+        case project, work, closedAsks, timeline, workCounts, runningCounts, running, paused, pausedCounts, waiting, parents, workCursor, asksCursor
     }
 }
 
@@ -118,6 +122,8 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
     /// The spending limit the runner paused this work at, while it is paused there.
     var spendLimit: SpendLimit? = nil
     var pausedTotalMs: Int64? = nil
+    /// Why it hasn't started yet. Only on the rows of `waiting`.
+    var wait: Wait? = nil
     /// Why it failed: prefrontal's English sentence, and the same as causes, which the app says in its own language. Only on failed work,
     /// and an older computer sends no causes.
     var failure: String? = nil
@@ -129,6 +135,24 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
     var parent: Parent? = nil
     /// Retries remain executions of this row, not children in the work tree.
     var executions: [Execution]? = nil
+
+    struct Wait: Decodable, Equatable, Sendable {
+        let sinceMs: Int64?
+        /// When a start is tried again by itself. A person's decision has no such time.
+        let nextTryAtMs: Int64?
+        let causes: Trouble.Causes?
+
+        private enum CodingKeys: String, CodingKey {
+            case sinceMs = "since_ms", nextTryAtMs = "next_try_at_ms", causes
+        }
+
+        init(from decoder: any Decoder) throws {
+            let values = try? decoder.container(keyedBy: CodingKeys.self)
+            sinceMs = try? values?.decodeIfPresent(Int64.self, forKey: .sinceMs)
+            nextTryAtMs = try? values?.decodeIfPresent(Int64.self, forKey: .nextTryAtMs)
+            causes = try? values?.decodeIfPresent(Trouble.Causes.self, forKey: .causes)
+        }
+    }
 
     /// A worker's spending-limit pause: the limit it reached, and the person's
     /// approval card while that is open. A member of the wrong type is left
@@ -359,6 +383,7 @@ final class AgentDetailsModel {
     private(set) var running: [AgentWorkEntry]?
     private(set) var paused: [AgentWorkEntry]?
     private(set) var pausedCounts: [String: Int]?
+    private(set) var waiting: [AgentWorkEntry] = []
     private(set) var workCursor: String?
     private(set) var asksCursor: String?
     /// Whether the latest read failed. The page keeps what it last read and
@@ -434,6 +459,7 @@ final class AgentDetailsModel {
         running = nil
         paused = nil
         pausedCounts = nil
+        waiting = []
         workCursor = nil
         asksCursor = nil
         olderWorkLoaded = false
@@ -463,6 +489,7 @@ final class AgentDetailsModel {
         parents = []
         running = running?.filter { kinds?.contains($0.kind) ?? true }
         paused = paused?.filter { kinds?.contains($0.kind) ?? true }
+        waiting = waiting.filter { kinds?.contains($0.kind) ?? true }
         switchingWorkKinds = true
         workCursor = nil
         olderWorkLoaded = false
@@ -656,7 +683,7 @@ final class AgentDetailsModel {
     }
 
     private func updateWorkCounts(_ page: AgentDetailsPage) {
-        recordReceipts(page.parents + (page.running ?? []) + (page.paused ?? []))
+        recordReceipts(page.parents + (page.running ?? []) + (page.paused ?? []) + (page.waiting ?? []))
         parents = AgentWorkTree.merging(page.parents, into: parents)
         // Only first work pages carry counts; absence is not an empty census.
         workCounts = page.workCounts ?? workCounts
@@ -666,6 +693,8 @@ final class AgentDetailsModel {
         // replaces the one held; a later work page omits it.
         running = page.running ?? running
         paused = page.paused ?? paused
+        // A first work page says nothing about waiting work when there's none.
+        if page.running != nil { waiting = page.waiting ?? [] }
     }
 
     private func recordReceipts(_ rows: [AgentWorkEntry]) {
@@ -674,7 +703,7 @@ final class AgentDetailsModel {
     }
 
     func entry(id: String, kind: String? = nil) -> AgentWorkEntry? {
-        ((paused ?? []) + work + (running ?? []) + parents).first { $0.id == id && (kind == nil || $0.kind == kind) }
+        ((paused ?? []) + waiting + work + (running ?? []) + parents).first { $0.id == id && (kind == nil || $0.kind == kind) }
     }
 
     /// Puts a newest page on top. With older pages loaded, the entries held

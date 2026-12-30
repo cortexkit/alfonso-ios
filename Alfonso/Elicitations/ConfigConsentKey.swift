@@ -34,7 +34,9 @@ struct ConfigConsentComputerFacts: Equatable, Sendable {
 }
 
 /// One reply of `callosum.consent_key_status` or
-/// `callosum.consent_key_register`, read strictly.
+/// `callosum.consent_key_register`. Everything that the app uses is checked. Other
+/// members pass, because a newer computer can send more, and a phone that refused
+/// such a reply could no longer approve settings there.
 struct ConfigConsentKeyReply: Equatable, Sendable {
     let facts: ConfigConsentComputerFacts
     /// `none`, `registered`, `already_registered` or `replaced`.
@@ -43,8 +45,8 @@ struct ConfigConsentKeyReply: Equatable, Sendable {
     /// hex). Nil exactly when the state is `none`.
     let keyFingerprint: String?
 
-    /// The first check a reply fails, named for the connection log: a member's
-    /// name, or the member names when the set is wrong, never a value.
+    /// The first check a reply fails, named for the connection log by the
+    /// member, never with its value.
     struct Unreadable: Error, Equatable {
         let check: String
     }
@@ -69,29 +71,8 @@ struct ConfigConsentKeyReply: Equatable, Sendable {
         guard let state = object["state"] as? String,
               ["none", "registered", "already_registered", "replaced"].contains(state)
         else { throw Unreadable(check: "state") }
-        var members: Set<String> = state == "none"
-            ? ["computer", "device_fingerprint", "pairing_id", "state"]
-            : ["computer", "device_fingerprint", "pairing_id", "state", "fingerprint"]
-        // Registered status now also reports eligibility for fleet records.
-        // Settings approvals use the pairing, not that separate permission.
-        // Older status replies and registration receipts omit both fields.
-        if state == "registered", let eligible = object["fleet_records"] {
-            guard let flag = eligible as? NSNumber, CFGetTypeID(flag) == CFBooleanGetTypeID() else {
-                throw Unreadable(check: "fleet_records")
-            }
-            if flag.boolValue {
-                guard let since = object["fleet_since_ms"] as? NSNumber,
-                      CFGetTypeID(since) == CFNumberGetTypeID(), !CFNumberIsFloatType(since),
-                      since.int64Value >= 0 else { throw Unreadable(check: "fleet_since_ms") }
-            } else if !(object["fleet_since_ms"] is NSNull) {
-                throw Unreadable(check: "fleet_since_ms")
-            }
-            members.formUnion(["fleet_records", "fleet_since_ms"])
-        }
-        guard Set(object.keys) == members else {
-            throw Unreadable(check: "members " + object.keys.sorted().joined(separator: ","))
-        }
         if state == "none" {
+            guard object["fingerprint"] == nil else { throw Unreadable(check: "fingerprint") }
             keyFingerprint = nil
         } else {
             guard let fingerprint = object["fingerprint"] as? String, Self.isHex(fingerprint, length: 64) else {

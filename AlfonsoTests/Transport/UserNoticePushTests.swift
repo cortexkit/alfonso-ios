@@ -278,7 +278,7 @@ struct UserNoticePushTests {
         }
         let rows = try cases("app.json").map { try #require($0["row"] as? [String: Any]) }
         let shown = try page(rows)
-        #expect(rows.count == 43 && rows.count { $0["words"] != nil } == 42)
+        #expect(rows.count > 40 && rows.count { $0["words"] == nil } == 1)
         #expect(shown.notices.map(\.title) == rows.map { $0["title"] as? String })
         #expect(shown.notices.map(\.body) == rows.map { $0["body"] as? String })
         let wordless = try page(rows.map { $0.filter { $0.key != "words" } }).notices

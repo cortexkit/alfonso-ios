@@ -13,7 +13,11 @@ extension ApprovalPageView {
         }
         // The Fonso's own words, so each stands below a heading that says whose they are.
         for (index, (request, said)) in zip(use.requests, words.requests).enumerated() {
-            guard case let .sudo(_, _, _, _, _, purpose, expects, _)? = request.says?.wants else { continue }
+            let (purpose, expects): (String, String)
+            switch request.says?.wants {
+            case let .sudo(_, _, _, _, _, why, result, _), let .program(_, _, _, _, _, _, _, why, result, _): (purpose, expects) = (why, result)
+            case .secret, .ssh, nil: continue
+            }
             for (id, title, text) in [("why", said.why, purpose), ("expects", said.expects, expects)] where !text.allSatisfy(\.isWhitespace) {
                 let title = title.map(plain)
                 blocks.append(Block(id: "\(id)-\(index)", says: [title ?? "", text]) { ApprovalUI.block(title, [ApprovalUI.selectable(VisibleCodes.display(text))]) })
@@ -33,6 +37,17 @@ extension ApprovalPageView {
             case let .sudo(secret, _, _, command, folder, _, _, _):
                 name = secret
                 lines += [.command(command), .exact(folder, "folder")] + (words.undoable.map { [.says(plain($0), "arrow.uturn.backward")] } ?? [])
+            case let .program(secret, _, _, path, file, arguments, folder, _, _, _):
+                // The question above names the password and the program. Without its labels there's no yes, and the path alone is left to read.
+                name = words.program == nil ? secret : ""
+                if let labels = words.program {
+                    lines += [.labelled(plain(labels.path), [path])] + (file.map { [.labelled(plain(labels.file), [$0])] } ?? [])
+                    lines += [.labelled(plain(labels.arguments), arguments), .labelled(plain(labels.folder), [folder]),
+                              .labelled(plain(labels.computer), [plain(labels.computerName)], isExact: false)]
+                } else {
+                    lines.append(.exact(path, "terminal"))
+                }
+                lines += words.undoable.map { [.says(plain($0), "arrow.uturn.backward")] } ?? []
             case let .ssh(_, _, fingerprint, user, host, port, command, folder):
                 name = "\(user)@\(host):\(port)"
                 lines += [.command(command), .exact(folder, "folder"), .exact(fingerprint, "key")]
@@ -47,7 +62,7 @@ extension ApprovalPageView {
                 rows.append(tickRow(shown, isOn: isOn, isRound: false, enabled: true) { [weak self] in
                     self?.actions.tell(.switch(version: version, thing: id, on: !isOn))
                 })
-            } else {
+            } else if !shown.isEmpty {
                 rows.append(isUnreadable ? ApprovalUI.warning(shown) : named(shown, symbol: "key"))
             }
             if let note { rows.append(ApprovalUI.text(note, noteFont, Palette.inkSoft)) }
@@ -122,6 +137,8 @@ extension ApprovalPageView {
         case exact(String, String)
         case command(String)
         case places(title: String, [String])
+        /// A label with what it names below it. An argument can be empty or end in a space, so each has a line of its own.
+        case labelled(String, [String], isExact: Bool = true)
 
         var says: String {
             switch self {
@@ -129,6 +146,7 @@ extension ApprovalPageView {
             case let .exact(text, symbol): "\(symbol) \(text)"
             case let .command(text): text
             case let .places(title, places): ([title] + places).joined(separator: "\n")
+            case let .labelled(title, values, _): ([title] + values).joined(separator: "\n")
             }
         }
     }
@@ -146,6 +164,9 @@ extension ApprovalPageView {
         case let .says(text, symbol, isStrong): return beside(symbol, ApprovalUI.text(text, valueFont, isStrong ? Palette.ink : Palette.inkSoft))
         case let .exact(text, symbol): return beside(symbol, exact(text))
         case let .command(text): return beside("terminal", exact(text, color: Palette.ink))
+        case let .labelled(title, values, isExact):
+            return ApprovalUI.column([ApprovalUI.text(title, noteFont, Palette.inkSoft)]
+                + values.map { isExact ? exact($0, color: Palette.ink) : ApprovalUI.text($0, valueFont) }, gap: 2)
         case let .places(title, places): return beside("globe", ApprovalUI.column([ApprovalUI.text(title, valueFont, Palette.inkSoft)] + places.map { exact($0, color: Palette.ink) }, gap: 3))
         }
     }

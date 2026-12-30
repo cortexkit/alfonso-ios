@@ -72,6 +72,8 @@ actor ApprovalDriver {
     private var wakesAt: Int64?
     private var alarm: Task<Void, Never>?
     private var signer: (about: Signs, for: Rules.SignsFor, news: Task<Void, Never>, isKnown: Bool)?
+    /// The entries of recovery keys that have an end and couldn't be deleted yet.
+    private var toForget: [Rules.TransferAttempt] = []
     /// How each yes stands that a vault hears first. A page that is opened has to know, or it would offer a no that takes nothing back.
     private var atVaults: [Card: Rules.VaultNews] = [:]
 
@@ -157,7 +159,10 @@ actor ApprovalDriver {
             if case .open = event { event = .close } else if !endsACall, !event.isForAllRequests { return }
         }
         let reply: Rules.Reply
-        do throws(Rules.Failure) { reply = try startedRules().handle(event, now: hands.now()) }
+        do throws(Rules.Failure) {
+            guard let ready = try startedRules() else { return show(Showing(opened: showing.opened, isBroken: opened != nil)) }
+            reply = try ready.handle(event, now: hands.now())
+        }
         catch {
             // A request that can't even be opened has no page of its own to go on with.
             if case .open = event, let opened { broken.insert(opened) }
@@ -165,6 +170,9 @@ actor ApprovalDriver {
         }
         // The rules change over to another request by themselves when a newer one takes the place of this one.
         if let card = reply.open { opened = Card(computer: card.computer, id: card.id) }
+        toForget += reply.settledTransfers
+        // Before a new entry is written for the same request.
+        toForget.removeAll { (try? hands.forget($0)) != nil }
         for action in reply.actions { perform(action, for: opened, isThePerson: event.isThePerson) }
         wake(at: reply.wakeAt)
         followSigner(reply)
@@ -217,10 +225,13 @@ actor ApprovalDriver {
         show(Showing(opened: showing.opened, isBroken: true))
     }
 
-    private func startedRules() throws(Rules.Failure) -> LockedRules {
+    /// Nil while this phone can't say to which recovery keys it has said yes. Nothing is answered here then, whatever it's about, and the next
+    /// event tries again.
+    private func startedRules() throws(Rules.Failure) -> LockedRules? {
         if let rules { return rules }
+        guard let transfers = try? hands.unsettledRecoveryKeys() else { return nil }
         let now = hands.now()
-        let started = LockedRules(try Rules(now: now))
+        let started = LockedRules(try Rules(now: now, transfers: transfers))
         if let app { _ = try started.know(app) }
         if !isInFront { _ = try started.handle(.inFront(isInFront: false), now: now) }
         for (computer, proof) in proofs { _ = try started.handle(.appProof(computer: computer, proof: proof), now: now) }
@@ -253,6 +264,7 @@ actor ApprovalDriver {
             let about = signer?.for
             prompts[.signature(id)] = (Task {
                 guard let about else { return end(.signed(id: id, end: .keyGone, at: hands.now().steady), for: asker) }
+                guard let words else { return end(.signed(id: id, end: .notPossible(why: .other), at: hands.now().steady), for: asker) }
                 let said = await hands.sign(bytes, saying: words, for: about)
                 end(.signed(id: id, end: said.end, at: said.at), for: asker)
             }, hands.now().steady)
@@ -281,13 +293,19 @@ actor ApprovalDriver {
             }
         case let .note(note):
             hands.note(note)
-        case let .answer(number, call, until, _, sealedAfterCheck):
+        case let .answer(number, call, until, _, sealedAfterCheck, transfer):
             answering[number] = card
+            if let transfer {
+                toForget.removeAll { ($0.computer, $0.id) == (transfer.computer, transfer.id) }
+                // Whatever becomes of the answer, this phone has to know afterwards that it said yes.
+                guard (try? hands.keep(transfer)) != nil else { return end(.answered(number: number, end: .notSent), for: asker) }
+            }
             // The check says who holds the phone. Once it was locked, that can be somebody else. The phone never stays locked behind a check
             // that was passed, so the time counts from the beginning of the check, and none is missed while the app didn't run.
-            let rules = rules, begun = checkBegan ?? hands.now().steady, isChecked = isThePerson || sealedAfterCheck
+            let rules = rules, begun = checkBegan ?? hands.now().steady, isChecked = isThePerson || sealedAfterCheck || transfer != nil
             let mayLeave: @Sendable () -> Bool = {
-                hands.now().steady < until && !(isChecked && hands.wasLocked(since: begun)) && (try? rules?.mayLeave(answer: number)) == true
+                let now = hands.now().steady
+                return now < until && !(isChecked && hands.wasLocked(since: begun)) && (try? rules?.mayLeave(answer: number, at: now)) == true
             }
             Task { end(.answered(number: number, end: await hands.answer(call, mayLeave: mayLeave)), for: asker) }
         }
@@ -372,8 +390,8 @@ private final class LockedRules: Sendable {
         try rules.withLock { rules throws(ApprovalMachine.Failure) in try rules.know(app) }
     }
 
-    func mayLeave(answer: UInt64) throws(ApprovalMachine.Failure) -> Bool {
+    func mayLeave(answer: UInt64, at steady: Int64) throws(ApprovalMachine.Failure) -> Bool {
         if isOver.load(ordering: .sequentiallyConsistent) { return false }
-        return try rules.withLock { rules throws(ApprovalMachine.Failure) in try rules.mayLeave(answer: answer) }
+        return try rules.withLock { rules throws(ApprovalMachine.Failure) in try rules.mayLeave(answer: answer, at: steady) }
     }
 }

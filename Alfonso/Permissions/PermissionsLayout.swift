@@ -3,12 +3,11 @@ import UIKit
 
 @MainActor
 struct PermissionsLayout {
-    /// The words the desktop uses too, for a row whose revoke is saved but not
-    /// yet applied by its module.
-    static let revokePendingLabel = String(localized: .Permissions.permPending)
+    typealias Rules = PermissionRules
 
     let width: CGFloat
     let category: UIContentSizeCategory
+    let says: PermissionSays
     private var inside: CGFloat { max(1, width - 32) }
     private var stacked: Bool { category.isAccessibilityCategory }
 
@@ -20,26 +19,48 @@ struct PermissionsLayout {
         .section(title, width: width, category: category, scales: true, header: true)
     }
 
-    func notices(_ messages: [TroubleNote], places: [TroublePlace: () -> Void] = [:]) -> MenuBox {
-        .column(messages.map { noted($0, width: inside, places: places) }, gap: 8)
-            .inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
+    /// What isn't known. `line` stands above it, for a list that has nothing in it.
+    func notes(_ notes: [Rules.Heading], below line: SharedSentence? = nil) -> MenuBox {
+        card((line.map { [note(says($0).text, width: inside).speaking($0.language)] } ?? []) + notes.map { note in
+            let title = says(note.title), text = note.text.map { says($0) }
+            return .column([self.note(title.text, width: inside, color: text == nil ? PaperPalette.inkSoft : PaperPalette.ink).speaking(title.language)]
+                + (text.map { [self.note($0.text, width: inside).speaking($0.language)] } ?? []) + reasons(note.reasons, width: inside), gap: 2)
+        })
     }
 
-    /// The same quiet text as ``note(_:width:color:)``, with a reason in its place if there is one.
-    private func noted(_ note: TroubleNote, width: CGFloat, places: [TroublePlace: () -> Void] = [:]) -> MenuBox {
-        note.box(.caption1, PaperPalette.inkSoft, width: width, category: category, places: places) { self.note($0, width: width) }
+    /// Why computers say so, each below the words that it explains.
+    private func reasons(_ reasons: [Rules.Reason], changes: Bool = false, naming: Bool? = nil, width: CGFloat) -> [MenuBox] {
+        TroubleNote.of(reasons, changes: changes, naming: naming).map { reason in
+            reason.box(.caption1, PaperPalette.inkSoft, width: width, category: category) { note($0, width: width) }
+        }
+    }
+
+    /// What services have said after a revoke, or why it didn't work.
+    func said(_ said: [Rules.Said]) -> MenuBox {
+        card(said.map { one in
+            let subject = says.whole(one.subject), message = says.whole(one.message), computer = says(one.computer)
+            return .column([
+                .text(subject.text, PaperText.font(.caption1, category: category, weight: .semibold), PaperPalette.ink, width: inside).speaking(subject.language),
+                note(message.text, width: inside, color: PaperPalette.ink).speaking(message.language),
+                note(computer.text, width: inside).speaking(computer.language),
+            ] + reasons([one.reason].compactMap(\.self), changes: true, width: inside), gap: 2)
+        })
+    }
+
+    private func card(_ rows: [MenuBox]) -> MenuBox {
+        .column(rows, gap: 8).inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
     }
 
     /// A computer's permissions are from an older day. `dismiss` ends that on every device; it changes no permission.
-    func wentBack(_ note: PermissionsFleetViewModel.WentBack, dismiss: @escaping () -> Void) -> MenuBox {
+    func restored(_ card: Rules.Restored, dismiss: @escaping () -> Void) -> MenuBox {
         let font = PaperText.font(.body, category: category)
         let icon = MenuBox.icon("exclamationmark.triangle", size: font.pointSize + 1, color: PaperPalette.amber)
         let textWidth = stacked ? inside : max(1, inside - icon.size.width - 12)
-        var pieces = [MenuBox.text(note.line, font, PaperPalette.ink, width: textWidth)]
-        if note.end == .failed { pieces.append(self.note(PermissionsWentBack.notDismissed, width: textWidth, color: PaperPalette.warning)) }
-        if let end = note.end {
-            pieces.append(.capsule(PermissionsWentBack.dismissTitle, font: PaperText.font(.subheadline, category: category, weight: .semibold),
-                                   width: textWidth, enabled: end != .underWay, perform: dismiss))
+        let line = says(card.words)
+        var pieces = [MenuBox.text(line.text, font, PaperPalette.ink, width: textWidth).speaking(line.language)]
+        if let button = card.dismiss {
+            pieces.append(.capsule(says(button).text, font: PaperText.font(.subheadline, category: category, weight: .semibold),
+                                   width: textWidth, perform: dismiss))
         }
         let words = MenuBox.column(pieces, gap: 12)
         let row: MenuBox = stacked ? .column([icon, words], gap: 8, width: inside)
@@ -49,13 +70,24 @@ struct PermissionsLayout {
         return row.inset(x: 16, top: 16, bottom: 16, width: width).card(.paper)
     }
 
+    /// A holder in the list, or a heading of the results. `detailed` has the number in words below the name, as the Fonsos have it, and else
+    /// it stands alone at the right. `counted` is off while no computer has been read: a zero would say that there are none.
+    func link(_ holder: Rules.Holder, detailed: Bool, counted: Bool, creature: UIImage?, divider: Bool, perform: @escaping () -> Void) -> MenuBox {
+        link(says(holder.title).text, detail: ((detailed ? [holder.countWords] : []) + [holder.identity, holder.note].compactMap(\.self)).map { says($0).text }
+            .joined(separator: "\n").nilIfEmpty, count: detailed || !counted ? nil : "\(holder.count)", creature: creature, divider: divider, perform: perform)
+    }
+
+    func resultHeading(_ holder: Rules.Holder, creature: UIImage?, search: PermissionSearch, perform: @escaping () -> Void) -> MenuBox {
+        resultHeading(says(holder.title).text, detail: holder.identity.map { says($0).text }, creature: creature, search: search, perform: perform)
+    }
+
     func link(_ title: String, detail: String? = nil, count: String? = nil, creature: UIImage? = nil,
-              search: PermissionSearch? = nil, divider: Bool = false, perform: @escaping () -> Void) -> MenuBox {
+              divider: Bool = false, perform: @escaping () -> Void) -> MenuBox {
         let chevron = MenuBox.icon("chevron.right", size: 10, weight: .semibold)
         let number = count.map { note($0, width: inside / 3) }
         let tail = MenuBox.line([number, chevron].compactMap { $0 }, gap: 10)
         let headWidth = max(1, inside - (stacked ? 0 : tail.size.width + 10))
-        let body = holder(title, detail: detail, creature: creature, search: search, width: headWidth)
+        let body = holder(title, detail: detail, creature: creature, search: nil, width: headWidth)
         let row: MenuBox
         if stacked {
             row = .column([body, trailing(tail, width: inside)], gap: 6, width: inside)
@@ -95,17 +127,21 @@ struct PermissionsLayout {
     }
 
     /// Text that does something, large enough for a finger.
-    private func textButton(_ title: String, width: CGFloat, perform: @escaping () -> Void) -> MenuBox {
-        let words = MenuBox.text(title, PaperText.font(.footnote, category: category, weight: .semibold), PaperPalette.info, width: width)
+    private func textButton(_ title: String, width: CGFloat, enabled: Bool = true, perform: @escaping () -> Void) -> MenuBox {
+        let words = MenuBox.text(title, PaperText.font(.footnote, category: category, weight: .semibold), enabled ? PaperPalette.info : PaperPalette.inkFaint,
+                                 width: width)
         let vertical = max(6, ceil((44 - words.size.height) / 2))
-        return words.inset(x: 4, top: vertical, bottom: vertical).action(title, perform: perform)
+        return words.inset(x: 4, top: vertical, bottom: vertical).action(title, enabled: enabled, perform: perform)
     }
 
     /// Several rows of the page that wait on one computer: how many, and one press for all of them.
-    func waiting(_ line: String, button title: String, perform: @escaping () -> Void) -> MenuBox {
-        let button = textButton(title, width: inside, perform: perform)
+    func confirmAll(_ all: Rules.ConfirmAll, perform: @escaping () -> Void) -> MenuBox {
+        let button = textButton(says(all.button).text, width: inside, perform: perform)
         let textWidth = stacked ? inside : max(1, inside - button.size.width - 10)
-        let text = MenuBox.text(line, PaperText.font(.subheadline, category: category, weight: .semibold), PaperPalette.amber, width: textWidth)
+        let title = says(all.heading.title), more = all.heading.text.map { says($0) }
+        let text = MenuBox.column([
+            .text(title.text, PaperText.font(.subheadline, category: category, weight: .semibold), PaperPalette.amber, width: textWidth).speaking(title.language),
+        ] + (more.map { [note($0.text, width: textWidth).speaking($0.language)] } ?? []), gap: 2)
         let row: MenuBox
         if stacked {
             row = .column([text, trailing(button, width: inside)], gap: 4, width: inside)
@@ -118,53 +154,78 @@ struct PermissionsLayout {
         return row.inset(x: 16, top: 6, bottom: 6, width: width).card(.paper)
     }
 
-    /// `sign` is behind "Confirm…" and "Allow again…", and `showStop` leads to the refusal that stops the row.
-    func grant(_ row: PermissionRowPresentation, search: PermissionSearch? = nil, divider: Bool = false,
-               open: (() -> Void)? = nil, revoke: (() -> Void)? = nil, sign: (() -> Void)? = nil, showStop: (() -> Void)? = nil) -> MenuBox {
-        let signing = row.signing.flatMap { action in
-            sign.map { textButton(action == .confirm ? PermissionSigningWords.confirm : PermissionSigningWords.allowAgain, width: inside, perform: $0) }
-        }
-        let removal = revoke.map { perform in
-            MenuBox.capsule(row.revokeTitle, font: PaperText.font(.footnote, category: category, weight: .semibold),
-                            width: inside, compact: true, destructive: true, enabled: !row.revoking, perform: perform)
-        }
-        let button = signing.flatMap { signing in removal.map { below(signing, $0) } } ?? signing ?? removal
-        let sideBySide = button != nil && !stacked
-        let labelsWidth = max(1, inside - (sideBySide ? (button?.size.width ?? 0) + 10 : 0))
-        let subject = row.subjectText ?? PermissionText(row.subject)
-        var title = words(row.subject, width: labelsWidth, search: search, weight: search == nil ? .semibold : .regular)
-            .speaking(subject.language)
-        if row.broad, search == nil {
-            let badge = MenuBox.text(String(localized: .Permissions.permBroad), PaperText.font(.caption1, category: category, weight: .semibold),
-                                     PaperPalette.warning, width: max(1, labelsWidth - 12)).inset(x: 6, top: 1, bottom: 1)
-            let outlined = badge.card(.init(radius: badge.size.height / 2, fill: .clear,
-                                            border: .init(width: 1, color: PaperPalette.warning), shadow: nil))
-            title = !stacked && title.size.width + 8 + outlined.size.width <= labelsWidth
-                ? .line([title, outlined], gap: 8) : .column([title, outlined], gap: 4)
-        }
-        var facts = [title]
-        for line in row.spokenDetails {
-            facts.append(words(line.text, width: labelsWidth, search: search, weight: .regular, style: .caption1, color: PaperPalette.inkSoft)
-                .speaking(line.language))
-        }
-        facts += row.warnings.map { note($0, width: labelsWidth, color: PaperPalette.amber) }
-        if let hold = row.hold {
-            let line = note(hold, width: labelsWidth, color: PaperPalette.amber)
-            if let showStop, row.stoppedBy != nil {
-                facts.append(line.action(hold, perform: showStop))
-            } else {
-                facts.append(line)
+    /// A card, and how far below its top each of its permissions begins.
+    struct PermissionCard {
+        let box: MenuBox
+        let tops: [String: CGFloat]
+    }
+
+    /// One permission or refusal on its card. Those that end with it (`linked`) stand below it, each with its own buttons.
+    /// `press` is behind the buttons, and `show` leads to the refusal that stops a row.
+    func permission(_ row: Rules.Row, linked: [Rules.Row] = [], press: @escaping (Rules.Command, Rules.Row) -> Void,
+                    show: @escaping (String) -> Void) -> PermissionCard {
+        let mark = row.service == .gitHub && !stacked ? gitHubMark : nil
+        let indent = mark.map { $0.size.width + 14 } ?? 0, inner = max(1, inside - indent)
+        let first = beside(row, says: (row.title, row.lines), weight: .semibold, width: inner, press: { press($0, row) }, show: show)
+        var pieces: [(box: MenuBox, gap: CGFloat, key: String?)] = [(first, 0, row.key)]
+        if !linked.isEmpty {
+            if let below = row.below {
+                let words = says(below)
+                pieces.append((.text(words.text, PaperText.font(.caption1, category: category, weight: .semibold), PaperPalette.inkSoft, width: inner)
+                    .speaking(words.language), 12, nil))
+            }
+            for (index, child) in linked.enumerated() {
+                if index > 0 { pieces.append((line(inner), 12, nil)) }
+                let own = Self.own(child, below: row)
+                pieces.append((beside(child, says: own, weight: .regular, width: inner, press: { press($0, child) }, show: show), 12, child.key))
             }
         }
-        if let sent = row.sent { facts.append(note(sent, width: labelsWidth)) }
-        if let stale = row.stale { facts.append(note(stale, width: labelsWidth, color: PaperPalette.warning)) }
-        if row.revoking { facts.append(note(String(localized: .Permissions.permRevoking), width: labelsWidth)) }
-        let grant = row.located.grant
-        let providerPending = row.revokePending && (!grant.isPlexusRule || !(grant.grantsAccess || grant.effect == "deny"))
-        let pending = row.rulePendingLine ?? (providerPending ? TroubleNote(Self.revokePendingLabel) : nil)
-        // In a list of results the row leads to the page that has the whole reason.
-        if let pending { facts.append(open == nil ? noted(pending, width: labelsWidth) : note(pending.short, width: labelsWidth)) }
-        let body = MenuBox.column(facts, gap: 4)
+        var y: CGFloat = 0, tops: [String: CGFloat] = [:], placed: [(MenuBox, CGPoint)] = mark.map { [($0, CGPoint(x: 0, y: 1))] } ?? []
+        for piece in pieces {
+            y += piece.gap
+            // The card's top belongs to its first permission.
+            if let key = piece.key { tops[key] = y == 0 ? 0 : y + 16 }
+            placed.append((piece.box, CGPoint(x: indent, y: y)))
+            y += piece.box.size.height
+        }
+        let content = MenuBox.positioned(placed, width: inside, height: y)
+        return PermissionCard(box: content.inset(x: 16, top: 16, bottom: 16, width: width).card(.paper), tops: tops)
+    }
+
+    /// What `child` says beyond the permission above it on the same card. A service gives both the same title when they belong to one
+    /// thing, and then what the child allows is its title.
+    static func own(_ child: Rules.Row, below parent: Rules.Row) -> (title: Rules.Reading, lines: [Rules.Line]) {
+        var lines = child.lines.filter { $0.role == .problem || !parent.lines.contains($0) }
+        guard child.title == parent.title,
+              let index = lines.firstIndex(where: { $0.role == .scope && $0.leadsTo == nil && $0.reasons.isEmpty }) else { return (child.title, lines) }
+        return (lines.remove(at: index).says, lines)
+    }
+
+    private var gitHubMark: MenuBox? {
+        guard let image = UIImage(named: "PhoneSignInGitHubBlack") else { return nil }
+        let side = ceil(PaperText.font(.body, category: category).pointSize * 1.2)
+        return MenuBox(size: CGSize(width: side, height: side)) {
+            let view = UIImageView(image: image.withRenderingMode(.alwaysTemplate))
+            view.contentMode = .scaleAspectFit
+            view.tintColor = PaperPalette.ink
+            view.accessibilityElementsHidden = true
+            return view
+        }
+    }
+
+    /// What a permission says, with its buttons at the right, or below it when the text is very large.
+    private func beside(_ row: Rules.Row, says own: (title: Rules.Reading, lines: [Rules.Line]), weight: UIFont.Weight, width inside: CGFloat,
+                        press: @escaping (Rules.Command) -> Void, show: @escaping (String) -> Void) -> MenuBox {
+        let buttons = row.buttons.map { button -> MenuBox in
+            let words = says(button.words).text
+            guard button.command == .revoke else { return textButton(words, width: inside, enabled: !button.underWay) { press(button.command) } }
+            return .capsule(words, font: PaperText.font(.footnote, category: category, weight: .semibold), width: inside, compact: true,
+                            destructive: true, enabled: !button.underWay) { press(button.command) }
+        }
+        let button = buttons.dropFirst().reduce(buttons.first) { above, next in above.map { below($0, next) } }
+        let sideBySide = button != nil && !stacked
+        let labelsWidth = max(1, inside - (sideBySide ? (button?.size.width ?? 0) + 10 : 0))
+        let body = facts(own, weight: weight, width: labelsWidth, search: nil, show: show)
         let content: MenuBox
         if let button, sideBySide {
             let height = max(body.size.height, button.size.height)
@@ -176,18 +237,38 @@ struct PermissionsLayout {
         } else {
             content = body
         }
-        let padding: CGFloat = open == nil ? 16 : 12
-        let whole = row.problem.map { MenuBox.column([content, line, problem($0)], gap: 12, width: inside) } ?? content
-        let padded = whole.inset(x: 16, top: padding, bottom: padding, width: width)
-        if let open {
-            let problem = row.problem.map { PermissionText($0.spoken, language: $0.language) }
-            let states = row.warnings.map { PermissionText($0) } + [problem].compactMap { $0 }
-                + [row.hold, row.sent, row.stale, pending?.short].compactMap { $0 }.map { PermissionText($0) }
-            let spoken = row.spokenDetails + states
-            return ruled(padded, divider: divider).action(row.subject, value: spoken.map(\.text).joined(separator: ", "), perform: open)
-                .speaking(label: [subject], value: spoken)
+        return withProblem(content, of: own.lines, width: inside)
+    }
+
+    /// The same in a list of results, where the whole row leads to the page of its holder.
+    func result(_ row: Rules.Row, search: PermissionSearch, divider: Bool, open: @escaping () -> Void) -> MenuBox {
+        let title = says.whole(row.title), value = row.lines.flatMap { says($0.says) }
+        let box = withProblem(facts((row.title, row.lines), weight: .regular, width: inside, search: search, show: nil), of: row.lines, width: inside)
+            .inset(x: 16, top: 12, bottom: 12, width: width)
+        return ruled(box, divider: divider).action(title.text, value: value.map(\.text).joined(separator: ", "), perform: open)
+            .speaking(label: [title], value: value)
+    }
+
+    /// The title and every line but the computer's own problem, in the order of the rules.
+    /// Without `show` the row is one button, and then the reasons with their own buttons stand only on the page that it opens.
+    private func facts(_ row: (title: Rules.Reading, lines: [Rules.Line]), weight: UIFont.Weight, width: CGFloat, search: PermissionSearch?,
+                       show: ((String) -> Void)?) -> MenuBox {
+        let title = says.whole(row.title), severalReasons = row.lines.flatMap(\.reasons).count > 1
+        var facts = [words(title.text, width: width, search: search, weight: weight).speaking(title.language)]
+        for line in row.lines where line.role != .problem {
+            for part in says(line.says) {
+                let color = line.role == .warning ? PaperPalette.amber : PaperPalette.inkSoft
+                let box = words(part.text, width: width, search: search, weight: .regular, style: .caption1, color: color).speaking(part.language)
+                if let show, let key = line.leadsTo { facts.append(box.action(part.text) { show(key) }.speaking(part.language)) } else { facts.append(box) }
+            }
+            if show != nil { facts += reasons(line.reasons, changes: true, naming: severalReasons, width: width) }
         }
-        return padded.card(.paper)
+        return .column(facts, gap: 4)
+    }
+
+    private func withProblem(_ content: MenuBox, of lines: [Rules.Line], width: CGFloat) -> MenuBox {
+        let problems = lines.filter { $0.role == .problem }.flatMap { says($0.says) }
+        return problems.isEmpty ? content : .column([content, line(width), problem(problems, width: width)], gap: 12, width: width)
     }
 
     private func words(_ text: String, width: CGFloat, search: PermissionSearch?, weight: UIFont.Weight,
@@ -223,11 +304,11 @@ struct PermissionsLayout {
     }
 
     private func ruled(_ box: MenuBox, divider: Bool) -> MenuBox {
-        divider ? .column([box, line.inset(x: 16, width: width)], gap: 0, width: width) : box
+        divider ? .column([box, line(inside).inset(x: 16, width: width)], gap: 0, width: width) : box
     }
 
-    private var line: MenuBox {
-        MenuBox(size: CGSize(width: inside, height: 1 / max(1, UITraitCollection.current.displayScale))) {
+    private func line(_ width: CGFloat) -> MenuBox {
+        MenuBox(size: CGSize(width: width, height: 1 / max(1, UITraitCollection.current.displayScale))) {
             let view = UIView()
             view.backgroundColor = PaperPalette.hairline.withAlphaComponent(0.55)
             view.accessibilityElementsHidden = true
@@ -235,29 +316,19 @@ struct PermissionsLayout {
         }
     }
 
-    /// The computer's sentence beside a warning triangle, with the computer's name in bold.
-    private func problem(_ problem: PermissionRowPresentation.Problem) -> MenuBox {
-        let font = PaperText.font(.footnote, category: category), bold = PaperText.font(.footnote, category: category, weight: .semibold)
+    /// What the computer itself says is wrong, beside a warning triangle.
+    private func problem(_ parts: [PermissionText], width inside: CGFloat) -> MenuBox {
+        let font = PaperText.font(.footnote, category: category)
         let icon = MenuBox.icon("exclamationmark.triangle", size: font.pointSize + 2, color: PaperPalette.amber)
         let textWidth = max(1, inside - icon.size.width - 8)
-        let paragraph = NSMutableParagraphStyle()
-        paragraph.lineBreakMode = .byWordWrapping
-        let sentence = NSMutableAttributedString(string: problem.spoken, attributes: [
-            .font: font, .paragraphStyle: paragraph, .foregroundColor: PaperPalette.ink])
-        if let computer = problem.computer {
-            sentence.addAttribute(.font, value: bold, range: NSRange(location: 0, length: (computer as NSString).length + 1))
-        }
-        let size = sentence.boundingRect(with: CGSize(width: textWidth, height: .greatestFiniteMagnitude),
-                                         options: [.usesLineFragmentOrigin, .usesFontLeading], context: nil).size
-        let text = MenuBox(size: CGSize(width: textWidth, height: ceil(size.height))) {
-            let label = UILabel()
-            label.numberOfLines = 0
-            label.attributedText = sentence
-            return label
-        }
+        let text = MenuBox.column(parts.map { .text($0.text, font, PaperPalette.ink, width: textWidth).speaking($0.language) }, gap: 2)
         // The triangle stands beside the first line.
         let below = max(0, (font.lineHeight - icon.size.height) / 2)
-        return .positioned([(icon, CGPoint(x: 0, y: below)), (text.speaking(problem.language), CGPoint(x: icon.size.width + 8, y: 0))],
+        return .positioned([(icon, CGPoint(x: 0, y: below)), (text, CGPoint(x: icon.size.width + 8, y: 0))],
                            width: inside, height: max(text.size.height, below + icon.size.height))
     }
+}
+
+private extension String {
+    var nilIfEmpty: String? { isEmpty ? nil : self }
 }

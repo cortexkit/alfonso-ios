@@ -178,7 +178,7 @@ final class ChatAttachmentFile: Sendable {
         defer { try? handle.close() }
         var hash = SHA256()
         var size = 0
-        while let piece = try handle.read(upToCount: ChatUpload.pieceBytes), !piece.isEmpty {
+        while let piece = try handle.read(upToCount: 1_048_576), !piece.isEmpty {
             size += piece.count
             hash.update(data: piece)
         }
@@ -372,42 +372,6 @@ struct ChatAttachmentLimits: Decodable, Equatable, Sendable {
             $0 + Int64($1.byteCount)
         }
         return AttachmentFileBudgetRefusal(filesBytes: Int64(filesBytes), bytes: total)
-    }
-}
-
-/// Uploads use the same per-chat image bounds that the composer last read.
-actor ChatAttachmentLimitsStore {
-    static var shared: ChatAttachmentLimitsStore { AppStores.current.attachmentLimits }
-    private struct Key: Hashable {
-        let computer: String?
-        let session: String
-        let harness: String
-    }
-    private var held: [Key: ChatAttachmentLimits] = [:]
-
-    func set(_ limits: ChatAttachmentLimits, computer: String?, session: String, harness: String) {
-        held[Key(computer: computer, session: session, harness: harness)] = limits
-    }
-
-    func forgetAll() { held = [:] }
-
-    func limits(computer: String?, session: String, harness: String) -> ChatAttachmentLimits {
-        held[Key(computer: computer, session: session, harness: harness)] ?? .fallback
-    }
-}
-
-extension AttachmentCountRefusal {
-    var message: String {
-        var sentences: [String] = []
-        if images > maxImages {
-            sentences.append(String(localized: .Chat.photosTooMany(count: maxImages)))
-        }
-        if files > maxFiles {
-            sentences.append(String(localized: .Chat.filesTooMany(count: maxFiles)))
-        }
-        return sentences.isEmpty
-            ? String(localized: .Chat.stopTooManyFilesText)
-            : sentences.joined(separator: " ")
     }
 }
 

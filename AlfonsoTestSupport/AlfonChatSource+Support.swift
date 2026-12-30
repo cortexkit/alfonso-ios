@@ -6,7 +6,7 @@ import Testing
 enum AlfonChatSource {
     static let files = [
         "AlfonChatView.swift",
-        "AlfonChatView+Sender.swift",
+        "ChatCompositionCache.swift",
         "AlfonChatView+Search.swift",
         "AlfonChatView+Layout.swift",
         "AlfonChatView+List.swift",

@@ -59,8 +59,4 @@ extension SecretLocalUse {
         return lines
     }
 
-    func title(computer: String?) -> String {
-        String(localized: program == "sudo" ? .Secrets.localUseSudoAsk(computer: computer)
-            : .Secrets.localUseSshAsk(target: target.display))
-    }
 }

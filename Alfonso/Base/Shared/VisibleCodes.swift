@@ -61,6 +61,37 @@ package enum VisibleCodes {
             .joined(separator: "/\u{200B}")
     }
 
+    /// A path or an argument whose parts stand from left to right in the order in which they're written, also when some are Hebrew or Arabic.
+    /// Between two such names the system would take a slash for a part of their script and show the second folder first. Every name itself
+    /// still reads from right to left. The added marks draw nothing and belong to the label, whose paragraph runs from left to right:
+    /// VoiceOver, comparisons and what is copied take the text without them (`withoutOrderMarks(_:)`).
+    package static func inWrittenOrder(_ text: String) -> String {
+        var result = String.UnicodeScalarView(), previousIsRightToLeft = false
+        for scalar in text.unicodeScalars {
+            let isRightToLeft = isRightToLeft(scalar)
+            if previousIsRightToLeft && !isRightToLeft { result.append(orderMark) }
+            result.append(scalar)
+            previousIsRightToLeft = isRightToLeft
+        }
+        return String(result)
+    }
+
+    /// The text again without the marks of `inWrittenOrder(_:)`. A mark that came with the text isn't among them, because it shows as a code.
+    package static func withoutOrderMarks(_ text: String) -> String {
+        String(String.UnicodeScalarView(text.unicodeScalars.filter { $0 != orderMark }))
+    }
+
+    /// U+200E LEFT-TO-RIGHT MARK.
+    private static let orderMark: Unicode.Scalar = "\u{200E}"
+
+    /// Whether the character is in one of the blocks that Unicode keeps for scripts written from right to left.
+    private static func isRightToLeft(_ scalar: Unicode.Scalar) -> Bool {
+        switch scalar.value {
+        case 0x0590...0x08FF, 0xFB1D...0xFDFF, 0xFE70...0xFEFF, 0x10800...0x10FFF, 0x1E800...0x1EFFF: true
+        default: false
+        }
+    }
+
     /// Controls, line and paragraph separators, and the marks that set or
     /// override reading direction.
     package static func isShownAsCode(_ scalar: Unicode.Scalar) -> Bool {

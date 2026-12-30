@@ -59,7 +59,7 @@ struct ConnectionAccessTests {
     private static func open(_ overview: ConnectionsFixtureClient.Reply, key: ConnectionKey = cloudflare) async throws -> Page {
         let client = ConnectionsFixtureClient()
         await client.respond(.connectionsOverview, overview)
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([client.source], accountID: "signed-in")
         model.open()
         let cards = Cards()

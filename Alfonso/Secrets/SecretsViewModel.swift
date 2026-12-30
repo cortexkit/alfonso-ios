@@ -76,6 +76,8 @@ final class SecretsViewModel {
     /// The other computers' permissions that were revoked here and that their
     /// computers may still use.
     private(set) var revokedElsewhere: Set<String> = []
+    /// The same for permissions that other computers report, by the ids of their references.
+    private(set) var revokedReports: Set<String> = []
     /// The secret whose delete is under way.
     private(set) var deleting: SecretDeleteTarget.ID?
     /// The secret whose delete statement is being asked for. The confirmation
@@ -136,6 +138,36 @@ final class SecretsViewModel {
         guard let fleet else { return nil }
         let pairings = home.computers.map { (key: $0.key, name: $0.name) }
         return SecretFleetPage(listing: fleet, heldNames: Set(entries.map(\.name))) {
+            SecretFleetPresentation.computerName($0, pairings: pairings)
+        }
+    }
+
+    private var listedReports: [SecretReportedGrant] {
+        guard let fleet, fleet.catchUpComplete else { return [] }
+        return fleet.reported
+    }
+
+    /// Whether a revoke of a reported permission may still wait for the other computer without a mark on its row.
+    var hasUnknownRevokes: Bool { fleet?.hasUnknownRevokes == true }
+
+    /// Whether other computers report something that this app can't read.
+    var hasUnreadReports: Bool { fleet.map { $0.catchUpComplete && $0.unreadReports > 0 } ?? false }
+
+    /// Whether the newest list proves that a reported permission is over. A
+    /// list that is still catching up, that couldn't be read whole, or that was
+    /// read before the revoke proves nothing.
+    private func isOver(_ report: SecretReportedGrant) -> Bool {
+        guard case .loaded = phase, !isShowingStale, let fleet, fleet.catchUpComplete, fleet.unreadReports == 0 else { return false }
+        return fleet.reported.first { $0.id == report.id }?.grant.isBeingRemoved ?? true
+    }
+
+    /// What other computers report, arranged for the page, without what the
+    /// page shows from those computers themselves.
+    var reports: [SecretReport] {
+        guard !listedReports.isEmpty else { return [] }
+        let known = oneComputer.keptGrants
+        let pairings = home.computers.map { (key: $0.key, name: $0.name) }
+        return SecretReport.arrange(listedReports.filter { known[$0.reference.memberID]?.contains($0.reference.grantID) != true }) {
             SecretFleetPresentation.computerName($0, pairings: pairings)
         }
     }
@@ -225,6 +257,8 @@ final class SecretsViewModel {
             listDeletesElsewhere = deletesElsewhere
             listTakesRulePorts = inventory.takesRulePorts
             revokedElsewhere.formIntersection(copies.filter { $0.state != .removed }.map(\.grantID))
+            // Until the vault has caught up, its list says nothing about them.
+            if inventory.fleet?.catchUpComplete == true { revokedReports.formIntersection(listedReports.map(\.id)) }
             isShowingStale = false
             listsRead += 1
             onListRead?()
@@ -248,6 +282,7 @@ final class SecretsViewModel {
         listDeletesElsewhere = false
         listTakesRulePorts = false
         revokedElsewhere = []
+        revokedReports = []
         isShowingStale = false
         notice = nil
         listOwner = session
@@ -342,9 +377,40 @@ final class SecretsViewModel {
             // person pulls to refresh to read it. The refused revoke is never
             // sent again.
             if await handleWrongVault(error) { return }
-            notice = changeFailureNote(error, action: "revoke", after: String(localized: .Secrets.secretNotRevoked))
+            notice = revokeFailureNote(error, mayHaveRevoked: error.mayHaveRevoked)
         }
         await reload()
+    }
+
+    /// Asks for the end of a permission that another computer reports, once.
+    /// The vault can only start it, so the row stays and says so until the
+    /// other computer answers or the list leaves it out.
+    func revoke(_ report: SecretReportedGrant, on reviewed: SecretVaultSession?) async {
+        if case .checking = home.phase { await home.waitForCheck() }
+        guard !Task.isCancelled, canChange, let session, session === reviewed, !revoking.contains(report.id),
+              !revokedReports.contains(report.id), listedReports.contains(where: { $0.id == report.id && $0.canRevoke }) else { return }
+        revoking.insert(report.id)
+        notice = nil
+        defer { revoking.remove(report.id) }
+        let notRevoked = String(localized: .Secrets.secretNotRevoked)
+        var started = false
+        do {
+            started = try await session.revoke(report.reference)
+            guard self.session === session else { return }
+            Haptics.play(started ? .success : .error)
+            if started { revokedReports.insert(report.id) }
+        } catch {
+            guard self.session === session else { return }
+            Haptics.play(.error)
+            if await handleWrongVault(error) { return }
+            notice = revokeFailureNote(error, mayHaveRevoked: error.mayHaveRevokedReported)
+            await reload()
+            return
+        }
+        await reload()
+        // Once the permission is gone, it doesn't matter which computer has ended it.
+        guard !started, self.session === session, notice == nil, !isOver(report) else { return }
+        notice = TroubleNote(notRevoked)
     }
 
     // MARK: Delete
@@ -439,6 +505,11 @@ final class SecretsViewModel {
 
     private func notDeleted(_ name: String) -> String {
         String(localized: .Secrets.secretDeletionRefused(computer: Self.capitalized(computerLabel), name: name))
+    }
+
+    private func revokeFailureNote(_ failure: SecretCallFailure, mayHaveRevoked: Bool) -> TroubleNote {
+        if mayHaveRevoked { return TroubleNote(String(localized: .Secrets.secretRevokeUnsure)) }
+        return changeFailureNote(failure, action: "revoke", after: String(localized: .Secrets.secretNotRevoked))
     }
 
     /// `outcome` says that nothing was changed. It stays before the vault's reason.

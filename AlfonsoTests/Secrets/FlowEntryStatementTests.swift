@@ -48,19 +48,17 @@ struct FlowEntryStatementTests {
         for kind in Kind.allCases {
             let bytes = try statement(kind)
             let card = try record(bytes)
-            let body = try #require(FlowSecretsCard.summary(card, members: .oneFakeVault), "\(kind)")
             let entries = try #require(card.flowSecrets?.entries)
             let item = try #require(entries.first)
             let carried = try #require(item.statementB64URL.flatMap(Base64URL.decode))
             let parsed = try SecretFlowStatement(bytes: carried)
             #expect(entries.count == 1)
-            #expect(body.flow == (try SecretFlowIdentity.sample))
+            #expect(parsed.flow == (try SecretFlowIdentity.sample))
             #expect(parsed.memberID == Self.memberID)
             #expect(parsed.askingMemberID == nil)
             #expect(item.requestID == FlowSecretsSamples.firstID)
             #expect(carried == bytes)
             #expect(parsed.requestExpiresAtMillis == Self.expiry)
-            #expect(body.expiresAtMs == Self.expiry)
             #expect(parsed.use == .apiKey(host: "x.test", pathPrefix: "/repos/a", location: "header:X-Api-Key", methods: ["GET"]))
             switch kind {
             case .credential:
@@ -95,23 +93,8 @@ struct FlowEntryStatementTests {
         }
     }
 
-    @Test func aNewEntryMustBeLocalAndBoundToTheCardsFlowAndRequest() throws {
-        let members = SecretVaultMembers(memberIDs: [Self.memberID, Self.otherMemberID])
+    @Test func aNewEntryMustBeLocal() throws {
         for kind in Kind.allCases {
-            let bytes = try statement(kind)
-            let card = try record(bytes)
-            #expect(FlowSecretsCard.summary(card, members: members) != nil, "\(kind)")
-            var otherComputer = card
-            otherComputer.computer = 1
-            #expect(FlowSecretsCard.summary(otherComputer, members: members) == nil)
-            #expect(FlowSecretsCard.summary(try record(bytes, requestID: FlowSecretsSamples.secondID), members: members) == nil)
-            let wrongVersion = try record(bytes) { body in
-                var identity = try #require(body["flow_identity"] as? [String: Any])
-                identity["version"] = 8
-                body["flow_identity"] = identity
-            }
-            #expect(FlowSecretsCard.summary(wrongVersion, members: members) == nil)
-
             let forwarded = try statement(kind) { $0["asking_member_id"] = Self.otherMemberID }
             #expect(throws: SecretReplyFault.self) { try SecretFlowStatement(bytes: forwarded) }
             let wrongForwardedTag = try statement(kind) {

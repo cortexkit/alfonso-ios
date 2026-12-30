@@ -15,9 +15,11 @@ final class TestPage {
     let page: FlowsPage
     let navigation: UINavigationController
     private weak var previous: UIWindow?
+    private var templates: Task<Void, Never>?
 
+    /// `isStillReading`: the page shows before the computers have given their templates.
     init(client: FlowBrowserFixture, style: UIUserInterfaceStyle = .light, category: UIContentSizeCategory = .large,
-         size: CGSize? = nil, others: KeyValuePairs<String, FlowBrowserFixture> = [:],
+         size: CGSize? = nil, others: KeyValuePairs<String, FlowBrowserFixture> = [:], isStillReading: Bool = false,
          avatar: @escaping (String?) -> UIImage? = { _ in nil }) async throws {
         self.client = client
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -26,7 +28,9 @@ final class TestPage {
         let model = FlowsModel(computers: computers)
         let catalog = FlowCatalog()
         await model.refresh()
-        await catalog.refresh(computers)
+        let reading = Task { await catalog.refresh(computers) }
+        templates = reading
+        if !isStillReading { await reading.value }
         let clock = MenuPageClock(now: { FlowBrowserFixture.now }, sleep: { _ in try await Task.sleep(for: .seconds(600)) })
         page = FlowsPage(model: model, agents: FlowBrowserFixture.agentIDs.map {
             FlowsAgentChoice(id: $0, name: $0, computerID: "studio")
@@ -136,6 +140,7 @@ final class TestPage {
     }
 
     func close() {
+        templates?.cancel()
         window.isHidden = true
         previous?.makeKey()
     }

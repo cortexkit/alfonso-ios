@@ -46,7 +46,10 @@ struct MenuPagesReferenceTests {
             case .computers: #expect(input.computers.computers.count == 10)
             case .flows: #expect(input.flows.lists.flatMap(\.flows).count == 50)
             case .shellLines: #expect(input.shells.rows.count == 30)
-            case .permissions: #expect(input.permissions.sections.flatMap(\.grants).count == 100)
+            case .permissions:
+                let roster = try #require(input.permissions.page())
+                let rows = roster.holders.flatMap { input.permissions.holder($0.key)?.rows ?? [] }
+                #expect(rows.count == 100)
             default: Issue.record("Unexpected minimum fixture")
             }
             let time = ManualMenuTime(Date(timeIntervalSince1970: 1_788_000_020))

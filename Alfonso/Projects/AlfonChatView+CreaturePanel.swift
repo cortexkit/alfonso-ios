@@ -53,6 +53,12 @@ extension AlfonChatViewController: UIImagePickerControllerDelegate, UINavigation
         creaturePanel?.toggle(animated: true)
     }
 
+    /// The panel with its list of models, for a message whose model isn't available any more.
+    func openModelList() {
+        if creaturePanel?.isOpen != true { toggleCreaturePanel() }
+        creaturePanel?.openPicker(animated: true)
+    }
+
     /// Opens the sheet for another model, shows what it says now, or takes it away.
     private func showModelChange(_ content: ModelChoosing.Sheet?) {
         let shown = presentedViewController as? ModelChangeSheet

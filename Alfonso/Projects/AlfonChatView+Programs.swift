@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 /// How a message stands that its chat's computer can't run, because a program
@@ -23,11 +24,12 @@ struct MissingProgram: Equatable {
     var place: String { computer ?? "the computer" }
 
     /// What the message's card says about it.
-    func problem(_ refused: SendProblem) -> SendProblem {
+    func trouble(_ refused: MessageTrouble) -> MessageTrouble {
         let name = ProgramWords.name(program)
-        func says(_ title: String, _ explanation: String) -> SendProblem {
-            SendProblem(kind: refused.kind, title: title, explanation: explanation, detail: refused.detail,
-                        since: refused.since, reason: refused.reason, harness: refused.harness, isHarnessBroken: refused.isHarnessBroken)
+        func says(_ title: String, _ text: String) -> MessageTrouble {
+            var trouble = refused
+            (trouble.title, trouble.text) = (title, text)
+            return trouble
         }
         return switch stand {
         case .asRefused: refused
@@ -104,26 +106,25 @@ final class MissingProgramWatch {
 }
 
 extension AlfonChatViewController {
-    /// Keeps the card of `record` up to date with the program its chat needs,
+    /// Keeps the card of a message up to date with the program its chat needs,
     /// and offers to install it.
-    func followMissingProgram(of record: SentMessage, _ refused: SendProblem, on card: SendProblemCard, mark: UIView) {
-        guard let program = refused.missingProgram else { return }
-        let missing = MissingProgram(program: program, isBroken: refused.isHarnessBroken == true, computer: computerName)
+    func followMissingProgram(of message: SentMessage, _ refused: MessageTrouble, on card: SendProblemCard, mark: UIView) {
+        guard case let .installProgram(id)? = refused.help, let program = HarnessProgram(chatHarness: id) else { return }
+        let missing = MissingProgram(program: program, isBroken: own.isProgramBroken(for: message.id), computer: computerName)
         let follower = MissingProgramWatch(missing, programs: .shared(by: client))
         missingProgramWatch = follower
         follower.start(in: view.window?.windowScene) { [weak self, weak card, weak mark] missing in
             guard let self, let card else { return }
-            card.show(problem: missing.problem(refused), note: nil,
-                      actions: programActions(for: record, refused, missing, mark: mark))
+            card.show(missing.trouble(refused), actions: programActions(for: message, refused, missing, mark: mark))
         }
     }
 
-    private func programActions(for record: SentMessage, _ refused: SendProblem, _ missing: MissingProgram,
+    private func programActions(for message: SentMessage, _ refused: MessageTrouble, _ missing: MissingProgram,
                                 mark: UIView?) -> [SendProblemCard.Action] {
-        missing.actions(sendProblemActions(for: record, problem: refused)) { [weak self, weak mark] in
+        missing.actions(cardActions(for: message, refused)) { [weak self, weak mark] in
             self?.openInstalling(missing.program, on: missing.place) {
                 // Whoever waited for it finds "Send again" where they were.
-                if let mark, mark.window != nil { self?.presentSendProblem(for: record, from: mark) }
+                if let mark, mark.window != nil { self?.presentTrouble(of: message, from: mark) }
             }
         }
     }

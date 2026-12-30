@@ -105,8 +105,8 @@ private enum ToolResultCutHostsSamples {
     /// A chat that reads through the fake, as the tool page's exact read does.
     @MainActor static func makeChat(over fake: ToolDisplayFake, harness: String) -> AlfonChatViewController {
         AlfonChatViewController(agentLabel: "Agent", session: session,
-            sender: LiveAlfonChatSender(client: fake, session: session), client: fake, harness: harness,
-            levelWiring: .fixture())
+            client: fake, harness: harness,
+            levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
     }
 
     /// The recorded messages and the exact read of the call they hold, both

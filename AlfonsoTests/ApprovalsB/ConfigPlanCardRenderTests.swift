@@ -146,7 +146,7 @@ struct ConfigPlanCardRenderTests {
             let texts = UIKitComparison.visibleTexts(in: phone.view)
             let buttons = SignedApprovalTestPage.buttons(in: phone.view).compactMap(\.accessibilityLabel)
             #expect(buttons.contains { $0.hasPrefix(yes) })
-            #expect(buttons.contains("Undo the change"))
+            #expect(buttons.contains("Don’t use the new settings"), "the card doesn't say what a no does to the file")
             #expect(!texts.contains { $0.localizedCaseInsensitiveContains("xpire") })
         }
     }

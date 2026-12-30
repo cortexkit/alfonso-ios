@@ -2761,6 +2761,24 @@
         }
       }
     },
+    "flow_switch_try_again": {
+      "comment": "Below an automation, after a press on Resume. The part of CortexKit that asks for the person's approval didn't answer just now, and nothing was changed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It's still paused. Try Resume again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hâlâ duraklatılmış durumda. Devam et’e yeniden dokunun."
+          }
+        }
+      }
+    },
     "flow_switch_unsure": {
       "comment": "Below the button Pause or Resume: the request was sent, but no answer came.",
       "extractionState": "manual",
@@ -3991,6 +4009,24 @@
         }
       }
     },
+    "flows_reading_templates": {
+      "comment": "On the Templates tab of the Automations page, beside a spinner, while the computers are asked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading templates…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şablonlar okunuyor…"
+          }
+        }
+      }
+    },
     "flows_removed": {
       "comment": "Last row of the list, which opens the page with uninstalled automations. total: how many there are.",
       "extractionState": "manual",
@@ -4113,6 +4149,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şablonlar"
+          }
+        }
+      }
+    },
+    "flows_templates_unread": {
+      "comment": "On the Templates tab of the Automations page, above Try again. computer: the name of a computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The templates on %(computer)@ could not be read."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ bilgisayarındaki şablonlar okunamadı."
           }
         }
       }

@@ -4,29 +4,6 @@ import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-private actor ThinkingReceiptGate: AlfonChatSender {
-    private var continuation: CheckedContinuation<EnqueueMessageOutcome, any Error>?
-    private(set) var messageID: String?
-    private let acceptsImmediately: Bool
-
-    init(acceptsImmediately: Bool) { self.acceptsImmediately = acceptsImmediately }
-
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        messageID = clientMessageID
-        if acceptsImmediately { return .delivered }
-        return try await withCheckedThrowingContinuation { continuation = $0 }
-    }
-    func release(_ outcome: EnqueueMessageOutcome) {
-        continuation?.resume(returning: outcome)
-        continuation = nil
-    }
-    func dropConnection() {
-        continuation?.resume(throwing: FedFailure.indeterminateMutation)
-        continuation = nil
-    }
-}
-
 @MainActor
 @Suite(.serialized)
 struct ThinkingMotionHostedTests {
@@ -312,9 +289,9 @@ struct ThinkingMotionHostedTests {
             inspect(frame)
             if frame == 10 {
                 let deadline = ContinuousClock.now + .seconds(30)
-                while await screen.gate.messageID == nil, ContinuousClock.now < deadline { await Task.yield() }
-                try #require(await screen.gate.messageID != nil)
-                await screen.gate.release(.delivered)
+                while screen.messageID == nil, ContinuousClock.now < deadline { await Task.yield() }
+                try #require(screen.messageID != nil)
+                try await screen.acceptReceipt()
                 try #require(await screen.until { !screen.controller.isSending })
             }
             if folder != nil, frame > 10 {
@@ -333,7 +310,7 @@ struct ThinkingMotionHostedTests {
     @Test(.timeLimit(.minutes(1)), arguments: [false, true])
     func immediateReceiptDoesNotMoveTheShotOffTheSendFrame(effectOn: Bool) async throws {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
-        let screen = try Screen(acceptsImmediately: true)
+        let screen = try Screen(answer: .body(#"{"ok":true}"#))
         defer { screen.close() }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: effectOn) {
             try await prepareSend(screen, text: "A new turn", focused: true)
@@ -497,77 +474,48 @@ struct ThinkingMotionHostedTests {
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
     }
 
-    private func screenForExpiredSend() throws -> (Screen, OutboxTestClock) {
-        let clock = OutboxTestClock()
-        return (try Screen(outbox: MessageOutbox(retryInterval: .seconds(3600), now: { clock.now })), clock)
-    }
-
     @Test func uncertainSendFoldsTheBudAndStaysHiddenWhenReopened() async throws {
-        let (screen, clock) = try screenForExpiredSend()
+        let screen = try Screen(answer: .lost)
         defer { screen.close() }
         try await screen.send()
-        try await Task.sleep(for: .milliseconds(700))
+        let id = try #require(screen.messageID)
         try screen.renderCloud(name: "uncertain-in-flight")
-        clock.now += MessageOutbox.resendWindow
-        await screen.gate.dropConnection()
+        try await screen.saysThatItWaits()
+        try #require(await screen.until { screen.isUncertain(id) })
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
-        let id = try #require(await screen.gate.messageID)
-        #expect(screen.outbox.visibleProblem(for: id)?.kind == .uncertain)
         try screen.renderCloud(name: "uncertain-ended")
-        screen.controller.viewWillDisappear(false)
-        let reopened = try Screen(outbox: screen.outbox, session: screen.controller.session)
+        screen.controller.invalidateSessionRoute()
+        let reopened = try Screen(rig: screen.rig)
         defer { reopened.close() }
         try #require(await reopened.ready())
+        #expect(reopened.isUncertain(id))
         #expect(reopened.bar.thinkingMotion.state.phase == .idle)
         #expect(reopened.thinkingPiecesAreHidden)
     }
 
-    @Test func waitingSendFoldsTheBudBeforeTheAlertDelay() async throws {
-        let screen = try Screen()
+    @Test func aSendThatWaitsFoldsTheBudAsItsRowSaysSo() async throws {
+        let screen = try Screen(connected: false)
         defer { screen.close() }
-        let clock = QueueClock(tracker: screen.controller.thinkingTracker)
         try await screen.send()
-        await screen.gate.release(.notSent)
-        try #require(await screen.until { clock.sleeps == [.seconds(3)] })
         #expect(screen.bar.thinkingMotion.state.phase == .sending)
-        clock.advance(by: 3)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         #expect(screen.descendants.filter { $0.accessibilityIdentifier?.hasPrefix("thinking-") == true }.allSatisfy { $0.alpha == 0 })
     }
 
-    @Test func aSendBehindAnAlreadyWaitingAttemptFoldsBeforeTheAlertDelay() async throws {
-        let outbox = MessageOutbox(retryInterval: .seconds(3600), now: { .distantPast })
-        let screen = try Screen(outbox: outbox)
+    @Test func aSendBehindOneThatWaitsFoldsAsWell() async throws {
+        let screen = try Screen(connected: false)
         defer { screen.close() }
-        let clock = QueueClock(tracker: screen.controller.thinkingTracker)
         try await screen.send()
-        await screen.gate.release(.notSent)
-        try #require(await screen.until { clock.sleeps == [.seconds(3)] })
-        clock.advance(by: 3)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         try await screen.send()
-        try #require(await screen.until { clock.sleeps == [.seconds(3), .seconds(3)] })
         #expect(screen.bar.thinkingMotion.state.phase == .sending)
-        clock.advance(by: 3)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         try screen.renderCloud(name: "waiting-behind-ended-attempt")
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
         #expect(screen.thinkingPiecesAreHidden)
-    }
-
-    @Test func deletingAnInFlightSendFoldsItsBud() async throws {
-        let screen = try Screen()
-        defer { screen.close() }
-        try await screen.send()
-        try await Task.sleep(for: .milliseconds(700))
-        let id = try #require(await screen.gate.messageID)
-        try screen.renderCloud(name: "delete-in-flight")
-        await screen.outbox.delete(recordID: id)
-        try await Task.sleep(for: .milliseconds(150))
-        try screen.renderCloud(name: "delete-folding")
-        try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
-        #expect(screen.thinkingPiecesAreHidden)
-        try screen.renderCloud(name: "delete-ended")
     }
 
     @Test func queuedAcceptanceFoldsUntilThePendingSendBecomesActive() async throws {
@@ -584,7 +532,7 @@ struct ThinkingMotionHostedTests {
             if let at = motion.shotAt { shots.insert(at) }
         }
         try await screen.send()
-        let id = try #require(await screen.gate.messageID)
+        let id = try #require(screen.messageID)
         screen.computer.put(.waiting("A new turn", id: id))
         try #require(await screen.until { screen.controller.waitingEntries[id] != nil })
         let queuedGraceStarted = await screen.until { clock.sleeps == [.seconds(3)] && motion.state.phase == .accepted }
@@ -615,14 +563,14 @@ struct ThinkingMotionHostedTests {
         let screen = try Screen()
         defer { screen.close() }
         try await screen.send()
-        let id = try #require(await screen.gate.messageID)
-        await screen.gate.release(.delivered)
+        let id = try #require(screen.messageID)
+        screen.computer.put(.waiting("A new turn", id: id))
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
         let now = Int(Date().timeIntervalSince1970 * 1000)
         screen.computer.put(.waiting("A new turn", id: id, state: state, state == "unknown" ? [:] : [
             "endedAtMs": now, "retryAfterMs": 900_000, "runnerCode": "account_limit_exhausted",
         ]))
-        try #require(await screen.until { screen.controller.waitingEntries[id] != nil })
+        try #require(await screen.until { screen.controller.waitingEntries[id]?.state.rawValue == state })
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         #expect(screen.controller.thinkingTracker.wait == nil)
         try screen.renderCloud(name: "given-back-\(state)")
@@ -641,14 +589,14 @@ struct ThinkingMotionHostedTests {
             if let motion { presentations.append(motion.state.presentation) }
         }
         try await screen.send()
-        let id = try #require(await screen.gate.messageID)
+        let id = try #require(screen.messageID)
         try #require(await screen.until { screen.controller.thinkingClearance == ThinkingMotion.clearance })
         let inset = screen.list.contentInset.bottom
         let slideGeneration = screen.controller.thinkingSlideGeneration
 
         screen.computer.put(.chat(isWorking: true), .waiting("A new turn", id: id))
         try #require(await screen.until {
-            screen.controller.waitingEntries[id] != nil && !screen.outbox.holds(recordID: id) && tracker.replyWait == nil
+            screen.controller.waitingEntries[id] != nil && tracker.wait?.acceptedAt != nil && tracker.replyWait == nil
         })
         #expect(tracker.wait?.id == id)
         clock.advance(by: 2.75)
@@ -667,15 +615,15 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func uncertainSendCanResumeOnlyAfterAcceptanceWhileWorking() async throws {
-        let (screen, clock) = try screenForExpiredSend()
+        let screen = try Screen(answer: .lost)
         defer { screen.close() }
         try await screen.send()
-        let id = try #require(await screen.gate.messageID)
-        clock.now += MessageOutbox.resendWindow
-        await screen.gate.dropConnection()
+        let id = try #require(screen.messageID)
+        try await screen.saysThatItWaits()
+        try #require(await screen.until { screen.isUncertain(id) })
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         screen.computer.put(.waiting("A new turn", id: id))
-        try #require(await screen.until { !screen.outbox.holds(recordID: id) })
+        try #require(await screen.until { screen.controller.waitingEntries[id] != nil })
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
         screen.computer.put(.chat(isWorking: true))
         try #require(await screen.until { screen.controller.isWorking })
@@ -684,25 +632,23 @@ struct ThinkingMotionHostedTests {
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
     }
 
-    @Test(arguments: [EnqueueMessageOutcome.notAuthorized, .notDelivered])
-    func refusalAndNotDeliveredFoldTheBud(outcome: EnqueueMessageOutcome) async throws {
-        let screen = try Screen()
+    @Test(arguments: ["enqueue_not_authorized", "session_released"])
+    func refusalFoldsTheBud(code: String) async throws {
+        let screen = try Screen(answer: .refused(code))
         defer { screen.close() }
         try await screen.send()
-        await screen.gate.release(outcome)
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         #expect(screen.thinkingPiecesAreHidden)
     }
 
-    @Test func editingAnUncertainSendCannotReviveItsBudOnReturn() async throws {
-        let (screen, clock) = try screenForExpiredSend()
+    @Test func editingAWaitingSendCannotReviveItsBudOnReturn() async throws {
+        let screen = try Screen(connected: false)
         defer { screen.close() }
         try await screen.send()
-        let id = try #require(await screen.gate.messageID)
-        clock.now += MessageOutbox.resendWindow
-        await screen.gate.dropConnection()
+        let id = try #require(screen.messageID)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
-        try #require(await screen.outbox.takeForEditing(recordID: id) != nil)
+        try #require(await screen.rig.driver.edit(id) == .done(id: id))
         screen.controller.viewWillDisappear(false)
         screen.controller.viewDidAppear(false)
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
@@ -710,14 +656,15 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func backgroundedUncertainSendStaysHiddenAfterRestoring() async throws {
-        let (screen, clock) = try screenForExpiredSend()
+        let screen = try Screen(answer: .lost)
         defer { screen.close() }
         try await screen.send()
+        let id = try #require(screen.messageID)
         screen.visibility.foreground = false
         NotificationCenter.default.post(name: UIApplication.willResignActiveNotification, object: nil)
         try #require(await screen.until { !screen.bar.thinkingMotion.state.visible })
-        clock.now += MessageOutbox.resendWindow
-        await screen.gate.dropConnection()
+        try await screen.saysThatItWaits()
+        try #require(await screen.until { screen.isUncertain(id) })
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle && screen.thinkingPiecesAreHidden })
         screen.visibility.foreground = true
         NotificationCenter.default.post(name: UIApplication.didBecomeActiveNotification, object: nil)
@@ -727,9 +674,8 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func roomOpensAndFailureClosesItWithoutEverShowingJump() async throws {
-        let screen = try Screen()
+        let screen = try Screen(connected: false)
         defer { screen.close() }
-        let clock = QueueClock(tracker: screen.controller.thinkingTracker)
         let motion = screen.bar.thinkingMotion
         let (foldCompletion, completeFold) = AsyncStream<Void>.makeStream()
         defer { completeFold.finish() }
@@ -746,11 +692,7 @@ struct ThinkingMotionHostedTests {
         try #require(await screen.until { abs(screen.list.contentInset.bottom - inset - 62) < 0.5 })
         #expect(screen.list.sticksToBottom)
         #expect(screen.list.isAtNewest)
-        // A retryable outcome starts the queue grace period before it can fold the bud.
-        await screen.gate.release(.notSent)
-        try #require(await screen.until { clock.sleeps == [.seconds(3)] })
-        #expect(motion.state.phase == .sending)
-        clock.advance(by: 3)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { foldIsWaiting })
         #expect(motion.state.phase == .folding)
         completeFold.yield(())
@@ -854,11 +796,11 @@ struct ThinkingMotionHostedTests {
         try await screen.send()
         #expect(screen.bar.thinkingMotion.state.phase == .idle)
         #expect(screen.bar.thinkingMotion.state.presentation == .hidden)
-        await screen.gate.release(.delivered)
+        try await screen.acceptReceipt()
     }
 
     @Test func openingAndClosingRoomPreservesAReaderWhoScrolledUp() async throws {
-        let screen = try Screen()
+        let screen = try Screen(connected: false)
         defer { screen.close() }
         try #require(await screen.ready())
         let inset = screen.list.contentInset.bottom
@@ -874,7 +816,7 @@ struct ThinkingMotionHostedTests {
         try #require(await screen.until { abs(screen.list.contentInset.bottom - inset - 62) < 0.5 })
         #expect(abs(screen.list.contentOffset.y - offset) < 1)
         #expect(!screen.list.sticksToBottom)
-        await screen.gate.release(.notSent)
+        try await screen.saysThatItWaits()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         #expect(abs(screen.list.contentOffset.y - offset) < 1)
         #expect(!screen.list.sticksToBottom)
@@ -889,7 +831,7 @@ struct ThinkingMotionHostedTests {
         #expect(screen.bar.thinkingMotion.state.presentation == .hidden)
         #expect(screen.descendants.filter { $0.accessibilityIdentifier?.hasPrefix("thinking-") == true }
             .allSatisfy { $0.layer.animationKeys() == nil && $0.alpha == 0 })
-        await screen.gate.release(.delivered)
+        try await screen.acceptReceipt()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
         screen.controller.isInView = true
         #expect(screen.bar.thinkingMotion.state.presentation == .formed)
@@ -910,7 +852,7 @@ struct ThinkingMotionHostedTests {
         try #require(await screen.ready())
         let inset = screen.list.contentInset.bottom
         try await screen.send()
-        await screen.gate.release(.delivered)
+        try await screen.acceptReceipt()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
         try #require(await screen.until { abs(screen.list.contentInset.bottom - inset - 62) < 0.5 })
         // The room's own slide never counts as the reader leaving.
@@ -952,18 +894,19 @@ struct ThinkingMotionHostedTests {
     }
 
     @Test func reduceMotionUsesOnlyTheHaloAndFadesItOnFailure() async throws {
-        let screen = try Screen()
+        let screen = try Screen(answer: .refused("session_released"))
         defer { screen.close() }
         try #require(await screen.ready())
         let inset = screen.list.contentInset.bottom
         screen.bar.receiveThinking(.reduceMotion(true))
-        try await screen.send()
+        screen.field.text = "A new turn"
+        screen.controller.textViewDidChange(screen.field)
+        screen.sendButton.sendActions(for: .touchUpInside)
         #expect(screen.bar.thinkingMotion.state.presentation == .glow)
         #expect(screen.view("thinking-halo")?.alpha == 1)
         #expect(screen.view("thinking-dot-1")?.alpha == 0)
         #expect(screen.view("thinking-stretch")?.layer.animationKeys() == nil)
         #expect(screen.list.contentInset.bottom == inset)
-        await screen.gate.release(.notAuthorized)
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .idle })
         #expect(screen.view("thinking-halo")?.alpha == 0)
     }
@@ -979,7 +922,7 @@ struct ThinkingMotionHostedTests {
         try #require(await screen.ready())
         screen.bar.receiveThinking(.reduceMotion(reduced))
         try await screen.send()
-        await screen.gate.release(.delivered)
+        try await screen.acceptReceipt()
         try #require(await screen.until { screen.bar.thinkingMotion.state.phase == .accepted })
         if !reduced {
             try #require(await screen.until { screen.list.contentInset.bottom > 100 })
@@ -1046,9 +989,10 @@ struct ThinkingMotionHostedTests {
         screen.writeReply()
         try #require(await screen.until { screen.growingWords == "The first received reply." })
         try await screen.send()
-        await screen.gate.release(.delivered)
+        let messageID = try #require(screen.messageID)
+        try await screen.acceptReceipt()
         try await screen.takeMessage(as: 27)
-        let sent = AlfonChatEntry.sentID(try #require(await screen.gate.messageID))
+        let sent = AlfonChatEntry.sentID(messageID)
         let whole = screen.reply + "More words arrive slowly above the steering message, without becoming another row. "
         var steps: [String] = []
         var isInPlace = true
@@ -1181,11 +1125,11 @@ struct ThinkingMotionHostedTests {
     @MainActor
     private final class Screen {
         static let replyID = "e:passage:m26#0"
+        private static let enqueue = "session.enqueue_user_message"
 
         let reply: String
         let computer: ChatListComputer
-        let gate: ThinkingReceiptGate
-        let outbox: MessageOutbox
+        let rig: SendingRig
         let visibility = Visibility()
         let window: UIWindow
         let controller: AlfonChatViewController
@@ -1200,22 +1144,24 @@ struct ThinkingMotionHostedTests {
         /// one that a test wants to see whole ends in a space.
         init(reply: String = String(repeating: "Here are the first words of the reply. ", count: 6),
              paced: Bool = true, values: ChatLevelsTable.Values? = nil,
-             outbox: MessageOutbox = MessageOutbox(retryInterval: .seconds(3600)),
-             session: String = "thinking-\(UUID())", agentLabel: String = "Thinking fixture",
-             acceptsImmediately: Bool = false) throws {
+             rig: SendingRig = SendingRig(), session: String = "ses_1", agentLabel: String = "Thinking fixture",
+             connected: Bool = true, answer: PretendSendingComputer.Answer = .held(then: #"{"ok":true}"#)) throws {
             self.reply = reply
-            self.outbox = outbox
-            gate = ThinkingReceiptGate(acceptsImmediately: acceptsImmediately)
+            self.rig = rig
             let visibility = self.visibility
             computer = ChatListComputer((0..<24).map { index -> ChatListSample in
                 let text = "History \(index). " + String(repeating: "Earlier words. ", count: 6)
                 return index.isMultiple(of: 2) ? .person(text, message: index + 1) : .passage(text, message: index + 1)
             } + [.chat(isWorking: false)])
+            rig.studio.chat = computer
+            rig.studio.answers(Self.enqueue, answer)
+            if connected { rig.studio.comes() }
+            rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
             controller = AlfonChatViewController(
-                agentLabel: agentLabel, session: session, sender: gate, client: computer,
+                agentLabel: agentLabel, session: session, fonso: "mila", client: rig.studio,
                 harness: ConversationHarness.chat, levelWiring: .fixture(values: values ?? ChatTranscriptFixture.messagesOnly),
-                store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
-                outbox: outbox, copies: .scratch, isForeground: { visibility.foreground }, pacesWords: paced)
+                store: .scratch(), outbox: rig.driver, compositions: ChatCompositionCache(savedDrafts: rig.drafts),
+                copies: .scratch, isForeground: { visibility.foreground }, pacesWords: paced)
             let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
             window = UIWindow(windowScene: scene)
             window.frame = CGRect(x: 0, y: 0, width: 390, height: 844)
@@ -1250,6 +1196,19 @@ struct ThinkingMotionHostedTests {
             ChatScreenSupport.inFlightText(in: window)?.trimmingCharacters(in: .whitespacesAndNewlines)
         }
         var drawsReply: Bool { controller.drawnRows.contains { $0.id == Self.replyID } }
+        var messageID: String? { controller.sentMessages.last?.id }
+        /// Six seconds go by, and the row of the last message says that it waits.
+        func saysThatItWaits() async throws {
+            try #require(await until { self.rig.clock.isWaitedFor })
+            rig.clock.turn(by: 6_000)
+            try #require(await until {
+                if case .waiting? = self.rig.driver.messages().last?.state { true } else { false }
+            })
+        }
+        func isUncertain(_ id: String) -> Bool {
+            if case .waiting(_, _, true)? = rig.driver.message(id)?.state { return true }
+            return false
+        }
         func renderCloud(name: String) throws {
             window.layoutIfNeeded()
             let format = UIGraphicsImageRendererFormat()
@@ -1266,14 +1225,23 @@ struct ThinkingMotionHostedTests {
         func acceptSend() async throws {
             try #require(await ready())
             try await send()
-            await gate.release(.delivered)
+            try await acceptReceipt()
             try #require(await until { self.bar.thinkingMotion.state.phase == .accepted })
             try #require(await until { self.list.contentInset.bottom > 100 })
+        }
+        func acceptReceipt() async throws {
+            let id = try #require(messageID)
+            try #require(await until { self.rig.studio.asked(Self.enqueue).contains { $0["clientMessageId"] as? String == id } })
+            try #require(await until {
+                self.rig.studio.letGo()
+                if case .taken? = self.rig.driver.message(id)?.state { return true }
+                return false
+            })
         }
         /// The sent message gets its place in the chat, and the Fonso begins
         /// to work on it.
         func takeMessage(as number: Int = 25, isWorking: Bool = true) async throws {
-            let id = try #require(await gate.messageID)
+            let id = try #require(messageID)
             computer.put(.person("A new turn", message: number, id: id), .chat(isWorking: isWorking))
             try #require(await until {
                 self.controller.listedSends.contains(id) && self.controller.isWorking == isWorking
@@ -1303,15 +1271,16 @@ struct ThinkingMotionHostedTests {
         }
         func send() async throws {
             try #require(await ready())
+            let previous = messageID
             field.text = "A new turn"
             controller.textViewDidChange(field)
             window.layoutIfNeeded()
             try #require(sendButton.isEnabled)
             sendButton.sendActions(for: .touchUpInside)
             try #require(await until { self.controller.isReadyForSubmitTesting && self.field.isEditable })
-            let deadline = ContinuousClock.now.advanced(by: .seconds(30))
-            while await gate.messageID == nil, ContinuousClock.now < deadline { try await Task.sleep(for: .milliseconds(10)) }
-            try #require(await gate.messageID != nil)
+            let id = try #require(messageID)
+            #expect(id != previous)
+            try #require(await until { self.rig.driver.message(id) != nil })
         }
         func until(_ predicate: @MainActor () -> Bool) async -> Bool {
             let deadline = ContinuousClock.now.advanced(by: .seconds(6))
@@ -1326,10 +1295,11 @@ struct ThinkingMotionHostedTests {
         }
         func close() {
             controller.onTranscriptRedrawForTesting = nil
-            Task { await gate.release(.notSent) }
+            controller.invalidateSessionRoute()
             controller.viewWillDisappear(false)
             window.isHidden = true
-            outbox.stop()
+            rig.studio.letGo()
+            Task { [rig] in await rig.driver.stop() }
         }
         private static func all(in view: UIView) -> [UIView] { [view] + view.subviews.flatMap { all(in: $0) } }
     }

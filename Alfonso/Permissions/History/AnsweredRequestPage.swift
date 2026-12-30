@@ -1,24 +1,21 @@
+import SignedKit
 import UIKit
 
-/// One answer of the history: the request as it was, and what was decided. It
-/// shows the entry it was handed and asks the computer nothing.
+/// The request as filed and what became of it. Reading the open answer from the rules makes no call to the computer.
 final class AnsweredRequestPage: MenuScrollPage {
-    static let title = String(localized: .Permissions.answersRequestTitle)
-    static let shortened = String(localized: .Permissions.answersRequestShortened)
-
     private let route: AnsweredRequestRoute
+    private let driver: HistoryDriver
     private let creature: (String) -> UIImage?
     private let navigator: ScreenNavigator?
     private let faces: CatalogPluginFaces
     private let logos: CatalogLogoStore
+    private var answer: HistoryRules.Answer?
+    private var logoHash: CatalogLogoHash?
+    private var closing = false
 
-    init(route: AnsweredRequestRoute, navigator: ScreenNavigator?, creature: @escaping (String) -> UIImage?,
+    init(route: AnsweredRequestRoute, driver: HistoryDriver, navigator: ScreenNavigator?, creature: @escaping (String) -> UIImage?,
          faces: CatalogPluginFaces = .shared, logos: CatalogLogoStore = .shared) {
-        self.route = route
-        self.navigator = navigator
-        self.creature = creature
-        self.faces = faces
-        self.logos = logos
+        (self.route, self.driver, self.navigator, self.creature, self.faces, self.logos) = (route, driver, navigator, creature, faces, logos)
         super.init()
         close = navigator?.close
     }
@@ -28,85 +25,85 @@ final class AnsweredRequestPage: MenuScrollPage {
     override var bottomPadding: CGFloat { 20 }
     override var sides: CGFloat { 20 }
 
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        setBar(Self.title)
-    }
-
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        // The logo comes from the public list of plugins, which the Sign-ins &
-        // keys page uses, too. The computer isn't asked for it.
-        if route.answer.entry.catalogPackageID != nil { faces.refresh() }
+        if driver.answer()?.plugin != nil { faces.refresh() }
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        closeIfGone()
+    }
+
+    override func refresh() {
+        super.refresh()
+        closeIfGone()
+    }
+
+    private func closeIfGone() {
+        // A refresh can discover that the answer was deleted on another device. Don't keep displaying that filed text.
+        guard answer == nil, !closing, viewIfLoaded?.window != nil,
+              navigationController == nil || navigationController?.topViewController === self else { return }
+        closing = true
+        close?()
+    }
+
+    override func renderToken() -> MenuRenderToken {
+        struct Drawn: Equatable { let answer: HistoryRules.Answer?; let logo: CatalogLogoHash? }
+        let current = driver.answer()
+        answer = current?.key == route.key ? current : nil
+        logoHash = answer?.plugin.flatMap { faces[$0]?.logoHash }
+        return MenuRenderToken(Drawn(answer: answer, logo: logoHash))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let layout = AnswerHistoryLayout(width: width, category: category)
-        let entry = route.answer.entry, names = route.names
-        let text = AnswerHistoryText(route.answer, names: names)
-        let logo = entry.catalogPackageID.flatMap { packageID in
-            faces[packageID]?.logoHash.map { hash in
-                MenuBox.catalogLogo(hash, symbol: ElicitationCardPresentation.targetIcon(kind: entry.target?.kind ?? "app"),
-                                    size: 24, color: PaperPalette.ink, store: logos)
-            }
+        guard let answer else { return [] }
+        let says = PermissionSays(now: now)
+        setBar(says(answer.page).text)
+        let layout = AnswerHistoryLayout(width: width, category: category, says: says)
+        let logo = logoHash.map {
+            MenuBox.catalogLogo($0, symbol: ElicitationCardPresentation.targetIcon(kind: "app"), size: 24, color: PaperPalette.ink, store: logos)
         }
-        var result = [layout.title(text.title, logo: logo)]
-        let computer = names.computer(route.answer.computerID)
-        let asked = text.asker(names: names).map { String(localized: .Permissions.answersAskedOn(asker: $0.text, computer: computer)) }
-            ?? String(localized: .Permissions.approvalOn(computer: computer))
-        result.append(layout.asked(asked, creature: entry.shownFonsoID.flatMap(creature)).inset(top: 6))
-        if let prompt = text.prompt { result.append(layout.prompt(prompt).inset(top: 14)) }
-        let requestFacts = text.requestFacts, details = text.details, refused = text.refused
-        if !requestFacts.isEmpty { result.append(layout.facts(requestFacts).inset(top: 14)) }
-        if !details.isEmpty {
-            // Only a list of which a part was refused needs a word for the other part.
-            if !refused.isEmpty { result.append(layout.heading(String(localized: .Permissions.answersAllowed)).inset(top: 22)) }
-            result.append(layout.facts(details).inset(top: refused.isEmpty ? 14 : 10))
+        var result = [layout.title(says.history(answer.title), logo: logo)]
+        result.append(layout.asked(answer.head.flatMap(says.history), creature: answer.fonso.flatMap(creature)).inset(top: 6))
+        if let whom = answer.forWhom { result.append(layout.note(says(whom)).inset(top: 3)) }
+        if let worker = answer.workerTitle { result += says.history(worker).map { layout.note($0).inset(top: 3) } }
+        if !answer.prompt.isEmpty || answer.promptReading != nil {
+            result.append(layout.prompt(answer.prompt, instead: answer.promptReading).inset(top: 14))
         }
-        if !refused.isEmpty {
-            result.append(layout.heading(String(localized: .Permissions.answersNotAllowed)).inset(top: 22))
-            result.append(layout.facts(refused).inset(top: 10))
+        if let target = answer.target { result += says.history(target).map { layout.note($0).inset(top: 10) } }
+        if !answer.facts.isEmpty { result.append(layout.facts(answer.facts.map(layout.fact)).inset(top: 14)) }
+        if !answer.details.isEmpty {
+            if let heading = answer.allowedHeading { result.append(layout.heading(says(heading)).inset(top: 22)) }
+            result.append(layout.facts(answer.details.map(layout.fact)).inset(top: answer.allowedHeading == nil ? 14 : 10))
         }
-        if entry.shortened { result.append(layout.note(Self.shortened).inset(top: 10)) }
-        result.append(layout.heading(answerHeading).inset(top: 22))
-        result.append(layout.facts(answerFacts(text.answer)).inset(top: 10))
-        if entry.choice?.standing == true, let (id, name) = holder {
-            result.append(MenuBox.capsule(String(localized: .Permissions.answersPermissionsOf(fonso: name)), font: PaperText.font(.subheadline, category: category, weight: .semibold),
+        if !answer.refused.isEmpty {
+            if let heading = answer.refusedHeading { result.append(layout.heading(says(heading)).inset(top: 22)) }
+            result.append(layout.facts(answer.refused.map(layout.fact)).inset(top: 10))
+        }
+        result += answer.notes.map { layout.note(says($0)).inset(top: 10) }
+        result.append(layout.heading(says(answer.heading)).inset(top: 22))
+        result.append(layout.facts(answerFacts(answer, layout: layout)).inset(top: 10))
+        for link in answer.permissions {
+            let words = says(link.words)
+            result.append(MenuBox.capsule(words.text, font: PaperText.font(.subheadline, category: category, weight: .semibold),
                                           width: width, fullWidth: true) { [navigator] in
-                navigator?.open(.permissions(.holder(.agent(id))))
-            }.inset(top: 18))
+                navigator?.open(.permissions(.holder(.fonso(id: link.fonso))))
+            }.speaking(words.language).inset(top: 18))
         }
         return result
     }
 
-    /// Whose permissions the answer changed, when that's one Fonso.
-    private var holder: (id: String, name: String?)? {
-        let entry = route.answer.entry, names = route.names
-        // A quick session has no Fonso's permissions, and a Fonso on another
-        // computer's permissions are not the ones listed on this phone.
-        guard entry.subject?.quickSession != true, entry.subject?.federated != true else { return nil }
-        if let id = entry.subject?.fonsoID, let fonso = AnswerHistoryWords.fonso(entry, names: names) { return (id, fonso.name) }
-        guard entry.about.count == 1, let id = entry.about.first, let name = names.agents[id] else { return nil }
-        return (id, name)
-    }
-
-    private var answerHeading: String {
-        AnswerHistoryWords.answeringFonso(route.answer.entry, names: route.names)?.heading ?? String(localized: .Permissions.askYourAnswer)
-    }
-
-    private func answerFacts(_ answer: PermissionText?) -> [AnswerHistoryText.Fact] {
-        let entry = route.answer.entry
-        var facts: [AnswerHistoryText.Fact] = []
-        if let answer { facts.append(.init(label: PermissionText(String(localized: .Permissions.askAnswer)), value: answer)) }
-        facts.append(.init(label: PermissionText(String(localized: .Permissions.answersWhen)), value: PermissionText(AnswerHistoryWords.fullTime(entry.answeredAt))))
-        if let device = AnswerHistoryWords.device(route.answer, names: route.names) {
-            facts.append(.init(label: PermissionText(String(localized: .Permissions.answersFrom)), value: PermissionText(device)))
+    private func answerFacts(_ answer: HistoryRules.Answer, layout: AnswerHistoryLayout) -> [AnswerHistoryLayout.Fact] {
+        let label = PermissionText(String(localized: .Permissions.askAnswer))
+        let fact = layout.fact(label, layout.says.history(answer.answer))
+        let value = NSMutableAttributedString(attributedString: fact.value)
+        if !answer.picked.isEmpty {
+            value.append(NSAttributedString(string: "\n"))
+            value.append(layout.picked(answer.picked))
         }
-        // Nobody is asked to verify themselves for a Fonso's answer.
-        if entry.answeredBy.kind != .fonso, let verified = entry.answeredBy.verified {
-            let value = verified ? String(localized: .Permissions.answersVerified) : String(localized: .Permissions.answersNotVerified)
-            facts.append(.init(label: PermissionText(VerificationWords.title), value: PermissionText(value)))
-        }
-        return facts
+        let when = layout.fact(layout.says(answer.when.label), [HistoryTime.answer(answer.at, language: answer.when.words.language)])
+        return [.init(label: fact.label, value: value), when, layout.fact(answer.from)]
+            + (answer.verified.map { [layout.fact($0)] } ?? [])
     }
 }

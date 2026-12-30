@@ -504,7 +504,7 @@
         45
       ]
     ],
-    "label" : "Modules",
+    "label" : "Services of CortexKit",
     "readingOrder" : 26,
     "traits" : 1,
     "value" : "6"
@@ -542,7 +542,7 @@
         45
       ]
     ],
-    "label" : "Flows",
+    "label" : "Automations",
     "readingOrder" : 28,
     "traits" : 1,
     "value" : "4"

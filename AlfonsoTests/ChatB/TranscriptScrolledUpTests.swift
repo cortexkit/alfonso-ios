@@ -438,7 +438,7 @@ struct TranscriptScrolledUpTests {
         collection.layoutIfNeeded()
         let start = try onScreen(20, layout, collection)
         let sentHeight = try #require(layout.layoutAttributesForItem(at: IndexPath(item: 5, section: 0))).frame.height
-        entries[5] = .heldSend(record, .init(text: "Didn't reach Ada", canSendAgain: true, isUnsent: true))
+        entries[5] = .heldSend(record, .init(.init(title: "Didn't reach Ada", buttons: [.init(command: .sendAgain, title: "Send again")], isStopped: true)))
         await show(entries, revision: 1, growing: nil, on: controller, collection)
         let unsentHeight = try #require(layout.layoutAttributesForItem(at: IndexPath(item: 5, section: 0))).frame.height
         #expect(unsentHeight > sentHeight)

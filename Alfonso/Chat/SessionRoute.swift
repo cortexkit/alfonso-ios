@@ -186,37 +186,6 @@ struct SessionRouteClient: ManagementClient {
         ModuleRoutedClient.sessionReadOperations.contains(method) || Self.supplementalChatReads.contains(method)
     }
 
-    func uploadPayloadLimit() async throws -> Int {
-        guard lifetime.isActive, permits(FedOperation.uploadChunk.rawValue), let base else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        let limit = try await base.uploadPayloadLimit()
-        guard lifetime.isActive else { throw CancellationError() }
-        try Task.checkCancellation()
-        return limit
-    }
-
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)? = nil) async throws -> Data {
-        guard lifetime.isActive, permits(method), let base else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        let task = Task {
-            try Task.checkCancellation()
-            guard lifetime.isActive else { throw CancellationError() }
-            return try await base.uploadCall(method: method, params: params, payload: payload, dispatchAllowed: {
-                lifetime.isActive && (dispatchAllowed?() ?? true)
-            })
-        }
-        let id = lifetime.register { task.cancel() }
-        defer { lifetime.remove(id) }
-        let data = try await withTaskCancellationHandler {
-            try await task.value
-        } onCancel: { task.cancel() }
-        guard lifetime.isActive else { throw CancellationError() }
-        try Task.checkCancellation()
-        return data
-    }
-
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         guard lifetime.isActive, permits(method), let base else { throw SessionRoutePending() }
         let isRead = isChatRead(method)
@@ -375,8 +344,6 @@ private struct SessionRouteWatch: ManagementWatch {
 struct SessionRoutePending: Error {}
 
 enum SessionRouteRefusal {
-
-
     static func requestsLookup(_ error: any Error, codes: Set<String> = ["session_unknown", "not_found"]) -> Bool {
         if let end = error as? ManagementWatchEnd {
             return end.reason == ManagementWatchEnd.moduleError && codes.contains(end.moduleErrorCode ?? "") && end.routeHint != nil
@@ -385,76 +352,7 @@ enum SessionRouteRefusal {
     }
 }
 
-/// Mutations stay with the outbox. A gate closed before dispatch proves nothing
-/// was sent. A move during dispatch drops the reply without claiming non-delivery.
-struct SessionRouteSender: AlfonChatSender {
-    let base: any AlfonChatSender
-    let route: SessionRoute?
-    let lifetime: SessionRouteLifetime
-    var harness: String? = nil
-    var confirmedThisLaunch = true
-
-    func resolvedSender() async -> ResolvedChatSender? {
-        guard lifetime.isActive, confirmedThisLaunch, let route,
-              base.routed(to: route, harness: harness) != nil else { return nil }
-        return ResolvedChatSender(route: route, sender: self)
-    }
-
-    func availability() async -> AlfonChatAvailability {
-        guard lifetime.isActive, confirmedThisLaunch, let route,
-              let sender = base.routed(to: route, harness: harness) else { return .unknown }
-        return await sender.availability()
-    }
-
-    func send(
-        _ text: String, _ attachments: [MessageAttachment], clientMessageID: String
-    ) async throws -> EnqueueMessageOutcome {
-        guard lifetime.isActive, confirmedThisLaunch, let route,
-              let sender = base.routed(to: route, harness: harness) else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        // A cancelled sender task stops waiting, but a chunk may already be on
-        // its way to the connection. Pass the route's lifetime check to the
-        // writer as well, so a chunk is never written after the route moved.
-        let attemptSender: any AlfonChatSender
-        if route == .occipital, let live = sender as? LiveAlfonChatSender {
-            attemptSender = live.fencingUploads(with: lifetime)
-        } else {
-            attemptSender = sender
-        }
-        let attempt = Task {
-            try Task.checkCancellation()
-            guard lifetime.isActive else { throw CancellationError() }
-            return try await attemptSender.send(text, attachments, clientMessageID: clientMessageID)
-        }
-        let registration = lifetime.register { attempt.cancel() }
-        defer { lifetime.remove(registration) }
-        let outcome: EnqueueMessageOutcome
-        do {
-            outcome = try await withTaskCancellationHandler {
-                try await attempt.value
-            } onCancel: { attempt.cancel() }
-        } catch {
-            guard lifetime.isActive else { throw CancellationError() }
-            if route == .occipital, SessionRouteRefusal.requestsLookup(error) {
-                // This service proved it did not run the send. Waiting also
-                // asks Home's outbox observer to look the session's route up again.
-                throw UndispatchedCallError(SessionRoutePending())
-            }
-            if route == .occipital, error.managementCode == "session_unknown" {
-                throw UndispatchedCallError(SessionRoutePending())
-            }
-            throw error
-        }
-        // A definite refusal still tells the outbox nothing reached the agent,
-        // even if the directory replaced this route while the reply came back.
-        guard lifetime.isActive || outcome.isMoveRefusal else { throw CancellationError() }
-        return outcome
-    }
-}
-
-/// Restored outbox entries can retry before Home has loaded the fleet. The
-/// registry contains only route proofs; retry and delivery state stay in the outbox.
+/// What the chat's service said of each chat in this launch, and in earlier ones: a chat opens with that before the directory has answered.
 @MainActor
 @Observable
 final class SessionRouteRegistry {
@@ -522,60 +420,11 @@ final class SessionRouteRegistry {
         return binding.lifetime
     }
 
-    func gate(
-        base: any AlfonChatSender, session: String, computerID: String?
-    ) -> SessionRouteSender? {
-        guard let binding = bindings[Key(computer: computerID, session: session)] else { return nil }
-        return SessionRouteSender(base: base, route: binding.route, lifetime: binding.lifetime,
-                                  harness: binding.harness, confirmedThisLaunch: binding.confirmedThisLaunch)
-    }
-
     func shareRoute(computerID: String, session: String, harness: String) -> ShareTargets.Route? {
         guard let binding = bindings[Key(computer: computerID, session: session)],
               binding.confirmedThisLaunch, binding.lifetime.isActive,
               binding.route == .occipital, binding.harness == harness, !harness.isEmpty else { return nil }
         return ShareTargets.Route(module: ModuleRoutedClient.sessionReaderModule, harness: binding.harness)
-    }
-}
-
-struct SessionRouteOutboxSender: AlfonChatSender {
-    let base: any AlfonChatSender
-    let session: String
-    let computerID: String?
-    let registry: SessionRouteRegistry
-
-    @MainActor
-    init(
-        base: any AlfonChatSender, session: String, computerID: String?,
-        registry: SessionRouteRegistry = .shared
-    ) {
-        self.base = base
-        self.session = session
-        self.computerID = computerID
-        self.registry = registry
-    }
-
-    func availability() async -> AlfonChatAvailability {
-        guard let gate = await registry.gate(base: base, session: session, computerID: computerID) else {
-            return .unknown
-        }
-        return await gate.availability()
-    }
-
-    func resolvedSender() async -> ResolvedChatSender? {
-        guard let gate = await registry.gate(base: base, session: session, computerID: computerID) else {
-            return nil
-        }
-        return await gate.resolvedSender()
-    }
-
-    func send(
-        _ text: String, _ attachments: [MessageAttachment], clientMessageID: String
-    ) async throws -> EnqueueMessageOutcome {
-        guard let gate = await registry.gate(base: base, session: session, computerID: computerID) else {
-            throw UndispatchedCallError(SessionRoutePending())
-        }
-        return try await gate.send(text, attachments, clientMessageID: clientMessageID)
     }
 }
 
@@ -657,8 +506,7 @@ final class SessionRouteBinding {
         return SessionRouteClient(
             base: reader, lifetime: lifetime, computerID: client.computerID,
             allowedSessionOperations: route == .occipital
-                ? ModuleRoutedClient.sessionReadOperations.union(allowsStop
-                    ? [FedOperation.sessionStop.rawValue, FedOperation.sessionChatTakeBack.rawValue] : []) : nil,
+                ? ModuleRoutedClient.sessionReadOperations.union(allowsStop ? ModuleRoutedClient.sessionWriteOperations : []) : nil,
             recheckRoute: route == .occipital ? recheckRoute : nil, onReadMoved: onReadMoved)
     }
 }

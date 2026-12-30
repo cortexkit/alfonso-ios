@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        179.16666666666666,
-        216
+        36,
+        220
       ],
       [
-        43.66666666666666,
-        43.666666666666686
+        186.66666666666666,
+        77.33333333333337
       ]
     ],
+    "label" : "Studio hasn’t answered yet",
     "readingOrder" : 3,
-    "traits" : 512,
-    "value" : "1"
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -77,16 +77,106 @@
     ],
     "frame" : [
       [
-        43.83333333333334,
-        271.66666666666663
+        36,
+        345.3333333333333
       ],
       [
-        314.33333333333326,
-        39.666666666666686
+        305.3333333333333,
+        38.333333333333314
       ]
     ],
     "label" : "Reading permissions…",
     "readingOrder" : 4,
     "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        419.6666666666667
+      ],
+      [
+        91,
+        38.333333333333314
+      ]
+    ],
+    "label" : "Other",
+    "readingOrder" : 5,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        468
+      ],
+      [
+        362,
+        137.33333333333337
+      ]
+    ],
+    "label" : "Services of CortexKit",
+    "readingOrder" : 6,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        605.3333333333333
+      ],
+      [
+        362,
+        89.33333333333337
+      ]
+    ],
+    "label" : "Programs",
+    "readingOrder" : 7,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        694.6666666666667
+      ],
+      [
+        362,
+        89.33333333333337
+      ]
+    ],
+    "label" : "Automations",
+    "readingOrder" : 8,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        784.0000000000001
+      ],
+      [
+        362,
+        89
+      ]
+    ],
+    "label" : "Yours",
+    "readingOrder" : 9,
+    "traits" : 1
   }
 ]

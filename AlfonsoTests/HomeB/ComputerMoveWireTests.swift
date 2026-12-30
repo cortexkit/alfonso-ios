@@ -348,7 +348,7 @@ struct ComputerMoveWireTests {
             row["holderBox"] = box
             return [try JSONDecoder().decode(AgentLocation.self, from: JSONSerialization.data(withJSONObject: row))]
         }
-        func place(_ answers: [(String?, [AgentLocation]?)]) -> String? { AgentFleetMerge.confirmedMember(of: "x", in: answers) }
+        func place(_ answers: [(String?, [AgentLocation]?)]) -> String? { AgentLocation.confirmedMember(of: "x", in: answers) }
         #expect(place([("a", try answer("held_here", epoch: 1, box: nil))]) == "a")
         // This phone isn't paired with the computer that took it over.
         #expect(place([("a", try answer("held_elsewhere", epoch: 2, box: "z"))]) == "z")

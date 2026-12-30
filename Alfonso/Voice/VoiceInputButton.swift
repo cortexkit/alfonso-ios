@@ -26,6 +26,9 @@ final class VoiceInputButton: UIButton {
     private var savedFieldAlpha: CGFloat?
     private var spans = VoiceDraftSpans()
     private var trackedText: String?
+    /// What the person reads beside this field, asked for when a recording begins. Never what somebody has written into it.
+    var visibleWords: () -> [String] = { [] }
+    private var read: [String] = []
     var onVisibilityChange: (() -> Void)?
     var onTextInserted: ((VoiceMessageSession) -> Void)?
     var acceptsTranscription: () -> Bool = { true }
@@ -135,7 +138,7 @@ final class VoiceInputButton: UIButton {
         let session = makeSession()
         session.isSendBox = true
         session.startBlocked = { CallCoordinator.shared.isActive }
-        session.wordList = { [weak self] in self?.wordList }
+        session.wordList = { [weak self] in self.flatMap { $0.wordList?.spelled(from: $0.read) } }
         session.onText = { [weak self] in self?.insert($0) }
         session.onStrip = { [weak self] in self?.showStrip($0) }
         session.onLevel = { [weak self] in self?.strip.levelBars.push($0) }
@@ -165,6 +168,7 @@ final class VoiceInputButton: UIButton {
     func handle(_ event: VoiceHoldEvent) {
         if event == .began {
             guard !isHidden, isEnabled, let field, field.isEditable else { return }
+            read = visibleWords()
             activeSession().handle(event)
         } else {
             session?.handle(event)

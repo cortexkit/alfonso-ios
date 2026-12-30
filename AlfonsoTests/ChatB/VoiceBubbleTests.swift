@@ -16,7 +16,6 @@ struct VoiceBubbleTests {
     private func spokenRecord() -> SentMessage {
         var sent = SentMessage(id: "voice-sent-1", text: "Please open the example project.")
         sent.fromRecording = true
-        sent.deliveredAt = Date()
         return sent
     }
 
@@ -62,7 +61,7 @@ struct VoiceBubbleTests {
     /// (`height(entry:width:)`) at exactly the height it draws.
     @Test(arguments: ["fits", "wraps"])
     func theMarkSharesTheLastLineWhenItFitsAndTheRowDrawsAtItsMeasuredHeight(_ fit: String) throws {
-        let sent = { var sent = spokenRecord(); sent.deliveredAt = nil; return sent }()
+        let sent = spokenRecord()
         let full = fullLastLineRowWidth(for: sent.text)
         let width = fit == "fits" ? full + 40 : full
         let contentWidth = width - TranscriptRowView.horizontalPadding * 2

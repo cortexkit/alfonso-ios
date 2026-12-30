@@ -691,7 +691,7 @@ fileprivate extension CatalogProjectActionTests {
         model = CatalogProjectModel(projectID: CatalogProjectActionTests.project, owner: { owner.computer }, writeLiveness: { computer in
             guard liveness, computer.client === probe else { return nil }
             return { live.isLive }
-        }, makeRequestKey: { keys.next() })
+        }, markFolderPath: FolderPathMarks.steps, makeRequestKey: { keys.next() })
         if waitForReads { await model.start(on: "paired-owner")?.value }
         else { model.start(on: "paired-owner") }
     }

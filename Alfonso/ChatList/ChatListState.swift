@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 /// The chat's own state, which Chat Views serves as one more entry in the form
 /// of `session.details`: what the line at the end, Stop, the countdown and the
@@ -30,6 +31,8 @@ struct ChatListState: Equatable, Sendable {
     let trouble: ChatLoadProblem?
     /// Whether the chat's program can give back a message that still waits.
     let givesBackWaiting: Bool
+    /// The model with which the computer can send a refused message again as a whole. Nil if it can't.
+    let retryModel: SendingRules.RetryModel?
 
     init(_ raw: [String: Any]) {
         let content = raw["content"] as? [String: Any] ?? [:]
@@ -52,6 +55,12 @@ struct ChatListState: Equatable, Sendable {
         // `trouble` without a detail only says that nothing new comes at the moment, not why.
         let why = content["trouble"] == nil ? nil : content["troubleDetail"] as? [String: Any]
         trouble = why.flatMap { ChatLoadProblem(named: $0.compactMapValues { $0 as? String }) }
-        givesBackWaiting = (content["sender"] as? [String: Any])?["takeBack"] as? Bool == true
+        let sender = content["sender"] as? [String: Any]
+        givesBackWaiting = sender?["takeBack"] as? Bool == true
+        retryModel = if sender?["retryUnsent"] as? Bool == true, let model = nextSendModel, let provider = model.provider {
+            .init(provider: provider, model: model.model, variant: model.variant, serviceTier: content["serviceTier"] as? String)
+        } else {
+            nil
+        }
     }
 }

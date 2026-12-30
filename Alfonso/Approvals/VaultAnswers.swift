@@ -19,6 +19,8 @@ protocol VaultAnswerHands: Sendable {
 /// that (the crate `signed-answers` of `alfonso-rules`): the bytes are kept before they leave, go out again unchanged for as long as nobody
 /// knows what became of them, and "nothing was allowed" is said only when nothing can have arrived.
 ///
+/// Signed records of lasting permissions go the same way to the computer that prepared them.
+///
 /// It works for the whole app and not for a page. An answer goes on when its page is closed, and also after the app was ended.
 actor VaultAnswers {
     typealias Rules = SignedAnswers
@@ -27,10 +29,23 @@ actor VaultAnswers {
     nonisolated let news: AsyncStream<ApprovalMachine.VaultNews>
     private let told: AsyncStream<ApprovalMachine.VaultNews>.Continuation
 
+    /// How far signed records are, also some from before the app's start.
+    struct RecordsNews: Equatable, Sendable {
+        let computer: String
+        /// The text that came with them in `take`.
+        let about: String
+        let state: Rules.RecordsState
+    }
+
+    /// Whoever reads the news of signed records. What comes before there's one waits for it.
+    private var recordsReader: AsyncStream<RecordsNews>.Continuation?
+    private var unreadRecords: [RecordsNews] = []
+
     private enum Item: Sendable {
         /// The end of a call belongs to the rules that asked for it: new ones after a fault number their calls from the beginning again.
         case happened(Rules.Event, asker: Int?)
         case yes(Rules.Yes, handed: @Sendable (ApprovalMachine.Handed) -> Void)
+        case reader(AsyncStream<RecordsNews>.Continuation)
         case begin
         #if DEBUG
         case barrier(CheckedContinuation<Void, Never>)
@@ -62,6 +77,19 @@ actor VaultAnswers {
     /// Takes over a yes that was just signed. `handed` says once whether it's kept here; ``news`` says everything after that.
     nonisolated func take(_ yes: Rules.Yes, handed: @escaping @Sendable (ApprovalMachine.Handed) -> Void) { items.yield(.yes(yes, handed: handed)) }
 
+    /// The news of all signed records from now on, and those that nobody has read yet. The last one who asks gets them.
+    nonisolated func recordsNews() -> AsyncStream<RecordsNews> {
+        let (news, told) = AsyncStream<RecordsNews>.makeStream()
+        items.yield(.reader(told))
+        return news
+    }
+
+    /// Takes over records that were just signed. ``recordsNews()`` says everything after that.
+    nonisolated func take(_ records: Rules.Records) {
+        items.yield(.happened(.records(computer: records.computer, ids: records.ids, params: records.params, about: records.about,
+                                       until: records.until), asker: nil))
+    }
+
     /// Whether calls to that computer can be answered now.
     nonisolated func tell(_ computer: String, isHere: Bool) {
         items.yield(.happened(isHere ? .sessionUp(computer: computer) : .sessionDown(computer: computer), asker: nil))
@@ -79,6 +107,7 @@ actor VaultAnswers {
             switch item {
             case .begin: begin()
             case let .yes(yes, handed): submit(yes, handed)
+            case let .reader(reader): read(by: reader)
             case let .happened(event, asker): if asker == nil || asker == starts { note(event); take(event) }
             #if DEBUG
             case let .barrier(done): done.resume()
@@ -114,6 +143,7 @@ actor VaultAnswers {
             try? store.deleteCardLine(of: line.card)
         }
         take(.yesFound(lines: found.vaults))
+        take(.recordsFound(lines: found.records))
         // Without any computer the list of them couldn't be read, and that says nothing about one.
         guard !computers.isEmpty else { return }
         for computer in found.computers.subtracting(computers).sorted() { take(.unpaired(computer: computer)) }
@@ -124,6 +154,18 @@ actor VaultAnswers {
         let key = UInt64.random(in: .min ... .max)
         handing[key] = handed
         if !take(.yes(key: key, mayHaveBegun: false, yes: yes)) { handing.removeValue(forKey: key)?(.notSent) }
+    }
+
+    private func read(by reader: AsyncStream<RecordsNews>.Continuation) {
+        recordsReader?.finish()
+        recordsReader = reader
+        for news in unreadRecords { reader.yield(news) }
+        unreadRecords = []
+    }
+
+    private func tell(_ news: RecordsNews) {
+        if let recordsReader, case .enqueued = recordsReader.yield(news) { return }
+        unreadRecords.append(news)
     }
 
     private func note(_ event: Rules.Event) {
@@ -175,16 +217,17 @@ actor VaultAnswers {
         switch action {
         case let .store(key, line):
             do { try store.write(line) } catch {
-                guard line.goesToAVault else { return nil }
+                guard line.isWaitedFor else { return nil }
                 return .notStored(key: key, trouble: (error as? CocoaError)?.code == .fileWriteOutOfSpace ? .full : .other)
             }
-            return line.goesToAVault ? .stored(key: key) : nil
+            return line.isWaitedFor ? .stored(key: key) : nil
         case let .delete(key):
             switch key {
             case let .vault(card):
                 do { try store.deleteVaultLine(of: card) } catch { return .notDeleted(key: key) }
                 return .deleted(key: key)
             case let .card(card): try? store.deleteCardLine(of: card)
+            case let .records(computer, key): try? store.deleteRecords(on: computer, key)
             case .yes: break
             }
         case let .cardFinished(line, _): try? store.deleteCardLine(of: line.card)
@@ -199,6 +242,7 @@ actor VaultAnswers {
         case let .vault(card, stage, said):
             if let said { hands.note(said) }
             told.yield(.init(computer: card.computer, id: card.id, round: card.round, stage: stage))
+        case let .records(computer, _, about, state): tell(.init(computer: computer, about: about, state: state))
         case .cardHeard, .notMine: break
         }
         return nil
@@ -222,7 +266,7 @@ actor VaultAnswers {
 
 private extension SignedAnswers.Line {
     /// The rules wait to hear whether such a line is on the disk.
-    var goesToAVault: Bool { if case .yes = self { true } else { false } }
+    var isWaitedFor: Bool { if case .card = self { false } else { true } }
 }
 
 private extension SignedAnswers.Receipt {

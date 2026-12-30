@@ -78,7 +78,7 @@ final class TranscriptRowCell: UICollectionViewCell {
         toolRows: [Int: ToolRowPrepared] = [:],
         onRequestThumbnail: ((TranscriptAttachmentThumbnailReference) -> Void)? = nil,
         onSelectImage: ((TranscriptImageSource, UIView) -> Void)? = nil,
-        onSelectSendProblem: ((SentMessage, UIView) -> Void)? = nil,
+        onSelectTrouble: ((SentMessage, UIView) -> Void)? = nil,
         onSelectSystemPrompt: ((AgentTranscriptMessage) -> Void)? = nil,
         onSelectVoiceCall: ((AgentTranscriptMessage) -> Void)? = nil,
         onSelectTemplateCall: ((AgentToolCall) -> Void)? = nil,
@@ -95,7 +95,7 @@ final class TranscriptRowCell: UICollectionViewCell {
             toolRows: toolRows,
             onRequestThumbnail: onRequestThumbnail,
             onSelectImage: onSelectImage,
-            onSelectSendProblem: onSelectSendProblem,
+            onSelectTrouble: onSelectTrouble,
             onSelectSystemPrompt: onSelectSystemPrompt,
             onSelectVoiceCall: onSelectVoiceCall,
             onSelectTemplateCall: onSelectTemplateCall,
@@ -159,12 +159,12 @@ final class TranscriptEndFooter: UICollectionReusableView {
 
     private var summarizerHeight: CGFloat { summarizer?.height ?? 0 }
 
-    func renderApprovals(_ next: ChatApprovalSectionView.Layout?, open: ((ChatApproval) -> Void)?) {
+    func renderApprovals(_ next: ChatApprovalSectionView.Layout?, open: ((ChatApproval) -> Void)?, openPlace: ((TroublePlace) -> Void)?) {
         guard next?.content != approvals?.content || next?.width != approvals?.width
                 || next?.category != approvals?.category else { return }
         approvalView?.removeFromSuperview()
         approvals = next
-        approvalView = next.map { ChatApprovalSectionView(layout: $0, open: open ?? { _ in }) }
+        approvalView = next.map { ChatApprovalSectionView(layout: $0, open: open ?? { _ in }, openPlace: openPlace ?? { _ in }) }
         if let approvalView { addSubview(approvalView) }
         setNeedsLayout()
     }

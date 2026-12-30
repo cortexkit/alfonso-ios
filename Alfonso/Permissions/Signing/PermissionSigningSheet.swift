@@ -11,6 +11,7 @@ final class PermissionSigningSheet: MenuScrollPage {
     private let names: () -> ComputerDisplayNames
     private let directory: AgentCreatureDirectory
     private let ownerCheck: DeviceOwnerCheck
+    private let unnamedComputer: String?
     private var work: Task<Void, Never>?
     /// Waits for the moment at which it's too late to sign, because nothing else would draw the sheet again then.
     private var cutoff: Task<Void, Never>?
@@ -18,11 +19,12 @@ final class PermissionSigningSheet: MenuScrollPage {
     private var closing = false
 
     init(_ signing: RecordSigning, names: @escaping () -> ComputerDisplayNames, directory: AgentCreatureDirectory = .shared,
-         ownerCheck: DeviceOwnerCheck = .current()) {
+         ownerCheck: DeviceOwnerCheck = .current(), unnamedComputer: String? = nil) {
         self.signing = signing
         self.names = names
         self.directory = directory
         self.ownerCheck = ownerCheck
+        self.unnamedComputer = unnamedComputer
         super.init()
         signing.isShown = { [weak self] in self?.viewIfLoaded?.window != nil }
     }
@@ -34,16 +36,15 @@ final class PermissionSigningSheet: MenuScrollPage {
     override var scrollsUnderBottomSafeArea: Bool { false }
 
     func present(from presenter: UIViewController) {
-        PaperSheetStyle.apply(to: self, detents: [PaperSheetStyle.fittedDetent { [weak self] in self?.measuredHeight ?? 400 }])
-        // A form in a regular width, where a sheet's own height doesn't count.
-        modalPresentationStyle = .formSheet
-        preferredContentSize = CGSize(width: Self.confirmationForm.width, height: measuredHeight)
+        PaperSheetStyle.applyFittedForm(to: self, width: Self.confirmationForm.width) { [weak self] in self?.measuredHeight ?? 400 }
         presenter.present(self, animated: true)
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         scroll.alwaysBounceVertical = false
+        // The question stands alone, also for VoiceOver and on an iPad, where the page stays in sight behind the form.
+        view.accessibilityViewIsModal = true
         // Records that are signed already aren't prepared a second time, nor are those that were read before the sheet came.
         if !signing.isUnsettled, signing.content == nil { run { await $0.prepare() } }
     }
@@ -63,7 +64,12 @@ final class PermissionSigningSheet: MenuScrollPage {
 
     private func followTime() {
         cutoff?.cancel()
-        guard signing.stage == .ready, let end = signing.cutoffMs, signing.nowMs < end else { return }
+        let deadline: Int64? = switch signing.stage {
+        case .ready: signing.cutoffMs
+        case .stopped(_, .send): signing.retryCutoffMs
+        default: nil
+        }
+        guard let end = deadline, signing.nowMs < end else { return }
         cutoff = Task { [weak self] in
             // In short steps, because somebody can set the phone's clock meanwhile.
             while let left = self.map({ end - $0.signing.nowMs }), left > 0 {
@@ -92,15 +98,12 @@ final class PermissionSigningSheet: MenuScrollPage {
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         isModalInPresentation = signing.isBusy
-        let layout = Layout(width: width, category: category, directory: directory, names: names())
+        let layout = Layout(width: width, category: category, directory: directory, names: names(), unnamedComputer: unnamedComputer)
         let content = signing.content
         var boxes = [MenuBox.text(signing.title, PaperSheetStyle.titleFont(category), PaperPalette.ink, width: width, header: true)]
         if let line = signing.savedLine { boxes.append(layout.soft(line).inset(top: 10)) }
         if let line = signing.changeLine { boxes.append(layout.problem(line)) }
         if let content { boxes += parts(content, layout) }
-        if let rows, rows.changed > 0, signing.stage != .stopped(PermissionSigningWords.changed, again: nil) {
-            boxes.append(layout.problem(PermissionSigningWords.someChanged(rows.changed)))
-        }
         boxes += signing.notices.map(layout.problem)
         // It's closing, and there's nothing left to press.
         if signing.isOver { return boxes }
@@ -114,40 +117,23 @@ final class PermissionSigningSheet: MenuScrollPage {
             boxes += blocked(layout)
             boxes.append(yes(content, layout))
             boxes.append(cancel(layout, String(localized: .Permissions.cancel)))
-        case let .stopped(line, again):
+        case let .stopped(line, offered):
             boxes.append(layout.problem(line))
+            let again = if offered == .send, let end = signing.retryCutoffMs, signing.nowMs >= end { nil as RecordSigning.Again? } else { offered }
             if let again {
                 boxes.append(layout.button(PermissionSigningWords.tryAgain, primary: true) { [weak self] in
                     self?.run { again == .prepare ? await $0.prepare() : await $0.sendAgain() }
                 }.inset(top: 20))
             }
-            boxes.append(cancel(layout, again == nil ? String(localized: .Permissions.verifyClose) : String(localized: .Permissions.cancel), top: again == nil ? 20 : 10))
+            let close = again == nil || signing.retryCutoffMs != nil
+            boxes.append(cancel(layout, close ? String(localized: .Permissions.verifyClose) : String(localized: .Permissions.cancel), top: again == nil ? 20 : 10))
         case .done: break
         }
         return boxes
     }
 
-    /// The rows of the Permissions page, if it's about them.
-    private var rows: PermissionSigning? { signing as? PermissionSigning }
-
     private func parts(_ content: RecordSigning.Content, _ layout: Layout) -> [MenuBox] {
-        var boxes: [MenuBox] = []
-        if signing.purpose == .confirm {
-            boxes.append(layout.soft(PermissionSigningWords.confirmReason(content.count, computer: signing.computer.name, check: ownerCheck))
-                .inset(top: 10))
-        }
-        // A permission for a plugin has no end, which the reader makes sure of, so there's nothing to say about it.
-        boxes += layout.cards(content, showsEnd: signing.purpose != .turnOn)
-        guard let rows else { return boxes }
-        if content.belongsTogether {
-            boxes.append(layout.soft(PermissionSigningWords.belongTogether(rows.action, content.count)).inset(top: 12))
-        }
-        if rows.action == .lift {
-            let computers = content.parts.first?.computers.map(layout.computers)
-            boxes.append(layout.soft(PermissionSigningWords.liftEffect(content.who, computers: computers)).inset(top: 12))
-        }
-        if rows.left > 0 { boxes.append(layout.soft(PermissionSigningWords.left(rows.left)).inset(top: 12)) }
-        return boxes
+        layout.cards(content)
     }
 
     private func blocked(_ layout: Layout) -> [MenuBox] {
@@ -163,8 +149,8 @@ final class PermissionSigningSheet: MenuScrollPage {
         let title: String
         switch signing.stage {
         case .verifying: title = VerificationWords.waiting
-        case .sending: title = PermissionSigningWords.sending(signing.purpose)
-        default: title = PermissionSigningWords.button(signing.purpose, check: ownerCheck)
+        case .sending: title = PermissionSigningWords.sending
+        default: title = PermissionSigningWords.button(ownerCheck)
         }
         let reason = signing.title
         return layout.button(title, primary: true, symbol: signing.isBusy ? nil : ownerCheck.symbol, enabled: signing.canSign) { [weak self] in
@@ -189,6 +175,7 @@ private extension PermissionSigningSheet {
         let category: UIContentSizeCategory
         let directory: AgentCreatureDirectory
         let names: ComputerDisplayNames
+        let unnamedComputer: String?
         private var inside: CGFloat { max(1, width - 2 * Self.padding) }
         private var words: ChoicePermissionLines {
             ChoicePermissionLines(traits: UITraitCollection(preferredContentSizeCategory: category), names: names, directory: directory)
@@ -219,14 +206,22 @@ private extension PermissionSigningSheet {
             }
         }
 
-        func computers(_ computers: [SignedCard.Computer]) -> [String] { words.computers(computers) }
+        func computers(_ computers: [SignedCard.Computer]) -> [String] {
+            let labels = words.computers(computers)
+            guard let unnamedComputer else { return labels }
+            return zip(computers, labels).map { computer, label in
+                guard computer.name == nil else { return label }
+                if case .paired = names.match(machineID: computer.machineID) { return label }
+                return "\(unnamedComputer) ‹\(computer.shortID)›"
+            }
+        }
 
-        /// One card for the sentences that have the same computers and the same end.
-        func cards(_ content: RecordSigning.Content, showsEnd: Bool) -> [MenuBox] {
+        /// One card for the sentences that have the same computers.
+        func cards(_ content: RecordSigning.Content) -> [MenuBox] {
             var groups: [(sentences: [RecordSigning.Content.Sentence], ends: [String])] = []
             for part in content.parts {
                 let ends = [part.computers.map { ChoicePermissionLines.on(computers($0)) } ?? String(localized: .Permissions.permOnAllComputers),
-                            showsEnd ? part.lasts.map(ChoicePermissionLines.lasts) : nil,
+                            // A permission for a plugin has no end, which the reader makes sure of, so there's nothing to say about it.
                             // A confirmation always takes the place of the one that it confirms.
                             part.replaces > 1 ? ChoicePermissionLines.replaces(part.replaces) : nil].compactMap(\.self)
                 if groups.last?.ends == ends { groups[groups.count - 1].sentences += part.sentences } else { groups.append((part.sentences, ends)) }

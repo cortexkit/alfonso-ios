@@ -22,7 +22,6 @@ package struct ManagementCallError: LocalizedError {
     package var code: String?
     /// Whether the evaluated session supports transcript claims and delta reads.
     package var routeHint: ManagementRouteHint? = nil
-    package var attachmentCounts: AttachmentCountRefusal? = nil
     package var detail: FedJSONValue? = nil
     package var moduleSource: ManagementModuleSource? = nil
     package var malformedReply = false
@@ -36,12 +35,11 @@ package struct ManagementCallError: LocalizedError {
         return try? JSONDecoder().decode(FedJSONValue.self, from: data)
     }
 
-    package init(message: String, isPermanent: Bool = false, code: String? = nil, routeHint: ManagementRouteHint? = nil, attachmentCounts: AttachmentCountRefusal? = nil, detail: FedJSONValue? = nil, moduleSource: ManagementModuleSource? = nil, malformedReply: Bool = false, computerIsComingBack: Bool = false) {
+    package init(message: String, isPermanent: Bool = false, code: String? = nil, routeHint: ManagementRouteHint? = nil, detail: FedJSONValue? = nil, moduleSource: ManagementModuleSource? = nil, malformedReply: Bool = false, computerIsComingBack: Bool = false) {
         self.message = message
         self.isPermanent = isPermanent
         self.code = code
         self.routeHint = routeHint
-        self.attachmentCounts = attachmentCounts
         self.detail = detail
         self.moduleSource = moduleSource
         self.malformedReply = malformedReply
@@ -137,18 +135,6 @@ extension Error {
         (self as? SourcedFedModuleError)?.failure ?? self as? FedFailure
     }
 
-    package var attachmentCountRefusal: AttachmentCountRefusal? {
-        guard managementCode == "too_many_files" else { return nil }
-        if let call = unwrappingUndispatched as? ManagementCallError { return call.attachmentCounts }
-        guard case let .object(detail)? = managementDetail,
-              case let .integer(images)? = detail["images"],
-              case let .integer(files)? = detail["files"],
-              case let .integer(maxImages)? = detail["maxImages"],
-              case let .integer(maxFiles)? = detail["maxFiles"] else { return nil }
-        return AttachmentCountRefusal(maxImages: Int(maxImages), maxFiles: Int(maxFiles),
-                                      images: Int(images), files: Int(files))
-    }
-
     package var managementRouteHint: ManagementRouteHint? {
         if let refused = unwrappingUndispatched as? any CodedRefusal { return refused.routeHint }
         if let call = unwrappingUndispatched as? ManagementCallError { return call.routeHint }
@@ -172,6 +158,12 @@ extension Error {
     package var managementDetail: FedJSONValue? {
         if let call = unwrappingUndispatched as? ManagementCallError { return call.detail }
         if case let .moduleError(_, _, _, detail) = unwrappingUndispatched.managementFedFailure { return detail }
+        return nil
+    }
+    /// What a service has written to its refusal, for rules that look for a name in it. Nobody reads it on a page.
+    package var managementMessage: String? {
+        if let call = unwrappingUndispatched as? ManagementCallError { return call.message }
+        if case let .moduleError(_, message, _, _)? = unwrappingUndispatched.managementFedFailure { return message }
         return nil
     }
     /// Whether the call provably never ran: it failed before it left the
@@ -273,9 +265,6 @@ extension ManagementCallError {
 /// Conformers: `FixtureManagementClient` (canned data for UI development) now;
 /// the LAN-direct fed client (SubcFed) replaces it without touching callers.
 package protocol ManagementClient: Sendable {
-    /// Upload calls do not add ambient caller fields; chunks carry a raw framed body.
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data
-    func uploadPayloadLimit() async throws -> Int
     /// Performs one management call. `params` carries only the operation's own
     /// fields: the identity every call needs (harness, session, caller
     /// directory) belongs to the implementation, so a caller cannot send a
@@ -473,17 +462,6 @@ package enum SettledMutation {
 }
 
 extension ManagementClient {
-    package func uploadCall(method: String, params: [String: any Sendable], payload: Data?) async throws -> Data {
-        try await uploadCall(method: method, params: params, payload: payload, dispatchAllowed: nil)
-    }
-
-    package func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
-        throw UndispatchedCallError(ManagementCallError(message: "Project uploads are unavailable."))
-    }
-
-    package func uploadPayloadLimit() async throws -> Int {
-        throw UndispatchedCallError(ManagementCallError(message: "Project uploads are unavailable."))
-    }
     /// The transport's recorded outcome of a mutation sent with `callTracked`
     /// whose reply was lost, sorted (`SettledMutation`). Sends nothing.
     package func settledMutation(

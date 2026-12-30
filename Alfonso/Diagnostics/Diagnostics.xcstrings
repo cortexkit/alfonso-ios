@@ -2365,24 +2365,6 @@
         }
       }
     },
-    "send_history_size": {
-      "comment": "Label beside a size, such as 14 KB: how much this phone keeps about sent messages.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Send history size"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gönderim geçmişinin boyutu"
-          }
-        }
-      }
-    },
     "set_diagnostics": {
       "comment": "Title of the page with technical facts about the app and its connections.",
       "extractionState": "manual",

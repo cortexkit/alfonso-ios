@@ -295,12 +295,10 @@ struct LongTranscriptUpdateTests {
         let computer = ChatListComputer([
             .person("A photo", message: 1, id: "photo"), .person("A recording", message: 2, id: "voice"), .chat(isWorking: false),
         ])
-        let screen = try Support.makeScreen(client: computer)
-        defer { close(screen) }
-        let chat = screen.controller
-        try #require(await Support.eventually { chat.drawnRows.contains { $0.id == "s:voice" } })
-        await chat.sentReadTask?.value
-        let before = try #require(chat.collectionController.drawnHeightsForTesting.first ?? nil)
+        let beforeScreen = try Support.makeScreen(client: computer)
+        defer { close(beforeScreen) }
+        try #require(await Support.eventually { beforeScreen.controller.drawnRows.contains { $0.id == "s:voice" } })
+        let before = try #require(beforeScreen.controller.collectionController.drawnHeightsForTesting.first ?? nil)
         let picture = UIGraphicsImageRenderer(size: CGSize(width: 40, height: 30)).image { _ in
             UIColor.blue.setFill()
             UIRectFill(CGRect(x: 0, y: 0, width: 40, height: 30))
@@ -310,8 +308,14 @@ struct LongTranscriptUpdateTests {
         photo.attachments = [.init(filename: "photo.png", mime: "image/png", encodedByteCount: png.count, thumbnail: png)]
         var voice = SentMessage(id: "voice", text: "A recording")
         voice.fromRecording = true
-        chat.adoptStoredSent([photo, voice])
-        chat.refreshScreen()
+        let store = SentMessageStore.scratch()
+        let session = UUID().uuidString
+        await store.keep(photo, forSession: session)
+        await store.keep(voice, forSession: session)
+        let screen = try Support.makeScreen(client: computer, session: session, store: store)
+        defer { close(screen) }
+        let chat = screen.controller
+        await chat.own.reading?.value
         try #require(await Support.eventually {
             chat.collectionController.drawnEntriesForTesting.first?.replyTurn?.localPreviews == [png]
         })
@@ -508,9 +512,9 @@ struct LongTranscriptUpdateTests {
         let copies = ChatListCopies(directory: scratch.appendingPathComponent("chats"))
         func makeChat(_ computer: ChatListComputer, _ session: String) -> AlfonChatViewController {
             AlfonChatViewController(agentLabel: "Harbour", session: session,
-                sender: LiveAlfonChatSender(client: computer, session: session), client: computer,
+                client: computer,
                 harness: ConversationHarness.chat, levelWiring: wiring,
-                store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), copies: copies,
+                store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(), copies: copies,
                 isForeground: { true }, readOnly: true, pacesWords: false)
         }
         let trial = ChatLevelTrialFixture()

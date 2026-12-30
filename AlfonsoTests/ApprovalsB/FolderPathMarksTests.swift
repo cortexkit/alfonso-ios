@@ -1,8 +1,6 @@
 import Foundation
 import Testing
-import UIKit
 @testable import Alfonso
-@testable import AlfonsoTestSupport
 
 /// A space at the start or end of a folder name is easy to miss, so every
 /// shown copy of a folder path marks each such space with ␠ and VoiceOver
@@ -70,108 +68,4 @@ struct FolderPathMarksTests {
         #expect(VisibleCodes.spokenFolderPath(Self.edge) == Self.spoken)
     }
 
-    // MARK: Folder approval rows
-
-    private func texts(_ box: MenuBox) -> [String] {
-        UIKitComparison.visibleTexts(in: box.make())
-    }
-
-    private func controls(_ view: UIView) -> [UIControl] {
-        ((view as? UIControl).map { [$0] } ?? []) + view.subviews.flatMap(controls)
-    }
-
-    @Test func listRowsShowMarksInTheTitleAndPathAndSpeakTheWordSpace() {
-        let layout = FolderApprovalLayout(width: 390, category: .large)
-        let unnamed = FolderApprovalRow(kind: .project, displayName: nil, displayPath: Self.edge, target: nil, status: .unverified)
-        let named = FolderApprovalRow(kind: .workspace, displayName: "Notes", displayPath: Self.edge, target: nil, status: .unverified)
-        let cases: [(FolderApprovalRow, FolderApprovalLayout.Placement, String)] = [
-            (unnamed, .trailing, "Project folder, Studio, \(Self.spoken)"),
-            (named, .trailing, "Workspace folder, Studio, Notes, \(Self.spoken)"),
-            (named, .belowPath, "Workspace folder, Studio, \(Self.spoken)"),
-        ]
-        for (row, placement, label) in cases {
-            let entry = FolderApprovalLayout.Entry(row: row, action: .blocked, approve: nil)
-            let words = texts(layout.group([entry], computer: "Studio", placement: placement))
-            #expect(words.contains(Self.shown))
-            #expect(words.contains(label))
-            #expect(!words.contains { $0.contains(Self.edge) })
-        }
-    }
-
-    @Test func theApproveButtonSpeaksTheMarkedPath() throws {
-        let layout = FolderApprovalLayout(width: 390, category: .large)
-        let target = FolderApprovalTarget.workspace(workspaceID: "wk-one", fileID: "unix:1:1", root: Self.edge)
-        let row = FolderApprovalRow(kind: .workspace, displayName: "Notes", displayPath: Self.edge, target: target, status: .unapproved)
-        let entry = FolderApprovalLayout.Entry(row: row, action: .approve(target), approve: {})
-        let view = layout.group([entry], computer: "Studio").make()
-        let approve = try #require(controls(view).first { $0.accessibilityLabel == FolderApprovalLayout.approveLabel })
-        #expect(approve.accessibilityValue == "Workspace folder, Studio, Notes, \(Self.spoken)")
-    }
-
-    @Test func statusRowsAndKeptResultsShowMarks() throws {
-        let phases: [FolderApprovalCoordinator.Phase] = [
-            .unresolved, .waiting, .settled(.approved), .settled(.notSent), .settled(.refused("No.")),
-        ]
-        for phase in phases { try showsMarks(phase) }
-    }
-
-    private func showsMarks(_ phase: FolderApprovalCoordinator.Phase) throws {
-        let layout = FolderApprovalLayout(width: 390, category: .large)
-        let path = try #require(FolderApprovalPath(Self.edge))
-        let target = FolderApprovalTarget.workspace(workspaceID: "wk-one", fileID: "unix:1:1", root: Self.edge)
-        let status = FolderApprovalCoordinator.Status(id: UUID(), path: path, target: target, phase: phase)
-        let view = layout.statuses([status], computer: "Studio") { _ in }.make()
-        let words = UIKitComparison.visibleTexts(in: view)
-        let label = "Workspace folder, Studio, \(Self.spoken)"
-        #expect(words.contains(Self.shown))
-        #expect(words.contains(label))
-        #expect(!words.contains { $0.contains(Self.edge) })
-        if phase == .unresolved {
-            let check = try #require(controls(view).first { $0.accessibilityLabel == FolderApprovalLayout.checkStatus })
-            #expect(check.accessibilityValue == label)
-        }
-        #expect(status.path.value == Self.edge)
-    }
-
-    @Test func rowDisplayCopiesMarkThePathButKeepItsValue() {
-        let row = FolderApprovalRow(kind: .project, displayName: nil, displayPath: Self.edge, target: nil, status: .unverified)
-        #expect(row.displayTitle == Self.shown)
-        #expect(row.accessibilityDescription == "Project folder, \(Self.spoken), \(FolderApprovalRow.unverifiedMessage)")
-        #expect(row.displayPath == Self.edge)
-    }
-
-    // MARK: Project page
-
-    @Test func theProjectPageFolderRowsShowMarks() throws {
-        let visit = try ProjectFolderVisit()
-        let page = visit.projectPage(roots: [Self.edge])
-        defer { page.stop() }
-        page.loadViewIfNeeded()
-        let words = page.render(width: 350, category: .large).flatMap { UIKitComparison.visibleTexts(in: $0.make()) }
-        #expect(words.contains(Self.shown))
-        #expect(words.contains { $0.hasPrefix("Project folder, Studio, \(Self.spoken)") })
-        #expect(!words.contains { $0.contains(Self.edge) })
-    }
-
-    // MARK: Request bytes
-
-    @Test func approvingAnEdgeSpaceFolderSendsItsExactBytes() async throws {
-        typealias S = FolderApprovalScenario
-        let fixture = try S(S.project(root: Self.edge))
-        let page = try fixture.visit()
-        await page.refresh()
-        let row = try #require(page.rows.first)
-        #expect(row.displayPath == Self.edge)
-
-        let layout = FolderApprovalLayout(width: 390, category: .large)
-        let presentation = FolderApprovalLayout.Presentation(model: page, rows: page.rows)
-        let words = texts(layout.group(presentation.entries(page.rows), computer: "Studio"))
-        #expect(words.contains(Self.shown))
-
-        let choice = try S.pick(page)
-        await page.approve(choice)
-        let frames = await fixture.client.frames
-        #expect(frames.map(\.method) == ["approve_root_confirmed"])
-        #expect(frames.map { $0.params["root"] } == [Data(Self.edge.utf8)])
-    }
 }

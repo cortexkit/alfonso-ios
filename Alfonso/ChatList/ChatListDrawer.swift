@@ -59,6 +59,7 @@ actor ChatListDrawer {
         var notices: [String: [SessionNotice]] = [:]
         /// Rises when one of the calls in `entries` came, changed or went.
         var calls = 0
+        var end: ChatListFollower.End?
         var trouble: ChatListFollower.Trouble?
         var refused: ChatListFollower.Trouble?
         /// How often the computer has said how the chat stands (`ChatListFeed`).
@@ -139,6 +140,7 @@ actor ChatListDrawer {
         last.state = list.state
         last.missesAbove = stretch.missesAbove
         last.missesBelow = stretch.missesBelow
+        last.end = list.end
         last.trouble = list.trouble
         last.refused = list.refused
         last.openings = list.openings

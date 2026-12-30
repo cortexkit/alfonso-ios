@@ -1,5 +1,6 @@
 import CryptoKit
 import Foundation
+import SignedKit
 import SubcFed
 import Testing
 import UIKit
@@ -22,16 +23,6 @@ struct CatalogWithdrawnSampleTests {
         SHA256.hash(data: try data(name)).map { String(format: "%02x", $0) }.joined()
     }
 
-    private static func refusal(_ name: String) throws -> FedFailure {
-        struct Refusal: Decodable {
-            let code: String
-            let message: String
-            let detail: FedJSONValue?
-        }
-        let refusal = try JSONDecoder().decode(Refusal.self, from: data("\(name).json"))
-        return .moduleError(code: refusal.code, message: refusal.message, detail: refusal.detail)
-    }
-
     /// What the computer said of the chat.
     private static func page(_ name: String) throws -> [String: Any] {
         let body = try FedManagementClient.decodeReply(body: data("\(name).json"),
@@ -51,87 +42,68 @@ struct CatalogWithdrawnSampleTests {
         }
     }
 
-    @Test(arguments: ["01-send-refused-withdrawn", "02-send-refused-unreadable", "03-send-refused-refresh-failed"])
-    func aRefusedMessageStaysOnThePhoneAndIsSentAgain(_ name: String) throws {
-        let refusal = try Self.refusal(name)
-        #expect(refusal.transientRunnerRefusal(on: .occipital)?.retryDelay == .seconds(30))
-        #expect(SendProblem.forError(refusal, phoneIsOnline: true, at: Date(), route: .occipital).kind == .waiting)
-    }
-
     @Test(arguments: [("01-send-refused-withdrawn", true), ("02-send-refused-unreadable", false), ("03-send-refused-refresh-failed", false)])
-    func aRefusedMessageSaysWhatIsWrongWithTheModelList(_ name: String, withdrawn: Bool) throws {
-        let now = try #require(Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: Date()))
-        let format = DateFormatter()
-        format.timeStyle = .short
-        let until = format.string(from: now.addingTimeInterval(600))
-        let error = try Self.refusal(name)
-        let refusal = try #require(error.transientRunnerRefusal(on: .occipital))
-        let wait = RunnerRefusalWait(refusal, at: now)
-        for (computer, shown) in [("Studio", "Studio"), (nil, "The computer")] as [(String?, String)] {
-            let waiting = SendProblem.forError(error, phoneIsOnline: true, at: now, computerName: computer, triesEnd: wait.end)
-            #expect(waiting.kind == .waiting)
-            #expect(waiting.title == "Waiting for the AI model list")
-            #expect(waiting.explanation == (withdrawn ? "CortexKit no longer trusts its list of AI models."
-                : "\(shown) can't check the list of AI models right now.")
-                + " The app keeps trying to send this message until \(until).")
-            #expect(waiting.waitsForNamedTime != true)
+    @MainActor func aRefusedMessageSaysWhatIsWrongWithTheModelList(_ name: String, withdrawn: Bool) async throws {
+        let rig = SendingRig()
+        rig.driver.hands.around = { _ in .init(languages: ["en"], computers: ["studio": "Studio"]) }
+        rig.studio.answers("session.enqueue_user_message", try RecordedSendAnswer.decode(Self.data("\(name).json")))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Summarize the report.")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try await rig.showsWaits(after: "session.enqueue_user_message")
+        try #require(await rig.eventually {
+            if case .waiting(what: .refusal, _, _)? = rig.driver.message(letter.id)?.state { true } else { false }
+        })
+        let waiting = try #require(rig.driver.message(letter.id)?.trouble())
+        #expect(waiting.line.lowercased().contains("model list") || waiting.line.lowercased().contains("list of ai models"))
+        #expect(waiting.text.lowercased().contains("trust") == withdrawn)
+        if !withdrawn { #expect(waiting.text.contains("Studio")) }
 
-            let ended = SendProblem.triesEnded(wait, since: now, computerName: computer).namingAgent("Cedar")
-            #expect(ended.title == "Didn't reach Cedar")
-            #expect(ended.explanation == (withdrawn ? "CortexKit no longer trusts its list of AI models."
-                : "\(shown) couldn't check the list of AI models."))
-        }
+        rig.clock.turn(by: 600_001)
+        rig.driver.tell(.tick)
+        try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+        let stopped = try #require(rig.driver.message(letter.id)?.trouble())
+        #expect(stopped.text.lowercased().contains("trust") == withdrawn)
+        if !withdrawn { #expect(stopped.text.contains("Studio")) }
     }
 
     /// Only a missing cause means that the list was withdrawn. A cause this
     /// phone doesn't know, or the one of a list that has only changed, says
     /// nothing about trust.
-    @Test(arguments: [FedJSONValue.string("a_future_cause"), .string("model_list_replaced"), .integer(7)])
-    func anUnknownCauseNeverSaysTheListIsNoLongerTrusted(_ cause: FedJSONValue) throws {
-        let error = FedFailure.moduleError(code: "runner_refused", message: "The model list was withdrawn.", detail: .object([
-            "class": .string("transient"), "runnerCode": .string("catalog_withdrawn"), "cause": cause,
-        ]))
-        let now = Date()
-        let refusal = try #require(error.transientRunnerRefusal(on: .occipital))
-        let wait = RunnerRefusalWait(refusal, at: now)
-        let waiting = SendProblem.forError(error, phoneIsOnline: true, at: now, computerName: "Studio", triesEnd: wait.end)
-        #expect(waiting.title == "Studio isn't ready")
-        #expect(waiting.explanation.hasPrefix("A service on Studio is starting or busy. The app keeps trying to send this message until "))
-        #expect(SendProblem.triesEnded(wait, since: now, computerName: "Studio").explanation
-                == (cause == .string("model_list_replaced") ? "The list of AI models changed before this message was sent."
-                    : "A service on Studio was starting or busy."))
+    @Test(arguments: [#""a_future_cause""#, #""model_list_replaced""#, "7"])
+    @MainActor func anUnknownCauseNeverSaysTheListIsNoLongerTrusted(_ cause: String) async throws {
+        let rig = SendingRig()
+        rig.driver.hands.around = { _ in .init(languages: ["en"]) }
+        let detail = #"{"class":"transient","runnerCode":"catalog_withdrawn","cause":\#(cause)}"#
+        rig.studio.answers("session.enqueue_user_message", .refused("runner_refused", detail: detail))
+        rig.studio.comes()
+        let letter = SendingRig.letter("Summarize the report.")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try await rig.showsWaits(after: "session.enqueue_user_message")
+        try #require(await rig.eventually {
+            if case .waiting(what: .refusal, _, _)? = rig.driver.message(letter.id)?.state { true } else { false }
+        })
+        let waiting = try #require(rig.driver.message(letter.id)?.trouble())
+        #expect(!waiting.line.lowercased().contains("trust"))
+        rig.clock.turn(by: 600_001)
+        rig.driver.tell(.tick)
+        try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+        let stopped = try #require(rig.driver.message(letter.id)?.trouble())
+        #expect(!stopped.line.lowercased().contains("trust"))
     }
 
-    @Test(arguments: [("04-page-unsent-withdrawn", nil, "CortexKit no longer trusts its list of AI models."),
-                      ("05-page-unsent-refresh-failed", "model_list_refresh_failed",
-                       "Studio couldn't check the list of AI models.")] as [(String, String?, String)])
-    func aWaitingMessageThatNeverRanCanBeSentAgain(_ name: String, _ cause: String?, _ reason: String) throws {
-        let raw = try #require(Self.page(name)["queuedSends"] as? [[String: Any]])
-        try #require(raw.count == 1)
-        // The chat list says of the message what the page said.
-        let listed = ChatListSample.waiting("Summarize the report.", id: name, state: "refused", raw[0])
-        let entry = try #require(ChatListSample.read([listed]).first?.queued)
-        #expect([entry] == TranscriptQueuedSends.decode(["queuedSends": raw]).entries)
-        let sends = TranscriptQueuedSends(entries: [entry])
-        #expect(entry.clientMessageId == name)
-        #expect(entry.cause == cause)
-        let shown = try #require(sends.presentation(for: name, agentName: "Cedar", computerName: "Studio",
-                                                                 storedIDs: [], retried: []))
-        #expect(shown.isUnsent && shown.canSendAgain && !shown.stillGoes)
-        #expect(shown.text == "Didn't reach Cedar\n" + reason)
-
-        var unknown = entry
-        unknown.cause = "a_future_cause"
-        #expect(TranscriptQueuedSends(entries: [unknown])
-            .presentation(for: name, agentName: "Cedar", storedIDs: [], retried: [])?.text == "Didn't reach Cedar")
-        unknown.cause = "model_list_replaced"
-        #expect(TranscriptQueuedSends(entries: [unknown])
-            .presentation(for: name, agentName: "Cedar", storedIDs: [], retried: [])?.text
-            == "Didn't reach Cedar\nThe list of AI models changed before this message was sent.")
-        if cause != nil {
-            #expect(sends.presentation(for: name, agentName: "Cedar", storedIDs: [], retried: [])?.text
-                    == "Didn't reach Cedar\nThe computer couldn't check the list of AI models.")
-        }
+    @Test(arguments: ["04-page-unsent-withdrawn", "05-page-unsent-refresh-failed"])
+    @MainActor func aListedCatalogRefusalSaysWhy(_ name: String) async throws {
+        let entries = try ChatTranscriptFixture.waitingSamples(from: Self.page(name), text: "Summarize the report.")
+        let rows = try await ChatScreenSupport.drawnRows(entries, sent: [], outbox: .scratch(), until: { chat in
+            chat.drawnRows.contains { if case .heldSend = $0 { true } else { false } }
+        })
+        let shown = try #require(rows.compactMap { row -> HeldSendPresentation? in
+            guard case .heldSend(let message, let presentation) = row, message.id == name else { return nil }
+            return presentation
+        }.first)
+        #expect(shown.isStopped)
+        #expect(shown.text.lowercased().contains("trust") == (name == "04-page-unsent-withdrawn"))
     }
 
     @Test(arguments: [
@@ -141,7 +113,7 @@ struct CatalogWithdrawnSampleTests {
     ])
     @MainActor func aStoppedReplyNeverOffersItsMessageAgain(_ name: String, _ sentence: String) throws {
         let page = try Self.page(name)
-        #expect(TranscriptQueuedSends.decode(page).entries.isEmpty)
+        #expect(page["queuedSends"] == nil || (page["queuedSends"] as? [[String: Any]])?.isEmpty == true)
         let run = try #require(AgentTranscriptDecoder.lastRun(from: page["lastRun"]))
         #expect(run.state == "error")
         #expect(run.error?.providerCode == "catalog_withdrawn")

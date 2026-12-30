@@ -95,7 +95,7 @@ final class HomeFixturePages: HomePageProviding {
         let session = heldChatRead ? "shell-reference-\(UUID())" : "pad-fixture-\(agentID)"
         let chat = AlfonChatViewController(
             agentLabel: rows[agentID]?.displayName ?? "Fonso", session: session,
-            sender: Sender(), client: client, harness: ConversationHarness.chat, levelWiring: .fixture(level: nil), isForeground: { true })
+            client: client, harness: ConversationHarness.chat, levelWiring: .fixture(level: nil), isForeground: { true })
         chat.composerIdentityAvatar = appearances[agentID]
         chats[agentID] = chat
         return chat
@@ -106,13 +106,6 @@ final class HomeFixturePages: HomePageProviding {
         let source = AgentPageSource(row: row, client: client)
         source.update(row: row, needsYou: nil, creature: appearances[agentID])
         return AgentDetailsPageController(source: source)
-    }
-
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
     }
 
     private actor Client: ManagementClient {

@@ -1,6 +1,51 @@
 {
   "kept": [
     {
+      "file": "Alfonso/Computers/ComputerReturnVisit.swift",
+      "literal": "\"the rules for a computer's return couldn't begin\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Computers/ComputerReturnVisit.swift",
+      "literal": "\"the rules for a computer's return refused an event\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Computers/ComputerReturnVisit.swift",
+      "literal": "\"the rules for a computer's return have failed\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Flows/AutomationReviews.swift",
+      "literal": "\"the rules for a review of automations couldn't begin\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Flows/AutomationReviews.swift",
+      "literal": "\"the rules for a review of automations refused an event\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Flows/AutomationReviews.swift",
+      "literal": "\"the rules for a review of automations have failed\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/FolderApprovals/FolderDriver.swift",
+      "literal": "\"the rules for folders couldn't begin\"",
+      "reason": "A diagnostic log, never part of a page."
+    },
+    {
+      "file": "Alfonso/FolderApprovals/FolderDriver.swift",
+      "literal": "\"the rules for folders refused an event\"",
+      "reason": "A diagnostic log, never part of a page."
+    },
+    {
+      "file": "Alfonso/FolderApprovals/FolderDriver.swift",
+      "literal": "\"the rules for folders have failed\"",
+      "reason": "A diagnostic log, never part of a page."
+    },
+    {
       "file": "Alfonso/Asks/AskAttachedPhotoStrip.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
@@ -807,6 +852,46 @@
       "reason": "Fixed sample content or diagnostics of a client that stands in for a computer."
     },
     {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"Couldn't save stored writing: \\(Self.reason(error), privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"Couldn't finish cleaning up stored writing: \\(Self.reason(error), privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"Couldn't access stored writing: \\(Self.reason(error), privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"SQLite \\(failure.code)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Fleet/JoinedLists.swift",
+      "literal": "\"JoinedLists\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Fleet/JoinedLists.swift",
+      "literal": "\"computer \\(index)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Fleet/JoinedLists.swift",
+      "literal": "\"The rules for one list refused what a computer had said\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Fleet/JoinedLists.swift",
+      "literal": "\"The rules for one list have failed\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
       "file": "Alfonso/Notices/NoticeMuteSheet.swift",
       "literal": "\"Constructed with a notice\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
@@ -1338,7 +1423,8 @@
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
       "literal": "\"Fixture offline\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
+      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
+      "count": 2
     },
     {
       "file": "Alfonso/Flows/FlowBrowserFixture.swift",
@@ -2157,7 +2243,7 @@
       "file": "Alfonso/Enrollment/AccountClient.swift",
       "literal": "\"GET\"",
       "reason": "A request’s own words, or a technical message for the log; the pages show a sentence of their own instead.",
-      "count": 2
+      "count": 6
     },
     {
       "file": "Alfonso/Enrollment/AccountClient.swift",
@@ -2167,7 +2253,13 @@
     {
       "file": "Alfonso/Enrollment/AccountClient.swift",
       "literal": "\"POST\"",
-      "reason": "A request’s own words, or a technical message for the log; the pages show a sentence of their own instead."
+      "reason": "A request’s own words, or a technical message for the log; the pages show a sentence of their own instead.",
+      "count": 3
+    },
+    {
+      "file": "Alfonso/Enrollment/AccountClient.swift",
+      "literal": "\"PUT\"",
+      "reason": "HTTP method used to identify a capabilities response."
     },
     {
       "file": "Alfonso/Enrollment/AccountClient.swift",
@@ -2678,11 +2770,6 @@
     },
     {
       "file": "Alfonso/Fleet/AgentFleetStore.swift",
-      "literal": "\"fleet has no full payload\"",
-      "reason": "Written to the log or part of an error that only the log shows."
-    },
-    {
-      "file": "Alfonso/Fleet/AgentFleetStore.swift",
       "literal": "\"full fleet without agents\"",
       "reason": "Written to the log or part of an error that only the log shows."
     },
@@ -2805,16 +2892,6 @@
       "file": "Alfonso/Projects/AlfonChatView+Screen.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer."
-    },
-    {
-      "file": "Alfonso/Projects/AlfonChatView+Sender.swift",
-      "literal": "\"a message is already being sent\"",
-      "reason": "Refuses a message that the screen doesn't let anybody send; only the log shows it."
-    },
-    {
-      "file": "Alfonso/Projects/AlfonChatView+Sender.swift",
-      "literal": "\"an empty message is not sendable\"",
-      "reason": "Refuses a message that the screen doesn't let anybody send; only the log shows it."
     },
     {
       "file": "Alfonso/Projects/AlfonChatView+Sending.swift",
@@ -3680,11 +3757,6 @@
       "reason": "An error that only the log shows."
     },
     {
-      "file": "Alfonso/Home/WorkTranscriptViewController.swift",
-      "literal": "\"this transcript only reads\"",
-      "reason": "Refuses a message that the screen doesn't let anybody send; only the log shows it."
-    },
-    {
       "file": "Alfonso/SignIns/PlanPrices.swift",
       "literal": "\"Model Catalog's list was withdrawn.\"",
       "reason": "Programmer diagnostic of a reply that couldn’t be read; the pages show their own sentence for the code."
@@ -4439,26 +4511,6 @@
     },
     {
       "file": "Alfonso/Navigation/ChatLaunchFixtures.swift",
-      "literal": "\"no dialable candidates (relay: rendezvous connect failed: \"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Navigation/ChatLaunchFixtures.swift",
-      "literal": "\"upgradeFailed(urlErrorCode: Optional(-1009)) in phase connecting)\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Navigation/ChatLaunchFixtures.swift",
-      "literal": "\"the session closed before the reply arrived\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Navigation/ChatLaunchFixtures.swift",
-      "literal": "\"session.enqueue_user_message: invalid_request: the message text or attached file was refused by the host\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Navigation/ChatLaunchFixtures.swift",
       "literal": "\"Fixture transcript row \\(ordinal): readable content stays above the send error.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
@@ -4807,11 +4859,6 @@
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"Agent \\(id.suffix(2))\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
       "literal": "\"A longer computer name for the shared project workspace\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
@@ -4969,7 +5016,7 @@
     },
     {
       "file": "Alfonso/Navigation/RouteWalkLaunchFixture.swift",
-      "literal": "\"PINE ‹agt_pine› asks, Copy a login\"",
+      "literal": "\"PINE asks, PINE wants to copy your github.com login\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -6965,11 +7012,6 @@
       "reason": "Code of an error from a computer; compared, not shown."
     },
     {
-      "file": "Alfonso/Chat/MessageOutbox.swift",
-      "literal": "\"Send a message\"",
-      "reason": "Name of the background task, for the system’s logs."
-    },
-    {
       "file": "Alfonso/Chat/AgentTranscriptClient.swift",
       "literal": "\"Unreadable transcript reply\"",
       "reason": "A technical message for the log; the pages show a sentence of their own instead."
@@ -7066,11 +7108,6 @@
       "count": 3
     },
     {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"The computer returned an unreadable upload reply.\"",
-      "reason": "%BD"
-    },
-    {
       "file": "Alfonso/Chat/ComposerPhotoPreview.swift",
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
@@ -7095,48 +7132,8 @@
     },
     {
       "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"A photo or file of an unsent draft is gone\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"An unsent draft couldn't be read\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"Couldn't delete a removed draft's files\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"Couldn't delete an unsent draft\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"Couldn't delete an unsent draft's old files\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"Couldn't save a photo or file of an unsent draft (\\(failure.domain, privacy: .public) \\(failure.code))\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"Couldn't save an unsent draft\"",
-      "reason": "Written to the log."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
       "literal": "\"Save drafts\"",
       "reason": "Name of the background task, for the system’s logs."
-    },
-    {
-      "file": "Alfonso/Chat/UnsentDraftStore.swift",
-      "literal": "\"UnsentDraftStore\"",
-      "reason": "A category of the log."
     },
     {
       "file": "Alfonso/Chat/TranscriptImageViewer.swift",
@@ -7324,6 +7321,278 @@
       "literal": "\"not from a nib\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
       "count": 3
+    },
+    {
+      "file": "Alfonso/Chat/Writing/SQLiteFile.swift",
+      "literal": "\"BEGIN IMMEDIATE\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/SQLiteFile.swift",
+      "literal": "\"BEGIN\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/SQLiteFile.swift",
+      "literal": "\"COMMIT\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/SQLiteFile.swift",
+      "literal": "\"ROLLBACK\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/SQLiteFile.swift",
+      "literal": "\"SQLite error\"",
+      "reason": "Fallback database diagnostic used by the storage layer."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenFromBefore.swift",
+      "literal": "\"INSERT INTO migration (name, cleanup) VALUES (?, ?)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenFromBefore.swift",
+      "literal": "\"SELECT cleanup FROM migration WHERE name = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"\"\"\n                    SELECT place, words, about, (SELECT count(*) FROM file WHERE draft = place) FROM draft\n                    \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"\"\"\n            INSERT INTO draft(place, words, about, changed) VALUES (?, ?, ?, ?)\n                ON CONFLICT(place) DO UPDATE SET words = excluded.words, about = excluded.about, changed = excluded.changed\n            \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"\"\"\n            INSERT INTO last_chat(computer, agent, chat) VALUES (?, ?, ?)\n                ON CONFLICT(computer, agent) DO UPDATE SET chat = excluded.chat\n            \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"DELETE FROM draft WHERE place = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"DELETE FROM last_chat WHERE computer = ? AND chat = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"DELETE FROM last_chat WHERE computer = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"SELECT DISTINCT computer FROM last_chat\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"SELECT chat FROM last_chat WHERE computer = ? AND agent = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"SELECT place FROM draft\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"SELECT words FROM draft WHERE place = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Drafts.swift",
+      "literal": "\"SELECT words, about FROM draft WHERE place = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"\"\"\n                            UPDATE file SET stored_as = ?, name = ?, mime = ?, size = ?, sha256 = ?, long_side = ?,\n                                about = ?, upload = ? WHERE id = ?\n                            \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"\"\"\n            INSERT INTO file (id, draft, message, position, stored_as, name, mime, size, sha256, long_side, about)\n                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)\n            \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"SELECT 1 FROM file WHERE stored_as = ? LIMIT 1\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"SELECT DISTINCT stored_as FROM file\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"SELECT \\(Self.fileColumns) FROM file WHERE \\(owner.clause) ORDER BY position, id\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"SELECT \\(Self.fileColumns) FROM file WHERE id = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"UPDATE file SET upload = ? WHERE id = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"draft = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"id, stored_as, name, mime, size, sha256, long_side, about, upload\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Files.swift",
+      "literal": "\"message = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"Begin written message\"",
+      "reason": "System signpost name for the durable message write.",
+      "count": 2
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"DELETE FROM file WHERE \\(owner.clause)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"DELETE FROM message WHERE id = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"INSERT INTO message (id, record, about) VALUES (?, ?, ?)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"SELECT id, record, about FROM message ORDER BY rowid\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"UPDATE file SET draft = ?, message = ?, position = ? WHERE id = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"UPDATE message SET about = NULL WHERE id = ?\"",
+      "reason": "SQLite statement that clears stored message metadata."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"UPDATE message SET record = ? WHERE id = ?\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"WrittenStore\"",
+      "reason": "Category of the storage diagnostic log or signpost."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"\"\"\n                    CREATE TABLE file (id TEXT PRIMARY KEY, draft TEXT REFERENCES draft ON DELETE CASCADE,\n                        message TEXT REFERENCES message ON DELETE CASCADE, position INTEGER NOT NULL, stored_as TEXT NOT NULL,\n                        name TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL,\n                        long_side INTEGER, about TEXT, upload BLOB, CHECK ((draft IS NULL) != (message IS NULL)))\n                    \"\"\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE INDEX file_bytes ON file(stored_as)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE INDEX file_draft ON file(draft, position)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE INDEX file_message ON file(message, position)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE TABLE draft (place TEXT PRIMARY KEY, words TEXT NOT NULL, about TEXT, changed INTEGER NOT NULL)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE TABLE last_chat (computer TEXT, agent TEXT, chat TEXT NOT NULL, PRIMARY KEY (computer, agent))\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE TABLE message (id TEXT PRIMARY KEY, record BLOB NOT NULL, about TEXT)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"CREATE TABLE migration (name TEXT PRIMARY KEY, cleanup BLOB NOT NULL)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA foreign_keys=ON\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA journal_mode=WAL\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA page_size\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA quick_check(1)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA synchronous=FULL\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA user_version\"",
+      "reason": "SQLite statement or expression, never displayed.",
+      "count": 2
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA user_version=\\(Self.version)\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"PRAGMA wal_autocheckpoint=0\"",
+      "reason": "SQLite statement or expression, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"WrittenStore\"",
+      "reason": "Category of the storage diagnostic log or signpost."
     },
     {
       "file": "Alfonso/Chat/PeerThreadPage.swift",
@@ -8803,12 +9072,6 @@
     },
     {
       "file": "Alfonso/Base/Wire/ManagementClient.swift",
-      "literal": "\"Project uploads are unavailable.\"",
-      "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own.",
-      "count": 2
-    },
-    {
-      "file": "Alfonso/Base/Wire/ManagementClient.swift",
       "literal": "\"\\(method): raw bytes are unavailable.\"",
       "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
@@ -8845,8 +9108,7 @@
     {
       "file": "Alfonso/Wire/ModuleRoutedClient.swift",
       "literal": "\"Project uploads are unavailable.\"",
-      "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own.",
-      "count": 2
+      "reason": "A technical message for the log about a request or a broken reply. A page that shows it calls it a detail, below a sentence of its own."
     },
     {
       "file": "Alfonso/Resources/ProviderNames.generated.swift",
@@ -9155,11 +9417,6 @@
       "file": "Alfonso/Elicitations/CingulateClient.swift",
       "literal": "\"consent continuation contained a non-JSON value\"",
       "reason": "Describes a broken reply or call for the log; no page shows it."
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigConsentKey.swift",
-      "literal": "\"members \"",
-      "reason": "Written to the log."
     },
     {
       "file": "Alfonso/Elicitations/ConfigConsentKey.swift",
@@ -9760,6 +10017,166 @@
       "reason": "Written to the log."
     },
     {
+      "file": "Alfonso/Chat/SentUploadEcho.swift",
+      "literal": "\"Uploaded file: \"",
+      "reason": "The line that the computer and the Fonso read."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/BackgroundWork.swift",
+      "literal": "\"Send a message\"",
+      "reason": "Name of background work, which only iOS sees."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"OutboxDriver\"",
+      "reason": "Name of a log category."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"The rules for sending can't take what is stored\"",
+      "reason": "Programmer diagnostic in the log."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"The rules for sending have ended\"",
+      "reason": "Programmer diagnostic in the log."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"Send what waits\"",
+      "reason": "Name of background work, which only iOS sees."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"The rules for sending want something unknown: \\(word, privacy: .public)\"",
+      "reason": "Programmer diagnostic in the log."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/OutboxDriver.swift",
+      "literal": "\"The rules for sending want something unknown kept: \\(word, privacy: .public)\"",
+      "reason": "Programmer diagnostic in the log."
+    },
+    {
+      "file": "Alfonso/Permissions/History/HistoryDriver.swift",
+      "literal": "\"the rules for history couldn't begin\"",
+      "reason": "Diagnostic log; not shown on a page."
+    },
+    {
+      "file": "Alfonso/Permissions/History/HistoryDriver.swift",
+      "literal": "\"the rules for history refused a \\(part, privacy: .public)\"",
+      "reason": "Diagnostic log; not shown on a page."
+    },
+    {
+      "file": "Alfonso/Permissions/History/HistoryDriver.swift",
+      "literal": "\"the rules for history have failed\"",
+      "reason": "Diagnostic log; not shown on a page."
+    },
+    {
+      "file": "Alfonso/Permissions/History/HistoryDriver.swift",
+      "literal": "\"a computer's answer about history couldn't be read: \\(note.reason, privacy: .public)\"",
+      "reason": "Diagnostic log; not shown on a page."
+    },
+    {
+      "file": "Alfonso/Configuration/PluginPermission.swift",
+      "literal": "\"permissions list reply had no modules\"",
+      "reason": "Internal parser error, not displayed."
+    },
+    {
+      "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
+      "literal": "\"Agent %02d\"",
+      "reason": "Numbered name in the launch fixture; never shipped as app copy."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionDriver.swift",
+      "literal": "\"the rules for permissions gave no answer to a page\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionDriver.swift",
+      "literal": "\"the rules for permissions couldn't begin\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionDriver.swift",
+      "literal": "\"the rules for permissions refused a \\(part, privacy: .public)\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionDriver.swift",
+      "literal": "\"the rules for permissions have failed\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionHands.swift",
+      "literal": "\"a computer's answer about permissions couldn't be read: \\(unexpected.part, privacy: .public) \\(unexpected.code, privacy: .public)\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionRevoke.swift",
+      "literal": "\"permissions revoke reply was not an object\"",
+      "reason": "Internal parser error, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionRevoke.swift",
+      "literal": "\"permissions revoke reply wasn't about the one row\"",
+      "reason": "Internal parser error, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/Signing/RecordPublishing.swift",
+      "literal": "\"unreadable records\"",
+      "reason": "Internal parser error, not displayed."
+    },
+    {
+      "file": "Alfonso/Permissions/PermissionsLayout.swift",
+      "literal": "\"PhoneSignInGitHubBlack\"",
+      "reason": "Name of a picture in the app’s assets."
+    },
+    {
+      "file": "Alfonso/Shared/Trouble/Trouble.swift",
+      "literal": "\"No causes\"",
+      "reason": "Diagnostic for a stored value that can't be written; nobody sees it."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"INSERT OR IGNORE INTO migration (name, cleanup) VALUES (?, ?)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore+Messages.swift",
+      "literal": "\"SELECT 1 FROM migration WHERE name = ?\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"Nothing can be read of a damaged store\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"ASC\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"DESC\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"SELECT rowid, * FROM \\(table) ORDER BY rowid \\(order)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"INSERT OR IGNORE INTO \\(table) VALUES (\\(places))\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
+      "file": "Alfonso/Chat/Writing/WrittenStore.swift",
+      "literal": "\"Read from a damaged store: \\(counts, privacy: .public)\"",
+      "reason": "Log or key, never displayed."
+    },
+    {
       "file": "Alfonso/Chat/ChangedByLineView.swift",
       "literal": "\"not from a nib\"",
       "reason": "Log or key, never displayed."
@@ -9783,6 +10200,16 @@
       "file": "Alfonso/Reports/WordsReportSheet.swift",
       "literal": "\"report not sent: \\(code, privacy: .public)\"",
       "reason": "Sent to the service or written to the log, never shown."
+    },
+    {
+      "file": "Alfonso/Storage/KeptSettings.swift",
+      "literal": "\"That changed chat levels have once taken over a new default. It holds nothing else.\"",
+      "reason": "Why a setting stays when somebody leaves the account, for developers."
+    },
+    {
+      "file": "Alfonso/Asks/AskOpenAgain.swift",
+      "literal": "\"The reply named another question\"",
+      "reason": "An error text for logs; the page writes its own sentence."
     }
   ],
   "composed": [
@@ -18113,28 +18540,6 @@
       "fragment": true
     },
     {
-      "file": "Alfonso/Projects/AlfonChatView+Sender.swift",
-      "literal": "\"The computer\"",
-      "reason": "The computer without a name now has a sentence of its own.",
-      "forms": {
-        "chat_send_not_permitted__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Projects/AlfonChatView+Sender.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") is not set up to receive messages from this device.\"",
-      "reason": "The computer without a name now has a sentence of its own.",
-      "forms": {
-        "chat_send_not_permitted": [
-          "%(computer)@"
-        ],
-        "chat_send_not_permitted__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
       "file": "Alfonso/Home/AgentBoardPageController.swift",
       "literal": "\"\\(artifact.title) couldn't be opened. It may have moved, or the computer isn't answering.\"",
       "reason": "Two sentences, joined with a space.",
@@ -23119,1062 +23524,6 @@
       }
     },
     {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(explanation) Your message stays here.\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "stop_stays_here": [
-          ""
-        ]
-      },
-      "prefix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(what) Your message goes out once the move is done.\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "post_after_move": [
-          ""
-        ]
-      },
-      "prefix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"may already have it. It disappears from here when \\(computerName ?? \"the computer\") \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_maybe_text": [
-          "%(again)@"
-        ],
-        "stop_maybe_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"the computer\") may already have it. It disappears from here when \\(computerName ?? \"the computer\") \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_share_text": [
-          "%(again)@",
-          "%(still)@"
-        ],
-        "stop_share_text__the_computer": [
-          "the computer",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(Self.size(limit, rounding: .down)). Put the text into a file and attach it.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_too_long_text": [
-          "%(limit)@"
-        ],
-        "stop_too_long_text__the_computer": [
-          "%(limit)@"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The connection dropped while this message was sending, so \\(computerName ?? \"the computer\") \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_maybe_text": [
-          "%(computer)@"
-        ],
-        "stop_maybe_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"The \\(TranscriptQueuedSends.vault(of: computerName)) is locked or still starting. \"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "queued_vault_locked": [
-          "Credential Vault on %(computer)@"
-        ],
-        "queued_vault_locked__the_computer": [
-          "Credential Vault on the computer"
-        ]
-      },
-      "suffix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"This message has \\(Self.size(bytes, rounding: .up)), and \\(computerName ?? \"the computer\") takes up to \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_too_long_text": [
-          "%(size)@",
-          "%(computer)@"
-        ],
-        "stop_too_long_text__the_computer": [
-          "%(size)@",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"the computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "cant_reach__the_computer": [],
-        "post_busy__the_computer": [],
-        "stop_busy__the_computer": [],
-        "post_reconnecting_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") couldn't pass the message to the Fonso yet. Your phone keeps trying.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_passed": [
-          "%(computer)@"
-        ],
-        "post_not_passed__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_ready__the_computer": [],
-        "stop_upload_text__the_computer": [],
-        "stop_unknown__the_computer": [],
-        "stop_files_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The Fonso\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_archived__the_fonso": [],
-        "stop_moved_to__the_fonso": [],
-        "stop_moved__the_fonso": [],
-        "stop_host_setup": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Your phone is reconnecting to \\(computerName ?? \"the computer\"). The message sends in a few seconds.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_reconnecting_text": [
-          "%(computer)@"
-        ],
-        "post_reconnecting_text__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") doesn't allow this phone to send messages to this Fonso.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_not_allowed": [
-          "%(computer)@"
-        ],
-        "stop_not_allowed__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Can't reach \\(computerName ?? \"the computer\")\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "cant_reach": [
-          "%(computer)@"
-        ],
-        "cant_reach__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Your phone can't connect to \\(computerName ?? \"the computer\") right now. It keeps trying, and \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_cant_reach_text": [
-          "%(computer)@"
-        ],
-        "post_cant_reach_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"the message sends when it gets through.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_cant_reach_text": [],
-        "post_cant_reach_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The connection dropped while this message was sending. Your phone keeps trying, \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_dropped_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"and the Fonso won't get it twice.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_dropped_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"This message was for a computer that isn't paired with this phone anymore. \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_not_paired_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Edit it to send it again, or delete it.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_not_paired_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The app closed while this message was sending, so \\(computerName ?? \"the computer\") may \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_closed_text": [
-          "%(computer)@"
-        ],
-        "stop_closed_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"already have it. It disappears from here when \\(computerName ?? \"the computer\") shows it arrived.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_closed_text": [
-          "%(again)@"
-        ],
-        "stop_closed_text__the_computer": [
-          "the computer"
-        ],
-        "stop_maybe_text": [
-          "%(again)@"
-        ],
-        "stop_maybe_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The share sheet couldn't confirm this message reached \\(computerName ?? \"the computer\"), so \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_share_text": [
-          "%(computer)@"
-        ],
-        "stop_share_text__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"shows it arrived. To send it anyway, edit it to send it as a new message.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_share_text": [],
-        "stop_share_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"its program\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_reinstall_unnamed": [],
-        "stop_program_reinstall_unnamed__the_computer": [],
-        "stop_program_install_unnamed": [],
-        "stop_program_install_unnamed__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The copy of \\(program) on \\(computer) doesn't work. Install it again there, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_reinstall": [
-          "%(program)@",
-          "%(computer)@"
-        ],
-        "stop_program_reinstall__the_computer": [
-          "%(program)@",
-          "the computer"
-        ],
-        "stop_program_reinstall_unnamed": [
-          "its program",
-          "%(computer)@"
-        ],
-        "stop_program_reinstall_unnamed__the_computer": [
-          "its program",
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"This chat needs \\(program), and \\(computer) doesn't have it. Install it there, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_install": [
-          "%(program)@",
-          "%(computer)@"
-        ],
-        "stop_program_install__the_computer": [
-          "%(program)@",
-          "the computer"
-        ],
-        "stop_program_install_unnamed": [
-          "its program",
-          "%(computer)@"
-        ],
-        "stop_program_install_unnamed__the_computer": [
-          "its program",
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"doesn't start\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_starts_not": [],
-        "stop_program_starts_not__its_program": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"isn't installed\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_not_installed": [],
-        "stop_program_not_installed__its_program": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"This chat needs \\(program ?? \"its program\"), and it's switched off on \\(computerName ?? \"the computer\"). \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_off": [
-          "%(program)@",
-          "%(computer)@"
-        ],
-        "stop_program_off__the_computer": [
-          "%(program)@",
-          "the computer"
-        ],
-        "stop_program_off_unnamed": [
-          "its program",
-          "%(computer)@"
-        ],
-        "stop_program_off_unnamed__the_computer": [
-          "its program",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Switch it on in Alfonso there, in the settings under Third-Party Harnesses, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_off": [],
-        "stop_program_off__the_computer": [],
-        "stop_program_off_unnamed": [],
-        "stop_program_off_unnamed__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(program ?? \"Its program\") is switched off\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_off_title": [
-          "%(program)@"
-        ],
-        "stop_program_off_title__its_program": [
-          "Its program"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Its program\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_program_not_installed__its_program": [],
-        "stop_program_off_title__its_program": [],
-        "stop_program_starts_not__its_program": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\" Your message stays here.\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "stop_stays_here": []
-      },
-      "prefix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"This chat works in \\(path.flatMap { PushPayloadReader.displayText($0, limit: 300) } ?? \"a folder\") on \\(computer), and that folder isn't there any more. \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_folder_text": [
-          "%(folder)@",
-          "%(computer)@"
-        ],
-        "stop_folder_text__the_computer": [
-          "%(folder)@",
-          "the computer"
-        ],
-        "stop_folder_text_unnamed": [
-          "a folder",
-          "%(computer)@"
-        ],
-        "stop_folder_text_unnamed__the_computer": [
-          "a folder",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"a folder\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_folder_text_unnamed": [],
-        "stop_folder_text_unnamed__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"Put it back, then send again. Your message stays here.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_folder_text": [],
-        "stop_folder_text__the_computer": [],
-        "stop_folder_text_unnamed": [],
-        "stop_folder_text_unnamed__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"the Fonso\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_waiting_fonso": [],
-        "stop_not_reached__the_fonso": [],
-        "stop_host_policy": [],
-        "post_not_passed": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(agentName) is moving.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_move_text": [
-          "%(name)@"
-        ],
-        "post_move_text__the_fonso": [
-          "The Fonso"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(agentName) moved to \\(computerName ?? \"another computer\").\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_moved": [
-          "%(name)@",
-          "another computer"
-        ],
-        "stop_moved__the_fonso": [
-          "The Fonso",
-          "another computer"
-        ],
-        "stop_moved_to": [
-          "%(name)@",
-          "%(computer)@"
-        ],
-        "stop_moved_to__the_fonso": [
-          "The Fonso",
-          "%(computer)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"another computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_moved": [],
-        "stop_moved__the_fonso": [],
-        "stop_moving_text": [],
-        "stop_moving_text__the_fonso": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") refused an attachment.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_files_text": [
-          "%(computer)@"
-        ],
-        "stop_files_text__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") refused this message.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_unknown": [
-          "%(computer)@"
-        ],
-        "stop_unknown__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") refused this upload.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_upload_text": [
-          "%(computer)@"
-        ],
-        "stop_upload_text__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") couldn't accept this message's words or attachments.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_invalid": [
-          "%(computer)@"
-        ],
-        "stop_invalid__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") refused this message because it matches an earlier one with \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_conflict": [
-          "%(computer)@"
-        ],
-        "stop_conflict__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"different words or attachments. Edit it to send it as a new message.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_conflict": [],
-        "stop_conflict__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") isn't set up to take messages from this phone.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_not_set_up": [
-          "%(computer)@"
-        ],
-        "stop_not_set_up__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The app keeps trying to send this message until \\(until).\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_keeps_trying": [
-          "%(time)@"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The Fonso's account is at its usage limit. \\(keepsTrying)\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "post_limit": [
-          ""
-        ],
-        "stop_limit": [
-          ""
-        ]
-      },
-      "suffix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"The Fonso's account is busy with other replies. \\(keepsTrying)\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "post_busy_account": [
-          ""
-        ]
-      },
-      "suffix": " "
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"A service on \\(computerName ?? \"the computer\") was starting or busy.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_busy": [
-          "%(computer)@"
-        ],
-        "stop_busy__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") isn't ready\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_ready": [
-          "%(computer)@"
-        ],
-        "post_not_ready__the_computer": [
-          "The computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"A service on \\(computerName ?? \"the computer\") is starting or busy. The message sends when it's ready.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_ready_text": [
-          "%(computer)@"
-        ],
-        "post_not_ready_text__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"shows it arrived.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_closed_text": [],
-        "stop_closed_text__the_computer": [],
-        "stop_maybe_text": [],
-        "stop_maybe_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"This message goes out when \\(Self.end(of: runnerCode)) and Alfonso is open.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "wait_phone_chat": [
-          "the chat is back"
-        ],
-        "wait_phone_reply": [
-          "the reply goes on"
-        ],
-        "wait_phone_vault": [
-          "the vault is ready"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"the chat is back\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_until_chat": [],
-        "wait_phone_chat": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"the reply goes on\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_until_reply": [],
-        "wait_phone_reply": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"the vault is ready\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_until_vault": [],
-        "wait_phone_vault": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"The Fonso\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_archived__the_fonso": [],
-        "stop_moved_to__the_fonso": [],
-        "reply_paused__the_fonso": [],
-        "stop_moved__the_fonso": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"A spending limit pauses \\(agentName == \"The Fonso\" ? \"the Fonso\" : agentName)'s last reply.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "reply_paused_spending": [
-          "%(name)@"
-        ],
-        "reply_paused_spending__the_fonso": [
-          "the Fonso"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"the Fonso\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_waiting_fonso": [],
-        "stop_not_reached__the_fonso": [],
-        "wait_title_reply": [],
-        "reply_paused_spending__the_fonso": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"It's locked or still starting on \\(computerName ?? \"the computer\"). \\(goesOut)\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "wait_vault_locked": [
-          "%(computer)@",
-          ""
-        ],
-        "wait_vault_locked__the_computer": [
-          "the computer",
-          ""
-        ]
-      },
-      "suffix": " "
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"the computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "cant_reach__the_computer": [],
-        "chat_not_kept__the_computer": [],
-        "post_busy__the_computer": [],
-        "wait_vault_locked__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"No key or sign-in is left for this Fonso's model. Add one on \\(computer) or choose another model, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_model_no_key": [
-          "%(computer)@"
-        ],
-        "stop_model_no_key__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"No key or sign-in for \\(name) is left on \\(computer). Add one there or choose another model, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_provider_no_key": [
-          "%(provider)@",
-          "%(computer)@"
-        ],
-        "stop_provider_no_key__the_computer": [
-          "%(provider)@",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"\\(name) isn't available on \\(computer) any more. Choose another model, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_model_not_there": [
-          "%(model)@",
-          "%(computer)@"
-        ],
-        "stop_model_not_there__the_computer": [
-          "%(model)@",
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") can't check the list of AI models right now.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_models_unchecked": [
-          "%(computer)@"
-        ],
-        "post_models_unchecked__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"The computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_ready__the_computer": [],
-        "stop_upload_text__the_computer": [],
-        "stop_unknown__the_computer": [],
-        "stop_files_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"\\(computerName ?? \"The computer\") couldn't check the list of AI models.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "reply_models_unchecked": [
-          "The reply stopped: %(computer)@"
-        ],
-        "reply_models_unchecked__the_computer": [
-          "The reply stopped: the computer"
-        ],
-        "stop_models_unchecked": [
-          "%(computer)@"
-        ],
-        "stop_models_unchecked__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TransientRunnerRetry.swift",
-      "literal": "\"The reply stopped: \\(computerName ?? \"the computer\") couldn't check the list of AI models.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "reply_models_unchecked": [
-          "%(computer)@"
-        ],
-        "reply_models_unchecked__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"Your message goes out when \\(RunnerRefusal.end(of: code)).\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_until_chat": [
-          "the chat is back"
-        ],
-        "queued_until_reply": [
-          "the reply goes on"
-        ],
-        "queued_until_vault": [
-          "the vault is ready"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"The \\(TranscriptQueuedSends.vault(of: computerName)) can’t be reached right now. Your message will start when it’s back.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_vault_away": [
-          "Credential Vault on %(computer)@"
-        ],
-        "queued_vault_away__the_computer": [
-          "Credential Vault on the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"Credential Vault on \\(computerName ?? \"the computer\")\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_vault_late": [
-          "%(computer)@"
-        ],
-        "queued_vault_late__the_computer": [
-          ""
-        ],
-        "queued_vault_locked": [
-          "%(computer)@"
-        ],
-        "queued_vault_locked__the_computer": [
-          ""
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"the computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "cant_reach__the_computer": [],
-        "chat_not_kept__the_computer": [],
-        "post_busy__the_computer": [],
-        "wait_vault_locked__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"This chat's folder on \\(computerName ?? \"the computer\") isn't there any more. Put it back, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_folder_gone": [
-          "%(computer)@"
-        ],
-        "queued_folder_gone__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/TranscriptQueuedSends.swift",
-      "literal": "\"The \\(TranscriptQueuedSends.vault(of: computerName)) couldn't be reached in time.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "queued_vault_late": [
-          "Credential Vault on %(computer)@"
-        ],
-        "queued_vault_late__the_computer": [
-          "Credential Vault on the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
       "file": "Alfonso/Chat/ChatRestoring.swift",
       "literal": "\"the computer\"",
       "reason": "Each form is a whole sentence of its own.",
@@ -24414,58 +23763,6 @@
           "the computer"
         ]
       }
-    },
-    {
-      "file": "Alfonso/Chat/MessageOutbox.swift",
-      "literal": "\"This chat moved while the message was on its way. \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_uncertain_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/MessageOutbox.swift",
-      "literal": "\"The message may already have arrived. Edit it into a new message, or delete it.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_uncertain_text": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/MessageOutbox.swift",
-      "literal": "\"The app closed before it saved this message's attachment. \"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_file_not_saved": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/MessageOutbox.swift",
-      "literal": "\"Edit the message to add it again, or delete it.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "stop_file_not_saved": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/SendProblem.swift",
-      "literal": "\"A service on \\(computerName ?? \"the computer\") is starting or busy. \\(keepsTrying)\"",
-      "reason": "Swift still adds what stands beside the sentence.",
-      "forms": {
-        "post_busy": [
-          "%(computer)@",
-          ""
-        ],
-        "post_busy__the_computer": [
-          "the computer",
-          ""
-        ]
-      },
-      "suffix": " "
     },
     {
       "file": "Alfonso/Chat/AgentTranscriptPage.swift",
@@ -25393,18 +24690,6 @@
       }
     },
     {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"%.1f of %.1f MB\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_bytes": []
-      },
-      "filled": {
-        "sent": "%.1f",
-        "total": "%.1f"
-      }
-    },
-    {
       "file": "Alfonso/Chat/AttachmentTrayView.swift",
       "literal": "\"Photo\"",
       "reason": "Each form is a whole sentence of its own.",
@@ -25498,142 +24783,6 @@
           "%(code)@"
         ]
       }
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"The computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "post_not_ready__the_computer": [],
-        "upload_refused__the_computer": [],
-        "upload_not_taken__the_computer": [],
-        "stop_upload_text__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) refused the file as too large.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_refused_size": [
-          "%(computer)@"
-        ],
-        "upload_refused_size__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) needs more free space before it can take this file.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_no_space": [
-          "%(computer)@"
-        ],
-        "upload_no_space__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) can't write to this project's folder. Check the folder permissions and privacy settings on that computer, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_not_permitted": [
-          "%(computer)@"
-        ],
-        "upload_not_permitted__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"This project's folder isn't there any more on \\(computerName ?? \"the computer\"). Put it back, then send again.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_folder_gone": [
-          "%(computer)@"
-        ],
-        "upload_folder_gone__the_computer": [
-          "the computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"the computer\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "cant_reach__the_computer": [],
-        "chat_not_kept__the_computer": [],
-        "post_busy__the_computer": [],
-        "wait_vault_locked__the_computer": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) cannot safely save this file.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_not_safe": [
-          "%(computer)@"
-        ],
-        "upload_not_safe__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) refused this upload because it belongs to another device.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_not_yours": [
-          "%(computer)@"
-        ],
-        "upload_not_yours__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) cannot find this conversation.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_no_chat": [
-          "%(computer)@"
-        ],
-        "upload_no_chat__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Chat/ChatUpload.swift",
-      "literal": "\"\\(computer) refused the upload.\"",
-      "reason": "Each form is a whole sentence of its own.",
-      "forms": {
-        "upload_not_taken": [
-          "%(computer)@"
-        ],
-        "upload_not_taken__the_computer": [
-          "The computer"
-        ]
-      },
-      "fragment": true
     },
     {
       "file": "Alfonso/Chat/MessageAttachment.swift",
@@ -26618,32 +25767,6 @@
       }
     },
     {
-      "file": "Alfonso/Elicitations/ConfigPlanCard.swift",
-      "literal": "\"From \\(computer ?? unnamedComputer)\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "bell_approval_from": [
-          "%(computer)@"
-        ],
-        "bell_approval_from__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/ConfigPlanCard.swift",
-      "literal": "\"Settings on \\(computer ?? unnamedComputer)\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "settings_on": [
-          "%(computer)@"
-        ],
-        "settings_on__the_computer": [
-          "the computer"
-        ]
-      }
-    },
-    {
       "file": "Alfonso/Elicitations/ElicitationCardPresentation.swift",
       "literal": "\"Expires in \\(countdown(remainingMs: showsSeconds ? remaining : max(60_000, remaining)))\"",
       "reason": "Swift writes the span of time before the sentence.",
@@ -26661,16 +25784,6 @@
         "countdown_hours_minutes": [
           "%(hours)@",
           "%(minutes)lld"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/FlowSecretsCard.swift",
-      "literal": "\"Install \\($0.flowID)\"",
-      "reason": "A flow whose name can't be read has a sentence of its own.",
-      "forms": {
-        "flow_install": [
-          "%(flow)@"
         ]
       }
     },
@@ -26830,111 +25943,6 @@
           "%(date)@"
         ]
       }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"\\(entry?.name ?? \"\\(record.subject.label) ‹\\(id)›\") asks\"",
-      "reason": "Swift chooses the name before the sentence.",
-      "forms": {
-        "who_asks": [
-          "%(name)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"\\(agent.title) asks\"",
-      "reason": "A worker who asks now has sentences of its own.",
-      "forms": {
-        "who_asks": [
-          "%(name)@"
-        ],
-        "worker_asks": [
-          "A worker of %(name)@"
-        ],
-        "worker_asks__unknown_fonso": [
-          "A worker of a Fonso this phone doesn't know"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SecretUseCard.swift",
-      "literal": "\"A Fonso wants to use \\(itemCount) secrets\"",
-      "reason": "The count chooses the whole sentence.",
-      "forms": {
-        "wants_to_use_secrets#other": [
-          "%(count)lld"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SpendingMediaCardPresentation.swift",
-      "literal": "\"Cost: \\(estimate) · \\(request)\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "media_bell_cost": [
-          "%(cost)@",
-          "%(name)@: %(output)@"
-        ],
-        "media_bell_cost__a_fonso": [
-          "%(cost)@",
-          "A Fonso: %(output)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/SpendingMediaCardPresentation.swift",
-      "literal": "\"Estimate: \\(estimate) · To reserve: \\(SpendingMediaCard.dollars(card.reservationNanos)) · \\(request)\"",
-      "reason": "The missing name now has a sentence of its own.",
-      "forms": {
-        "media_bell_estimate": [
-          "%(estimate)@",
-          "%(reserve)@",
-          "%(name)@: %(output)@"
-        ],
-        "media_bell_estimate__a_fonso": [
-          "%(estimate)@",
-          "%(reserve)@",
-          "A Fonso: %(output)@"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Add the plugin \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_add_code": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Give the plugin \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_give_plugin": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\" more access?\"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_give_plugin": [],
-        "access_give_module": []
-      },
-      "fragment": true
-    },
-    {
-      "file": "Alfonso/Elicitations/VaultAccessCardPresentation.swift",
-      "literal": "\"Give the module \"",
-      "reason": "The name is drawn in letters of its own inside of the whole sentence.",
-      "forms": {
-        "access_give_module": []
-      },
-      "fragment": true
     }
   ],
   "unchecked": []

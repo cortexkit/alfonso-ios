@@ -16,7 +16,6 @@ enum DiagnosticsApprovalReadiness: Equatable, Sendable {
 
 struct DiagnosticsMessageFacts: Equatable, Sendable {
     let timeToAppearMilliseconds: DiagnosticsMeasurement<Double>
-    let sendHistoryBytes: DiagnosticsMeasurement<Int>
     let refreshInterval: DiagnosticsMeasurement<Duration>
     let attachmentRefusals: [DiagnosticsAttachmentTally]
 }
@@ -136,7 +135,7 @@ struct DiagnosticsLocalFacts {
     static func messageSnapshot(send: SendBubbleDiagnostics.Sample?, interval: Duration?,
                                 refusals: [AttachmentRefusalLog.Entry]) -> DiagnosticsMessageFacts {
         DiagnosticsMessageFacts(timeToAppearMilliseconds: .init(send?.milliseconds),
-            sendHistoryBytes: .init(send?.storeBytes), refreshInterval: .init(interval),
+            refreshInterval: .init(interval),
             attachmentRefusals: DiagnosticsAttachmentTally.counting(refusals))
     }
 

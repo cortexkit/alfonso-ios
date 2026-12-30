@@ -376,10 +376,11 @@ final class SecretEntryModel {
 
     static func failureLine(_ failure: SecretCallFailure, computer: String) -> String {
         switch failure {
-        case .transport, .unreadable:
+        case let .refused(refusal) where refusal.known != nil: refusal.sentence(computer: computer)
+        case let .local(fault): fault.sentence(computer: computer)
+        // A refusal with another code came from the computer in place of the vault.
+        case .refused, .transport, .unreadable:
             String(localized: .Secrets.secretWhyNoAnswerAgain(computer: SecretsViewModel.capitalized(computer)))
-        case .refused, .local:
-            failure.sentence(computer: computer)
         }
     }
 

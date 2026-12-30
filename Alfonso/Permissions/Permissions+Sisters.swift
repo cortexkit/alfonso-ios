@@ -2,106 +2,6 @@
 import Foundation
 
 nonisolated extension LocalizedStringResource.Permissions {
-    static func answersAskedOn(asker: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersAskedOnTheComputer(asker: asker) }
-        return answersAskedOn(asker: asker, computer: computer)
-    }
-
-    static func answersAskerWorker(fonso: String?) -> LocalizedStringResource {
-        guard let fonso else { return answersAskerWorkerAFonso }
-        return answersAskerWorker(fonso: fonso)
-    }
-
-    static func answersAskerWorkerTitled(fonso: String?, title: String) -> LocalizedStringResource {
-        guard let fonso else { return answersAskerWorkerTitledAFonso(title: title) }
-        return answersAskerWorkerTitled(fonso: fonso, title: title)
-    }
-
-    static func answersDeleteButton(check: String?) -> LocalizedStringResource {
-        guard let check else { return answersDeleteButtonPasscode }
-        return answersDeleteButton(check: check)
-    }
-
-    static func answersDeleteMenuOn(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteMenuOnTheComputer }
-        return answersDeleteMenuOn(computer: computer)
-    }
-
-    static func answersDeleteNotSent(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteNotSentTheComputer }
-        return answersDeleteNotSent(computer: computer)
-    }
-
-    static func answersDeleteReason(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteReasonTheComputer }
-        return answersDeleteReason(computer: computer)
-    }
-
-    static func answersDeleteRefused(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteRefusedTheComputer }
-        return answersDeleteRefused(computer: computer)
-    }
-
-    static func answersDeleteTitle(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteTitleTheComputer }
-        return answersDeleteTitle(computer: computer)
-    }
-
-    static func answersDeleteUnsure(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteUnsureTheComputer }
-        return answersDeleteUnsure(computer: computer)
-    }
-
-    static func answersDeleteWhat(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersDeleteWhatTheComputer }
-        return answersDeleteWhat(computer: computer)
-    }
-
-    static func answersNotKept(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersNotKeptTheComputer }
-        return answersNotKept(computer: computer)
-    }
-
-    static func answersOnAlfonso(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersOnAlfonsoTheComputer }
-        return answersOnAlfonso(computer: computer)
-    }
-
-    static func answersPermissionsOf(fonso: String?) -> LocalizedStringResource {
-        guard let fonso else { return answersPermissionsOfAFonso }
-        return answersPermissionsOf(fonso: fonso)
-    }
-
-    static func answersSilent(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersSilentTheComputer }
-        return answersSilent(computer: computer)
-    }
-
-    static func answersSilentPartly(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersSilentPartlyTheComputer }
-        return answersSilentPartly(computer: computer)
-    }
-
-    static func answersUnreachable(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersUnreachableTheComputer }
-        return answersUnreachable(computer: computer)
-    }
-
-    static func answersUnreadable(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersUnreadableTheComputer }
-        return answersUnreadable(computer: computer)
-    }
-
-    static func answersUnreadableOnly(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return answersUnreadableOnlyTheComputer }
-        return answersUnreadableOnly(computer: computer)
-    }
-
-    static func approvalOn(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return approvalOnTheComputer }
-        return approvalOn(computer: computer)
-    }
-
     static func makeupPluginCannotRevokeAll(computer: String?) -> LocalizedStringResource {
         guard let computer else { return makeupPluginCannotRevokeAllTheComputer }
         return makeupPluginCannotRevokeAll(computer: computer)
@@ -110,56 +10,6 @@ nonisolated extension LocalizedStringResource.Permissions {
     static func makeupPluginUnclearRevokeTarget(computer: String?) -> LocalizedStringResource {
         guard let computer else { return makeupPluginUnclearRevokeTargetTheComputer }
         return makeupPluginUnclearRevokeTarget(computer: computer)
-    }
-
-    static func permCheckedModules(computer: String?, modules: String) -> LocalizedStringResource {
-        guard let computer else { return permCheckedModulesNoComputer(modules: modules) }
-        return permCheckedModules(computer: computer, modules: modules)
-    }
-
-    static func permLiftWhere(computers: String?) -> LocalizedStringResource {
-        guard let computers else { return permLiftWhereEverywhere }
-        return permLiftWhere(computers: computers)
-    }
-
-    static func permModuleIncomplete(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permModuleIncompleteNoComputer(module: module) }
-        return permModuleIncomplete(module: module, computer: computer)
-    }
-
-    static func permModuleOff(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permModuleOffNoComputer(module: module) }
-        return permModuleOff(module: module, computer: computer)
-    }
-
-    static func permModuleUnreachable(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permModuleUnreachableNoComputer(module: module) }
-        return permModuleUnreachable(module: module, computer: computer)
-    }
-
-    static func permModuleUnread(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permModuleUnreadNoComputer(module: module) }
-        return permModuleUnread(module: module, computer: computer)
-    }
-
-    static func permModuleUnsupported(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permModuleUnsupportedNoComputer(module: module) }
-        return permModuleUnsupported(module: module, computer: computer)
-    }
-
-    static func permNoLists(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permNoListsTheComputer }
-        return permNoLists(computer: computer)
-    }
-
-    static func permNoneStanding(modules: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permNoneStandingNoComputer(modules: modules) }
-        return permNoneStanding(modules: modules, computer: computer)
-    }
-
-    static func permRevokeFailed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permRevokeFailedNoComputer }
-        return permRevokeFailed(computer: computer)
     }
 
     static func permRevokeFailedNotAllowed(computer: String?) -> LocalizedStringResource {
@@ -202,48 +52,13 @@ nonisolated extension LocalizedStringResource.Permissions {
         return permRevokeUnconfirmed(computer: computer)
     }
 
-    static func permRowsUnread(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permRowsUnreadNoComputer(module: module) }
-        return permRowsUnread(module: module, computer: computer)
-    }
-
-    static func permSavedIncomplete(module: String, computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permSavedIncompleteNoComputer(module: module) }
-        return permSavedIncomplete(module: module, computer: computer)
-    }
-
     static func permServiceUnreachable(computer: String?) -> LocalizedStringResource {
         guard let computer else { return permServiceUnreachableNoComputer }
         return permServiceUnreachable(computer: computer)
     }
 
-    static func permServiceUnreachablePull(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permServiceUnreachablePullNoComputer }
-        return permServiceUnreachablePull(computer: computer)
-    }
-
-    static func permSignButtonConfirm(check: String?) -> LocalizedStringResource {
-        guard let check else { return permSignButtonConfirmPasscode }
-        return permSignButtonConfirm(check: check)
-    }
-
-    static func permSignButtonLift(check: String?) -> LocalizedStringResource {
-        guard let check else { return permSignButtonLiftPasscode }
-        return permSignButtonLift(check: check)
-    }
-
     static func permSignButtonTurnOn(check: String?) -> LocalizedStringResource {
         guard let check else { return permSignButtonTurnOnPasscode }
         return permSignButtonTurnOn(check: check)
-    }
-
-    static func permSignConfirmReason(computer: String, check: String?, count: Int) -> LocalizedStringResource {
-        guard let check else { return permSignConfirmReasonPasscode(computer: computer, count: count) }
-        return permSignConfirmReason(computer: computer, check: check, count: count)
-    }
-
-    static func permViewNotAllowed(computer: String?) -> LocalizedStringResource {
-        guard let computer else { return permViewNotAllowedNoComputer }
-        return permViewNotAllowed(computer: computer)
     }
 }

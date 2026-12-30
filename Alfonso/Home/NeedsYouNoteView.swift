@@ -13,6 +13,7 @@ final class NeedsYouNoteView: UIControl {
         let byline: CGSize?
         let questionHeight: CGFloat
         let advice: CGSize?
+        let news: CGSize?
         let parkNote: CGSize?
         let footerHeight: CGFloat
         let height: CGFloat
@@ -25,10 +26,11 @@ final class NeedsYouNoteView: UIControl {
             questionHeight = BellDrawing.proseSize(content.question, width: w, font: BellDrawing.question,
                                                     lines: NeedsYouNoteView.headlineLines(approval, item: content.item)).height
             advice = content.item.opens ? nil : BellDrawing.size(AgentPagePresentation.unreadableAdvice, BellDrawing.meta, max(1, w - 18))
+            news = content.item.news.map { BellDrawing.size($0.text, AgentBoardRow.Font.note.ui, w - NeedsYouNoteView.newsInset) }
             parkNote = content.item.parkMark?.listNote.map { BellDrawing.size($0, AgentBoardRow.Font.note.ui, w) }
             footerHeight = advice?.height ?? BellDrawing.line(BellDrawing.meta) + (content.item.showsTag ? 6 : 0)
             height = 32 + (byline.map { $0.height + gap } ?? 0) + questionHeight + gap + footerHeight
-                + (parkNote.map { $0.height + 4 } ?? 0)
+                + (news.map { $0.height + 4 } ?? 0) + (parkNote.map { $0.height + 4 } ?? 0)
         }
     }
 
@@ -72,6 +74,8 @@ final class NeedsYouNoteView: UIControl {
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("Not from a nib") }
 
+    /// The dot before the line about the documents, as beside a new reply on the Fonso's page.
+    static let newsInset: CGFloat = 12
     private static func left(_ approval: Bool) -> CGFloat { approval ? 56 : 16 }
     private static func gap(_ approval: Bool) -> CGFloat { approval ? 8 : 10 }
     private static func headlineLines(_ approval: Bool, item: AgentPagePresentation.NeedsYouItem) -> Int {
@@ -136,6 +140,16 @@ final class NeedsYouNoteView: UIControl {
             column.addSubview(label)
         }
         y += layout.questionHeight + gap
+        if let news = content.item.news, let size = layout.news {
+            let font = AgentBoardRow.Font.note.ui
+            let dot = UIView(frame: CGRect(x: x, y: y + (BellDrawing.line(font) - 7) / 2, width: 7, height: 7))
+            dot.backgroundColor = Ink.amber
+            dot.layer.cornerRadius = 3.5
+            column.addSubview(dot)
+            column.addSubview(BellDrawing.label(news.text, font: font, color: Ink.ink,
+                frame: CGRect(x: x + Self.newsInset, y: y, width: w - Self.newsInset, height: size.height)))
+            y += size.height + 4
+        }
         if let note = content.item.parkMark?.listNote, let size = layout.parkNote {
             column.addSubview(BellDrawing.label(note, font: AgentBoardRow.Font.note.ui, color: Ink.inkSoft,
                 frame: CGRect(x: x, y: y, width: w, height: size.height)))
@@ -185,7 +199,7 @@ final class NeedsYouNoteView: UIControl {
     }
 
     private func placeAge(_ content: Content) {
-        var labels = [content.item.byline, content.question.string].compactMap { $0 }
+        var labels = [content.item.byline, content.question.string, content.item.news?.text].compactMap { $0 }
         if content.item.opens {
             if let mark = content.item.parkMark {
                 if let note = mark.listNote { labels.append(note) }

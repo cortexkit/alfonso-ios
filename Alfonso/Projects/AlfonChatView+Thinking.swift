@@ -12,16 +12,12 @@ extension AlfonChatViewController {
     }
 
     func updateThinkingVisibility() {
-        let waiting = waitingEntries.filter { $0.value.state == .waiting }
-        let queuedIDs = Set(waiting.keys).union(sentMessages.filter {
-            waiting[$0.clientMessageID ?? $0.id] != nil
-        }.map(\.id))
+        let queuedIDs = Set(waitingEntries.lazy.filter { $0.value.state == .waiting }.map(\.key))
         let visible = thinkingPageVisible && isInView && isForeground() && routeIsActive
         if !visible { composerContainer.receiveThinking(.visibility(false)) }
         // The computer can take a message and give it back without a reply, such as when its account is at the limit. Then the Fonso
         // has nothing to think about.
-        if let wait = thinkingTracker.wait, let record = sentMessages.first(where: { $0.id == wait.id }),
-           let entry = waitingEntries[record.clientMessageID ?? record.id], [.refused, .unknown].contains(entry.state) {
+        if let wait = thinkingTracker.wait, let entry = waitingEntries[wait.id], [.refused, .unknown].contains(entry.state) {
             thinkingTracker.fail(id: wait.id)
         }
         thinkingTracker.reconcile(queuedIDs: queuedIDs, agentIsWorking: isWorking)

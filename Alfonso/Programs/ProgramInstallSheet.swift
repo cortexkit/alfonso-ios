@@ -23,10 +23,7 @@ final class ProgramInstallSheet: MenuScrollPage {
         self.openURL = openURL
         watch = ProgramWatch(programs, program)
         super.init()
-        PaperSheetStyle.apply(to: self, detents: [PaperSheetStyle.fittedDetent { [weak self] in self?.measuredHeight ?? 340 }])
-        // A form in a regular width, where a sheet's own height doesn't count.
-        modalPresentationStyle = .formSheet
-        preferredContentSize = CGSize(width: Self.confirmationForm.width, height: measuredHeight)
+        PaperSheetStyle.applyFittedForm(to: self, width: Self.confirmationForm.width) { [weak self] in self?.measuredHeight ?? 340 }
     }
 
     required init?(coder: NSCoder) { nil }

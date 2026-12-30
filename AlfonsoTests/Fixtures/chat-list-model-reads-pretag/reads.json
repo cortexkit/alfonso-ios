@@ -1,0 +1,1764 @@
+{
+  "real_antigravity_refuses": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487225337,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "ANTIGRAVITY_PAUSED_TOOL ANTIGRAVITY_OTHER_MODEL_LIMIT",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "ANTIGRAVITY_PAUSED_TOOL ANTIGRAVITY_OTHER_MODEL_LIMIT"
+        },
+        "id": "step-0",
+        "kind": "arrival",
+        "message": "step-0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_2a5fa1b17b239dbd89caa37b"
+      },
+      {
+        "atMs": 1798487225355,
+        "content": {
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225474,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "text": "Paused before the tool."
+        },
+        "id": "step-1#0",
+        "kind": "passage",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "0",
+        "place": "0000000002.00000",
+        "rev": 2,
+        "turn": "run_2a5fa1b17b239dbd89caa37b"
+      },
+      {
+        "atMs": 1798487225355,
+        "content": {
+          "arguments": "{\"text\":\"after pause\",\"toolSummary\":\"Echo text\"}",
+          "argumentsTruncated": false,
+          "callId": "af7f570b-39f8-47c6-be08-9b14a0d052ca",
+          "callKey": "g:6a404040-af6d-4155-8b4a-13125213a928/step-1/af7f570b-39f8-47c6-be08-9b14a0d052ca",
+          "finishedAtMs": 1798487225497,
+          "input": {
+            "text": "after pause",
+            "toolSummary": "Echo text"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 14,
+          "partIndex": 1,
+          "resultMessage": "step-2",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487225496,
+          "step": {
+            "completedAtMs": 1798487225474,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "step-1#1",
+        "kind": "call",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "1",
+        "place": "0000000002.00001",
+        "rev": 3,
+        "turn": "run_2a5fa1b17b239dbd89caa37b"
+      },
+      {
+        "atMs": 1798487225503,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225614,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "text": "The paused run is complete."
+        },
+        "id": "step-3#0",
+        "kind": "passage",
+        "message": "step-3",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_2a5fa1b17b239dbd89caa37b"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "antigravity",
+          "incarnation": "inc_38958f3ae3b14c3da809faf0e400c470",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_38958f3ae3b14c3da809faf0e400c470:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_antigravity_takes_a_picked_model_at_its_next_request": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487225227,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "ANTIGRAVITY_PAUSED_TOOL",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "ANTIGRAVITY_PAUSED_TOOL"
+        },
+        "id": "step-0",
+        "kind": "arrival",
+        "message": "step-0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_12710534482431e6817520dc"
+      },
+      {
+        "atMs": 1798487225250,
+        "content": {
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225349,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "text": "Paused before the tool."
+        },
+        "id": "step-1#0",
+        "kind": "passage",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "0",
+        "place": "0000000002.00000",
+        "rev": 2,
+        "turn": "run_12710534482431e6817520dc"
+      },
+      {
+        "atMs": 1798487225250,
+        "content": {
+          "arguments": "{\"text\":\"after pause\",\"toolSummary\":\"Echo text\"}",
+          "argumentsTruncated": false,
+          "callId": "a6c4ff8c-97a2-4822-aefc-e4767712729d",
+          "callKey": "g:b20e27cf-63b8-4ac9-8181-6f50daa1c9de/step-1/a6c4ff8c-97a2-4822-aefc-e4767712729d",
+          "finishedAtMs": 1798487225367,
+          "input": {
+            "text": "after pause",
+            "toolSummary": "Echo text"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 14,
+          "partIndex": 1,
+          "resultMessage": "step-2",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487225366,
+          "step": {
+            "completedAtMs": 1798487225349,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "step-1#1",
+        "kind": "call",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "1",
+        "place": "0000000002.00001",
+        "rev": 3,
+        "turn": "run_12710534482431e6817520dc"
+      },
+      {
+        "atMs": 1798487225373,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225419,
+            "model": {
+              "model": "antigravity-gemini-4-hydrogen",
+              "provider": "google"
+            }
+          },
+          "text": "The paused run is complete."
+        },
+        "id": "step-3#0",
+        "kind": "passage",
+        "message": "step-3",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_12710534482431e6817520dc"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "antigravity",
+          "incarnation": "inc_13cd283fcd5e4e10ae9a05d09b55e02f",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_13cd283fcd5e4e10ae9a05d09b55e02f:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_antigravity_takes_another_effort_at_its_next_request": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487225227,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "ANTIGRAVITY_PAUSED_TOOL",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "ANTIGRAVITY_PAUSED_TOOL"
+        },
+        "id": "step-0",
+        "kind": "arrival",
+        "message": "step-0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_427e024d64f893c4c437c9c4"
+      },
+      {
+        "atMs": 1798487225250,
+        "content": {
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225345,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "text": "Paused before the tool."
+        },
+        "id": "step-1#0",
+        "kind": "passage",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "0",
+        "place": "0000000002.00000",
+        "rev": 2,
+        "turn": "run_427e024d64f893c4c437c9c4"
+      },
+      {
+        "atMs": 1798487225250,
+        "content": {
+          "arguments": "{\"text\":\"after pause\",\"toolSummary\":\"Echo text\"}",
+          "argumentsTruncated": false,
+          "callId": "8f9829fb-020e-4351-a2a8-5e654f120e1e",
+          "callKey": "g:c963f16a-244d-4c30-b618-1122f271798b/step-1/8f9829fb-020e-4351-a2a8-5e654f120e1e",
+          "finishedAtMs": 1798487225366,
+          "input": {
+            "text": "after pause",
+            "toolSummary": "Echo text"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 14,
+          "partIndex": 1,
+          "resultMessage": "step-2",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487225365,
+          "step": {
+            "completedAtMs": 1798487225345,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "step-1#1",
+        "kind": "call",
+        "message": "step-1",
+        "ordinal": 2,
+        "part": "1",
+        "place": "0000000002.00001",
+        "rev": 3,
+        "turn": "run_427e024d64f893c4c437c9c4"
+      },
+      {
+        "atMs": 1798487225373,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487225451,
+            "model": {
+              "model": "antigravity-gemini-4-neon",
+              "provider": "google"
+            }
+          },
+          "text": "The paused run is complete."
+        },
+        "id": "step-3#0",
+        "kind": "passage",
+        "message": "step-3",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_427e024d64f893c4c437c9c4"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "antigravity",
+          "incarnation": "inc_34e4c07c32af42dbbdff3375145a4173",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_34e4c07c32af42dbbdff3375145a4173:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_claude_code_refuses": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487233797,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "work in steps",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "work in steps"
+        },
+        "id": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "kind": "arrival",
+        "message": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_01f520bd8c1cd6151c699e9f"
+      },
+      {
+        "atMs": 1798487235048,
+        "content": {
+          "arguments": "{\"text\":\"toolu_one\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_one",
+          "callKey": "msg_one/toolu_one",
+          "finishedAtMs": 1798487235480,
+          "input": {
+            "text": "toolu_one"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "3663f1a41efbb048a097e2d35fe7ca5567ca09d351a98866feefd017fbf3b72a",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487235478,
+          "step": {
+            "completedAtMs": 1798487235048,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_one#0",
+        "kind": "call",
+        "message": "msg_one",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00000",
+        "rev": 2,
+        "turn": "run_01f520bd8c1cd6151c699e9f"
+      },
+      {
+        "atMs": 1798487235748,
+        "content": {
+          "arguments": "{\"text\":\"toolu_two\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_two",
+          "callKey": "msg_two/toolu_two",
+          "finishedAtMs": 1798487235765,
+          "input": {
+            "text": "toolu_two"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "a5de7f10247704e452f1859e39b6ca90b3df297e648ae6415e89d683a08614a9",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487235764,
+          "step": {
+            "completedAtMs": 1798487235748,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_two#0",
+        "kind": "call",
+        "message": "msg_two",
+        "ordinal": 5,
+        "part": "0",
+        "place": "0000000005.00000",
+        "rev": 3,
+        "turn": "run_01f520bd8c1cd6151c699e9f"
+      },
+      {
+        "atMs": 1798487235822,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487235822,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "text": "Done."
+        },
+        "id": "msg_done#0",
+        "kind": "passage",
+        "message": "msg_done",
+        "ordinal": 7,
+        "part": "0",
+        "place": "0000000007.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_01f520bd8c1cd6151c699e9f"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "claude-code",
+          "incarnation": "inc_75a28d193e50447680a209ef9b23e1cb",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_75a28d193e50447680a209ef9b23e1cb:2",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_claude_code_takes_a_picked_model_at_its_next_request": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487233796,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "work in steps",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "work in steps"
+        },
+        "id": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "kind": "arrival",
+        "message": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_f5ffb29adb2b2968fa958caa"
+      },
+      {
+        "atMs": 1798487235040,
+        "content": {
+          "arguments": "{\"text\":\"toolu_one\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_one",
+          "callKey": "msg_one/toolu_one",
+          "finishedAtMs": 1798487235482,
+          "input": {
+            "text": "toolu_one"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "3663f1a41efbb048a097e2d35fe7ca5567ca09d351a98866feefd017fbf3b72a",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487235479,
+          "step": {
+            "completedAtMs": 1798487235040,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_one#0",
+        "kind": "call",
+        "message": "msg_one",
+        "ordinal": 2,
+        "part": "0",
+        "place": "0000000002.00000",
+        "rev": 2,
+        "turn": "run_f5ffb29adb2b2968fa958caa"
+      },
+      {
+        "atMs": 1798487235712,
+        "content": {
+          "arguments": "{\"text\":\"toolu_two\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_two",
+          "callKey": "msg_two/toolu_two",
+          "finishedAtMs": 1798487235782,
+          "input": {
+            "text": "toolu_two"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "a5de7f10247704e452f1859e39b6ca90b3df297e648ae6415e89d683a08614a9",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487235779,
+          "step": {
+            "completedAtMs": 1798487235712,
+            "model": {
+              "model": "claude-opus-4-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_two#0",
+        "kind": "call",
+        "message": "msg_two",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 3,
+        "turn": "run_f5ffb29adb2b2968fa958caa"
+      },
+      {
+        "atMs": 1798487235822,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487235822,
+            "model": {
+              "model": "claude-opus-4-5",
+              "provider": "anthropic"
+            }
+          },
+          "text": "Done."
+        },
+        "id": "msg_done#0",
+        "kind": "passage",
+        "message": "msg_done",
+        "ordinal": 6,
+        "part": "0",
+        "place": "0000000006.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_f5ffb29adb2b2968fa958caa"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "claude-code",
+          "incarnation": "inc_21f64068a17447d0bdedb700e5da57a4",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_21f64068a17447d0bdedb700e5da57a4:1",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_claude_code_takes_another_effort_at_its_next_request": {
+    "asOf": 5,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487235701,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "work in steps",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "work in steps"
+        },
+        "id": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "kind": "arrival",
+        "message": "79740a86eb59873a295a77500882ca8120290472214ece680ce19fae1c5c0fc0",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_1347be6350221aff707cc504"
+      },
+      {
+        "atMs": 1798487236942,
+        "content": {
+          "arguments": "{\"text\":\"toolu_one\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_one",
+          "callKey": "msg_one/toolu_one",
+          "finishedAtMs": 1798487237390,
+          "input": {
+            "text": "toolu_one"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "3663f1a41efbb048a097e2d35fe7ca5567ca09d351a98866feefd017fbf3b72a",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487237388,
+          "step": {
+            "completedAtMs": 1798487236942,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_one#0",
+        "kind": "call",
+        "message": "msg_one",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00000",
+        "rev": 2,
+        "turn": "run_1347be6350221aff707cc504"
+      },
+      {
+        "atMs": 1798487237626,
+        "content": {
+          "arguments": "{\"text\":\"toolu_two\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_two",
+          "callKey": "msg_two/toolu_two",
+          "finishedAtMs": 1798487237705,
+          "input": {
+            "text": "toolu_two"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 8,
+          "partIndex": 0,
+          "resultMessage": "a5de7f10247704e452f1859e39b6ca90b3df297e648ae6415e89d683a08614a9",
+          "schemaPin": "tp1:echo:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487237700,
+          "step": {
+            "completedAtMs": 1798487237626,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "tool": "echo"
+        },
+        "id": "msg_two#0",
+        "kind": "call",
+        "message": "msg_two",
+        "ordinal": 5,
+        "part": "0",
+        "place": "0000000005.00000",
+        "rev": 3,
+        "turn": "run_1347be6350221aff707cc504"
+      },
+      {
+        "atMs": 1798487237755,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487237755,
+            "model": {
+              "model": "claude-haiku-5-5",
+              "provider": "anthropic"
+            }
+          },
+          "text": "Done."
+        },
+        "id": "msg_done#0",
+        "kind": "passage",
+        "message": "msg_done",
+        "ordinal": 7,
+        "part": "0",
+        "place": "0000000007.00000",
+        "rev": 4,
+        "simple": true,
+        "turn": "run_1347be6350221aff707cc504"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "claude-code",
+          "incarnation": "inc_5d6ea91cd5304316882f398955281493",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 5,
+        "simple": true
+      }
+    ],
+    "log": "inc_5d6ea91cd5304316882f398955281493:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_opencode2_refuses": {
+    "asOf": 4,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487241577,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "EACH_TOOL, then answer. OTHER_MODEL_LIMIT",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "EACH_TOOL, then answer. OTHER_MODEL_LIMIT"
+        },
+        "id": "msg_2be31731a0015OPhnaqFkRKMA7",
+        "kind": "arrival",
+        "message": "msg_2be31731a0015OPhnaqFkRKMA7",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487241697,
+        "content": {
+          "arguments": "{\"command\":\"printf EACH_TOOL\",\"description\":\"Print a probe marker\"}",
+          "argumentsTruncated": false,
+          "callId": "call_each",
+          "callKey": "msg_2be317386001HhbIOHFu9x8xuQ/call_each",
+          "finishedAtMs": 1798487241968,
+          "input": {
+            "command": "printf EACH_TOOL",
+            "description": "Print a probe marker"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487241941,
+          "step": {
+            "completedAtMs": 1798487241973,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "msg_2be317386001HhbIOHFu9x8xuQ#0",
+        "kind": "call",
+        "message": "msg_2be317386001HhbIOHFu9x8xuQ",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00000",
+        "rev": 2,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487242170,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487242193,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "msg_2be317507001feuXQXxzbKRSwe#0",
+        "kind": "passage",
+        "message": "msg_2be317507001feuXQXxzbKRSwe",
+        "ordinal": 5,
+        "part": "0",
+        "place": "0000000005.00000",
+        "rev": 3,
+        "simple": true,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "opencode2",
+          "incarnation": "inc_56c3d4cf0d914bcf865212172460dee9",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 4,
+        "simple": true
+      }
+    ],
+    "log": "inc_56c3d4cf0d914bcf865212172460dee9:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_opencode2_takes_a_picked_model_at_its_next_request": {
+    "asOf": 4,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487241572,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "EACH_TOOL, then answer.",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "EACH_TOOL, then answer."
+        },
+        "id": "msg_2be317311001EsSAxpxfR44gEK",
+        "kind": "arrival",
+        "message": "msg_2be317311001EsSAxpxfR44gEK",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487241688,
+        "content": {
+          "arguments": "{\"command\":\"printf EACH_TOOL\",\"description\":\"Print a probe marker\"}",
+          "argumentsTruncated": false,
+          "callId": "call_each",
+          "callKey": "msg_2be31737e0018D6AspPTRL9AeB/call_each",
+          "finishedAtMs": 1798487241968,
+          "input": {
+            "command": "printf EACH_TOOL",
+            "description": "Print a probe marker"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487241933,
+          "step": {
+            "completedAtMs": 1798487241973,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "msg_2be31737e0018D6AspPTRL9AeB#0",
+        "kind": "call",
+        "message": "msg_2be31737e0018D6AspPTRL9AeB",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00000",
+        "rev": 2,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487242080,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487242109,
+            "model": {
+              "model": "wide",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "msg_2be317503001Obl3xa1itC6GD3#0",
+        "kind": "passage",
+        "message": "msg_2be317503001Obl3xa1itC6GD3",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 3,
+        "simple": true,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "opencode2",
+          "incarnation": "inc_93675da43d8444d389d965b00edd030d",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 4,
+        "simple": true
+      }
+    ],
+    "log": "inc_93675da43d8444d389d965b00edd030d:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_opencode2_takes_another_effort_at_its_next_request": {
+    "asOf": 4,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487242365,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "CALL_TOOL:bash, then answer.",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "CALL_TOOL:bash, then answer."
+        },
+        "id": "msg_2be31763f00131WwCNaO3xGJLL",
+        "kind": "arrival",
+        "message": "msg_2be31763f00131WwCNaO3xGJLL",
+        "ordinal": 1,
+        "place": "0000000001.00000",
+        "rev": 1,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487242549,
+        "content": {
+          "arguments": "{\"command\":\"printf PROBE_TOOL\",\"description\":\"Print a probe marker\"}",
+          "argumentsTruncated": false,
+          "callId": "toolu_probe_1",
+          "callKey": "msg_2be317695001C3kaqK4zvT74Nc/toolu_probe_1",
+          "finishedAtMs": 1798487242846,
+          "input": {
+            "command": "printf PROBE_TOOL",
+            "description": "Print a probe marker"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487242818,
+          "step": {
+            "completedAtMs": 1798487242850,
+            "model": {
+              "model": "claude-opus-5-5",
+              "provider": "claude"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "msg_2be317695001C3kaqK4zvT74Nc#0",
+        "kind": "call",
+        "message": "msg_2be317695001C3kaqK4zvT74Nc",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00000",
+        "rev": 2,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "atMs": 1798487242933,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487242949,
+            "model": {
+              "model": "claude-opus-5-5",
+              "provider": "claude"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "msg_2be31786d001zQtJRAQ8HbdxRq#0",
+        "kind": "passage",
+        "message": "msg_2be31786d001zQtJRAQ8HbdxRq",
+        "ordinal": 4,
+        "part": "0",
+        "place": "0000000004.00000",
+        "rev": 3,
+        "simple": true,
+        "turn": "run_033580e53a931da57138b880"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "opencode2",
+          "incarnation": "inc_957235f11f89439e88041830c63dbaad",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 4,
+        "simple": true
+      }
+    ],
+    "log": "inc_957235f11f89439e88041830c63dbaad:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_pi_refuses": {
+    "asOf": 7,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487226360,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "FIRST_CONTACT",
+              "type": "text"
+            }
+          ],
+          "text": "FIRST_CONTACT"
+        },
+        "id": "f517b8b3",
+        "kind": "person",
+        "message": "f517b8b3",
+        "ordinal": 2,
+        "place": "0000000002.00000",
+        "rev": 1,
+        "simple": true
+      },
+      {
+        "atMs": 1798487226392,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487226432,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "ea81dc41#k0",
+        "kind": "passage",
+        "message": "ea81dc41",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00001",
+        "rev": 2,
+        "simple": true
+      },
+      {
+        "atMs": 1798487232343,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "OTHER_MODEL_LIMIT TOOL_TURN HOLD_FIRST_REPLY",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "OTHER_MODEL_LIMIT TOOL_TURN HOLD_FIRST_REPLY"
+        },
+        "id": "ed77fddb",
+        "kind": "arrival",
+        "message": "ed77fddb",
+        "ordinal": 5,
+        "place": "0000000005.00000",
+        "rev": 3,
+        "turn": "run_c32256a65cd2c3cb2fb69e81"
+      },
+      {
+        "atMs": 1798487232437,
+        "content": {
+          "arguments": "{\"command\":\"printf PROBE_TOOL\"}",
+          "argumentsTruncated": false,
+          "callId": "call_probe_2",
+          "callKey": "01a2be31-37ba-77cc-83b5-70546cab0762/249b60b0/call_probe_2",
+          "finishedAtMs": 1798487232550,
+          "input": {
+            "command": "printf PROBE_TOOL"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "resultMessage": "4b5ab5d7",
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487232547,
+          "step": {
+            "completedAtMs": 1798487232530,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "live-de6ae6d5-11ef-47f1-9efb-8bda9664fa9c#0",
+        "kind": "call",
+        "message": "249b60b0",
+        "ordinal": 6,
+        "part": "0",
+        "place": "0000000006.00000",
+        "rev": 4,
+        "turn": "run_c32256a65cd2c3cb2fb69e81"
+      },
+      {
+        "atMs": 1798487232640,
+        "content": {
+          "step": {
+            "completedAtMs": 1798487232666,
+            "model": {
+              "model": "probe-alt",
+              "provider": "probe"
+            }
+          }
+        },
+        "id": "875ca62d",
+        "kind": "empty",
+        "message": "875ca62d",
+        "ordinal": 9,
+        "place": "0000000009.00000",
+        "rev": 5,
+        "turn": "run_c32256a65cd2c3cb2fb69e81"
+      },
+      {
+        "atMs": 1798487234714,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487234724,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "live-b706bedd-3d70-40aa-ae6c-f21c4a34768e#0",
+        "kind": "passage",
+        "message": "e9e0b7cd",
+        "ordinal": 10,
+        "part": "0",
+        "place": "0000000010.00000",
+        "rev": 6,
+        "simple": true,
+        "turn": "run_c32256a65cd2c3cb2fb69e81"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "pi",
+          "incarnation": "inc_06cfae99e9b4424ebf16ac5ca7f8497e",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 7,
+        "simple": true
+      }
+    ],
+    "log": "inc_06cfae99e9b4424ebf16ac5ca7f8497e:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_pi_takes_a_picked_model_at_its_next_request": {
+    "asOf": 6,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487226351,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "FIRST_CONTACT",
+              "type": "text"
+            }
+          ],
+          "text": "FIRST_CONTACT"
+        },
+        "id": "5bd798f9",
+        "kind": "person",
+        "message": "5bd798f9",
+        "ordinal": 2,
+        "place": "0000000002.00000",
+        "rev": 1,
+        "simple": true
+      },
+      {
+        "atMs": 1798487226382,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487226420,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "9e9ebf07#k0",
+        "kind": "passage",
+        "message": "9e9ebf07",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00001",
+        "rev": 2,
+        "simple": true
+      },
+      {
+        "atMs": 1798487232259,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "PICKED TOOL_TURN HOLD_FIRST_REPLY",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "PICKED TOOL_TURN HOLD_FIRST_REPLY"
+        },
+        "id": "6074da3e",
+        "kind": "arrival",
+        "message": "6074da3e",
+        "ordinal": 5,
+        "place": "0000000005.00000",
+        "rev": 3,
+        "turn": "run_1ade00b39749f3fdce544fd5"
+      },
+      {
+        "atMs": 1798487232365,
+        "content": {
+          "arguments": "{\"command\":\"printf PROBE_TOOL\"}",
+          "argumentsTruncated": false,
+          "callId": "call_probe_2",
+          "callKey": "01a2be31-37aa-75eb-a50c-2ddd347b43e4/ba763da6/call_probe_2",
+          "finishedAtMs": 1798487232488,
+          "input": {
+            "command": "printf PROBE_TOOL"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "resultMessage": "b08cfe0c",
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487232482,
+          "step": {
+            "completedAtMs": 1798487232465,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "live-97008051-39bf-456f-bbdb-c0dfb86593c7#0",
+        "kind": "call",
+        "message": "ba763da6",
+        "ordinal": 6,
+        "part": "0",
+        "place": "0000000006.00000",
+        "rev": 4,
+        "turn": "run_1ade00b39749f3fdce544fd5"
+      },
+      {
+        "atMs": 1798487232585,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487232594,
+            "model": {
+              "model": "probe-alt",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "live-f707e06e-14db-4082-84d8-5f6d5fd2e257#0",
+        "kind": "passage",
+        "message": "90a050b0",
+        "ordinal": 9,
+        "part": "0",
+        "place": "0000000009.00000",
+        "rev": 5,
+        "simple": true,
+        "turn": "run_1ade00b39749f3fdce544fd5"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "pi",
+          "incarnation": "inc_69c90dcbf39842bd8145003fe89d9bdd",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 6,
+        "simple": true
+      }
+    ],
+    "log": "inc_69c90dcbf39842bd8145003fe89d9bdd:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "real_pi_takes_another_thinking_level_at_its_next_request": {
+    "asOf": 6,
+    "atMs": 1797940800000,
+    "entries": [
+      {
+        "atMs": 1798487227204,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "FIRST_CONTACT",
+              "type": "text"
+            }
+          ],
+          "text": "FIRST_CONTACT"
+        },
+        "id": "df6aaac8",
+        "kind": "person",
+        "message": "df6aaac8",
+        "ordinal": 2,
+        "place": "0000000002.00000",
+        "rev": 1,
+        "simple": true
+      },
+      {
+        "atMs": 1798487227219,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487227250,
+            "model": {
+              "model": "probe",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "aca53743#k0",
+        "kind": "passage",
+        "message": "aca53743",
+        "ordinal": 3,
+        "part": "0",
+        "place": "0000000003.00001",
+        "rev": 2,
+        "simple": true
+      },
+      {
+        "atMs": 1798487232232,
+        "content": {
+          "network": "unknown",
+          "parts": [
+            {
+              "partIndex": 0,
+              "partKey": "0",
+              "text": "THINK_MORE TOOL_TURN HOLD_FIRST_REPLY",
+              "type": "text"
+            }
+          ],
+          "sentBy": {
+            "module": "prefrontal-core"
+          },
+          "text": "THINK_MORE TOOL_TURN HOLD_FIRST_REPLY"
+        },
+        "id": "db6cb8a9",
+        "kind": "arrival",
+        "message": "db6cb8a9",
+        "ordinal": 5,
+        "place": "0000000005.00000",
+        "rev": 3,
+        "turn": "run_14412a519101a65894b13012"
+      },
+      {
+        "atMs": 1798487232311,
+        "content": {
+          "arguments": "{\"command\":\"printf PROBE_TOOL\"}",
+          "argumentsTruncated": false,
+          "callId": "call_probe_2",
+          "callKey": "01a2be31-3b18-7112-a77c-51c0d96544f9/4037fff4/call_probe_2",
+          "finishedAtMs": 1798487232445,
+          "input": {
+            "command": "printf PROBE_TOOL"
+          },
+          "inputTruncatedFields": [],
+          "outputBytes": 13,
+          "partIndex": 0,
+          "resultMessage": "e2a2d83c",
+          "schemaPin": "tp1:bash:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",
+          "startedAtMs": 1798487232440,
+          "step": {
+            "completedAtMs": 1798487232421,
+            "model": {
+              "model": "probe-think",
+              "provider": "probe"
+            }
+          },
+          "tool": "bash"
+        },
+        "id": "live-7e37c21b-0252-4e96-b0d8-de66ea9400ee#0",
+        "kind": "call",
+        "message": "4037fff4",
+        "ordinal": 6,
+        "part": "0",
+        "place": "0000000006.00000",
+        "rev": 4,
+        "turn": "run_14412a519101a65894b13012"
+      },
+      {
+        "atMs": 1798487232526,
+        "content": {
+          "final": true,
+          "network": "unknown",
+          "partIndex": 0,
+          "step": {
+            "completedAtMs": 1798487232535,
+            "model": {
+              "model": "probe-think",
+              "provider": "probe"
+            }
+          },
+          "text": "PROBE_DONE"
+        },
+        "id": "live-848253ec-4756-430f-a66b-9c9520305d05#0",
+        "kind": "passage",
+        "message": "ec4d2c48",
+        "ordinal": 8,
+        "part": "0",
+        "place": "0000000008.00000",
+        "rev": 5,
+        "simple": true,
+        "turn": "run_14412a519101a65894b13012"
+      },
+      {
+        "content": {
+          "activity": {
+            "atMs": 5000,
+            "state": "idle"
+          },
+          "attachments": {
+            "maxFiles": 4,
+            "maxImages": 4
+          },
+          "harness": "pi",
+          "incarnation": "inc_fb419a038e004cd3b5ee6d6c21f6b4d9",
+          "lastRun": {
+            "runId": "fixture-run",
+            "state": "completed"
+          }
+        },
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 6,
+        "simple": true
+      }
+    ],
+    "log": "inc_fb419a038e004cd3b5ee6d6c21f6b4d9:0",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  }
+}

@@ -252,11 +252,13 @@ struct VoiceWordList: Equatable, Sendable {
     let privacy: VoicePrivacy
     let biasRemote: Bool
     var order: VoiceMessageOrder? = nil
+    /// The most likely words stand first, whatever their weight (`spelled(from:)`).
+    var isInOrder = false
 
-    /// The words for the phone's recognizer, heaviest first. The recognizer
+    /// The words for the phone's recognizer, the most likely first. The recognizer
     /// works best with a short list, so it gets at most `limit`.
     func contextualStrings(limit: Int = 100) -> [String] {
-        Array(terms.sorted { $0.weight > $1.weight }.map(\.text).prefix(limit))
+        Array((isInOrder ? terms : terms.sorted { $0.weight > $1.weight }).map(\.text).prefix(limit))
     }
 }
 

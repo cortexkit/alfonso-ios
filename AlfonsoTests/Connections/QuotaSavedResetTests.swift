@@ -39,7 +39,7 @@ private enum ResetSamples {
 struct QuotaSavedResetVectorTests {
     @Test func theSamplesMatchTheirPinnedDigests() throws {
         let sums = try ResetSamples.data("SHA256SUMS")
-        #expect(ResetSamples.sha256(sums) == "2b914882470aa4ec51695a346bc569df13c99cbfd412d5f08ae11f929abff89a",
+        #expect(ResetSamples.sha256(sums) == "1c0623ae39f7ddc154b83116f821cc8f4666080ecd3e125ad68376ec5662fae3",
                 "quota-phone-v2.2's SHA256SUMS changed")
         let lines = String(decoding: sums, as: UTF8.self).split(separator: "\n")
         #expect(lines.count == 15, "SHA256SUMS no longer lists the fifteen files")

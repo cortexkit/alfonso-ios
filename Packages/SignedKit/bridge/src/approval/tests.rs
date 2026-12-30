@@ -8,6 +8,7 @@ use serde_json::value::to_raw_value;
 use super::*;
 use crate::signed_kit_free_reply;
 
+mod glance_tests;
 mod stories;
 
 const START: i64 = 1_800_000_000_000;
@@ -47,10 +48,13 @@ struct Wire(*mut RulesApproval);
 
 impl Wire {
     fn new(now: Now) -> Self {
-        let value = time(now).to_string();
+        Self::start(now, json!([])).expect("an empty log is a good one")
+    }
+
+    fn start(now: Now, transfers: Value) -> Option<Self> {
+        let value = json!({"now": time(now), "transfers": transfers}).to_string();
         let handle = unsafe { rules_approval_new(value.as_ptr(), value.len()) };
-        assert!(!handle.is_null());
-        Self(handle)
+        (!handle.is_null()).then_some(Self(handle))
     }
 
     fn event(&self, now: Now, event: Value) -> Value {
@@ -68,8 +72,8 @@ impl Wire {
         c_reply(|reply| unsafe { rules_approval_know(self.0, app.as_ptr(), app.len(), reply) })
     }
 
-    fn may_leave(&self, number: u64) -> Value {
-        let request = json!({"answer": number}).to_string();
+    fn may_leave(&self, number: u64, steady: i64) -> Value {
+        let request = json!({"answer": number, "steady": steady}).to_string();
         c_reply(|reply| unsafe {
             rules_approval_may_leave(self.0, request.as_ptr(), request.len(), reply)
         })
@@ -100,7 +104,7 @@ impl Walk {
         };
         Self {
             wire: Wire::new(now),
-            direct: Approval::new(now),
+            direct: Approval::with_transfer_attempts(now, Ok(vec![])).unwrap(),
             now,
             previous_page: None,
             ids: Ids::default(),
@@ -126,7 +130,9 @@ impl Walk {
         let page = self.direct.page();
         let app = AppSays::default();
         let actions: Vec<_> = (self.actions.iter())
-            .map(|action| self.ids.say(action, self.direct.reading().as_ref(), &app))
+            .map(|action| {
+                (self.ids).say(action, self.direct.reading().as_ref(), &app, &self.direct)
+            })
             .collect();
         self.ids.finish(end);
         assert!(
@@ -161,6 +167,10 @@ impl Walk {
             .map(|page| app.page(page));
         assert!(says["words"] == json!(words), "different words on {tag}");
         self.previous_page = page;
+        assert_eq!(
+            says["settled_transfers"],
+            self.direct.take_settled_transfer_attempts().say()
+        );
         assert_eq!(says["wake_at"], json!(self.direct.wake_at()));
         assert_eq!(says["knows_who_signs"], self.direct.knows_who_signs());
         assert_eq!(says["could_take_a_tap"], self.direct.could_take_a_tap());
@@ -174,6 +184,20 @@ impl Walk {
         let result = says.clone();
         self.replies.push(reply);
         result
+    }
+
+    /// The entry as the rules' own type.
+    fn direct_attempt(&self, entry: &Value) -> TransferAttempt {
+        let text = |name: &str| entry[name].as_str().unwrap().to_owned();
+        let (statement, envelope) = (text("statement_sha256"), text("envelope_sha256"));
+        TransferAttempt::new(
+            text("computer"),
+            text("id"),
+            statement,
+            envelope,
+            &text("pairing"),
+        )
+        .unwrap()
     }
 
     fn step_empty(&mut self, tag: &str, event: Event) -> Value {
@@ -458,7 +482,7 @@ fn a_panicked_handle_is_dead_even_with_an_unreadable_later_request() {
     let panic = panics(&wire);
     assert_eq!(panic, json!({"refused": {"panicked": {}}}));
     assert_eq!(wire.request(PRIVATE), json!({"refused": {"ended": {}}}));
-    assert_eq!(wire.may_leave(1), json!({"ok": false}));
+    assert_eq!(wire.may_leave(1, 0), json!({"ok": false}));
 }
 
 fn panics(wire: &Wire) -> Value {

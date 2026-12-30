@@ -192,7 +192,9 @@ struct RemovedPhoneLeavesTests {
             #expect(stores.accountDeletionGate.removalToShow == .init(reason: .removedHere, losses: Self.expected))
             #expect(stores.accountDeletionGate.allowsCredential(accountID: Self.account), "the same person may come back")
             #expect(DeviceTokenStore(in: stores).load() == nil)
-            #expect(await stores.outboxPersistence.loadAll().isEmpty)
+            let reopened = AppStores(relaunching: stores)
+            await reopened.outbox.start()
+            #expect(reopened.outbox.messages().isEmpty)
             #expect(await stores.unsentDrafts.all().isEmpty)
 
             let relaunched = RootViewController(environment: self.environment(stores), activity: UserActivityMonitor(),
@@ -221,16 +223,17 @@ struct RemovedPhoneLeavesTests {
             }
 
             // The ended app writes nothing any more.
-            stores.messageOutbox.stop()
+            await stores.outbox.stop()
             let relaunched = AppStores(relaunching: stores)
             AppStores.use(relaunched)
-            await relaunched.messageOutbox.start(persistence: relaunched.outboxPersistence, makeSender: { _, _ in nil })
+            await relaunched.outbox.start()
             try await environment(relaunched).leaveRemovedAccount()
 
             let gate = relaunched.accountDeletionGate
             #expect(!gate.isDeleted)
             #expect(gate.removalToShow == .init(reason: .removedElsewhere, losses: Self.expected))
-            #expect(await relaunched.outboxPersistence.loadAll().isEmpty)
+            await relaunched.outbox.start()
+            #expect(relaunched.outbox.messages().isEmpty)
             #expect(relaunched.askDrafts.all.isEmpty)
             #expect(await relaunched.unsentDrafts.all().isEmpty)
             #expect(PairedComputerList.load().isEmpty)
@@ -274,19 +277,21 @@ struct RemovedPhoneLeavesTests {
             let environment = environment(stores)
             try await environment.leaveRemovedAccount()
             #expect(gate.reason == .accountDeleted, "that way is only for a removal")
-            #expect(await stores.outboxPersistence.loadAll().count == 2)
+            #expect(stores.outbox.messages().count == 3)
 
             try await environment.signInAfterAccountDeletion()
 
             #expect(!gate.isDeleted && gate.removalToShow == nil && gate.losses == nil)
             #expect(!gate.allowsCredential(accountID: Self.account))
-            #expect(Set(await stores.outboxPersistence.loadAll().map(\.message.text)) == ["Waits", "May be there"])
+            let relaunched = AppStores(relaunching: stores)
+            await relaunched.outbox.start()
+            #expect(Set(relaunched.outbox.messages().map(\.text)) == ["Waits", "May be there", "A post"])
             #expect(await stores.unsentDrafts.all().map(\.text) == ["A draft"])
-            #expect(AppStores(relaunching: stores).unsentDrafts.text(
+            #expect(relaunched.unsentDrafts.text(
                 for: .init(computer: "computer", place: .chat, id: "another chat")) == "A draft", "the next launch deleted it")
             #expect(stores.askDrafts.all.count == 1)
             #expect(stores.reviews.drafts?.all.count == 1)
-            #expect(RoomPostOutbox(directory: stores.places.roomPostOutbox) { _ in nil }.all.map(\.request.text) == ["A post"])
+            #expect(PairedComputerList.load().isEmpty)
             #expect(FileManager.default.fileExists(atPath: stores.places.sentMessages.path))
         }
     }
@@ -308,19 +313,19 @@ struct RemovedPhoneLeavesTests {
 
     @Test func aCallWithoutAnAnswerIsOnItsWayUntilItHasOne() async throws {
         try await withStores { stores in
-            func onTheWay() async -> [ThingOnTheWay] { await AccountLosses.read(from: stores, roomPosts: []).onTheWay }
+            func onTheWay() async -> [ThingOnTheWay] { await AccountLosses.read(from: stores).onTheWay }
             let calls = stores.callsUnderWay
             #expect(calls.began("ask.get", params: [:]) == nil)
             let answer = calls.began("ask.persist_answer", params: ["requestID": .string("ask")])
             stores.askDrafts.save(PreservedDraft(question: "Q", answer: "Yes"), for: .init(computerID: "c", requestID: "ask"))
             #expect(await onTheWay() == [.answer])
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).lost.isEmpty, "sent words may have arrived")
+            #expect(await AccountLosses.read(from: stores).lost.isEmpty, "sent words may have arrived")
 
             calls.ended(answer, lostReplyEffect: "effect")
             #expect(await onTheWay() == [.answer])
             calls.settled(effect: "effect")
             #expect(await onTheWay().isEmpty)
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).lost == [.answer])
+            #expect(await AccountLosses.read(from: stores).lost == [.answer])
         }
     }
 
@@ -331,25 +336,25 @@ struct RemovedPhoneLeavesTests {
             try stores.vaultAnswers.write(.yes(line: .init(
                 card: .init(computer: "computer", id: "card", round: 1), vault: "vault", content: "answer")))
             let vaultCall = try #require(stores.callsUnderWay.began(operation.rawValue, params: [:]))
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval])
+            #expect(await AccountLosses.read(from: stores).onTheWay == [.approval])
             stores.callsUnderWay.ended(vaultCall, lostReplyEffect: "vault-effect")
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval])
+            #expect(await AccountLosses.read(from: stores).onTheWay == [.approval])
 
             let ordinaryCall = try #require(stores.callsUnderWay.began(FedOperation.consentAnswer.rawValue, params: [:]))
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).onTheWay == [.approval, .approval])
+            #expect(await AccountLosses.read(from: stores).onTheWay == [.approval, .approval])
             stores.callsUnderWay.ended(ordinaryCall)
             try stores.vaultAnswers.write(.yes(line: .init(
                 card: .init(computer: "computer", id: "card", round: 2), vault: "vault", content: "answer")))
-            #expect(await AccountLosses.read(from: AppStores(relaunching: stores), roomPosts: []).onTheWay == [.approval])
+            #expect(await AccountLosses.read(from: AppStores(relaunching: stores)).onTheWay == [.approval])
         }
     }
 
     @Test func aRecordingCountsUntilItIsText() async throws {
         try await withStores { stores in
             let recording = stores.voiceRecordings.newRecording(fileExtension: "wav")
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).lost == [.voiceMessages(1)])
+            #expect(await AccountLosses.read(from: stores).lost == [.voiceMessages(1)])
             stores.voiceRecordings.gotText(recording)
-            #expect(await AccountLosses.read(from: stores, roomPosts: []).lost.isEmpty)
+            #expect(await AccountLosses.read(from: stores).lost.isEmpty)
         }
     }
 
@@ -360,28 +365,29 @@ struct RemovedPhoneLeavesTests {
     private func fill(_ stores: AppStores) async throws {
         AppStoresSwapTests().pairComputer()
         try DeviceTokenStore(in: stores).store(Self.token(id: "first"))
-        for (id, text, arrived) in [("one", "Waits", false), ("two", "May be there", true)] {
-            #expect(await stores.outboxPersistence.save(.init(
-                recordID: id, session: "chat", text: text, createdAt: Date(), attachments: [], phase: arrived ? .held : .pending,
-                problem: arrived ? .shareMayHaveArrived(since: Date()) : nil, mayHaveArrived: arrived, computer: "computer",
-                agentID: "moss"), attachments: []) != nil)
-        }
-        await stores.messageOutbox.start(persistence: stores.outboxPersistence, makeSender: { _, _ in nil })
-        // Until its first try has ended, a message may be on its way.
-        try await readTestProgress("the first message is still being tried") {
-            await stores.outboxPersistence.loadAll().allSatisfy { $0.message.phase == .held }
-        }
-        let posts = RoomPostOutbox(directory: stores.places.roomPostOutbox) { _ in nil }
-        // Until its first try has ended, a post may be on its way.
-        await (try posts.enqueue(.init(destination: .init(computer: "computer", roomId: "room"), sendId: UUID().uuidString,
-                                       text: "A post", urgent: false)))?.value
+        let computer = PretendSendingComputer("computer")
+        stores.sendingComputers.follow([computer])
+        try #require(await WatchTestSupport.eventually { stores.sendingComputers.all["computer"] == .away })
+        await stores.outbox.start()
+        let written = Int64(Date().timeIntervalSince1970 * 1000)
+        let letter = SendingRig.letter("Waits", to: "moss", written: written)
+        try #require(await stores.outbox.send(letter, from: .init()) == .done(id: letter.id))
+        let unknown = OutboxDriver.newID()
+        let chat = OutboxDriver.Rules.Address(computer: "computer", harness: "h", session: "chat")
+        try #require(await stores.outbox.takeIn(.init(id: unknown, firstID: nil, to: .fonso(fonso: "moss", mode: .steer),
+            text: "May be there", files: [], written: written, was: .mayHaveLeft(door: .chat(chat), firstAt: written, given: [])),
+            from: .init()) == .done(id: unknown))
+        let post = OutboxDriver.newID()
+        try #require(await stores.outbox.send(.init(id: post, to: .room(
+            room: .init(computer: "computer", room: "room"), urgent: false, answers: nil),
+            text: "A post", files: [], written: written), from: .init()) == .done(id: post))
         stores.unsentDrafts.setText("A draft", for: .init(computer: "computer", place: .chat, id: "another chat"))
         await stores.unsentDrafts.settledForTesting()
         stores.askDrafts.save(PreservedDraft(question: "Q", answer: "Perhaps"), for: .init(computerID: "computer", requestID: "ask"))
         let drafts = try #require(stores.reviews.drafts)
         try drafts.save(ReviewNoteDraft(kind: .comment, text: "A note"), for: .init(computer: "computer", subject: .review("review")))
         try drafts.finishWriting()
-        _ = await stores.sentMessages.append(SentMessage(id: "sent", text: "Sent"), forSession: "chat")
+        await stores.sentMessages.keep(SentMessage(id: "sent", text: "Sent"), forSession: "chat")
     }
 
     private func environment(_ stores: AppStores, endingAt step: Step? = nil) -> AppEnvironment {

@@ -4,17 +4,6 @@ import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-/// Fails each send before anything leaves the phone, so the outbox keeps
-/// holding the message and does not try again for an hour.
-private actor TimelineOfflineSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        throw UndispatchedCallError(ManagementCallError(message: "offline"))
-    }
-}
-
 /// How the chat's screen draws messages this phone sent alongside the entries
 /// Chat Views serves.
 @MainActor
@@ -35,30 +24,25 @@ struct ChatTimelineTests {
     /// takes over is drawn once in its list place, and the other keeps its own
     /// row at the end while replies arrive around it.
     @Test func aListedSendReplacesOnlyItsOwnLocalRowWhileAnotherWaits() async throws {
-        let session = UUID().uuidString
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        let first = SentMessage(id: "send-1", text: "first", sentAt: Date(timeIntervalSince1970: 1_800_000_000))
-        let second = SentMessage(id: "send-2", text: "second", sentAt: Date(timeIntervalSince1970: 1_800_000_001))
-        for record in [first, second] { await store.append(record, forSession: session) }
-
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        let sender = TimelineOfflineSender()
-        for record in [first, second] {
-            outbox.enqueue(record: record, session: session, computer: nil, attachments: [],
-                           sender: sender, store: store, route: .occipital)
-        }
+        let rig = SendingRig()
+        let first = SendingRig.letter("first", id: "send-1")
+        let second = SendingRig.letter("second", id: "send-2")
         let computer = ChatListComputer([.passage("on it", message: 1), .chat(isWorking: false)])
+        rig.studio.chat = computer
+        rig.studio.answers("session.enqueue_user_message", .body(#"{"ok":true}"#), .notRun("fed_target_unavailable"))
+        rig.studio.comes()
+        #expect(await rig.driver.send(first, from: .init()) == .done(id: first.id))
+        #expect(await rig.driver.send(second, from: .init()) == .done(id: second.id))
         let screen = try ChatScreenSupport.makeScreen(
-            client: computer, session: session, sender: sender, store: store, outbox: outbox)
+            client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         let chat = screen.controller
         defer {
             chat.invalidateSessionRoute()
             screen.window.isHidden = true
             screen.window.rootViewController = nil
-            outbox.stop()
         }
 
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.hasAnswered && chat.sentMessages.count == 2 && !chat.isPreparingRows
                 && chat.drawnRows.compactMap(\.sentRecord).map(\.id) == [first.id, second.id]

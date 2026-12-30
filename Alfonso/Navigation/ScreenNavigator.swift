@@ -15,6 +15,7 @@ enum ScreenRoute: Hashable {
     case connections(ConnectionsRoute)
     case elicitation(ElicitationRoute)
     case signIns(SignInsRoute)
+    case removedComputerKeys(RemovedComputerKeysRoute)
 }
 
 @MainActor

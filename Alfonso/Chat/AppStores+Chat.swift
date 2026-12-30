@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 
 extension AppStores {
     @MainActor var sendEffect: SendEffectSettings { mainStore { SendEffectSettings(defaults: settings) } }
@@ -6,13 +7,17 @@ extension AppStores {
 
     // MARK: What waits to be sent
 
-    var outboxPersistence: OutboxPersistence { store { OutboxPersistence(directory: places.outbox) } }
-    var chatUploads: ChatUploadStore { store { ChatUploadStore(root: places.chatUploads) } }
+    @MainActor var written: WrittenStore {
+        mainStore {
+            WrittenStore(directory: places.written, legacy: places.unsentDrafts,
+                         protectedDataAvailable: UIApplication.shared.isProtectedDataAvailable)
+        }
+    }
 
     @MainActor var unsentDrafts: UnsentDraftStore {
         mainStore {
             UnsentDraftStore(
-                directory: places.unsentDrafts, holdsBackgroundTime: reachesOutside,
+                storage: written, holdsBackgroundTime: reachesOutside,
                 pairedComputers: { [weak self] in
                     // Nil says the paired computers can't be read, which removes no draft.
                     guard let self else { return nil }
@@ -25,12 +30,20 @@ extension AppStores {
         }
     }
 
-    @MainActor var messageOutbox: MessageOutbox {
+    @MainActor var sendingComputers: SendingComputers {
+        mainStore { SendingComputers(hasEnded: { [weak self] id in
+            self.map { EndedPairings.computers($0.settings).contains(id) } ?? true
+        }) }
+    }
+
+    /// Everything that the person has sent from this phone and that hasn't arrived for sure: messages to Fonsos and posts in rooms.
+    @MainActor var outbox: OutboxDriver {
+        mainStore { OutboxDriver(store: written, drafts: unsentDrafts, computers: sendingComputers) }
+    }
+
+    @MainActor var outboxFollower: OutboxFollower {
         mainStore {
-            MessageOutbox(
-                sharePhotoRoot: ShareFolder.folder(in: groupFolder), uploadStore: chatUploads,
-                holdsBackgroundTime: reachesOutside, requiresDurableShareHandoff: true,
-                messageStopped: { [weak self] in self?.stoppedMessageAlerts.messageStopped(in: $0) })
+            OutboxFollower(outbox: outbox, store: sentMessages) { [weak self] in self?.stoppedMessageAlerts.messageStopped(in: $0) }
         }
     }
 
@@ -61,5 +74,4 @@ extension AppStores {
     // MARK: Kept only in memory
 
     @MainActor var chatLinks: ChatLinks { mainStore { ChatLinks(canOpenWeb: reachesOutside) } }
-    var attachmentLimits: ChatAttachmentLimitsStore { store { ChatAttachmentLimitsStore() } }
 }

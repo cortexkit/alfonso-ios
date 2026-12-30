@@ -1,4 +1,5 @@
 import Foundation
+import SubcFed
 
 struct HarnessMoveSummary: Codable, Equatable, Sendable {
     let switchId: String
@@ -71,6 +72,8 @@ struct HarnessMoveRecord: Decodable, Equatable, Sendable {
         let code: String
         /// The module that refused or didn't answer the step.
         let module: String?
+        /// Why the move stopped. Nil from an older computer.
+        let causes: Trouble.Causes?
 
         private enum CodingKeys: String, CodingKey { case code, detail }
         private struct Detail: Decodable { let module: String? }
@@ -80,6 +83,7 @@ struct HarnessMoveRecord: Decodable, Equatable, Sendable {
             code = try fields.decode(String.self, forKey: .code)
             // A detail this version can't read leaves the move readable.
             module = (try? fields.decode(Detail.self, forKey: .detail))?.module
+            causes = Trouble.Causes(detail: try? FedJSONValue(from: decoder), message: nil)
         }
     }
 

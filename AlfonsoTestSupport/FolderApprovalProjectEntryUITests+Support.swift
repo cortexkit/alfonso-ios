@@ -4,13 +4,13 @@ import UIKit
 @testable import Alfonso
 
 actor ProjectFolderPeer: ManagementCatalogSource {
-    nonisolated let folders: FolderApprovalDispatchClient
+    nonisolated let folders: PretendFolders
     nonisolated let watch = ScriptedWatch()
     private let projectID: String
     private(set) var watchCount = 0
     private(set) var answers: [[String: String]] = []
 
-    init(folders: FolderApprovalDispatchClient, projectID: String) {
+    init(folders: PretendFolders, projectID: String) {
         self.folders = folders
         self.projectID = projectID
     }
@@ -18,12 +18,12 @@ actor ProjectFolderPeer: ManagementCatalogSource {
     nonisolated func presenceComputer(key: String) -> OperatorPresenceService.Computer {
         .init(id: key, name: "Studio", identity: ObjectIdentifier(self), client: self, availability: { .offered },
               changes: { AsyncStream { _ in } }, openWatch: { await self.openWatch() },
-              liveSession: { self.folders.session.current })
+              liveSession: { self.folders.presenceSessionSerial() })
     }
 
     private func openWatch() -> OperatorPresenceSubscription {
         watchCount += 1
-        return OperatorPresenceSubscription(watch: watch, session: folders.session.current, includesShared: false)
+        return OperatorPresenceSubscription(watch: watch, session: folders.presenceSessionSerial() ?? 0, includesShared: false)
     }
 
     func reachabilityChanges(includeSessionReplacements: Bool, includeCatalogChanges: Bool) async -> AsyncStream<Void> {

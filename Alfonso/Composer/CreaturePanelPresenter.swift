@@ -178,6 +178,8 @@ final class CreaturePanelPresenter {
         panel.configure(content)
     }
 
+    var isOpen: Bool { state != .closed }
+
     func toggle(animated: Bool) {
         state == .closed ? open(animated: animated) : close(animated: animated)
     }

@@ -55,6 +55,60 @@
         }
       }
     },
+    "open_automations": {
+      "comment": "Button beside a sentence, such as \"3 automations are off. Switch on those that you still need.\" It leads to the page with the automations.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Automations"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomasyonlar sayfasını aç"
+          }
+        }
+      }
+    },
+    "open_computers": {
+      "comment": "Button beside a sentence, such as \"The lost computer is still in your account.\" It leads to the list of the person's computers.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Computers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayarlar sayfasını aç"
+          }
+        }
+      }
+    },
+    "open_fonsos": {
+      "comment": "Button beside a sentence, such as \"Wake your 5 Fonsos.\" It leads to the home screen with the person's Fonsos.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonsolar sayfasını aç"
+          }
+        }
+      }
+    },
     "open_permissions": {
       "comment": "Button below a reason why something didn’t work. It opens the page “Permissions”, where the person sees and changes what Fonsos and services may do.",
       "extractionState": "manual",

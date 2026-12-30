@@ -58,6 +58,7 @@ actor OneComputerVault: ManagementClient {
     private(set) var sent: [Sent] = []
     private var rows = Data("[]".utf8)
     private var programs = Data("[]".utf8)
+    private var reports = Data("[]".utf8)
     private var listed: Bool? = true
     private var provided: Set<String> = []
     private var isSilent = false
@@ -78,6 +79,11 @@ actor OneComputerVault: ManagementClient {
     func setRows(_ rows: Data) { self.rows = rows }
     /// The passwords for programs that other computers have (`programs_elsewhere`).
     func setPrograms(_ programs: [[String: Any]]) throws { self.programs = try JSONSerialization.data(withJSONObject: programs) }
+    /// What other computers say that they allow (`shown_grants`).
+    func setReports(_ reports: Data) { self.reports = reports }
+    /// Whether the vault has heard everything from the other computers.
+    func setCatchUp(_ value: Bool) { isCaughtUp = value }
+    private var isCaughtUp = true
     func lists(_ value: Bool?) { listed = value }
     /// What the vault module says that it can do beyond its operations.
     func provide(_ capabilities: Set<String>) { provided = capabilities }
@@ -94,6 +100,7 @@ actor OneComputerVault: ManagementClient {
     func calls(_ operation: FedOperation) -> [OneComputerRequest] {
         sent.filter { $0.method == operation.rawValue }.map { OneComputerRequest($0.params) }
     }
+    func asked(_ operation: FedOperation) -> Int { sent.count { $0.method == operation.rawValue } }
     /// Every request that isn't a read.
     var changes: [String] {
         let reads: Set<String> = Set([FedOperation.secretHome, .secretList, .secretDepositKeys, .secretPhoneKeysRegister, .connectorsList]
@@ -124,7 +131,8 @@ actor OneComputerVault: ManagementClient {
         case FedOperation.secretList.rawValue:
             await listGate?.wait()
             if isSilent { throw FedFailure.disconnected }
-            return Data(#"{"mode":"fleet","catch_up":{"complete":true},"programs_elsewhere":"#.utf8) + programs
+            return Data(#"{"mode":"fleet","catch_up":{"complete":\#(isCaughtUp)},"programs_elsewhere":"#.utf8) + programs
+                + Data(#","shown_grants":"#.utf8) + reports
                 + Data(#","secrets":"#.utf8) + rows + Data("}".utf8)
         case FedOperation.connectorsList.rawValue:
             return Data(#"{"rows":"#.utf8) + rows + Data("}".utf8)
@@ -194,12 +202,12 @@ struct OneComputerRig {
     let kept = KeptOnOneComputer()
     let page: SecretsViewModel
 
-    init(withWorkshop: Bool = false, names: [String] = ["Studio", "Laptop", "Workshop"]) {
+    init(withWorkshop: Bool = false, names: [String] = ["Studio", "Laptop", "Workshop"], headStart: Duration = SecretHomeProbe.headStart) {
         let vaults = [studio, laptop] + (withWorkshop ? [workshop] : [])
         let keys = SecretSessionFixture()
         page = SecretsViewModel(home: SecretsHomeModel(
             computers: zip(vaults, names).map { SecretHomeComputer(key: $0.computerID ?? "", name: $1, client: $0) },
-            deadline: { _ in try await Task.sleep(for: .seconds(60)) },
+            deadline: { _ in try await Task.sleep(for: .seconds(60)) }, headStart: headStart,
             makeSession: { client in
                 SecretVaultSession(client: client, keyStore: keys.keyStore, deviceFingerprint: { SecretSessionFixture.phoneFingerprint })
             }), kept: kept)

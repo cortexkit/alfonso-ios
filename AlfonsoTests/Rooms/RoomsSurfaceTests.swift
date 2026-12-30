@@ -116,7 +116,8 @@ import UIKit
 
         // View-model level: the receipt tracks the post until the next read
         // shows it in the transcript.
-        let model = RoomsViewModel(client: RoomsFixtureClient())
+        let roomClient = HeldPostClient()
+        let model = RoomsViewModel(client: roomClient, outbox: RoomSendingFixture([roomClient]).outbox)
         await model.openRoom("room_fixture_meeting")
         #expect(model.events.count == 4)
 
@@ -124,28 +125,43 @@ import UIKit
         await model.post()
         #expect(model.composerText.isEmpty) // cleared on success
         #expect(model.events.count == 4)
-        let receipt = try #require(model.pendingPosts.first)
-        #expect(receipt.write.text == "Human signing off — ship it.")
-        #expect(receipt.write.state == .committed)
+        let pending = try #require(model.pendingPosts.first)
+        #expect(pending.write.text == "Human signing off — ship it.")
+        try #require(await WatchTestSupport.eventually { await roomClient.isWaiting })
+        let event = try #require(await roomClient.postEvent)
+        await roomClient.release()
 
         await model.refreshOpenRoom()
         #expect(model.events.count == 5)
-        #expect(model.events.last?.eventId == receipt.id)
+        #expect(model.events.last?.eventId == event.id && model.events.last?.body?.sendId == pending.id)
         #expect(model.events.last?.body?.text == "Human signing off — ship it.")
-        #expect(model.pendingPosts.isEmpty)
+        #expect(await WatchTestSupport.eventually { model.pendingPosts.isEmpty })
     }
 
     private actor HeldPostClient: ManagementClient {
         private let fixture = RoomsFixtureClient()
+        private(set) var postEvent: (id: String, sendID: String)?
         private var reply: CheckedContinuation<Void, Never>?
         private var didRelease = false
         var isWaiting: Bool { reply != nil }
 
         func call(method: String, params: [String: any Sendable]) async throws -> Data {
-            if method == FedOperation.roomsPost.rawValue, !didRelease {
-                await withCheckedContinuation { reply = $0 }
+            let response = try await fixture.call(method: method, params: params)
+            if method == FedOperation.roomsPost.rawValue, let sendID = params["sendId"] as? String {
+                let receipt = try JSONDecoder().decode(RoomWriteReceipt.self, from: response)
+                postEvent = (receipt.eventId, sendID)
+                if !didRelease { await withCheckedContinuation { reply = $0 } }
+            } else if method == FedOperation.roomsReadForUser.rawValue, let postEvent,
+                      var read = try JSONSerialization.jsonObject(with: response) as? [String: Any],
+                      var events = read["events"] as? [[String: Any]],
+                      let index = events.firstIndex(where: { $0["eventId"] as? String == postEvent.id }),
+                      var body = events[index]["body"] as? [String: Any] {
+                body["sendId"] = postEvent.sendID
+                events[index]["body"] = body
+                read["events"] = events
+                return try JSONSerialization.data(withJSONObject: read)
             }
-            return try await fixture.call(method: method, params: params)
+            return response
         }
 
         func release() {
@@ -157,7 +173,7 @@ import UIKit
 
     @Test func roomDraftsStayInTheirRoomAndSurviveAnOlderSendReply() async {
         let client = HeldPostClient()
-        let model = RoomsViewModel(client: client)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         let a = "room_fixture_channel"
         let b = "room_fixture_meeting"
         await model.openRoom(a)
@@ -202,9 +218,10 @@ import UIKit
         #expect(model.composerUrgent)
     }
 
-    @Test func aLostReplyKeepsTheTranscriptAndQueuesThePostForRetry() async throws {
+    @Test func aLostReplyKeepsTheTranscriptAndTheLocalPost() async throws {
         let client = RoomsFixtureClient()
-        let model = RoomsViewModel(client: client)
+        let sending = RoomSendingFixture([client])
+        let model = RoomsViewModel(client: client, outbox: sending.outbox)
         await model.openRoom("room_fixture_meeting")
 
         let before = model.events.map(\.seq)
@@ -219,11 +236,11 @@ import UIKit
         #expect(model.composerText.isEmpty)
         let post = try #require(model.pendingPosts.first)
         #expect(post.write.text == "this send will fail")
-        #expect(post.problem == nil)
-        let queued = try #require(model.postOutbox.posts(in: "room_fixture_meeting").first)
-        #expect(queued.phase == .waiting)
-        #expect(queued.problem?.title == "Connection dropped")
-        #expect(queued.problem?.explanation.contains("rooms.post unavailable") == false)
+        #expect(post.local)
+        #expect(await WatchTestSupport.eventually {
+            if case .waiting? = sending.outbox.message(post.id)?.state { true } else { false }
+        })
+        #expect(model.pendingPosts.first?.trouble?.text.contains("rooms.post unavailable") != true)
     }
 
     /// Refuses posts and signals the way the computer does for a caller that
@@ -246,16 +263,19 @@ import UIKit
     /// sentence, not the computer's text with the phone's internal identity
     /// and the room's id, and the post stays available to edit.
     @Test func aRefusalForMembershipSaysSoPlainly() async throws {
-        let model = RoomsViewModel(client: NotMemberClient())
+        let client = NotMemberClient()
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         await model.openRoom("room_fixture_meeting")
 
         model.composerText = "Can I post here?"
         await model.post()
         #expect(model.composerText.isEmpty)
+        try #require(await WatchTestSupport.eventually { model.pendingPosts.first?.trouble?.isStopped == true })
         let refused = try #require(model.pendingPosts.first)
         #expect(refused.write.text == "Can I post here?")
-        #expect(refused.problem?.title == "Couldn't be sent")
-        #expect(refused.problem?.explanation == "You're no longer in this room.")
+        #expect(refused.trouble?.title == "Couldn’t be sent")
+        #expect(refused.trouble?.text == "You’re no longer in this room.")
+        #expect(refused.trouble?.buttons.map(\.command) == [.edit, .delete])
 
         await model.signal("ACK_AGREE")
         #expect(model.status.message == RoomActionAvailability.signalNotMemberText)
@@ -555,14 +575,19 @@ struct RoomCursorAfterMutationTests {
 
     @Test func postingDoesNotSkipOtherMembersBeats() async throws {
         let room = ScriptedRoom()
-        let model = RoomsViewModel(client: Client(room: room))
+        let client = Client(room: room)
+        let sending = RoomSendingFixture([client])
+        let model = RoomsViewModel(client: client, outbox: sending.outbox)
         await model.openRoom("rm_1")
         #expect(model.events.map(\.seq) == [40])
 
         model.composerText = "mine"
         await model.post()
         #expect(model.events.map(\.seq) == [40])
-        #expect(model.pendingPosts.map(\.id) == ["event-43"])
+        let post = try #require(model.pendingPosts.first)
+        try #require(await WatchTestSupport.eventually {
+            if case .taken? = sending.outbox.message(post.id)?.state { true } else { false }
+        })
 
         await model.refreshOpenRoom()
         let since = await room.readSinces
@@ -571,6 +596,7 @@ struct RoomCursorAfterMutationTests {
             past beats other members posted before it
             """)
         #expect(model.events.map(\.seq) == [40, 41, 42, 43])
+        #expect(model.events.last?.eventId == "event-43")
     }
 }
 

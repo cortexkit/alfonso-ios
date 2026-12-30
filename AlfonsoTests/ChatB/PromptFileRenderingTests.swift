@@ -101,32 +101,24 @@ struct PromptFileRenderingTests {
     /// one row with its photo, whether the chat's list says that it was refused
     /// or that it has its place in the chat.
     @Test func aMessageSentAgainUnderAnotherIdIsOneRowWithItsPhoto() async throws {
-        var record = SentMessage(id: "original-phone-id", text: "Look", sentAt: Date(timeIntervalSince1970: 1))
-        record.clientMessageID = "fallback-id"
-        record.deliveredAt = record.sentAt
-        record.attachments = [
+        let record = SentMessage(id: "fallback-id", photosID: "original-phone-id", text: "Look", sentAt: Date(timeIntervalSince1970: 1), attachments: [
             SentAttachment(filename: "photo.jpg", mime: "image/jpeg", encodedByteCount: 7, thumbnail: Data([7])),
-        ]
+        ])
         let stored = ChatListSample.person("Look", message: 1, id: "fallback-id",
                                            files: [Self.file("photo.jpg", mime: "image/jpeg", byteCount: 7)])
         let rows = try await ChatScreenSupport.drawnRows([stored], sent: [record])
         #expect(rows.count == 1)
         guard case .turn(let turn)? = rows.first else { Issue.record("Expected the stored message"); return }
         #expect(turn.localPreviews == [Data([7])])
-        #expect(turn.localPhotoKeys == [SentPhotoKey(message: record.id, index: 0)])
+        #expect(turn.localPhotoKeys == [SentPhotoKey(message: "original-phone-id", index: 0)])
 
         let refused = try await ChatScreenSupport.drawnRows(
-            [.waiting("Look", id: "fallback-id", state: "refused")], sent: [record])
+            [.waiting("Look", id: "fallback-id", state: "refused", ["reason": "runner_unavailable"])], sent: [record],
+            until: { rows in rows.contains { if case .heldSend = $0 { true } else { false } } })
         #expect(refused.count == 1)
         guard case .heldSend(let shown, let status)? = refused.first else { Issue.record("Expected the refused message"); return }
         #expect(shown.id == record.id && shown.attachments == record.attachments)
-        #expect(status.text == "Didn't reach Sable" && status.isUnsent)
-
-        let receipts = TranscriptQueuedSends(entries: [
-            .init(clientMessageId: "fallback-id", acceptedAtMs: 1_000, state: "unsent"),
-        ])
-        #expect(receipts.presentation(for: record, agentName: "Ada", storedIDs: [], retried: [])?.canSendAgain == true)
-        #expect(receipts.presentation(for: record, agentName: "Ada", storedIDs: [], retried: [record.id])?.canSendAgain == false)
+        #expect(status.isStopped)
     }
 
     @Test func aLibraryReferenceHydratesAMimeLessFileWithoutDownloadingOrCopyingTheOriginal() async throws {
@@ -249,10 +241,10 @@ struct PromptFileRenderingTests {
         let store = SentMessageStore(directory: root)
         let record = SentMessage(text: text, attachments: [.init(
             filename: filename, mime: "text/plain", encodedByteCount: byteCount, thumbnail: nil)])
-        _ = await store.append(record, forSession: "file-send")
+        await store.keep(record, forSession: "file-send")
         var sending = try #require(await store.messages(forSession: "file-send").first)
-        let progress = AttachmentUploadProgress(uploadID: "file", acknowledgedBytes: 420_000, totalBytes: byteCount)
-        sending.outboxStanding = OutboxStanding(problem: nil, provablyUnsent: false, uploadProgress: [0: progress])
+        let progress = AttachmentUploadProgress(fraction: 420_000.0 / Double(byteCount), bytes: byteCount)
+        sending.standing = .init(progress: [0: progress])
         let pending = AlfonChatEntry.sent(sending)
 
         let landed = try await ChatScreenSupport.drawnRows(
@@ -289,15 +281,10 @@ struct PromptFileRenderingTests {
     private static let logName = "alfonso-connection-log-2026-11-30T14-14-14Z.txt"
     private static let logPath = "/Users/reader/Work/project/.cortexkit/uploads/2026-11-30/" + logName
 
-    /// The record the chat keeps for a message whose file went to the project
-    /// folder, with the path the send appended to its words.
-    private func folderSend(text: String = typedWords, attachments: [SentAttachment]? = nil,
-                            paths: [String]? = [logPath]) -> SentMessage {
-        var record = SentMessage(text: text, sentAt: Date(timeIntervalSince1970: 1_796_000_000), attachments: attachments ?? [
+    /// What this phone knows of the message before the upload appends any paths.
+    private func folderSend(text: String = typedWords, attachments: [SentAttachment]? = nil) -> SentMessage {
+        SentMessage(text: text, sentAt: Date(timeIntervalSince1970: 1_796_000_000), attachments: attachments ?? [
             .init(filename: Self.logName, mime: "text/plain", encodedByteCount: 850_000, thumbnail: nil)])
-        record.deliveredAt = record.sentAt
-        record.uploadedPaths = paths
-        return record
     }
 
     /// The computer's stored copy of a phone send: one text part, no files.
@@ -357,19 +344,15 @@ struct PromptFileRenderingTests {
         defer { try? FileManager.default.removeItem(at: root) }
         let session = "folder-upload-relaunch"
         let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        var record = folderSend()
-        record.uploadedPaths = nil
-        _ = await sent.append(record, forSession: session)
-        await sent.noteUploadedPaths([Self.logPath], id: record.id, forSession: session)
+        let record = folderSend()
+        await sent.keep(record, forSession: session)
         let stored = storedCopy(ShareUploadText.messageText(Self.typedWords, uploadedPaths: [Self.logPath]), clientID: record.id)
-        var inMemory = record
-        inMemory.uploadedPaths = [Self.logPath]
-        let beforeClosing = try await landedTurn(stored, sent: [inMemory])
+        let beforeClosing = try await landedTurn(stored, sent: [record])
 
         // A fresh store reads the records back from disk, as after a relaunch.
         let reopened = SentMessageStore(directory: root.appendingPathComponent("Sent"))
         let records = await reopened.messages(forSession: session)
-        #expect(records.first?.uploadedPaths == [Self.logPath])
+        #expect(records.map(\.attachments) == [record.attachments])
         let afterReading = try await landedTurn(stored, sent: records)
         let first = await firstRows([stored], session: session,
                                     photos: SentPhotoStore(directory: root.appendingPathComponent("Photos")), sent: reopened)
@@ -397,12 +380,6 @@ struct PromptFileRenderingTests {
         let landed = try await landedTurn(storedCopy(wrapped, clientID: record.id), sent: [record])
         #expect(shownWords(landed) == [wrapped])
         #expect(pillLabels(landed) == [Self.logLabel])
-        // A record written before paths were kept can't vouch for the lines either.
-        let unknownPaths = folderSend(paths: nil)
-        let sentText = ShareUploadText.messageText(Self.typedWords, uploadedPaths: [Self.logPath])
-        let older = try await landedTurn(storedCopy(sentText, clientID: unknownPaths.id), sent: [unknownPaths])
-        #expect(shownWords(older) == [sentText])
-        #expect(pillLabels(older) == [Self.logLabel])
 
         let plain = try await landedTurn(storedCopy(wrapped, clientID: nil, message: 10), sent: [])
         for category in [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge] {
@@ -420,7 +397,7 @@ struct PromptFileRenderingTests {
         let stored = storedCopy(sentText, clientID: "another-device")
         let foreign = try #require(ChatListSample.read([stored]).first).message
         let sent = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        _ = await sent.append(folderSend(), forSession: "s")
+        await sent.keep(folderSend(), forSession: "s")
         let hydrated = await PromptStoredPhotos.messages(
             [foreign], session: "s", photos: SentPhotoStore(directory: root.appendingPathComponent("Photos")), sent: sent)
         #expect(hydrated == [foreign])

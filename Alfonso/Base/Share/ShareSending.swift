@@ -115,7 +115,8 @@ package struct SharePending: Codable, Equatable, Sendable, Identifiable {
     package enum State: String, Codable, Sendable {
         /// The extension is sending it, or stopped while it was.
         case sending
-        /// It may have reached the computer, so it is never sent again.
+        /// It may have reached the computer. The app's outbox finds out, and
+        /// may repeat it under the same id.
         case mayHaveArrived
         /// The module answered with an error. Keep the draft, not a retry.
         case refused
@@ -138,6 +139,9 @@ package struct SharePending: Codable, Equatable, Sendable, Identifiable {
     package var request: Request?
     package var state: State
     package var upload: SharePhotoUpload? = nil
+    /// What the files became in a message that may have arrived, in the order
+    /// of `upload.photos`. A repeat has to say the same.
+    package var given: [SharePhotoUpload.Reference]? = nil
     package var id: String { item.id }
 
     package static func folder(in root: URL) -> URL { root.appendingPathComponent("Pending", isDirectory: true) }
@@ -150,6 +154,17 @@ package struct SharePending: Codable, Equatable, Sendable, Identifiable {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         try ShareFolder.writeDurably(encoder.encode(self), to: Self.file(id: id, in: root))
+    }
+
+    /// Whether a share is still sent as this upload. The share sheet and the
+    /// app can have one in hand at the same time, and the other one can have
+    /// given it another upload meanwhile, or have ended it. Asked and acted
+    /// on under the share ledger's lock.
+    package static func isCurrent(_ upload: String, of id: String, in root: URL) throws -> Bool {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        do { return try decoder.decode(SharePending.self, from: Data(contentsOf: file(id: id, in: root))).upload?.id == upload }
+        catch CocoaError.fileReadNoSuchFile { return false }
     }
 
     /// Every record, oldest first. A record that doesn't decode is left alone:
@@ -243,13 +258,16 @@ package enum ShareOutcomeRule {
 /// The inbox file is keyed by the share's id, so writing it twice leaves one.
 package enum ShareHandOff {
     /// Whether the share is in the app's hands: moved now, or moved earlier.
-    /// False when the ledger can't prove the call never ran.
+    /// False when the ledger can't prove the call never ran. With `upload`,
+    /// only a share that is still sent as this upload moves, and otherwise it
+    /// throws `Superseded`.
     package static func moveToInbox(
-        _ item: ShareInboxItem, claim: UInt64?, ledger: FedShareLedger, root: URL,
+        _ item: ShareInboxItem, claim: UInt64?, ledger: FedShareLedger, root: URL, upload: String? = nil,
         restating outcome: FedShareOutcome? = nil, afterRestatement: (() -> Void)? = nil
     ) throws -> Bool {
         try ledger.withLedgerLock { transaction -> Bool in
             if try transaction.entry(shareID: item.id)?.moved == true { return true }
+            if let upload, try !SharePending.isCurrent(upload, of: item.id, in: root) { throw Superseded() }
             if let outcome {
                 guard let claim else { return false }
                 let recorded = try transaction.record(outcome, shareID: item.id, claim: claim)
@@ -258,15 +276,15 @@ package enum ShareHandOff {
                 afterRestatement?()
             }
             guard try transaction.mayMoveToOutbox(item.id, claim: claim) else { return false }
-            var item = item
-            if outcome?.code == "session_moving" {
-                item.waitsForAgentMove = true
-                item.moveRefusedAt = Date()
-            }
             try item.save(to: root)
             try transaction.markMoved(item.id, claim: claim)
             return true
         }
+    }
+
+    /// The share sheet or the app has gone on with the share in another way.
+    package struct Superseded: Error {
+        package init() {}
     }
 
     /// Whether the ledger records the share as moved to the app, by this
@@ -553,4 +571,5 @@ extension ShareInboxItem.Target {
         case let .agent(_, _, _, computer), let .room(_, computer): return computer
         }
     }
+    package var isRoom: Bool { if case .room = self { true } else { false } }
 }

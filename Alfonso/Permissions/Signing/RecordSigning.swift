@@ -2,27 +2,8 @@ import Foundation
 import Observation
 import SignedKit
 
-/// What a signature over records is for.
-enum RecordSigningPurpose: Equatable, Sendable {
-    /// "Confirm…" on the Permissions page.
-    case confirm
-    /// "Allow again…" on the Permissions page.
-    case lift
-    /// Plugins that are turned on for a Fonso.
-    case turnOn
-
-    init(_ action: PreparedRecords.Action) {
-        switch action {
-        case .confirm: self = .confirm
-        case .lift: self = .lift
-        }
-    }
-}
-
-/// One signature over records that a computer has prepared, from what the person reads up to what became of it. The sheet, the check, the
-/// comparison after it and the sending are here. What is prepared, and what proves that it has arrived, say the classes below it:
-/// `PermissionSigning` for the rows of the Permissions page, and for plugins that are turned on for a Fonso `PluginSigning`, which only signs,
-/// and `PluginSending`, which sends that later.
+/// One signature over records that a computer has prepared, from what the person reads up to what became of it. The sheet and identity
+/// check are shared. Each kind of permission decides what to prepare, where to send it, and what proves that the computer took it.
 ///
 /// The computer has a record only if its answer or its list proves that, one record at a time. As long as a try may have arrived
 /// and nothing proves it, the signed records stay, and nothing here says that nothing was sent or changed.
@@ -48,16 +29,13 @@ class RecordSigning {
 
     /// What the sheet shows, all of it from the bytes that are signed.
     struct Content: Equatable {
-        /// For a confirmation one for each permission, for a lift a single one, and for plugins one for each of them.
+        /// One for each plugin.
         let parts: [Part]
-        /// The list has asked for fewer rows than are signed.
-        let belongsTogether: Bool
 
         struct Part: Equatable {
             let sentences: [Sentence]
             /// Nil for all of the person's computers.
             let computers: [SignedCard.Computer]?
-            /// Nil for a lift.
             let lasts: SignedCard.Lasts?
             let replaces: Int
 
@@ -115,7 +93,6 @@ class RecordSigning {
         case unknown(String)
     }
 
-    let purpose: RecordSigningPurpose
     let computer: PermissionsComputer
     let keys: PermissionSigningKeys
     private(set) var stage: Stage = .reading
@@ -132,9 +109,9 @@ class RecordSigning {
     @ObservationIgnored private var isOutdated = false
 
     /// With `signed` the person has signed these prepared records before, and they only have to be sent.
-    init(_ purpose: RecordSigningPurpose, on computer: PermissionsComputer, keys: PermissionSigningKeys,
+    init(on computer: PermissionsComputer, keys: PermissionSigningKeys,
          prepared: PreparedRecords? = nil, signed: Signed? = nil) {
-        (self.purpose, self.computer, self.keys) = (purpose, computer, keys)
+        (self.computer, self.keys) = (computer, keys)
         (self.prepared, self.signed) = (prepared, signed)
     }
 
@@ -183,6 +160,8 @@ class RecordSigning {
     var changeLine: String? { nil }
     /// What is saved already and doesn't depend on this sheet. Above `changeLine`.
     var savedLine: String? { nil }
+    /// The first moment at which the sheet should stop offering to send the same signature again.
+    var retryCutoffMs: Int64? { nil }
     /// The sheet closes by itself.
     var isOver: Bool { stage == .done }
 
@@ -211,6 +190,9 @@ class RecordSigning {
 
     final func stop(_ line: String, again: Again? = nil) { stage = .stopped(line, again: again) }
 
+    /// Once the service refuses a signature, any new permission needs a new check.
+    final func discardSignature() { signed = nil }
+
     /// The person can't close the sheet while it isn't known what happens.
     final var isBusy: Bool { stage == .verifying || stage == .sending }
     /// Signed already, and it isn't known to have arrived. The same press goes on with these records.
@@ -231,7 +213,7 @@ class RecordSigning {
     /// Whether it's still in time to sign these. Nil if the library can't say.
     func timeState(of prepared: PreparedRecords) -> SignedCard.TimeState? { try? prepared.timing(nowMs: nowMs, clock: .phone).state }
 
-    /// The first moment at which what is on the sheet can't be signed any more. Nil if there's no such moment, as for a lift.
+    /// The first moment at which what is on the sheet can't be signed any more.
     final var cutoffMs: Int64? {
         guard case let .confirms(grants)? = prepared?.contents else { return nil }
         return grants.flatMap(\.permission.records).map(\.cutoffMs).min()
@@ -288,7 +270,7 @@ class RecordSigning {
     }
 
     private func notSigned(because why: String?) -> Bool {
-        problem = why.map { PermissionSigningWords.notDone(purpose, $0) }
+        problem = why.map { PermissionSigningWords.notDone($0) }
         stage = .ready
         return false
     }
@@ -362,7 +344,7 @@ class RecordSigning {
         guard let signed else { return false }
         // Too late for the computer to take them, so they can't arrive any more.
         if nowMs > signed.publish.deliverUntilMs || prepared.flatMap(timeState) != .open {
-            await letGo(PermissionSigningWords.tooLate(purpose), ifThere: PermissionSigningWords.tooLateAgain(computer.name))
+            await letGo(PermissionSigningWords.tooLate, ifThere: PermissionSigningWords.tooLateAgain(computer.name))
             return false
         }
         switch standing() {
@@ -403,7 +385,7 @@ class RecordSigning {
             return .over
         }
         guard registration.keyFingerprint == signed.registration.keyFingerprint else {
-            await letGo(PermissionSigningWords.otherKey(purpose), ifThere: PermissionSigningWords.otherKeyAgain(purpose, computer.name))
+            await letGo(PermissionSigningWords.otherKey, ifThere: PermissionSigningWords.otherKeyAgain(computer.name))
             return .over
         }
         let isStillSame = watch()
@@ -456,12 +438,12 @@ class RecordSigning {
     /// An answer proves only the records that it names in a form that is documented.
     private func read(_ body: Data) -> Sent {
         guard let signed else { return .over }
-        let taken = PermissionsPrepare.taken(Array(zip(signed.publish.ids, signed.digests)), body)
+        let taken = RecordPublishing.taken(Array(zip(signed.publish.ids, signed.digests)), body)
         return prove(wanted(for: taken, in: body)) ? .over : mayBeThere()
     }
 
     private func refused(_ code: String?) async -> Sent {
-        if code == PermissionsPrepare.conflict {
+        if code == RecordPublishing.conflict {
             // It has a record under this id. Whether that's this one, only its list can say.
             signed?.mayBeThere = true
             await unsure()
@@ -471,7 +453,7 @@ class RecordSigning {
             let isBatch = wanted.count > 1
             signed = nil
             isOutdated = true
-            stop(code == PermissionsPrepare.tooLarge && isBatch ? tooManyLine : PermissionSigningWords.refused(computer.name))
+            stop(code == RecordPublishing.tooLarge && isBatch ? tooManyLine : PermissionSigningWords.refused(computer.name))
             return .over
         }
         if await readAgain(), isProvenByList() { return .over }

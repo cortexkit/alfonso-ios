@@ -241,8 +241,8 @@ private struct LoadedReplay {
         client = MagicContextViewReplay(templates: templates, exactCalls: try MagicContextViewSamples.exactCallsByOrdinal(),
                                         chat: ChatListComputer(samples))
         chat = AlfonChatViewController(agentLabel: "Fixture", session: Self.session,
-            sender: LiveAlfonChatSender(client: client, session: Self.session), client: client, harness: Self.harness,
-            levelWiring: .fixture(),
+            client: client, harness: Self.harness,
+            levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             designs: ToolDesignCopies(file: FileManager.default.temporaryDirectory.appendingPathComponent("\(UUID()).json")),
             isForeground: { false }, sessionRoute: nil)
         await chat.list.catchUp(at: .full)

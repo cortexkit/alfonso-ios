@@ -59,9 +59,14 @@ struct ConfigConsentKeyTests {
             #expect(read.state == reply["state"])
             #expect(read.keyFingerprint == reply["fingerprint"])
         }
-        var extra = try #require(cases["status_registered"]?["reply"] as? [String: String])
-        extra["note"] = "x"
-        #expect(ConfigConsentKeyReply(data: try JSONSerialization.data(withJSONObject: extra)) == nil)
+        // What a newer computer adds doesn't stop the phone.
+        var newer = try #require(cases["status_registered"]?["reply"] as? [String: Any])
+        newer.merge(["approving": "waits", "fleet_records": true]) { $1 }
+        #expect(ConfigConsentKeyReply(data: try JSONSerialization.data(withJSONObject: newer))?.facts
+            == (try ConfigConsentKeyTestsHelpers.facts("status_registered")))
+        var both = try #require(cases["status_none"]?["reply"] as? [String: String])
+        both["fingerprint"] = String(repeating: "0", count: 64)
+        #expect(ConfigConsentKeyReply(data: try JSONSerialization.data(withJSONObject: both)) == nil)
         var upper = try #require(cases["status_none"]?["reply"] as? [String: String])
         upper["device_fingerprint"] = upper["device_fingerprint"]!.uppercased()
         #expect(ConfigConsentKeyReply(data: try JSONSerialization.data(withJSONObject: upper)) == nil)
@@ -141,9 +146,9 @@ struct ConfigConsentKeyTests {
         let registry = ConfigConsentKeyRegistry(keys: ConfigConsentKeyTestsHelpers.keyStore(maker), enabled: true, phoneFingerprint: { phone },
                                                 log: log, computerName: { _ in "Studio" })
         let client = ConfigConsentClient()
-        var extra = try #require(ConfigConsentSamples.keyCases()["status_none"]?["reply"] as? [String: String])
-        extra["note"] = "x"
-        await client.script(.consentKeyStatus, .body(ConfigConsentSamples.bare(extra)))
+        var broken = try #require(ConfigConsentSamples.keyCases()["status_none"]?["reply"] as? [String: String])
+        broken["pairing_id"] = "x"
+        await client.script(.consentKeyStatus, .body(ConfigConsentSamples.bare(broken)))
         await registry.sessionReady(computerID: ConfigConsentKeyTestsHelpers.computer, client: client)
         await client.script(.consentKeyStatus, .refusal("consent_key_unavailable"))
         await registry.sessionReady(computerID: ConfigConsentKeyTestsHelpers.computer, client: client)
@@ -154,7 +159,7 @@ struct ConfigConsentKeyTests {
         }.filter { $0["event"] as? String == "approvalKey" }.compactMap { $0["fields"] as? [String: Any] }
         try #require(rows.count == 2)
         #expect(NSDictionary(dictionary: rows[0]) == ["computer": "Studio", "step": "statusUnreadable",
-            "reason": "members computer,device_fingerprint,note,pairing_id,state"] as NSDictionary)
+            "reason": "pairing_id"] as NSDictionary)
         #expect(NSDictionary(dictionary: rows[1]) == ["computer": "Studio", "step": "statusUnreadable",
             "reason": "refused consent_key_unavailable"] as NSDictionary)
         #expect(await client.calls(.consentKeyRegister).isEmpty)
@@ -222,25 +227,6 @@ struct ConfigConsentKeyTests {
         #expect(await client.calls(.consentKeyRegister).isEmpty)
         #expect(maker.keysMade == 1)
         #expect(maker.signatures == 0)
-    }
-
-@Test func onlyAConsistentPairOfFleetFieldsIsAcceptedOnRegisteredStatus() throws {
-        let registered = try #require(ConfigConsentSamples.keyCases()["status_registered"]?["reply"] as? [String: Any])
-        let none = try #require(ConfigConsentSamples.keyCases()["status_none"]?["reply"] as? [String: Any])
-        func reads(_ original: [String: Any], _ fields: [String: Any]) -> Bool {
-            ConfigConsentKeyReply(data: ConfigConsentSamples.bare(original.merging(fields) { _, rhs in rhs })) != nil
-        }
-        let fleet: [String: Any] = ["fleet_records": true, "fleet_since_ms": 100]
-        #expect(reads(registered, fleet))
-        #expect(!reads(none, fleet))
-        #expect(!reads(registered, ["fleet_records": true]))
-        #expect(!reads(registered, ["fleet_since_ms": 100]))
-        #expect(!reads(registered, ["fleet_records": 1, "fleet_since_ms": 100]))
-        #expect(!reads(registered, ["fleet_records": false, "fleet_since_ms": 100]))
-        for bad in [NSNull(), false, -1, 1.5, "100"] as [Any] {
-            #expect(!reads(registered, ["fleet_records": true, "fleet_since_ms": bad]))
-        }
-        #expect(!reads(registered, ["fleet_records": true, "fleet_since_ms": 100, "note": "x"]))
     }
 
 @Test(arguments: [true, false])

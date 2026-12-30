@@ -2,16 +2,18 @@
 
 use std::{
     cell::{Cell, RefCell},
+    collections::BTreeSet,
     panic::{self, AssertUnwindSafe},
     ptr,
     sync::Once,
 };
 
-use phone_approval::{Approval, Event, Page, PageReading, TextIs};
+use phone_approval::{Action, Approval, Event, Kind, Page, PageReading, TextIs};
 use serde_json::{Value, json};
 
 use crate::{Reply, input, say::Say};
 
+mod glance;
 mod ids;
 mod read;
 mod say;
@@ -32,6 +34,8 @@ struct Live {
     last_page: Option<Page>,
     computer: Option<String>,
     app: AppSays,
+    /// The answers on their way that are about a recovery key. They keep to the giving computer's time up to the last moment.
+    to_transfers: BTreeSet<u64>,
 }
 
 enum Refusal {
@@ -66,11 +70,23 @@ impl Live {
         let actions = self.machine.handle(event, now);
         let reading = self.machine.reading();
         let page = reading.as_ref().map(PageReading::page);
+        let is_transfer = page
+            .and_then(|page| page.what.as_ref())
+            .is_some_and(|what| what.kind == Kind::RecoveryTransfer);
         let actions = actions
             .iter()
-            .map(|action| self.ids.say(action, reading.as_ref(), &self.app))
+            .map(|action| {
+                let says = (self.ids).say(action, reading.as_ref(), &self.app, &self.machine);
+                if matches!(action, Action::Answer { number, .. } if is_transfer || self.machine.transfer_attempt(*number).is_some())
+                    && let Some(number) = says["answer"]["number"].as_u64()
+                {
+                    self.to_transfers.insert(number);
+                }
+                says
+            })
             .collect::<Vec<_>>();
         self.ids.finish(end);
+        (self.to_transfers).retain(|number| self.ids.answer(*number).is_some());
         if !matches!(
             page.and_then(|page| page.text.as_ref()).map(|text| text.is),
             Some(TextIs::Opening)
@@ -90,8 +106,10 @@ impl Live {
         let open = self.machine.open_card().map(|(id, round)| {
             json!({"computer": self.computer.as_deref().expect("an open card has a computer"), "id": id, "round": round})
         });
+        let settled = self.machine.take_settled_transfer_attempts();
         Ok(json!({
             "actions": actions,
+            "settled_transfers": settled.say(),
             "page": says,
             "words": words,
             "is_same_page": is_same_page,
@@ -160,21 +178,28 @@ fn success(value: Value) -> Reply {
     Reply::new(json!({"ok": value}).to_string())
 }
 
-/// Makes one machine, or returns NULL if the initial times are invalid.
+/// Makes one machine from the times and the complete log of recovery keys that this phone has said yes to and whose end isn't known.
+/// It returns NULL if either can't be read, or if two entries of the log contradict each other. Then nothing may be answered.
 ///
 /// # Safety
-/// `now` is NULL or points to `len` readable bytes for the call.
+/// `start` is NULL or points to `len` readable bytes for the call.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn rules_approval_new(now: *const u8, len: usize) -> *mut RulesApproval {
+pub unsafe extern "C" fn rules_approval_new(start: *const u8, len: usize) -> *mut RulesApproval {
     // SAFETY: the caller promises the bytes.
-    let now = unsafe { input(now, len) };
-    match private_turn(|| read::initial_now(now).map(Approval::new)) {
+    let start = unsafe { input(start, len) };
+    let begin = || {
+        let (now, attempts) = read::start(start)?;
+        Approval::with_transfer_attempts(now, Ok(attempts))
+            .map_err(|_| Refusal::BadRequest("transfers"))
+    };
+    match private_turn(begin) {
         Ok(Ok(machine)) => Box::into_raw(Box::new(RulesApproval(RefCell::new(Some(Live {
             machine,
             ids: Ids::default(),
             last_page: None,
             computer: None,
             app: AppSays::default(),
+            to_transfers: BTreeSet::new(),
         }))))),
         _ => ptr::null_mut(),
     }
@@ -222,7 +247,7 @@ pub unsafe extern "C" fn rules_approval_know(
     unsafe { reply.write(says) };
 }
 
-/// Checks whether a waiting answer may still leave. A missing answer or an ended machine returns false.
+/// Checks whether a waiting answer may still leave at this steady moment. A missing answer or an ended machine returns false.
 ///
 /// # Safety
 /// The pointers follow the same rules as [`rules_approval_handle`], except the handle is read-only.
@@ -240,7 +265,12 @@ pub unsafe extern "C" fn rules_approval_may_leave(
         let Some(live) = live.as_deref().and_then(Option::as_ref) else {
             return Ok(false);
         };
-        let number = read::answer_query(unsafe { input(request, len) })?;
+        let (number, now) = read::answer_query(unsafe { input(request, len) })?;
+        // The machine only knows the time of its last event. An end that has come since and that it hasn't heard of yet counts already.
+        if live.to_transfers.contains(&number) && live.machine.wake_at().is_some_and(|at| at <= now)
+        {
+            return Ok(false);
+        }
         Ok(live
             .ids
             .answer(number)

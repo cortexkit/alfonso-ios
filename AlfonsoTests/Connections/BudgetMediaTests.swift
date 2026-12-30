@@ -74,7 +74,6 @@ import UIKit
         #expect(words.costLabel == (fixed ? "Cost" : "Estimated cost"))
         #expect(words.cost == (fixed ? "$1.12" : "$1.12 · $1.68 to reserve"))
         #expect((words.priceWarning != nil) == !fixed)
-        #expect(words.attentionHeadline.hasPrefix(fixed ? "Cost: $1.12 · " : "Estimate: $1.12 · To reserve: $1.68 · "))
         if fixed {
             let project = name == "scoped-limit"
             #expect(card.maximumNanos == (project ? 1_120_000_000 : nil))

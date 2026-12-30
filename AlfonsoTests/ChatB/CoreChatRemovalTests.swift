@@ -1,4 +1,3 @@
-import CryptoKit
 import Foundation
 import Testing
 import UIKit
@@ -39,84 +38,44 @@ struct CoreChatRemovalTests {
         #expect(await client.chatCalls == 0)
     }
 
+
     @Test(arguments: ["core", "missing"])
     func aSavedUnsentMessageWaitsAndKeepsItsExactPayload(_ savedRoute: String) async throws {
         let root = directory()
         defer { try? FileManager.default.removeItem(at: root) }
-        let persistence = OutboxPersistence(directory: root)
-        let photo = MessageAttachment(mime: "text/plain", filename: "notes.txt", data: Data("kept bytes".utf8))
-        let id = UUID().uuidString
-        await persistence.save(.init(recordID: id, session: "s", text: "kept words", createdAt: Date(),
-            attachments: [.init(filename: photo.filename, mime: photo.mime)], phase: .pending,
-            problem: nil, mayHaveArrived: false), attachments: [photo])
-        try legacyRoute(savedRoute, id: id, root: root)
-        let restored = try #require(await persistence.loadAll().first)
-        #expect(restored.message.route == nil)
-        #expect(restored.attachments?.map(\.data) == [photo.data])
-        let sender = WaitingRemovalSender()
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        defer { outbox.stop() }
-        await outbox.start(persistence: persistence) { _, _ in sender }
-        #expect(await WatchTestSupport.eventually { outbox.routeNeeds.contains { $0.waiting } })
-        #expect(outbox.standing(for: id)?.provablyUnsent == true)
-        #expect(await sender.calls.isEmpty)
-        await sender.proveRoute()
-        outbox.retryAllNow()
-        #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: id) })
-        let call = try #require(await sender.calls.first)
-        #expect(await sender.calls.count == 1)
-        #expect(call.id == id)
-        #expect(call.text == "kept words")
-        #expect(call.attachments.map(\.data) == [Data("kept bytes".utf8)])
-        #expect(call.attachments.map(\.filename) == ["notes.txt"])
-        #expect(call.attachments.map(\.mime) == ["text/plain"])
-    }
+        let legacy = OutboxFromBefore(messages: root.appending(path: "Outbox"), posts: root.appending(path: "Posts"),
+                                      shares: root.appending(path: "shares.json"))
+        let id = OutboxDriver.newID()
+        let entry = legacy.messages.appending(path: id)
+        try FileManager.default.createDirectory(at: entry, withIntermediateDirectories: true)
+        let route = savedRoute == "core" ? #","route":"core","lastAttemptRoute":"core""# : ""
+        let bytes = Data("kept bytes".utf8)
+        try Data(#"{"recordID":"\#(id)","agentID":"mila","computer":"studio","session":"ses_1","text":"kept words","createdAt":"2027-01-15T08:00:00Z","attachments":[{"filename":"notes.txt","mime":"text/plain","byteCount":10}],"phase":"pending"\#(route)}"#.utf8)
+            .write(to: entry.appending(path: "entry.json"))
+        try bytes.write(to: entry.appending(path: "0.bin"))
+        let rig = SendingRig()
+        rig.fonsos.removeAll()
+        await legacy.bring(to: rig.driver, chat: { _ in nil }, putBack: { _, _ in false })
+        let saved = try #require(rig.driver.message(id))
+        #expect(saved.text == "kept words")
+        guard case let .value(files) = await rig.store.files(ofMessages: [id]) else {
+            Issue.record("Couldn't read the migrated attachment")
+            return
+        }
+        let file = try #require(files[id]?.first)
+        #expect(saved.files == [file.id])
+        #expect(file.name == "notes.txt" && file.mime == "text/plain")
+        #expect(try Data(contentsOf: rig.store.url(for: file.storedAs)) == bytes)
+        #expect(rig.studio.asked.isEmpty)
 
-    @Test(arguments: ["dispatching", "uncertain", "held", "neverResend", "pending-may-have-arrived"])
-    func aLegacyAttemptThatCouldHaveArrivedNeverResendsAutomatically(_ kind: String) async throws {
-        let root = directory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let persistence = OutboxPersistence(directory: root)
-        let id = UUID().uuidString
-        let phase: OutboxPersistence.Phase = kind == "dispatching" ? .dispatching
-            : kind == "neverResend" || kind == "pending-may-have-arrived" ? .pending : .held
-        let problem: SendProblem? = kind == "uncertain" ? .interruptedByClosing(since: Date()) : nil
-        await persistence.save(.init(recordID: id, session: "s", text: "keep visible", createdAt: Date(),
-            attachments: [], phase: phase, problem: problem,
-            mayHaveArrived: kind == "uncertain" || kind == "pending-may-have-arrived",
-            neverResend: kind == "neverResend"), attachments: [])
-        try legacyRoute("core", id: id, root: root)
-        let sender = WaitingRemovalSender()
-        await sender.proveRoute()
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        await outbox.start(persistence: persistence) { _, _ in sender }
-        outbox.retryAllNow()
-        #expect(outbox.holds(recordID: id))
-        #expect(outbox.standing(for: id)?.problem != nil)
-        #expect(!outbox.routeNeeds.contains { $0.waiting })
-        #expect(outbox.standing(for: id)?.provablyUnsent == false)
-        #expect(!outbox.allowsSendingAgain(recordID: id))
-        outbox.register(sender: sender, session: "s", computer: nil, route: .occipital)
-        let shownProblem = try #require(outbox.standing(for: id)?.problem)
-        #expect(SendProblemCard.ActionKind.offered(for: shownProblem.kind,
-            sendingAgainAllowed: outbox.allowsSendingAgain(recordID: id)) == [.edit, .delete])
-        outbox.sendAgain(recordID: id)
-        outbox.retryAllNow()
-        #expect(outbox.holds(recordID: id))
-        #expect(await sender.calls.isEmpty)
-        let edited = try #require(await outbox.takeForEditing(recordID: id))
-        #expect(edited.text == "keep visible")
-        #expect(edited.attachments.isEmpty)
-    }
-
-    private func legacyRoute(_ route: String, id: String, root: URL) throws {
-        let folder = SHA256.hash(data: Data(id.utf8)).prefix(16).map { String(format: "%02x", $0) }.joined()
-        let file = root.appendingPathComponent(folder).appendingPathComponent("entry.json")
-        var entry = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
-        if route == "missing" { entry.removeValue(forKey: "route") }
-        else { entry["route"] = route; entry["lastAttemptRoute"] = route }
-        try JSONSerialization.data(withJSONObject: entry).write(to: file)
+        let place = SendingRig.Rules.Place.at(chat: .init(computer: "studio", harness: "opencode2", session: "ses_1"))
+        rig.studio.answers("upload.begin", .body(#"{"upload_id":"notes","chunk_bytes":100,"destination":"folder"}"#))
+        rig.studio.answers("upload.chunk", .body(#"{"committed":10}"#))
+        rig.studio.answers("upload.finish", .body(#"{"path":"notes.txt","size":10}"#))
+        rig.studio.comes()
+        rig.fonsos["mila"] = place
+        rig.driver.tell(.fonso(id: "mila", place: place))
+        try #require(await rig.eventually { rig.studio.asked("upload.chunk").map(\.piece) == [bytes] })
     }
 
     private func directory() -> URL {
@@ -150,22 +109,6 @@ private actor RouteRemovalClient: ModuleRoutingClient {
     func isOperationAvailable(_ method: String, module: String) async -> Bool { true }
 }
 
-private actor WaitingRemovalSender: AlfonChatSender {
-    struct Call: Sendable { let id: String; let text: String; let attachments: [MessageAttachment] }
-    private var proven = false
-    private let failFirst: Bool
-    private(set) var calls: [Call] = []
-    init(failFirst: Bool = false) { self.failFirst = failFirst }
-    func proveRoute() { proven = true }
-    func resolvedSender() async -> ResolvedChatSender? { proven ? .init(route: .occipital, sender: self) : nil }
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        calls.append(.init(id: clientMessageID, text: message, attachments: attachments))
-        if failFirst && calls.count == 1 { throw UndispatchedCallError(URLError(.cannotConnectToHost)) }
-        return .delivered
-    }
-}
-
 extension CoreChatRemovalTests {
     @Test func savedRouteProofsDiscardOnlyTheRemovedService() throws {
         let root = directory()
@@ -180,23 +123,23 @@ extension CoreChatRemovalTests {
         #expect(kept.route == .occipital && !kept.confirmedThisLaunch)
     }
 
-    @Test func aWaitingMessageKeepsItsRegisteredSenderAfterRouteDiscoveryAndARetry() async throws {
-        let root = directory()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let sender = WaitingRemovalSender(failFirst: true)
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        defer { outbox.stop() }
-        let record = SentMessage(text: "keep trying the same unsent message")
-        let store = SentMessageStore(directory: root)
-        outbox.enqueue(record: record, session: "s", computer: nil, attachments: [], sender: sender, store: store)
-        #expect(await WatchTestSupport.eventually { outbox.routeNeeds.contains { $0.waiting } })
-        await sender.proveRoute()
-        outbox.retryAllNow()
-        #expect(await WatchTestSupport.eventually { await sender.calls.count == 1 })
-        #expect(outbox.holds(recordID: record.id))
-        outbox.retryAllNow()
-        #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: record.id) })
-        #expect(await sender.calls.map(\.id) == [record.id, record.id])
+    @Test func aWaitingMessageUsesItsVerifiedComputerForBothAttempts() async throws {
+        let rig = SendingRig()
+        rig.fonsos.removeAll()
+        let letter = SendingRig.letter("Keep trying the same unsent message")
+        rig.laptop.comes()
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        #expect(rig.studio.asked.isEmpty && rig.laptop.asked.isEmpty)
+        rig.studio.answers(InstantSendTests.enqueue, .notRun("fed_target_unavailable"), .body(#"{"ok":true}"#))
+        rig.studio.comes(.init(serial: 1))
+        let place = SendingRig.Rules.Place.at(chat: .init(computer: "studio", harness: "opencode2", session: "ses_1"))
+        rig.fonsos["mila"] = place
+        rig.driver.tell(.fonso(id: "mila", place: place))
+        try #require(await rig.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 && rig.clock.isWaitedFor })
+        rig.clock.turn(by: 5_000)
+        try #require(await rig.eventually { rig.studio.asked(InstantSendTests.enqueue).count == 2 })
+        #expect(rig.studio.asked(InstantSendTests.enqueue).compactMap { $0["clientMessageId"] as? String } == [letter.id, letter.id])
+        #expect(rig.laptop.asked.isEmpty)
     }
 
     @Test(arguments: ["pending", "failed", "unavailable"])
@@ -205,7 +148,7 @@ extension CoreChatRemovalTests {
         let binding = SessionRouteBinding(computer: 0, harness: "broca", session: UUID().uuidString, route: nil)
             .refreshed(with: state == "pending" || state == "failed" ? .failed : .resolved(nil))
         let screen = AlfonChatViewController(agentLabel: "A", session: binding.session,
-            sender: WaitingRemovalSender(), client: binding.reader(over: client), harness: "broca", levelWiring: .fixture(),
+            client: binding.reader(over: client), harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             isForeground: { false }, sessionRoute: nil, routeLookupPending: !binding.confirmedThisLaunch)
         screen.loadViewIfNeeded()
         screen.view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)

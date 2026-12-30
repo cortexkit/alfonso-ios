@@ -219,7 +219,7 @@ struct FlowBrowserTests {
         async let overview: Void = model.refresh()
         async let templates: Void = catalog.refresh(computers)
         _ = await (overview, templates)
-        #expect(catalog.unavailableNames(computers: computers, answered: model.answeredComputers) == ["Old computer", "Refused computer"])
+        #expect(catalog.names(.unavailable, computers: computers, answered: model.answeredComputers) == ["Old computer", "Refused computer"])
         #expect(model.served["Without Basal"]?.unavailable == true)
         #expect(model.served["Offline computer"]?.lastReadFailed == true)
         let browser = FlowBrowserData(model: model, catalog: catalog, zoneID: { nil }, agentName: { $0 }, personaName: { $0 }, avatar: { _ in nil })
@@ -245,7 +245,7 @@ struct FlowBrowserTests {
         await desk.disconnect()
         await host.page.model.refresh()
         let read = Date(timeInterval: -180, since: FlowBrowserFixture.now)
-        let line = "Desk didn't answer. Its automations are from \(PermissionsPresentation.clock(read))."
+        let line = "Desk didn't answer. Its automations are from \(CheckedTime.clock(read))."
         #expect(await WatchTestSupport.eventually { host.labels.contains(line) }, "\(host.labels.filter { $0.contains("Desk") })")
     }
 
@@ -264,6 +264,26 @@ struct FlowBrowserTests {
             #expect(fixture.labels.contains("Studio doesn't share its automations with this phone.") == (variant == .noBasal))
             #expect(!fixture.labels.contains(where: { $0.contains("Internal test refusal") || $0.contains("not_permitted") }))
         }
+    }
+
+    @Test func theTemplatesTabSaysThatItIsReadingOrCouldNotRead() async throws {
+        let slow = try await TestPage(client: FlowBrowserFixture(.slowTemplates, removedCount: 0), isStillReading: true)
+        try slow.tap("Templates")
+        try await slow.wait { slow.labels.contains("Reading templates…") }
+        slow.close()
+
+        let client = FlowBrowserFixture(.lostTemplates, removedCount: 0)
+        let lost = try await TestPage(client: client)
+        defer { lost.close() }
+        try lost.tap("Templates")
+        try await lost.wait { lost.labels.contains("The templates on Studio could not be read.") }
+        // The page reads only while the app is in front.
+        lost.page.setSceneState(.foregroundActive)
+        try await lost.wait { await client.reads.count { $0.method == "flow.templates" } == 2 }
+        await client.recover()
+        try lost.tap("Try again")
+        try await lost.wait { !lost.labels.contains("The templates on Studio could not be read.") }
+        #expect(!lost.labels.contains("Try again") && !lost.labels.contains("No templates."))
     }
 
     @Test func aPersonaCopyOpensFlowSettingsEvenWhenAlreadyOff() async throws {

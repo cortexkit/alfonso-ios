@@ -4,17 +4,6 @@ import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-/// Fails every send before anything leaves the phone, so the outbox holds the
-/// photo on the phone and leaves the computer's list without it.
-private actor CaptionlessOfflineSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID _: String
-    ) async throws -> EnqueueMessageOutcome {
-        throw UndispatchedCallError(ManagementCallError(message: "offline"))
-    }
-}
-
 /// A photo sent with no caption, followed through the stages it passes on this
 /// phone and on a chat's screen: allowed by the composer, waiting on the phone,
 /// listed by the computer, shown at a level that hides work, and sent from
@@ -39,33 +28,33 @@ struct CaptionlessPhotoJourneyTests {
     }
 
     private typealias UnlandedPhotoScreen = (
-        screen: ChatScreenSupport.Screen, computer: ChatListComputer, outbox: MessageOutbox, id: String
+        screen: ChatScreenSupport.Screen, computer: ChatListComputer, rig: SendingRig, id: String
     )
 
     /// Opens a screen where the outbox holds a captionless photo of ours that
     /// the computer's list does not have yet.
     private func screenWithUnlandedPhoto(preview: Data) async throws -> UnlandedPhotoScreen {
-        let session = UUID().uuidString
+        let session = "ses_1"
         let sent = record(preview: preview)
-        let store = SentMessageStore(
-            directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        await store.append(sent, forSession: session)
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
-        let sender = CaptionlessOfflineSender()
-        outbox.enqueue(
-            record: sent, session: session, computer: nil, attachments: [],
-            sender: sender, store: store, route: .occipital)
+        let rig = SendingRig()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
         let computer = ChatListComputer([.passage("on it", message: 1), .chat(isWorking: false)])
+        rig.studio.chat = computer
         let screen = try ChatScreenSupport.makeScreen(
-            client: computer, session: session, sender: sender, store: store, outbox: outbox)
-        return (screen, computer, outbox, sent.id)
+            client: rig.studio, session: session, fonso: "mila", outbox: rig.driver)
+        let photo = MessageAttachment(mime: "image/png", filename: "shot.png", data: Data(repeating: 1, count: 4096))
+        let look = try JSONEncoder().encode(SentLook(attachments: sent.attachments))
+        let files = await MessageAttachment.toStore([photo])
+        let letter = SendingRig.letter("", id: sent.id, files: files.map(\.rules))
+        try #require(await rig.driver.send(letter, from: .init(files: files.map(\.new), about: look)) == .done(id: sent.id))
+        return (screen, computer, rig, sent.id)
     }
 
     private func close(_ fixture: UnlandedPhotoScreen) {
         fixture.screen.controller.invalidateSessionRoute()
         fixture.screen.window.isHidden = true
         fixture.screen.window.rootViewController = nil
-        fixture.outbox.stop()
+        Task { await fixture.rig.driver.stop() }
     }
 
     /// The composer permits a message that has a photo and no words.
@@ -84,7 +73,7 @@ struct CaptionlessPhotoJourneyTests {
         defer { close(fixture) }
         let chat = fixture.screen.controller
 
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.hasAnswered && chat.sentMessages.count == 1 && !chat.isPreparingRows
                 && chat.drawnRows.compactMap(\.sentRecord).map(\.id) == [fixture.id]
@@ -108,7 +97,7 @@ struct CaptionlessPhotoJourneyTests {
         let fixture = try await screenWithUnlandedPhoto(preview: preview)
         defer { close(fixture) }
         let chat = fixture.screen.controller
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
             chat.list.hasAnswered && chat.drawnRows.compactMap(\.sentRecord).map(\.id) == [fixture.id]
         })
@@ -144,25 +133,23 @@ struct CaptionlessPhotoJourneyTests {
         let sent = record(preview: preview)
         let store = SentMessageStore(
             directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        await store.append(sent, forSession: session)
-        let outbox = MessageOutbox(retryInterval: .seconds(3600))
+        await store.keep(sent, forSession: session)
         let computer = ChatListComputer([
             .person("", message: 11, id: sent.id, files: [Self.photoFile]), .chat(isWorking: false),
         ])
         let fixture = try ChatScreenSupport.makeScreen(
             client: computer, session: session, values: ChatTranscriptFixture.messagesOnly,
-            store: store, outbox: outbox)
+            store: store)
         let chat = fixture.controller
         defer {
             chat.invalidateSessionRoute()
             fixture.window.isHidden = true
             fixture.window.rootViewController = nil
-            outbox.stop()
         }
 
-        await chat.sentReadTask?.value
+        await chat.own.reading?.value
         try #require(await ChatScreenSupport.eventually {
-            chat.list.hasAnswered && chat.sentMessages.count == 1 && !chat.isPreparingRows
+            chat.list.hasAnswered && !chat.isPreparingRows
                 && chat.drawnRows.contains { entry in
                     if case .turn(let turn) = entry { return turn.localPreviews == [preview] }
                     return false

@@ -121,7 +121,7 @@ struct SealedTextSecurityRegressionTests {
             let wire = try SealedTextSamples.card()
             let phone = try ApprovalPageTestsHelpers.Phone(ConsentFixture.data(wire))
             let (number, call, _) = try prepareSealedAnswer(on: phone)
-            guard case let .answer(_, _, until, _, _)? = phone.asked.last else { Issue.record("No answer to send"); return }
+            guard case let .answer(_, _, until, _, _, _)? = phone.asked.last else { Issue.record("No answer to send"); return }
             let now = phone.now
             // As the driver asks it: the answer has a time of its own, and the rules know what has become of the card.
             func isAllowed() -> Bool { phone.now.steady < until && phone.mayLeave(number) }
@@ -200,7 +200,7 @@ struct SealedTextSecurityRegressionTests {
         let (version, key, info, maxBytes) = try phone.requestSeal(bytes: entry.text.utf8.count)
         let sealed = try #require(box.seal(to: key, info: info, maxBytes: maxBytes))
         phone.tell(.sealed(version: version, sealed: sealed))
-        guard case let .answer(number, call, _, _, _)? = phone.asked.last else {
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.last else {
             Issue.record("No action sent the sealed answer"); throw CocoaError(.coderInvalidValue)
         }
         return (number, call, entry)

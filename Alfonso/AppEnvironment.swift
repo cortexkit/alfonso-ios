@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import Observation
+import SignedKit
 import SubcFed
 import UIKit
 
@@ -29,11 +30,56 @@ final class AppEnvironment {
             // A reconnect can replace the client without changing a single key.
             revokeObsoleteCatalogBindings(accountID: pairingAccount(), computers: newValue)
         }
+        didSet {
+            followSendingComputers()
+            for (id, visit) in computerDeviceVisits {
+                visit.use(computerClients.first { $0.computer.id == id }?.client as? any ComputerDevicesConnection)
+            }
+        }
+    }
+
+    @ObservationIgnored private var computerDeviceVisits: [String: ComputerDevicesVisit] = [:]
+
+    func devicesVisit(for id: String, name: String) -> ComputerDevicesVisit? {
+        guard let source = computerClients.first(where: { $0.computer.id == id }),
+              let client = source.client as? any ComputerDevicesConnection,
+              let key = HexEncoding.decode(id), key.count == 32 else { return nil }
+        if let visit = computerDeviceVisits[id] { return visit }
+        let names = Dictionary(computerClients.compactMap { entry -> (String, String)? in
+            guard let key = HexEncoding.decode(entry.computer.id), key.count == 32 else { return nil }
+            return (ComputerFingerprint.of(key), entry.computer.name)
+        }, uniquingKeysWith: { first, _ in first })
+        let visit = ComputerDevicesVisit(computerID: id, fingerprint: ComputerFingerprint.of(key), name: name, names: names,
+            client: client, phone: { [stores] in await SecretVaultSession.thisPhoneFingerprint(in: stores.keychain) },
+            registry: stores.configConsentKeys)
+        computerDeviceVisits[id] = visit
+        return visit
     }
 
     var computerDisplayNames: ComputerDisplayNames {
         .init(names: Dictionary(computerClients.map { ($0.computer.id, $0.computer.name) },
                                 uniquingKeysWith: { first, _ in first }))
+    }
+
+    func permissionNames(_ computers: [PermissionsComputer], fleet: PermissionsFleetContext)
+        -> (computers: [PermissionDriver.Computer], fonsos: [PermissionRules.Fonso]) {
+        let shown = computerDisplayNames, machines = ComputerMachineIDs.load()
+        var names = AgentCreatureDirectory.shared.namesByAgentID
+        for (id, agent) in fleet.agents { names[id] = agent.name }
+        return (computers.map { .init(id: $0.id, name: shown.label(for: $0.id) ?? $0.name, machine: machines[$0.id]) },
+                names.sorted { $0.key < $1.key }.map { .init(id: $0.key, name: $0.value, on: fleet.agents[$0.key]?.computerID) })
+    }
+
+    func makeHistoryDriver(computers: [PermissionsComputer], fleet: PermissionsFleetContext) -> HistoryDriver {
+        let clients = Dictionary(computers.map { ($0.id, $0.client) }, uniquingKeysWith: { first, _ in first })
+        let hands = AppHistoryHands(client: { clients[$0] }, canCheckOwner: canUsePhoneKeys)
+        let driver = HistoryDriver(computers: permissionNames(computers, fleet: fleet).computers, hands: hands)
+        driver.follow { [weak self] in self?.permissionNames(computers, fleet: fleet) ?? ([], []) }
+        driver.follow(computers, fingerprint: { [stores] in
+            guard stores.canUsePhoneKeys else { return nil }
+            return await SecretVaultSession.thisPhoneFingerprint(in: stores.keychain)
+        })
+        return driver
     }
     /// Catalog review decisions, held here because a decision whose outcome
     /// is not yet known must outlive the scene and router that sent it.
@@ -56,15 +102,19 @@ final class AppEnvironment {
               let peer = catalogReviews.binding(accountID: accountID, computerKey: key), peer.client === client else { return nil }
         return { peer.isLive && client.pairingLifetime.isCurrent }
     }
-    @ObservationIgnored private var folderApprovalsInstance: FolderApprovalCoordinator?
-    var folderApprovals: FolderApprovalCoordinator {
+    @ObservationIgnored private var folderApprovalsInstance: FolderDriver?
+    @ObservationIgnored private var folderApprovalsAccount: CatalogReviewLifetime?
+    var folderApprovals: FolderDriver {
         if let folderApprovalsInstance { return folderApprovalsInstance }
-        let made = FolderApprovalCoordinator { [weak self] accountID, computerKey in
-            self?.catalogReviews.binding(accountID: accountID, computerKey: computerKey)
-        }
+        let reviews = catalogReviews
+        let made = FolderDriver()
         folderApprovalsInstance = made
+        syncFolderComputers(reviews)
         return made
     }
+    #if DEBUG
+    func useFolderDriverForTesting(_ driver: FolderDriver) { folderApprovalsInstance = driver }
+    #endif
     let connections = ConnectionsModel()
     @ObservationIgnored private var connectionsAccountID: String?
     @ObservationIgnored var avatarStageAgentIDs: @MainActor () -> [String] = { [] }
@@ -175,6 +225,18 @@ final class AppEnvironment {
         return hub
     }
 
+    private var fleetInstance: AgentFleetStore?
+
+    /// The agents of all paired computers. What waits for the person and the rooms are joined in the same list (`JoinedLists`), because
+    /// where an agent is decides which computer's questions count.
+    var fleet: AgentFleetStore {
+        if let fleetInstance { return fleetInstance }
+        let clients = computerClients.isEmpty ? [managementClient] : computerClients.map(\.client)
+        let made = AgentFleetStore(clients: clients, disk: stores.agentFleet, joined: JoinedLists(clients: clients, disk: stores.joinedLists))
+        fleetInstance = made
+        return made
+    }
+
     private var projectsInstance: ProjectsViewModel?
     let askDrafts: AskDraftStore
 
@@ -195,7 +257,7 @@ final class AppEnvironment {
     var projects: ProjectsViewModel {
         if let projectsInstance { return projectsInstance }
         let made = ProjectsViewModel(
-            client: managementClient, computerClients: computerClients.map(\.client), liveHub: liveHub, askDrafts: askDrafts)
+            client: managementClient, computerClients: computerClients.map(\.client), fleet: fleet, liveHub: liveHub, askDrafts: askDrafts)
         made.elicitations.pairedDisplayNames = { [weak self] in self?.computerDisplayNames }
         projectsInstance = made
         return made
@@ -213,19 +275,6 @@ final class AppEnvironment {
         return made
     }
 
-    @ObservationIgnored private lazy var roomPostOutbox: RoomPostOutbox = {
-        let outbox = RoomPostOutbox(directory: RoomPostOutbox.standardDirectory, isPaired: { [weak self] key in
-            // Deleting the account ends every post in its own way (`refuseDeletedAccount`).
-            self?.deletionGate.isDeleted != false || RoomPostOutbox.isPaired(key)
-        }) { [weak self] key in
-            guard let self, !deletionGate.isDeleted,
-                  let entry = computerClients.first(where: { $0.computer.peerPublicKeyHex == key }) else { return nil }
-            return .init(client: entry.client, name: entry.computer.name)
-        }
-        outbox.followAppActivation()
-        return outbox
-    }()
-
     /// The rooms model, owned here so exactly one exists. The Rooms page is
     /// rebuilt each time the menu shows it, and the page and each room screen
     /// it opens must share this one model; one built by the page would be
@@ -235,11 +284,11 @@ final class AppEnvironment {
         if let roomsInstance { return roomsInstance }
         let made = RoomsViewModel(
             clients: computerClients.isEmpty ? [managementClient] : computerClients.map(\.client),
+            joined: fleet.joined,
             computerNames: computerClients.map(\.computer.name),
             computerKeys: computerClients.map(\.computer.peerPublicKeyHex),
             cache: .shared,
             shareTargets: pages.account && !computerClients.isEmpty ? .shared : nil,
-            postOutbox: computerClients.isEmpty ? nil : roomPostOutbox,
             savedDrafts: computerClients.isEmpty ? nil : .shared,
             seenInApp: computerClients.isEmpty ? nil : .shared)
         roomsInstance = made
@@ -480,12 +529,7 @@ final class AppEnvironment {
         Task.detached(priority: .utility) { BackupExclusion.applyAtLaunch(places: places) }
         // The first chat is drawn with it, on the main thread.
         Task.detached(priority: .userInitiated) { [designs = AppStores.current.toolDesigns] in _ = designs.held }
-        // Files staged in a chat when iOS closed the app. The outbox and the
-        // saved drafts have links of their own to the ones they need.
-        Task.detached(priority: .utility) {
-            DraftFileSweep.emptyOnce(in: places.outbox)
-            DraftFileSweep.emptyOnce(in: places.unsentDrafts)
-        }
+        _ = AppStores.current.unsentDrafts
 
         let (loginModel, enrollment) = makeLiveSignIn()
 
@@ -551,27 +595,17 @@ final class AppEnvironment {
     // MARK: What waits to be sent
 
     /// The environment owns its queues even if another root takes over the window.
-    ///
-    /// Sends the messages that an earlier run of the app left unsent, and those moved to another computer, through whichever transport is
-    /// current when each is tried. A message names the paired computer it is for; one that names none, saved before messages recorded
-    /// their computer or queued on fixtures, goes to the first.
     func startQueues(takesShares: Bool) {
-        let reviews = stores.reviews, outbox = stores.messageOutbox, persistence = stores.outboxPersistence
-        outbox.accountDeleted = { [weak self] in self?.deletionGate.isDeleted != false }
+        let reviews = stores.reviews
         reviews.outbox?.accountDeleted = { [weak self] in self?.deletionGate.isDeleted != false }
+        sendsMessages = true
+        followSendingComputers()
         startAccountQueues = Task { @MainActor [weak self] in
             guard let self, !Task.isCancelled else { return }
             if !computerClients.isEmpty { _ = rooms }
-            await outbox.start(persistence: persistence, computerName: { [weak self] computer in
-                self?.computerClients.first { $0.computer.id == computer }?.computer.name
-            }) { [weak self] session, computer in
-                self?.outboxSender(session: session, computer: computer)
-            }
+            await startOutbox()
             guard !Task.isCancelled else { return }
-            // After the outbox, which takes the shares meant for agents.
             if takesShares { startShareInbox() }
-            // Resends notes on documents that a previous run left unsent, each to the paired computer it was for. Only when that computer
-            // says the review isn't there does a round follow its Fonso to another.
             reviews.start(resolve: { [weak self] computer in
                 self?.computerClients.first { $0.computer.id == computer }?.client
             }, name: { [weak self] computer in
@@ -584,22 +618,47 @@ final class AppEnvironment {
 
     func retire() {
         startAccountQueues?.cancel()
+        stores.sendingComputers.follow([], areAll: true)
         stores.reviews.stop()
-        stores.messageOutbox.stop()
+        Task { [outbox = stores.outbox] in await outbox.stop() }
         retireConnectionModels()
     }
 
-    func outboxSender(session: String, computer: String?) -> SessionRouteOutboxSender? {
-        guard !deletionGate.isDeleted else { return nil }
-        let client: any ManagementClient
-        if let computer {
-            guard let named = computerClients.first(where: { $0.computer.id == computer }) else { return nil }
-            client = named.client
-        } else {
-            client = managementClient
-        }
-        return SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session),
-                                        session: session, computerID: client.computerID)
+    /// Whether this is the live app. An environment of a test or a fixture leaves the phone's outbox alone.
+    @ObservationIgnored private var sendsMessages = false
+    @ObservationIgnored private var isOffline = false
+
+    /// Messages and posts go to these computers. Out of its account, the phone has none.
+    private func followSendingComputers() {
+        guard sendsMessages else { return }
+        stores.sendingComputers.follow(deletionGate.isDeleted ? [] : computerClients.map(\.client),
+                                       areAll: !pages.account || deletionGate.isDeleted || PairedComputerList.savedComputerIDs() != nil)
+        // It has stopped if the phone has left another account before.
+        if !computerClients.isEmpty { Task { [outbox = stores.outbox] in await outbox.start() } }
+    }
+
+    private func startOutbox() async {
+        let stores = self.stores, outbox = stores.outbox
+        outbox.hands.around = { [weak self] _ in self?.wordsForSending ?? .init() }
+        _ = stores.outboxFollower
+        if pages.phone { outbox.followApp() }
+        await outbox.start()
+        guard !Task.isCancelled else { return }
+        if stores.written.hasJustBeenDamaged() { toasts.show(String(localized: .Chat.chatStoreDamaged)) }
+        let rows = stores.agentFleet.load(computerKeys: computerClients.map(\.computer.peerPublicKeyHex))?.rows ?? []
+        let chats = Dictionary(rows.compactMap { row in
+            row.residence.flatMap { there in there.session.map { ($0, (fonso: row.agentId, harness: there.harness)) } }
+        }, uniquingKeysWith: { first, _ in first })
+        await OutboxFromBefore(messages: stores.places.outbox, posts: stores.places.roomPostOutbox, shares: stores.places.unknownRoomShares)
+            .bring(to: outbox, chat: { chats[$0] }, putBack: { await stores.unsentDrafts.keep($0, for: $1) })
+    }
+
+    /// The names and the language for what the app says about messages that haven't arrived.
+    private var wordsForSending: SendingRules.Around {
+        let names = computerDisplayNames, fonsos = stores.agentCreatures.names
+        let computers = computerClients.compactMap { entry in names.label(for: entry.computer.id).map { (entry.computer.id, $0) } }
+        return .init(languages: Bundle.main.preferredLocalizations, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone,
+                     isOffline: isOffline, computers: Dictionary(uniqueKeysWithValues: computers), fonsos: fonsos)
     }
 
     /// Adds `computer`, which this phone has just been paired with, to the
@@ -676,7 +735,6 @@ final class AppEnvironment {
         catalogReviewsInstance.revokeObsoleteBindings(accountID: accountID(), computers: computers().map {
             .init(publicKey: $0.computer.id, client: $0.client)
         })
-        folderApprovalsInstance?.pruneRevokedBindings()
     }
 
     /// Binds the Catalog review store to the signed-in account and the paired
@@ -692,21 +750,40 @@ final class AppEnvironment {
         }.map {
             .init(publicKey: $0.computer.id, client: $0.client)
         })
-        folderApprovalsInstance?.pruneRevokedBindings()
+        syncFolderComputers(catalogReviewsInstance)
         if previous !== catalogReviewsInstance.accountLifetime || catalogAccountObservation == nil {
             observeCatalogAccount(catalogReviewsInstance)
         }
     }
 
+    private func syncFolderComputers(_ reviews: CatalogReviewStore) {
+        guard let folders = folderApprovalsInstance else { return }
+        let accountID = pairingAccount()
+        if folderApprovalsAccount !== reviews.accountLifetime {
+            // A new signed-in account must not inherit the previous account's page or outstanding decisions.
+            folders.know([])
+            folderApprovalsAccount = reviews.accountLifetime
+        }
+        let names = computerDisplayNames
+        folders.know(computerClients.compactMap { entry -> FolderDriver.Computer? in
+            let key = entry.computer.id
+            guard let client = entry.client as? FedManagementClient else { return nil }
+            guard let binding = reviews.binding(accountID: accountID, computerKey: key),
+                  binding.client === client else { return nil }
+            return .init(key: key, name: names.label(for: key) ?? entry.computer.name, client: client,
+                         isLive: { binding.isLive && client.pairingLifetime.isCurrent })
+        })
+    }
+
     /// Revokes the store's account bindings as soon as the account changes.
-    /// A credential change retires Connections' removal coordinator even when
-    /// the paired computers and their clients have not changed.
+    /// A credential change begins another account visit even when the paired
+    /// computers and their clients have not changed.
     private func observeCatalogAccount(_ store: CatalogReviewStore) {
         let lifetime = store.accountLifetime
         let observation = UUID()
         catalogAccountObservation = observation
         withObservationTracking {
-            _ = connections.removals
+            _ = connections.accountVisit
             _ = pairingAccount()
         } onChange: { [weak self] in
             lifetime.revoke()
@@ -908,9 +985,10 @@ final class AppEnvironment {
     }
 
     /// What this phone would lose if it were removed from its account now.
-    func accountLosses() async -> AccountLosses {
+    func accountLosses(computer: String? = nil) async -> AccountLosses {
+        let stores = AppStores.current
         await startAccountQueues?.value
-        return await AccountLosses.read(from: .current, roomPosts: roomPostOutbox.all)
+        return await AccountLosses.read(from: stores, computer: computer)
     }
 
     /// Deletes everything of the account that no longer has this phone, and
@@ -1006,8 +1084,7 @@ final class AppEnvironment {
     private func refuseDeletedAccountQueues() async throws {
         guard let startAccountQueues else { return }
         await startAccountQueues.value
-        try roomPostOutbox.refuseDeletedAccount()
-        try await MessageOutbox.shared.refuseDeletedAccount()
+        followSendingComputers()
         try await shareInbox?.refuseDeletedAccount()
         try ReviewServices.shared.outbox?.refuseDeletedAccount()
     }
@@ -1045,7 +1122,8 @@ final class AppEnvironment {
         stateStore: FedSQLiteStateStore, shareRoot: URL?, keyStore: FedKeychainPrivateKeyStore = .init()
     ) async throws {
         _ = try await FedIdentityReset.replaceNoiseKey(keyStore: keyStore, stateStore: stateStore)
-        try DeviceKeys.replaceCompanionKey(service: keyStore.service)
+        // `keyStore` is always in the device's own keychain.
+        try DeviceKeys.replaceCompanionKey(service: keyStore.service, calls: SystemKeychainCalls())
         if let shareRoot {
             // Only SubcFed's replay state is erased. Refused drafts and their
             // attachments are kept separately in the app's share folders.
@@ -1058,6 +1136,7 @@ final class AppEnvironment {
         projectsInstance?.stopPolling()
         projectsInstance?.askEngine.retireAttachmentCache()
         projectsInstance = nil
+        fleetInstance = nil
         // The rooms, quotas and flows models hold the clients they were built
         // with, which this change replaces, so each is rebuilt on its next use.
         roomsInstance = nil
@@ -1085,17 +1164,8 @@ final class AppEnvironment {
         guard shareInbox == nil else { return }
         let importer = ShareInboxImporter(
             root: ShareFolder.root(),
-            client: { [weak self] computer in
-                self?.computerClients.first { $0.computer.id == computer }?.client
-            },
-            computerName: { [weak self] computer in
-                self?.computerClients.first { $0.computer.id == computer }?.computer.name
-            },
-            makeSender: { client, session in
-                SessionRouteOutboxSender(
-                    base: LiveAlfonChatSender(client: client, session: session),
-                    session: session, computerID: client.computerID)
-            },
+            outbox: stores.outbox,
+            isPaired: { [weak self] computer in self?.computerClients.contains { $0.computer.id == computer } == true },
             onShareRefused: { [weak self] text in self?.toasts.show(text) })
         shareInbox = importer
         importer.deletionGate = deletionGate
@@ -1224,9 +1294,10 @@ final class AppEnvironment {
     /// Follows the device's network path for as long as the app runs.
     func watchNetworkPath() async {
         for await event in NetworkPathObserver.changes() {
-            // Coming back online sends the messages that waited for it.
-            MessageOutbox.shared.networkPathChanged(satisfied: event.satisfied)
-            if !computerClients.isEmpty { rooms.postOutbox.networkPathChanged(satisfied: event.satisfied) }
+            if isOffline == event.satisfied {
+                isOffline = !event.satisfied
+                stores.outbox.wordsMayHaveChanged()
+            }
             await networkPathChanged(event)
         }
     }

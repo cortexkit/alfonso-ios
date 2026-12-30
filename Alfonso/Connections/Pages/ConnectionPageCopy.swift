@@ -53,14 +53,10 @@ enum ConnectionPageCopy {
         case .declined, .checkUnavailable:
             return .init(line: String(localized: adding ? .Connections.connNotAddedVerify : .Connections.connNotChangedVerify))
         case .toolsChanged, .toolsStillWaiting: return toolFeedback(feedback, computer: computer)
-        case .removalUnverifiable: return .init(line: PermissionRuleRemovalCopy.unverifiable)
-        case .removalChanged: return .init(line: PermissionRuleRemovalCopy.changed)
-        case .removalPending(let grant, let answer): return .init(note: answer.note(for: grant, on: computer))
         case .failed(let code, let field, let causes):
             func note(_ text: String, after lead: String?) -> TroubleNote {
                 TroubleNote(text, causes.map {
-                    // Approvals answers a removal, and Service Connections all other changes.
-                    .init(causes: $0, module: operation == .permissionsRevoke ? PermissionNotes.module : ConnectionWire.moduleID,
+                    .init(causes: $0, module: ConnectionWire.moduleID,
                           computer: computer, changes: true, lead: lead, names: .init(fonsos: fonsos))
                 })
             }

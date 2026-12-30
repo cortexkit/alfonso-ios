@@ -214,6 +214,24 @@ struct HarnessMoveWireTests {
         #expect(HarnessMoveWords.step(step, name: "Lark", harness: move.to.harness) == "One more step")
     }
 
+    /// The computer's reason says more than the step. One that this app doesn't know leaves the sentence about the step.
+    @Test func aKnownReasonStandsInPlaceOfTheStep() throws {
+        let folder = TestFolders.fixtures.appendingPathComponent("harness-switch-app-v2")
+        func reason(_ code: String?) throws -> String? {
+            let reply = try HarnessMoveSamples.sample("status-aborted-spend-limit", in: folder).replies[0]
+            var body = try #require(JSONSerialization.jsonObject(with: reply) as? [String: Any])
+            var move = try #require(body["switch"] as? [String: Any]), stopped = try #require(move["stopped"] as? [String: Any])
+            if let code { stopped["causes"] = [["code": code, "group": "other"]] }
+            move["stopped"] = stopped
+            body["switch"] = move
+            let read = try HarnessMoveSamples.reply(HarnessMoveSamples.data(body), method: FedOperation.agentSwitchStatus.rawValue)
+            return HarnessMoveWords.stoppedReason(try #require(try HarnessMoveWire.status(read)), name: "Lark")
+        }
+        let stalled = try reason("switch_summary_stalled")
+        #expect(stalled == "The summary of this chat made no progress for an hour, so nothing changed. Try again later.")
+        #expect(try reason("a_later_reason") == "It stopped while summarizing its history.")
+    }
+
     @Test func stalledCheckShowsTheAbortedOutcome() throws {
         let move = try HarnessMoveSamples.record("status-aborted-check-stalled")
         #expect(move.state == "aborted")

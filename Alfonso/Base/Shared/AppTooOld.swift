@@ -67,12 +67,13 @@ package enum CortexKitServiceCall {
     package static let tooOldStatus = 426
     private static let logger = Logger(subsystem: "io.cortexkit.alfonso", category: "app-too-old")
 
-    /// Throws `AppTooOldError` for a 426, and without sending anything for a
-    /// route that already answered so in this run. Every other reply and error
-    /// reaches the caller as it came.
+    /// Records a 426 before returning it to a caller that needs the headers;
+    /// otherwise throws `AppTooOldError`. Always throws without sending when
+    /// the route already answered with 426 in this run.
     package static func data(
         for request: URLRequest, over session: URLSession,
-        delegate: (any URLSessionTaskDelegate)? = nil, appTooOld: AppTooOld = .shared
+        delegate: (any URLSessionTaskDelegate)? = nil, appTooOld: AppTooOld = .shared,
+        returnVersionRefusal: Bool = false
     ) async throws -> (Data, URLResponse) {
         guard await !appTooOld.refuses(request) else { throw AppTooOldError() }
         var request = request
@@ -88,6 +89,7 @@ package enum CortexKitServiceCall {
             \(request.url?.host() ?? "", privacy: .public) answered 426: \
             \(String(decoding: data.prefix(200), as: UTF8.self), privacy: .private)
             """)
+        if returnVersionRefusal { return (data, response) }
         throw AppTooOldError()
     }
 }

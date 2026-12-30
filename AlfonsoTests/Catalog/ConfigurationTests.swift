@@ -1374,9 +1374,7 @@ private func makeModel(_ host: ConfigurationTestHost, snapshot: ConfigurationMod
     }
 
 func waitForChoices(_ model: ConfigurationModel, id: String) async throws {
-        // Half a second wasn't enough on a busy computer.
-        for _ in 0..<1_000 where model.abilityEdits[id] == nil { try await Task.sleep(for: .milliseconds(5)) }
-        try #require(model.abilityEdits[id] != nil)
+        try #require(await WatchTestSupport.eventually { model.abilityEdits[id] != nil })
     }
 
 private func descendants(_ view: UIView) -> [UIView] { ConfigurationModelTestsHelpers.descendants(view) }

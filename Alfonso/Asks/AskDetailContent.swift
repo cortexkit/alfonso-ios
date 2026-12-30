@@ -14,8 +14,9 @@ extension AskDetailView {
                                          answerPhotoStrip: answerStrip, openAttachment: photoAction, linkScope: linkScope,
                                          diagrams: openingDiagrams, recipient: recipient)
         var sections: [PageSectionRow] = [(.opening, opening)]
-        if isOpen, let mark = ask.appParkMark {
-            sections[0].view = UI.column([opening, parkedBand(mark, ask: ask)], gap: 10)
+        if isOpen {
+            let bands = [ask.previous.map { openedAgainBand($0, ask: ask) }, ask.appParkMark.map { parkedBand($0, ask: ask) }].compactMap(\.self)
+            if !bands.isEmpty { sections[0].view = UI.column([opening] + bands, gap: 10) }
         }
         // Under the page's title, so it's read before the question.
         if let recipient { sections.insert((.recipient, recipientSection(recipient, isPending: ask.isPending)), at: 0) }
@@ -48,7 +49,7 @@ extension AskDetailView {
         }
         if !Self.hasClarificationThread(ask) { clarificationThreadView = nil }
         for strip in photoStrips.values { strip.view.updatePreviews() }
-        if isOpen { sections.append((.dismiss, dismissSection(ask))) }
+        if isOpen { sections.append((.dismiss, dismissSection(ask))) } else if let again = openAgainSection(ask) { sections.append((.openAgain, again)) }
         pageSections = sections
         return UI.rows(sections.map(\.view), gap: 22)
     }
@@ -81,22 +82,48 @@ extension AskDetailView {
             AskAttachmentRef(attachment).flatMap { model.attachmentFetchState(requestID: ask.requestID, ref: $0) }
         }
         let notes = attachments.map { documentNotes.rowText(for: AskAttachmentRef($0)) }
+        let news = documentNotes.news
+        let newLines = attachments.map { $0.artifactID.flatMap { news.documents[$0]?.text } }
         let computerName = fetchStates.contains { $0?.failure != nil } ? attachmentComputerName(for: ask.requestID) : nil
         let key = EvidenceSectionKey(requestID: ask.requestID, attachments: attachments,
-                                     fetchStates: fetchStates, notes: notes, failureComputerName: computerName)
+                                     fetchStates: fetchStates, notes: notes, news: news, failureComputerName: computerName)
         // A send refreshes the controls without changing the evidence. Keep its
         // measured height so the page below it does not jump to estimated geometry.
         if let evidenceSection, evidenceSection.key == key { return evidenceSection.block }
-        let inputs = attachments.indices.map { evidenceInput(attachments[$0], state: fetchStates[$0], notes: notes[$0], computerName: computerName) }
+        let inputs = attachments.indices.map { evidenceInput(attachments[$0], state: fetchStates[$0], notes: notes[$0], news: newLines[$0], computerName: computerName) }
         let rows = AskEvidenceRowsView(inputs: inputs, makeRow: { [weak self] index in
             guard let self else { return UIView() }
             let attachment = attachments[index]
             return attachment.kind == AskAttachment.linkKind ? self.linkRow(attachment) : self.fileRow(
-                attachment, ask: ask, state: fetchStates[index], notes: notes[index], computerName: computerName)
+                attachment, ask: ask, state: fetchStates[index], notes: notes[index], news: newLines[index], computerName: computerName)
         }, sizeDidChange: { [weak self] changed in self?.relayoutContent(from: changed) })
-        let block = UI.block(String(localized: .Asks.askAttachments), [rows])
+        let block = UI.block(String(localized: .Asks.askAttachments), [rows] + (news.gone.map { [goneRow($0, ask: ask)] } ?? []))
         evidenceSection = (key, block, rows)
         return block
+    }
+
+    /// Answers to notes on a document that the question doesn't have any more, so no document's row can say it.
+    private func goneRow(_ gone: AskReviewNews.Lines.Gone, ask: AskRequest) -> UIView {
+        let line = UI.caption(gone.line.text, symbol: "text.bubble", font: .preferredFont(forTextStyle: .body), color: Pal.amber)
+        guard gone.opens else { return line }
+        let row = AskPageLine(leading: nil, body: line,
+                              trailing: UI.symbol("chevron.right", font: .preferredFont(forTextStyle: .caption1), color: .secondaryLabel), gap: 10)
+        return AskPageButton(gone.line.text, content: row) { [weak self] in
+            guard let self else { return }
+            let client = model.attachmentClient(for: ask.requestID)
+            guard let computer = client.computerID else { return }
+            Task { [weak self] in
+                do {
+                    let opened = try await ReviewOpening.resolve(
+                        reviewID: gone.review, computerID: computer, client: client, services: self?.model.reviews ?? .shared,
+                        agentName: { AgentCreatureDirectory.shared.entry(agentID: $0)?.name })
+                    guard let self, view.window != nil, presentedViewController == nil else { return }
+                    ChatDocumentReaderController.open(opened.document, scope: opened.scope, from: nil, over: self)
+                } catch {
+                    self?.model.showNotice(ReviewOpening.sentence(for: error, computerName: self?.attachmentComputerName(for: ask.requestID)), on: ask.requestID)
+                }
+            }
+        }
     }
 
     private static let missingAttachmentIdentity = String(localized: .Asks.attachmentNoPlace)
@@ -107,12 +134,12 @@ extension AskDetailView {
     }
 
     /// What VoiceOver says after a file row's name.
-    nonisolated static func rowValue(notes: String?, failure: String?) -> String? {
-        let parts = [notes, failure].compactMap { $0 }
+    nonisolated static func rowValue(news: String? = nil, notes: String?, failure: String?) -> String? {
+        let parts = [news, notes, failure].compactMap { $0 }
         return parts.isEmpty ? nil : parts.joined(separator: ". ")
     }
 
-    private func evidenceInput(_ attachment: AskAttachment, state: AskAttachmentFetchState?, notes: String?,
+    private func evidenceInput(_ attachment: AskAttachment, state: AskAttachmentFetchState?, notes: String?, news: String?,
                                computerName: String?) -> AskEvidenceRowsView.Input {
         if attachment.kind == AskAttachment.linkKind {
             if let url = Self.linkDestination(attachment) {
@@ -124,7 +151,7 @@ extension AskDetailView {
         let failure = state?.failure
         return .init(kind: .file(title: attachment.title, digest: Self.rowLine(attachment, notes: notes), enabled: ref != nil && !Self.isRefused(state),
             explanation: ref == nil ? Self.missingAttachmentIdentity : nil, failure: failure?.rowLine(computerName: computerName),
-            label: failure?.rowLabel(title: attachment.title) ?? String(localized: .Asks.attachmentOpen(title: attachment.title)), notes: notes))
+            label: failure?.rowLabel(title: attachment.title) ?? String(localized: .Asks.attachmentOpen(title: attachment.title)), notes: notes, news: news))
     }
 
     private func linkRow(_ attachment: AskAttachment) -> UIView {
@@ -147,7 +174,7 @@ extension AskDetailView {
         return AskPageColumn(UI.rows([title, text], gap: 4), padding: UIEdgeInsets(top: 2, left: 0, bottom: 2, right: 0))
     }
 
-    private func fileRow(_ attachment: AskAttachment, ask: AskRequest, state: AskAttachmentFetchState?, notes: String?,
+    private func fileRow(_ attachment: AskAttachment, ask: AskRequest, state: AskAttachmentFetchState?, notes: String?, news: String?,
                          computerName: String?) -> UIView {
         let ref = AskAttachmentRef(attachment)
         let digest = Self.digestLine(attachment)
@@ -155,6 +182,7 @@ extension AskDetailView {
         let failureLine = failure?.rowLine(computerName: computerName)
         var labels = [UI.text(attachment.title, .preferredFont(forTextStyle: .body), .label),
                       UI.text(Self.rowLine(attachment, notes: notes), .preferredFont(forTextStyle: .caption1), .secondaryLabel)]
+        if let news { labels.append(UI.text(news, .preferredFont(forTextStyle: .caption1), Pal.amber)) }
         if let failureLine { labels.append(UI.text(failureLine, .preferredFont(forTextStyle: .caption1), Pal.warning)) }
         let lines = UI.column(labels, gap: 2)
         let icon = UI.symbol(Self.attachmentIcon(for: attachment.mime, title: attachment.title),
@@ -179,7 +207,7 @@ extension AskDetailView {
             guard let self, let ref, let source = line?.superview else { return }
             openAttachment(OpenAskAttachment(ref: ref, title: attachment.title, mime: attachment.mime, digest: digest), source: source)
         }
-        button.accessibilityValue = Self.rowValue(notes: notes, failure: failureLine)
+        button.accessibilityValue = Self.rowValue(news: news, notes: notes, failure: failureLine)
         if let ref { registerSource(button, for: ref) }
         var rows: [UIView] = [button]
         if ref == nil {
@@ -197,7 +225,9 @@ extension AskDetailView {
         var sections: [PageSectionRow] = []
         let silence: LocalizedStringResource = recipient.map { .Asks.askSilenceRecipient(name: $0.name) } ?? .Asks.askSilence
         let unanswered = String(localized: silence)
-        if ask.isPending, let fallback = ask.defaultDecision, !fallback.isEmpty {
+        if ask.previous != nil {
+            // A question that was opened again waits until it's answered, whatever it said before.
+        } else if ask.isPending, let fallback = ask.defaultDecision, !fallback.isEmpty {
             sections.append((.defaultDecision, UI.block(unanswered, [UI.text(fallback, Font.body, Pal.inkSoft)] + silenceDeadlineRow(ask, recipient: recipient))))
         } else if ask.isPending, AskForm.isForm(ask), ask.materialDamage == true || (ask.silencePolicy?.waitUntil ?? 0) > 0 {
             let description: [UIView] = ask.materialDamage == true ? [] :
@@ -410,6 +440,7 @@ extension AskDetailView {
         let transport = model.linkComputer(for: ask.requestID) == nil ? nil : model.attachmentClient(for: ask.requestID).voiceTransport
         let voice = VoiceInputButton(field: editor.editor, transport: transport, agentID: agentID)
         voice.acceptsTranscription = { [weak self] in self?.acceptsTranscription == true }
+        voice.visibleWords = { ask.visibleWords }
         voice.onVisibilityChange = { [weak self, weak voice] in
             voice?.superview?.setNeedsLayout()
             if let voice { self?.relayoutContent(from: voice) }

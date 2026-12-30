@@ -2667,6 +2667,348 @@
         }
       }
     },
+    "kind_arrivals": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What arrives from others"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Başkalarından gelenler"
+          }
+        }
+      }
+    },
+    "kind_commands": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commands"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Komutlar"
+          }
+        }
+      }
+    },
+    "kind_commentary": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows: the short notes that the agent writes for itself between two steps.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma notları"
+          }
+        }
+      }
+    },
+    "kind_edits": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows. Changes to files.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edits"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dosya değişiklikleri"
+          }
+        }
+      }
+    },
+    "kind_housekeeping": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows. The agent tidies its own notes and memory.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Housekeeping"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzen işleri"
+          }
+        }
+      }
+    },
+    "kind_other": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other tools"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer araçlar"
+          }
+        }
+      }
+    },
+    "kind_reads": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading and searching"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuma ve arama"
+          }
+        }
+      }
+    },
+    "kind_rides": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows. Short notices that ride on the result of a call.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What comes with a result"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonuçla birlikte gelenler"
+          }
+        }
+      }
+    },
+    "kind_sent": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages to other Fonsos"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diğer Fonso’lara mesajlar"
+          }
+        }
+      }
+    },
+    "kind_thinking": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thinking"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşünceler"
+          }
+        }
+      }
+    },
+    "kind_workers": {
+      "comment": "A kind of an AI agent’s work, in the list where a person chooses what the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workers"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yardımcı ajanlar"
+          }
+        }
+      }
+    },
+    "level_activity": {
+      "comment": "Name of a level of the chat’s detail: how much of an AI agent’s work the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activity"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Etkinlik"
+          }
+        }
+      }
+    },
+    "level_activity_about": {
+      "comment": "What that level of the chat’s detail shows. %(agent)@ is the agent’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages, and between them one line for each stretch of work. A press opens it."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajlar, aralarında da yapılan işler için birer satır. Satıra dokununca açılır."
+          }
+        }
+      }
+    },
+    "level_conversation": {
+      "comment": "Name of a level of the chat’s detail: how much of an AI agent’s work the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conversation"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşma"
+          }
+        }
+      }
+    },
+    "level_conversation_about": {
+      "comment": "What that level of the chat’s detail shows. %(agent)@ is the agent’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages only. While %(agent)@ works, one line says what it is doing."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca mesajlar. %(agent)@ çalışırken tek bir satır ne yaptığını söyler."
+          }
+        }
+      }
+    },
+    "level_everything": {
+      "comment": "Name of a level of the chat’s detail: how much of an AI agent’s work the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her şey"
+          }
+        }
+      }
+    },
+    "level_everything_about": {
+      "comment": "What that level of the chat’s detail shows. %(agent)@ is the agent’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every call, housekeeping too, with all thinking, times, token costs and what arrived, in full."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düzen işleri dahil bütün araç çağrıları, bütün düşünceler, süreler, token maliyetleri ve gelen sonuçların tamamı."
+          }
+        }
+      }
+    },
+    "level_work": {
+      "comment": "Name of a level of the chat’s detail: how much of an AI agent’s work the chat shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Work"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma"
+          }
+        }
+      }
+    },
+    "level_work_about": {
+      "comment": "What that level of the chat’s detail shows. %(agent)@ is the agent’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The newest stretch open, call by call, with thinking and the mark of what is to be dropped. Older stretches are one line."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En son iş, her araç çağrısı, düşünceler ve bağlamdan çıkacakların işaretiyle birlikte açık durur. Eski işler birer satırdır."
+          }
+        }
+      }
+    },
     "menu_rooms": {
       "comment": "Name of what came in, on a row of a chat and for VoiceOver. A new message in a room, a chat with several members.",
       "extractionState": "manual",
@@ -2889,6 +3231,96 @@
         }
       }
     },
+    "short_commands": {
+      "comment": "Read by VoiceOver on the switch “Collapse” beside a kind of work: what its short form shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without their output"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çıktıları olmadan"
+          }
+        }
+      }
+    },
+    "short_line": {
+      "comment": "Read by VoiceOver on the switch “Collapse” beside a kind of work: what its short form shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One line"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir satır"
+          }
+        }
+      }
+    },
+    "short_line_each": {
+      "comment": "Read by VoiceOver on the switch “Collapse” beside a kind of work: what its short form shows. Also a choice for the stretches of work: each is one line.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "One line each"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her biri bir satır"
+          }
+        }
+      }
+    },
+    "short_rides": {
+      "comment": "Read by VoiceOver on the switch “Collapse” beside a kind of work: what its short form shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A sign on the call"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Araç çağrısında bir işaret"
+          }
+        }
+      }
+    },
+    "short_thinking": {
+      "comment": "Read by VoiceOver on the switch “Collapse” beside a kind of work: what its short form shows.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Three lines of each piece"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her parçanın üç satırı"
+          }
+        }
+      }
+    },
     "standing_working": {
       "comment": "One line under a chat while the Fonso works, if the chat shows its steps above. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -2903,6 +3335,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalışıyor"
+          }
+        }
+      }
+    },
+    "stretch_hidden": {
+      "comment": "A choice for the stretches of an AI agent’s work between two messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not shown"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gösterilmesin"
+          }
+        }
+      }
+    },
+    "stretch_older": {
+      "comment": "A choice for the stretches of an AI agent’s work between two messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest open, older one line"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En yenisi açık, eskileri bir satır"
+          }
+        }
+      }
+    },
+    "stretch_open": {
+      "comment": "A choice for the stretches of an AI agent’s work between two messages.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All open"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hepsi açık"
           }
         }
       }
@@ -5911,6 +6397,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bir yardımcı ajanı bekleme"
+          }
+        }
+      }
+    },
+    "width_comfortable": {
+      "comment": "How wide the chat’s column is on a tablet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comfortable"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rahat"
+          }
+        }
+      }
+    },
+    "width_focused": {
+      "comment": "How wide the chat’s column is on a tablet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Focused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dar"
+          }
+        }
+      }
+    },
+    "width_wide": {
+      "comment": "How wide the chat’s column is on a tablet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wide"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geniş"
           }
         }
       }

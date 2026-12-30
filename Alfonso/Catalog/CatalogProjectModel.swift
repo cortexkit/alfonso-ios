@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 @MainActor @Observable final class CatalogProjectModel {
     typealias Action = CatalogProjectAction
@@ -60,10 +61,10 @@ import Observation
     /// main actor. Nil keeps the page read-only.
     private let writeLiveness: (CatalogInstalledStore.Computer) -> (@Sendable () -> Bool)?
     private let makeRequestKey: () -> String
-    private let makeFolderModel: ((CatalogInstalledStore.Computer) -> FolderApprovalModel?)?
+    private let folderDriver: ((CatalogInstalledStore.Computer) -> FolderDriver?)?
+    private let markFolderPath: (String) -> [FolderRules.PathStep]
     @ObservationIgnored private var foldersVisible = false
-    @ObservationIgnored private var folderRead: Task<Void, Never>?
-    private(set) var folderApprovals: FolderApprovalModel?
+    private(set) var folderApprovals: FolderPageVisit?
     /// The computer whose facts are being read or shown.
     private var bound: CatalogInstalledStore.Computer?
     @ObservationIgnored private var activeKey: String?
@@ -94,12 +95,14 @@ import Observation
 
     init(projectID: String, owner: @escaping () -> CatalogInstalledStore.Computer?,
          writeLiveness: @escaping (CatalogInstalledStore.Computer) -> (@Sendable () -> Bool)? = { _ in nil },
-         makeFolderModel: ((CatalogInstalledStore.Computer) -> FolderApprovalModel?)? = nil,
+         folderDriver: ((CatalogInstalledStore.Computer) -> FolderDriver?)? = nil,
+         markFolderPath: @escaping (String) -> [FolderRules.PathStep],
          makeRequestKey: @escaping () -> String = { UUID().uuidString.lowercased() }) {
         self.projectID = projectID
         self.owner = owner
         self.writeLiveness = writeLiveness
-        self.makeFolderModel = makeFolderModel
+        self.folderDriver = folderDriver
+        self.markFolderPath = markFolderPath
         self.makeRequestKey = makeRequestKey
     }
 
@@ -109,7 +112,6 @@ import Observation
         acting?.cancel()
         lease?.revoke()
         folderApprovals?.close()
-        folderRead?.cancel()
     }
 
     /// The kind and the memory pack arrive in one read, each with its own
@@ -260,9 +262,12 @@ import Observation
         else if let computer = liveOwner() { openFolders(on: computer) }
     }
 
-    // Home calls this before replacing the holder inputs. Observation rechecks
-    // the owner for the next read, but its queued callback could run after
-    // the folder approval is sent.
+    func knownFolderPath(_ path: String) -> [FolderRules.PathStep] {
+        markFolderPath(path)
+    }
+
+    // Close the old project's confirmation before the project moves to another computer. The page notices such a
+    // move by itself only a moment later, and until then a tap could land on that sheet.
     func projectHolderWillChange() {
         closeFolders()
         guard let key = activeKey else { return }
@@ -270,23 +275,14 @@ import Observation
         Task { [weak self] in self?.checkOwner(on: key, replacing: currentCheck) }
     }
 
-    func readFolders() {
-        guard let folderApprovals else { return }
-        folderRead?.cancel()
-        folderRead = Task { await folderApprovals.refresh() }
-    }
-
     private func openFolders(on computer: CatalogInstalledStore.Computer) {
-        guard foldersVisible, folderApprovals == nil, let folders = makeFolderModel?(computer) else { return }
-        folderApprovals = folders
-        readFolders()
+        guard foldersVisible, folderApprovals?.isOpen != true, let driver = folderDriver?(computer) else { return }
+        folderApprovals = FolderPageVisit(driver: driver, computer: computer.publicKey, project: projectID)
     }
 
     private func closeFolders() {
         folderApprovals?.close()
         folderApprovals = nil
-        folderRead?.cancel()
-        folderRead = nil
     }
 
     private func clearFacts() {

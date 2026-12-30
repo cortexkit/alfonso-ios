@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 import SubcChatAskSupport
 
 /// The fetched payload for one ask attachment.
@@ -431,16 +432,25 @@ final class AskListViewModel {
     /// `clients`. A lookup of an ask no computer has listed or served yet
     /// asks that computer first.
     private var pushOrigins: [String: Int] = [:]
+    /// The common list of all computers' questions, which decides which are in it and whose copy counts.
+    @ObservationIgnored private let joined: JoinedLists
     /// The list each computer last returned, so a computer that can't be read
     /// now keeps its asks listed.
-    private var lastPages: [AskListPage?]
-    /// The computer confirmed to hold an agent now, as an index into `clients`, or nil while no claim confirms one.
-    @ObservationIgnored var confirmedHolder: @MainActor (String) -> Int? = { _ in nil }
-    /// How many list reads each computer has answered.
-    @ObservationIgnored private var answeredListReads: [Int: Int] = [:]
-    /// For an agent whose asks a silent computer still lists: the computer that holds it now, and how many list reads
-    /// that one had answered when this was first seen (`hasMovedAway`).
-    @ObservationIgnored private var movedAskers: [String: (holder: Int, reads: Int)] = [:]
+    @ObservationIgnored private var lastReads: [ListRead?]
+    /// What has gone from its computer's list and stays in the common one while its Fonso moves.
+    @ObservationIgnored private var keptRecords: [String: AskRequest] = [:]
+    @ObservationIgnored private var isHandingIn = false
+    /// The newest list that has arrived from each computer, also one that isn't handed in yet.
+    @ObservationIgnored private var newestReading: [Int: Int] = [:]
+    /// The Fonso that writes in a chat, for the questions of a computer that names only the chat.
+    @ObservationIgnored var fonsoOfChat: @MainActor (_ session: String) -> String? = { _ in nil }
+    /// Asks all computers where the Fonsos are now.
+    @ObservationIgnored var refreshPlaces: (@MainActor () async -> Void)?
+    private struct ListRead {
+        var page: AskListPage
+        /// The number that the common list gave the reading at its start.
+        let reading: Int
+    }
     /// The computers whose latest list read failed, as indexes into the
     /// clients the engine was built with.
     var unreachableComputers: Set<Int> { listReads.unreachable }
@@ -450,7 +460,7 @@ final class AskListViewModel {
     /// watch's first read arrives.
     var allListsAnswered: Bool { listReads.notAnswered.isEmpty }
     var listTimes: AnsweredListTimes? { listReads.answeredTimes(computerIDs: clients.map(\.computerID)) }
-    @ObservationIgnored private let listReads: ComputerReadBatch<AskListPage>
+    @ObservationIgnored private let listReads: ComputerReadBatch<ListRead>
     var onListChange: (@MainActor (MergedAskListPage) -> Void)?
     /// Called with an ask's request id when it is settled (`settle`) or turns
     /// out to lie with another Fonso, so an owner holding its own list of
@@ -608,7 +618,11 @@ final class AskListViewModel {
 
     /// Whether this session settled this copy of the ask, or a newer one.
     private func isSettledHere(_ record: AskRequest) -> Bool {
-        settledHere[record.requestID]?.covers(record) ?? false
+        guard let settled = settledHere[record.requestID] else { return false }
+        // Settled without a copy to go by, which covers every revision. An open
+        // one that says how it had ended was opened again since.
+        if settled.revision == .max, record.isPending, record.previous != nil { return false }
+        return settled.covers(record)
     }
 
     /// Whether this session settled this copy of the ask, or a newer one, and
@@ -630,14 +644,15 @@ final class AskListViewModel {
         askStatuses[requestID] = nil
         if liveRecords[requestID] != nil { retainClosedRecord(requestID) }
         asks.removeAll { $0.requestID == requestID }
+        handInAll()
         onAskSettled?(requestID)
     }
 
     /// Whether this session settled the newest copy of the ask it holds.
     private func isSettledHere(_ requestID: String) -> Bool {
-        guard let settled = settledHere[requestID] else { return false }
+        guard settledHere[requestID] != nil else { return false }
         guard let newest = newestCopy(of: requestID) else { return true }
-        return settled.covers(newest)
+        return isSettledHere(newest)
     }
     /// Requests whose answer or dismissal has left this device and not yet
     /// returned. The daemon records the settle and announces it — by push and
@@ -681,7 +696,7 @@ final class AskListViewModel {
     /// `noticeReadGap` is the shortest time between two reads that asks
     /// notices start on one computer. It defaults to the regular poll's
     /// interval (`NoticeReadPacer`).
-    init(clients: [any ManagementClient],
+    init(clients: [any ManagementClient], joined: JoinedLists? = nil,
          sleep: @escaping @MainActor (Duration) async -> Void = { try? await Task.sleep(for: $0) },
          now: @escaping @Sendable () -> Date = { Date() },
          readSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
@@ -693,11 +708,17 @@ final class AskListViewModel {
         self.askDrafts = askDrafts
         noticeReads = NoticeReadPacer(gap: noticeReadGap)
         self.clients = clients
-        self.lastPages = Array(repeating: nil, count: clients.count)
+        self.lastReads = Array(repeating: nil, count: clients.count)
+        self.joined = joined ?? JoinedLists(clients: clients)
         self.listReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
         self.sleep = sleep
         self.changeSleep = changeSleep
         self.now = now
+        self.joined.observe { [weak self] news in
+            // A Fonso has moved, for example, so another computer's copy counts.
+            guard let self, news.questions != nil, !isHandingIn else { return }
+            if case let .success(page) = mergedPendingAsks() { applyListPage(page, parkingReadOn: nil) }
+        }
     }
 
     deinit { pollTask?.cancel() }
@@ -760,29 +781,23 @@ final class AskListViewModel {
         }
         asks = page.asks.map { liveRecords[$0.requestID]?.record ?? $0 }
         unreadable = page.unreadable
+        reviews.news.place(Dictionary(asks.compactMap { ask in
+            attachmentClient(for: ask.requestID).computerID.map { (ask.requestID, $0) }
+        }, uniquingKeysWith: { first, _ in first }))
         status = .live
         onListChange?(page)
     }
 
-    /// One listed ask, with the computer that listed it and its place in that
-    /// computer's list.
-    private struct ListedAsk {
-        let computer: Int
-        let position: Int
-        let record: AskRequest
+    /// Says on the question's page what went wrong there.
+    func showNotice(_ text: String, on requestID: String) {
+        actionNotice = ScopedAskNotice(requestID: requestID, text: text)
     }
 
     /// Every paired computer's pending asks as one list, or the failure when
     /// no computer could be read.
     ///
-    /// Each computer serves its asks in ascending `askedAt` order, and that
-    /// order is kept: one computer's list is used as served, and several lists
-    /// are interleaved by `askedAt`, ties keeping the computers' saved order
-    /// and each list's own. A computer that can't be read contributes its last
-    /// list, so its asks stay listed, and `unreachableComputers` names it. When
-    /// two computers list the same ask, as after its agent moved, it is listed
-    /// once, as the newer revision, and the computer that listed that copy
-    /// answers it from then on.
+    /// The shared rules make it (`JoinedLists`): an ask that two computers list is in it once, a computer that can't be read keeps
+    /// its last list, and an ask whose Fonso is just moving stays until the new computer has delivered its own.
     ///
     /// After the watch reports a change, keep polling until a list read
     /// started after that report succeeds. A deliberate refresh reads every computer.
@@ -798,52 +813,115 @@ final class AskListViewModel {
     }
 
     private func startListReads(fresh: Bool, computers: [Int]) {
-        let clients = self.clients
+        let clients = self.clients, joined = self.joined
         let willDecode = willDecodeListForTesting
         let coverage = watches.coverage
         // Decode away from the UI actor, then publish each computer's page
         // without waiting for computers still connecting.
         listReads.start(fresh: fresh, computers: computers, read: { index in
+            let reading = joined.beginsQuestions(of: index)
             let data = try await clients[index].call(
                 method: FedOperation.askListPendingForUser.rawValue, params: AskReadFeatures.params)
-            return try await AskListPage.decodeOffMain(reply: data, willDecode: willDecode)
+            return .init(page: try await AskListPage.decodeOffMain(reply: data, willDecode: willDecode), reading: reading)
         }, receive: { [weak self] index, reply in
             guard let self else { return }
-            var unchanged = false
-            var parkingReadOn: Int?
             switch reply {
-            case let .success(page):
-                parkingReadOn = index
-                // A question that opens again has to reach the list, even
-                // when this computer listed it all along. The same goes for
-                // one that lay with another Fonso and is the person's now.
-                let reopened = page.asks.filter {
-                    let passedOn = self.belongsToPerson($0)
-                    return self.reopenGone($0, on: index) || passedOn
-                }
-                unchanged = reopened.isEmpty && self.lastPages[index] == page && !page.asks.contains { record in
-                    guard self.askComputers[record.requestID] == index,
-                          let held = self.liveRecord(for: record.requestID), held.isPending,
-                          (held.revision ?? 1) == (record.revision ?? 1) else { return false }
-                    return record.keptForLater != held.keptForLater
-                }
-                self.lastPages[index] = page
-                self.answeredListReads[index, default: 0] += 1
+            case let .success(read):
                 self.listFailureStreaks[index] = 0
                 self.listsEverRead.insert(index)
                 self.watches.coverage.answered(index, through: coverage.pendingHint(index))
                 // The computer answered, so a watch that found no usable
                 // session may open now.
                 self.watches.computerAnswered(index)
+                self.newestReading[index] = read.reading
+                if self.mayBeMoving(in: read.page, of: index) {
+                    Task { await self.takeOncePlacesAreKnown(read, from: index) }
+                } else {
+                    self.take(read, from: index)
+                }
             case let .failure(error):
-                if !error.isCancellation { self.listFailureStreaks[index, default: 0] += 1 }
+                if !error.isCancellation {
+                    self.listFailureStreaks[index, default: 0] += 1
+                    self.joined.wasRead(.questions, of: index)
+                }
+                if case let .success(page) = self.mergedPendingAsks() { self.applyListPage(page, parkingReadOn: nil) }
             }
-            if unchanged {
-                self.onUnchangedListRead?()
-                return
-            }
-            if case let .success(page) = self.mergedPendingAsks() { self.applyListPage(page, parkingReadOn: parkingReadOn) }
         })
+    }
+
+    private func take(_ read: ListRead, from index: Int) {
+        // A question that opens again has to reach the list, even
+        // when this computer listed it all along. The same goes for
+        // one that lay with another Fonso and is the person's now.
+        let reopened = read.page.asks.filter {
+            let passedOn = belongsToPerson($0)
+            return reopenGone($0, on: index) || passedOn
+        }
+        let isSame = reopened.isEmpty && lastReads[index]?.page == read.page && !read.page.asks.contains { record in
+            guard askComputers[record.requestID] == index,
+                  let held = liveRecord(for: record.requestID), held.isPending,
+                  (held.revision ?? 1) == (record.revision ?? 1) else { return false }
+            return record.keptForLater != held.keptForLater
+        }
+        for record in lastReads[index]?.page.asks ?? [] { keptRecords[record.requestID] = record }
+        lastReads[index] = read
+        let before = joined.questions
+        handIn(index)
+        defer { joined.wasRead(.questions, of: index) }
+        guard !isSame || joined.questions != before else {
+            onUnchangedListRead?()
+            return
+        }
+        if case let .success(page) = mergedPendingAsks() { applyListPage(page, parkingReadOn: index) }
+    }
+
+    /// Tells the common list which of a computer's questions wait for the person. One that was settled here isn't among them, even when
+    /// its computer still lists it.
+    private func handIn(_ index: Int) {
+        guard let read = lastReads[index] else { return }
+        isHandingIn = true
+        defer { isHandingIn = false }
+        let asks = read.page.asks.filter { !isWithAnotherFonso($0.requestID) && !isSettledCopyHere($0) }
+        let rows = asks.map { record in
+            OneList.Question(
+                id: record.requestID, revision: Int64(record.revision ?? 1) << 16 + Int64(record.round ?? 0),
+                asker: record.askerAgentID, head: fonso(head: record.headAgentId, session: record.askerSessionID),
+                stops: record.blocking == true, readable: true, counts: record.appParkMark == nil, askedAt: record.askedAt)
+        } + read.page.unreadable.map { row in
+            OneList.Question(id: row.id, revision: 0, asker: nil, head: fonso(head: row.headAgentID, session: row.askerSessionID),
+                             stops: false, readable: false, counts: true, askedAt: nil)
+        }
+        joined.hears([(index, .questions(reading: read.reading, rows: rows))])
+    }
+
+    private func handInAll() { for index in clients.indices { handIn(index) } }
+
+    private func fonso(head: String?, session: String?) -> String? {
+        if let head, !head.isEmpty { return head }
+        return session.flatMap(fonsoOfChat)
+    }
+
+    /// A question can go from its computer's list because its Fonso is moving. The common list keeps it only if it has heard of the move by
+    /// then, and the open page of the question with it.
+    private func mayBeMoving(in page: AskListPage, of index: Int) -> Bool {
+        guard clients.count > 1, refreshPlaces != nil else { return false }
+        let listed = Set(page.asks.map(\.requestID))
+        return joined.questions.contains {
+            $0.listed && $0.readable && joined.index(of: $0.computer) == index && !listed.contains($0.question) && !isSettledHere($0.question)
+        }
+    }
+
+    private func takeOncePlacesAreKnown(_ read: ListRead, from index: Int) async {
+        let places = Task { await refreshPlaces?() }
+        let limit = Task {
+            try? await Task.sleep(for: .seconds(2))
+            places.cancel()
+        }
+        await places.value
+        limit.cancel()
+        // A newer list has come meanwhile.
+        guard newestReading[index] == read.reading else { return }
+        take(read, from: index)
     }
 
     // MARK: Watches
@@ -891,77 +969,44 @@ final class AskListViewModel {
     private enum PendingListsError: Error { case neverRead }
 
     private func mergedPendingAsks() -> Result<MergedAskListPage, Error> {
-        // A computer lists only the person's own questions, and each list that
-        // arrives says so (`belongsToPerson`). So a row whose question lies
-        // with another Fonso is from a list older than the read that said it.
-        let pages = lastPages.map { page in
-            guard var page else { return nil as AskListPage? }
-            page.asks.removeAll { isWithAnotherFonso($0.requestID) }
-            return page
-        }
         if listReads.failures.count == clients.count, let failure = listReads.failures.values.first {
             return .failure(failure)
         }
         // An open watch can make the poll skip a computer before its first
         // list arrives. No page yet is unknown, not an authoritative empty list.
-        guard pages.contains(where: { $0 != nil }) else {
+        guard lastReads.contains(where: { $0 != nil }) else {
             return .failure(PendingListsError.neverRead)
         }
-        if clients.count == 1, let page = pages[0] {
-            for record in page.asks { noteComputer(0, listing: record.requestID) }
-            return .success(MergedAskListPage(
-                asks: page.asks, unreadable: page.unreadable, coveredComputers: [0],
-                computerByAsk: page.asks.reduce(into: [:]) { $0[$1.requestID] = 0 }))
+        let records = lastReads.map { read in
+            Dictionary((read?.page.asks ?? []).map { ($0.requestID, $0) }, uniquingKeysWith: { first, _ in first })
         }
-        let silent = listReads.unreachable
-        var chosen: [String: ListedAsk] = [:]
-        for (computer, page) in pages.enumerated() {
-            for (position, record) in (page?.asks ?? []).enumerated() {
-                if silent.contains(computer), hasMovedAway(record, from: computer, silent: silent) { continue }
-                if let held = chosen[record.requestID],
-                   !Self.isNewer(
-                       record, stamp: LiveEventStamp.of(record),
-                       than: StampedRecord(record: held.record, stamp: LiveEventStamp.of(held.record))) {
-                    continue
-                }
-                chosen[record.requestID] = ListedAsk(computer: computer, position: position, record: record)
+        var asks: [AskRequest] = [], unreadable: [UnreadableAskRow] = [], computers: [String: Int] = [:]
+        var kept: [String: AskRequest] = [:]
+        for row in joined.questions {
+            guard let index = joined.index(of: row.computer) else { continue }
+            guard row.readable else {
+                if let found = lastReads[index]?.page.unreadable.first(where: { $0.id == row.question }) { unreadable.append(found) }
+                continue
             }
-        }
-        let ordered = chosen.values.sorted {
-            ($0.record.askedAt, $0.computer, $0.position) < ($1.record.askedAt, $1.computer, $1.position)
-        }
-        for listed in ordered {
+            // A computer lists only the person's own questions, and each list that arrives says so (`belongsToPerson`). So one that lies
+            // with another Fonso is from a list older than the read that said it.
+            guard !isWithAnotherFonso(row.question), let record = records[index][row.question] ?? keptRecords[row.question] else { continue }
+            if !row.listed { kept[row.question] = record }
+            asks.append(record)
+            computers[row.question] = index
             // A page that still lists a copy settled here is older than the
             // settle, so it doesn't say where the question is now.
-            let id = listed.record.requestID
-            if askComputers[id] != nil, isSettledCopyHere(listed.record) { continue }
-            noteComputer(listed.computer, listing: id)
+            if askComputers[row.question] == nil || !isSettledCopyHere(record) { noteComputer(index, listing: row.question) }
         }
-        var seenUnreadable = Set<String>()
-        let unreadable = pages.compactMap { $0 }.flatMap(\.unreadable)
-            .filter { seenUnreadable.insert($0.id).inserted }
+        keptRecords = kept
         return .success(MergedAskListPage(
-            asks: ordered.map(\.record), unreadable: unreadable,
-            coveredComputers: Set(pages.indices.filter { pages[$0] != nil }),
-            computerByAsk: chosen.mapValues(\.computer)))
+            asks: asks, unreadable: unreadable, coveredComputers: Set(lastReads.indices.filter { lastReads[$0] != nil }),
+            computerByAsk: computers))
     }
 
     private func noteComputer(_ index: Int, listing requestID: String) {
         askComputers[requestID] = index
         if let id = clients[index].computerID { askDrafts.follow(requestID, to: id) }
-    }
-
-    /// Whether the agent that asked is confirmed on another computer that answers. Its open asks moved there with it,
-    /// so the silent computer's copy says nothing any more, and one answered since the move would otherwise stay
-    /// listed until that computer is back. The holder must have answered a list read after the move was seen, so an
-    /// ask never leaves the list before its new computer has had the chance to list it.
-    private func hasMovedAway(_ record: AskRequest, from computer: Int, silent: Set<Int>) -> Bool {
-        guard let agentID = record.askerAgentID, !agentID.isEmpty, let holder = confirmedHolder(agentID),
-              holder != computer, !silent.contains(holder) else { return false }
-        let reads = answeredListReads[holder, default: 0]
-        if let seen = movedAskers[agentID], seen.holder == holder { return reads > seen.reads }
-        movedAskers[agentID] = (holder, reads)
-        return false
     }
 
     /// Reads one ask from whichever computer has it, and remembers that
@@ -1130,6 +1175,7 @@ final class AskListViewModel {
         guard recipients[id] != recipient else { return }
         let isNew = recipients.updateValue(recipient, forKey: id) == nil
         guard isNew else { return }
+        handInAll()
         // Anything begun here belongs to a question that isn't the person's.
         if armedAnswer?.requestID == id { armedAnswer = nil }
         if armedDismissal?.requestID == id { armedDismissal = nil }
@@ -1866,6 +1912,7 @@ final class AskListViewModel {
     /// `dismissNeedsUpdateText` under it, and never falls back.
     private(set) var dismissAvailability: RoomActionAvailability = .unknown
     private var parkingAllowed: [String: Int] = [:]
+    private var openingAgainAllowed: [String: Int] = [:]
 
     func canChangeParking(requestID: String) -> Bool {
         guard let computer = parkingAllowed[requestID] else { return false }
@@ -1876,6 +1923,17 @@ final class AskListViewModel {
         guard let computer = linkComputer(for: requestID) else { return }
         let available = await clients[computer].isOperationAvailable(FedOperation.askKeepForLater.rawValue)
         parkingAllowed[requestID] = available ? computer : nil
+        let opensAgain = await clients[computer].isOperationAvailable(FedOperation.askReopen.rawValue)
+        openingAgainAllowed[requestID] = opensAgain ? computer : nil
+    }
+
+    /// Whether the person can open this closed question again. Its computer
+    /// says so in the question itself, because an answer that something has
+    /// already followed from can't be taken back this way.
+    func canOpenAgain(_ ask: AskRequest) -> Bool {
+        guard !ask.isPending, ask.reopenable == true, !isWithAnotherFonso(ask.requestID),
+              let computer = openingAgainAllowed[ask.requestID] else { return false }
+        return linkComputer(for: ask.requestID) == computer
     }
 
     static let dismissRefusalText = String(localized: .Asks.cantDismissPermission)
@@ -1967,6 +2025,62 @@ final class AskListViewModel {
         case .changed, .unlocated:
             _ = await conclude(result, of: sent)
             return false
+        }
+    }
+
+    /// Opens a closed question again, or opens it parked. Returns whether it is open now.
+    @discardableResult
+    func openAgain(_ change: AskOpenAgainChange, for ask: AskRequest) async -> Bool {
+        let id = ask.requestID
+        guard canOpenAgain(ask), !isSubmitting, !isAwaitingOutcome(id) else { return false }
+        isSubmitting = true
+        actionNotice = nil
+        defer { isSubmitting = false }
+
+        let sent = AskChange(requestID: id, action: .openingAgain(change, ask: ask), seen: SettledCopy(ask))
+        let result = await send(sent)
+        if case let .failed(error) = result {
+            await openingAgainFailed(error, of: sent)
+        } else {
+            _ = await conclude(result, of: sent)
+        }
+        return liveRecord(for: id).map { ask.wasOpenedAgain(as: $0) } == true
+    }
+
+    /// The question is open on its computer. Its reply doesn't hold the
+    /// question, so it's read, and everything here that kept it closed goes.
+    private func openedAgain(_ ask: AskRequest) async {
+        let id = ask.requestID
+        settledHere[id] = nil
+        goneMarks[id] = nil
+        closedTranscriptAsks.remove(id)
+        retiredRecordStamps[id] = nil
+        recordedAnswers[id] = nil
+        setStatus(.live, for: id)
+        _ = await loadDetail(requestID: id)
+        await refresh()
+        await onAnswerRecorded?()
+    }
+
+    private func openingAgainFailed(_ error: any Error, of change: AskChange) async {
+        let id = change.requestID
+        switch error.managementCode {
+        case "ask_not_closed", "ask_revised", "ask_not_open", "ask_not_reopenable":
+            // The question isn't what the page shows. When it is open by now,
+            // that is what the person wanted, and the page needs no failure.
+            let record = await loadDetail(requestID: id)
+            if record?.isPending == true {
+                await refresh()
+                await onAnswerRecorded?()
+            } else if let reason = AskOpenAgainWords.blockedReason(in: error) {
+                setStatus(.failed(AskOpenAgainWords.blocked(reason)), for: id)
+            } else if error.managementCode == "ask_revised" {
+                actionNotice = ScopedAskNotice(requestID: id, text: Self.askRevisedText)
+            } else {
+                showFailure(error, of: change, while: change.failureAction)
+            }
+        default:
+            showFailure(error, of: change, while: change.failureAction)
         }
     }
 
@@ -2667,6 +2781,7 @@ final class AskListViewModel {
             case form(ask: AskRequest, sent: [String: AskFormAnswerValue])
             case dismissal(askerSessionID: String)
             case parking(AskParkingChange, ask: AskRequest)
+            case openingAgain(AskOpenAgainChange, ask: AskRequest)
             case clarification(text: String, atMs: Int64)
         }
 
@@ -2685,6 +2800,7 @@ final class AskListViewModel {
             case .answer, .form: FedOperation.askPersistAnswer.rawValue
             case .dismissal: FedOperation.askResolveUserAskChecked.rawValue
             case .parking: FedOperation.askKeepForLater.rawValue
+            case let .openingAgain(change, _): change.method.rawValue
             case .clarification: FedOperation.askRequestClarification.rawValue
             }
         }
@@ -2695,8 +2811,14 @@ final class AskListViewModel {
             case .answer, .form: .answerNotRecorded
             case .dismissal: .dismissalNotRecorded
             case let .parking(change, _): .parking(change)
+            case let .openingAgain(change, _): .openingAgain(change)
             case .clarification: .question
             }
+        }
+
+        /// Whether the change is meant for an open question, as all are but this one.
+        var isForOpenQuestion: Bool {
+            if case .openingAgain = action { false } else { true }
         }
     }
 
@@ -2706,13 +2828,14 @@ final class AskListViewModel {
         case answer(AskPersistAnswerOutcome)
         case dismissal(AskDismissOutcome)
         case parking(AskParkingReply)
+        case openedAgain(AskOpenedAgain)
         case clarification([AskThreadEntry])
 
         var saysGone: Bool {
             switch self {
             case let .answer(outcome): outcome == .notFound
             case let .dismissal(outcome): outcome == .notFound
-            case .parking, .clarification: false
+            case .parking, .openedAgain, .clarification: false
             }
         }
     }
@@ -2791,7 +2914,7 @@ final class AskListViewModel {
         case let .found(record, holder):
             // The change isn't sent for a question that lies with another Fonso
             // now: only that Fonso may answer it.
-            guard !isWithAnotherFonso(change.requestID), record.isPending, SettledCopy(record) == change.seen else {
+            guard !isWithAnotherFonso(change.requestID), record.isPending == change.isForOpenQuestion, SettledCopy(record) == change.seen else {
                 return .changed(record)
             }
             var change = change
@@ -2823,7 +2946,12 @@ final class AskListViewModel {
             return .dismissal(try await client.dismissAsk(
                 requestID: id, askerSessionID: askerSessionID, expectedRevision: revision, sleep: changeSleep))
         case let .parking(parking, _):
-            return .parking(try await client.changeAskParking(requestID: id, change: parking, sleep: changeSleep))
+            // A computer that opens closed questions again checks the revision, so
+            // that an old tap can't put away a question that was opened since.
+            return .parking(try await client.changeAskParking(
+                requestID: id, change: parking, revision: openingAgainAllowed[id] == computer ? revision : nil, sleep: changeSleep))
+        case let .openingAgain(opening, _):
+            return .openedAgain(try await client.openAskAgain(requestID: id, revision: revision, change: opening, sleep: changeSleep))
         case let .clarification(text, atMs):
             return .clarification(try await client.requestAskClarification(
                 requestID: id, requestText: text, atMs: atMs, photos: clarificationPhotos[id] ?? [], sleep: changeSleep))
@@ -2876,10 +3004,12 @@ final class AskListViewModel {
             // it is read again, that row would send the question's reads,
             // files and draft back there. The row moves along, so an open
             // question doesn't leave the list until the next reads.
-            lastPages[computer]?.asks.removeAll { $0.requestID == requestID }
-            if found.record.isPending, !isWithAnotherFonso(requestID), lastPages[found.computer]?.asks.contains(where: { $0.requestID == requestID }) == false {
-                lastPages[found.computer]?.asks.append(found.record)
+            if found.record.isPending, !isWithAnotherFonso(requestID), lastReads[found.computer]?.page.asks.contains(where: { $0.requestID == requestID }) == false {
+                lastReads[found.computer]?.page.asks.append(found.record)
+                handIn(found.computer)
             }
+            lastReads[computer]?.page.asks.removeAll { $0.requestID == requestID }
+            handIn(computer)
         }
         noteComputer(found.computer, listing: requestID)
         if parkingAllowed[requestID] != nil { await refreshParkingAvailability(requestID: requestID) }
@@ -2917,6 +3047,7 @@ final class AskListViewModel {
                 switch reply {
                 case let .answer(outcome): Self.playAnswerFeedback(outcome)
                 case .clarification: Haptics.play(.success)
+                case .openedAgain: Haptics.play(.success)
                 case .dismissal, .parking: break
                 }
             }
@@ -2949,6 +3080,8 @@ final class AskListViewModel {
             _ = await dismissalAnswered(outcome, requestID: requestID)
         case let (.parking(reply), .parking(_, ask)):
             await parkingRecorded(reply.keptForLater, for: ask)
+        case let (.openedAgain, .openingAgain(_, ask)):
+            await openedAgain(ask)
         case let (.clarification(thread), .clarification(text, atMs)):
             // The reader's own follow-up is local activity: the poll diff must
             // not announce it back at them as new agent activity.
@@ -2985,6 +3118,9 @@ final class AskListViewModel {
             return await formRecorded(outcome, ask: record, notice: notice)
         case .dismissal:
             _ = await dismissalAnswered(record.answeredAt != nil ? .alreadyAnswered : .alreadyResolved, requestID: requestID)
+        case .openingAgain:
+            // Closed as before, but another copy than the one on the page.
+            actionNotice = ScopedAskNotice(requestID: requestID, text: Self.askRevisedText)
         case .parking, .clarification:
             settle(requestID, as: record)
             setStatus(.failed(AskPageFailure.askClosed), for: requestID)
@@ -3016,7 +3152,7 @@ final class AskListViewModel {
 
     private func fonsoName(of change: AskChange) -> String? {
         switch change.action {
-        case let .form(ask, _), let .parking(_, ask): fonsoName(ask)
+        case let .form(ask, _), let .parking(_, ask), let .openingAgain(_, ask): fonsoName(ask)
         case .answer, .dismissal, .clarification: newestCopy(of: change.requestID).flatMap { fonsoName($0) }
         }
     }
@@ -3127,6 +3263,8 @@ final class AskListViewModel {
         switch change.action {
         case .parking:
             return .parking(try AskReplies.parking(body, requestID: requestID))
+        case let .openingAgain(opening, _):
+            return .openedAgain(try AskReplies.openedAgain(body, by: opening, requestID: requestID))
         case .clarification:
             try AskPhotos.checkReply(body, hasPhotos: clarificationPhotos[requestID]?.isEmpty == false)
             return .clarification(try AskReplies.clarification(body))
@@ -3166,6 +3304,9 @@ final class AskListViewModel {
             if showPhotoFailure(error, requestID: requestID, clarification: true) { return nil }
         case .dismissal, .parking:
             break
+        case .openingAgain:
+            await openingAgainFailed(error, of: change)
+            return liveRecord(for: requestID)
         }
         return await readAfterLostReply(awaited, verdictIsFinal: true, error: error)
     }
@@ -3179,6 +3320,8 @@ final class AskListViewModel {
         switch change.action {
         case let .parking(parking, _):
             action = .parking(parking)
+        case let .openingAgain(opening, _):
+            action = .openingAgain(opening)
         case .clarification:
             if !error.isFonsoMoving, showPhotoFailure(error, requestID: requestID, clarification: true) { return }
             action = .question
@@ -3207,6 +3350,20 @@ final class AskListViewModel {
             record = try await readAfterFailure(requestID, on: awaited.computer)
         } catch {
             keepAwaiting(awaited, error: error)
+            return nil
+        }
+        if case let .openingAgain(_, ask) = change.action {
+            if let record, ask.wasOpenedAgain(as: record) {
+                awaitedOutcomes[requestID] = nil
+                await openedAgain(ask)
+                return liveRecord(for: requestID) ?? record
+            }
+            if verdictIsFinal || record == nil {
+                awaitedOutcomes[requestID] = nil
+                showNotRecorded(error, of: change)
+            } else {
+                keepAwaiting(awaited, error: error)
+            }
             return nil
         }
         if case let .parking(parking, _) = change.action {
@@ -3289,6 +3446,7 @@ final class AskListViewModel {
         awaitedOutcomes[change.requestID] = awaited
         switch change.action {
         case let .parking(parking, _): showFailure(error, of: change, while: .parking(parking))
+        case .openingAgain: setStatus(.failed(String(localized: .Asks.againSettling)), for: change.requestID)
         case .dismissal: showFailure(error, of: change, while: .dismissal)
         case .clarification: setStatus(.clarificationUnsettled, for: change.requestID)
         case .answer, .form: setStatus(.unsettled, for: change.requestID)
@@ -3317,7 +3475,7 @@ final class AskListViewModel {
             // The record lists only the photos of its latest round. Once a
             // later one is there, it can't say which went with this one.
             guard AskForm.currentRound(of: record)?.round == round else { return change.photos.isEmpty ? .ours : .other }
-        case .dismissal, .clarification, .parking:
+        case .dismissal, .clarification, .parking, .openingAgain:
             return .other
         }
         if AskPhotos.recorded(record.answerAttachments, match: change.photos) { return .ours }
@@ -3342,7 +3500,7 @@ final class AskListViewModel {
             if record.canceledAt != nil { return AskDismissOutcome.dismissed.presentation }
             if record.answeredAt != nil { return AskDismissOutcome.alreadyAnswered.presentation }
             return AskDismissOutcome.alreadyResolved.presentation
-        case .clarification, .parking:
+        case .clarification, .parking, .openingAgain:
             return String(localized: .Asks.cantNotOpen)
         }
     }

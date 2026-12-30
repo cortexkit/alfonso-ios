@@ -81,11 +81,11 @@
         247.66666666666666
       ],
       [
-        220.66666666666663,
+        192.66666666666666,
         14.333333333333343
       ]
     ],
-    "label" : "No standing permissions from Reports.",
+    "label" : "Nothing is allowed without asking.",
     "readingOrder" : 4,
     "traits" : 64
   },
@@ -121,7 +121,7 @@
         44.666666666666686
       ]
     ],
-    "label" : "Modules",
+    "label" : "Services of CortexKit",
     "readingOrder" : 6,
     "traits" : 1,
     "value" : "0"

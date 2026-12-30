@@ -561,19 +561,22 @@ extension RunEndingPresentationTests {
             let computer = ChatListComputer([
                 .person("Could you check the release notes?", message: 1),
                 .passage("I'll check the notes against the changes.", message: 2),
-                .chat(isWorking: false, ["lastRun": run]),
+                .chat(isWorking: false, ChatListSample.sendsAgain.merging(["lastRun": run]) { $1 }),
             ] + (hasUnsent ? [followUp] : []))
-            // This phone sent the message, so it can send it again.
-            let session = UUID().uuidString
-            let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(session))
-            if hasUnsent { await store.append(SentMessage(id: followUp.id, text: "Please send the summary when it's ready."), forSession: session) }
-            let screen = try ChatScreenSupport.makeScreen(client: computer, session: session, store: store)
+            let rig = SendingRig()
+            rig.studio.chat = computer
+            rig.studio.comes()
+            let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", outbox: rig.driver)
             defer { screen.window.isHidden = true }
             func held() -> Bool { screen.controller.drawnRows.contains { if case .heldSend = $0 { true } else { false } } }
             func outcome() -> TranscriptLastRun? {
                 screen.controller.drawnRows.lazy.compactMap { if case .runOutcome(let run) = $0 { run } else { nil } }.first
             }
             #expect(await ChatScreenSupport.eventually { outcome() != nil && held() == hasUnsent })
+            if hasUnsent {
+                #expect(await ChatScreenSupport.eventually { screen.controller.own.buttons(of: followUp.id).contains { $0.command == .sendAgain } })
+                screen.controller.refreshScreen()
+            }
             let entries = screen.controller.drawnRows
             for (style, theme): (UIUserInterfaceStyle, String) in [(.light, "light"), (.dark, "dark")] {
                 let canvas = UIView()
@@ -593,7 +596,7 @@ extension RunEndingPresentationTests {
                 #expect(views.compactMap { $0 as? TranscriptRunOutcomeView }.first?.text == outcome()?.reportingText)
                 let action = views.compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "held-send-again" }
                 #expect(action?.title(for: .normal) == (hasUnsent ? "Send again" : nil))
-                #expect(views.compactMap { $0 as? UILabel }.contains { $0.text == "Didn't reach Sable" } == hasUnsent)
+                #expect(views.compactMap { $0 as? UILabel }.contains { $0.text == "Didn’t reach the chat" } == hasUnsent)
                 let format = UIGraphicsImageRendererFormat()
                 format.scale = 3
                 var drawn = false
@@ -743,6 +746,32 @@ extension RunEndingPresentationTests {
         try await expectOutcomeHeight(run, widths: [280, 402])
     }
 
+    /// The same line while the chat is open and when it's opened later. Without all four names it's the general one.
+    @Test func aRefusedEffortNamesTheProgramTheEffortTheModelAndTheProvider() throws {
+        let folder = TestFolders.fixtures.appendingPathComponent("chat-list-effort-unavailable-v1-pretag")
+        for name in ["confirmed", "missing"] {
+            let data = try Data(contentsOf: folder.appendingPathComponent(name + ".json"))
+            let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
+            for seen in ["live", "reopened"] {
+                let raw = try #require(file[seen]?["lastRun"])
+                let read = try #require(AgentTranscriptDecoder.lastRun(from: raw))
+                let decoded = try JSONDecoder().decode(TranscriptLastRun.self, from: JSONSerialization.data(withJSONObject: raw))
+                for run in [read, decoded] {
+                    guard name == "confirmed" else {
+                        #expect(run.reportingText == "The reply stopped because of an error.")
+                        continue
+                    }
+                    #expect(run.reportingText
+                        == "OpenCode 2 could not use xhigh with Claude Opus 5.6 on Anthropic Platform. Choose another effort.")
+                    #expect(run.error?.refusedEffort(languages: ["tr"])
+                        == "OpenCode 2, Anthropic Platform üzerinde Claude Opus 5.6 ile xhigh düzeyini kullanamadı. Başka bir düşünme düzeyi seçin.")
+                    let chinese = try #require(run.error?.refusedEffort(languages: ["zh-Hans"]))
+                    #expect(chinese.hasSuffix("请选择另一个思考强度。") && !chinese.contains("。 "))
+                }
+            }
+        }
+    }
+
     @Test func outOfCreditSamplesDecodeAndReport() throws {
         let folder = TestFolders.fixtures
             .appendingPathComponent("phone-reader-out-of-credit-v1")
@@ -880,35 +909,23 @@ extension RunEndingPresentationTests {
         try await expectOutcomeHeight(run, widths: [180, 402], expected: "The reply stopped because of an error.")
     }
 
-    @Test func unsentMediaLimitStaysManual() throws {
-        let raw = try MediaLimitSamples.object("03-unsent-media-limit")
-        let held = TranscriptQueuedSends.decode(raw)
-        let receipt = try #require(held.entries.first)
-        #expect(held.entries.count == 1)
-        #expect(receipt.state == "unsent" && receipt.reason == "error")
-        #expect(receipt.runnerCode == "media_limit_exceeded")
-        #expect(receipt.retryAfterMs == nil)
-        #expect(receipt.accountRetryAt() == nil)
-        let original = SentMessage(id: receipt.clientMessageId, text: "Please send the summary when it's ready.")
-        let presentation = try #require(held.presentation(for: original, agentName: "Ada", storedIDs: [], retried: []))
-        #expect(presentation == HeldSendPresentation(text: "Didn't reach Ada", canSendAgain: true, isUnsent: true))
-        #expect(presentation.problem == nil)
-        let sent = try #require((raw["queuedSends"] as? [[String: Any]])?.first)
-        let entry = try #require(ChatListSample.read([
-            .waiting(original.text, id: original.id, state: "refused", sent),
-        ]).first)
-        #expect(entry.state == .refused && entry.queued == receipt)
-    }
-
     @Test func exportsUnsentMediaLimitRowInBothThemes() async throws {
         let raw = try MediaLimitSamples.object("03-unsent-media-limit")
-        let held = TranscriptQueuedSends.decode(raw)
-        let receipt = try #require(held.entries.first)
-        let followUp = SentMessage(id: receipt.clientMessageId, text: "Please send the summary when it's ready.")
-        let presentation = try #require(held.presentation(for: followUp, agentName: "Ada", storedIDs: [], retried: []))
-        #expect(presentation.text == "Didn't reach Ada")
-        #expect(presentation.canSendAgain && presentation.isUnsent)
-        let entry = AlfonChatEntry.heldSend(followUp, presentation)
+        let sent = try #require((raw["queuedSends"] as? [[String: Any]])?.first)
+        let id = try #require(sent["clientMessageId"] as? String)
+        let entries = [ChatListSample.waiting("Please send the summary when it's ready.", id: id, state: "refused", sent),
+                       .chat(isWorking: false, ChatListSample.sendsAgain)]
+        let rig = SendingRig()
+        rig.studio.chat = ChatListComputer(entries)
+        rig.studio.comes()
+        let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", outbox: rig.driver)
+        defer { screen.window.isHidden = true; screen.window.rootViewController = nil }
+        let chat = screen.controller
+        try #require(await ChatScreenSupport.eventually { chat.own.buttons(of: id).contains { $0.command == .sendAgain } })
+        chat.refreshScreen()
+        let entry = try #require(chat.drawnRows.first { if case .heldSend = $0 { true } else { false } })
+        guard case let .heldSend(message, presentation) = entry else { Issue.record("expected a refused message row"); return }
+        #expect(message.id == id && presentation.canSendAgain && presentation.isStopped)
         let width: CGFloat = 402
         for (style, name): (UIUserInterfaceStyle, String) in [(.light, "light"), (.dark, "dark")] {
             let height = TranscriptRowView.height(entry: entry, width: width)
@@ -923,7 +940,7 @@ extension RunEndingPresentationTests {
             let hide = try await host(canvas, width: width, height: height + 32, style: style)
             defer { hide() }
             let views = descendants(canvas)
-            let label = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == "Didn't reach Ada" })
+            let label = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == presentation.text })
             #expect(label.textColor == .systemRed)
             #expect(views.compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "held-send-again" }?.title(for: .normal) == "Send again")
             let format = UIGraphicsImageRendererFormat()

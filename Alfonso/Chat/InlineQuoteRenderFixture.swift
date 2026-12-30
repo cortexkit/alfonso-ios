@@ -15,15 +15,10 @@ enum InlineQuoteRenderFixture {
         }
     }
 
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
-    }
-
     static func makeController() -> UINavigationController {
         let controller = AlfonChatViewController(
             agentLabel: "Alfonso", session: "inline-quote-render-\(UUID().uuidString)",
-            sender: Sender(), client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil),
+            client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil),
             isForeground: { false })
         controller.title = "Alfonso"
         let navigation = UINavigationController(rootViewController: controller)
@@ -80,15 +75,10 @@ enum ComposerBannerRenderFixture {
         }
     }
 
-    private actor Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
-    }
-
     static func makeController() -> UINavigationController {
         let controller = AlfonChatViewController(
             agentLabel: "Alfonso", session: "composer-banner-render-\(UUID().uuidString)",
-            sender: Sender(), client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil),
+            client: Client(), harness: ConversationHarness.chat, levelWiring: .fixture(level: nil),
             isForeground: { false })
         controller.title = "Alfonso"
         let navigation = UINavigationController(rootViewController: controller)

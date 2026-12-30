@@ -4,11 +4,6 @@ import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
-private actor MediaViewportSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
-}
-
 @Suite(.serialized) @MainActor
 struct OccipitalMediaViewportTests {
     private static var window: UIWindow?
@@ -72,7 +67,7 @@ struct OccipitalMediaViewportTests {
         let client = try #require(ModuleRoutedClient.sessionReader(over: base))
         let encoded = try #require((ReaderMediaSamples.object("02-thumb")["result"] as? [String: Any])?["data"] as? String)
         let thumbnail = try #require(Data(base64Encoded: encoded))
-        let controller = AlfonChatViewController(agentLabel: "Photo", session: "ses_head", sender: MediaViewportSender(), client: client, harness: "opencode2", levelWiring: .fixture())
+        let controller = AlfonChatViewController(agentLabel: "Photo", session: "ses_head", client: client, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         controller.loadViewIfNeeded()
         var message = try ReaderMediaSamples.page().messages[2]
         message.files[0].sha256 = digest

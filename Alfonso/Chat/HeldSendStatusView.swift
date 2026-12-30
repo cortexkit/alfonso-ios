@@ -1,6 +1,6 @@
 import UIKit
 
-/// A measured receipt line below a local bubble. Receipt acceptance is not delivery.
+/// What a message says below its bubble while its computer has it and its Fonso doesn't.
 @MainActor
 final class HeldSendStatusView: UIView {
     private let presentation: HeldSendPresentation
@@ -18,9 +18,9 @@ final class HeldSendStatusView: UIView {
         label.font = Self.font
         label.textAlignment = .right
         label.numberOfLines = 0
-        label.textColor = presentation.isUnsent ? .systemRed : AgentPagePalette.UIColors.inkSoft
+        label.textColor = presentation.isStopped ? .systemRed : AgentPagePalette.UIColors.inkSoft
         addSubview(label)
-        if presentation.hasAction {
+        if presentation.canSendAgain {
             button.setTitle(String(localized: .Chat.offerSendAgain), for: .normal)
             button.titleLabel?.font = .systemFont(ofSize: 13, weight: .semibold)
             button.tintColor = .systemRed
@@ -45,7 +45,7 @@ final class HeldSendStatusView: UIView {
             options: [.usesLineFragmentOrigin, .usesFontLeading],
             attributes: [.font: font], context: nil).height)
         return (presentation.text.isEmpty ? 0 : textHeight)
-            + (presentation.hasAction ? (presentation.text.isEmpty ? 0 : gap) + actionHeight : 0)
+            + (presentation.canSendAgain ? (presentation.text.isEmpty ? 0 : gap) + actionHeight : 0)
     }
 
     func setWidth(_ width: CGFloat) {
@@ -56,9 +56,9 @@ final class HeldSendStatusView: UIView {
     override func layoutSubviews() {
         super.layoutSubviews()
         let textHeight = Self.height(for: presentation, width: bounds.width)
-            - (presentation.hasAction ? (presentation.text.isEmpty ? 0 : Self.gap) + Self.actionHeight : 0)
+            - (presentation.canSendAgain ? (presentation.text.isEmpty ? 0 : Self.gap) + Self.actionHeight : 0)
         label.frame = CGRect(x: 0, y: 0, width: bounds.width, height: textHeight)
-        if presentation.hasAction {
+        if presentation.canSendAgain {
             let width = min(bounds.width, ceil(button.sizeThatFits(bounds.size).width))
             button.frame = CGRect(x: bounds.width - width, y: textHeight + (presentation.text.isEmpty ? 0 : Self.gap),
                                   width: width, height: Self.actionHeight)

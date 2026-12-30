@@ -1,0 +1,2195 @@
+{
+  "approved": {
+    "turns": [
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "operation": "approve_root_confirmed",
+            "params": "{\"root\":\"/fixture/single\",\"expected_registration_epoch\":\"00000000000000000000000000000001\"}"
+          }
+        ]
+      },
+      {
+        "asks": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      }
+    ],
+    "pages": [
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": true,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": {
+          "id": 2,
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Project folder · On "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio · 12ab",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              }
+            ]
+          },
+          "name": [
+            {
+              "words": {
+                "text": "Single"
+              }
+            }
+          ],
+          "path": [
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "/fixture/"
+                  }
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "single"
+                  }
+                }
+              ]
+            }
+          ],
+          "warning": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+                }
+              }
+            ]
+          },
+          "status": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Checking the folder…"
+                }
+              }
+            ]
+          },
+          "approve": null
+        }
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": {
+          "id": 2,
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Project folder · On "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio · 12ab",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              }
+            ]
+          },
+          "name": [
+            {
+              "words": {
+                "text": "Single"
+              }
+            }
+          ],
+          "path": [
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "/fixture/"
+                  }
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "single"
+                  }
+                }
+              ]
+            }
+          ],
+          "warning": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+                }
+              }
+            ]
+          },
+          "status": null,
+          "approve": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Waiting for confirmation…"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": true,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Checking…"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [
+          {
+            "key": "1\nWorkspace\nwk-studio\nunix:1:103\n/fixture/studio",
+            "name": [
+              {
+                "words": {
+                  "text": "Studio"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "studio"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Workspace folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "projects": [
+          {
+            "key": "1\nProject\npj-atlas\n00000000000000000000000000000002\n/fixture/project",
+            "name": [
+              {
+                "words": {
+                  "text": "Atlas"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "project"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          },
+          {
+            "key": "1\nProject\npj-batch\n00000000000000000000000000000003\n/fixture/batch",
+            "name": [
+              {
+                "words": {
+                  "text": "Batch"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "batch"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          },
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      null
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "lost": {
+    "turns": [
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [
+          {
+            "id": 3,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": [
+          {
+            "id": 4,
+            "computer": "studio",
+            "operation": "approve_root_confirmed",
+            "params": "{\"root\":\"/fixture/single\",\"expected_registration_epoch\":\"00000000000000000000000000000001\"}"
+          }
+        ]
+      },
+      {
+        "asks": [
+          {
+            "id": 5,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      }
+    ],
+    "pages": [
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": true,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": {
+          "id": 2,
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Project folder · On "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio · 12ab",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              }
+            ]
+          },
+          "name": [
+            {
+              "words": {
+                "text": "Single"
+              }
+            }
+          ],
+          "path": [
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "/fixture/"
+                  }
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "single"
+                  }
+                }
+              ]
+            }
+          ],
+          "warning": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+                }
+              }
+            ]
+          },
+          "status": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Checking the folder…"
+                }
+              }
+            ]
+          },
+          "approve": null
+        }
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": null,
+            "why": null,
+            "causes": null,
+            "button": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approve…"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "tapped": [],
+        "sheet": {
+          "id": 2,
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Project folder · On "
+                }
+              },
+              {
+                "name": {
+                  "text": "Studio · 12ab",
+                  "of": "computer",
+                  "id": "studio"
+                }
+              }
+            ]
+          },
+          "name": [
+            {
+              "words": {
+                "text": "Single"
+              }
+            }
+          ],
+          "path": [
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "/fixture/"
+                  }
+                }
+              ]
+            },
+            {
+              "parts": [
+                {
+                  "words": {
+                    "text": "single"
+                  }
+                }
+              ]
+            }
+          ],
+          "warning": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+                }
+              }
+            ]
+          },
+          "status": null,
+          "approve": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Approve"
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Waiting for confirmation…"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": true,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Checking…"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [
+          {
+            "key": "1\nWorkspace\nwk-studio\nunix:1:103\n/fixture/studio",
+            "name": [
+              {
+                "words": {
+                  "text": "Studio"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "studio"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Workspace folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "projects": [
+          {
+            "key": "1\nProject\npj-atlas\n00000000000000000000000000000002\n/fixture/project",
+            "name": [
+              {
+                "words": {
+                  "text": "Atlas"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "project"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          },
+          {
+            "key": "1\nProject\npj-batch\n00000000000000000000000000000003\n/fixture/batch",
+            "name": [
+              {
+                "words": {
+                  "text": "Batch"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "batch"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          },
+          {
+            "key": "1\nProject\npj-single\n00000000000000000000000000000001\n/fixture/single",
+            "name": [
+              {
+                "words": {
+                  "text": "Single"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/fixture/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "single"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Approved"
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      },
+      null
+    ],
+    "refusals": [
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      },
+      {
+        "refused": {
+          "bad_request": {
+            "part": "id"
+          }
+        }
+      }
+    ]
+  },
+  "hidden": {
+    "turns": [
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      },
+      {
+        "asks": [
+          {
+            "id": 1,
+            "computer": "studio",
+            "operation": "enumerate",
+            "params": "{}"
+          }
+        ],
+        "approvals": []
+      },
+      {
+        "asks": [],
+        "approvals": []
+      }
+    ],
+    "pages": [
+      {
+        "computer": "studio",
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Folder approvals"
+              }
+            }
+          ]
+        },
+        "warning": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Approve only folders you trust. Fonsos can read and change the files in an approved folder."
+              }
+            }
+          ]
+        },
+        "workspaces_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Workspaces"
+              }
+            }
+          ]
+        },
+        "projects_title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Projects"
+              }
+            }
+          ]
+        },
+        "notes": [],
+        "causes": null,
+        "retry": null,
+        "nothing": false,
+        "is_reading": false,
+        "workspaces": [],
+        "projects": [
+          {
+            "key": "1\nProject\na\n00000000000000000000000000000001\n/work/a‮b",
+            "name": [
+              {
+                "words": {
+                  "text": "A"
+                }
+              },
+              {
+                "code": {
+                  "text": "\\u200b"
+                }
+              }
+            ],
+            "path": [
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "/work/"
+                    }
+                  }
+                ]
+              },
+              {
+                "parts": [
+                  {
+                    "words": {
+                      "text": "a"
+                    }
+                  },
+                  {
+                    "code": {
+                      "text": "\\u202e"
+                    }
+                  },
+                  {
+                    "words": {
+                      "text": "b"
+                    }
+                  }
+                ]
+              }
+            ],
+            "kind": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Project folder"
+                  }
+                }
+              ]
+            },
+            "status": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Can’t verify this folder."
+                  }
+                }
+              ]
+            },
+            "why": null,
+            "causes": null,
+            "button": null
+          }
+        ],
+        "tapped": [],
+        "sheet": null
+      }
+    ],
+    "refusals": []
+  }
+}

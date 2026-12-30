@@ -62,6 +62,32 @@ struct FleetStatusReducerTests {
         }
     }
 
+    /// The recorded states of a Fonso that takes no messages after a restore, or after another computer took this one's place.
+    @Test func aFonsoThatIsNotConfirmedHereSaysSoInTheFleetAndInItsDetails() throws {
+        let folder = ServedSampleFolder(name: "not-confirmed-here-0111-pretag", manifest: "38d080797fe3fcf71af9cda0d11e8e2631acaf5f6764fe791eb84b8426f36f5a")
+        try folder.checkManifest()
+        let expected: [(name: String, agent: Int, state: AgentChatStartStatus.State?, code: String?, line: String?)] = [
+            ("computer-replaced", 0, .failed, "computer_replaced", "Can't take messages"),
+            ("residence-pending", 0, .waiting, "residence_pending", "Can't take messages yet"),
+            ("works-again", 0, nil, nil, nil), ("first-start-failed", 1, .failed, "runner_unsupported", "Chat didn't start"),
+        ]
+        let ada = try JSONDecoder().decode(AgentFleetIdentityRow.self, from: Data(#"{"agentId":"ada","displayName":"Ada","tag":"ada","labels":[],"role":"assistant"}"#.utf8))
+        for (name, agent, state, code, line) in expected {
+            let fleet = try JSONSerialization.data(withJSONObject: folder.object("samples", ["fleet-\(name)", "reply", "result"]))
+            let rows = try #require(try JSONDecoder().decode(AgentFleetResidenceReply.self, from: fleet).agents)
+            let details = try JSONSerialization.data(withJSONObject: folder.object("samples", ["details-\(name)", "reply", "result"]))
+            let page = try JSONDecoder().decode(AgentDetailsPage.self, from: details)
+            #expect(rows[agent].chatStartStatus?.state == state && rows[agent].chatStartStatus?.code == code, "\(name)")
+            #expect(rows[agent].chatStartStatus?.waitsForAPermission != true)
+            #expect(page.chatStartStatus == rows[agent].chatStartStatus, "\(name)")
+            guard let status = page.chatStartStatus else { continue }
+            #expect(status.admissionReason == (agent == 0 ? code : nil), "\(name)")
+            #expect(try JSONDecoder().decode(AgentChatStartStatus.self, from: JSONEncoder().encode(status)) == status, "\(name)")
+            let row = AgentFleetRow(identity: ada, core: rows[agent])
+            #expect(AgentPagePresentation.stateLine(for: row, now: .now).text == line, "\(name)")
+        }
+    }
+
     @Test func aStateThatThisAppDoesntKnowReadsLikeAWait() throws {
         let data = Data(#"{"agentId":"ada","residence":null,"status":{"state":"later","text":"A reason"}}"#.utf8)
         let status = try #require(try JSONDecoder().decode(AgentFleetCoreRow.self, from: data).chatStartStatus)
@@ -385,7 +411,8 @@ private actor StatusComputer: ManagementClient {
         let calls = await computer.calls
         #expect(calls.filter { $0 == FedOperation.fleetStatus.rawValue }.count == 2)
         #expect(calls.filter { $0 == FedOperation.agentFleetIdentity.rawValue }.count == 2)
-        #expect(calls.count == 4)
+        #expect(calls.filter { $0 == FedOperation.agentWhereMany.rawValue }.count == 2)
+        #expect(calls.count == 6)
     }
 
     @Test func anOverlappingWatchLifetimeDoesNotResumeTheStatusPollEarly() async throws {

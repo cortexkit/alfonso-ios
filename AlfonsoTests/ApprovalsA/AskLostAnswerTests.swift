@@ -608,7 +608,7 @@ actor LostCardClient: ManagementClient {
     private func answer(_ option: String, on phone: Phone, client: LostCardClient) async throws -> Rules.Answered {
         let before = phone.asked.count
         try phone.press(option)
-        guard case let .answer(number, call, _, _, _)? = phone.asked.dropFirst(before).last else {
+        guard case let .answer(number, call, _, _, _, _)? = phone.asked.dropFirst(before).last else {
             Issue.record("No answer was sent"); throw CocoaError(.coderInvalidValue)
         }
         let end = await adapter(client, for: phone).answer(call, mayLeave: { true })

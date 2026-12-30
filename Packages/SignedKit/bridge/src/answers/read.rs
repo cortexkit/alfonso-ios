@@ -6,12 +6,13 @@ use serde::{
 };
 use serde_json::value::RawValue;
 use signed_answers::{
-    Answer, Card, ChangeId, Event, Key, Now, Outcome, StorageTrouble, VaultCall, VaultYes, YesKey,
+    Answer, Card, ChangeId, Event, Key, Now, Outcome, Records, StorageTrouble, VaultCall, VaultYes,
+    YesKey,
 };
 
 use super::{
     Ids, Refusal, Result,
-    lines::{CardText, VaultText},
+    lines::{CardText, RecordsText, VaultText},
 };
 use crate::bytes::Bytes;
 
@@ -87,6 +88,8 @@ enum WireEvent {
     YesFound(Object<FoundVaults>),
     CardFound(Object<FoundCard>),
     Yes(Object<Submission>),
+    RecordsFound(Object<FoundRecords>),
+    Records(Object<Batch>),
     Stored(Object<Storage>),
     NotStored(Object<StorageFailure>),
     Deleted(Object<Storage>),
@@ -121,6 +124,13 @@ impl WireEvent {
                 may_have_begun,
                 yes: yes.into_yes(ids),
             },
+            Self::RecordsFound(Object(it)) => Event::RecordsFound(
+                it.lines
+                    .into_iter()
+                    .map(|Object(line)| line.open(ids))
+                    .collect(),
+            ),
+            Self::Records(Object(it)) => Event::Records(it.into_records(ids)),
             Self::Stored(Object(it)) => Event::Stored(it.key.into_key(ids)),
             Self::NotStored(Object(it)) => {
                 Event::NotStored(it.key.into_key(ids), it.trouble.into())
@@ -223,6 +233,42 @@ struct FoundCard {
 }
 
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct FoundRecords {
+    lines: Vec<Object<RecordsText>>,
+}
+
+/// What a computer is to take, signed already. `about` is the page's own note for a later start, and isn't sent.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Batch {
+    computer: String,
+    ids: Vec<String>,
+    params: String,
+    about: String,
+    until: i64,
+}
+
+impl Batch {
+    fn into_records(self, ids: &mut Ids) -> Records {
+        let Self {
+            computer,
+            ids: records,
+            params,
+            about,
+            until,
+        } = self;
+        Records {
+            computer: ids.intern(computer),
+            ids: records,
+            params,
+            about,
+            until,
+        }
+    }
+}
+
+#[derive(Deserialize)]
 #[serde(rename_all = "snake_case")]
 enum WireCall {
     SecretApprove,
@@ -257,6 +303,7 @@ enum WireKey {
     Yes(Object<SubmissionKey>),
     Vault(Object<CardKey>),
     Card(Object<CardKey>),
+    Records(Object<BatchKey>),
 }
 
 impl WireKey {
@@ -265,6 +312,7 @@ impl WireKey {
             Self::Yes(Object(it)) => Key::Yes(YesKey(it.key)),
             Self::Vault(Object(CardKey { card: Object(it) })) => Key::Vault(it.into_card(ids)),
             Self::Card(Object(CardKey { card: Object(it) })) => Key::Card(it.into_card(ids)),
+            Self::Records(Object(it)) => Key::Records(ids.intern(it.computer), it.key),
         }
     }
 }
@@ -279,6 +327,13 @@ struct SubmissionKey {
 #[serde(deny_unknown_fields)]
 struct CardKey {
     card: Object<CardName>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct BatchKey {
+    computer: String,
+    key: String,
 }
 
 #[derive(Deserialize)]

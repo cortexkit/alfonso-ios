@@ -16,7 +16,7 @@ enum WorkTranscriptViewController {
                                pushPeerThread: @escaping (PeerThreadRoute) -> Void) -> UIViewController {
         if let client, let reader = ModuleRoutedClient.sessionReader(over: client) {
             return ConversationScreenController(label: route.title, session: route.session,
-                sender: ReadOnlyChatSender(), client: reader, harness: route.harness,
+                client: reader, harness: route.harness,
                 readOnly: true, levelWiring: levelWiring, pushPeerThread: pushPeerThread)
         } else {
             // The route is made only for a paired computer whose client can
@@ -45,17 +45,5 @@ final class WorkTranscriptUnavailableController: UIViewController {
             message.leadingAnchor.constraint(greaterThanOrEqualTo: safe.leadingAnchor, constant: 24),
             message.trailingAnchor.constraint(lessThanOrEqualTo: safe.trailingAnchor, constant: -24),
         ])
-    }
-}
-
-/// The sender of a screen nobody writes to: it never offers sending, and
-/// refuses a send without reaching any computer.
-struct ReadOnlyChatSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .notPermitted }
-
-    func send(
-        _ message: String, _ attachments: [MessageAttachment], clientMessageID: String
-    ) async throws -> EnqueueMessageOutcome {
-        throw UndispatchedCallError(ManagementCallError(message: "this transcript only reads"))
     }
 }

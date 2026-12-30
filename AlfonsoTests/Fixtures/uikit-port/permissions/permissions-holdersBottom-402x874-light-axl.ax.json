@@ -42,26 +42,7 @@
     "frame" : [
       [
         20,
-        -396.9999999999982
-      ],
-      [
-        362,
-        170.66666666666669
-      ]
-    ],
-    "label" : "Zia",
-    "readingOrder" : 2,
-    "traits" : 1,
-    "value" : "3 permissions"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        -226.3333333333312
+        -274.3333333333312
       ],
       [
         362,
@@ -69,7 +50,7 @@
       ]
     ],
     "label" : "Zinn",
-    "readingOrder" : 3,
+    "readingOrder" : 2,
     "traits" : 1,
     "value" : "6 permissions"
   },
@@ -80,7 +61,7 @@
     "frame" : [
       [
         20,
-        -55.66666666666424
+        -103.66666666666424
       ],
       [
         362,
@@ -88,7 +69,7 @@
       ]
     ],
     "label" : "Zora",
-    "readingOrder" : 4,
+    "readingOrder" : 3,
     "traits" : 1,
     "value" : "4 permissions"
   },
@@ -99,15 +80,15 @@
     "frame" : [
       [
         20,
-        115.00000000000273
+        67.00000000000273
       ],
       [
         362,
-        170.33333333333337
+        170.33333333333334
       ]
     ],
     "label" : "Zuri",
-    "readingOrder" : 5,
+    "readingOrder" : 4,
     "traits" : 1,
     "value" : "2 permissions"
   },
@@ -118,7 +99,7 @@
     "frame" : [
       [
         20,
-        305.33333333333485
+        257.33333333333485
       ],
       [
         91,
@@ -126,7 +107,7 @@
       ]
     ],
     "label" : "Other",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 65600
   },
   {
@@ -136,15 +117,15 @@
     "frame" : [
       [
         20,
-        353.6666666666679
+        305.6666666666679
       ],
       [
         362,
-        116.66666666666669
+        164.66666666666669
       ]
     ],
-    "label" : "Modules",
-    "readingOrder" : 7,
+    "label" : "Services of CortexKit",
+    "readingOrder" : 6,
     "traits" : 1,
     "value" : "6"
   },
@@ -163,7 +144,7 @@
       ]
     ],
     "label" : "Programs",
-    "readingOrder" : 8,
+    "readingOrder" : 7,
     "traits" : 1,
     "value" : "2"
   },
@@ -182,7 +163,7 @@
       ]
     ],
     "label" : "Automations",
-    "readingOrder" : 9,
+    "readingOrder" : 8,
     "traits" : 1,
     "value" : "4"
   },
@@ -201,7 +182,7 @@
       ]
     ],
     "label" : "Yours",
-    "readingOrder" : 10,
+    "readingOrder" : 9,
     "traits" : 1,
     "value" : "3"
   }

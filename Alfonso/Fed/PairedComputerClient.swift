@@ -7,7 +7,7 @@ import SubcFed
 ///
 /// `FedManagementClient` is the one that reaches a real computer. A screen
 /// never asks which one it has; it asks what the computer offers.
-protocol PairedComputerClient: AnyObject, ManagementCatalogSource, ConfigConsentSessions {
+protocol PairedComputerClient: SendingComputer, ConfigConsentSessions {
     // MARK: Whether it is connected
 
     nonisolated var reachabilitySnapshot: FedManagementClient.Reachability { get }

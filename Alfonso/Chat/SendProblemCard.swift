@@ -18,38 +18,11 @@ final class SendProblemCard: UIView {
         .white.withAlphaComponent(traits.userInterfaceStyle == .dark ? 0.12 : 0.5)
     }
 
-    /// What the card offers for a message, in the order shown.
-    enum ActionKind: Equatable {
-        case tryNow, edit, sendAgain, delete
-
-        /// A waiting message can be tried now; a refused one edited. A refused
-        /// placement can be tried again while the computer still has the file
-        /// and checks the folder. A share that may have arrived through the share
-        /// sheet's own session can only be edited into a new message. A
-        /// message that waits for a time a refusal named can't be tried
-        /// sooner (`SendProblem.waitsForNamedTime`).
-        static func offered(
-            for kind: SendProblem.Kind, sendingAgainAllowed: Bool, canRetryPlacement: Bool = false,
-            canTryNow: Bool = true, canEditWaiting: Bool = false
-        ) -> [ActionKind] {
-            switch kind {
-            case .waiting: return (canTryNow ? [.tryNow] : []) + (canEditWaiting ? [.edit] : []) + [.delete]
-            case .refused: return sendingAgainAllowed && canRetryPlacement ? [.sendAgain, .edit, .delete] : [.edit, .delete]
-            case .notDelivered, .triesEnded: return sendingAgainAllowed ? [.sendAgain, .delete] : [.delete]
-            case .agentMoving, .agentMoved: return sendingAgainAllowed ? [.sendAgain, .edit, .delete] : [.edit, .delete]
-            case .uncertain: return sendingAgainAllowed ? [.sendAgain, .delete] : [.edit, .delete]
-            case .waitingForAgentMove: return [.edit, .delete]
-            }
-        }
-    }
-
-    private(set) var problem: SendProblem
-    private(set) var note: String?
+    private(set) var trouble: MessageTrouble
     private(set) var actions: [Action]
     private let symbol = UIImageView()
     private let titleLabel = ProblemTitleLabel()
     private let explanation = UILabel()
-    private let noteLabel = UILabel()
     private var buttons: [PaperButton] = []
     private let disclosure = ProblemDisclosure()
     private let detail = ProblemDetailText()
@@ -59,9 +32,8 @@ final class SendProblemCard: UIView {
     var onHeightChange: (() -> Void)?
     private var heightLimit: CGFloat = .greatestFiniteMagnitude
 
-    init(problem: SendProblem, note: String?, actions: [Action]) {
-        self.problem = problem
-        self.note = note
+    init(trouble: MessageTrouble, actions: [Action]) {
+        self.trouble = trouble
         self.actions = actions
         super.init(frame: .zero)
         addSubview(scroll)
@@ -69,8 +41,7 @@ final class SendProblemCard: UIView {
         scroll.contentInsetAdjustmentBehavior = .never
         symbol.contentMode = .center
         titleLabel.icon = symbol
-        noteLabel.textColor = .secondaryLabel
-        for label in [titleLabel, explanation, noteLabel] {
+        for label in [titleLabel, explanation] {
             label.numberOfLines = 0
             content.addSubview(label)
         }
@@ -96,11 +67,10 @@ final class SendProblemCard: UIView {
     required init?(coder: NSCoder) { fatalError("not from a nib") }
 
     private func fill() {
-        symbol.tintColor = problem.kind.markTint
-        titleLabel.text = problem.title
-        explanation.text = problem.explanation
-        noteLabel.text = note
-        detail.text = problem.detail
+        symbol.tintColor = trouble.markTint
+        titleLabel.text = trouble.title
+        explanation.text = trouble.text
+        detail.text = trouble.detail
         for button in buttons { button.removeFromSuperview() }
         buttons = actions.map { action in
             let kind: PaperButton.Kind = action.role == .destructive ? .danger : (action.isProminent ? .primary : .quiet)
@@ -110,9 +80,9 @@ final class SendProblemCard: UIView {
     }
 
     /// Changes an open card in place, when what it's about has changed.
-    func show(problem: SendProblem, note: String?, actions: [Action]) {
-        let isOther = problem.title != self.problem.title
-        (self.problem, self.note, self.actions) = (problem, note, actions)
+    func show(_ trouble: MessageTrouble, actions: [Action]) {
+        let isOther = trouble.title != self.trouble.title
+        (self.trouble, self.actions) = (trouble, actions)
         fill()
         setNeedsLayout()
         onHeightChange?()
@@ -125,8 +95,8 @@ final class SendProblemCard: UIView {
         onHeightChange?()
     }
 
-    static func height(problem: SendProblem, note: String?, actions: [Action], expanded: Bool, category: UIContentSizeCategory) -> CGFloat {
-        Layout(problem: problem, note: note, actions: actions, expanded: expanded, category: category).height
+    static func height(trouble: MessageTrouble, actions: [Action], expanded: Bool, category: UIContentSizeCategory) -> CGFloat {
+        Layout(trouble: trouble, actions: actions, expanded: expanded, category: category).height
     }
 
     override func sizeThatFits(_ size: CGSize) -> CGSize {
@@ -134,14 +104,14 @@ final class SendProblemCard: UIView {
     }
 
     func measuredSize(category: UIContentSizeCategory) -> CGSize {
-        let desired = Self.height(problem: problem, note: note, actions: actions, expanded: showsDetail, category: category)
+        let desired = Self.height(trouble: trouble, actions: actions, expanded: showsDetail, category: category)
         return CGSize(width: Self.width, height: min(desired, heightLimit))
     }
 
     override func layoutSubviews() {
         super.layoutSubviews()
         let category = traitCollection.preferredContentSizeCategory
-        let layout = Layout(problem: problem, note: note, actions: actions, expanded: showsDetail, category: category)
+        let layout = Layout(trouble: trouble, actions: actions, expanded: showsDetail, category: category)
         scroll.setFrameKeepingBounce(bounds)
         scroll.contentSize = CGSize(width: Self.width, height: max(bounds.height, layout.height))
         content.frame = CGRect(x: 0, y: 0, width: Self.width, height: layout.height)
@@ -152,9 +122,6 @@ final class SendProblemCard: UIView {
         explanation.font = layout.bodyFont
         explanation.frame = layout.explanation
         explanation.isHidden = layout.explanation.isEmpty
-        noteLabel.font = layout.noteFont
-        noteLabel.frame = layout.note
-        noteLabel.isHidden = layout.note.isEmpty
         for (index, button) in buttons.enumerated() {
             button.frame = layout.actions[index]
         }
@@ -265,7 +232,7 @@ final class SendProblemMarkButton: UIButton {
     nonisolated static let side: CGFloat = 28
     static let accessibilityID = "sent-message-problem"
 
-    init(problem: SendProblem) {
+    init(trouble: MessageTrouble) {
         super.init(frame: CGRect(x: 0, y: 0, width: Self.side, height: Self.side))
         var configuration = UIButton.Configuration.plain()
         configuration.image = UIImage(
@@ -273,8 +240,8 @@ final class SendProblemMarkButton: UIButton {
             withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .semibold))
         configuration.contentInsets = .zero
         self.configuration = configuration
-        tintColor = problem.kind.markTint
-        accessibilityLabel = problem.kind == .waitingForAgentMove ? problem.explanation : problem.title
+        tintColor = trouble.markTint
+        accessibilityLabel = trouble.title
         accessibilityHint = String(localized: .Chat.problemHint)
         accessibilityIdentifier = Self.accessibilityID
     }
@@ -283,8 +250,8 @@ final class SendProblemMarkButton: UIButton {
     required init?(coder: NSCoder) { fatalError("not from a nib") }
 }
 
-private extension SendProblem.Kind {
-    var markTint: UIColor { self == .refused ? PaperPalette.brick : PaperPalette.amber }
+private extension MessageTrouble {
+    var markTint: UIColor { isStopped && !mayHaveArrived ? PaperPalette.brick : PaperPalette.amber }
 }
 
 private extension SendProblemCard {
@@ -298,13 +265,12 @@ private extension SendProblemCard {
         let title: CGRect
         let icon: CGRect
         let explanation: CGRect
-        let note: CGRect
         let actions: [CGRect]
         let disclosure: CGRect
         let detail: CGRect
         let height: CGFloat
 
-        init(problem: SendProblem, note: String?, actions: [Action], expanded: Bool, category: UIContentSizeCategory) {
+        init(trouble: MessageTrouble, actions: [Action], expanded: Bool, category: UIContentSizeCategory) {
             titleFont = PaperText.font(.headline, category: category, weight: .semibold)
             bodyFont = PaperText.font(.subheadline, category: category)
             noteFont = PaperText.font(.footnote, category: category)
@@ -316,32 +282,29 @@ private extension SendProblemCard {
             icon = CGRect(x: 16, y: 16, width: iconWidth, height: iconWidth)
             var y: CGFloat
             if category.isAccessibilityCategory {
-                let titleSize = PaperText.size(problem.title, font: titleFont, width: width)
+                let titleSize = PaperText.size(trouble.title, font: titleFont, width: width)
                 title = CGRect(x: 16, y: icon.maxY + 8, width: width, height: titleSize.height)
                 y = title.maxY
             } else {
-                let titleSize = PaperText.size(problem.title, font: titleFont, width: width - iconWidth - 8)
+                let titleSize = PaperText.size(trouble.title, font: titleFont, width: width - iconWidth - 8)
                 let titleLines = max(1, (titleSize.height / titleFont.lineHeight).rounded())
                 let titleHeight = max(titleLines * ChatSideText.lineHeight(titleFont), iconWidth)
                 title = CGRect(x: 24 + iconWidth, y: 16,
                                width: PaperText.drawingWidth(titleSize.width), height: titleSize.height)
                 y = 16 + titleHeight
             }
-            func textFrame(_ text: String?, font: UIFont, footnote: Bool = false) -> CGRect {
+            func textFrame(_ text: String?, font: UIFont) -> CGRect {
                 guard let text, !text.isEmpty else { return .zero }
                 y += 12
                 let size = PaperText.size(text, font: font, width: width)
                 let count = max(1, (size.height / font.lineHeight).rounded())
                 let lineSpacing: CGFloat = category.isAccessibilityCategory ? 0 : 2
-                let height = footnote && category.isAccessibilityCategory
-                    ? count * ChatSideText.lineHeight(font) + (count - 1) / 2
-                    : ceil((size.height + (count - 1) * lineSpacing) * scale - 0.00001) / scale
+                let height = ceil((size.height + (count - 1) * lineSpacing) * scale - 0.00001) / scale
                 let bounds = CGRect(x: 16, y: y, width: PaperText.drawingWidth(size.width), height: height)
                 y += height
                 return bounds
             }
-            explanation = textFrame(problem.explanation, font: bodyFont)
-            self.note = textFrame(note, font: noteFont, footnote: true)
+            explanation = textFrame(trouble.text, font: bodyFont)
             let buttonFont = actionFont
             let padding: CGFloat = category.isAccessibilityCategory ? 18 : 12
             func buttonHeight(for measured: CGSize) -> CGFloat {
@@ -380,7 +343,7 @@ private extension SendProblemCard {
                 }
                 y += actionHeight
             }
-            if let raw = problem.detail, !raw.isEmpty {
+            if let raw = trouble.detail, !raw.isEmpty {
                 y += 12
                 let line = ChatSideText.lineHeight(noteFont) + 8
                 disclosure = CGRect(x: 16, y: y, width: width, height: line)

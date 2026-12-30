@@ -598,7 +598,7 @@ extension AlfonChatViewController {
                     }
                     do {
                         // Photos revokes this URL as soon as its callback returns.
-                        let file = try OutboxPersistence.standard.copyDraft(from: url)
+                        let file = try StagedFiles.standard.copy(from: url)
                         let mime = UTType(filenameExtension: url.pathExtension)?.preferredMIMEType
                             ?? type.preferredMIMEType ?? "video/quicktime"
                         let suggested = stage.provisionalFilename
@@ -863,7 +863,7 @@ extension AlfonChatViewController {
         }
 
         let backed: MessageAttachment
-        do { backed = try await OutboxPersistence.standard.storeDraft(prepared) }
+        do { backed = try await Task.detached(priority: .userInitiated) { try StagedFiles.standard.keep(prepared) }.value }
         catch {
             guard !Task.isCancelled else { return }
             failPhotoPreparation(id: id, message: (error as? ChatAttachmentFile.Refusal)?.localizedDescription
@@ -983,7 +983,7 @@ extension AlfonChatViewController {
                 let file = try await Task.detached(priority: .utility) {
                     let scoped = url.startAccessingSecurityScopedResource()
                     defer { if scoped { url.stopAccessingSecurityScopedResource() } }
-                    return try OutboxPersistence.standard.copyDraft(from: url)
+                    return try StagedFiles.standard.copy(from: url)
                 }.value
                 let attachment = MessageAttachment.pickedDocument(mime: mime, filename: url.lastPathComponent, file: file)
                 if let refusal = AttachmentPolicy.refusal(for: attachment, capability: capability) {
@@ -1068,7 +1068,7 @@ extension AlfonChatViewController: UIDropInteractionDelegate {
                 }
             }
             await stageFiles(urls)
-            // stageFiles has copied every staged URL into its own outbox draft,
+            // stageFiles has copied every staged URL into a file of its own,
             // so the provider copies are no longer needed by the attachments.
             for directory in temporaryDirectories {
                 try? FileManager.default.removeItem(at: directory)

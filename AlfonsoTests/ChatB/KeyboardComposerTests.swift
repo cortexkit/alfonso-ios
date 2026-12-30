@@ -839,7 +839,7 @@ struct ChatCompositionCacheTests {
         let session = UUID().uuidString
         let attachment = MessageAttachment(
             mime: "image/png", filename: "evidence.png", data: Data([1, 2, 3]))
-        let cache = ChatCompositionCache.shared
+        let cache = ChatCompositionCache()
         cache.setDraft("unfinished", for: session)
         cache.setAttachments([attachment], for: session)
 
@@ -847,7 +847,6 @@ struct ChatCompositionCacheTests {
         #expect(restored.draft == "unfinished")
         #expect(restored.attachments == [attachment])
 
-        cache.removeComposition(for: session)
     }
 }
 

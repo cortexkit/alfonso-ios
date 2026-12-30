@@ -312,17 +312,19 @@ struct ReasonRenderTests {
             chat.configure(state: .failed(""), agentLabel: "Ada", reason: ReasonSamples.reason(causes, module: views).trouble(on: "studio"))
             return emptyChat(chat)
         case .message:
-            let refusal = FedFailure.moduleError(code: "x", message: "", detail: try ReasonSamples.detail(causes: ReasonSamples.stopping))
-            let problem = SendProblem.forError(refusal, phoneIsOnline: true, at: .distantPast, computerName: "studio").worded(on: "studio")
-            let card = SendProblemCard(problem: problem, note: nil, actions: [
+            let trouble = MessageTrouble(title: "Couldn't be sent",
+                text: "Chat Views is stopping. Try again when it starts.", isStopped: true)
+            let card = SendProblemCard(trouble: trouble, actions: [
                 .init(id: "edit", title: "Edit", role: nil, isProminent: false) {},
                 .init(id: "delete", title: "Delete", role: .destructive, isProminent: false) {},
             ])
             return ChatSideCardTestHost(card, inset: 20)
         case .recording:
             let screen = AlfonChatViewController(
-                agentLabel: "Ada", session: UUID().uuidString, sender: ChatScreenSupport.SilentSender(), client: ChatListComputer(lines: 3),
-                harness: ConversationHarness.chat, levelWiring: .fixture(), copies: .scratch, isForeground: { true })
+                agentLabel: "Ada", session: UUID().uuidString, client: ChatListComputer(lines: 3),
+                harness: ConversationHarness.chat, levelWiring: .fixture(),
+                store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
+                outbox: .scratch(), copies: .scratch, isForeground: { true })
             return screen
         case .call, .callEnded:
             let screen = CallScreen(agentName: "ALE", creature: UIImage(systemName: "person.crop.circle"), makeRobot: nil)

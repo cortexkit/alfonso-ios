@@ -1,5 +1,6 @@
 import AvatarKit
 import Foundation
+import SignedKit
 import SubcFed
 import SwiftUI
 import Testing
@@ -149,52 +150,57 @@ struct StockRestyleTests {
         #expect(await editor.flattenedImageData() == before)
     }
 
-    @Test func longPermissionTitlesWrapAndGrowWithDynamicType() {
-        func row(_ title: String) -> PermissionRowPresentation {
-            let located = LocatedPermissionGrant(computerID: "fixture", computerName: "Studio", grant: PermissionGrant(
-                id: "long-title", module: "cerebellum", agentID: "agent-alf", holderKind: "agent",
-                holderAgentID: "agent-alf", holderScopeRef: nil, holderFlowID: nil, subjectLabel: title,
-                scope: "app", scopeLabel: "the shared project calendar", group: nil,
-                grantedAtMs: 0, expiresAtMs: nil, cardRef: nil, methods: nil))
-            return PermissionRowPresentation(located: located, details: [located.grant.scopeLabel], stale: nil,
-                                             canRevoke: true, revoking: false, revokeTitle: "Revoke")
+    @Test func longPermissionTitlesWrapAndGrowWithDynamicType() async throws {
+        let title = "Read the shared research calendar, upcoming project milestones, and the team's detailed planning notes for the next quarter"
+        let now = Date()
+        let rows = [PretendPermissions.row("short", "Calendar", of: "alder", at: now),
+                    PretendPermissions.row("long", title, of: "alder", at: now)]
+        let hands = PretendPermissions(["studio": try PretendPermissions.list(rows)], now: now)
+        let driver = PermissionDriver(computers: [.init(id: "studio", name: "Studio")], hands: hands, now: { now })
+        await driver.readForTest()
+        let shown = try #require(driver.holder(.fonso(id: "alder"))?.rows)
+        let says = PermissionSays(now: now)
+        let long = try #require(shown.first { says.whole($0.title).text == title })
+        let short = try #require(shown.first { says.whole($0.title).text == "Calendar" })
+        func height(_ row: PermissionRules.Row, _ category: UIContentSizeCategory = .large) -> CGFloat {
+            PermissionsLayout(width: 280, category: category, says: says).permission(row, press: { _, _ in }, show: { _ in }).box.size.height
         }
-        func height(_ title: String, _ category: UIContentSizeCategory = .large) -> CGFloat {
-            let row = row(title)
-            return PermissionsLayout(width: 280, category: category).grant(row, revoke: {}).size.height
-        }
-        let longTitle = "Read the shared research calendar, upcoming project milestones, and the team's detailed planning notes for the next quarter"
-        let shortHeight = height("Calendar")
-        let longHeight = height(longTitle)
-        #expect(longHeight > shortHeight + 30)
-        #expect(height(longTitle, .accessibilityExtraLarge) > longHeight)
+        #expect(height(long) > height(short) + 30)
+        #expect(height(long, .accessibilityExtraLarge) > height(long))
     }
 
     @Test func rendersPermissionsStatesAndRevoke() async throws {
         guard Self.folder != nil else { return }
-        for state in [
-            "full", "partial", "empty", "unreadable", "failed", "unavailable", "loading", "stale", "uncertain",
-            "revoke", "long-title",
-        ] {
-            let client = RestylePermissionsClient(
-                body: try permissionBody(state), fail: state == "failed", denyList: state == "unavailable")
-            let model = PermissionsFleetViewModel(
-                computers: [PermissionsComputer(id: "home", name: "home-computer", client: client)],
-                resolveAgentNames: { _ in ["agent-alf": "Ale"] })
-            if state != "loading" { await model.reload() }
+        for state in ["full", "partial", "empty", "unreadable", "failed", "unavailable", "loading", "stale", "uncertain", "revoke", "long-title"] {
+            let end: PermissionRules.ReadEnd = switch state {
+            case "failed": .noAnswer
+            case "unavailable": .refused(code: "permissions_operator_required")
+            default: .answer(body: try permissionBody(state))
+            }
+            let hands = PretendPermissions(["home": end])
+            let driver = PermissionDriver(computers: [.init(id: "home", name: "Desk")], hands: hands)
+            driver.know([PermissionRules.Fonso(id: "agent-alf", name: "Alder")])
+            if state != "loading" { await driver.readForTest() }
             if state == "stale" {
-                await client.setFail()
-                await model.reload()
+                hands.change { $0.lists["home"] = .noAnswer }
+                await driver.readForTest()
             }
-            if state == "uncertain" {
-                let grant = try #require(model.sections.first?.grants.first)
-                await model.revoke(grant)
-                #expect(await client.revokeCount == 1)
+            let key = driver.page()?.holders.first?.key
+            if state == "uncertain", let key {
+                let row = try #require(driver.holder(key)?.rows.first)
+                hands.change { $0.end = .notKnown }
+                driver.tell(.press(row: row.key))
+                try await readTestProgress { if case .question? = driver.asking() { true } else { false } }
+                guard case let .question(question) = driver.asking() else { return }
+                let choice = try #require(question.choices.first)
+                driver.tell(.confirm(id: question.id, choice: choice.id))
+                try await readTestProgress { hands.said.calls.count == 1 }
+                await driver.readForTest()
             }
-            let grant = state == "revoke" ? model.sections.first?.grants.first : nil
             try await renderNative("permissions-\(state)", height: state == "full" ? 1_900 : 852) {
-                let route = model.sections.first.map { PermissionsRoute.holder($0.holder) } ?? .holders
-                let page = PermissionsScreen(model: model, route: route, pendingRevoke: grant, sceneState: .foregroundInactive)
+                let page = PermissionsScreen(driver: driver, fleet: PermissionsFleetContext(), route: key.map(PermissionsRoute.holder) ?? .holders,
+                                             sceneState: .foregroundInactive)
+                page.pressesTheFirstRow = state == "revoke"
                 page.traitOverrides.preferredContentSizeCategory = state == "long-title" ? .accessibilityExtraLarge : .large
                 return page
             }
@@ -315,9 +321,8 @@ struct StockRestyleTests {
             }
             return try JSONSerialization.data(withJSONObject: ["version": "fleet-render", "modules": modules])
         }
-        let first = RestylePermissionsClient(body: try body(["grt_01", "grt_06", "operator"]))
-        let second = RestylePermissionsClient(body: try body(["grt_05"]))
-        let missing = RestylePermissionsClient(body: try body([]), fail: true)
+        let hands = PretendPermissions(["home": .answer(body: try body(["grt_01", "grt_06", "operator"])),
+                                        "vm": .answer(body: try body(["grt_05"]))])
         let fleet = PermissionsFleetContext()
         let avatar = ResolvedAgentAvatar(
             agentId: "agent-alf", fingerprint: "permissions-render",
@@ -330,17 +335,18 @@ struct StockRestyleTests {
         await AvatarRenderer.shared.prepare([request])
         let creature = try #require(AvatarRenderer.shared.cachedImage(request))
         fleet.publish(["agent-alf": .init(name: "Ada", computerID: "vm", creature: creature)])
-        let model = PermissionsFleetViewModel(computers: [
-            PermissionsComputer(id: "home", name: "home-computer", client: first),
-            PermissionsComputer(id: "vm", name: "Test VM", client: second),
-            PermissionsComputer(id: "away", name: "Travel computer", client: missing),
-        ], resolveAgentNames: { _ in ["agent-alf": "Ada"] }, fleet: fleet)
-        await model.reload()
-        #expect(model.sections.count == 3)
-        #expect(model.sections.flatMap(\.grants).compactMap { model.leftoverLine(for: $0) }.count == 1)
-        #expect(model.computerNotices.count == 1)
+        let driver = PermissionDriver(computers: [.init(id: "home", name: "Desk"), .init(id: "vm", name: "Test VM"),
+                                                   .init(id: "away", name: "Travel computer")], hands: hands)
+        driver.know([PermissionRules.Fonso(id: "agent-alf", name: "Ada", on: "vm")])
+        await driver.readForTest()
+        let page = try #require(driver.page())
+        #expect(page.holders.count == 3)
+        let rows = try #require(driver.holder(.fonso(id: "agent-alf"))?.rows)
+        let says = PermissionSays(now: hands.now)
+        #expect(rows.flatMap(\.lines).flatMap { says($0.says) }.contains { $0.text.contains("Left on Desk") })
+        #expect(page.notes.map { says($0.title).text }.contains { $0.contains("Travel computer") })
         try await renderNative("permissions-fleet", height: 1_700) {
-            PermissionsScreen(model: model, sceneState: .foregroundInactive)
+            PermissionsScreen(driver: driver, fleet: fleet, sceneState: .foregroundInactive)
         }
     }
 
@@ -501,31 +507,6 @@ struct StockRestyleTests {
     }
 }
 
-private actor RestylePermissionsClient: ManagementClient {
-    let body: Data
-    var fail: Bool
-    let denyList: Bool
-    private(set) var revokeCount = 0
-
-    init(body: Data, fail: Bool = false, denyList: Bool = false) {
-        self.body = body
-        self.fail = fail
-        self.denyList = denyList
-    }
-
-    func setFail() { fail = true }
-    func isOperationAvailable(_ method: String) async -> Bool {
-        !(denyList && method == FedOperation.permissionsListAll.rawValue)
-    }
-    func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        if method == FedOperation.permissionsRevoke.rawValue {
-            revokeCount += 1
-            throw FedFailure.disconnected
-        }
-        if fail { throw FedFailure.disconnected }
-        return body
-    }
-}
 
 private actor RestyleRoomsClient: ManagementClient {
     let body: Data

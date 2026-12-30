@@ -550,6 +550,10 @@ final class AskAttachmentPageController: UIViewController {
         let review = reader.reviewTarget.flatMap { target in
             owned.review(for: state, target: target, cache: reader.model.attachmentCache)
         }
+        if case .loaded = state, case let .artifact(artifact) = item.ref,
+           let computer = reader.model.attachmentClient(for: reader.requestID).computerID {
+            reader.model.reviews.news.opened(artifact: artifact, on: computer)
+        }
         switch DocumentReading.of(state) {
         case .loading: show(AskAttachmentMessage())
         case .markdown where review != nil:

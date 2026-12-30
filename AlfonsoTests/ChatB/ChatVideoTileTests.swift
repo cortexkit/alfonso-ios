@@ -216,23 +216,24 @@ struct ChatVideoTileTests: AsyncPredicateTestWaits {
         let recorded = try #require(VideoReaderSamples.rows().first)
         let poster = picture(width: 103, height: 181)
         var video = SentAttachment(filename: "IMG_0043.MOV", mime: "video/quicktime", encodedByteCount: 1234, thumbnail: poster)
-        video.libraryVideo = ChatLibraryVideo(assetIdentifier: nil, duration: 1, pixelWidth: 32, pixelHeight: 64)
+        video.libraryVideo = ChatLibraryVideo(assetIdentifier: "in the library", duration: 1, pixelWidth: 32, pixelHeight: 64)
         video.libraryVideoAvailable = true
         let photo = SentAttachment(filename: "photo.jpg", mime: "image/jpeg", encodedByteCount: 1234, thumbnail: picture(width: 40, height: 40))
         for attachments in [[video], [video, photo], [photo, video]] {
             var record = SentMessage(text: try #require(recorded["text"] as? String), attachments: attachments)
-            record.outboxStanding = .init(problem: nil, provablyUnsent: false, uploadProgress: [attachments.firstIndex(of: video)!:
-                .init(uploadID: "send", acknowledgedBytes: 240, totalBytes: 1234)])
+            let videoIndex = try #require(attachments.firstIndex(of: video))
+            record.standing = .init(progress: [videoIndex: .init(fraction: 240.0 / 1234, bytes: 1234)])
             let outgoing = draw(.sent(record))
-            let id = record.clientMessageID ?? record.id
+            let id = record.id
             let computer = ChatListComputer()
             let screen = try ChatScreenSupport.makeScreen(client: computer)
             defer { screen.window.isHidden = true }
             let chat = screen.controller
             func rows() -> [AlfonChatEntry] { chat.drawnRows.filter { $0.id == AlfonChatEntry.sentID(id) } }
             try #require(await ChatScreenSupport.eventually { chat.list.hasAnswered })
-            chat.sentMessages = [record]
-            chat.sentHere = [record.id]
+            chat.findLibraryVideos = { $0 }
+            chat.own.show(record)
+            chat.refreshLibraryVideoAvailability()
             chat.refreshScreen()
             try #require(await ChatScreenSupport.eventually { if case .sent? = rows().first { true } else { false } })
             computer.put(try VideoReaderSamples.entry(recorded, id: id))
@@ -441,17 +442,19 @@ struct ChatVideoTileTests: AsyncPredicateTestWaits {
         let chat: AlfonChatViewController
         let root: UIViewController
         if showsNavigation {
-            let screen = ConversationScreenController(label: "Alfonso", session: VideoReaderSamples.session, sender: VideoTileSender(),
-                client: client, harness: VideoReaderSamples.harness, store: sent, copies: copies,
-                levelWiring: wiring)
+            let screen = withIsolatedChatStores {
+                ConversationScreenController(label: "Alfonso", session: VideoReaderSamples.session,
+                    client: client, harness: VideoReaderSamples.harness, store: sent, copies: copies,
+                    levelWiring: wiring)
+            }
             let navigation = UINavigationController()
             navigation.setViewControllers([UIViewController(), screen], animated: false)
             chat = screen.chat
             root = navigation
         } else {
-            chat = AlfonChatViewController(agentLabel: "Alfonso", session: VideoReaderSamples.session, sender: VideoTileSender(),
+            chat = AlfonChatViewController(agentLabel: "Alfonso", session: VideoReaderSamples.session,
                 client: client, harness: VideoReaderSamples.harness, levelWiring: wiring,
-                store: sent, copies: copies, isForeground: { false })
+                store: sent, outbox: .scratch(), copies: copies, isForeground: { false })
             root = chat
         }
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
@@ -500,11 +503,6 @@ struct ChatVideoTileTests: AsyncPredicateTestWaits {
             context.fill(rect)
         }
     }
-}
-
-private struct VideoTileSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
 }
 
 private actor VideoTileHost: ModuleRoutingClient {

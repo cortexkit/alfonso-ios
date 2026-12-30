@@ -43,7 +43,7 @@ struct ToolCallPageDesktopTests {
         let row = try #require(messages.first?.toolCalls.first)
         let fake = ToolDisplayFake()
         let chat = AlfonChatViewController(agentLabel: "Agent", session: "example",
-            sender: LiveAlfonChatSender(client: fake, session: "example"), client: fake, harness: "opencode2", levelWiring: .fixture())
+            client: fake, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         await fake.enqueueBody(#"{"code":"timeout","message":"Occipital didn't answer in time."}"#,
                                for: .sessionTranscriptPage)
         let failed = await chat.wholeCall(for: row)
@@ -85,7 +85,7 @@ struct ToolCallPageDesktopTests {
         let selected = try #require(messages.first?.toolCalls.first)
         let fake = ToolDisplayFake()
         let chat = AlfonChatViewController(agentLabel: "Agent", session: "example",
-            sender: LiveAlfonChatSender(client: fake, session: "example"), client: fake, harness: "opencode2", levelWiring: .fixture())
+            client: fake, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch())
         let before = #"{"name":"read","callId":"same","content":"first"}"#
         let whole = #"{"name":"read","callId":"same","callKey":"ck_page","partIndex":1,"content":"selected"}"#
         func read(_ calls: [String]) async -> AgentToolCall? {

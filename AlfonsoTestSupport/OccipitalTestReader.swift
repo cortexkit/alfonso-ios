@@ -7,7 +7,7 @@ func occipitalTestReader(_ base: any ManagementClient) -> any ManagementClient {
     if base.readsOccipitalTranscript { return base }
     return ModuleRoutedClient(base: OccipitalTestRouting(base: base),
                        module: ModuleRoutedClient.sessionReaderModule,
-                       operations: ModuleRoutedClient.sessionReadOperations)
+                       operations: ModuleRoutedClient.sessionReadOperations.union(ModuleRoutedClient.sessionWriteOperations))
 }
 
 func occipitalTestSender(_ base: any ManagementClient) -> ModuleRoutedClient {
@@ -15,11 +15,6 @@ func occipitalTestSender(_ base: any ManagementClient) -> ModuleRoutedClient {
         operations: ModuleRoutedClient.sessionReadOperations
             .union([FedOperation.sessionEnqueueUserMessage.rawValue, FedOperation.sessionStop.rawValue])
             .union(ModuleRoutedClient.uploadOperations).union(ModuleRoutedClient.commandOperations))
-}
-
-func liveOccipitalTestSender(client: any ManagementClient, session: String,
-                             route: SessionRoute? = .occipital, harness: String? = "opencode") -> LiveAlfonChatSender {
-    LiveAlfonChatSender(client: occipitalTestSender(client), session: session, route: route, harness: harness)
 }
 
 private actor OccipitalTestRouting: ModuleRoutingClient {
@@ -38,17 +33,11 @@ private actor OccipitalTestRouting: ModuleRoutingClient {
         guard module == ModuleRoutedClient.sessionReaderModule else {
             throw UndispatchedCallError(SessionRoutePending())
         }
-        if let routing = base as? any ModuleRoutingClient {
-            return try await routing.uploadCall(method: method, params: params, payload: payload,
-                module: module, dispatchAllowed: dispatchAllowed)
+        guard let routing = base as? any ModuleRoutingClient else {
+            throw UndispatchedCallError(ManagementCallError(message: "this fixture takes no uploads"))
         }
-        return try await base.uploadCall(method: method, params: params, payload: payload,
-            dispatchAllowed: dispatchAllowed)
-    }
-
-    func uploadPayloadLimit(module: String) async throws -> Int {
-        if let routing = base as? any ModuleRoutingClient { return try await routing.uploadPayloadLimit(module: module) }
-        return try await base.uploadPayloadLimit()
+        return try await routing.uploadCall(method: method, params: params, payload: payload,
+            module: module, dispatchAllowed: dispatchAllowed)
     }
 
     func call(method: String, params: [String: any Sendable], module: String) async throws -> Data {

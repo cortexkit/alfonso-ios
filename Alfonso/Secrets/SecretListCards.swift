@@ -379,17 +379,21 @@ struct SecretListCards {
 @MainActor
 struct SecretGrantRow {
     private typealias Palette = AgentPagePalette.UIColors
-    let grant: SecretGrantSummary
+    /// Nil for an automation, whose words the row gets instead.
+    let grant: SecretGrantSummary?
     let agent: SecretUseAgent?
     let isRevoking: Bool
     let revoke: () -> Void
+    /// The holder and the details line, where they aren't the grant's own.
+    var holder: String? = nil
+    var details: String? = nil
     var scopeLines: [String] = []
     /// A fleet permission's state, drawn as the last line in its colour.
     var stateLine: (words: String, color: UIColor)? = nil
     /// False for a permission already being removed, which has no Revoke.
     var offersRevoke = true
 
-    var accessibilityLabel: String { SecretPresentation.holder(grant, agent: agent) }
+    var accessibilityLabel: String { holder ?? grant.map { SecretPresentation.holder($0, agent: agent) } ?? "" }
 
     func box(width: CGFloat, category: UIContentSizeCategory, now: Date, verticalPadding: CGFloat = 12,
              directory: AgentCreatureDirectory? = nil) -> MenuBox {
@@ -406,9 +410,10 @@ struct SecretGrantRow {
         let inner = stacked ? wordsWidth : max(1, wordsWidth - (button.map { 31 + $0.size.width } ?? 0))
         var words = [layout.text(accessibilityLabel, .row, width: inner)]
         if let note = agent?.note { words.append(layout.text(note, .meta, Palette.inkSoft, width: inner)) }
-        if let local = grant.localUse { words.append(layout.text(local.line, .detail, width: inner)) }
+        if let local = grant?.localUse { words.append(layout.text(local.line, .detail, width: inner)) }
         words += scopeLines.map { layout.text($0, .detail, width: inner) }
-        words.append(layout.text(SecretPresentation.grantDetails(grant, now: now), .meta, Palette.inkSoft, width: inner))
+        let details = self.details ?? grant.map { SecretPresentation.grantDetails($0, now: now) } ?? ""
+        words.append(layout.text(details, .meta, Palette.inkSoft, width: inner))
         if let stateLine { words.append(layout.text(stateLine.words, .meta, stateLine.color, width: inner)) }
         let face = agent.map { self.face($0, directory: directory) }
         let text = MenuBox.column(words, gap: 3, width: inner)
@@ -441,7 +446,7 @@ struct SecretGrantRow {
                 view.layer.cornerRadius = 15
             }
             view.contentMode = agent.asker.creature == nil ? .center : .scaleAspectFit
-            if let directory, case let .named(id) = grant.agentID {
+            if let directory, case let .named(id)? = grant?.agentID {
                 AgentCreatureImages.follow(view, agentID: id, in: directory) { view, image in
                     guard view.image !== image else { return }
                     view.image = image
@@ -465,6 +470,8 @@ final class SecretInventoryCards {
         case elsewhere(String)
         /// A secret that another computer keeps alone.
         case kept(on: String, name: String, incarnation: String)
+        /// What another computer reports for a secret of this name there.
+        case reported(by: String, name: String)
         /// A password for a program of a computer whose own list isn't read here.
         case program(on: String, name: String)
     }

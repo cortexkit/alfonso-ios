@@ -204,7 +204,6 @@ extension SecretLocalUseTests {
         var object = try SecretLocalVectors.statement(2)
         object["target"] = ["user": "deploy", "host": "web1", "port": 2222]
         let use = try #require(try SecretUseStatement(bytes: SecretLocalVectors.canonical(object)).localUse)
-        #expect(use.title(computer: "Studio") == "Log in to deploy@web1:2222 with the ssh key?")
     }
 }
 

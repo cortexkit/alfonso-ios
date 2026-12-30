@@ -192,9 +192,12 @@ actor SecretVaultSession {
     /// the vault refuses an envelope naming any other. Nil when the key can't
     /// be read.
     static func thisPhoneFingerprint(in keychain: AppKeychain = AppStores.current.keychain) async -> String? {
-        guard let hex = try? await DeviceIdentity.staticPublicKeyHex(in: keychain),
-              let key = HexEncoding.decode(hex), key.count == 32
-        else { return nil }
+        guard let hex = try? await DeviceIdentity.staticPublicKeyHex(in: keychain) else { return nil }
+        return pairingFingerprint(publicKeyHex: hex)
+    }
+
+    static func pairingFingerprint(publicKeyHex: String) -> String? {
+        guard let key = HexEncoding.decode(publicKeyHex), key.count == 32 else { return nil }
         return ComputerFingerprint.of(key)
     }
 
@@ -323,6 +326,14 @@ actor SecretVaultSession {
         return revoked ? .revoked : .alreadyGone
     }
 
+    /// Asks for the end of a permission that another computer reports. False
+    /// when the vault didn't start it.
+    func revoke(_ reported: SecretReportedGrant.Reference) async throws(SecretCallFailure) -> Bool {
+        try await registered { () async throws(SecretCallFailure) -> Bool in
+            try await client.revokeSecretGrant(reported)
+        }
+    }
+
     // MARK: Deposit
 
     /// Seals a new secret to this computer's current deposit key.
@@ -396,7 +407,7 @@ actor SecretVaultSession {
                 return .stored(alreadyStored: !status.stored)
             } catch {
                 lastFailure = error
-                if case let .refused(refusal) = error, !refusal.isRetryable {
+                if case let .refused(refusal) = error, !refusal.isRetryable, !refusal.provesNothing {
                     return .refused(refusal)
                 }
                 if case .local = error {
@@ -463,8 +474,8 @@ actor SecretVaultSession {
 
     /// Step two: signs the delete with Face ID and sends it, once.
     ///
-    /// A signed delete is never sent again by itself. When its answer is lost,
-    /// the list is read instead (`settleFromList`).
+    /// A signed delete is never sent again by itself. When its answer is lost
+    /// or proves nothing, the list is read instead (`settleFromList`).
     func confirmDelete(_ proposal: SecretDeleteProposal) async -> SecretDeleteOutcome {
         let keys: SecretPhoneKeys
         do {
@@ -495,29 +506,33 @@ actor SecretVaultSession {
             case .granted:
                 return .deleted
             case let .refused(code, refusal):
-                return .refused(refusal ?? SecretRefusal(code: code ?? SecretCode.approvalInvalid.rawValue))
+                let refusal = refusal ?? SecretRefusal(code: code ?? SecretCode.approvalInvalid.rawValue)
+                return refusal.provesNothing ? await settleFromList(proposal) : .refused(refusal)
             case .unknownOutcome:
                 return await settleFromList(proposal)
             }
         } catch {
             if case let .refused(refusal) = error {
                 forgetRegistration(after: refusal)
-                return .refused(refusal)
+                if !refusal.provesNothing { return .refused(refusal) }
             }
             return await settleFromList(proposal)
         }
     }
 
     /// What a fresh list says about a delete whose answer was lost. A secret
-    /// of the vault's own was deleted when it's no longer listed, or listed
-    /// with a new incarnation. Another computer's password was deleted when
+    /// of the vault's own was deleted when it's no longer listed. A row with
+    /// its name and another incarnation (the vault gives each stored secret a
+    /// new one) can also come from another computer that has replaced it, so
+    /// then nobody knows. Another computer's password was deleted when
     /// none of the synced items that the delete named is listed for it.
     private func settleFromList(_ proposal: SecretDeleteProposal) async -> SecretDeleteOutcome {
         switch proposal.target {
         case let .own(entry):
             guard let entries = try? await client.listSecrets() else { return .unknown }
-            let stillThere = entries.contains { $0.name == entry.name && $0.incarnation == entry.incarnation }
-            return stillThere ? .stillThere : .deleted
+            let named = entries.filter { $0.name == entry.name }
+            if named.contains(where: { $0.incarnation == entry.incarnation }) { return .stillThere }
+            return named.isEmpty ? .deleted : .unknown
         case let .elsewhere(password):
             guard let inventory = try? await client.secretInventory() else { return .unknown }
             let deleted = Set(password.items.map(\.itemID))

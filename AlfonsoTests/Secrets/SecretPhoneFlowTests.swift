@@ -185,9 +185,9 @@ struct SecretPhoneFlowTests {
 
     /// A lost answer is sent again: the same id and the very same sealed
     /// bytes, and `already_stored` means the first copy landed.
-    @Test func aLostDepositReplyIsResentUnderTheSameID() async throws {
+    @Test(arguments: SecretFakeVault.Reply.provingNothing) func aLostDepositReplyIsResentUnderTheSameID(_ end: SecretFakeVault.Reply) async throws {
         let fixture = SecretSessionFixture()
-        await fixture.vault.script(.secretDeposit, .lost, .body(#"{"status":"already_stored"}"#))
+        await fixture.vault.script(.secretDeposit, end, .body(#"{"status":"already_stored"}"#))
         let session = fixture.session()
         _ = await session.prepare()
         let pending = try await session.seal(SecretDraft(
@@ -297,10 +297,11 @@ struct SecretPhoneFlowTests {
             == Array(repeating: ["grant_id": "01HF7YB0000000000000000001"], count: 2))
     }
 
-    @Test @MainActor func aLostRevokeIsSettledByReloadingNotResending() async {
+    @Test(arguments: SecretFakeVault.Reply.provingNothing) @MainActor
+    func aRevokeWithoutAnEndIsSettledByReloadingNotResending(_ end: SecretFakeVault.Reply) async {
         let fixture = SecretSessionFixture()
         await fixture.vault.always(.secretList, .body(SecretGolden.listResult))
-        await fixture.vault.script(.secretRevokeGrant, .lost)
+        await fixture.vault.script(.secretRevokeGrant, end)
         let model = SecretsViewModel(home: .fixed(
             session: fixture.session(), memberID: fixture.vault.vaultMemberID ?? "", computerName: nil))
         await model.reload()
@@ -308,7 +309,7 @@ struct SecretPhoneFlowTests {
         await model.revoke(grant, on: model.session)
         #expect(await fixture.vault.calls(.secretRevokeGrant).count == 1)
         #expect(await fixture.vault.calls(.secretList).count == 2, "the page didn't read again")
-        #expect(model.notice?.text == "Couldn't reach Unnamed computer, so nothing was sent. Try again.")
+        #expect(model.notice?.text == "It isn't known whether this was revoked. Pull down to check.")
     }
 
     // MARK: Delete
@@ -352,10 +353,10 @@ struct SecretPhoneFlowTests {
     }
 
     /// A lost answer to the signed delete is never resent: the list decides.
-    @Test(arguments: [true, false])
-    func aLostSignedDeleteIsSettledByTheList(stillListed: Bool) async throws {
+    @Test(arguments: [true, false], SecretFakeVault.Reply.provingNothing)
+    func aLostSignedDeleteIsSettledByTheList(stillListed: Bool, _ end: SecretFakeVault.Reply) async throws {
         let fixture = SecretSessionFixture()
-        await fixture.vault.script(.secretDelete, .body(SecretGolden.deleteStatementResult), .lost)
+        await fixture.vault.script(.secretDelete, .body(SecretGolden.deleteStatementResult), end)
         let listed = stillListed
             ? #"{"secrets":[{"name":"key","kind":"agent_api_key","incarnation":"00000000000000000000000000000149","state":"active","host":"x.test","path_prefix":"/repos/a","location":"header:X-Api-Key","grants":[]}]}"#
             : #"{"secrets":[]}"#

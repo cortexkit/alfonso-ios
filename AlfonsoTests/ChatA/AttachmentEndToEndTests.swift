@@ -98,7 +98,7 @@ struct AttachmentEndToEndTests {
         // attachment-upload-v1/expired-status.json, SHA-256:
         // 1a5fdf845637266da9bde4edb635343885eb89a1200fff6a6746015bc96cf65a
         let url = TestFolders.fixtures
-            .appendingPathComponent("attachment-upload-expiry-pretag/expired-status.json")
+            .appendingPathComponent("attachment-upload-v1.1/expired-status.json")
         let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         let reply = try #require(recording["reply"])
         // The recording holds the dispatch result. Wrap it as a successful

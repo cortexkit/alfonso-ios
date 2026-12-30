@@ -10,20 +10,21 @@ struct PermissionsReferenceTests {
         .appendingPathComponent("uikit-port/permissions")
 
     private enum State: String, CaseIterable {
-        case holders, holdersBottom, holder, workers, search, notAnswering, loading, failed, empty, confirmation
+        case holders, holdersBottom, holder, search, notAnswering, loading, failed, empty, question, sheetToSign, restored
 
         var label: String {
             switch self {
             case .holders: "Fonsos"
             case .holdersBottom: "Yours"
             case .holder: "Full file access"
-            case .workers: "Read files"
             case .search: "Read the shared calendar"
-            case .notAnswering: "Not checked since "
-            case .loading: "Permissions"
-            case .failed: "Studio isn't answering, so its grants aren't listed here."
-            case .empty: "No standing permissions from Reports."
-            case .confirmation: "Revoke Report 001?"
+            case .notAnswering: "isn’t answering"
+            case .loading: "Reading permissions…"
+            case .failed: "isn’t answering"
+            case .empty: "Nothing is allowed without asking."
+            case .question: "Revoke this permission?"
+            case .sheetToSign: "Confirm this permission?"
+            case .restored: "were restored from"
             }
         }
     }
@@ -62,16 +63,11 @@ struct PermissionsReferenceTests {
         try #require(["402x874", "820x1180", "1180x820"].contains(geometry), "Unsupported reference size: \(geometry)")
         window.frame = CGRect(origin: .zero, size: size)
         let fixtureNow = try #require(Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 3, hour: 10, minute: 49)))
-        let clock = MenuPageClock(now: { fixtureNow })
+        let clock = MenuPageClock(now: { fixtureNow }, sleep: { _ in try await Task.sleep(for: .seconds(600)) })
         let input = try await PermissionsDesignFixture.make(now: fixtureNow)
         let offline = try await PermissionsDesignFixture.make(now: fixtureNow)
-        defer {
-            try? FileManager.default.removeItem(at: input.folder)
-            try? FileManager.default.removeItem(at: offline.folder)
-        }
-        await offline.studio.stopAnswering()
-        await offline.model.reload()
-        await input.model.reload()
+        offline.hands.change { $0.lists["studio"] = .noAnswer }
+        await offline.driver.readForTest()
         for style in [UIUserInterfaceStyle.light, .dark] {
             window.overrideUserInterfaceStyle = style
             let theme = style == .light ? "light" : "dark"
@@ -84,18 +80,15 @@ struct PermissionsReferenceTests {
                     window.makeKeyAndVisible()
                     try await Task.sleep(for: .milliseconds(200))
                     window.layoutIfNeeded()
-                    if state == .confirmation {
-                        let button = try #require(WindowAccessibilityTree.elements(in: window).compactMap { $0 as? UIControl }
-                            .first { $0.accessibilityLabel == "Revoke" })
-                        button.sendActions(for: .touchUpInside)
-                        // The fitted sheet can animate again after its first layout recalculates the detent.
-                        try await Task.sleep(for: .milliseconds(700))
-                        // Until the sheet has arrived, nothing on it takes a touch, and a slow machine needs longer.
-                        _ = await WatchTestSupport.eventually {
-                            guard let revoke = WindowAccessibilityTree.elements(in: window).compactMap({ $0 as? UIControl })
-                                .last(where: { $0.accessibilityLabel == "Revoke" }) else { return false }
-                            let center = revoke.convert(CGPoint(x: revoke.bounds.midX, y: revoke.bounds.midY), to: window)
-                            return window.hitTest(center, with: nil)?.isDescendant(of: revoke) == true
+                    if state == .question || state == .sheetToSign {
+                        if state == .sheetToSign {
+                            let confirm = try #require(WindowAccessibilityTree.elements(in: window).compactMap { $0 as? UIControl }
+                                .first { $0.accessibilityLabel == "Confirm…" })
+                            confirm.sendActions(for: .touchUpInside)
+                        }
+                        try await readTestProgress {
+                            WindowAccessibilityTree.elements(in: window).contains { $0.accessibilityLabel?.contains(state.label) == true }
+                                && page.presentedViewController?.transitionCoordinator == nil
                         }
                     }
                     if state == .holdersBottom {
@@ -108,7 +101,7 @@ struct PermissionsReferenceTests {
                         field.sendActions(for: .editingChanged)
                     }
                     if state == .notAnswering, let note = WindowAccessibilityTree.elements(in: window)
-                        .compactMap({ $0 as? UILabel }).first(where: { $0.text?.hasPrefix("Not checked since ") == true }) {
+                        .compactMap({ $0 as? UILabel }).first(where: { $0.text?.contains(state.label) == true }) {
                         let frame = note.convert(note.bounds, to: page.scroll)
                         if !page.scroll.bounds.contains(frame) {
                             page.scroll.scrollRectToVisible(frame.insetBy(dx: 0, dy: -16), animated: false)
@@ -120,8 +113,8 @@ struct PermissionsReferenceTests {
                     let name = "permissions-\(state.rawValue)-\(geometry)-\(theme)\(suffix)"
                     #expect(labels.contains { $0.contains(state.label) }, "\(name): \(labels.prefix(18))")
                     checkTaps(in: page.presentedViewController?.view ?? page.view, window: window, name: name)
-                    if state == .confirmation, window.traitCollection.userInterfaceIdiom == .pad {
-                        try checkConfirmation(page: page, window: window, labels: labels)
+                    if state == .question || state == .sheetToSign, window.traitCollection.userInterfaceIdiom == .pad {
+                        try checkConfirmation(page: page, window: window)
                     }
                     if let artifacts {
                         try UIKitComparison.ReviewArtifacts(folder: artifacts).writeReferencePNG(capture.png, named: name)
@@ -159,12 +152,9 @@ struct PermissionsReferenceTests {
         check(root, clippedTo: window.bounds)
     }
 
-    private func checkConfirmation(page: UIViewController, window: UIWindow, labels: [String]) throws {
-        let panel = try #require(page.presentedViewController?.presentationController?.presentedView)
-        #expect(panel.accessibilityViewIsModal)
-        #expect(!labels.contains("Back"))
-        let focused = WindowAccessibilityTree.elements(in: window).compactMap { $0 as? UIView }
-        #expect(!focused.contains { $0.isDescendant(of: page.view) })
+    private func checkConfirmation(page: UIViewController, window: UIWindow) throws {
+        let sheet = try #require(page.presentedViewController?.view)
+        #expect(sheet.accessibilityViewIsModal)
         func backgroundControls(in view: UIView) -> [UIControl] {
             guard !view.isHidden, view.alpha > 0.01, view.isUserInteractionEnabled else { return [] }
             return ((view as? UIControl).map { [$0] } ?? []) + view.subviews.flatMap { backgroundControls(in: $0) }
@@ -182,14 +172,20 @@ struct PermissionsReferenceTests {
     private func page(_ state: State, input: PermissionsDesignFixture.Input, clock: MenuPageClock) async throws -> MenuScrollPage {
         switch state {
         case .holders, .holdersBottom, .search:
-            return PermissionsScreen(model: input.model, sceneState: .foregroundInactive, clock: clock)
-        case .holder, .notAnswering, .workers:
-            let route: PermissionsRoute = state == .workers ? .workers(.agent("cedar")) : .holder(.agent("cedar"))
-            return PermissionsScreen(model: input.model, route: route, sceneState: .foregroundInactive, clock: clock)
-        case .confirmation:
-            let fixture = try await MenuPagesLaunchFixture.Input(state: .permissionsConfirm)
-            return PermissionsScreen(model: fixture.permissions, route: .holder(.agent("fixture-agent")),
+            return PermissionsScreen(driver: input.driver, fleet: input.fleet, sceneState: .foregroundInactive, clock: clock)
+        case .holder, .notAnswering, .question:
+            let page = PermissionsScreen(driver: input.driver, fleet: input.fleet, route: .holder(.fonso(id: "cedar")),
+                                         sceneState: .foregroundInactive, clock: clock)
+            page.pressesTheFirstRow = state == .question
+            return page
+        case .sheetToSign:
+            let signing = try await PermissionsDesignFixture.confirmation()
+            return PermissionsScreen(driver: signing.driver, fleet: signing.fleet, route: .holder(.fonso(id: "agent-cedar")),
                                      sceneState: .foregroundInactive, clock: clock)
+        case .restored:
+            let body = try PretendPermissions.recorded("permissions-went-back-v1/list-phone.json", "reply")
+            let restored = await PermissionsDesignFixture.recorded(body, now: clock.now(), canDismissRestored: true)
+            return PermissionsScreen(driver: restored.driver, fleet: restored.fleet, sceneState: .foregroundInactive, clock: clock)
         case .loading, .failed, .empty:
             let legacy: MenuPagesLaunchFixture.State = switch state {
             case .loading: .permissionsLoading

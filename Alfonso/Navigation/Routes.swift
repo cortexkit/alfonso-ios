@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SignedKit
 
 /// Typed destinations for every navigation stack in the app.
 ///
@@ -109,6 +110,10 @@ struct FolderApprovalsRoute: Hashable {
 
 /// A fleet view and the source-specific pages it opens. Every source page
 /// reads and changes only the paired computer named by `computerKey`.
+struct RemovedComputerKeysRoute: Hashable {
+    let computerKey: String
+}
+
 enum SignInsRoute: Hashable {
     /// All computers' sign-ins and keys, or the secrets beside them.
     case overview(SignInsHome.Tab = .signIns)
@@ -156,19 +161,14 @@ struct PhoneOperationGroupRoute: Hashable {
 
 enum PermissionsRoute: Hashable {
     case holders
-    case holder(PermissionSection.Holder)
-    case workers(PermissionSection.Holder)
-    /// The holder's page, scrolled to one of its rows.
-    case row(PermissionSection.Holder, LocatedPermissionGrant.Key)
+    case holder(PermissionRules.HolderKey)
+    /// The holder's page, scrolled to the row with this key.
+    case row(PermissionRules.HolderKey, String)
 }
 
-/// One answer of the history on the Permissions page. It carries the entry
-/// itself, which never changes once it's there: the page that opens it asks
-/// the computer nothing.
+/// A row in the open history. Its answer stays with the rules, not on the navigation stack.
 struct AnsweredRequestRoute: Hashable {
-    let answer: LocatedAnswer
-    /// The names the entry's ids had in the list it was opened from.
-    let names: AnswerHistoryNames
+    let key: String
 }
 
 struct CatalogProjectRoute: Hashable {

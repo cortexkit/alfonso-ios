@@ -1,19 +1,17 @@
-import Observation
+import SignedKit
 import UIKit
 
 final class FolderApprovalsPage: MenuScrollPage {
-    private let model: FolderApprovalModel?
+    private let driver: FolderDriver?
+    private let computerKey: String
     private let computerLabel: () -> String
     private var sceneState: UIScene.ActivationState
     private var onScreen = false
-    private var visitID: UUID?
-    private var readTask: Task<Void, Never>?
+    private var visit: FolderPageVisit?
 
-    init(model: FolderApprovalModel?, computerLabel: @escaping () -> String, sceneState: UIScene.ActivationState,
-         navigator: ScreenNavigator) {
-        self.model = model
-        self.computerLabel = computerLabel
-        self.sceneState = sceneState
+    init(driver: FolderDriver?, computerKey: String, computerLabel: @escaping () -> String,
+         sceneState: UIScene.ActivationState, navigator: ScreenNavigator) {
+        (self.driver, self.computerKey, self.computerLabel, self.sceneState) = (driver, computerKey, computerLabel, sceneState)
         super.init()
         close = { [weak self] in
             self?.closeVisit()
@@ -43,13 +41,10 @@ final class FolderApprovalsPage: MenuScrollPage {
         // The confirmation can cover this page. Only leaving the route ends the visit.
         guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
         if let coordinator = transitionCoordinator, coordinator.isInteractive {
-            // A cancelled swipe returns to the same page, without reading again.
             coordinator.notifyWhenInteractionChanges { [weak self] transition in
                 if !transition.isCancelled { self?.closeVisit() }
             }
-        } else {
-            closeVisit()
-        }
+        } else { closeVisit() }
     }
 
     override func viewDidDisappear(_ animated: Bool) {
@@ -63,86 +58,50 @@ final class FolderApprovalsPage: MenuScrollPage {
     }
 
     func setSceneState(_ state: UIScene.ActivationState) {
+        let prior = sceneState
         sceneState = state
         if state == .background || state == .unattached {
-            model?.enterBackground()
-            cancelRead()
-        } else if state == .foregroundActive {
-            beginVisit()
+            endVisit()
+            refresh()
+        } else if state == .foregroundActive, state != prior {
+            if let visit { visit.look() }
+            else {
+                beginVisit()
+                refresh()
+            }
         }
     }
 
     func closeVisit() {
-        model?.close()
         onScreen = false
-        cancelRead()
+        endVisit()
     }
 
-    private func cancelRead() {
-        visitID = nil
-        readTask?.cancel()
-        readTask = nil
+    private func endVisit() {
+        visit?.close()
+        visit = nil
     }
 
     private func beginVisit() {
-        guard onScreen, visitID == nil, sceneState != .background, sceneState != .unattached else { return }
-        let id = UUID()
-        visitID = id
-        model?.resume()
-        followLabel(for: id)
-        read()
-    }
-
-    private func followLabel(for id: UUID) {
-        guard let model, visitID == id else { return }
-        let label = withObservationTracking {
-            computerLabel()
-        } onChange: { [weak self] in
-            Task { @MainActor in self?.followLabel(for: id) }
-        }
-        model.updateComputerLabel(label)
-    }
-
-    private func read() {
-        guard let model, visitID != nil else { return }
-        readTask?.cancel()
-        readTask = Task { await model.refresh() }
+        guard onScreen, visit?.isOpen != true, sceneState != .background, sceneState != .unattached, let driver else { return }
+        visit = FolderPageVisit(driver: driver, computer: computerKey)
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = FolderApprovalLayout(width: width, category: category)
-        let label = model?.computerLabel ?? computerLabel()
-        var boxes = [layout.computer(label), layout.warning]
-        guard let model, model.isPresented else {
-            boxes.append(layout.message(FolderApprovalModel.unreadableMessage))
-            return boxes
+        let label = computerLabel()
+        let page = visit?.page
+        setBar(page.map { layout.say($0.title) } ?? FolderApprovalLayout.title)
+        var boxes = [layout.computer(label), layout.warning(page?.warning)]
+        guard let visit, let page else { return boxes + [layout.messages([FolderApprovalLayout.unavailable])] }
+        let press: (String) -> Void = { [weak self] key in
+            if let self { visit.press(key, from: self) }
         }
-
-        // Keep Check status alongside the requested path, even if the latest
-        // workspace and project lists are empty or could not be read.
-        let presentation = FolderApprovalLayout.Presentation(model: model, rows: model.rows)
-        if !presentation.separate.isEmpty {
-            boxes.append(layout.statuses(presentation.separate, computer: label) { [weak model] status in
-                Task { await model?.checkStatus(status) }
-            })
-        }
-        if let notice = model.notice { boxes.append(layout.message(notice.message)) }
-
-        switch model.state {
-        case .idle, .reading:
-            boxes.append(layout.message(String(localized: .FolderApprovals.projectReadingFolders)))
-        case .unreadable:
-            boxes.append(layout.message(FolderApprovalModel.unreadableMessage, action: String(localized: .FolderApprovals.tryAgain)) { [weak self] in
-                self?.read()
-            })
-        case .loaded:
-            if let empty = model.emptyMessage { boxes.append(layout.message(empty)) }
-        }
-
-        for (heading, rows) in [(String(localized: .FolderApprovals.foldersWorkspaces), model.workspaceRows),
-                                (String(localized: .FolderApprovals.foldersProjects), model.projectRows)] where !rows.isEmpty {
-            boxes.append(layout.heading(heading))
-            boxes.append(layout.group(presentation.entries(rows), computer: label))
+        if !page.tapped.isEmpty { boxes.append(layout.group(page.tapped, computer: label, press: press)) }
+        if let notes = layout.notes(page, computer: label, look: visit.look) { boxes.append(notes) }
+        for (heading, rows) in [(page.workspacesTitle, page.workspaces), (page.projectsTitle, page.projects)] where !rows.isEmpty {
+            boxes.append(layout.heading(layout.say(heading)))
+            boxes.append(layout.group(rows, computer: label, press: press))
         }
         return boxes
     }

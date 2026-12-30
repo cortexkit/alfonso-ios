@@ -663,7 +663,7 @@ struct AgentPagePresentationTests {
             "prompt": "Allow the deploy?",
             "subject": subject,
             "state": state,
-            "kind": "action",
+            "kind": "consent",
             "options": [
                 ["id": "allow_once", "label": "Allow once", "effect": "grant"],
                 ["id": "decline", "label": "Decline", "effect": "decline"],

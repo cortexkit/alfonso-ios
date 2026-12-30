@@ -724,7 +724,7 @@ private extension ToolCallPageTests {
     func makeChat(_ client: any ManagementClient) -> AlfonChatViewController {
         let session = UUID().uuidString
         return AlfonChatViewController(agentLabel: "CORAL", session: session,
-            sender: LiveAlfonChatSender(client: client, session: session), client: client, harness: "opencode2", levelWiring: .fixture(),
+            client: client, harness: "opencode2", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             isForeground: { false })
     }
 

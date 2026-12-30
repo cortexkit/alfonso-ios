@@ -1,6 +1,7 @@
 import CryptoKit
 import Foundation
 import os
+import SignedKit
 import SubcChatAskSupport
 import SubcFed
 import UIKit
@@ -41,6 +42,9 @@ struct AccountClient: Sendable {
     /// Shows that the signing key of an account comes from CortexKit. Nil, the default, asks CortexKit's own list; tests bring theirs.
     var keyProof: AccountKeyProof?
     var accountKeys: AccountKeyProof { keyProof ?? .live(session, preferences: preferences) }
+    var removalOfferStores = AppStores.current
+    /// The verified account named by the saved enrollment this client is polling.
+    var enrollmentStatusAccount: String?
 
     // MARK: Login (native email code)
 
@@ -809,10 +813,13 @@ struct AccountClient: Sendable {
         var request = URLRequest(url: rendezvousBaseURL.appendingPathComponent("v1/device/record"))
         request.httpMethod = "GET"
         request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
-        let (data, response) = try await CortexKitServiceCall.data(for: request, over: session, appTooOld: appTooOld)
+        let (data, response) = try await CortexKitServiceCall.data(for: request, over: session, appTooOld: appTooOld,
+                                                                 returnVersionRefusal: true)
         guard let http = response as? HTTPURLResponse else {
             throw EnrollmentError.server("no HTTP response")
         }
+        await observeRemovalOffer(in: http, for: request, account: Self.accountULID(fromDeviceToken: bearer), generation: generation)
+        if http.statusCode == CortexKitServiceCall.tooOldStatus { throw AppTooOldError() }
         if observeAccountDeletion(status: http.statusCode, data: data, bearer: bearer, generation: generation) {
             throw FedPushServiceRefusal.accountDeleted
         }
@@ -1296,9 +1303,13 @@ struct AccountClient: Sendable {
 protocol DeviceApprovalTransport: Sendable {
     /// With `provesAccountKey` the reply to a joining also has CortexKit's certificate for the account's signing key.
     func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int)
+    /// Whether the account answers the challenge for a removal of this phone with the note that nobody could approve a new device afterwards.
+    func challengeNamesLastApprover(path: String, body: Data) async -> Bool
 }
 
 extension DeviceApprovalTransport {
+    func challengeNamesLastApprover(path: String, body: Data) async -> Bool { false }
+
     func exchange(method: String, path: String, body: Data?, bearer: String?) async throws -> (body: Data, status: Int) {
         try await exchange(method: method, path: path, body: body, bearer: bearer, provesAccountKey: false)
     }
@@ -1318,9 +1329,31 @@ enum DeviceApprovalTransportError: Error, Equatable {
 
 extension AccountClient: DeviceApprovalTransport {
     func exchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool) async throws -> (body: Data, status: Int) {
-        let generation = try deletionGate.activeGeneration()
+        let (data, http) = try await deviceExchange(method: method, path: path, body: body, bearer: bearer,
+                                                    provesAccountKey: provesAccountKey)
+        return (data, http.statusCode)
+    }
+
+    func challengeNamesLastApprover(path: String, body: Data) async -> Bool {
+        guard let (_, http) = try? await deviceExchange(method: "POST", path: path, body: body, bearer: nil), http.statusCode == 200 else { return false }
+        return http.value(forHTTPHeaderField: "CK-Last-Approver") == "true"
+    }
+
+    private func deviceExchange(method: String, path: String, body: Data?, bearer: String?, provesAccountKey: Bool = false,
+                                removal: AccountRemovalOffers.Scope? = nil) async throws -> (Data, HTTPURLResponse) {
+        let generation: UUID
         let joining = path.hasPrefix("/v1/device/enrollment")
-        if !joining { try checkBearer(bearer) }
+        do {
+            generation = try deletionGate.activeGeneration()
+            if !joining { try checkBearer(bearer) }
+            if let removal {
+                guard removal.generation == generation, bearer.flatMap(Self.accountULID(fromDeviceToken:)) == removal.account,
+                      !Task.isCancelled else { throw DeviceApprovalTransportError.notSent }
+            }
+        } catch {
+            if removal != nil { throw DeviceApprovalTransportError.notSent }
+            throw error
+        }
         var base = rendezvousBaseURL.absoluteString
         while base.hasSuffix("/") { base.removeLast() }
         // The path can carry an opaque cursor that SubcFed has already
@@ -1342,7 +1375,9 @@ extension AccountClient: DeviceApprovalTransport {
         let data: Data
         let response: URLResponse
         do {
-            (data, response) = try await CortexKitServiceCall.data(for: request, over: session, appTooOld: appTooOld)
+            (data, response) = try await CortexKitServiceCall.data(
+                for: request, over: session, delegate: removal == nil ? nil : NoLoginRedirects(), appTooOld: appTooOld,
+                returnVersionRefusal: true)
         } catch let error as AppTooOldError {
             // Neither "not sent" nor "outcome unknown": the service answered
             // that it did nothing.
@@ -1353,14 +1388,41 @@ extension AccountClient: DeviceApprovalTransport {
         guard let http = response as? HTTPURLResponse else {
             throw DeviceApprovalTransportError.outcomeUnknown
         }
+        let account = joining ? enrollmentStatusAccount : bearer.flatMap(Self.accountULID(fromDeviceToken:))
+        await observeRemovalOffer(in: http, for: request, account: account, generation: generation)
+        if http.statusCode == CortexKitServiceCall.tooOldStatus {
+            if removal == nil { throw AppTooOldError() }
+            return (data, http)
+        }
         if observeAccountDeletion(status: http.statusCode, data: data, bearer: joining ? nil : bearer, generation: generation) {
-            return (data, http.statusCode)
+            return (data, http)
         }
         try deletionGate.check(generation)
         // An expired bearer starts a renewal, as for every other call to
         // this service.
         await RendezvousService.observeRefusal(data: data, response: response)
-        return (data, http.statusCode)
+        return (data, http)
+    }
+
+    @MainActor private func observeRemovalOffer(in response: HTTPURLResponse, for request: URLRequest,
+                                                account: String?, generation: UUID) {
+        guard let account, CrockfordULID.isCanonical(account), let path = request.url?.path(),
+              response.url == request.url, let header = RemovalRules.routes?.featureHeader else { return }
+        let kind: AccountRemovalOffers.Kind
+        switch (request.httpMethod, path) {
+        case ("GET", "/v1/device/record"): kind = .record
+        case ("GET", "/v1/device/approvals"): kind = .approvals
+        case ("GET", "/v1/device/removals"): kind = .removals
+        case ("PUT", "/v1/device/capabilities"): kind = .capabilities
+        case ("GET", _) where path.hasPrefix("/v1/device/enrollments/") && path.split(separator: "/").count == 4:
+            kind = .enrollment
+        default: return
+        }
+        // A reply from an old sign-in can finish while this app is already using another account.
+        let installed = installedDeviceBearer().flatMap(Self.accountULID(fromDeviceToken:))
+        guard installed == account || (kind == .enrollment && installed == nil) else { return }
+        removalOfferStores.accountRemovalOffers.record(response.value(forHTTPHeaderField: header), kind: kind,
+            scope: .init(account: account, generation: generation), gate: deletionGate)
     }
 
     /// Only failures that happen before any request byte is written count as
@@ -1603,10 +1665,7 @@ struct DeviceApprovalCalls: Sendable {
         guard authenticated else { return try await send(bearer: nil) }
         guard let held = bearer() else { throw DeviceApprovalCallError.notSignedIn }
         let reply = try await send(bearer: held)
-        guard reply.status == 401,
-              let refusal = try? JSONDecoder().decode(DeviceTokenRenewalRefusal.self, from: reply.body),
-              refusal.error == "device_token_expired", let renewed = bearer(), renewed != held
-        else { return reply }
+        guard let renewed = renewedDeviceBearer(after: reply.status, body: reply.body, held: held, load: bearer) else { return reply }
         return try await send(bearer: renewed)
     }
 
@@ -1648,5 +1707,49 @@ struct DeviceApprovalCalls: Sendable {
             return .malformedReply("\(error.code.rawValue):\(error.field)")
         }
         return .malformedReply(String(describing: error))
+    }
+}
+
+private func renewedDeviceBearer(after status: Int, body: Data, held: String, load: () -> String?) -> String? {
+    guard status == 401, let refusal = try? JSONDecoder().decode(DeviceTokenRenewalRefusal.self, from: body),
+          refusal.error == "device_token_expired", let renewed = load(), renewed != held else { return nil }
+    return renewed
+}
+
+extension AccountClient {
+    enum OtherRemovalRequest { case ask, send }
+
+    /// The removal crate writes the request and reads the reply. Except for token
+    /// renewal, transport doesn't interpret its bytes or the removal headers.
+    func removeOther(_ operation: OtherRemovalRequest, body: String, scope: AccountRemovalOffers.Scope) async -> RemovalRules.Came {
+        guard let routes = RemovalRules.routes, let held = installedDeviceBearer() else { return .notSent }
+        let path = operation == .ask ? routes.askPath : routes.sendPath
+        let bytes = Data(body.utf8)
+        func send(_ bearer: String) async throws -> (Data, HTTPURLResponse) {
+            try await deviceExchange(method: "POST", path: path, body: bytes, bearer: bearer, removal: scope)
+        }
+        do {
+            var (data, reply) = try await send(held)
+            if let renewed = renewedDeviceBearer(after: reply.statusCode, body: data, held: held, load: installedDeviceBearer) {
+                (data, reply) = try await send(renewed)
+            }
+            guard let status = UInt16(exactly: reply.statusCode) else { return .lost }
+            let headers = routes.headers.compactMap { name in reply.value(forHTTPHeaderField: name).map { (name, $0) } }
+            return .reply(status: status, body: data, headers: Dictionary(uniqueKeysWithValues: headers))
+        } catch DeviceApprovalTransportError.notSent {
+            return .notSent
+        } catch is AppTooOldError {
+            // The service already refused this app version on this route, so the transport didn't send another request.
+            return .notSent
+        } catch {
+            return .lost
+        }
+    }
+
+    var removalScope: AccountRemovalOffers.Scope? {
+        guard let token = installedDeviceBearer(), let account = Self.accountULID(fromDeviceToken: token),
+              CrockfordULID.isCanonical(account), let generation = try? deletionGate.activeGeneration(),
+              deletionGate.allowsCredential(accountID: account) else { return nil }
+        return .init(account: account, generation: generation)
     }
 }

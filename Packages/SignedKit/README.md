@@ -27,6 +27,16 @@ The C requests spell fields and variants as `snake_case`. Each event has one var
 
 `TickList` is the crate `tick-list`: what a tap does in a list of things to tick, also where a mailbox lies in its account. The list of an ability in Configuration uses it.
 
+## Sending messages and room posts
+
+`SendingRules` keeps the shared `chat-outbox`, `chat-files` and `chat-own` machines together. One owner gives it the records at startup, carries out `firstTurn` and later turns in order, and reports what became of every write and call. It hands over only fresh news from a chat's list. The Rust machines tell each other about the files and the list; the app never passes an action from one machine to another. Keep the numbered actions with their handle, and give the rules a tick at `wakeAt` after any waiting events. If a turn says `hasEnded`, restart the rules from the records on the storage.
+
+The `outbox-words` crate supplies names, sentences and help through `messages(line:around:)` and `entry(state:content:to:around:)`. These questions don't change what the machines decide. The app supplies its languages, the device and the names it knows, and draws the pieces of each sentence in order. A message's buttons are ordered even if it has no title. An entry from another device doesn't offer actions by itself.
+
+As with approvals, request parameters are JSON text to send unchanged and the machine's requests and replies must not be logged. The caller supplies one steady clock for waits and Unix milliseconds for times that survive a restart. A connection has its own `session` number; a catalog update keeps the same number. `wantedIDs(chat:)` says which entries a compact chat list has to carry. Include a row the person is about to delete even when it isn't one of this device's own messages.
+
+The Rust test sends a message with a photo and records each reply in `bridge/fixtures/sending/replies.json`; `SendingRulesTests` plays those turns through the linked library. To refresh after reviewing a change, run `WRITE_SENDING_FIXTURES=1 cargo test --locked -p signed-kit shared_sending_replies_match_fixture`.
+
 ## Pausing, resuming and stopping a worker
 
 `WorkerRules` is the crate `phone-worker`: what can be pressed on the card of a Fonso's worker, what a stop would lose, and which answers still count. There's one for each open card. It takes one event at a time and gives back the orders to carry out, what to draw, and the time at which it wants to be asked again. The computer's answers go in as their own bytes. A request that can't be read changes nothing, and a panic ends the rules of that card; in both cases nothing can be pressed.

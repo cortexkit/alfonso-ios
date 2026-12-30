@@ -1,5 +1,7 @@
 import Foundation
+import SignedKit
 import SubcFed
+import Synchronization
 @testable import Alfonso
 
 /// A computer whose Approvals keeps a history. It serves it a page at a time
@@ -19,12 +21,14 @@ actor AnswerHistoryComputer: ManagementClient {
     private var isOffline = false
     private var gate: SecretTestGate?
     private(set) var questions: [Question] = []
-    /// What becomes of a deletion. `lostBefore` never took place, and
-    /// `lostAndOffline` did, but the computer can't be read either.
-    enum Deletion { case done, refused, notSent, lostAfter, lostBefore, lostAndOffline }
+    enum Deletion { case done, refused, lostAfter, lostUnrecorded }
     private var deletion = Deletion.done
     private var remainder: [String: any Sendable]?
-    private(set) var deletions = 0
+    private var beforeDispatch: SecretTestGate?
+    private var beforeReply: SecretTestGate?
+    private(set) var deletions: [Data] = []
+    private(set) var settlements: [String] = []
+    static let servedAt: Int64 = 1_800_000_000_000
 
     init(_ id: String, _ entries: [[String: any Sendable]], names: [String: String] = [:], offers: Bool = true) {
         computerID = id
@@ -36,13 +40,13 @@ actor AnswerHistoryComputer: ManagementClient {
     func setOffline(_ value: Bool) { isOffline = value }
     /// Every read from now on waits for `gate`; nil answers at once again.
     func hold(on gate: SecretTestGate?) { self.gate = gate }
-    func deletes(_ outcome: Deletion, leaving entry: [String: any Sendable]) { (deletion, remainder) = (outcome, entry) }
-    func add(_ entry: [String: any Sendable]) { entries.insert(entry, at: 0) }
+    func deletes(_ outcome: Deletion, leaving entry: [String: any Sendable]? = nil) { (deletion, remainder) = (outcome, entry) }
+    func holdDispatch(on gate: SecretTestGate) { beforeDispatch = gate }
+    func holdReply(on gate: SecretTestGate) { beforeReply = gate }
 
     func isOperationAvailable(_ method: String) async -> Bool { offers }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        if method == FedOperation.consentHistoryDelete.rawValue { return try delete() }
         guard method == FedOperation.consentHistory.rawValue else {
             throw ManagementCallError(message: "\(method) isn't served here")
         }
@@ -60,23 +64,34 @@ actor AnswerHistoryComputer: ManagementClient {
         }
         let start = question.before.flatMap(Int.init) ?? 0
         let end = min(matching.count, start + (question.limit ?? 50))
-        var reply: [String: Any] = ["entries": Array(matching[min(start, end)..<end]), "names": names, "servedAtMs": 1]
+        var reply: [String: Any] = ["entries": Array(matching[min(start, end)..<end]), "names": names, "servedAtMs": Self.servedAt]
         if end < matching.count { reply["next_before"] = String(end) }
         return try JSONSerialization.data(withJSONObject: reply)
     }
 
-    private func delete() throws -> Data {
-        deletions += 1
+    func callTracked(method: String, params: [String: any Sendable], dispatchAllowed: (@Sendable () -> Bool)?) async throws -> ManagementTrackedReply {
+        guard method == FedOperation.consentHistoryDelete.rawValue else { throw ManagementCallError(message: "unexpected change") }
+        await beforeDispatch?.wait()
+        guard dispatchAllowed?() == true else {
+            throw ManagementTrackedCallError(effect: nil, underlying: UndispatchedCallError(ManagementDispatchVeto()))
+        }
+        deletions.append(try JSONSerialization.data(withJSONObject: params, options: [.sortedKeys]))
+        await beforeReply?.wait()
         switch deletion {
         case .refused: throw ManagementCallError(message: "refused", code: "not_allowed")
-        case .notSent: throw UndispatchedCallError(ManagementCallError(message: "not sent"))
-        case .lostBefore: throw ManagementCallError(message: "The connection closed")
-        case .done, .lostAfter, .lostAndOffline: break
+        case .done, .lostAfter, .lostUnrecorded: break
         }
         entries = [remainder].compactMap { $0 }
-        if deletion == .lostAndOffline { isOffline = true }
-        if deletion != .done { throw ManagementCallError(message: "The connection closed") }
-        return Data(#"{"ok":true}"#.utf8)
+        if deletion != .done {
+            throw ManagementTrackedCallError(effect: "first-effect", underlying: ManagementCallError(message: "The connection closed"))
+        }
+        return ManagementTrackedReply(body: Data(#"{"deleted":1}"#.utf8), effect: "first-effect")
+    }
+
+    func settledOutcome(ofEffect effect: String, method: String, timeout: Duration) async throws -> Data {
+        settlements.append("\(method)/\(effect)")
+        guard deletion == .lostAfter else { throw FedSettledOutcomeError.unknownEffect }
+        return Data(#"{"deleted":1}"#.utf8)
     }
 
     static func entry(
@@ -94,13 +109,38 @@ actor AnswerHistoryComputer: ManagementClient {
     }
 }
 
-/// A time limit that ends only when the test says so, for every read there is then.
-actor AnswerHistoryPatience {
-    private var isOver = false
-    func end() { isOver = true }
+/// A clock that advances only when the test says so, both for waits and for the transport's last-write check.
+final class HistoryTestClock: Sendable {
+    private let time = Mutex<Int64>(1_000)
+    func now() -> Int64 { time.withLock { $0 } }
+    func advance(_ ms: Int64) { time.withLock { $0 += ms } }
 
-    func wait() async throws {
-        while !isOver { try await Task.sleep(for: .milliseconds(5)) }
+    func sleep(_ duration: Duration) async throws {
+        let until = now() + Int64((duration / .milliseconds(1)).rounded(.up))
+        while now() < until { try await Task.sleep(for: .milliseconds(2)) }
+    }
+}
+
+@MainActor
+enum HistoryFixture {
+    static func driver(_ computers: [AnswerHistoryComputer], clock: HistoryTestClock = .init(),
+                       check: @escaping @Sendable (String) async -> HistoryRules.Checked = { _ in .verified }) -> HistoryDriver {
+        let clients = Dictionary(uniqueKeysWithValues: computers.compactMap { client in client.computerID.map { ($0, client) } })
+        let hands = AppHistoryHands(client: { clients[$0] }, checkOwner: { reason in
+            let end = await check(reason)
+            return (end, clock.now())
+        })
+        let sources = computers.compactMap { client in client.computerID.map { PermissionsComputer(id: $0, name: $0.capitalized, client: client) } }
+        let driver = HistoryDriver(computers: sources.map { .init(id: $0.id, name: $0.name) }, hands: hands,
+                                   now: clock.now, sleep: clock.sleep, languages: ["en"])
+        // It reads a computer only once that has said that it keeps a history.
+        driver.follow(sources, fingerprint: { nil })
+        return driver
+    }
+
+    static func titles(_ driver: HistoryDriver) -> [String] {
+        let says = PermissionSays(now: .now)
+        return driver.page()?.rows.map { says.history($0.title).map(\.text).joined(separator: "\n") } ?? []
     }
 }
 
@@ -129,7 +169,7 @@ enum AnswerHistorySamples {
         return try steps.map { step in
             guard let request = step["request"] as? [String: Any], let method = request["method"] as? String,
                   let story = step["story"] as? String, let route = step["route"] as? String,
-                  let clockMs = PermissionsReplyParser.integer(step["clockMs"]), let reply = step["reply"] else {
+                  let clockMs = (step["clockMs"] as? NSNumber)?.int64Value, let reply = step["reply"] else {
                 throw ManagementCallError(message: "malformed step in answer-history sample \(file)", malformedReply: true)
             }
             return try AnswerHistorySampleStep(story: story, route: route, method: method,
@@ -163,7 +203,7 @@ actor RecordedHistoryReply: ManagementClient {
     }
 }
 
-/// Serves recorded pages to the real `AnswerHistoryModel`, each recorded step at
+/// Serves recorded pages to the history driver, each recorded step at
 /// most once, matching the method, the `before` cursor and the filters a step
 /// names. `limit` is the caller's own choice (the model asks in pages of 50).
 actor RecordedHistoryPages: ManagementClient {

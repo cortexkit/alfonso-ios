@@ -31,15 +31,16 @@
         "label": "Not now"
       },
       {
-        "detail": "Fonsos then see only the tools that this sign-in allows.",
+        "detail": "\"Don't ask again\" counts for every Fonso. No Fonso sees the tools that need this then, until you turn asking on again on the plugin's page.",
         "effect": "decline",
         "id": "dont_ask",
         "label": "Don't ask again"
       }
     ],
-    "prompt": "You signed in at Sentry, but “Manage Projects & Teams” isn't ticked there yet. Birch wants to use “Create alert rule” in Sentry. You decide on Sentry's own page, and only there a permission is added.",
+    "prompt": "You signed in at Sentry, but this isn't ticked there yet: Manage Projects & Teams. Birch wants to use “Create alert rule” in Sentry. You decide on Sentry's own page, and only there a permission is added.",
     "scope": {
-      "connection_id": "plugin-cortexkit__sentry"
+      "connection_id": "plugin-cortexkit__sentry",
+      "request_id": "access-0000000000000000"
     },
     "sign_in": {
       "id": "oauth:mcp:mcp.sentry.dev",

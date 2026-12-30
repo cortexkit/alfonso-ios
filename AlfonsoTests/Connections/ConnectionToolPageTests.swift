@@ -45,7 +45,7 @@ struct ConnectionToolPageTests {
     /// The hosted page of the connection, once its tools and what its computer offers are known.
     private static func open(_ client: ConnectionsFixtureClient, category: UIContentSizeCategory = .large,
                              rearm: Duration = .zero) async throws -> (ConnectionsModel, ConnectionsPageHost) {
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.toolRearmDelay = rearm
         model.updateComputers([client.source], accountID: "signed-in")
         model.open()
@@ -72,7 +72,7 @@ struct ConnectionToolPageTests {
             Self.row(held: 1, state: "auth_required", more: ["connection_id": "one"]),
             Self.row(held: 3, more: ["connection_id": "catalog", "origin": NSNull(), "plugin": "@cortexkit/plugin-linear"]),
         ]))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([client.source], accountID: "signed-in")
         let host = try ConnectionsPageHost(ConnectionsPage(model: model, open: { _ in }, close: {}))
         defer { host.close(); model.close() }
@@ -257,7 +257,7 @@ struct ConnectionToolPageTests {
 
     @Test func moreThanOneApprovalHoldsAreApprovedInTurn() async throws {
         let client = await Self.client((0..<1_026).map { Self.tool("tool_\($0)", "\($0)") })
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         defer { model.close() }
         model.updateComputers([client.source], accountID: "signed-in")
         model.open()

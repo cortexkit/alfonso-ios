@@ -243,7 +243,7 @@
         40
       ]
     ],
-    "label" : "Commentary",
+    "label" : "Work notes",
     "readingOrder" : 12,
     "traits" : 1,
     "value" : "Shown"
@@ -263,10 +263,10 @@
         21
       ]
     ],
-    "label" : "Group: Commentary",
+    "label" : "Group: Work notes",
     "readingOrder" : 13,
     "traits" : 9007199254740993,
-    "value" : "1"
+    "value" : "0"
   },
   {
     "accessibilityIdentifier" : "chat-detail.kind.commentary.collapse",
@@ -283,7 +283,7 @@
         21
       ]
     ],
-    "label" : "Collapse: Commentary",
+    "label" : "Collapse: Work notes",
     "readingOrder" : 14,
     "traits" : 9007199254740993,
     "value" : "1"

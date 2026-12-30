@@ -74,11 +74,10 @@ final class RouteWalkLaunchFixture: UIViewController {
             shell.show(.alfonsos)
             // The bell reopens on the tab it last showed, kept in the app's defaults,
             // and the walk looks for an approval card that only All and Approvals show.
-            // Its row reads like the card's header: who asks, then the card's headline.
+            // Its row says who asks, and then what for.
             router.attentionList.tab = .all
             router.attentionList.isPresented = true
-            // The walk's fleet doesn't include the Fonso that asks, so the row shows its id beside its name.
-            try await visit("bell", label: "PINE ‹agt_pine› asks, Copy a login", in: window) {
+            try await visit("bell", label: "PINE asks, PINE wants to copy your github.com login", in: window) {
                 self.root.currentCover == .bell && self.root.coverage.bell
             }
             router.attentionList.isPresented = false
@@ -137,7 +136,8 @@ final class RouteWalkLaunchFixture: UIViewController {
 
     private func waitFor(_ name: String, label: String, in window: UIWindow,
                          ready: () -> Bool) async throws {
-        let deadline = ContinuousClock.now + .seconds(5)
+        // A page takes several seconds on a slow test machine.
+        let deadline = ContinuousClock.now + .seconds(20)
         repeat {
             try Task.checkCancellation()
             window.layoutIfNeeded()

@@ -32,19 +32,19 @@ struct ConnectionsPageTests {
 
     @Test func unavailableSettingsOnlyOfferNarrowerChoicesAndRulesRemainRemovable() async throws {
         let client = ConnectionsFixtureClient()
-        var deny = RemovalInventoryFixture.row(id: "plxr_fixture_unavailable_deny")
+        var deny = ConnectionsFixture.permissionRow(id: "plxr_fixture_unavailable_deny")
         deny["effect"] = "deny"
         deny["subject_label"] = "Navigate"
         deny["scope_label"] = "No Fonso may navigate to example.test"
-        let inventory = try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list([deny]),
-                                                           method: FedOperation.permissionsListAll.rawValue)
+        let inventory = ConnectionsFixture.permissionList([deny])
         await client.respond(.permissionsListAll, .body(inventory))
         await client.respond(.policiesList, .body(try ConnectionsFixture.unavailableAction("policies_list")))
-        let model = try await ConnectionsFixture.open(client)
+        let driver = ConnectionsFixture.permissionDriver(client)
+        let model = try await ConnectionsFixture.open(client, permissions: driver)
         let page = ConnectionPage(model: model, key: ConnectionsFixture.key, openHistory: { _ in }, openEntry: { _, _ in }, close: {})
         let host = try await navigationHost(showing: page)
         defer { host.close(); model.close() }
-        try await readTestProgress { model.inventory.value?.count == 1 && model.operations.contains(.permissionsRevoke) }
+        try await readTestProgress { driver.serviceRules(on: client.id).count == 1 && model.operations.contains(.permissionsRevoke) }
         let action = try host.control("connection-setting-1", as: UIButton.self)
         #expect(action.accessibilityLabel == "Send mail")
         #expect(action.accessibilityValue == "Unavailable · Saved setting: Allow")
@@ -139,7 +139,7 @@ struct ConnectionsPageTests {
             { first, _ in first }
         await home.respond(.connectionsOverview, .body(ConnectionsFixture.data(["connections": [row, ["bad": 0]]])))
         await test.respond(.connectionsOverview, .offline)
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([home.source, test.source], accountID: "test")
         var opened: ConnectionKey?
         var closed = false
@@ -172,7 +172,7 @@ struct ConnectionsPageTests {
         let rows = [ConnectionsFixture.row(name: "Future service", state: "future_state"),
                     ConnectionsFixture.row(id: "off", name: "Switched-off service", state: "disabled")]
         await client.respond(.connectionsOverview, .body(ConnectionsFixture.overview(rows)))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([client.source], accountID: "signed-in")
         let host = try await navigationHost(showing: ConnectionsPage(model: model, open: { _ in }, close: {}))
         defer { host.close(); model.close() }
@@ -190,7 +190,7 @@ struct ConnectionsPageTests {
         let served = try Data(contentsOf: sample)
         let client = ConnectionsFixtureClient()
         await client.respond(.connectionsOverview, .body(served))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([client.source], accountID: "signed-in")
         defer { model.close() }
         model.open()
@@ -216,7 +216,7 @@ struct ConnectionsPageTests {
         let file = TestFolders.fixtures
             .appendingPathComponent("connections-local-mcp-v1/overview.json")
         await home.respond(.connectionsOverview, .body(try Data(contentsOf: file)))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([home.source], accountID: "signed-in")
         let host = try await navigationHost(showing: ConnectionsPage(model: model, open: { _ in }, close: {}))
         defer { host.close(); model.close() }
@@ -228,7 +228,7 @@ struct ConnectionsPageTests {
     }
 
     @Test func overviewExplainsWhenNoComputersArePaired() async throws {
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([], accountID: "signed-in")
         let host = try await navigationHost(showing: ConnectionsPage(model: model, open: { _ in }, close: {}))
         defer { host.close(); model.close() }
@@ -258,7 +258,7 @@ struct ConnectionsPageTests {
         let test = ConnectionsFixtureClient("test")
         await home.respond(.connectionsOverview, .body(ConnectionsFixture.overview([ConnectionsFixture.row(state: "disabled")])))
         await test.respond(.connectionsOverview, .body(ConnectionsFixture.overview([ConnectionsFixture.row(state: "pending")])))
-        let model = ConnectionsModel(removals: PermissionRuleRemovalCoordinator())
+        let model = ConnectionsModel()
         model.updateComputers([home.source, test.source], accountID: "signed-in")
         let (nav, host) = try await navigationHost()
         defer { host.close(); model.close() }
@@ -536,19 +536,19 @@ struct ConnectionsPageTests {
         whole["id"] = "whole"
         var once = ConnectionsFixture.rule(effect: "allow", target: nil)
         once["id"] = "once"
-        var grant = RemovalInventoryFixture.row()
+        var grant = ConnectionsFixture.permissionRow()
         grant["effect"] = "deny"
         grant["card_ref"] = "from-card"
         grant["granted_at_ms"] = Int64(1_800_000_000_000)
-        let inventory = try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list([grant]),
-                                                           method: FedOperation.permissionsListAll.rawValue)
+        let inventory = ConnectionsFixture.permissionList([grant])
         await client.respond(.permissionsListAll, .body(inventory))
         await client.respond(.policiesList, .body(ConnectionsFixture.policies(rules: [deny, unknown, whole, once])))
-        let model = try await ConnectionsFixture.open(client)
+        let driver = ConnectionsFixture.permissionDriver(client)
+        let model = try await ConnectionsFixture.open(client, permissions: driver)
         let page = ConnectionPage(model: model, key: ConnectionsFixture.key, openHistory: { _ in }, openEntry: { _, _ in }, close: {})
         let host = try ConnectionsPageHost(page, category: .accessibilityExtraExtraExtraLarge)
         defer { host.close(); model.close() }
-        try await readTestProgress { model.inventory.value?.count == 1 && model.operations.contains(.permissionsRevoke) }
+        try await readTestProgress { driver.serviceRules(on: client.id).count == 1 && model.operations.contains(.permissionsRevoke) }
         let subject = "long-subdomain-for-this-connection.example.test and its subdomains"
         let text = host.texts()
         #expect(text.contains(subject))
@@ -557,8 +557,7 @@ struct ConnectionsPageTests {
         #expect(text.contains("Any Fonso · Send mail"))
         #expect(text.contains("Target unavailable") && text.contains("Unknown source · Send mail"))
         #expect(text.contains("Not allowed") && text.contains("Allowed"))
-        #expect(text.contains("Can't verify this rule for removal."))
-        #expect(text.contains { $0.hasPrefix("From your answer to a card · ") })
+        #expect(text.contains { $0 == "From your answer to a card" })
         #expect(!text.contains { $0.contains("PRIVATE-") })
         let active = try #require(host.view("connection-rule-0"))
         #expect(active.accessibilityCustomActions?.map(\.name) == ["Remove"])
@@ -571,14 +570,45 @@ struct ConnectionsPageTests {
         page.revealedRule = "rule"
         try host.tap("connection-rule-remove-0")
         try await readTestProgress("the confirmation did not finish appearing") {
-            page.presentedViewController?.viewIfLoaded?.window != nil && page.presentedViewController?.transitionCoordinator == nil
+            guard case .question? = driver.asking() else { return false }
+            return page.presentedViewController?.viewIfLoaded?.window != nil && page.presentedViewController?.transitionCoordinator == nil
         }
-        #expect(host.texts().contains("Remove this refusal?"))
-        #expect(host.texts().contains { $0.contains("Removing this refusal on Home may allow this action. The other settings and rules still apply.") })
-        try host.hit(try #require(host.view(label: "Remove") as? UIControl))
+        #expect(host.texts().contains("Allow this again?"))
+        guard case let .question(question) = driver.asking() else { throw CancellationError() }
+        let choice = try #require(question.choices.first)
+        let button = try #require(host.view(label: PermissionSays(now: .now)(choice.button).text) as? UIControl)
+        try host.hit(button)
         try host.tap(label: "Cancel")
         try await readTestProgress { page.presentedViewController == nil }
         #expect(await client.writes.isEmpty)
+    }
+
+    /// The test below fails now and then on a slow machine.
+    private static func sayWhatTheHistoryWaitsFor(_ model: ConnectionsModel, _ client: ConnectionsFixtureClient) async {
+        let reads = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }.map { "\($0.params)" }
+        let history = model.history
+        Issue.record("""
+            \(history.entries.count) entries, loading \(history.isLoading), problem \(String(describing: history.problem)), \
+            next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), reads \(reads)
+            """)
+    }
+
+    /// A history that is opened while the list of connections is read again comes after it.
+    @Test func aHistoryOpenedDuringARefreshIsReadAfterwards() async throws {
+        let client = ConnectionsFixtureClient()
+        await client.respond(.auditList, .body(Self.auditPage(entries: [Self.audit(1)], cursor: nil)))
+        let model = try await ConnectionsFixture.open(client)
+        defer { model.close() }
+        try await readTestProgress { model.presentation != nil && model.recent.hasReadPage }
+        let presentation = try #require(model.presentation), answer = ConnectionLatch()
+        await client.enqueue(.connectionsOverview, .body(ConnectionsFixture.overview()), gate: answer)
+        model.refresh()
+        #expect(!model.accepts(presentation))
+        model.showHistory(presentation)
+        #expect(!model.history.hasReadPage)
+        await answer.release()
+        try await readTestProgress { model.history.hasReadPage }
+        #expect(model.history.entries.map(\.id) == [1])
     }
 
     @Test func historyPagesByFiftyAndOnlyShowsTypedFields() async throws {
@@ -629,7 +659,12 @@ struct ConnectionsPageTests {
             }
         }
         await firstReply.release()
-        try await readTestProgress("the first full history page did not load") { model.history.entries.count == 50 }
+        do {
+            try await readTestProgress("the first full history page did not load") { model.history.entries.count == 50 }
+        } catch {
+            await Self.sayWhatTheHistoryWaitsFor(model, client)
+            throw error
+        }
         full.refresh()
         // A slow computer lays the page out once more after the first scroll, so the end moves.
         try await readTestProgress("scrolling to the end did not reach the failed next-page read") {
@@ -642,13 +677,7 @@ struct ConnectionsPageTests {
         do {
             try await readTestProgress("retrying did not load the last page") { model.history.finished && model.history.entries.count == 51 }
         } catch {
-            // Fails now and then on GitHub's machines only, so it says there what the page was waiting for.
-            let reads = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }.map { "\($0.params)" }
-            let history = model.history
-            Issue.record("""
-                \(history.entries.count) entries, loading \(history.isLoading), problem \(String(describing: history.problem)), \
-                next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), reads \(reads)
-                """)
+            await Self.sayWhatTheHistoryWaitsFor(model, client)
             throw error
         }
         #expect(host.texts().contains("Some entries couldn't be read."))

@@ -14,6 +14,7 @@ extension ApprovalPageView {
         case let .secretUse(use): useBlocks(page, signed, use, said)
         case let .install(install): installBlocks(install, said)
         case let .vaultAccess(access): said.vault.map { [accessBlock(access, $0)] } ?? []
+        case .recoveryTransfer: said.transfer.map { [transferBlock($0)] } ?? []
         case nil: []
         }
         blocks += lengthBlocks(signed, said, page)
@@ -132,9 +133,8 @@ extension ApprovalPageView {
     /// An id, a path or an address, letter by letter: it breaks anywhere and never gets a hyphen that isn't in it.
     func exact(_ value: String, color: UIColor = Palette.inkSoft, isMarked: Bool = false) -> UIView {
         // The rules have already put codes into some values, and a second pass would change those.
-        let view = ApprovalUI.selectable(isMarked ? value : VisibleCodes.display(value), ApprovalUI.scaledFont(.footnote, traitCollection, monospaced: true), color)
-        view.textContainer.lineBreakMode = .byCharWrapping
-        return view
+        ApprovalLiteralText(exact: isMarked ? value : VisibleCodes.display(value), font: ApprovalUI.scaledFont(.footnote, traitCollection, monospaced: true),
+                            ink: color)
     }
 
     /// Whatever is about a Fonso shows its face, and everything else a small sign.
@@ -153,6 +153,15 @@ extension ApprovalPageView {
             let rule = UIView()
             rule.backgroundColor = Palette.hairline
             return [.init(view: AskPageFixedView(rule, height: 0.5), before: gap), .init(view: view, before: gap)]
+        }
+    }
+
+    // MARK: A recovery key
+
+    private func transferBlock(_ words: ApprovalWords.RecoveryTransfer) -> Block {
+        let title = plain(words.title), rows = words.rows.map { (plain($0.title), $0.line.map(plain) ?? "") }
+        return Block(id: "transfer", says: [title] + rows.flatMap { [$0, $1] }) { [unowned self] in
+            ApprovalUI.block(title, rows.map { field($0, [$1], isExact: false) }, gap: 12)
         }
     }
 
@@ -193,7 +202,7 @@ extension ApprovalPageView {
     func signedAnswers(_ page: Rules.Page, _ signed: Rules.Signed, _ words: ApprovalWords.Page) -> [Block] {
         guard let said = words.signed else { return [] }
         let reasons = said.noYes.map(plain), note = said.settings?.noNote.map(plain)
-        let yes = signed.yes.flatMap { yes in said.yes.map { (yes, plain($0)) } }
+        let yes = said.shows(signed.facts) ? signed.yes.flatMap { yes in said.yes.map { (yes, plain($0)) } } : nil
         let noes = zip(page.options, words.options).filter { !$0.0.allows }.map { ($0.0, optionTitle($0.0, $0.1)) }
         let settings = said.openSettings.map(plain), version = page.version, isOpen = page.state.isOpen
         let isWorking = signed.noYes?.isWorking == true
@@ -232,6 +241,23 @@ private extension ApprovalMachine.NoYes {
         switch self {
         case .notReadYet, .notHere(why: .preparing): true
         default: false
+        }
+    }
+}
+
+private extension ApprovalWords.Signed {
+    /// Whether all of what would be signed has its words. The rules see to that, and here it is a second lock: there's no yes above
+    /// something that the page can't show.
+    func shows(_ facts: SignedCard.Facts?) -> Bool {
+        switch facts {
+        case nil: false
+        case .permission: permissions.count == 1
+        case let .permissions(all): permissions.count == all.count
+        case .settings: settings != nil
+        case .secretUse: true
+        case .install: install != nil
+        case .vaultAccess: vault != nil
+        case .recoveryTransfer: transfer.map { !$0.rows.isEmpty && $0.rows.allSatisfy { $0.line != nil } } ?? false
         }
     }
 }

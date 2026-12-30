@@ -63,11 +63,11 @@
         184.33333333333331
       ],
       [
-        310,
+        277.3333333333333,
         157.66666666666669
       ]
     ],
-    "label" : "A setting was changed in CortexKit’s files",
+    "label" : "A change to a CortexKit setting",
     "readingOrder" : 3,
     "traits" : 65600
   },
@@ -263,10 +263,10 @@
       ],
       [
         366,
-        67
+        110
       ]
     ],
-    "label" : "Undo the change",
+    "label" : "Don’t use the new settings",
     "readingOrder" : 14,
     "traits" : 1
   }

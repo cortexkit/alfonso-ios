@@ -16,7 +16,7 @@ struct RecoveryPasskeyPhoneCardTests {
         let members = SecretVaultMembers(memberIDs: [statement.computer])
         let items = AgentPagePresentation.attentionApprovals(consents: [record], unreadable: [], members: members,
                                                             computerNames: [Self.computer])
-        #expect(items.first?.byline == "Vault on home-mac")
+        #expect(items.first?.byline == "From home-mac")
         #expect(items.first?.question == "Make a recovery passkey file")
         #expect(items.first?.approvalExpiry == statement.expiresAtMillis)
         let domain = "recovery-card-tests-\(UUID())"

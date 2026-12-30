@@ -11,7 +11,7 @@ use serde::{
 use serde_json::value::RawValue;
 use service_answers::{Json, VaultCode};
 
-use super::{Ids, Refusal, Result};
+use super::{AppSays, Ids, Refusal, Result};
 use crate::bytes::Bytes;
 
 struct Members<'a>(BTreeMap<String, &'a RawValue>);
@@ -106,7 +106,7 @@ macro_rules! plain_types {
         }
     )+};
 }
-plain_types!(u64, i64, usize, bool, String, Bytes, VaultCode);
+plain_types!(u64, i64, usize, bool, String, Bytes, VaultCode, AppSays);
 
 impl<T: FromWire> FromWire for Option<T> {
     fn read(value: &RawValue, part: &'static str) -> Result<Self> {
@@ -151,6 +151,19 @@ impl FromWire for PublicKey {
 impl FromWire for Pairing {
     fn read(value: &RawValue, part: &'static str) -> Result<Self> {
         Self::new(&String::read(value, part)?).ok_or(Refusal::BadRequest(part))
+    }
+}
+
+impl FromWire for TransferAttempt {
+    fn read(value: &RawValue, part: &'static str) -> Result<Self> {
+        let mut object = Object::read(value, part)?;
+        let mut text = |field| object.take::<String>(field);
+        let (computer, id) = (text("computer")?, text("id")?);
+        let (statement, envelope) = (text("statement_sha256")?, text("envelope_sha256")?);
+        let pairing = text("pairing")?;
+        object.end()?;
+        Self::new(computer, id, statement, envelope, &pairing)
+            .map_err(|_| Refusal::BadRequest(part))
     }
 }
 
@@ -306,13 +319,19 @@ fn document<'a>(bytes: &'a [u8], part: &'static str) -> Result<&'a RawValue> {
     serde_json::from_slice(bytes).map_err(|_| Refusal::BadRequest(part))
 }
 
-pub(super) fn initial_now(bytes: &[u8]) -> Result<Now> {
-    Now::read(document(bytes, "now")?, "now")
+pub(super) fn glance(facts: &[u8]) -> Result<(Names, AppSays)> {
+    fields!(document(facts, "facts")?, "facts"; names, app);
+    Ok((names, app))
 }
 
-pub(super) fn answer_query(bytes: &[u8]) -> Result<u64> {
-    fields!(document(bytes, "request")?, "request"; answer);
-    Ok(answer)
+pub(super) fn start(bytes: &[u8]) -> Result<(Now, Vec<TransferAttempt>)> {
+    fields!(document(bytes, "start")?, "start"; now, transfers);
+    Ok((now, transfers))
+}
+
+pub(super) fn answer_query(bytes: &[u8]) -> Result<(u64, Millis)> {
+    fields!(document(bytes, "request")?, "request"; answer, steady);
+    Ok((answer, steady))
 }
 
 pub(super) fn request(bytes: &[u8], ids: &Ids, page: Option<&Page>) -> Result<(Now, Event)> {

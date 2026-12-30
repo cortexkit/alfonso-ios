@@ -1,6 +1,7 @@
 import UIKit
 import OSLog
 import AvatarKit
+import SignedKit
 import SubcChatAskSupport
 
 /// Native owner of the live home shell. It preserves the representable's
@@ -21,6 +22,8 @@ final class HomeShellLiveController {
     private let pushPeerThread: (PeerThreadRoute) -> Void
     private let pushVoiceCall: (VoiceCallRoute) -> Void
     private let openMenuDestination: (MenuDrawerViewController.Destination) -> Void
+    /// Where a button beside a sentence leads.
+    private let openPlace: (TroublePlace) -> Void
     private let attentionList: AttentionModel
     private let computersList: ComputersModel
     private let permissionsFleet: PermissionsFleetContext
@@ -55,6 +58,7 @@ final class HomeShellLiveController {
         pushPeerThread: @escaping (PeerThreadRoute) -> Void,
         pushVoiceCall: @escaping (VoiceCallRoute) -> Void = { _ in },
         openMenuDestination: @escaping (MenuDrawerViewController.Destination) -> Void,
+        openPlace: @escaping (TroublePlace) -> Void,
         attentionList: AttentionModel,
         computersList: ComputersModel,
         permissionsFleet: PermissionsFleetContext,
@@ -79,6 +83,7 @@ final class HomeShellLiveController {
         self.pushPeerThread = pushPeerThread
         self.pushVoiceCall = pushVoiceCall
         self.openMenuDestination = openMenuDestination
+        self.openPlace = openPlace
         self.attentionList = attentionList
         self.computersList = computersList
         self.permissionsFleet = permissionsFleet
@@ -105,10 +110,12 @@ final class HomeShellLiveController {
             pushVoiceCall: pushVoiceCall,
             openBoardNote: openBoardNote,
             openMenuDestination: openMenuDestination,
+            openPlace: openPlace,
             attention: { (projects.pendingAsks, projects.elicitations.pending) },
             unreadable: { (projects.unreadableAsks, projects.elicitations.unreadable) },
             asksStale: { projects.askEngine.staleAskLists },
             approvalsStale: { projects.elicitations.staleComputers },
+            approvalFacts: { projects.elicitations.glanceFacts(computerNames: $0, directory: $1) },
             attentionList: attentionList,
             computersList: computersList,
             refreshAttention: { _ = await projects.refresh() },
@@ -123,6 +130,7 @@ final class HomeShellLiveController {
             },
             accountEmails: environment.accountEmails,
             toasts: environment.toasts,
+            fleet: environment.fleet,
             fleetCache: .standard,
             filterStore: FleetFilterStore(defaults: AppStores.current.settings),
             shareTargets: environment.computerClients.isEmpty ? nil : .shared,
@@ -215,15 +223,6 @@ final class HomeShellLiveController {
         return container
     }
 
-    /// Where a button beside a reason leads.
-    private func openPlace(_ place: TroublePlace) {
-        switch place {
-        case .signIns: openMenuDestination(.signIns)
-        case .permissions: openMenuDestination(.permissions)
-        case .approvals: attentionList.open()
-        }
-    }
-
     func setSceneState(_ state: UIScene.ActivationState) {
         sceneState = state
         flowsPage?.setSceneState(state)
@@ -271,11 +270,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         let harness: String?
         let session: String?
     }
-    private var outboxFleetChats: [String: FleetChatAddress] = [:]
+    private var fleetChats: [String: FleetChatAddress] = [:]
     private var adoptedFleetChats: [String: FleetChatAddress] = [:]
-    private var outboxFleetGenerations: [String: Int] = [:]
-    private var moveHeadLookups: [String: Task<Void, Never>] = [:]
-    private var moveHeadAnswers: [String: (generation: Int, head: DirectoryChatSession?)] = [:]
+    private var fleetGenerations: [String: Int] = [:]
+    private var fleetHeadLookups: [String: Task<Void, Never>] = [:]
+    private var fleetHeadAnswers: [String: (generation: Int, head: DirectoryChatSession?)] = [:]
     private var moveChatHeads: [String: (address: FleetChatAddress, head: DirectoryChatSession)] = [:]
     private static let chatLog = Logger(subsystem: "io.cortexkit.alfonso", category: "home-chat")
     var logMultipleHeadChats: (Int) -> Void = { count in
@@ -287,11 +286,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var sessionRoutes: [String: SessionRouteBinding] = [:]
     private var sessionRouteLookups: [String: Task<Void, Never>] = [:]
     private var movedLocationLookups: Set<String> = []
-    private var checkedMovedSendLocations: Set<String> = []
     /// Counts session-route lookups until their outcomes have been adopted.
     var sessionRouteLookupCount: Int { sessionRouteLookups.count }
     private let routeRegistry: SessionRouteRegistry
-    private var observedRouteSessions = Set<String>()
     private var mountedChatAgentID: String?
     private var justVerifiedMount: String?
     private var reverifyRoutesOnAdoption = false
@@ -313,6 +310,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private let chatLinks: ChatLinks
     private let openBoardNote: ((BoardNoteZoomSource) -> Void)?
     private let openMenuDestination: (MenuDrawerViewController.Destination) -> Void
+    /// Where a button beside a sentence leads.
+    private let openPlace: (TroublePlace) -> Void
     /// Keeps the email in the menu's footer current. Nil, as in tests and
     /// fixtures, leaves the footer to the email stored on the phone.
     private let accountEmails: AccountEmailRefresher?
@@ -342,6 +341,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// read (`ElicitationStore.staleComputers`, whose store reads the same
     /// computers in the same order).
     private let approvalsStale: @MainActor () -> [Int: Bool]
+    private let approvalFacts: (@MainActor ([String], AgentCreatureDirectory) -> [Int: ApprovalGlance.Facts])?
+    private let approvalGlances = ApprovalGlanceCache()
     /// What the title row's bell opens, refreshed on every poll.
     let attentionList: AttentionModel
     /// The paired computers and how each is doing, for the Computers page,
@@ -437,9 +438,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var drawers: HomeDrawerPresenter?
     private weak var filterDrawer: FilterDrawerViewController?
 
-    /// The strip's committed left-to-right order. Polls refresh faces and
-    /// badges in place; the ORDER changes only at quiet moments — first load,
-    /// or when the visible agent set itself changes — never under a thumb.
+    /// The Fonsos of the strip from left to right, as it was drawn last (`JoinedLists.order`).
     private var committedOrder: [String] = []
     private var latestRows: [AgentFleetAvatarRow] = []
     private let avatarRenderer: AvatarRenderer
@@ -494,7 +493,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private let notificationPictures: NotificationPictureWriter
     /// Sends the messages typed in chats; told after each poll which computer
     /// runs each conversation.
-    private let outbox: MessageOutbox
+    private let outbox: OutboxDriver
     private let compositions: ChatCompositionCache
     private let sentMessages: SentMessageStore
     private(set) var fleetStaleSources: Set<AgentFleetSnapshot.Source> = []
@@ -516,6 +515,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private(set) var unconfirmedComputers: Set<Int> = [] {
         didSet { if unconfirmedComputers != oldValue { checkCreatureMoods() } }
     }
+    /// Computers that are being brought back from a backup, as indexes into `computers`.
+    private var computersComingBack: Set<Int> = []
     /// Computers that have ended the pairing with this phone, as indexes into
     /// `computers`. They answer nothing, so they are among
     /// `unreachableComputers`, too, once a read has failed.
@@ -547,12 +548,14 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         pushVoiceCall: @escaping (VoiceCallRoute) -> Void = { _ in },
         openBoardNote: ((BoardNoteZoomSource) -> Void)? = nil,
         openMenuDestination: @escaping (MenuDrawerViewController.Destination) -> Void = { _ in },
+        openPlace: @escaping (TroublePlace) -> Void = { _ in },
         attention: @escaping @MainActor () -> (asks: [AskRequest], consents: [ElicitationRecord])
             = { ([], []) },
         unreadable: @escaping @MainActor () -> (asks: [UnreadableAskRow], consents: [UnreadableElicitationRow])
             = { ([], []) },
         asksStale: @escaping @MainActor () -> [Int: Bool] = { [:] },
         approvalsStale: @escaping @MainActor () -> [Int: Bool] = { [:] },
+        approvalFacts: (@MainActor ([String], AgentCreatureDirectory) -> [Int: ApprovalGlance.Facts])? = nil,
         attentionList: AttentionModel = AttentionModel(),
         computersList: ComputersModel = ComputersModel(),
         refreshAttention: @escaping @MainActor () async -> Void = {},
@@ -563,10 +566,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         boardSnapshots: BoardSnapshotStore = .shared,
         notificationPictures: NotificationPictureWriter = NotificationPictureWriter(),
         chatLinks: ChatLinks = .shared,
-        outbox: MessageOutbox = .shared,
+        outbox: OutboxDriver = AppStores.current.outbox,
         compositions: ChatCompositionCache = .shared,
         sentMessages: SentMessageStore = .shared,
         routeRegistry: SessionRouteRegistry = .shared,
+        fleet: AgentFleetStore? = nil,
         fleetCache: AgentFleetDiskCache?,
         filterStore: FleetFilterStore? = nil,
         shareTargets: ShareTargetsPublisher? = nil,
@@ -612,9 +616,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         self.pushVoiceCall = pushVoiceCall
         self.openBoardNote = openBoardNote
         self.openMenuDestination = openMenuDestination
+        self.openPlace = openPlace
         self.accountEmails = accountEmails
         self.toasts = toasts
         self.attention = attention
+        self.approvalFacts = approvalFacts
         self.unreadable = unreadable
         self.asksStale = asksStale
         self.approvalsStale = approvalsStale
@@ -624,7 +630,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         self.runAttentionWatches = runAttentionWatches
         self.retryAttentionWatches = retryAttentionWatches
         self.loader = AgentFleetAvatarLoader(clients: computers, genomeStore: .standard,
-                                            fleetCache: fleetCache, now: now, readSleep: readSleep)
+                                            fleetCache: fleetCache, fleet: fleet, now: now, readSleep: readSleep)
         loader.failedTurnsSeen = failedTurnsSeen
         self.sleep = sleep
         self.activity = activity
@@ -636,22 +642,32 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             // An error in the chat that is open is seen already. Leaving it out calls this again with the new rows.
             if let open = rows.first(where: { $0.agent.lastTurnFailure != nil && self.chatIsInFront(of: $0.id) }),
                loader.sawChat(of: open.id) { return }
-            self.noteOutboxFleetChats(rows)
+            self.noteFleetChats(rows)
             self.requestFleetAdoption(rows)
         }
         loader.onStatusChange = { [weak self] in self?.refreshFleetStatus() }
-        outbox.followAgentChats(resolve: { [weak self] id, _ in
-            await self?.outboxDestination(for: id)
-        }, refreshLocation: { [weak self] id in
-            await self?.refreshOutboxLocation(for: id)
-        }, cannotReach: { [weak self] id, holder in
-            self?.outboxAgentIsGone(id, refusedHolder: holder) == true
-        }, refreshHead: { [weak self] id in
-            await self?.refreshOutboxHead(for: id)
-        })
-        outbox.wakeBeforeSend = { [weak self] id, written in
-            guard let self, let row = loader.rows.first(where: { $0.id == id }) else { return }
-            await pageSource(for: row.agent).wakeBeforeSending(messageFrom: written)
+        loader.joined.onRowEvent = { [weak self] event in
+            // An adoption that is under way draws the strip at its end.
+            guard let self, self.sortStrip(event), self.drawSequence > 0, self.fleetAdoptionsInProgress == 0 else { return }
+            self.apply()
+        }
+        outbox.hands.place = { [weak self] id in await self?.sendingPlace(of: id) }
+        outbox.hands.placeIsOld = { [weak self] id in
+            Task {
+                await self?.refreshSendingPlace(of: id)
+                self?.outbox.mayHaveMoved(id)
+            }
+        }
+        outbox.hands.wake = { [weak self] id, written in
+            Task {
+                guard let self, let row = self.loader.rows.first(where: { $0.id == id }) else { return }
+                await self.pageSource(for: row.agent).wakeBeforeSending(messageFrom: written)
+            }
+        }
+        outbox.hands.draft = { [weak self] id in
+            guard let self, let row = latestRows.first(where: { $0.id == id }), let chat = chatSession(for: row.agent),
+                  let computer = holders[id].flatMap({ self.computers[$0].computerID }) else { return nil }
+            return .init(computer: computer, place: .chat, id: chat.session)
         }
         for fed in computers.compactMap({ $0 as? any PairedComputerClient }) {
             guard let key = fed.computerID, reachabilityTasks[key] == nil else { continue }
@@ -687,6 +703,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             releaseToasts()
         }
         self.controller = controller
+        (controller as? HomeViewController)?.onDockTouched = { [weak self] isTouched in self?.sortStrip(.touched(on: isTouched)) }
         controller.onChatMounted = { [weak self] agentID in
             guard let self else { return }
             let alreadyMounted = self.restoringShell && self.mountedChatAgentID == agentID
@@ -699,7 +716,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             holders = loader.holders
             fleetStaleSources = loader.staleSources
             refreshPageSources()
-            apply(rearrange: true)
+            apply()
         }
         if firstAttach {
             unpairedComputers = readUnpaired()
@@ -876,8 +893,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         }
     }
 
-    func showQuotasFromBudgets() {
-        controller?.show(.quotas)
+    /// Shows one of the menu's pages at home, for a page that is pushed over it.
+    func showBehindPushedPage(_ section: HomeSection) {
+        controller?.show(section)
         // The pushed page can have opened from a drawer still visible at home.
         drawers?.dismiss(afterChange: true)
     }
@@ -1067,6 +1085,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             reverifyRoutesOnAdoption = true
             scheduleSessionRouteLookups(force: true)
             checkCreatureMoods()
+            loader.joined.returnsToFront()
+        } else if isSceneForeground, !foreground {
+            sortStrip(.rows)
+            loader.joined.leavesFront()
         }
         isSceneActive = state == .foregroundActive
         setHarnessMoveChat(harnessMoveChatID)
@@ -1174,7 +1196,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 hasPolledFleet = true
                 updateEmptyState()
                 for feed in chatApprovalFeeds.values { feed.poll() }
-                outbox.agentFleetPolled()
+                outbox.mayHaveMoved()
                 openPendingAgentCall()
             }
         }
@@ -1190,7 +1212,6 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             refreshFleetStatus()
             trimDepartedPages()
             if adoptionsBeforeRead == fleetAdoptionCount {
-                reconcileOutboxConversations()
                 updateNotificationPictures()
                 checkCreatureMoods()
             }
@@ -1221,6 +1242,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         unreachableComputers = loader.unreachable
         unheardComputers = loader.unheard
         unconfirmedComputers = loader.unconfirmed
+        computersComingBack = loader.comingBack
         unpairedComputers = readUnpaired()
         computerAbsences = readAbsences()
     }
@@ -1251,39 +1273,43 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         notificationPictures.update(pictureAgents, creature: { [self] in neutralComposerFaces[$0] })
     }
 
-    /// A newly queued message can carry an older computer key even when the
-    /// fleet has not changed. Watch adoptions and unchanged polls both correct it.
-    private func reconcileOutboxConversations() {
-        for row in latestRows {
-            guard let session = chatSession(for: row.agent)?.session,
-                  let holder = holders[row.id],
-                  let computer = computers[holder].computerID else { continue }
-            outbox.conversation(session, runsOn: computer)
-        }
-    }
-
-    private func noteOutboxFleetChats(_ rows: [AgentFleetAvatarRow]) {
-        outbox.noteFleetMoves(
-            visibleAgents: Set(rows.map(\.id)),
-            openMoves: Set(rows.filter { $0.agent.isMoving }.map(\.id)))
+    private func noteFleetChats(_ rows: [AgentFleetAvatarRow]) {
         var addresses: [String: FleetChatAddress] = [:]
         for row in rows {
             guard let holder = loader.holders[row.id] else { continue }
             addresses[row.id] = FleetChatAddress(computer: holder, harness: row.agent.residence?.harness,
                                                  session: row.agent.residence?.session)
         }
-        let previous = outboxFleetChats
-        outboxFleetChats = addresses
+        let previous = fleetChats
+        fleetChats = addresses
         for id in Set(addresses.keys).union(previous.keys) where addresses[id] != previous[id] {
-            outboxFleetGenerations[id, default: 0] += 1
-            moveHeadLookups.removeValue(forKey: id)?.cancel()
-            moveHeadAnswers[id] = nil
-            outbox.agentChatChanged(id)
+            fleetGenerations[id, default: 0] += 1
+            fleetHeadLookups.removeValue(forKey: id)?.cancel()
+            fleetHeadAnswers[id] = nil
+            outbox.mayHaveMoved(id)
         }
     }
 
-    private func outboxDestination(for id: String) async -> MessageOutbox.AgentDestination? {
-        guard let address = outboxFleetChats[id], let head = moveHeadAnswers[id]?.head else { return nil }
+    /// Where a Fonso is, for what waits to be sent to it. Nil as long as this launch doesn't know it for sure.
+    private func sendingPlace(of id: String) async -> SendingRules.Place? {
+        let row = loader.rows.first { $0.id == id }
+        if row?.agent.isMoving == true { return .moving }
+        guard row != nil, fleetChats[id] != nil else {
+            switch loader.absence(of: id) {
+            case .archived: return .archived
+            case .onUnpairedComputer: return .outOfReach
+            case nil:
+                let allHaveAnswered = hasPolledFleet && loader.unavailableForBackgroundReads.isEmpty && loader.staleSources.isEmpty
+                return row == nil && allHaveAnswered ? .unknown : nil
+            }
+        }
+        if fleetHeadAnswers[id]?.head == nil { await refreshFleetHead(for: id) }
+        return await verifiedChat(of: id).map { .at(chat: $0) }
+    }
+
+    /// The chat in which a Fonso takes messages, once its computer has said so in this launch.
+    private func verifiedChat(of id: String) async -> SendingRules.Address? {
+        guard let address = fleetChats[id], let head = fleetHeadAnswers[id]?.head else { return nil }
         // The current open chat can be found before Home has applied the new
         // fleet address and started verifying its route. Wait for routing, not drawing.
         while adoptedFleetChats[id] != address
@@ -1291,43 +1317,37 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             guard let adoption = fleetRoutingAdoption else { return nil }
             let sequence = drawSequence
             await adoption.value
-            guard !Task.isCancelled, outboxFleetChats[id] == address else { return nil }
+            guard !Task.isCancelled, fleetChats[id] == address else { return nil }
             if drawSequence == sequence { break }
         }
         if let binding = sessionRoutes[id], adoptedFleetChats[id] == address,
            binding.matches(computer: address.computer, harness: head.harness, session: head.session),
            !binding.confirmedThisLaunch || binding.route == nil {
-            // The chat need not be open: the outbox needs the same proof.
+            // The chat needn't be open for this.
             if binding.lookupStartedAt == nil { requestSessionRoute(for: id) }
             await sessionRouteLookups[id]?.value
         }
-        guard !Task.isCancelled, outboxFleetChats[id] == address, adoptedFleetChats[id] == address,
+        guard !Task.isCancelled, fleetChats[id] == address, adoptedFleetChats[id] == address,
               let binding = sessionRoutes[id], binding.confirmedThisLaunch, binding.route != nil,
-              binding.lifetime.isActive, let head = moveHeadAnswers[id]?.head,
-              binding.matches(computer: address.computer, harness: head.harness, session: head.session) else { return nil }
-        let client = computers[binding.computer]
-        return MessageOutbox.AgentDestination(session: binding.session, computer: client.computerID,
-            sender: SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: binding.session),
-                session: binding.session, computerID: client.computerID, registry: routeRegistry))
+              binding.lifetime.isActive, let head = fleetHeadAnswers[id]?.head,
+              binding.matches(computer: address.computer, harness: head.harness, session: head.session),
+              let computer = computers[binding.computer].computerID else { return nil }
+        return .init(computer: computer, harness: head.harness, session: binding.session)
     }
 
-    private func outboxAgentIsGone(_ id: String, refusedHolder: String?) -> Bool {
-        if let refusedHolder, !computers.contains(where: { $0.computerID == refusedHolder }) { return true }
-        return hasPolledFleet && loader.unavailableForBackgroundReads.isEmpty && loader.staleSources.isEmpty
-            && !loader.rows.contains(where: { $0.id == id })
-    }
-
-    private func refreshOutboxLocation(for id: String) async {
-        if let head = moveHeadAnswers[id]?.head, let address = outboxFleetChats[id] {
+    /// Asks again where a Fonso is, because its computer has said that it isn't where the list has it.
+    private func refreshSendingPlace(of id: String) async {
+        if let head = fleetHeadAnswers[id]?.head, let address = fleetChats[id] {
             if adoptedFleetChats[id] != address { return }
             if let binding = sessionRoutes[id], binding.matches(computer: address.computer, harness: head.harness, session: head.session),
                !binding.confirmedThisLaunch || binding.route == nil {
                 requestSessionRoute(for: id, force: true)
+                await sessionRouteLookups[id]?.value
                 return
             }
         }
-        await loader.refreshLocation(for: id)
-        await refreshOutboxHead(for: id)
+        await loader.refreshLocation()
+        await refreshFleetHead(for: id)
     }
 
     /// The id of the computer that holds `agentID`, for notes that `computer`
@@ -1338,7 +1358,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// `computer` itself, or no computer: then every directory is asked again.
     func reviewHolder(of agentID: String, refusedBy computer: String) async -> String? {
         if let known = provedHolder(of: agentID), known != computer { return known }
-        await loader.refreshLocation(for: agentID)
+        await loader.refreshLocation()
         return provedHolder(of: agentID)
     }
 
@@ -1351,23 +1371,23 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         return holder.flatMap { computers.indices.contains($0) ? computers[$0].computerID : nil }
     }
 
-    private func refreshOutboxHead(for id: String) async {
-        if let existing = moveHeadLookups[id] { await existing.value; return }
-        guard let address = outboxFleetChats[id] else { return }
-        let generation = outboxFleetGenerations[id, default: 0]
+    private func refreshFleetHead(for id: String) async {
+        if let existing = fleetHeadLookups[id] { await existing.value; return }
+        guard let address = fleetChats[id] else { return }
+        let generation = fleetGenerations[id, default: 0]
         let client = computers[address.computer]
         let task = Task { [weak self] in
             let heads = try? await DirectoryChatSession.readHeads(for: id, over: client)
-            guard let self, !Task.isCancelled, self.outboxFleetGenerations[id] == generation else { return }
-            self.moveHeadLookups[id] = nil
+            guard let self, !Task.isCancelled, self.fleetGenerations[id] == generation else { return }
+            self.fleetHeadLookups[id] = nil
             let head = heads?.first
-            let previouslyMatched = self.moveHeadAnswers[id]?.head.map { $0.session == head?.session && $0.harness == head?.harness }
-            self.moveHeadAnswers[id] = (generation, head)
+            let previouslyMatched = self.fleetHeadAnswers[id]?.head.map { $0.session == head?.session && $0.harness == head?.harness }
+            self.fleetHeadAnswers[id] = (generation, head)
             if head != nil, previouslyMatched != true {
                 self.requestFleetAdoption(self.loader.rows, force: true)
             }
         }
-        moveHeadLookups[id] = task
+        fleetHeadLookups[id] = task
         await task.value
     }
 
@@ -1430,10 +1450,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 task.cancel()
             }
         }
-        let adoptedAddresses = outboxFleetChats
+        let adoptedAddresses = fleetChats
         moveChatHeads = moveChatHeads.filter { adoptedAddresses[$0.key] == $0.value.address }
-        for (id, answer) in moveHeadAnswers {
-            if let head = answer.head, let address = adoptedAddresses[id], answer.generation == outboxFleetGenerations[id] {
+        for (id, answer) in fleetHeadAnswers {
+            if let head = answer.head, let address = adoptedAddresses[id], answer.generation == fleetGenerations[id] {
                 moveChatHeads[id] = (address, head)
             }
         }
@@ -1492,18 +1512,23 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                     continue
                 }
             }
+            // A page that only says why there is no chat stays, and says it anew.
+            if let pane = chatCache[agentID] as? EmptyChatPane, nowHolders[agentID] == nil,
+               let row = rows.first(where: { $0.id == agentID })?.agent, chatSession(for: row) == nil {
+                pane.content = emptyChatContent(for: row, now: now())
+                continue
+            }
             rebuildChatAfterMove(for: agentID)
         }
         if computers.count > 1 {
             for row in rows where chatCache[row.id] == nil
                 && (previousRows[row.id] == nil || moved.contains(row.id)) { carryUnsentWords(of: row) }
         }
-        reconcileOutboxConversations()
         let previousAddresses = adoptedFleetChats
         adoptedFleetChats = adoptedAddresses
         for id in Set(adoptedAddresses.keys).union(previousAddresses.keys) where adoptedAddresses[id] != previousAddresses[id]
             || changedRoutes.contains(id) {
-            outbox.agentChatChanged(id)
+            outbox.mayHaveMoved(id)
             if moveChatHeads[id] != nil { requestSessionRoute(for: id) }
         }
         publishShareAgents(rows, holders: nowHolders)
@@ -1578,7 +1603,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         // Built after the creature images above are prepared, so each group's
         // face is a ready image rather than one drawn here on the main thread.
         listAskGroups()
-        apply(rearrange: committedOrder.isEmpty)
+        apply()
         trimDepartedPages()
         // An adoption from a watch notice can bring a moved agent's new route
         // between polls; look it up now rather than at the next poll. The
@@ -1616,6 +1641,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 }
             }, uniquingKeysWith: { first, _ in first })
             directoryInputs = directory
+            defer { outbox.wordsMayHaveChanged() }
             AgentCreatureDirectory.shared.update(rows.compactMap { row in
                 guard let residence = row.agent.residence, let session = residence.session else { return nil }
                 let creature = face(for: row.agent.agentId, needsFocus: false)
@@ -1629,6 +1655,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             }, projects: Dictionary(rows.compactMap { row in
                 row.agent.projectInformation.map { (row.agent.agentId, $0) }
             }, uniquingKeysWith: { first, _ in first }), workspaceNames: budgetNames.workspaces)
+            // A request names its Fonso, and the names are known only now.
+            updateApprovalLabels()
+            if placeRequests() { refreshPageSources(withFaces: false) }
         }
         checkCreatureMoods()
     }
@@ -1672,22 +1701,6 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func prepareSessionRoute(
         for id: String, harness: String, session: String, computer: Int
     ) -> (binding: SessionRouteBinding, changed: Bool) {
-        if observedRouteSessions.insert(session).inserted {
-            outbox.observe(session: session, owner: self) { [weak self] event in
-                guard let self else { return }
-                if self.outbox.waitsForMove(in: session) { self.loader.followMove(of: id) }
-                // The outbox can finish restoring after Home starts observing.
-                let restoredMove = event == .changed && !self.checkedMovedSendLocations.contains(id)
-                    && self.outbox.holdsMovedSend(in: session)
-                if (event == .failed(.agentMoved) && self.outbox.holdsMovedSend(in: session)) || restoredMove {
-                    self.refreshMovedSendLocation(for: id)
-                } else {
-                    self.scheduleSessionRouteLookups()
-                }
-            }
-            if outbox.holdsMovedSend(in: session) { refreshMovedSendLocation(for: id) }
-            if outbox.waitsForMove(in: session) { loader.followMove(of: id) }
-        }
         let previous = sessionRoutes[id]
         if let previous, previous.matches(computer: computer, harness: harness, session: session),
            previous.lifetime.isActive { return (previous, false) }
@@ -1700,18 +1713,13 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         return (pending, true)
     }
 
-    private func refreshMovedSendLocation(for id: String) {
-        checkedMovedSendLocations.insert(id)
-        refreshMovedLocation(for: id)
-    }
-
     private func refreshMovedLocation(for id: String) {
         guard movedLocationLookups.insert(id).inserted else { return }
         Task { [weak self] in
             guard let self else { return }
             defer { movedLocationLookups.remove(id) }
-            await loader.refreshLocation(for: id)
-            outbox.agentChatChanged(id)
+            await loader.refreshLocation()
+            outbox.mayHaveMoved(id)
             while let adoption = fleetAdoption {
                 let sequence = drawSequence
                 await adoption.value
@@ -1735,21 +1743,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             reach: Self.backgroundChatReach, interval: Self.backgroundChatInterval, count: Self.backgroundChatsPerPoll)
         var needed = Set(chatCache.keys).union(hidden)
         if let mountedChatAgentID { needed.insert(mountedChatAgentID) }
-        var waiting = Set<String>()
-        for row in latestRows {
-            guard let session = chatSession(for: row.agent)?.session else { continue }
-            let computerID = client(for: row.id).computerID
-            if outbox.holdsMovedSend(in: session), let holder = loader.freshlyClaimedHolder(for: row.id),
-               holder == holders[row.id] {
-                needed.insert(row.id)
-            }
-            for entry in outbox.routeNeeds where entry.session == session && (entry.computer == nil || entry.computer == computerID) {
-                needed.insert(row.id)
-                if entry.waiting { waiting.insert(row.id) }
-            }
-        }
         ManagementReadPriority.withBackground {
-            for id in needed { requestSessionRoute(for: id, force: force || waiting.contains(id)) }
+            for id in needed { requestSessionRoute(for: id, force: force) }
         }
     }
 
@@ -1778,12 +1773,12 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             }
             let retainedMovedChat = (self.chatCache[id] as? AlfonChatViewController)?.readsHaveMoved == true
             guard updated !== binding || (retainedMovedChat && updated.confirmedThisLaunch && updated.route != nil)
-            else { if updated.route != nil { self.outbox.agentChatChanged(id) }; return }
+            else { if updated.route != nil { self.outbox.mayHaveMoved(id) }; return }
             self.sessionRoutes[id] = updated
             self.justVerifiedMount = id
             self.rebuildChatAfterMove(for: id)
             self.justVerifiedMount = nil
-            self.outbox.agentChatChanged(id)
+            self.outbox.mayHaveMoved(id)
         }
     }
 
@@ -1865,9 +1860,26 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         attentionIndex = AgentPagePresentation.AttentionIndex(
             rows: latestRows.map(\.agent), asks: latestAsks, consents: latestElicitations,
             unreadableAsks: latestUnreadableAsks, unreadableConsents: latestUnreadableConsents)
-        needsYouByAgent = Dictionary(HomeFleetAssembler.uniqueByAgent(latestRows.map(\.agent)).compactMap { row in
-            attentionIndex.needsYou(agentID: row.agentId).map { (row.agentId, $0) }
+        placeRequests()
+    }
+
+    /// Writes the notes on the Fonsos' pages. Returns whether one has changed.
+    @discardableResult private func placeRequests() -> Bool {
+        let names = approvalComputerNames, directory = AgentCreatureDirectory.shared
+        let approvals = AgentPagePresentation.pageApprovals(
+            consents: latestElicitations, unreadable: latestUnreadableConsents,
+            directory: directory, members: .init(memberIDs: computers.map(\.vaultMemberID)),
+            computerNames: names, facts: approvalFacts?(names, directory), cache: approvalGlances)
+        let placed = Dictionary(HomeFleetAssembler.uniqueByAgent(latestRows.map(\.agent)).compactMap { row in
+            attentionIndex.needsYou(agentID: row.agentId, approvals: approvals).map { (row.agentId, $0) }
         }, uniquingKeysWith: { first, _ in first })
+        guard needsYouByAgent != placed else { return false }
+        needsYouByAgent = placed
+        return true
+    }
+
+    private var approvalComputerNames: [String] {
+        computers.allSatisfy { $0.computerID == nil } ? computerNames : computers.indices.map { displayName(at: $0) ?? "" }
     }
 
     /// Lists every approval card in the bell's approvals section, and, under
@@ -1880,11 +1892,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     }
 
     private func updateApprovalLabels() {
+        let names = approvalComputerNames, directory = AgentCreatureDirectory.shared
         attentionList.approvals = AgentPagePresentation.attentionApprovals(
             consents: latestElicitations, unreadable: latestUnreadableConsents,
-            members: .init(memberIDs: computers.map(\.vaultMemberID)),
-            computerNames: computers.allSatisfy { $0.computerID == nil }
-                ? computerNames : computers.indices.map { displayName(at: $0) ?? "" })
+            directory: directory, members: .init(memberIDs: computers.map(\.vaultMemberID)),
+            computerNames: names, facts: approvalFacts?(names, directory), cache: approvalGlances)
     }
 
     /// Lists, in the bell's list, each agent's asks under that agent, with
@@ -1920,23 +1932,31 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             body(&hasher)
             return hasher.finalize()
         }
+        func combineCard(_ card: Data?, into hasher: inout Hasher) {
+            hasher.combine(card?.count)
+            // A card can change what the rules say without changing its Swift fields, for example when it gains a translation.
+            card?.withUnsafeBytes { hasher.combine(bytes: $0) }
+        }
         return waiting.asks.map { ask in digest {
             $0.combine(0); $0.combine(ask.requestID); $0.combine(ask.revision); $0.combine(ask.round)
             $0.combine(ask.askerAgentID); $0.combine(ask.headAgentId); $0.combine(ask.askerSessionID)
             $0.combine(ask.question); $0.combine(ask.options?.map(\.label)); $0.combine(ask.askedAt)
             $0.combine(ask.blocking); $0.combine(ask.reversibility)
             $0.combine(ask.appParkMark)
+            $0.combine(ReviewServices.shared.news.lines(for: ask).row?.text)
         } } + waiting.consents.map { card in digest {
             $0.combine(1); $0.combine(card.id); $0.combine(card.title); $0.combine(card.prompt); $0.combine(card.options.map(\.label))
             $0.combine(card.isPending); $0.combine(card.blockUntilMs); $0.combine(card.materialDamage)
             $0.combine(card.createdAtMs); $0.combine(card.subject.headAgentID); $0.combine(card.subject.agentID)
             $0.combine(card.subject.label); $0.combine(card.subject.viaWorker)
             $0.combine(card.requesterName); $0.combine(card.appliesTo)
+            combineCard(card.served?.json, into: &$0)
         } } + notReadable.asks.map { row in digest {
             $0.combine(2); $0.combine(row.id); $0.combine(row.headAgentID)
             $0.combine(row.askerSessionID); $0.combine(row.question)
         } } + notReadable.consents.map { row in digest {
-            $0.combine(3); $0.combine(row.id); $0.combine(row.headAgentID); $0.combine(row.prompt)
+            $0.combine(3); $0.combine(row.id); $0.combine(row.headAgentID); $0.combine(row.prompt); $0.combine(row.expiresAtMs)
+            combineCard(row.card, into: &$0)
         } }
     }
 
@@ -1954,7 +1974,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         listUnplacedRequests()
         refreshPageSources(withFaces: false)
         listAskGroups()
-        apply(rearrange: committedOrder.isEmpty)
+        apply()
         checkCreatureMoods()
     }
 
@@ -2424,9 +2444,22 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         }
     }
 
-    private func apply(rearrange: Bool) {
+    /// Tells the rules for the strip's order what has happened, and before that which Fonso is in the middle now, because they place the others
+    /// around it. True if the strip has to be drawn anew.
+    @discardableResult
+    private func sortStrip(_ event: OneList.DockEvent) -> Bool {
+        let row = loader.joined
+        let shown = filter.isEmpty ? nil
+            : filter.apply(to: HomeFleetAssembler.filterRows(from: latestRows.map(\.agent))).map(\.agentID)
+        if let focused = controller?.focusedAgentID, focused != row.chosen { row.sortRow(.chosen(fonso: focused), shown: shown) }
+        return row.sortRow(event, shown: shown)
+    }
+
+    private func apply(_ event: OneList.DockEvent = .rows) {
         guard let controller else { return }
         checkKeptFilter()
+        sortStrip(event)
+        let row = loader.joined
         let assembly = HomeFleetAssembler.assemble(
             rows: latestRows.map(\.agent),
             pendingAsks: latestAsks,
@@ -2434,27 +2467,17 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             unreadableAsks: latestUnreadableAsks,
             unreadableConsents: latestUnreadableConsents,
             attentionIndex: attentionIndex,
-            activeID: controller.focusedAgentID,
+            order: row.order,
             filter: filter,
+            isArchived: { [loader] in loader.absence(of: $0) == .archived },
             face: { [self] row in face(for: row.agentId, needsFocus: false) })
+        let items = assembly.dockItems
         filterHidesWaiting = assembly.hidesWaiting
         controller.setFilterMark(filterMark)
-
-        let assembledIDs = Set(assembly.dockItems.map(\.agentID))
-        if rearrange || assembledIDs != Set(committedOrder) {
-            committedOrder = assembly.dockItems.map(\.agentID)
-            displayFleet(
-                assembly.dockItems,
-                focusedID: assembly.dockItems[safe: assembly.focusedIndex]?.agentID,
-                on: controller)
-        } else {
-            // Same agents: refresh contents in the committed order so badges
-            // and faces stay current without the strip reshuffling.
-            let byID = Dictionary(
-                assembly.dockItems.map { ($0.agentID, $0) }, uniquingKeysWith: { first, _ in first })
-            let items = committedOrder.compactMap { byID[$0] }
-            displayFleet(items, focusedID: controller.focusedAgentID, on: controller)
-        }
+        committedOrder = items.map(\.agentID)
+        // One that the rules leave out of the row, such as one that rests in the archive, can still be in front of the person.
+        let focused = controller.focusedAgentID.flatMap { !row.order.contains($0) && committedOrder.contains($0) ? $0 : nil }
+        displayFleet(items, focusedID: focused ?? row.chosen, on: controller)
         schedulePageCreatures()
         openPendingAgentMessage()
         openPendingAgentCall()
@@ -2559,6 +2582,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         if relabeled != attentionList.problems { attentionList.update(problems: relabeled) }
         computersList.relabel(names)
         updateApprovalLabels()
+        if placeRequests() { refreshPageSources(withFaces: false) }
         for (agentID, source) in pageSources {
             source.setComputerName(pageComputerName(for: agentID))
             source.setHolderName(holderName(for: agentID))
@@ -2581,7 +2605,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private func computerStatuses(polled: Bool) -> [ComputerStatus] {
         ComputerStatus.statuses(
             computers: computers.indices.map { (computers[$0].computerID, Self.computerName($0, names: computerNames) ?? "") },
-            polled: polled, unheard: unheardComputers, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers,
+            polled: polled, unheard: unheardComputers, unreachable: unreachableComputers, unconfirmed: unconfirmedComputers, comingBack: computersComingBack,
             unpaired: unpairedComputers, lastAnswered: lastAnswered, holders: holders, absences: computerAbsences,
             displayNames: pairedDisplayNames)
     }
@@ -2889,12 +2913,8 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         let faces = Dictionary(latestRows.compactMap { row in
             face(for: row.agent.agentId, needsFocus: false).map { (row.agent.agentId, $0) }
         }, uniquingKeysWith: { first, _ in first })
-        let assembly = HomeFleetAssembler.assemble(
-            rows: latestRows.map(\.agent), pendingAsks: latestAsks,
-            elicitations: latestElicitations,
-            activeID: nil, filter: FleetFilter(), face: { _ in nil })
-        let drawer = FilterDrawerViewController(
-            filter: filter, rows: assembly.filterRows, faces: faces)
+        let rows = HomeFleetAssembler.filterRows(from: HomeFleetAssembler.uniqueByAgent(latestRows.map(\.agent)))
+        let drawer = FilterDrawerViewController(filter: filter, rows: rows, faces: faces)
         filterDrawer = drawer
         drawer.onChange = { [weak self] newFilter in self?.chooseFilter(newFilter) }
         return drawer
@@ -2983,6 +3003,12 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     var startActivityCall: (AlfonChatViewController) -> Void = { $0.startVoiceCall() }
 
     private func startOpenedAgentCall(_ agentID: String) async {
+        // Right after a start, an agent can be listed before it's known which
+        // computer has it, and its chat comes only after that.
+        if !(chatCache[agentID] is AlfonChatViewController) {
+            await loader.refreshLocation()
+            _ = await fleetRoutingAdoption?.value
+        }
         // A cold open can still be finding this chat and its route. Wait for
         // those reads once, rather than starting a call on a later fleet retry.
         if case .loading(let read) = directoryChats[agentID] { await read.value }
@@ -3040,9 +3066,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         filter = newFilter
         filterChecked = true
         filterStore?.save(newFilter)
-        // A filter change is a deliberate act: re-arranging under it is
-        // expected rather than disruptive.
-        apply(rearrange: true)
+        apply(.filter)
     }
 
     /// Checks a filter kept from an earlier launch against the first agent
@@ -3140,7 +3164,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             guard let self else { return }
             let loader = self.loader
             Task { [weak self, weak source] in
-                await loader.refreshLocation(for: agentID)
+                await loader.refreshLocation()
                 if let self, let source { self.updateComputerMove(source) }
             }
         }
@@ -3590,7 +3614,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     }
 
     private func chatSession(for row: AgentFleetRow) -> (harness: String, session: String)? {
-        if let discovered = moveChatHeads[row.agentId], discovered.address == outboxFleetChats[row.agentId] {
+        if let discovered = moveChatHeads[row.agentId], discovered.address == fleetChats[row.agentId] {
             return (discovered.head.harness, discovered.head.session)
         }
         if let residence = row.residence, let session = residence.session {
@@ -3615,11 +3639,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             }
             let head = heads.first
             self.directoryChats[agentID] = .answered(head)
-            self.outbox.agentChatChanged(agentID)
+            self.outbox.mayHaveMoved(agentID)
             if heads.count > 1 { self.logMultipleHeadChats(heads.count) }
             guard let head else { return }
             self.prepareSessionRoute(for: agentID, harness: head.harness, session: head.session, computer: holder)
-            self.reconcileOutboxConversations()
             self.rebuildChatAfterMove(for: agentID)
         })
     }
@@ -3662,6 +3685,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         guard let residence = chatSession(for: row.agent) else {
             requestDirectoryChat(for: agentID)
             let pane = EmptyChatPane(levelWiring: makeChatLevelWiring(agentID: nil))
+            pane.openPlace = openPlace
             pane.content = emptyChatContent(for: row.agent, now: now())
             return pane
         }
@@ -3691,9 +3715,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         let controller = AlfonChatViewController(
             agentLabel: row.agent.displayName ?? String(localized: .Home.fonso),
             session: session,
-            sender: SessionRouteOutboxSender(
-                base: LiveAlfonChatSender(client: client, session: session),
-                session: session, computerID: client.computerID, registry: routeRegistry),
+            fonso: agentID,
             client: sessionReader(for: agentID, binding: binding, over: client),
             harness: residence.harness,
             levelWiring: makeChatLevelWiring(agentID: agentID),
@@ -3704,13 +3726,6 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             sessionRoute: binding.route, sessionRunner: binding.magicContextRunner, routeLifetime: binding.lifetime,
             routeLookupPending: !binding.confirmedThisLaunch)
         controller.takesFromPhone = pages.phone
-        controller.movedSendDestination = { [weak self, weak binding] in
-            guard let self, let binding, self.sessionRoutes[agentID] === binding,
-                  self.loader.freshlyClaimedHolder(for: agentID) == binding.computer else { return (false, nil) }
-            return (!self.movedLocationLookups.contains(agentID) && binding.lifetime.isActive
-                        && binding.confirmedThisLaunch && binding.route != nil,
-                    Self.computerName(binding.computer, names: self.computerNames))
-        }
         controller.openComputerMove = { [weak self] in
             self?.latestRows.first { $0.id == agentID }?.agent.computerMove
         }
@@ -3739,13 +3754,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             route.requestedTab = tab
             pushDetails(route)
         }
-        controller.openPlace = { [weak self] place in
-            switch place {
-            case .signIns: self?.openMenuDestination(.signIns)
-            case .permissions: self?.openMenuDestination(.permissions)
-            case .approvals: self?.attentionList.open()
-            }
-        }
+        controller.openPlace = openPlace
         controller.openAgentDetails = { openDetails(nil) }
         controller.openAgentContext = { openDetails(.context) }
         controller.pushPeerThread = pushPeerThread
@@ -3775,7 +3784,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     }
 
     private func emptyChatContent(for row: AgentFleetRow, now: Date) -> EmptyChatPane.Content {
-        if let status = row.chatStartStatus { return .startStatus(status) }
+        if let status = row.chatStartStatus {
+            let key = holders[row.agentId].flatMap { computers.indices.contains($0) ? computers[$0].computerID : nil }
+            return .start(ChatStartWords(status, on: .init(name: holderName(for: row.agentId), key: key)))
+        }
         let state = AgentPagePresentation.stateLine(for: row, now: now, reach: reach(for: row.agentId),
                                                    holderName: holderName(for: row.agentId))
         return .unavailable(state.text)
@@ -3827,8 +3839,11 @@ final class EmptyChatPane: UIViewController {
     enum Content: Equatable {
         case chat
         case unavailable(String)
-        case startStatus(AgentChatStartStatus)
+        case start(ChatStartWords)
     }
+
+    /// Opens a place of the app that a reason names.
+    var openPlace: ((TroublePlace) -> Void)?
 
     var content: Content = .chat {
         didSet { if isViewLoaded, oldValue != content { refreshLabels() } }
@@ -3874,10 +3889,10 @@ final class EmptyChatPane: UIViewController {
         case let .unavailable(state):
             title = String(localized: .Home.emptyChatNone)
             body = state
-        case let .startStatus(status):
+        case let .start(words):
             titleLabel.isHidden = true
             stateLabel.isHidden = true
-            startNotice = ChatStartNoticeView.show(status, in: view, reusing: startNotice)
+            startNotice = ChatStartNoticeView.show(words, in: view, reusing: startNotice) { [weak self] in self?.openPlace?($0) }
             return
         }
         startNotice?.isHidden = true

@@ -86,18 +86,6 @@ struct SpendingMediaCardWords {
         return "\(estimate) · \(SpendingMediaCard.dollars(maximum)) to reserve"
     }
 
-    /// The bell's summary: the same cost the card shows, then the
-    /// agent and output, never the served prompt. The cost comes first, each
-    /// amount after its own label, because the bell cuts a long row at its
-    /// end, and an amount must never lose the word saying what it is.
-    var attentionHeadline: String {
-        let estimate = SpendingMediaCard.dollars(card.estimateNanos)
-        let name = agent(card.agentID)?.name
-        guard reservesMore else { return String(localized: .Elicitations.mediaBellCost(cost: estimate, name: name, output: card.output)) }
-        let reserve = SpendingMediaCard.dollars(card.reservationNanos)
-        return String(localized: .Elicitations.mediaBellEstimate(estimate: estimate, reserve: reserve, name: name, output: card.output))
-    }
-
     /// Nil when the request names no project.
     var project: String? {
         card.projectID.map { project($0) ?? "A project" }

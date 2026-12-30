@@ -139,7 +139,7 @@ struct SpendingMediaCardTests {
         #expect(words.askedBy == askedBy)
         #expect(words.facts.map(\.label) == ["Model", sample.fixedPrice ? "Cost" : "Estimated cost", "Project", "Asked by"])
         // The amount to reserve is not a cap on what the provider charges.
-        let money = [words.cost, SpendingMediaCardWords.footnote, words.priceWarning ?? "", words.attentionHeadline] + words.facts.map(\.value)
+        let money = [words.cost, SpendingMediaCardWords.footnote, words.priceWarning ?? ""] + words.facts.map(\.value)
         for phrase in ["at most", "up to", "estimate only", "provider, model and estimate"] {
             #expect(!money.contains { $0.contains(phrase) }, "\(phrase) shown")
         }
@@ -362,7 +362,6 @@ struct SpendingMediaCardTests {
         let words = SpendingMediaCardWords(card: card, names: SpendingMediaCardTestsHelpers.names(), directory: AgentCreatureDirectory())
         #expect(words.costLabel == "Cost" && words.cost == "$1.12")
         #expect(words.priceWarning == nil)
-        #expect(words.attentionHeadline == "Cost: $1.12 · CMO: one 10-second video")
     }
 
     // MARK: Served parts checked before the generic decoder drops them
@@ -465,8 +464,7 @@ struct SpendingMediaCardTests {
 
     /// The bell's row for a readable media card names the Alfonso and the
     /// same cost the card shows, even on an older request that said "up to".
-    /// A card that can only be declined lists only its decline,
-    /// and one with nothing to offer lists nothing.
+    /// Damaged media cards do not lend the bell their prompt or choice labels.
     @Test(arguments: [false, true])
     func theBellRowShowsTheTypedTitleAndCost(olderPrompt: Bool) throws {
         let directory = AgentCreatureDirectory()
@@ -491,23 +489,22 @@ struct SpendingMediaCardTests {
             try #require(items.first { $0.source == .consent(cardKey: record.id) })
         }
         let first = try item(variable)
-        #expect(first.question == "Estimate: $1.12 · To reserve: $1.68 · CMO: one 10-second video")
+        #expect(first.question == "Estimate: $1.12 · To reserve: $1.68 · CMO: “one 10-second video”")
         #expect(first.approvalQuestion == nil)
-        #expect(first.options == ["Approve once", "Deny"])
+        #expect(first.options.isEmpty)
         let second = try item(fixed)
-        #expect(second.question == "Cost: $1.12 · CMO: one 10-second video")
-        #expect(second.options == ["Approve once", "Deny"])
+        #expect(second.question == "Cost: $1.12 · CMO: “one 10-second video”")
+        #expect(second.options.isEmpty)
         for row in [first, second] {
             #expect(!row.question.contains("up to") && !row.question.contains("at most"))
         }
-        // Cards that can't be read keep their served prompt and offer no grant.
         let third = try item(declineOnly)
         #expect(declineOnly.spendingMediaSafeDecline != nil && !declineOnly.spendingMediaUnanswerable)
-        #expect(third.question == declineOnly.prompt)
-        #expect(third.options == ["Don't allow"])
+        #expect(third.question == "This version of Alfonso can’t read this request.")
+        #expect(third.options.isEmpty)
         let fourth = try item(unanswerable)
         #expect(unanswerable.spendingMediaUnanswerable)
-        #expect(fourth.question == unanswerable.prompt)
+        #expect(fourth.question == "This version of Alfonso can’t read this request.")
         #expect(fourth.options.isEmpty)
     }
 

@@ -1,13 +1,14 @@
 import Foundation
 
-/// A settled share's photo copies and file summaries wait here for the app to
-/// add them to its sent records.
+/// A share that has arrived. Its photo copies and file summaries wait here for
+/// the app, whose row in the chat shows them.
 package struct ShareDeliveredPhotos: Codable {
     package let item: ShareInboxItem
     package let clientMessageID: String
-    package let confirmed: Bool
     package var files: [File]? = nil
-    package var uploadedPaths: [String]? = nil
+    /// False in what Build 566 and earlier have left of a share that may have
+    /// arrived. Its project files are gone.
+    package private(set) var confirmed: Bool? = nil
 
     package struct File: Codable, Equatable {
         package let name: String
@@ -46,11 +47,9 @@ package struct ShareDeliveredPhotos: Codable {
         try? FileManager.default.removeItem(at: Self.folder(root).appendingPathComponent(item.id + ".json"))
     }
 
-    package init(item: ShareInboxItem, clientMessageID: String, confirmed: Bool, files: [File]? = nil, uploadedPaths: [String]? = nil) {
+    package init(item: ShareInboxItem, clientMessageID: String, files: [File]? = nil) {
         self.item = item
         self.clientMessageID = clientMessageID
-        self.confirmed = confirmed
         self.files = files
-        self.uploadedPaths = uploadedPaths
     }
 }

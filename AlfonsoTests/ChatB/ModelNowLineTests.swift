@@ -44,6 +44,29 @@ struct ModelNowLineTests {
         #expect(models == ["openai/gpt-5.6", "anthropic/claude-fable-5-1"])
     }
 
+    /// Chat Views' own answers for chats that the programs were recorded with, while their model was changed in the middle of a turn. Pi asked
+    /// a model that refused, and went on with the one before: nothing on the screen is from the other one, so there's no line.
+    @Test func aRecordedChangeInTheMiddleOfATurnHasItsLine() throws {
+        let data = try Data(contentsOf: TestFolders.fixtures.appendingPathComponent("chat-list-model-reads-pretag/reads.json"))
+        let chats = try #require(try JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])
+        #expect(chats.count == 12)
+        let lines = try chats.compactMapValues { chat -> [String]? in
+            let entries = try #require(chat["entries"] as? [[String: Any]])
+            let models = ChatListRows.pieces(entries.compactMap(ChatListEntry.init)).compactMap { piece -> String? in
+                if case let .modelNow(_, model) = piece.entry { model } else { nil }
+            }
+            return models.isEmpty ? nil : models.map { String($0.split(separator: "/").last ?? "") }
+        }
+        #expect(lines == [
+            "real_antigravity_takes_a_picked_model_at_its_next_request": ["antigravity-gemini-4-hydrogen"],
+            "real_claude_code_takes_a_picked_model_at_its_next_request": ["claude-opus-4-5"],
+            "real_opencode2_takes_a_picked_model_at_its_next_request": ["wide"],
+            "real_pi_takes_a_picked_model_at_its_next_request": ["probe-alt"],
+            // The recording's second model stands for a thinking level.
+            "real_pi_takes_another_thinking_level_at_its_next_request": ["probe-think"],
+        ])
+    }
+
     @Test func nothingIsSaidOfAStepWhoseModelNobodyKnows() {
         #expect(Self.lines([Self.step(1, by: nil), Self.step(2, by: "a")]).isEmpty)
         #expect(Self.lines([Self.step(1, by: "a"), Self.step(2, by: nil), Self.step(3, by: "b")]).isEmpty)

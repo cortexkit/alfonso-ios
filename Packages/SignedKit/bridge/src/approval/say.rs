@@ -30,6 +30,18 @@ impl<T: Say + ?Sized> Say for Arc<T> {
     }
 }
 
+impl Say for TransferAttempt {
+    fn say(&self) -> Value {
+        serde_json::json!({
+            "computer": self.computer(),
+            "id": self.id(),
+            "statement_sha256": self.statement_sha256(),
+            "envelope_sha256": self.envelope_sha256(),
+            "pairing": self.signing_pairing().as_str(),
+        })
+    }
+}
+
 impl Say for VaultCode {
     fn say(&self) -> Value {
         self.as_str().into()
@@ -56,7 +68,7 @@ impl Say for str {
 
 structs! {
     CardText { text, at }
-    Page { id, version, choices, state, place, who, request_calls_itself, filed_by, what, end, continue_until, silence,
+    Page { id, version, choices, state, place, who, filed_by, what, end, continue_until, silence,
            sections, ticks_allow, text, programs, has_lookalikes, options, only_decline, signed, line }
     Settled { how, by, at, lasting, outcome, replaced_by }
     Fonso { id, name, needs_id }
@@ -123,7 +135,7 @@ impl Say for Section {
 }
 
 words! {
-    NoDoes { PutsBack => "puts_back", LeavesTheFile => "leaves_the_file", NotKnown => "not_known", }
+    NoDoes { PutsBack => "puts_back", LeavesTheFile => "leaves_the_file", NotSaid => "not_said", NotKnown => "not_known", }
     AtVault { Asking => "asking", Unsure => "unsure", Telling => "telling", NotHeard => "not_heard", MayBeAllowed => "may_be_allowed", }
     Without { OnlyInforms => "only_informs", Elsewhere => "elsewhere", }
     Gone { NotThere => "not_there", FonsoDecides => "fonso_decides", }
@@ -173,6 +185,7 @@ enums! {
         Self::Expired => "expired" (),
         Self::Withdrawn => "withdrawn" (),
         Self::AccessAdded => "access_added" (),
+        Self::ApprovalRecorded => "approval_recorded" (),
     }
     Outcome {
         Self::Done => "done" (),
@@ -228,6 +241,7 @@ enums! {
         Self::SecretUse => "secret_use" (),
         Self::VaultAccess => "vault_access" (),
         Self::RecoveryFile => "recovery_file" (),
+        Self::RecoveryTransfer => "recovery_transfer" (),
         Self::Other(word) => "other" (word),
     }
     Change {

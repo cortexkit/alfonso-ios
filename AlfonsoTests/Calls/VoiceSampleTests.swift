@@ -65,8 +65,9 @@ struct VoiceSampleTests {
             Issue.record("context_full did not decode as a full list")
             return
         }
-        #expect(list.version == "884191b47d555fc372b49a99c684bbb05d4115b3673345e75641ff6a95b7281f")
-        #expect(list.terms == [
+        #expect(list.version == "8878ea1ef29f899e89a12430ecf1a849518e72d70e895b325fb97bff755c1492")
+        // The names that everybody's recordings can have come first, then those of this computer.
+        #expect(list.terms == ["Fonso", "Fonsos", "Alfonso", "CortexKit", "Claude"].map { VoiceWordList.Term(text: $0, weight: 1) } + [
             VoiceWordList.Term(text: "example-agent", weight: 1),
             VoiceWordList.Term(text: "example-colleague", weight: 0.4),
         ])
@@ -109,7 +110,7 @@ struct VoiceSampleTests {
         #expect(try VoiceSamples.sameJSON(
             VoiceWire.contextParams(
                 agentID: "example-agent",
-                ifVersion: "884191b47d555fc372b49a99c684bbb05d4115b3673345e75641ff6a95b7281f"),
+                ifVersion: "8878ea1ef29f899e89a12430ecf1a849518e72d70e895b325fb97bff755c1492"),
             params("context_unchanged")))
         #expect(try VoiceSamples.sameJSON(VoiceWire.uploadBeginParams(audio), params("upload_begin")))
         #expect(try VoiceSamples.sameJSON(
@@ -200,6 +201,20 @@ struct VoiceSampleTests {
             let engine = try #require((selection["caller_local"] as? [[String: Any]])?.first)
             #expect(try VoiceSamples.sameJSON(try #require(engine["bias_limit"]), ["unit": "phrases", "max": 100]))
         }
+    }
+
+    /// The person reads "Cingulate" and says it. The recognizer takes the first words, and a word in a sentence that isn't on the list stays off it.
+    @Test func whatThePersonReadsComesFirstAndLeavesNoOtherTrace() throws {
+        let terms: [VoiceWordList.Term] = [.init(text: "Prefrontal", weight: 1), .init(text: "Cingulate", weight: 0.2), .init(text: "Entorhinal", weight: 0.6)]
+        let list = VoiceWordList(version: "v1", terms: terms, privacy: .localOnly, biasRemote: false)
+        #expect(list.contextualStrings(limit: 2) == ["Prefrontal", "Entorhinal"])
+        #expect(list.spelled(from: [], languages: ["en"]) == list)
+
+        let read = list.spelled(from: ["Does Cingulate ask Harbour House?"], languages: ["en"])
+        #expect(read.contextualStrings(limit: 1) == ["Cingulate"])
+        #expect(Set(read.contextualStrings()) == Set(terms.map(\.text)))
+        #expect(read.terms.first { $0.text == "Cingulate" }?.weight == 0.2)
+        #expect(read.privacy == .localOnly && read.version == "v1" && !read.biasRemote)
     }
 
     @Test func remoteBiasKeepsPackOrderWeightsAndTermsBeyondThePhoneLimit() throws {

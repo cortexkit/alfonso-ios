@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import SubcChatAskSupport
 import Testing
 @testable import Alfonso
@@ -95,27 +96,62 @@ import Testing
         #expect((saved.draft(for: .init(computerID: "studio", requestID: "ask_b")) == nil) == !newComputerHasWords)
     }
 
-    /// The agent moved to another computer, which answers, and its ask was answered there. The silent computer's old
-    /// copy leaves the list once the new one has answered a read after the move. Without a confirmed place, or while
-    /// the new computer is silent too, nothing leaves.
+    /// The agent moved to another computer, and its ask was answered there. The silent computer's old copy leaves the list once the new one
+    /// has answered a read that began after the move was known. Without a confirmed place nothing leaves.
     @Test(arguments: ["moved", "unconfirmed", "same", "bothSilent", "nameless"])
     func aSilentComputersAskLeavesOnceItsAgentLivesElsewhere(_ situation: String) async {
         let studio = AskComputer(asks: [Self.ask("ask_a", at: 1_000, agent: situation == "nameless" ? nil : "agent-lark")])
         let vm = AskComputer(asks: [Self.ask("ask_b", at: 2_000)])
-        let model = AskListViewModel(clients: [studio, vm])
+        let joined = JoinedLists(clients: [studio, vm])
+        let model = AskListViewModel(clients: [studio, vm], joined: joined)
+        joined.hears([(0, .names(logPosition: 1, fonsos: ["agent-lark"])), (0, Self.place(.heldHere, 1)), (1, Self.place(.heldElsewhere, 1))])
         await model.refresh()
         #expect(model.asks.map(\.requestID) == ["ask_a", "ask_b"])
 
         await studio.stopAnswering()
         if situation == "bothSilent" { await vm.stopAnswering() }
-        model.confirmedHolder = { agent in
-            #expect(agent == "agent-lark")
-            return switch situation { case "unconfirmed": nil; case "same": 0; default: 1 }
-        }
-        await model.refresh()
+        joined.hears([(0, .silent(5_000)), (1, Self.place(situation == "same" ? .heldElsewhere : .heldHere, situation == "same" ? 1 : 2,
+                                                           isSure: situation != "unconfirmed"))])
         #expect(model.asks.contains { $0.requestID == "ask_a" }, "it left before its new computer was read again")
         await model.refresh()
         #expect(model.asks.map(\.requestID) == (situation == "moved" ? ["ask_b"] : ["ask_a", "ask_b"]))
+    }
+
+    /// While its agent moves, an ask is in neither computer's list for a moment. It stays, and with it its open page, until the new computer
+    /// has delivered its own list.
+    @Test(arguments: [true, false]) func anAskStaysWhileItsAgentMoves(arrives: Bool) async {
+        let ask = Self.ask("ask_a", at: 1_000, agent: "agent-lark")
+        let studio = AskComputer(asks: [ask], computerID: "studio"), vm = AskComputer(asks: [], computerID: "vm")
+        let joined = JoinedLists(clients: [studio, vm])
+        let model = AskListViewModel(clients: [studio, vm], joined: joined)
+        joined.hears([(0, .names(logPosition: 1, fonsos: ["agent-lark"])), (0, Self.place(.heldHere, 1)), (1, Self.place(.heldElsewhere, 1))])
+        await model.refresh()
+        var asked = 0
+        model.refreshPlaces = {
+            asked += 1
+            joined.hears([(0, Self.place(.heldElsewhere, 2)), (1, Self.place(.heldHere, 2))])
+        }
+
+        await studio.forget("ask_a")
+        await vm.hold()
+        let refresh = Task { await model.refresh() }
+        await #expect(WatchTestSupport.eventually { asked == 1 && joined.questions.first?.listed == false })
+        #expect(model.asks.map(\.requestID) == ["ask_a"])
+
+        if arrives { await vm.list(ask, as: "ask_a") }
+        await vm.letGo()
+        _ = await refresh.value
+        #expect(model.asks.map(\.requestID) == ["ask_a"], "the new computer's list was begun before the move was known")
+        await model.refresh()
+        #expect(model.asks.map(\.requestID) == (arrives ? ["ask_a"] : []))
+        if arrives {
+            await Self.answer("ask_a", with: model)
+            #expect(await vm.answered == ["ask_a"])
+        }
+    }
+
+    private static func place(_ status: OneList.PlaceStatus, _ epoch: Int64, isSure: Bool = true) -> OneList.Said.Part {
+        .places([.init(fonso: "agent-lark", status: status, known: true, stale: !isSure, epoch: epoch, holderBox: nil, holderName: nil)])
     }
 
     /// When no computer's asks list can be read, the model keeps the asks it
@@ -344,6 +380,21 @@ private actor AskComputer: ManagementClient {
     func stopAnswering() { answering = false }
     func startAnswering() { answering = true }
 
+    private var isHeld = false
+    private var waiting: [CheckedContinuation<Void, Never>] = []
+    /// The next list doesn't come before `letGo`.
+    func hold() { isHeld = true }
+    func letGo() {
+        isHeld = false
+        waiting.forEach { $0.resume() }
+        waiting = []
+    }
+
+    func list(_ json: String, as id: String) {
+        asks[id] = json
+        order.append(id)
+    }
+
     /// The computer stops listing the ask and no longer finds it.
     func forget(_ id: String) {
         asks[id] = nil
@@ -356,6 +407,7 @@ private actor AskComputer: ManagementClient {
         let id = params["requestID"] as? String ?? ""
         switch method {
         case FedOperation.askListPendingForUser.rawValue:
+            if isHeld { await withCheckedContinuation { waiting.append($0) } }
             return Data("{\"asks\":[\(order.compactMap { asks[$0] }.joined(separator: ","))]}".utf8)
         case FedOperation.askGet.rawValue:
             gets.append(id)

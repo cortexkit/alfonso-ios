@@ -10,7 +10,7 @@ import Foundation
 /// key, and `holderName` is a name a computer chose for itself, which two
 /// computers may share, so both are for display only. The phone knows the
 /// holder by which of its computers answered `held_here`.
-struct AgentLocation: Decodable, Equatable, Sendable {
+struct AgentLocation: Codable, Equatable, Sendable {
     let agentId: String
     /// Whether this computer's directory has a claim record for the agent.
     let known: Bool
@@ -39,10 +39,12 @@ struct AgentLocation: Decodable, Equatable, Sendable {
     /// No computer has claimed the agent: it has never moved, and may run on
     /// any computer.
     static let unclaimed = "unclaimed"
+    /// It rests in an archive, from which it can be brought back.
+    static let archived = "archived"
 
     /// An open move as the directory describes it. A member of a form this build doesn't know counts as missing, so it can't hide
     /// where the agents are.
-    struct OpenMove: Decodable, Equatable, Sendable {
+    struct OpenMove: Codable, Equatable, Sendable {
         /// `source` on the computer that the agent leaves.
         var side: String?
         /// `waiting_for_target` from the moment the other computer could take the agent until it does.
@@ -63,6 +65,13 @@ struct AgentLocation: Decodable, Equatable, Sendable {
         }
     }
 
+    /// What is kept over the end of the app: by the next start, its move can be over.
+    var withoutItsMove: AgentLocation {
+        var kept = self
+        kept.moving = nil
+        return kept
+    }
+
     /// The open move that takes the agent off this computer.
     var leaving: AgentComputerMove? {
         guard known, status == Self.heldHere, let moving, moving.side == "source" else { return nil }
@@ -71,6 +80,29 @@ struct AgentLocation: Decodable, Equatable, Sendable {
         return AgentComputerMove(computer: moving.peerName.flatMap { $0.isEmpty ? nil : $0 }, waits: waits)
     }
 }
+
+extension AgentLocation {
+    /// The member id of the computer that holds an agent by the directories' newest sure answers, whether or not the phone
+    /// is paired with it. Nil when no directory is sure, or two name different computers at that epoch. `answers` holds each
+    /// computer's own member id and what its directory last said.
+    static func confirmedMember(of agentID: String, in answers: [(member: String?, locations: [AgentLocation]?)]) -> String? {
+        let sure = answers.compactMap { answer -> (epoch: Int64, member: String?)? in
+            guard let location = answer.locations?.first(where: { $0.agentId == agentID }),
+                  location.known, !location.stale, location.epoch >= 1 else { return nil }
+            switch location.status {
+            case heldHere: return (location.epoch, location.holderBox ?? answer.member)
+            case heldElsewhere: return (location.epoch, location.holderBox)
+            default: return (location.epoch, nil)
+            }
+        }
+        guard let newest = sure.map(\.epoch).max() else { return nil }
+        let members = Set(sure.filter { $0.epoch == newest }.compactMap(\.member))
+        return members.count == 1 ? members.first : nil
+    }
+}
+
+/// Why an agent is on none of the paired computers.
+enum AgentAbsence: Equatable, Sendable { case archived, onUnpairedComputer }
 
 /// A Fonso's move to another computer that hasn't ended. The Fonso takes no message until it has.
 struct AgentComputerMove: Equatable, Sendable {

@@ -124,6 +124,15 @@ extension ManagementClient {
         }
     }
 
+    /// The vault's raw answer. The removal rules own both the request body and the interpretation of the reply.
+    func secretCopies(_ operation: SecretCopiesRead, arguments: String) async throws(SecretCallFailure) -> Data {
+        guard let params = try? JSONDecoder().decode([String: String].self, from: Data(arguments.utf8)) else {
+            throw .unreadable(SecretCallFailure.noAnswerSentence)
+        }
+        do { return try await call(method: operation.fed.rawValue, params: params) }
+        catch { throw SecretCallFailure.reading(error) }
+    }
+
     func connectionStatus(_ request: CatalogSignIns.Request) async throws(SecretCallFailure) -> Data {
         try await secretCall(.connectDescribe, request.params)
     }
@@ -134,6 +143,17 @@ extension ManagementClient {
     func revokeSecretGrant(grantID: String) async throws(SecretCallFailure) -> Bool {
         let data = try await secretCall(
             FedOperation.secretRevokeGrant, SecretRequest.revokeGrant(grantID: grantID))
+        do {
+            return try SecretReply.revokeOutcome(from: data)
+        } catch {
+            throw .unreadable(Self.replySentence(error))
+        }
+    }
+
+    /// The same for a permission that another computer reports. Here
+    /// `not_found` says that nothing was started.
+    func revokeSecretGrant(_ reported: SecretReportedGrant.Reference) async throws(SecretCallFailure) -> Bool {
+        let data = try await secretCall(FedOperation.secretRevokeGrant, reported.revokeRequest)
         do {
             return try SecretReply.revokeOutcome(from: data)
         } catch {
@@ -166,8 +186,11 @@ extension SecretCallFailure {
             // `invalid_params` and `permissions_operator_required` arrive as
             // transport frames without a class; a result-body refusal carries
             // its class in the body, which `SecretRefusal(reply:)` read.
-            return .refused(SecretRefusal(code: code, causes: Trouble.Causes(refusal: error)))
+            var refusal = SecretRefusal(code: code, causes: Trouble.Causes(refusal: error))
+            // Codes with this prefix are the computer's own. What this phone may not ask for never ran; about the others see `CallEnd`.
+            refusal.mayHaveStarted = code.hasPrefix("fed_") && code != "fed_not_exposed"
+            return .refused(refusal)
         }
-        return .transport(noAnswerSentence)
+        return .transport(noAnswerSentence, mayHaveRun: !error.provedNotSent)
     }
 }

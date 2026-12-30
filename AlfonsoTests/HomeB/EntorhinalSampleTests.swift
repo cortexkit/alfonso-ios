@@ -54,6 +54,20 @@ struct EntorhinalSampleTests {
         #expect(reply.unchanged)
     }
 
+    /// Four agents in one reply: one that waits for the other computer to take it, one on its way there, one that stays, and one
+    /// that runs elsewhere. The first has waited only 50 ms, as in every move, so nothing says yet that it waits.
+    @Test func anOpenMoveIsReadFromTheDirectorysReply() throws {
+        let sample = try EntorhinalSamples.locations("where-many-hub-moving.json")
+        let onItsWay = AgentComputerMove(computer: "Workshop", waits: false)
+        #expect(sample.map(\.leaving) == [onItsWay, onItsWay, nil, nil])
+        var waiting = try #require(sample.first)
+        waiting.moving?.waitingMs = 20_000
+        #expect(waiting.leaving == AgentComputerMove(computer: "Workshop", waits: true))
+        var exported = sample[1]
+        exported.moving?.waitingMs = 20_000
+        #expect(exported.leaving == onItsWay, "only a move that waits for its target can wait too long")
+    }
+
     /// The many-agent location read answers in request order and leaves out
     /// the agent it doesn't know. The request asks for a locally held agent,
     /// a remotely held agent, then an unknown ID.
@@ -153,20 +167,6 @@ struct EntorhinalSampleTests {
         #expect(reply.agents[0].agentId == archived.agentId)
         let held = try #require(reply.agents.first { $0.status == AgentLocation.heldHere })
         #expect(held.known && !held.stale && held.epoch == 1)
-
-        let identity = AgentFleetIdentityRead(
-            rows: reply.agents.map {
-                AgentFleetIdentityRow(agentId: $0.agentId, displayName: $0.agentId, tag: $0.agentId,
-                                      labels: [], role: "head", avatar: nil, project: nil, workspace: nil)
-            },
-            logPosition: 0)
-        let merged = AgentFleetMerge.merge([
-            ComputerFleetRead(identity: identity, residence: nil, locations: reply.agents),
-            ComputerFleetRead(),
-        ])
-        #expect(merged.holders == [held.agentId: 0])
-        let archivedRow = try #require(merged.rows.first { $0.agentId == archived.agentId })
-        #expect(archivedRow.state == .unknown)
 
         let residenceRecord = try #require(try EntorhinalSamples.records(
             EntorhinalSamples.sessions, "session-residence-archived.json").first)

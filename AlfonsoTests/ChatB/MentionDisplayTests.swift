@@ -558,13 +558,6 @@ extension MentionDisplayTests {
         func call(method: String, params: [String: any Sendable]) async throws -> Data { reply }
     }
 
-    private struct Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
-    }
-
     private func directory(_ creatures: [String: UIImage] = [:]) -> AgentCreatureDirectory {
         let directory = AgentCreatureDirectory()
         directory.update([
@@ -603,12 +596,12 @@ extension MentionDisplayTests {
                 let session = "ses_draw_mentions_\(appearance)"
                 let scratch = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
                 let chat = AlfonChatViewController(
-                    agentLabel: "ALE", session: session, sender: Sender(),
+                    agentLabel: "ALE", session: session,
                     client: MentionRenderTestsHelpers.chat([
                         ("user", "Can you check with @ALE whether the notes are ready, and ask @SUKI too?"),
                         ("assistant", "@ALE has the notes. I'll ask @SUKI to check the last two pages before we send them."),
                     ], other: try CommandHost(previews: [])), harness: "opencode2", levelWiring: .fixture(), computerName: "studio",
-                    store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+                    store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(), compositions: ChatCompositionCache(),
                     copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
                     isForeground: { true }, sessionRoute: .occipital)
                 let window = try MentionRenderTestsHelpers.window(style: style)
@@ -624,7 +617,6 @@ extension MentionDisplayTests {
                     chat.invalidateSessionRoute()
                     window.isHidden = true
                     window.rootViewController = nil
-                    ChatCompositionCache.shared.removeComposition(for: session)
                 }
                 // The chat arrives by itself; wait for its rows rather
                 // than a fixed time, which a loaded machine can outlast.

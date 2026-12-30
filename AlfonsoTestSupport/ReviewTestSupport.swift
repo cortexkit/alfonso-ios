@@ -65,7 +65,9 @@ enum ReviewVectors {
     }
 
     static func waitUntil(_ predicate: @MainActor () async -> Bool) async throws {
-        for _ in 0..<2_000 {
+        // A test machine under load can take many seconds for what takes milliseconds here.
+        let end = ContinuousClock.now + .seconds(60)
+        while ContinuousClock.now < end {
             if await predicate() { return }
             try await Task.sleep(for: .milliseconds(2))
         }

@@ -8,7 +8,7 @@ import UIKit
 @MainActor
 struct UsageStepsContextTests {
     private static let fixtures = TestFolders.fixtures
-        .appendingPathComponent("usage-steps-context-v1-pretag")
+        .appendingPathComponent("usage-steps-context-v1")
 
     private struct Exchange {
         let method: String

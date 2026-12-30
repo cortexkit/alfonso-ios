@@ -3,6 +3,7 @@ import Foundation
 import Testing
 import UIKit
 @testable import Alfonso
+@testable import AlfonsoBase
 @testable import AlfonsoTestSupport
 
 /// Tests of how the phone reads the computer's replies about message ids: the
@@ -64,7 +65,14 @@ struct PhoneMessageIdempotencyVectorTests {
             "attachment-first-enqueue.json", "attachment-repeat.json",
         ] {
             let reply = try servedReply(name)
-            #expect(EnqueueMessageOutcome(reply: reply) == .delivered, "\(name) was not delivered")
+            let data = try JSONSerialization.data(withJSONObject: reply)
+            let rig = SendingRig()
+            rig.studio.answers(InstantSendTests.enqueue, .body(String(decoding: data, as: UTF8.self)))
+            rig.studio.comes()
+            let letter = SendingRig.letter("hello")
+            try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+            #expect(await rig.eventually { if case .taken? = rig.driver.message(letter.id)?.state { true } else { false } },
+                    "\(name) was not delivered")
             #expect((reply as? [String: Any])?["duplicate"] is Bool, "\(name) did not carry duplicate")
         }
     }
@@ -81,7 +89,7 @@ struct PhoneMessageIdempotencyVectorTests {
     /// A refused reuse of an id becomes a refusal whose words tell the reader
     /// how to send the message, not the computer's own error text, which names
     /// the wire field.
-    @Test func aConflictReadsAsARefusalInPlainWords() throws {
+    @Test func aConflictReadsAsARefusalInPlainWords() async throws {
         for name in ["conflict.json", "attachment-conflict.json"] {
             let record = try record(name)
             let refusal = try #require(record["refusal"])
@@ -91,9 +99,19 @@ struct PhoneMessageIdempotencyVectorTests {
                 _ = try FedManagementClient.decodeReply(body: body, method: op)
                 Issue.record("\(name): a refusal decoded as a reply")
             } catch {
-                let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date())
-                #expect(problem.kind == .refused, "\(name)")
-                #expect(!problem.explanation.contains("clientMessageId"), "\(name)")
+                guard case let .refused(code, _, _) = CallEnd(error) else {
+                    Issue.record("\(name): the error lost its refusal disposition")
+                    continue
+                }
+                let rig = SendingRig()
+                rig.studio.answers(InstantSendTests.enqueue, .refused(code))
+                rig.studio.comes()
+                let letter = SendingRig.letter("changed")
+                try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+                try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+                let problem = try #require(rig.driver.message(letter.id)?.trouble())
+                #expect(problem.detail == "client_message_id_conflict")
+                #expect(!problem.line.contains("clientMessageId"), "\(name)")
             }
         }
     }
@@ -117,19 +135,17 @@ struct PhoneMessageIdempotencyVectorTests {
     @Test func theStoredMessageTakesThePlaceOfThePhonesRecord() async throws {
         let reply = try #require(try servedReply("transcript-page.json") as? [String: Any])
         let turns = AgentTranscriptDecoder.decode(reply).messages.sorted { $0.ordinal < $1.ordinal }
-        let turnTime = try #require(turns.first { $0.messageID == "phone-turn" }?.createdAtMs)
-        let record = SentMessage(id: Self.phoneMessageID, text: "hello",
-                                 sentAt: Date(timeIntervalSince1970: Double(turnTime) / 1000 + 3600))
-        let session = UUID().uuidString, copies = ChatListCopies.scratch
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        await store.append(record, forSession: session)
+        let session = "ses_1", copies = ChatListCopies.scratch
+        let rig = SendingRig()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: session))
+        rig.studio.comes()
 
         let entries = ChatListSample.entries(turns)
         #expect(entries.map(\.id) == ["base", Self.phoneMessageID, "wake-turn", "assistant-turn#0"])
         let computer = ChatListComputer([entries[0], .chat(isWorking: false)])
         func open(_ client: ChatListComputer) throws -> ChatScreenSupport.Screen {
-            try ChatScreenSupport.makeScreen(client: client, session: session, store: store, outbox: MessageOutbox(),
-                                             copies: copies)
+            rig.studio.chat = client
+            return try ChatScreenSupport.makeScreen(client: rig.studio, session: session, fonso: "mila", outbox: rig.driver, copies: copies)
         }
         /// The person's messages and the answer, from the top down.
         func rows(_ screen: ChatScreenSupport.Screen) -> [String] {
@@ -138,10 +154,9 @@ struct PhoneMessageIdempotencyVectorTests {
         let first = try open(computer)
         defer { first.window.isHidden = true }
         let own = AlfonChatEntry.sentID(Self.phoneMessageID)
-        try #require(await ChatScreenSupport.eventually { !first.controller.sentMessages.isEmpty && rows(first) == ["s:base"] })
-        // It was sent from this screen a moment ago.
-        first.controller.sentHere = [record.id]
-        first.controller.refreshScreen()
+        try #require(await ChatScreenSupport.eventually { rows(first) == ["s:base"] })
+        let letter = SendingRig.letter("hello", id: Self.phoneMessageID)
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
         try #require(await ChatScreenSupport.eventually { rows(first) == ["s:base", own] })
 
         var frames: [[String]] = []
@@ -154,7 +169,7 @@ struct PhoneMessageIdempotencyVectorTests {
         #expect(!frames.isEmpty && frames.allSatisfy { $0 == [own] }, "it's never gone and never there twice")
 
         first.controller.onTranscriptRedrawForTesting = nil
-        let key = ChatListCopies.Key(computer: nil, harness: ConversationHarness.chat, session: session)
+        let key = ChatListCopies.Key(computer: "studio", harness: ConversationHarness.chat, session: session)
         // The chat is written to disk again as it closes. An earlier copy may
         // lack the last messages.
         first.controller.invalidateSessionRoute()
@@ -166,6 +181,6 @@ struct PhoneMessageIdempotencyVectorTests {
         silent.refuse("runner_unavailable")
         let second = try open(silent)
         defer { second.controller.invalidateSessionRoute(); second.window.isHidden = true }
-        #expect(await ChatScreenSupport.eventually { second.controller.sentMessages.count == 1 && rows(second) == stored })
+        #expect(await ChatScreenSupport.eventually { rows(second) == stored })
     }
 }

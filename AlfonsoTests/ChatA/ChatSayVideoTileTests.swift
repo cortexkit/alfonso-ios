@@ -281,16 +281,17 @@ struct ChatSayVideoTileTests: AsyncPredicateTestWaits {
         let chat: AlfonChatViewController
         let root: UIViewController
         if showsNavigation {
-            let screen = ConversationScreenController(label: "Alfonso", session: session, sender: SayTileSender(), client: client,
-                harness: "broca", store: store, copies: copies,
-                levelWiring: wiring)
+            let screen = makeIsolatedConversationScreen {
+                ConversationScreenController(label: "Alfonso", session: session, client: client,
+                    harness: "broca", store: store, copies: copies, levelWiring: wiring)
+            }
             let navigation = UINavigationController()
             navigation.setViewControllers([UIViewController(), screen], animated: false)
             root = navigation
             chat = screen.chat
         } else {
-            chat = AlfonChatViewController(agentLabel: "Alfonso", session: session, sender: SayTileSender(), client: client,
-                harness: "broca", levelWiring: wiring, store: store,
+            chat = AlfonChatViewController(agentLabel: "Alfonso", session: session, client: client,
+                harness: "broca", levelWiring: wiring, store: store, outbox: .scratch(),
                 copies: copies, isForeground: { false })
             root = chat
         }
@@ -307,10 +308,6 @@ struct ChatSayVideoTileTests: AsyncPredicateTestWaits {
     }
 }
 
-private struct SayTileSender: AlfonChatSender {
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ message: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome { .delivered }
-}
 
 private actor SayTileHost: ModuleRoutingClient {
     private let chat: ChatListComputer

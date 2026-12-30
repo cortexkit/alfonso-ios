@@ -3,8 +3,8 @@ import UIKit
 import SubcChatAskSupport
 
 
-/// Folds one fleet snapshot into everything the home shell draws: dock items
-/// in attention order, filter rows, and the attention inputs themselves.
+/// Folds one fleet snapshot into what the home shell draws: the dock's items,
+/// in the order that `JoinedLists` keeps, and the filter's rows.
 ///
 /// Pure except for the face lookup, which is injected so the assembler can be
 /// exercised without a raster cache. An ask counts toward the agent it belongs
@@ -19,10 +19,8 @@ enum HomeFleetAssembler {
 
     struct Assembly {
         var dockItems: [DockItem]
-        var focusedIndex: Int
         var filterRows: [FleetFilterRow]
-        var inputs: [AttentionInput]
-        /// Whether a Fonso that the filter leaves out waits for the person.
+        /// Whether a Fonso that the filter leaves out waits for the person. One that rests in the archive doesn't count.
         var hidesWaiting: Bool
     }
 
@@ -46,8 +44,9 @@ enum HomeFleetAssembler {
         unreadableAsks: [UnreadableAskRow] = [],
         unreadableConsents: [UnreadableElicitationRow] = [],
         attentionIndex: AgentPagePresentation.AttentionIndex? = nil,
-        activeID: String?,
+        order: [String]?,
         filter: FleetFilter,
+        isArchived: (String) -> Bool = { _ in false },
         face: (AgentFleetRow) -> UIImage?
     ) -> Assembly {
         let rows = uniqueByAgent(rows)
@@ -57,7 +56,6 @@ enum HomeFleetAssembler {
         let filterRows = Self.filterRows(from: rows)
         let surviving = Set(filter.apply(to: filterRows).map(\.agentID))
         let visibleRows = rows.filter { surviving.contains($0.agentId) }
-
 
         // Consent cards already name their agent by id, which is how the dock is
         // keyed, so they join directly. One counts as blocking while its asking
@@ -69,10 +67,8 @@ enum HomeFleetAssembler {
             blockingConsentsByAgent[head] = records.filter { $0.blockUntilMs != nil }.count
         }
 
-        func input(for row: AgentFleetRow) -> AttentionInput {
-            // Blocking asks and all asks are counted separately, because
-            // `AttentionOrder.score` ranks one blocking ask above any number
-            // of others. When the pending-ask list holds none of this agent's
+        func waiting(for row: AgentFleetRow) -> (count: Int, asks: [AskRequest]) {
+            // When the pending-ask list holds none of this agent's
             // asks, readable or not, the count falls back to the fleet row's
             // `pendingAskCount`, so the badge still counts asks the list
             // hasn't loaded yet. That fallback already counts an unreadable
@@ -83,41 +79,32 @@ enum HomeFleetAssembler {
             let waiting = owned.filter { index.parkedAsks[$0.requestID] == nil }
             let ownedUnreadable = index.unreadableAsksByAgent[row.agentId]?.count ?? 0
             let unreadableCards = index.unreadableConsentsByAgent[row.agentId]?.count ?? 0
-            let asksWaiting = owned.isEmpty && ownedUnreadable == 0
-                ? (row.pendingAskCount ?? 0) : waiting.count + ownedUnreadable
-            return AttentionInput(
-                agentID: row.agentId,
-                blockingAskCount: waiting.filter { $0.blocking == true }.count
-                    + (blockingConsentsByAgent[row.agentId] ?? 0),
-                pendingAskCount: asksWaiting
-                    + (consentsByAgent[row.agentId] ?? 0) + unreadableCards,
-                isBlocked: row.board?.statusState == "blocked",
-                isWorking: row.board?.statusState == "working",
-                lastActivityMs: row.latestActivityMs.map(Int.init))
+            let asks = owned.isEmpty && ownedUnreadable == 0 ? (row.pendingAskCount ?? 0) : waiting.count + ownedUnreadable
+            return (asks + (consentsByAgent[row.agentId] ?? 0) + unreadableCards, waiting)
         }
-        let inputs = visibleRows.map(input)
-        let hidesWaiting = rows.contains { !surviving.contains($0.agentId) && input(for: $0).pendingAskCount > 0 }
 
-        let fallbackActive = inputs.max { AttentionOrder.score($0) < AttentionOrder.score($1) }
-        let active = activeID.flatMap { candidate in
-            inputs.contains { $0.agentID == candidate } ? candidate : nil
-        } ?? fallbackActive?.agentID ?? ""
-        let (ordered, activeIndex) = AttentionOrder.arrange(activeID: active, rows: inputs)
-
-        let rowsByID = Dictionary(rows.map { ($0.agentId, $0) }, uniquingKeysWith: { first, _ in first })
-        let items = ordered.compactMap { input -> DockItem? in
-            guard let row = rowsByID[input.agentID] else { return nil }
+        // One that the rules leave out has no place on the strip and in the list, such as one that rests in the archive.
+        let ordered: [AgentFleetRow]
+        if let order {
+            let places = Dictionary(order.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
+            ordered = visibleRows.compactMap { row in places[row.agentId].map { (place: $0, row: row) } }.sorted { $0.place < $1.place }.map(\.row)
+        } else {
+            ordered = visibleRows.sorted { ($0.displayName ?? "", $0.agentId) < ($1.displayName ?? "", $1.agentId) }
+        }
+        let items = ordered.map { row in
+            let (count, asks) = waiting(for: row)
             return DockItem(
                 agentID: row.agentId,
                 displayName: row.displayName ?? String(localized: .Home.fonso),
                 avatar: face(row),
-                waitingCount: input.pendingAskCount,
-                isBlocking: input.blockingAskCount > 0,
+                waitingCount: count,
+                isBlocking: asks.contains { $0.blocking == true } || (blockingConsentsByAgent[row.agentId] ?? 0) > 0,
                 quietMark: QuietMark(row.quiet))
         }
-        return Assembly(
-            dockItems: items, focusedIndex: activeIndex,
-            filterRows: filterRows, inputs: ordered, hidesWaiting: hidesWaiting)
+        let hidesWaiting = rows.contains { row in
+            !surviving.contains(row.agentId) && waiting(for: row).count > 0 && !isArchived(row.agentId)
+        }
+        return Assembly(dockItems: items, filterRows: filterRows, hidesWaiting: hidesWaiting)
     }
 
     /// The fleet with each agent listed once, keeping its first row.

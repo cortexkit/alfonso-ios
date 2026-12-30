@@ -1,5 +1,6 @@
 import SubcFed
 import SubcChatAskSupport
+import SignedKit
 import UIKit
 
 /// Every destination the root container can open. The associated route types
@@ -28,6 +29,7 @@ enum RootRoute: Hashable {
     case permissions(PermissionsRoute)
     case answeredRequest(AnsweredRequestRoute)
     case signIns(SignInsRoute)
+    case removedComputerKeys(RemovedComputerKeysRoute)
     case settings(SettingsRoute)
     case storage
     case vaultRecovery
@@ -88,7 +90,8 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     private var profileReachability: [Task<Void, Never>] = []
     private enum ProfileRefresh { case always, ifOffline }
     private var queuedProfileRefresh: ProfileRefresh?
-    private var permissionInventory: PermissionsFleetViewModel?
+    private var permissionDriver: PermissionDriver?
+    private var historyDriver: HistoryDriver?
     /// Each open Sign-ins & keys stack shares one model per computer, so a
     /// sign-in's page shows the list its row was opened from.
     private let signInsModels = NSMapTable<NSString, SignInsModel>.strongToWeakObjects()
@@ -98,6 +101,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     private let pendingAgentCall: PendingLink<String>
     private let projectsPollSleep: (@MainActor (Duration) async -> Void)?
     private let onAddComputer: () -> Void
+    private let onRemoveComputer: OpenComputerRemoval?
     private let onUncoverHome: () -> Void
     private let onRevealCallHome: () -> Void
     private let onPresentSecurityNotice: () -> Void
@@ -118,7 +122,8 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     #if DEBUG
     private(set) var externalRoutesForTesting: [RootRoute] = []
     var homeCoordinatorForTesting: HomeShellLiveCoordinator? { homeHost?.coordinator }
-    func usePermissionsInventoryForTesting(_ inventory: PermissionsFleetViewModel) { permissionInventory = inventory }
+    func usePermissionsForTesting(_ driver: PermissionDriver) { permissionDriver = driver }
+    func useHistoryForTesting(_ driver: HistoryDriver) { historyDriver = driver }
     func useBudgetsModelForTesting(_ model: BudgetsModel) { budgetsModel = model }
     func useDiagnosticsPagesForTesting(_ factory: DiagnosticsPageFactory) { diagnosticsPages = factory }
     #endif
@@ -138,6 +143,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         workTranscriptLevelStores: ChatLevelWiring.Stores = .shared,
         defaults: UserDefaults = AppStores.current.settings,
         onAddComputer: @escaping () -> Void,
+        onRemoveComputer: OpenComputerRemoval? = nil,
         onUncoverHome: @escaping () -> Void,
         onRevealCallHome: @escaping () -> Void,
         onPresentSecurityNotice: @escaping () -> Void,
@@ -164,6 +170,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         self.homeCover = homeCover
         self.projectsPollSleep = projectsPollSleep
         self.onAddComputer = onAddComputer
+        self.onRemoveComputer = onRemoveComputer
         self.onUncoverHome = onUncoverHome
         self.onRevealCallHome = onRevealCallHome
         self.onPresentSecurityNotice = onPresentSecurityNotice
@@ -246,6 +253,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 if destination == .catalog { self?.openCatalog() }
                 self?.openMenuDestination(destination)
             },
+            openPlace: { [weak self] in self?.open($0) },
             attentionList: attentionList,
             computersList: computersList,
             permissionsFleet: permissionsFleet,
@@ -276,6 +284,25 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         startRouteObservation()
         if let catalogVisit { followCatalog(catalogVisit) }
         onCoverageChanged(navigation.viewControllers.count)
+    }
+
+    /// Where a button beside a sentence leads, from any page.
+    func open(_ place: TroublePlace) {
+        switch place {
+        case .signIns: openMenuDestination(.signIns)
+        case .permissions: open(.permissions(.holders))
+        case .approvals: attentionList.open()
+        case let .approval(computerKey, id): open(.elicitation(.init(elicitationID: id, verifiedComputerID: computerKey)))
+        case .automations: showAtHome(.flows)
+        case .computers: showAtHome(.computers)
+        case .fonsos: showAtHome(.alfonsos)
+        case let .folderApprovals(computerKey): open(.folderApprovals(.init(computerKey: computerKey)))
+        }
+    }
+
+    private func showAtHome(_ section: HomeSection) {
+        homeHost?.coordinator.showBehindPushedPage(section)
+        navigation.popToRootViewController(animated: true)
     }
 
     private func openMenuDestination(_ destination: MenuDrawerViewController.Destination) {
@@ -327,7 +354,8 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         closeFolderVisits()
         for task in profileReachability { task.cancel() }
         profileReachability.removeAll()
-        permissionInventory = nil
+        permissionDriver = nil
+        historyDriver = nil
         signInsModels.removeAllObjects()
         routeTasks.removeAll()
         polls?.cancel()
@@ -485,6 +513,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 case let .connections(route): open(.connections(route), in: navigation)
                 case let .elicitation(route): open(.elicitation(route), in: navigation)
                 case let .signIns(route): open(.signIns(route), in: navigation)
+                case let .removedComputerKeys(route): open(.removedComputerKeys(route), in: navigation)
                 }
             },
             close: { [target] in
@@ -634,7 +663,8 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     computerKey: computerKey,
                     model: computersList,
                     attention: attentionList,
-                    environment: environment, navigator: navigator, pairAgain: onAddComputer)
+                    environment: environment, navigator: navigator, pairAgain: onAddComputer,
+                    openPlace: { [weak self] in self?.open($0) }, openRemoval: onRemoveComputer)
             }
         case .lookAndFeel:
             controller = LookAndFeelPage(onBack: navigator.close)
@@ -644,11 +674,9 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             let key = route.computerKey
             let label = { [environment] in environment.computerDisplayNames.label(for: key) ?? String(localized: .Navigation.theComputerFirst) }
             let binding = environment.catalogReviews.binding(accountID: catalogAccountID(), computerKey: key)
-            let model = binding.map {
-                FolderApprovalModel(binding: $0, coordinator: environment.folderApprovals, computerLabel: label())
-            }
-            controller = FolderApprovalsPage(model: model, computerLabel: label,
-                                             sceneState: sceneState, navigator: navigator)
+            let driver = binding.map { _ in environment.folderApprovals }
+            controller = FolderApprovalsPage(driver: driver, computerKey: key, computerLabel: label,
+                                              sceneState: sceneState, navigator: navigator)
         case let .phoneOperations(route):
             controller = PhoneOperationsPage(visit: route.visit, level: .modules, navigator: navigator)
         case let .phoneOperationModule(route):
@@ -672,15 +700,20 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 }
             })
         case let .permissions(route):
-            let model = permissionsModel()
-            controller = PermissionsScreen(model: model, route: route, sceneState: sceneState, navigator: navigator,
-                history: route == .holders ? answerHistory(for: model) : nil)
+            controller = PermissionsScreen(driver: permissions(), fleet: permissionsFleet, route: route, sceneState: sceneState, navigator: navigator,
+                history: route == .holders ? history() : nil)
         case let .answeredRequest(route):
-            controller = AnsweredRequestPage(route: route, navigator: navigator, creature: { [permissionsFleet] in
+            controller = AnsweredRequestPage(route: route, driver: history(), navigator: navigator, creature: { [permissionsFleet] in
                 permissionsFleet.agents[$0]?.creature
             })
         case let .signIns(route):
             controller = makeSignInsPage(route, navigator: navigator)
+        case let .removedComputerKeys(route):
+            let languages = Bundle.main.preferredLocalizations
+            guard let store = AppStores.current.removedComputerKeyLists,
+                  let kept = try? store.list(route.computerKey, languages: languages) else { return nil }
+            controller = RemovedComputerKeysPage(id: route.computerKey, store: store, kept: kept, languages: languages,
+                                                 close: navigator.close)
         case let .settings(route):
             switch route {
             case .settings:
@@ -736,7 +769,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             }
         } else { [] }
         let names = ComputerDisplayNames(names: Dictionary(uniqueKeysWithValues: sources.map { ($0.id, $0.name) }))
-        return .init(account: account, accountVisit: ObjectIdentifier(connections.removals), sources: sources.map {
+        return .init(account: account, accountVisit: ObjectIdentifier(connections.accountVisit), sources: sources.map {
             .init(computer: SignInsComputer(key: $0.id, name: names.label(for: $0.id) ?? String(localized: .Navigation.theComputerFirst)), client: $0.client)
         })
     }
@@ -744,11 +777,12 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     private func makeSignInsPage(_ route: SignInsRoute, navigator: ScreenNavigator) -> UIViewController {
         switch route {
         case let .overview(tab):
-            let accountVisit = ObjectIdentifier(environment.connections.removals)
+            let accountVisit = ObjectIdentifier(environment.connections.accountVisit)
             let visit = UnifiedSignInsModel { [weak self] in
                 self?.signInsScope() ?? .init(account: "", accountVisit: accountVisit, sources: [])
             }
-            let list = UnifiedSignInsPage(model: visit, foreground: sceneState == .foregroundActive, navigator: navigator)
+            let list = UnifiedSignInsPage(model: visit, foreground: sceneState == .foregroundActive,
+                                          keyLists: AppStores.current.removedComputerKeyLists, navigator: navigator)
             return SignInsHome(signIns: list, tab: tab, makeSecrets: environment.canUsePhoneKeys ? { [weak self, environment] onAdd in
                 SecretsScreen(model: environment.secrets, onAddActionChanged: onAdd, flows: environment.flows,
                               sceneState: self?.sceneState ?? .foregroundActive)
@@ -801,21 +835,28 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         }
     }
 
-    private func permissionsModel() -> PermissionsFleetViewModel {
-        if let permissionInventory { return permissionInventory }
-        let model = PermissionsFleetViewModel(computers: permissionComputers,
-            resolveAgentNames: { [projects = environment.projects] agentIDs in
-                await projects.agentDisplayNames(for: agentIDs)
-            }, fleet: permissionsFleet, cache: environment.computerClients.isEmpty ? nil : .shared,
-            signingKeys: PermissionSigningKeys(registry: .shared),
-            ruleRemoval: environment.connections.removals)
-        permissionInventory = model
-        return model
+    /// The permissions of the paired computers. It stays while the pairings do, because a revoke goes on when its page is closed.
+    private func permissions() -> PermissionDriver {
+        if let permissionDriver { return permissionDriver }
+        let computers = permissionComputers, elicitations = environment.projects.elicitations
+        let clients = Dictionary(computers.map { ($0.id, $0.client) }, uniquingKeysWith: { first, _ in first })
+        let canSign = environment.canUsePhoneKeys
+        let hands = AppPermissionHands(client: { clients[$0] }, clock: { [weak elicitations] in elicitations?.clock(of: $0) },
+                                       registry: .shared, hasPasscode: { canSign && DeviceOwnerCheck.passcodeIsSet() })
+        let driver = PermissionDriver(computers: computers.map { .init(id: $0.id, name: $0.name) }, hands: hands, delivery: elicitations.desk.answers,
+                                      disk: environment.computerClients.isEmpty ? nil : AppStores.current.permissions)
+        driver.follow { [environment, permissionsFleet] in
+            environment.permissionNames(computers, fleet: permissionsFleet)
+        }
+        permissionDriver = driver
+        return driver
     }
 
-    /// Each opened page reads the history anew and keeps it no longer than itself.
-    private func answerHistory(for model: PermissionsFleetViewModel) -> AnswerHistoryModel {
-        AnswerHistoryModel(computers: model.computers, fleet: model.fleet, ownKind: UIDevice.current.model)
+    private func history() -> HistoryDriver {
+        if let historyDriver { return historyDriver }
+        let driver = environment.makeHistoryDriver(computers: permissionComputers, fleet: permissionsFleet)
+        historyDriver = driver
+        return driver
     }
 
     func openCatalog() {
@@ -950,14 +991,12 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                   let binding = environment.catalogReviews.binding(accountID: accountID, computerKey: computer.publicKey),
                   binding.client === computer.client, binding.isLive else { return nil }
             return { binding.isLive }
-        }, makeFolderModel: { [weak self] computer in
-            guard let self, let agent = route.agentID, !accountID.isEmpty, catalogAccountID() == accountID,
+        }, folderDriver: { [weak self] computer in
+            guard let self, !accountID.isEmpty, catalogAccountID() == accountID,
                   let binding = environment.catalogReviews.binding(accountID: accountID, computerKey: computer.publicKey),
                   binding.client === computer.client, binding.isLive else { return nil }
-            let scope = FolderApprovalScope.project(fonsoID: Data(agent.utf8), projectID: Data(route.projectID.utf8))
-            return FolderApprovalModel(binding: binding, coordinator: environment.folderApprovals,
-                                       computerLabel: computerName() ?? String(localized: .Navigation.computerWithoutName), scope: scope)
-        })
+            return environment.folderApprovals
+        }, markFolderPath: { [environment] in environment.folderApprovals.path($0) })
         if let agent = route.agentID { coordinator?.observeProjectHolder(of: agent, visit: model) }
         return CatalogProjectPage(route: route, model: model, computerName: computerName, creature: { [weak self] in
             self?.sharedBudgetNames().agents[$0]?.creature
@@ -970,6 +1009,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
 
     private func makeConnectionsPage(_ route: ConnectionsRoute, navigator: ScreenNavigator) -> ConnectionsPaperPage {
         let model = environment.connections
+        model.permissions = permissions()
         model.setForeground(sceneState == .foregroundActive)
         /// The open question for more access is a card of the connection's own computer.
         func openCard(_ key: ConnectionKey) -> (String) -> Void {
@@ -1027,7 +1067,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             vault: environment.secretsHome, sceneState: sceneState, cardIsOpen: { pending($0, on: $1) != nil })
         page.close = navigator.close
         page.openQuotas = { [weak self, weak navigation] in
-            self?.homeHost?.coordinator.showQuotasFromBudgets()
+            self?.homeHost?.coordinator.showBehindPushedPage(.quotas)
             navigation?.popToRootViewController(animated: true)
         }
         page.sayHowPaid = { [weak self, weak navigation] id, key in

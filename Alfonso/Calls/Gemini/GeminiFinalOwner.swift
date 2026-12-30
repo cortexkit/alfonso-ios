@@ -134,6 +134,7 @@ final class GeminiReportSender {
 final class GeminiFinalOwner {
     nonisolated static let bareEndWindow: Duration = .seconds(5)
     nonisolated static let backgroundLimit: Duration = .seconds(25)
+    nonisolated static let connectionCheck: Duration = .seconds(2)
 
     let callID: String
     private(set) var isDone = false
@@ -146,6 +147,9 @@ final class GeminiFinalOwner {
     private var gate: GeminiGateState?
     private var task: Int?
     private var taskTimer: CallReportTimer?
+    private var connectionTimer: CallReportTimer?
+    private var isProving = false
+    private var provenSerial: UInt64?
     private var foreground: AnyObject?
     private var invalidation: Task<Void, Never>?
     private var work: Task<Void, Never>?
@@ -229,6 +233,7 @@ final class GeminiFinalOwner {
         watchPairing()
         foreground = background.observeForeground { [weak self] in self?.returnedToForeground() }
         authorize()
+        watchConnection()
     }
 
     /// The computer already ended the call: nothing more is written.
@@ -248,8 +253,14 @@ final class GeminiFinalOwner {
     private func authorize() {
         guard !isDone, let queue, let sender, let deadline, queue.end == nil else { return }
         work?.cancel()
+        isProving = true
         work = Task { [weak self] in
-            guard let self, let proof = await self.freshProof(), !self.isDone, self.now() < deadline else { return }
+            guard let self else { return }
+            let proof = await self.freshProof()
+            guard !Task.isCancelled else { return }
+            self.isProving = false
+            guard let proof, !self.isDone, self.now() < deadline else { return }
+            self.provenSerial = proof.serial
             let gate = GeminiGateState(pairingLifetime: self.capability.pairingLifetime, deadline: deadline, now: self.now)
             gate.updateProof(proof, installedSerial: self.capability.presenceSessionSerial())
             self.gate?.close()
@@ -259,10 +270,23 @@ final class GeminiFinalOwner {
         }
     }
 
+    /// The connection can come back only after the app has, or be replaced
+    /// while the final waits, and nothing else tells this owner. So as long
+    /// as it has its time, it looks for itself and asks for a new proof.
+    private func watchConnection() {
+        connectionTimer?.cancel()
+        connectionTimer = clock.schedule(at: now() + Self.connectionCheck) { [weak self] in
+            guard let self, !self.isDone, self.task != nil else { return }
+            if !self.isProving, self.provenSerial == nil || self.provenSerial != self.capability.presenceSessionSerial() { self.authorize() }
+            self.watchConnection()
+        }
+    }
+
     private func returnedToForeground() {
         guard !isDone, task == nil, let deadline, now() < deadline else { return }
         beginBackground(until: deadline)
         authorize()
+        watchConnection()
     }
 
     /// The background time ran out: close the gate and pause the queue. The
@@ -274,6 +298,9 @@ final class GeminiFinalOwner {
         guard !isDone else { return }
         work?.cancel()
         work = nil
+        isProving = false
+        provenSerial = nil
+        connectionTimer?.cancel()
         gate?.close()
         sender?.authorize(nil, proof: nil)
         queue?.pause()
@@ -318,6 +345,7 @@ final class GeminiFinalOwner {
         isDone = true
         taskTimer?.cancel()
         taskTimer = nil
+        connectionTimer?.cancel()
         endBackground()
         gate?.close()
         sender?.authorize(nil, proof: nil)

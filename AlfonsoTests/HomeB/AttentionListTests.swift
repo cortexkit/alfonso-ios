@@ -30,16 +30,12 @@ struct AttentionListTests {
             "consent:" + Self.cardKey("eli_blocking"), "consent:" + Self.cardKey("eli_basal"), "unreadable:consent:#0",
         ])
         #expect(items.map(\.opens) == [true, true, false])
-        #expect(items.last?.question == "Install an automation?")
+        #expect(items.last?.question == "This version of Alfonso can’t read this request.")
         #expect(AgentPagePresentation.attentionApprovals(
             consents: [], unreadable: [], directory: AgentCreatureDirectory()).isEmpty)
     }
 
-    /// An approval card names who it is from, as its page's bar would: the
-    /// agent, using the card's own label when the home screen doesn't list
-    /// it, or the module that raised a card no agent owns. A card naming
-    /// neither uses the approval header's fallback. Cards that belong to an agent are named too,
-    /// since cards from every agent and module sit together in the list.
+    /// The bell names a known Fonso, its worker, or the program that filed the card.
     @Test func approvalCardsSayWhoTheyAreFrom() throws {
         func card(_ id: String, subject: [String: Any], module: String?) throws -> ElicitationRecord {
             var wire = ConsentFixture.record(id: id)
@@ -61,12 +57,11 @@ struct AttentionListTests {
             .map { ($0.id, $0.byline) })
         #expect(bylines["consent:" + Self.cardKey("eli_basal")] == "Basal asks")
         #expect(bylines["consent:" + Self.cardKey("eli_plex")] == "PINE asks")
-        #expect(bylines["consent:" + Self.cardKey("eli_worker")] == "One of PINE's workers asks")
+        #expect(bylines["consent:" + Self.cardKey("eli_worker")] == "One of PINE’s workers asks")
         #expect(bylines["consent:" + Self.cardKey("eli_nobody")] == "Approval needed")
-        // The label is only the computer's word for a Fonso that this phone doesn't know.
-        #expect(AgentPagePresentation.attentionApprovals(consents: consents, unreadable: [], directory: AgentCreatureDirectory())
-            .compactMap(\.byline).filter { $0.contains("PINE") }.sorted()
-            == ["A worker of PINE ‹agt_pine› asks", "PINE ‹agt_pine› asks"])
+        let unknown = AgentPagePresentation.attentionApprovals(consents: consents, unreadable: [], directory: AgentCreatureDirectory())
+        #expect(unknown.first { $0.id == "consent:" + Self.cardKey("eli_plex") }?.byline == "A Fonso asks")
+        #expect(unknown.first { $0.id == "consent:" + Self.cardKey("eli_worker") }?.byline == "A worker asks")
 
         // On an agent's own page the notes carry no name: they are all that
         // agent's.
@@ -124,22 +119,22 @@ struct AttentionListTests {
         #expect(try byline(local, ["Studio"]) == "Plexus asks")
         local.computer = 1
         let names = ["Studio", "Test VM"]
-        #expect(try byline(local, names) == "Plexus on Test VM asks")
-        #expect(try byline(local, ["Studio", ""]) == "Plexus asks")
+        #expect(try byline(local, names) == "Plexus asks · On Test VM")
+        #expect(try byline(local, ["Studio", ""]) == "Plexus asks · On the computer")
         local.computer = 2
-        #expect(try byline(local, names) == "Plexus asks")
+        #expect(try byline(local, names) == "Plexus asks · On the computer")
 
         // Only Cingulate's `applies_to` mark says a card changes every computer.
         wire["appliesTo"] = "every_computer"
         var everywhere = try ElicitationRecord(wire: wire)
         everywhere.computer = 1
-        #expect(try byline(everywhere, names) == "Plexus asks")
+        #expect(try byline(everywhere, names) == "Plexus asks · Asked on Test VM")
         // A value this build doesn't know counts as absent: one computer.
         for value in ["some_later_reach", ""] {
             wire["appliesTo"] = value
             var unknown = try ElicitationRecord(wire: wire)
             unknown.computer = 1
-            #expect(try byline(unknown, names) == "Plexus on Test VM asks")
+            #expect(try byline(unknown, names) == "Plexus asks · On Test VM")
         }
         wire.removeValue(forKey: "appliesTo")
 
@@ -149,13 +144,13 @@ struct AttentionListTests {
             wire["scope"] = value
             var scoped = try ElicitationRecord(wire: wire)
             scoped.computer = 1
-            #expect(try byline(scoped, names) == "Plexus on Test VM asks")
+            #expect(try byline(scoped, names) == "Plexus asks · On Test VM")
         }
         wire.removeValue(forKey: "scope")
         wire[K.subject] = [K.subjectHeadAgentID: "agt_ale", K.subjectLabel: "ALE"]
-        #expect(try byline(ElicitationRecord(wire: wire), names) == "ALE asks · Studio")
+        #expect(try byline(ElicitationRecord(wire: wire), names) == "ALE asks · On Studio")
         wire[K.subject] = [K.subjectHeadAgentID: "agt_ale", K.subjectLabel: "ALE", K.subjectViaWorker: true]
-        #expect(try byline(ElicitationRecord(wire: wire), names) == "One of ALE's workers asks · Studio")
+        #expect(try byline(ElicitationRecord(wire: wire), names) == "One of ALE’s workers asks · On Studio")
     }
 
     @Test(arguments: [false, true])
@@ -164,7 +159,7 @@ struct AttentionListTests {
         wire[K.subject] = [K.subjectHeadAgentID: "agt_ale", K.subjectLabel: "ALE", K.subjectViaWorker: worker]
         wire[K.prompt] = "A program on Studio asks to use this app."
         let names = ["Studio", "Test VM"]
-        let requester = worker ? "One of ALE's workers asks" : "ALE asks"
+        let requester = worker ? "One of ALE’s workers asks" : "ALE asks"
         for scope in [nil, "future_value", "every_computer"] as [String?] {
             wire["appliesTo"] = scope
             var record = try ElicitationRecord(wire: wire)
@@ -181,7 +176,7 @@ struct AttentionListTests {
                 #expect(SecretUseSamples.accessibilityLabels(in: header).contains(requester.replacingOccurrences(of: "'", with: "’")))
                 #expect(SecretUseSamples.accessibilityLabels(in: body).contains(all ? "On every computer" : "On Test VM"))
             }
-            #expect(items.first?.byline == (all ? requester : "\(requester) · Test VM"))
+            #expect(items.first?.byline == "\(requester) · \(all ? "Asked on" : "On") Test VM")
         }
     }
 
@@ -219,7 +214,7 @@ struct AttentionListTests {
         store.apply(page: ElicitationListPage(records: [record], unreadable: []))
         let directory = AgentCreatureDirectory()
         let screen = ElicitationScreen(elicitationID: record.id, store: store, computerNames: names, directory: directory)
-        let expected = "Automations on Test VM asks"
+        let expected = "Automations asks · On Test VM"
         try await withApproval(screen, store: store) { bar, body in
             #expect(SecretUseSamples.accessibilityLabels(in: bar).contains("Automations asks"))
             #expect(SecretUseSamples.accessibilityLabels(in: body).contains("On Test VM"))

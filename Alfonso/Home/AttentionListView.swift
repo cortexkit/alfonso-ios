@@ -754,7 +754,7 @@ private extension AttentionListController {
             } else {
                 recordRowMeasurement()
                 let prose: NSAttributedString
-                if approval, item.opens {
+                if approval, item.opens || item.approvalQuestion != nil {
                     let cardWidth = view.bounds.width - view.safeAreaInsets.left - view.safeAreaInsets.right
                     let headline = item.approvalQuestion?.headline(cardWidth: cardWidth, traits: traitCollection) ?? item.question
                     prose = BellDrawing.standardLineBreaks(NSAttributedString(string: headline,

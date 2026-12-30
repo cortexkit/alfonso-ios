@@ -52,7 +52,6 @@ public enum ApprovalWords {
         public let place: SharedSentence
         /// Where it was asked, if that's another place.
         public let askedOn: SharedSentence?
-        public let callsItself: SharedSentence?
         /// Which part of CortexKit has filed the request that the head names a Fonso for.
         public let filedBy: SharedSentence?
     }
@@ -213,6 +212,14 @@ extension ApprovalWords {
         public let settings: Settings?
         public let install: Install?
         public let vault: Vault?
+        public let transfer: RecoveryTransfer?
+    }
+
+    /// A computer's recovery key for another one. It's there only when all of it can be said.
+    public struct RecoveryTransfer: Decodable, Equatable, ApprovalPayload {
+        public let title: SharedSentence
+        /// Who gives it, who gets it, what it opens, and what can't be undone.
+        public let rows: [Heading]
     }
 
     public struct Request: Decodable, Equatable, ApprovalPayload {
@@ -224,6 +231,19 @@ extension ApprovalWords {
         public let expects: SharedSentence?
         public let askedFrom: SharedSentence?
         public let signsIn: SharedSentence?
+        /// The labels of a program that gets a saved password. They're there only when all of it can be said.
+        public let program: RequestProgram?
+    }
+
+    public struct RequestProgram: Decodable, Equatable, ApprovalPayload {
+        public let path: SharedSentence
+        /// The label of the resolved file, when that's another one than the path.
+        public let file: SharedSentence
+        /// Above the arguments, or the whole line when there are none.
+        public let arguments: SharedSentence
+        public let folder: SharedSentence
+        public let computer: SharedSentence
+        public let computerName: SharedSentence
     }
 
     public struct Destination: Decodable, Equatable, ApprovalPayload {

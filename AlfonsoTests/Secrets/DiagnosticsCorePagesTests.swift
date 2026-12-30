@@ -381,7 +381,7 @@ private struct Fixture {
         factory = DiagnosticsPageFactory(computers: store, checks: checks, localFacts: .init(
             approval: { .ready }, messages: {
                 Issue.record("Unexpected messages read")
-                return .init(timeToAppearMilliseconds: .notRecorded, sendHistoryBytes: .notRecorded,
+                return .init(timeToAppearMilliseconds: .notRecorded,
                              refreshInterval: .notRecorded, attachmentRefusals: [])
             }, avatarFailures: { [] }, notifications: {
                 Issue.record("Unexpected notifications read")

@@ -19,7 +19,7 @@ final class ChatLevelWiring {
              tuningFile: URL = ChatLevelTuningStore.defaultURL) {
             self.table = table
             picks = table.map { ChatLevelStore(defaults: defaults, table: $0) }
-            tuning = table.map { ChatLevelTuningStore(table: $0, file: tuningFile) }
+            tuning = table.map { ChatLevelTuningStore(table: $0, file: tuningFile, settings: defaults) }
         }
     }
 

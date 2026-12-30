@@ -12,7 +12,7 @@ extension EngineTests {
 struct EngineVectorTests {
     @Test func committedBytesAreIntact() throws {
         let manifest = try Data(contentsOf: EngineFixtures.root.appendingPathComponent("SHA256SUMS"))
-        #expect(hex(SHA256.hash(data: manifest)) == "5e5d29b170f2532628f6d31e0887d6463f03f8005326fc2c3ee0d298da655c5f")
+        #expect(hex(SHA256.hash(data: manifest)) == "a7c5f1512699a598b8deafee1d7bfec62d14808792d9d51c67eee161dda19859")
         var listed = Set<String>()
         for line in String(decoding: manifest, as: UTF8.self).split(separator: "\n") {
             let parts = line.split(separator: " ", maxSplits: 1, omittingEmptySubsequences: true)
@@ -21,7 +21,7 @@ struct EngineVectorTests {
             #expect(hex(SHA256.hash(data: bytes)) == String(parts[0]), "\(name)")
             #expect(listed.insert(name).inserted)
         }
-        #expect(EngineFixtures.names.count == 117)
+        #expect(EngineFixtures.names.count == 120)
         #expect(listed == Set(EngineFixtures.names + ["README.md"]))
         #expect(Set(try FileManager.default.contentsOfDirectory(atPath: EngineFixtures.root.path)) == listed.union(["SHA256SUMS"]))
     }

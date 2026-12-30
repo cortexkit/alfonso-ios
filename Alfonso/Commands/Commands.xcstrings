@@ -307,6 +307,24 @@
         }
       }
     },
+    "command_no_boundary": {
+      "comment": "Result of the command that summarizes a chat’s history: nothing was changed, because the summary could not end anywhere without cutting a turn in two.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There’s no place to split the chat yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sohbette henüz bölünebilecek bir yer yok."
+          }
+        }
+      }
+    },
     "command_no_flush_recent": {
       "comment": "Why the command “Flush” can’t run now, in its card above the message field. Drops: old parts of the chat that are marked to leave what the AI model reads; to flush is to take them out now. Drops from the latest work stay. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",

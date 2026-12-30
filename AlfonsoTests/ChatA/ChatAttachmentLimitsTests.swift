@@ -54,7 +54,7 @@ private enum AttachmentSamples {
     }
 }
 
-private actor AttachmentLimitsHost: ManagementClient {
+private actor AttachmentLimitsHost: ModuleRoutingClient, SendingComputer {
     nonisolated let computerID: String? = UUID().uuidString
     var details: Data
     var detailReads = 0
@@ -71,7 +71,19 @@ private actor AttachmentLimitsHost: ManagementClient {
     }
     func setDetails(_ data: Data) { details = data }
     func setEnqueueReply(_ data: Data) { enqueueReply = data }
-    func uploadPayloadLimit() async throws -> Int { 1_048_576 }
+    func reachabilityChanges(includeSessionReplacements: Bool, includeCatalogChanges: Bool) async -> AsyncStream<Void> {
+        AsyncStream { notices in notices.yield(()); notices.finish() }
+    }
+    func sendingSession() async -> SendingSession? { .init(serial: 1, pieceBytes: 1_048_576) }
+    func reach() async {}
+    func isOperationAvailable(_ method: String, module: String) async -> Bool { module == "occipital" }
+    func call(method: String, params: [String: any Sendable], module: String) async throws -> Data {
+        #expect(module == "occipital")
+        return try await call(method: method, params: params)
+    }
+    func watch(method: String, params: [String: any Sendable], module: String) async throws -> any ManagementWatch {
+        throw CancellationError()
+    }
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         switch method {
         case "session.details":
@@ -85,16 +97,18 @@ private actor AttachmentLimitsHost: ManagementClient {
         default: throw CancellationError()
         }
     }
-    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
+    func uploadCall(method: String, params: [String: any Sendable], payload: Data?, module: String, dispatchAllowed: (@Sendable () -> Bool)?) async throws -> Data {
+        #expect(module == "occipital")
+        guard dispatchAllowed?() != false else { throw UndispatchedCallError(ManagementDispatchVeto()) }
         let id = params["upload_id"] as? String ?? ""
         let result: [String: Any]
         switch method {
         case "upload.begin":
             nextUpload += 1
-            let next = String(format: "%032d", nextUpload)
+            let next = String(format: "%032x", nextUpload)
             uploads[next] = Data()
             result = ["upload_id": next, "destination": "prompt", "media_only": true,
-                      "expires_at": Date().addingTimeInterval(3600).timeIntervalSince1970 * 1000,
+                      "expires_at": TurnedClock.begin + 3_600_000,
                       "chunk_bytes": 1_048_576, "max_image_bytes": 5_242_880, "max_image_dimension": 8000]
         case "upload.abort": uploads[id] = nil; result = ["aborted": true]
         case "upload.status": result = ["committed": uploads[id]?.count ?? 0]
@@ -105,7 +119,7 @@ private actor AttachmentLimitsHost: ManagementClient {
             result = ["committed": uploads[id]?.count ?? 0]
         case "upload.finish":
             finishedImage = uploads[id]
-            result = ["attachment_id": id, "size": uploads[id]?.count ?? 0]
+            result = ["attachment_id": id, "size": uploads[id]?.count ?? 0, "expires_at": TurnedClock.begin + 3_600_000]
         default: throw CancellationError()
         }
         return try JSONSerialization.data(withJSONObject: result)
@@ -126,17 +140,6 @@ private enum FileBudgetSamples {
         defer { try? handle.close() }
         try handle.truncate(atOffset: bytes)
         return url
-    }
-}
-
-private struct AttachmentLimitsSender: AlfonChatSender {
-    let host: AttachmentLimitsHost
-    func resolvedSender() async -> ResolvedChatSender? { .init(route: .occipital, sender: self) }
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        let data = try await host.call(method: "session.enqueue_user_message", params: [
-            "session": "s", "text": text, "clientMessageId": clientMessageID])
-        return EnqueueMessageOutcome(reply: try JSONSerialization.jsonObject(with: data))
     }
 }
 
@@ -184,135 +187,66 @@ extension ChatAttachmentLimitsTests {
         #expect(old.attachments == nil)
     }
 
-    @Test func twelvePhotoSendTraversesProductionUploadAdmissionAndReceiptDecoder() async throws {
-        let root = try AttachmentSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
+    @Test func twelvePhotosGoThroughTheSharedOutboxInTheRecordedOrder() async throws {
         let host = AttachmentLimitsHost(details: try AttachmentSamples.data("01-details"),
                                         enqueueReply: try AttachmentSamples.data("02-send-twelve-photos"))
-        let params = try AttachmentSamples.params("02-send-twelve-photos")
-        let id = try #require(params["clientMessageId"] as? String)
-        let store = ChatUploadStore(root: root.appendingPathComponent("Uploads"))
-        let uploader = ChatUpload(client: host, store: store)
-        let parts = try #require(params["parts"] as? [[String: Any]])
-        var attachments: [MessageAttachment] = []
-        for (index, part) in parts.enumerated() {
-            let attachment = MessageAttachment(mime: try #require(part["mime"] as? String),
-                filename: try #require(part["filename"] as? String), data: Data([UInt8(index)]))
-            attachments.append(attachment)
-            let key = try uploader.key(attachment, session: "s", harness: "broca", messageID: id, index: index)
-            var entry = ChatUploadStore.Entry(id: "finished-\(index)", expiresAt: Date().addingTimeInterval(3600))
-            entry.destination = "prompt"
-            entry.attachmentID = try #require(part["attachment_id"] as? String)
-            try await store.save(entry, key: key)
+        let rig = SendingRig()
+        rig.computers.follow([host])
+        let computer = try #require(host.computerID)
+        let address = SendingRig.Rules.Address(computer: computer, harness: "broca", session: "s")
+        var expected = try AttachmentSamples.params("02-send-twelve-photos")
+        let id = try #require(expected["clientMessageId"] as? String)
+        let parts = try #require(expected["parts"] as? [[String: Any]])
+        let photos = try parts.enumerated().map { index, part in
+            MessageAttachment(mime: "image/jpeg", filename: try #require(part["filename"] as? String), data: Data([UInt8(index)]))
         }
-        let sender = PromptUploadSend(client: host, store: store,
-            photoStore: SentPhotoStore(directory: root.appendingPathComponent("Photos")),
-            sentStore: SentMessageStore(directory: root.appendingPathComponent("Sent")))
-        #expect(try await sender.send(session: "s", harness: "broca", text: "All twelve from the walk",
-                                     attachments: attachments, messageID: id) == .delivered)
-        var expected = params
-        // The attachment recording predates the phone's explicit steer mode.
+        let files = await MessageAttachment.toStore(photos)
+        let rawDetails = try await host.call(method: "session.details", params: SessionStop.detailsParams(session: "s", harness: "broca"))
+        let details = try JSONDecoder().decode(SessionStop.Details.self, from: rawDetails)
+        let limits = try #require(details.attachments)
+        await rig.driver.start()
+        rig.driver.tell(.takes(chat: address, limits: .init(limits)))
+        let letter = SendingRig.Rules.Letter(id: id, to: .chat(chat: address, mode: .steer), text: "All twelve from the walk",
+            files: files.map(\.rules), written: TurnedClock.begin)
+        #expect(await rig.driver.send(letter, from: .init(files: files.map(\.new))) == .done(id: id))
+        try #require(await rig.eventually { if case .taken? = rig.driver.message(id)?.state { true } else { false } })
+        let seen = try #require(await host.enqueueParams)
         expected["mode"] = "steer"
         expected["sessionId"] = "ambient"
         expected["callerDirectory"] = "/ambient"
-        let actual = try #require(await host.enqueueParams)
-        #expect(try JSONSerialization.jsonObject(with: actual) as? NSDictionary == NSDictionary(dictionary: expected))
+        #expect(try JSONSerialization.jsonObject(with: seen) as? NSDictionary == NSDictionary(dictionary: expected))
         #expect(await host.sends == 1)
+    }
+
+    /// The model was changed at the computer, so the open chat still offers what the one before took.
+    @Test func aRefusalForItsPhotosReadsWhatTheComputerTakesNow() async throws {
+        let host = AttachmentLimitsHost(details: try AttachmentSamples.data("01-details"),
+                                        enqueueReply: try AttachmentSamples.data("refusal-too_many_files-images"))
+        let rig = SendingRig()
+        rig.computers.follow([host])
+        let session = "attachment-refusal-\(UUID().uuidString)", computer = try #require(host.computerID)
+        let screen = AlfonChatViewController(agentLabel: "A", session: session, client: host, harness: "broca", levelWiring: .fixture(),
+            store: .scratch(), outbox: rig.driver, isForeground: { false }, sessionRoute: .occipital)
+        screen.loadViewIfNeeded()
+        try await wait { screen.composerAttachmentLimits.maxImages == 600 }
+        await host.setDetails(try AttachmentSamples.data("03-details-without-catalog-limits"))
+        let files = await MessageAttachment.toStore((0..<5).map {
+            MessageAttachment(mime: "image/jpeg", filename: "walk-\($0).jpg", data: Data([UInt8($0)]))
+        })
+        let id = OutboxDriver.newID(), chat = SendingRig.Rules.Address(computer: computer, harness: "broca", session: session)
+
+        #expect(await rig.driver.send(.init(id: id, to: .chat(chat: chat, mode: .steer), text: "All five from the walk", files: files.map(\.rules),
+                                            written: TurnedClock.begin), from: .init(files: files.map(\.new))) == .done(id: id))
+
+        try await wait { screen.composerAttachmentLimits.maxImages == 4 }
+        #expect(await host.detailReads == 2)
+        #expect(await host.sends == 1)
+        let message = try #require(rig.driver.message(id))
+        #expect(message.hasStopped && message.files.count == 5)
     }
 }
 
 extension ChatAttachmentLimitsTests {
-    @Test(arguments: ["refusal-too_many_files-images", "refusal-too_many_files-files"])
-    func refusalSamplesRetainStructuredCountsAndPlainCopy(_ name: String) throws {
-        do {
-            _ = try AttachmentSamples.body(name, method: "session.enqueue_user_message")
-            Issue.record("The refused sample was accepted")
-        } catch {
-            #expect(error.managementCode == "too_many_files")
-            #expect(SendFailureDisposition(error) == .notEnqueued)
-            let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date(), route: .occipital)
-            #expect(problem.kind == .refused)
-            let noun = name.hasSuffix("images") ? "photos" : "files"
-            #expect(problem.explanation == "Too many \(noun) for this model: it takes up to 4 in one message.")
-            #expect(error.attachmentCountRefusal?.files == (noun == "files" ? 5 : 0))
-        }
-        let raw = try #require(JSONSerialization.jsonObject(with: AttachmentSamples.data(name)) as? [String: Any])
-        let detail = try JSONDecoder().decode(FedJSONValue.self, from: JSONSerialization.data(withJSONObject: try #require(raw["detail"])))
-        let fed = FedFailure.moduleError(code: "too_many_files", message: "Different prose", detail: detail)
-        #expect(SendProblem.forError(fed, phoneIsOnline: true, at: Date()).kind == .refused)
-        #expect(fed.attachmentCountRefusal != nil)
-    }
-
-    @Test func refusalHoldsEveryPhotoNeverRetriesAndRefreshesTheComposerDetails() async throws {
-        let root = try AttachmentSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let session = "attachment-refusal-\(UUID().uuidString)"
-        let host = AttachmentLimitsHost(details: try AttachmentSamples.data("01-details"),
-            enqueueReply: try AttachmentSamples.data("refusal-too_many_files-images"))
-        let sender = AttachmentLimitsSender(host: host)
-        let sleep = HeldSleep()
-        let outbox = MessageOutbox(sleep: { await sleep.sleep($0) })
-        defer { outbox.stop() }
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let screen = AlfonChatViewController(agentLabel: "A", session: session, sender: sender, client: host,
-            harness: "broca", levelWiring: .fixture(), store: store, outbox: outbox, isForeground: { false }, sessionRoute: .occipital)
-        screen.loadViewIfNeeded()
-        try await wait { screen.composerAttachmentLimits.maxImages == 600 }
-        #expect(await host.detailReads == 1)
-        await host.setDetails(try AttachmentSamples.data("03-details-without-catalog-limits"))
-        let photos = (0..<5).map { _ in attachment("image/jpeg") }
-        let record = SentMessage(text: "Keep these photos")
-        await store.append(record, forSession: session)
-        outbox.enqueue(record: record, session: session, computer: host.computerID, attachments: photos,
-                       sender: sender, store: store, route: .occipital)
-        try await wait { outbox.standing(for: record.id)?.problem?.kind == .refused
-            && screen.composerAttachmentLimits.maxImages == 4 }
-        #expect(await host.detailReads == 2)
-        #expect(await host.sends == 1)
-        #expect(outbox.holds(recordID: record.id))
-        #expect(outbox.standing(for: record.id)?.problem?.explanation
-            == "Too many photos for this model: it takes up to 4 in one message.")
-        await host.setEnqueueReply(try AttachmentSamples.data("02-send-twelve-photos"))
-        outbox.retryAllNow()
-        outbox.networkPathChanged(satisfied: true)
-        let following = SentMessage(text: "A later message")
-        await store.append(following, forSession: session)
-        outbox.enqueue(record: following, session: session, computer: host.computerID, attachments: [],
-                       sender: sender, store: store, route: .occipital)
-        try await wait { !outbox.holds(recordID: following.id) }
-        #expect(await host.sends == 2)
-        let restored = try #require(await outbox.takeForEditing(recordID: record.id))
-        #expect(restored.text == "Keep these photos")
-        #expect(restored.attachments == photos)
-    }
-
-    @Test func promptEncoderUsesDetailsBoundsRatherThanOnlyTheUploadRunnerBounds() async throws {
-        let root = try AttachmentSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let host = AttachmentLimitsHost(details: Data("{\"result\":{\"attachments\":{\"maxImages\":600,\"maxFiles\":4,\"imageBytes\":24000,\"imageLongEdgePx\":320}}}".utf8),
-                                        enqueueReply: try AttachmentSamples.data("02-send-twelve-photos"))
-        let details = SessionStop(client: host, route: .occipital, session: "encoder", harness: "broca")
-        details.open()
-        defer { details.cancel() }
-        try await wait { details.attachmentLimits.imageLongEdgePx == 320 }
-        let image = UIGraphicsImageRenderer(size: CGSize(width: 2800, height: 2400)).image { context in
-            UIColor.systemOrange.setFill()
-            context.fill(CGRect(x: 0, y: 0, width: 2800, height: 2400))
-        }
-        let file = MessageAttachment(mime: "image/png", filename: "photo.png", data: try #require(image.pngData()))
-        let uploader = ChatUpload(client: host, store: ChatUploadStore(root: root.appendingPathComponent("Uploads")))
-        _ = try await uploader.prepare(file, session: "encoder", harness: "broca", messageID: "image", index: 0, prompt: true)
-        let bytes = try #require(await host.finishedImage)
-        #expect(bytes.count < 24_000)
-        let decoded = try #require(UIImage(data: bytes)?.cgImage)
-        #expect(max(decoded.width, decoded.height) == 320)
-        await host.setDetails(Data("{\"result\":{\"attachments\":{\"maxImages\":600,\"maxFiles\":4,\"imageBytes\":1000,\"imageLongEdgePx\":320}}}".utf8))
-        details.refreshDetails()
-        try await wait { details.attachmentLimits.imageBytes == 1000 }
-        _ = try await uploader.prepare(file, session: "encoder", harness: "broca", messageID: "smaller-image", index: 0, prompt: true)
-        #expect(try #require(await host.finishedImage).count < 1000)
-    }
-
     @Test func photoGridUsesTheModelAllowanceInSelectionAndFullCopy() {
         var selection = PhotoGridSelection(capacity: 600, maximumPhotos: 600)
         for index in 0..<600 { #expect(selection.toggle("\(index)") == .selected(index + 1)) }
@@ -328,29 +262,29 @@ extension ChatAttachmentLimitsTests {
         let session = "attachment-composer-\(UUID().uuidString)"
         let host = AttachmentLimitsHost(details: try AttachmentSamples.data("01-details"),
                                         enqueueReply: try AttachmentSamples.data("02-send-twelve-photos"))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = AlfonChatViewController(agentLabel: "A", session: session, sender: AttachmentLimitsSender(host: host),
-            client: host, harness: "broca", levelWiring: .fixture(), outbox: outbox,
+        let outbox = OutboxDriver.scratch()
+        let compositions = ChatCompositionCache()
+        let screen = AlfonChatViewController(agentLabel: "A", session: session,
+            client: host, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: outbox, compositions: compositions,
             photoPreparation: { data, name, _ in MessageAttachment(mime: "image/jpeg", filename: name, data: data) },
             isForeground: { false }, sessionRoute: .occipital)
         screen.loadViewIfNeeded()
         try await wait { screen.composerAttachmentLimits.maxImages == 600 }
         for index in 0..<12 { #expect(screen.stagePickedPhotoData(Data([1]), filename: "photo-\(index).jpg") == nil) }
-        try await wait { ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments.count == 12 }
+        try await wait { compositions.composition(for: session, on: host.computerID).attachments.count == 12 }
         let pdf = root.appendingPathComponent("document.pdf")
         try Data([1, 2, 3]).write(to: pdf)
         screen.documentPicker(UIDocumentPickerViewController(forOpeningContentTypes: [.item]), didPickDocumentsAt: [pdf])
-        try await wait { ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments.count == 13 }
-        let staged = ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments
+        try await wait { compositions.composition(for: session, on: host.computerID).attachments.count == 13 }
+        let staged = compositions.composition(for: session, on: host.computerID).attachments
         #expect(staged.filter { $0.mime.hasPrefix("image/") }.count == 12)
         #expect(staged.filter { !$0.mime.hasPrefix("image/") }.count == 1)
         screen.documentPicker(UIDocumentPickerViewController(forOpeningContentTypes: [.item]),
                               didPickDocumentsAt: [pdf, pdf, pdf, pdf])
-        try await wait { ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments.count == 16 }
-        #expect(ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments.filter { !$0.mime.hasPrefix("image/") }.count == 4)
+        try await wait { compositions.composition(for: session, on: host.computerID).attachments.count == 16 }
+        #expect(compositions.composition(for: session, on: host.computerID).attachments.filter { !$0.mime.hasPrefix("image/") }.count == 4)
         #expect(screen.stagePickedPhotoData(Data([1]), filename: "another-photo.jpg") == nil)
-        try await wait { ChatCompositionCache.shared.composition(for: session, on: host.computerID).attachments.count == 17 }
+        try await wait { compositions.composition(for: session, on: host.computerID).attachments.count == 17 }
     }
 }
 
@@ -358,12 +292,11 @@ extension ChatAttachmentLimitsTests {
     @Test func olderReadersFallBackToFourOfEach() async throws {
         let host = AttachmentLimitsHost(details: Data("{\"result\":{}}".utf8),
                                         enqueueReply: try AttachmentSamples.data("02-send-twelve-photos"))
-        let sender = AttachmentLimitsSender(host: host)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
+        let outbox = OutboxDriver.scratch()
+        let compositions = ChatCompositionCache()
         #expect(await host.detailReads == 0)
-        let routed = AlfonChatViewController(agentLabel: "A", session: UUID().uuidString, sender: sender,
-            client: host, harness: "broca", levelWiring: .fixture(), outbox: outbox, isForeground: { false }, sessionRoute: .occipital)
+        let routed = AlfonChatViewController(agentLabel: "A", session: UUID().uuidString,
+            client: host, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: outbox, compositions: compositions, isForeground: { false }, sessionRoute: .occipital)
         #expect(routed.composerAttachmentLimits == .fallback)
         routed.loadViewIfNeeded()
         try await wait { await host.detailReads == 1 }
@@ -387,7 +320,8 @@ extension ChatAttachmentLimitsTests {
             #expect(limits.filesBytes == limit)
             let reply = try FedManagementClient.decodeReply(
                 body: FileBudgetSamples.data(sendName), method: "session.enqueue_user_message")
-            #expect(EnqueueMessageOutcome(reply: try JSONSerialization.jsonObject(with: reply)) == .delivered)
+            let receipt = try #require(JSONSerialization.jsonObject(with: reply) as? [String: Any])
+            #expect(receipt["ok"] as? Bool == true)
         }
     }
 
@@ -397,10 +331,10 @@ extension ChatAttachmentLimitsTests {
         let session = "file-budget-\(UUID().uuidString)"
         let host = AttachmentLimitsHost(details: try FileBudgetSamples.data("01-details-with-budget"),
                                         enqueueReply: try FileBudgetSamples.data("02-send-within-budget"))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let screen = AlfonChatViewController(agentLabel: "A", session: session, sender: AttachmentLimitsSender(host: host),
-            client: host, harness: "broca", levelWiring: .fixture(), outbox: outbox,
+        let outbox = OutboxDriver.scratch()
+        let compositions = ChatCompositionCache()
+        let screen = AlfonChatViewController(agentLabel: "A", session: session,
+            client: host, harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: outbox, compositions: compositions,
             photoPreparation: { data, name, _ in MessageAttachment(mime: "image/jpeg", filename: name, data: data) },
             isForeground: { false }, sessionRoute: .occipital)
         screen.loadViewIfNeeded()
@@ -432,49 +366,10 @@ extension ChatAttachmentLimitsTests {
 
         screen.removeStagedAttachment(id: try #require(screen.stagedAttachments.last?.id))
         await host.setDetails(try FileBudgetSamples.data("03-details-without-budget"))
-        screen.sessionStop.refreshDetails()
+        screen.sessionStop.observe(.init(runID: "next-run", state: "active", reason: nil, error: nil))
         try await wait { screen.composerAttachmentLimits.filesBytes == nil }
         await screen.stageFiles([refused])
         #expect(screen.stagedAttachments.map(\.filename) == ["photo.jpg", "first.pdf", "second.pdf", "third.pdf", "refused.pdf"])
     }
 
-    @Test(arguments: [true, false])
-    func fileBudgetRefusalHoldsTheMessageWithOrWithoutADisplayedModel(_ hasModelName: Bool) async throws {
-        let root = try AttachmentSamples.scratch()
-        defer { try? FileManager.default.removeItem(at: root) }
-        let session = "file-budget-refusal-\(UUID().uuidString)"
-        let host = AttachmentLimitsHost(details: try FileBudgetSamples.data("01-details-with-budget"),
-                                        enqueueReply: try FileBudgetSamples.data("refusal-files_too_large"))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let store = SentMessageStore(directory: root.appendingPathComponent("Sent"))
-        let record = SentMessage(text: "Keep these files")
-        let attachments = [attachment("application/pdf"), attachment("application/pdf"), attachment("image/jpeg")]
-        await store.append(record, forSession: session)
-        outbox.enqueue(record: record, session: session, computer: host.computerID, attachments: attachments,
-                       sender: AttachmentLimitsSender(host: host), store: store, route: .occipital,
-                       modelName: hasModelName ? "GPT-6.2 Sol" : nil)
-        try await wait { outbox.standing(for: record.id)?.problem?.kind == .refused }
-        let problem = try #require(outbox.standing(for: record.id)?.problem)
-        let model = hasModelName ? "GPT-6.2 Sol" : "this model"
-        let size = ByteCountFormatter.string(fromByteCount: 50_000_002, countStyle: .file)
-        #expect(problem.title == "Files too large")
-        #expect(problem.explanation == "These files are more than \(model) can take in one message (\(size) together). Send them in separate messages.")
-        #expect(problem.detail == "files_too_large")
-        #expect(await host.sends == 1)
-        #expect(outbox.holds(recordID: record.id))
-        let restored = try #require(await outbox.takeForEditing(recordID: record.id))
-        #expect(restored.text == "Keep these files")
-        #expect(restored.attachments == attachments)
-    }
-
-    @Test func fileBudgetRefusalFormatsTheAttemptedTotalNotTheLimit() {
-        let error = FedFailure.moduleError(code: "files_too_large", message: "Don't show these words", detail: .object([
-            "filesBytes": .integer(50_000_000), "bytes": .integer(63_000_000),
-        ]))
-        let problem = SendProblem.forError(error, phoneIsOnline: true, at: Date())
-        let size = ByteCountFormatter.string(fromByteCount: 63_000_000, countStyle: .file)
-        #expect(problem.explanation == "These files are more than this model can take in one message (\(size) together). Send them in separate messages.")
-        #expect(problem.detail == "files_too_large")
-    }
 }

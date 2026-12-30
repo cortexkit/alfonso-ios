@@ -1034,10 +1034,10 @@ import UIKit
     private static func chat(client: any ManagementClient, isRead: Bool = false) async throws -> (AlfonChatViewController, MountedWindow) {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("creature-panel-\(UUID().uuidString)")
         let controller = AlfonChatViewController(
-            agentLabel: "Alfonso", session: "creature-panel-\(UUID().uuidString)", sender: ReadOnlyChatSender(),
+            agentLabel: "Alfonso", session: "creature-panel-\(UUID().uuidString)",
             client: client, harness: "opencode2", levelWiring: .fixture(),
             store: SentMessageStore(directory: directory.appendingPathComponent("sent")),
-            outbox: MessageOutbox(retryInterval: .seconds(3_600)),
+            outbox: .scratch(),
             copies: ChatListCopies(directory: directory.appendingPathComponent("conversation")),
             isForeground: { isRead }, sessionRunner: "pi")
         controller.loadViewIfNeeded()

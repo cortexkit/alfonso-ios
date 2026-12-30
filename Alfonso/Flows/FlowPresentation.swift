@@ -101,7 +101,7 @@ enum FlowPresentation {
         guard served.lastReadFailed else { return nil }
         let time = served.overview.map { overview in
             let date = Date(timeIntervalSince1970: Double(overview.asOfMs) / 1_000)
-            return [PermissionsPresentation.otherDay(date, now: now), PermissionsPresentation.clock(date)].compactMap(\.self).joined(separator: ", ")
+            return [CheckedTime.otherDay(date, now: now), CheckedTime.clock(date)].compactMap(\.self).joined(separator: ", ")
         }
         // A computer that says why has answered, so the sentences about one that didn't would be wrong.
         if let trouble = Trouble(automations: served.causes, on: computerName) {
@@ -298,7 +298,8 @@ enum FlowPresentation {
         guard let allowed = flow.allowedActions else {
             return offersUninstall(flow, computerServesUninstall: served.contains(.uninstall)) ? [.uninstall] : []
         }
-        return FlowAction.allCases.filter { allowed.contains($0) && served.contains($0) }
+        // The computer refuses to resume a flow that a review holds back. That review's card is the way.
+        return FlowAction.allCases.filter { allowed.contains($0) && served.contains($0) && !($0 == .resume && flow.restore != nil) }
     }
 
     /// Whether the page offers Uninstall for a row without `allowed_actions`.

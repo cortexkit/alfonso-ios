@@ -298,7 +298,7 @@ package final class PaperConfirmationContent: UIView {
 }
 
 /// A fitted sheet that scrolls if the safe detent is shorter than its content.
-package final class PaperConfirmationController: UIViewController {
+package final class PaperConfirmationController: UIViewController, UIAdaptivePresentationControllerDelegate {
     package struct RegularForm {
         package let width: CGFloat
         package let bottomBelowWindowCenter: CGFloat
@@ -311,6 +311,7 @@ package final class PaperConfirmationController: UIViewController {
 
     private let prompt: PaperConfirmationContent.Prompt
     private let onConfirm: () -> Void
+    package var onCancel: (() -> Void)?
     private let scroll = UIScrollView()
     private lazy var content = PaperConfirmationContent(prompt, onConfirm: { [weak self] in self?.confirmChoice() },
         onCancel: { [weak self] in self?.cancelConfirmation() })
@@ -348,6 +349,7 @@ package final class PaperConfirmationController: UIViewController {
             configurePageSheet()
         }
         presenter.present(self, animated: animated, completion: completion)
+        if onCancel != nil { presentationController?.delegate = self }
     }
 
     private func fittedDetents() -> [UISheetPresentationController.Detent] {
@@ -378,7 +380,9 @@ package final class PaperConfirmationController: UIViewController {
 
     private func confirmChoice() { dismissChoosing(onConfirm) }
 
-    @objc private func cancelConfirmation() { dismissChoosing(nil) }
+    @objc private func cancelConfirmation() { dismissChoosing(onCancel) }
+
+    package func presentationControllerDidDismiss(_ presentationController: UIPresentationController) { onCancel?() }
 
     private func dismissChoosing(_ completion: (() -> Void)?) {
         guard !dismissalStarted else { return }

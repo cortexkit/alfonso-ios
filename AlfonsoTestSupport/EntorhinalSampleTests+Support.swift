@@ -29,3 +29,12 @@ enum EntorhinalSamples {
         SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
     }
 }
+
+extension EntorhinalSamples {
+    /// Where the directory's recorded `agent.where_many` reply says that the agents are.
+    static func locations(_ name: String = "where-many-hub-mixed.json") throws -> [AgentLocation] {
+        let record = try #require(try records(sessions, name).first)
+        let method = try #require(record["op"] as? String)
+        return try JSONDecoder().decode(AgentLocationsReply.self, from: served(record, method: method)).agents
+    }
+}

@@ -2,7 +2,6 @@ import Foundation
 import Observation
 import SignedKit
 import SubcFed
-import Synchronization
 
 /// Pausing, resuming and stopping one worker from its open card. What can be pressed and what an answer means is decided by the rules that
 /// all Alfonso apps share (`WorkerRules`); this class tells them what happens and does what they order.
@@ -48,7 +47,7 @@ final class WorkerControl {
     @ObservationIgnored private var link: Link?
     @ObservationIgnored private var hasAskedForLink = false
     @ObservationIgnored private var reads: [UInt64: Task<Void, Never>] = [:]
-    @ObservationIgnored private var changes: [UInt64: Permit] = [:]
+    @ObservationIgnored private var changes: [UInt64: SendPermit] = [:]
     @ObservationIgnored private var timer: Task<Void, Never>?
     @ObservationIgnored private var timerAt: Int64?
     @ObservationIgnored private var isClosed = false
@@ -216,7 +215,7 @@ final class WorkerControl {
             reads.removeValue(forKey: number)?.cancel()
             reading = .none
         case let .send(number, execution, action):
-            let permit = Permit()
+            let permit = SendPermit()
             changes[number] = permit
             // Holds on to this object, because the answer still counts when the card is gone.
             Task { [client] in
@@ -260,7 +259,7 @@ final class WorkerControl {
 
     /// Sends the change once. If its reply is lost, the connection's own record may still know how it ended; the change isn't sent again.
     private static func change(_ execution: String, _ action: WorkerRules.Action, on client: any ManagementClient,
-                               permit: Permit) async -> WorkerRules.End {
+                               permit: SendPermit) async -> WorkerRules.End {
         let method = FedOperation.workerControl.rawValue
         do {
             let reply = try await FollowedChange.run { maySend in
@@ -291,12 +290,5 @@ final class WorkerControl {
             return .refused(code: "fed_not_exposed", detail: nil)
         }
         return .lost
-    }
-
-    /// Whether a change may still leave the phone. The connection asks just before it writes.
-    private final class Permit: Sendable {
-        private let valid = Mutex(true)
-        var isValid: Bool { valid.withLock { $0 } }
-        func revoke() { valid.withLock { $0 = false } }
     }
 }

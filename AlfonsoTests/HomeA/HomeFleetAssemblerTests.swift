@@ -40,7 +40,7 @@ struct HomeFleetAssemblerTests {
         return try JSONDecoder().decode(AskRequest.self, from: data)
     }
 
-    @Test func asksAttributeBySessionAndBlockingDominatesTheDock() throws {
+    @Test func asksAttributeBySessionAndMarkTheirAgent() throws {
         let rows = [
             try fleetRow(id: "calm", session: "ses_calm"),
             try fleetRow(id: "asked", session: "ses_asked"),
@@ -50,63 +50,57 @@ struct HomeFleetAssemblerTests {
             try ask(session: "ses_asked", blocking: false),
             try ask(session: "ses_stopped", blocking: true),
         ]
-        let assembly = HomeFleetAssembler.assemble(
-            rows: rows, pendingAsks: asks, activeID: "calm",
-            filter: FleetFilter(), face: { _ in nil })
+        let items = HomeFleetAssembler.assemble(
+            rows: rows, pendingAsks: asks, order: ["stopped", "calm", "asked"],
+            filter: FleetFilter(), face: { _ in nil }).dockItems
 
-        let stopped = try #require(assembly.inputs.first { $0.agentID == "stopped" })
-        #expect(stopped.blockingAskCount == 1)
-        let asked = try #require(assembly.inputs.first { $0.agentID == "asked" })
-        #expect(asked.blockingAskCount == 0)
-        #expect(asked.pendingAskCount == 1)
-        // Active stays centered; the blocked agent takes an adjacent slot.
-        #expect(assembly.dockItems[assembly.focusedIndex].agentID == "calm")
-        let neighbours = [
-            assembly.dockItems[safe: assembly.focusedIndex - 1]?.agentID,
-            assembly.dockItems[safe: assembly.focusedIndex + 1]?.agentID,
-        ].compactMap { $0 }
-        #expect(neighbours.contains("stopped"))
+        #expect(items.map(\.agentID) == ["stopped", "calm", "asked"])
         // Both agents with a waiting ask show a count badge, and the one whose
         // ask is blocking is marked as such; the agent with nothing waiting
         // has no badge.
-        let stoppedItem = try #require(assembly.dockItems.first { $0.agentID == "stopped" })
-        #expect(stoppedItem.waitingCount == 1 && stoppedItem.isBlocking)
-        let askedItem = try #require(assembly.dockItems.first { $0.agentID == "asked" })
-        #expect(askedItem.waitingCount == 1 && !askedItem.isBlocking)
-        #expect(assembly.dockItems.first { $0.agentID == "calm" }?.needsAttention == false)
+        #expect(items.map(\.waitingCount) == [1, 0, 1])
+        #expect(items.map(\.isBlocking) == [true, false, false])
+        #expect(items.map(\.needsAttention) == [true, false, true])
+    }
+
+    /// The rules leave out one that rests in the archive.
+    @Test func oneWithoutAPlaceInTheOrderIsNotThere() throws {
+        let rows = try [("zoe", "Zoe"), ("ben", "Ben"), ("ada", "Ada"), ("kim", "Kim")].map { try fleetRow(id: $0.0, name: $0.1, session: $0.0) }
+        let items = HomeFleetAssembler.assemble(
+            rows: rows, pendingAsks: [], order: ["kim", "gone", "ada"], filter: FleetFilter(), face: { _ in nil }).dockItems
+        #expect(items.map(\.agentID) == ["kim", "ada"])
+        let unordered = HomeFleetAssembler.assemble(rows: rows, pendingAsks: [], order: nil, filter: FleetFilter(), face: { _ in nil }).dockItems
+        #expect(unordered.map(\.agentID) == ["ada", "ben", "kim", "zoe"])
     }
 
     /// The dot on the filter's button is for those that the filter leaves out, not for those on the strip.
     @Test func onlyAHiddenFonsoThatWaitsIsWorthADot() throws {
         let rows = [try fleetRow(id: "ios", session: "s1", project: "alfonso-ios"), try fleetRow(id: "pf", session: "s2", project: "prefrontal")]
-        func hides(_ sessions: String..., filter: FleetFilter = FleetFilter(projects: ["alfonso-ios"])) throws -> Bool {
+        func hides(_ sessions: String..., filter: FleetFilter = FleetFilter(projects: ["alfonso-ios"]), archived: String? = nil) throws -> Bool {
             HomeFleetAssembler.assemble(
-                rows: rows, pendingAsks: try sessions.map { try ask(session: $0, blocking: false) }, activeID: nil, filter: filter,
-                face: { _ in nil }).hidesWaiting
+                rows: rows, pendingAsks: try sessions.map { try ask(session: $0, blocking: false) }, order: nil, filter: filter,
+                isArchived: { $0 == archived }, face: { _ in nil }).hidesWaiting
         }
         #expect(try !hides())
         #expect(try !hides("s1"), "the one that waits is on the strip")
         #expect(try hides("s2"))
         #expect(try hides("s1", "s2"))
+        #expect(try !hides("s2", archived: "pf"))
         #expect(try !hides("s1", "s2", filter: FleetFilter()))
     }
 
-    @Test func filterHidesRowsBeforeArrangementAndFocusFallsBackToNeediest() throws {
+    @Test func theFilterHidesAgentsButNotTheirRowsInTheDrawer() throws {
         let rows = [
             try fleetRow(id: "ios", session: "s1", project: "alfonso-ios"),
-            try fleetRow(id: "pf", session: "s2", statusState: "blocked",
-                         project: "prefrontal"),
+            try fleetRow(id: "pf", session: "s2", project: "prefrontal"),
         ]
         var filter = FleetFilter()
         filter.projects = ["prefrontal"]
         let assembly = HomeFleetAssembler.assemble(
-            rows: rows, pendingAsks: [], activeID: "ios",
+            rows: rows, pendingAsks: [], order: ["ios", "pf"],
             filter: filter, face: { _ in nil })
 
-        // The filtered-out active agent cannot stay focused; focus falls to
-        // the neediest survivor rather than an absent agent.
         #expect(assembly.dockItems.map(\DockItem.agentID) == ["pf"])
-        #expect(assembly.dockItems[assembly.focusedIndex].agentID == "pf")
         // Filter rows still describe the WHOLE fleet so the drawer's counts
         // read "1 of 2", not "1 of 1".
         #expect(assembly.filterRows.count == 2)
@@ -124,7 +118,7 @@ struct HomeFleetAssemblerTests {
             try fleetRow(id: "dup", name: "Second", session: "ses_second"),
         ]
         let assembly = HomeFleetAssembler.assemble(
-            rows: rows, pendingAsks: [], activeID: "dup",
+            rows: rows, pendingAsks: [], order: nil,
             filter: FleetFilter(), face: { _ in nil })
 
         let ids = assembly.dockItems.map(\DockItem.agentID)
@@ -136,16 +130,10 @@ struct HomeFleetAssemblerTests {
     @Test func missingDisplayDataFallsBackWithoutFabrication() throws {
         let row = try fleetRow(id: "bare", session: "ses_bare")
         let assembly = HomeFleetAssembler.assemble(
-            rows: [row], pendingAsks: [], activeID: nil,
+            rows: [row], pendingAsks: [], order: nil,
             filter: FleetFilter(), face: { _ in nil })
         #expect(assembly.dockItems.first?.displayName == "Fonso")
         #expect(assembly.filterRows.first?.project == nil)
         #expect(assembly.filterRows.first?.workspace == nil)
-    }
-}
-
-private extension Array {
-    subscript(safe index: Int) -> Element? {
-        indices.contains(index) ? self[index] : nil
     }
 }

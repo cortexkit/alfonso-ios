@@ -72,6 +72,8 @@ final class PairComputerController: PairingPaperPage {
         let computers: [AccountComputer]
         /// With one computer alone, there's none that could confirm it.
         let canConfirm: Bool
+        /// A person can take a computer out of the account that this phone never paired. That stands on the computer's own page.
+        let offersRemoval: Bool
         let failed: Bool
         let unfinished: String?
         let deletion: AccountDeletionPresentation?
@@ -79,12 +81,17 @@ final class PairComputerController: PairingPaperPage {
 
     private let environment: AppEnvironment
     private let flow: PairingFlowModel
+    private let removeComputer: OpenComputerRemoval?
+    private let canRemove: () -> Bool
     private let list: PairingComputerList
     private var loadTask: Task<Void, Never>?
     private(set) weak var pairingScanner: QRPairingController?
 
-    init(model: PairingFlowModel, environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil) {
+    init(model: PairingFlowModel, environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil,
+         removeComputer: OpenComputerRemoval? = nil, canRemove: (() -> Bool)? = nil) {
         self.environment = environment
+        self.removeComputer = removeComputer
+        self.canRemove = canRemove ?? { RemoveComputerOffer.allowed(in: environment) }
         flow = model
         list = PairingComputerList(environment: environment, fixtureComputers: fixtureComputers) { computer in
             await Self.save(computer, environment: environment, flow: model)
@@ -155,6 +162,7 @@ final class PairComputerController: PairingPaperPage {
         let computers = list.accountComputers?.offered(paired: paired, phoneKeyHex: list.phoneKeyHex) ?? []
         return State(computers: computers,
               canConfirm: computers.first.map { list.accountComputers?.hasConfirmer(for: $0, phoneKeyHex: list.phoneKeyHex) == true } ?? false,
+              offersRemoval: removeComputer != nil && canRemove(),
               failed: list.accountComputers?.readState == .failed,
               unfinished: list.remotePairing.flatMap { $0.hasUnfinished ? $0.unfinishedText : nil },
               deletion: environment.accountDeletion?.presentation)
@@ -192,7 +200,8 @@ final class PairComputerController: PairingPaperPage {
             .inset(x: PairingPaperMenu.inset, width: width)]
         if !state.computers.isEmpty || state.failed {
             var rows = state.computers.map { computer -> MenuBox in
-                let space = state.canConfirm ? menu.inner - arrow.size.width - PairingPaperMenu.iconGap : menu.inner
+                let opens = state.canConfirm || state.offersRemoval
+                let space = opens ? menu.inner - arrow.size.width - PairingPaperMenu.iconGap : menu.inner
                 let dot = MenuBox.dot(7, color: computer.online ? PaperPalette.moss : PaperPalette.inkFaint)
                 let status = (computer.online ? String(localized: .Pairing.accountOnline) : String(localized: .Pairing.accountOffline))
                     + (state.canConfirm ? "" : " · " + String(localized: .Pairing.accountNotPaired))
@@ -200,7 +209,7 @@ final class PairComputerController: PairingPaperPage {
                 let copy = MenuBox.column([menu.body(name, width: space),
                     .line([dot, menu.meta(status, width: space - dot.size.width - PairingPaperMenu.detailGap)], gap: PairingPaperMenu.detailGap)],
                     gap: PairingPaperMenu.detailGap)
-                guard state.canConfirm else { return menu.row(copy).combined("\(name), \(status)") }
+                guard opens else { return menu.row(copy).combined("\(name), \(status)") }
                 return menu.row(menu.trailing(copy, arrow)).action("\(name), \(status)") { [weak self] in
                     self?.open(.remote(computer))
                 }
@@ -235,7 +244,8 @@ final class PairComputerController: PairingPaperPage {
             presentPairingScanner(scanner)
         case let .remote(computer):
             guard let remote = list.remotePairing, let target = list.accountComputers?.remoteTarget(for: computer) else { return }
-            let screen = RemotePairingInstructions(target: target, model: remote, computerList: self)
+            let screen = RemotePairingInstructions(target: target, model: remote, canConfirm: state.canConfirm, computerList: self,
+                canRemove: canRemove, removeComputer: removeComputer)
             navigationController.pushViewController(screen, animated: true)
         case .unfinished:
             guard let remote = list.remotePairing, remote.openUnfinished() != nil else { return }

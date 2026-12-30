@@ -325,7 +325,8 @@ private func transcriber(
         let session = VoiceMessageSession(store: VoiceRecordingStore(directory: folder), recorder: FakeVoiceRecorder(),
             transcribe: { try await subject.transcribe($0) }, now: { time }, microphone: { .granted }, haptic: { _ in })
         let chat = AlfonChatViewController(agentLabel: "First", session: UUID().uuidString,
-            sender: ChatScreenSupport.SilentSender(), client: ChatListComputer(), harness: "broca", levelWiring: .fixture(), sessionRoute: nil)
+            client: ChatListComputer(), harness: "broca", levelWiring: .fixture(),
+            store: SentMessageStore(directory: folder.appendingPathComponent("Sent")), outbox: .scratch(), sessionRoute: nil)
         chat.voiceSession = session
         chat.voiceWordList = VoiceTranscriberTestsHelpers.wordList
         chat.linkScope.reviewTarget = ReviewTarget(agentID: "example-agent", agentName: "First")

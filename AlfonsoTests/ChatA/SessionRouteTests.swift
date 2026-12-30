@@ -14,13 +14,13 @@ struct SessionRouteTests {
         let client = RouteComputer(session: session, lookup: Self.row(runner: "broca", session: session))
         let clock = ReadTestClock()
         let registry = SessionRouteRegistry()
-        let outbox = MessageOutbox()
-        let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: registry,
+        let outbox = OutboxDriver.scratch()
+        let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, sentMessages: .scratch(), routeRegistry: registry,
             fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
-        defer { coordinator.stopPolling(); coordinator.stopWatches(); outbox.stop() }
+        defer { coordinator.stopPolling(); coordinator.stopWatches() }
         #expect(await coordinator.pollOnce())
         #expect(await WatchTestSupport.eventually {
             await client.lookupCount == 1 && coordinator.sessionRouteLookupCount == 0
@@ -160,11 +160,13 @@ struct SessionRouteTests {
             let reader = binding.reader(over: client, allowsStop: true)
             _ = try await reader.call(method: FedOperation.sessionChatRead.rawValue, params: ["session": "s", "harness": harness])
             _ = try await reader.call(method: FedOperation.sessionStop.rawValue, params: ["session": "s", "harness": harness])
-            let sender = SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: route,
-                                            lifetime: binding.lifetime, harness: harness)
-            #expect(try await sender.send("hello", [], clientMessageID: "stable-id") == .delivered)
-            let uploader = ChatUpload(client: try #require(ModuleRoutedClient.sessionSender(over: client)))
-            _ = try await uploader.request(.uploadBegin, params: ["session": "s", "harness": harness, "name": "photo.jpg"])
+            let request = SendingCalls(client: { _ in client })
+            let send = try JSONSerialization.data(withJSONObject: ["session": "s", "harness": harness, "text": "hello", "clientMessageId": "stable-id"])
+            let end = await request.run(.init(computer: "route-computer", service: "occipital", operation: "session.enqueue_user_message", params: send))
+            guard case .answered = end else { Issue.record("enqueue did not answer"); return }
+            let begin = try JSONSerialization.data(withJSONObject: ["session": "s", "harness": harness, "name": "photo.jpg"])
+            let upload = await request.run(.init(computer: "route-computer", service: "occipital", operation: "upload.begin", params: begin))
+            guard case .answered = upload else { Issue.record("upload begin did not answer"); return }
             let calls = await client.sessionCalls
             #expect(calls.map(\.method) == ["session.chat_read", "session.stop", "session.enqueue_user_message", "upload.begin"])
             for call in calls {
@@ -172,35 +174,6 @@ struct SessionRouteTests {
                 #expect(call.params["harness"] as? String == harness)
             }
         }
-    }
-
-    @Test func aRealPreSwitchOutboxFileStillDecodesAndSendsThroughOccipital() async throws {
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let folder = directory.appendingPathComponent("saved-message")
-        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-        let fixture = TestFolders.fixtures
-            .appendingPathComponent("pre-occipital-outbox/entry.json")
-        try FileManager.default.copyItem(at: fixture, to: folder.appendingPathComponent("entry.json"))
-        let persistence = OutboxPersistence(directory: directory)
-        let stored = try #require(await persistence.loadAll().first?.message)
-        #expect(stored.route == .occipital && stored.lastAttemptRoute == .occipital)
-        #expect(stored.createdAt == Date(timeIntervalSince1970: 1_700_000_000))
-        let registry = SessionRouteRegistry()
-        let client = RouteComputer(session: "s", lookup: nil)
-        registry.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: "s", route: .occipital), computerID: client.computerID)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        await outbox.start(persistence: persistence) { session, computer in
-            SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session,
-                                     computerID: computer, registry: registry)
-        }
-        #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: stored.recordID) })
-        let call = try #require(await client.sessionCalls.first)
-        #expect(call.module == "occipital")
-        #expect(call.params["clientMessageId"] as? String == "pre-switch-message")
-        #expect(call.params["text"] as? String == "saved before the reader switch")
-        #expect(call.params["harness"] as? String == "opencode")
     }
 
     @Test func savedSharesMoveTheReaderButKeepTheirHarnessAndIdentity() throws {
@@ -274,11 +247,7 @@ struct SessionRouteTests {
                 method: FedOperation.sessionChatRead.rawValue, params: ["session": "s"])
             Issue.record("an authoritative unsupported runner kept the old reader")
         } catch {}
-        let sender = SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: updated.route, lifetime: updated.lifetime)
-        do {
-            _ = try await sender.send("waiting", [], clientMessageID: "unchanged-id")
-            Issue.record("an authoritative unsupported runner kept the old sender")
-        } catch { #expect(SendFailureDisposition(error) == .notEnqueued) }
+        #expect(updated.route == nil && !old.lifetime.isActive)
         #expect(await client.sessionCalls.count == 1)
         await watch.cancel()
     }
@@ -382,7 +351,7 @@ struct SessionRouteTests {
         await client.holdNextLookup()
         var details: DetailsRoute?
         let coordinator = HomeShellLiveCoordinator(client: client, pushDetails: { details = $0 },
-                                                   routeRegistry: registry, fleetCache: nil)
+                                                   outbox: .scratch(), sentMessages: .scratch(), routeRegistry: registry, fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
@@ -436,7 +405,7 @@ struct SessionRouteTests {
             computerID: client.computerID)
         await client.holdNextLookup()
         let registry = SessionRouteRegistry(proofFile: file)
-        let coordinator = HomeShellLiveCoordinator(client: client, routeRegistry: registry, fleetCache: nil)
+        let coordinator = HomeShellLiveCoordinator(client: client, outbox: .scratch(), sentMessages: .scratch(), routeRegistry: registry, fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
@@ -449,10 +418,8 @@ struct SessionRouteTests {
         #expect(await WatchTestSupport.eventually { await client.hasHeldLookup })
         // A watch on the chat's route generation, opened as the chat's own
         // list opens it: a rebuild closes that generation.
-        let gate = try #require(registry.gate(base: LiveAlfonChatSender(client: client, session: session),
-                                              session: session, computerID: client.computerID))
-        let reader = SessionRouteClient(base: ModuleRoutedClient.sessionReader(over: client), lifetime: gate.lifetime,
-                                        computerID: client.computerID)
+        let gate = registry.binding(computer: 0, computerID: client.computerID, harness: "opencode", session: session)
+        let reader = gate.reader(over: client)
         let method = FedOperation.sessionChatWatch.rawValue
         let opened = try await reader.watch(method: method, params: ["session": session, "harness": "opencode"])
         let watch = try #require(await client.moduleWatches[method]?.first)
@@ -479,11 +446,6 @@ struct SessionRouteTests {
             _ = try await reader.watch(method: FedOperation.sessionChatWatch.rawValue, params: ["session": "s"])
             Issue.record("unresolved route accepted a watch")
         } catch {}
-        let sender = SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: route, lifetime: binding.lifetime)
-        do {
-            _ = try await sender.send("held", [], clientMessageID: "fixed-id")
-            Issue.record("unresolved route accepted a send")
-        } catch { #expect(SendFailureDisposition(error) == .notEnqueued) }
         #expect(await client.sessionCalls.isEmpty)
     }
 
@@ -514,7 +476,7 @@ extension SessionRouteTests {
         let client = RouteComputer(session: session, lookup: Self.row(runner: "unsupported", session: session))
         let clock = ReadTestClock()
         let registry = SessionRouteRegistry()
-        let coordinator = HomeShellLiveCoordinator(client: client, routeRegistry: registry,
+        let coordinator = HomeShellLiveCoordinator(client: client, outbox: .scratch(), sentMessages: .scratch(), routeRegistry: registry,
             fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -522,11 +484,7 @@ extension SessionRouteTests {
         defer { coordinator.stopPolling(); coordinator.stopWatches() }
         await coordinator.pollOnce()
         _ = coordinator.chatController(for: agent)
-        #expect(await WatchTestSupport.eventually {
-            await client.lookupCount == 1
-                && registry.gate(base: ScriptedSender([]), session: session,
-                                 computerID: client.computerID)?.confirmedThisLaunch == true
-        })
+        try #require(await WatchTestSupport.eventually { await client.lookupCount == 1 })
         let unavailable = coordinator.chatController(for: agent)
         #expect(await client.sessionCalls.isEmpty)
         clock.advance(59)
@@ -542,57 +500,6 @@ extension SessionRouteTests {
                                 harness: "opencode", session: session).route == .occipital)
     }
 
-    @Test func aConfirmingLookupKeepsTheInFlightSendsLifetimeAndDeliversItsReceipt() async throws {
-        let client = RouteComputer(session: "s", lookup: Self.row(runner: "broca"))
-        let binding = SessionRouteBinding(computer: 0, harness: "opencode", session: "s", route: .occipital, runner: "broca")
-        let registry = SessionRouteRegistry()
-        registry.publish(binding, computerID: client.computerID)
-        await client.holdReadAndSend()
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let store = SentMessageStore(directory: directory)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let record = SentMessage(text: "a confirming lookup must not cancel this send")
-        let (deliveries, receipt) = AsyncStream<String>.makeStream(bufferingPolicy: .bufferingNewest(1))
-        defer { receipt.finish() }
-        outbox.observe(session: "s", owner: outbox) { event in
-            if case let .delivered(id, _) = event { receipt.yield(id) }
-        }
-        await store.append(record, forSession: "s")
-        outbox.enqueue(record: record, session: "s", computer: client.computerID, attachments: [],
-                       sender: SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: "s"), session: "s", computerID: client.computerID, registry: registry), store: store)
-        #expect(await WatchTestSupport.eventually { await client.sessionCalls.contains { $0.method == "session.enqueue_user_message" } })
-        let lookup = await SessionRouteResolver.lookup(client: client, agentID: agent, harness: "opencode", session: "s")
-        #expect(lookup == .resolved(.occipital, runner: "broca"))
-        let confirmed = binding.refreshed(with: lookup)
-        registry.publish(confirmed, computerID: client.computerID)
-        #expect(confirmed === binding)
-        #expect(confirmed.lifetime === binding.lifetime)
-        #expect(binding.lifetime.isActive)
-        await client.releaseOldWork()
-        // Acceptance removes the dispatch entry before the receipt is saved.
-        var delivered = deliveries.makeAsyncIterator()
-        #expect(await delivered.next() == record.id)
-        #expect(!outbox.holds(recordID: record.id))
-        #expect(await store.messages(forSession: "s").first?.deliveredAt != nil)
-        #expect(outbox.visibleProblem(for: record.id) == nil)
-    }
-
-    @Test func aRouteMoveCancelsItsInFlightSenderAndDiscardsTheOutcome() async {
-        let base = CancellableRouteTestSender()
-        let lifetime = SessionRouteLifetime()
-        let sender = SessionRouteSender(base: base, route: .occipital, lifetime: lifetime)
-        let sending = Task { try await sender.send("in flight", [], clientMessageID: "fixed-id") }
-        #expect(await WatchTestSupport.eventually { await base.started })
-        lifetime.invalidate()
-        do {
-            _ = try await sending.value
-            Issue.record("A cancelled route returned a delivery outcome")
-        } catch { #expect(error is CancellationError) }
-        #expect(await base.cancelled)
-    }
-
     @Test func aBindingChangeRebuildsHomeAndLookupFailuresDoNot() async throws {
         let client = RouteComputer(session: "s_\(UUID().uuidString)", lookup: Self.row(runner: "broca"))
         let clock = ReadTestClock()
@@ -600,7 +507,7 @@ extension SessionRouteTests {
         defer { try? FileManager.default.removeItem(at: directory) }
         let coordinator = HomeShellLiveCoordinator(
             client: client, boardSnapshots: BoardSnapshotStore(directory: directory),
-            outbox: MessageOutbox(), fleetCache: nil, now: clock.now)
+            outbox: OutboxDriver.scratch(), sentMessages: .scratch(), fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         coordinator.attach(to: home)
         // A chat is read only while its page stands in a window.
@@ -643,12 +550,10 @@ extension SessionRouteTests {
         #expect(await client.sessionCalls.filter { $0.method == method }.allSatisfy { $0.module == "occipital" })
     }
 
-    /// The Fonso went to another runner while a read, a watch and a send were
-    /// under way. What they still bring belongs to a chat that is gone, and the
-    /// send isn't repeated by itself.
+    /// Once the session route changes, an old read and watch can't change the open chat.
     @Test func aRouteChangeDropsWhatTheOldRouteStillAnswers() async throws {
         let client = RouteComputer(session: "s", lookup: nil)
-        await client.holdReadAndSend()
+        await client.holdRead()
         let old = SessionRouteBinding(computer: 0, harness: "opencode", session: "s", route: .occipital, runner: "broca")
         let params: [String: any Sendable] = ["session": "s", "harness": "opencode"]
         let read = Task { try await old.reader(over: client).call(method: FedOperation.sessionChatRead.rawValue, params: params) }
@@ -659,10 +564,7 @@ extension SessionRouteTests {
                 if case .notice(let data) = event { notices.append(data) }
             }
         }
-        let sender = SessionRouteSender(
-            base: LiveAlfonChatSender(client: client, session: "s"), route: .occipital, lifetime: old.lifetime, harness: "opencode")
-        let sendTask = Task { try await sender.send("keep this id", [], clientMessageID: "fixed-id") }
-        #expect(await WatchTestSupport.eventually { await client.hasHeldReadAndSend })
+        try #require(await WatchTestSupport.eventually { await client.hasHeldRead })
 
         let new = old.refreshed(with: .resolved(.occipital, runner: "thalamus-harness"))
         let answer = try await new.reader(over: client).call(method: FedOperation.sessionChatRead.rawValue, params: params)
@@ -672,130 +574,11 @@ extension SessionRouteTests {
             _ = try await read.value
             Issue.record("A late read crossed the route lifetime fence")
         } catch { #expect(error is CancellationError) }
-        do {
-            _ = try await sendTask.value
-            Issue.record("A late send reply crossed the route lifetime fence")
-        } catch { #expect(error is CancellationError) }
         await noticeTask.value
         #expect(notices.isEmpty)
         #expect(client.oldWatch.cancelCalled)
-        let sends = await client.sessionCalls.filter { $0.method == FedOperation.sessionEnqueueUserMessage.rawValue }
-        #expect(sends.count == 1)
-        #expect(sends.first?.module == "occipital")
-        #expect(sends.first?.params["clientMessageId"] as? String == "fixed-id")
+        #expect(await client.sessionCalls.allSatisfy { $0.method != FedOperation.sessionEnqueueUserMessage.rawValue })
         #expect(new.route == .occipital)
-    }
-
-    @Test func anOccipitalSendIsDeliveredThroughItsOwnModuleByTheOutbox() async throws {
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let client = RouteComputer(session: "s", lookup: nil)
-        let lifetime = SessionRouteLifetime()
-        let sender = SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: .occipital, lifetime: lifetime, harness: "opencode")
-        let store = SentMessageStore(directory: directory)
-        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
-        defer { outbox.stop() }
-        let record = SentMessage(text: "routed send")
-        await store.append(record, forSession: "s")
-        outbox.enqueue(record: record, session: "s", computer: client.computerID, attachments: [], sender: sender, store: store)
-        #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: record.id) })
-        #expect(await store.messages(forSession: "s").map(\.id) == [record.id])
-        let call = try #require(await client.sessionCalls.first)
-        #expect(call.module == "occipital")
-        #expect(call.params["clientMessageId"] as? String == record.id)
-    }
-
-    @Test func restoredEntriesWaitForAProvenRouteThenDispatchToItsService() async throws {
-        for route in [SessionRoute.occipital] {
-            let directory = Self.directory()
-            defer { try? FileManager.default.removeItem(at: directory) }
-            let registry = SessionRouteRegistry()
-            let client = RouteComputer(session: "s", lookup: nil)
-            let persistence = OutboxPersistence(directory: directory)
-            let id = UUID().uuidString
-            await persistence.save(.init(
-                recordID: id, session: "s", text: "restored", createdAt: Date(), attachments: [],
-                phase: .pending, problem: nil, mayHaveArrived: false, computer: client.computerID), attachments: [])
-            let outbox = MessageOutbox(retryInterval: .seconds(3_600))
-            defer { outbox.stop() }
-            await outbox.start(persistence: persistence) { session, computer in
-                SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session), session: session,
-                                         computerID: computer, registry: registry)
-            }
-            #expect(await WatchTestSupport.eventually { outbox.standing(for: id)?.provablyUnsent == true })
-            #expect(await client.sessionCalls.isEmpty)
-            #expect(outbox.holds(recordID: id))
-            let harness = route == .occipital ? "broca" : "opencode"
-            registry.publish(SessionRouteBinding(computer: 0, harness: harness, session: "s", route: route), computerID: client.computerID)
-            outbox.retryAllNow()
-            #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: id) })
-            let sends = await client.sessionCalls
-            #expect(sends.count == 1)
-            #expect(sends.first?.params["clientMessageId"] as? String == id)
-            #expect(sends.first?.module == "occipital")
-            #expect(sends.first?.params["harness"] as? String == harness)
-        }
-    }
-
-    @Test func importedUnsentHeadSharesWaitUntilTheirRoutePermitsSending() async throws {
-        for route: SessionRoute? in [nil, .occipital] {
-            let directory = Self.directory()
-            defer { try? FileManager.default.removeItem(at: directory) }
-            let registry = SessionRouteRegistry()
-            let client = RouteComputer(session: "s", lookup: nil)
-            let outbox = MessageOutbox(retryInterval: .seconds(3_600))
-            let store = SentMessageStore(directory: directory.appendingPathComponent("sent"))
-            let id = UUID().uuidString
-            let inbox = directory.appendingPathComponent("inbox")
-            try ShareInboxItem(
-                id: id, createdAt: Date(),
-                target: .agent(agentId: "agent_route", session: "s", harness: "opencode", computer: "route-computer"),
-                text: "shared link", state: .notSent).save(to: inbox)
-            registry.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: "s", route: route), computerID: client.computerID)
-            let importer = ShareInboxImporter(
-                root: inbox, outbox: outbox, store: store, client: { _ in client },
-                makeSender: { client, session in
-                    SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session),
-                                             session: session, computerID: client.computerID, registry: registry)
-                }, onShareRefused: { Issue.record("Unexpected share refusal: \($0)") })
-            await importer.drain()
-            #expect(ShareInboxItem.loadAll(from: inbox).isEmpty)
-            #expect(await store.messages(forSession: "s").map(\.id) == [id])
-            if route != nil {
-                #expect(await WatchTestSupport.eventually { !outbox.holds(recordID: id) })
-                #expect(await client.sessionCalls.count == 1)
-                #expect(await client.sessionCalls.first?.params["clientMessageId"] as? String == id)
-                #expect(await client.sessionCalls.first?.params["harness"] as? String == (route == .occipital ? "opencode" : nil))
-            } else {
-                #expect(await WatchTestSupport.eventually { outbox.standing(for: id)?.provablyUnsent == true })
-                #expect(outbox.holds(recordID: id))
-                #expect(await client.sessionCalls.isEmpty)
-                await outbox.delete(recordID: id)
-            }
-        }
-    }
-
-    @Test func privateRouteGuardsAreWiredBeforeControllerEffects() throws {
-        let root = TestFolders.repository
-        let home = try String(contentsOf: root.appendingPathComponent("Alfonso/Home/HomeShellLiveHost.swift"), encoding: .utf8)
-        #expect(home.contains("|| changedRoutes.contains(id)"))
-        #expect(home.contains("?.invalidateSessionRoute()"))
-        #expect(home.contains("sessionReader(for: agentID, binding: binding, over: client(for: agentID))"))
-        #expect(home.contains("sessionReader(for: agentID, binding: binding, over: client)"))
-        #expect(home.contains("self.requestSessionRoute(for: id, force: true)"))
-        let chat = try AlfonChatSource.read()
-        #expect(chat.contains("guard routeIsActive, sessionRoute != nil else { return }"))
-        let app = try String(contentsOf: root.appendingPathComponent("Alfonso/AppEnvironment.swift"), encoding: .utf8)
-        let factory = try #require(app.range(of: "await outbox.start(persistence: persistence"))
-        let end = try #require(app.range(of: "if takesShares { startShareInbox() }", range: factory.upperBound..<app.endIndex))
-        #expect(app[factory.lowerBound..<end.lowerBound].contains("self?.outboxSender(session: session, computer: computer)"))
-        let resolver = try #require(app.range(of: "func outboxSender(session:"))
-        let nextMethod = try #require(app.range(of: "func addPairedComputer(", range: resolver.upperBound..<app.endIndex))
-        let body = app[resolver.lowerBound..<nextMethod.lowerBound]
-        #expect(body.contains("return SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: session),"))
-        #expect(body.contains("session: session, computerID: client.computerID)"))
-        let importer = try #require(app.range(of: "func startShareInbox()"))
-        #expect(app[importer.lowerBound...].contains("makeSender: { client, session in\n                SessionRouteOutboxSender("))
     }
 
     @Test func openedAndNearbyChatsAreThrottledWhileUnopenedAgentsAreNotLookedUp() async throws {
@@ -804,7 +587,7 @@ extension SessionRouteTests {
         let client = RouteComputer(session: "unused", lookup: Self.row(runner: "broca"), agents: agents)
         let registry = SessionRouteRegistry()
         let coordinator = HomeShellLiveCoordinator(
-            client: client, outbox: MessageOutbox(),
+            client: client, outbox: OutboxDriver.scratch(), sentMessages: .scratch(),
             routeRegistry: registry, fleetCache: nil, now: clock.now)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -836,7 +619,7 @@ extension SessionRouteTests {
     @Test func unresolvedRoutesRetryEachPollButKeepOnlyOneLookupInFlight() async throws {
         let client = RouteComputer(session: "unresolved_\(UUID().uuidString)", lookup: nil)
         let coordinator = HomeShellLiveCoordinator(
-            client: client, routeRegistry: SessionRouteRegistry(), fleetCache: nil)
+            client: client, outbox: .scratch(), sentMessages: .scratch(), routeRegistry: SessionRouteRegistry(), fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
@@ -886,35 +669,8 @@ extension SessionRouteTests {
         #expect(binding.refreshed(with: result) === binding)
         registry.publish(binding, computerID: client.computerID)
         _ = try await binding.reader(over: client).call(method: FedOperation.sessionChatRead.rawValue, params: ["session": "s"])
-        let sender = SessionRouteOutboxSender(base: LiveAlfonChatSender(client: client, session: "s"), session: "s", computerID: client.computerID, registry: registry)
-        do {
-            _ = try await sender.send("waiting", [], clientMessageID: "retained-id")
-            Issue.record("a failed lookup authorized the saved route's sender")
-        } catch { #expect(SendFailureDisposition(error) == .notEnqueued) }
+        #expect(!binding.confirmedThisLaunch)
         #expect(await client.sessionCalls.map(\.method) == [FedOperation.sessionChatRead.rawValue])
-    }
-
-    @Test func aWaitingOutboxEntryImmediatelyReverifiesAResolvedAgentsRoute() async throws {
-        let agents = Dictionary(uniqueKeysWithValues: (0..<8).map { ("agent_\($0)", "outbox_\($0)_\(UUID().uuidString)") })
-        let client = RouteComputer(session: "unused", lookup: Self.row(runner: "broca"), agents: agents)
-        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
-        let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: SessionRouteRegistry(), fleetCache: nil)
-        let home = HomeViewController(pageProvider: coordinator)
-        home.loadViewIfNeeded()
-        coordinator.attach(to: home)
-        defer { coordinator.stopPolling(); coordinator.stopWatches(); outbox.stop() }
-        await coordinator.pollOnce()
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 3 })
-        let opened = try #require(home.focusedAgentID)
-        let session = try #require(agents[opened])
-        let record = SentMessage(text: "waiting")
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        outbox.enqueue(record: record, session: session, computer: client.computerID, attachments: [],
-                       sender: SessionRouteSender(base: LiveAlfonChatSender(client: client, session: session), route: nil, lifetime: SessionRouteLifetime()),
-                       store: SentMessageStore(directory: directory))
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 4 })
-        #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
     }
 
     @Test func contradictingASavedRouteProofRebuildsTheChatAndForgetsTheProof() async throws {
@@ -929,18 +685,18 @@ extension SessionRouteTests {
         writer.publish(SessionRouteBinding(computer: 0, harness: "opencode", session: session, route: .occipital), computerID: client.computerID)
         let registry = SessionRouteRegistry(proofFile: file)
         await client.holdNextLookup()
-        let coordinator = HomeShellLiveCoordinator(client: client, routeRegistry: registry, fleetCache: nil)
+        let coordinator = HomeShellLiveCoordinator(client: client, outbox: .scratch(), sentMessages: .scratch(), routeRegistry: registry, fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
         defer { coordinator.stopPolling(); coordinator.stopWatches() }
         await coordinator.pollOnce()
         let old = coordinator.chatController(for: "agent_route")
-        let gate = try #require(registry.gate(base: LiveAlfonChatSender(client: client, session: session), session: session, computerID: client.computerID))
+        let lifetime = try #require(registry.chatReadLifetime(computerID: client.computerID, harness: "opencode", session: session))
         #expect(await WatchTestSupport.eventually { await client.hasHeldLookup })
         await client.releaseLookup(Self.row(runner: "unknown-runner", session: session))
         #expect(await WatchTestSupport.eventually { coordinator.chatController(for: "agent_route") !== old })
-        #expect(!gate.lifetime.isActive)
+        #expect(!lifetime.isActive)
         #expect(SessionRouteRegistry(proofFile: file).binding(computer: 0, computerID: client.computerID, harness: "opencode", session: session).route == nil)
     }
 }
@@ -953,11 +709,10 @@ extension SessionRouteTests {
         await client.holdNextLookup()
         let registry = SessionRouteRegistry()
         let publisher = ShareTargetsPublisher(root: directory)
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
+        let outbox = OutboxDriver.scratch()
         let coordinator = HomeShellLiveCoordinator(client: client,
             boardSnapshots: BoardSnapshotStore(directory: directory.appendingPathComponent("boards")),
-            outbox: outbox, routeRegistry: registry, fleetCache: nil, shareTargets: publisher)
+            outbox: outbox, sentMessages: .scratch(), routeRegistry: registry, fleetCache: nil, shareTargets: publisher)
         defer { coordinator.stopPolling(); coordinator.stopWatches() }
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
@@ -971,18 +726,6 @@ extension SessionRouteTests {
         let route = try #require(ShareTargets.load(from: directory)?.agents.first?.route)
         #expect(route.module == ModuleRoutedClient.sessionReaderModule)
         #expect(route.harness == "opencode")
-    }
-}
-
-private actor CancellableRouteTestSender: AlfonChatSender {
-    private(set) var started = false
-    private(set) var cancelled = false
-    func availability() async -> AlfonChatAvailability { .available }
-    func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-        started = true
-        do { try await Task.sleep(for: .seconds(3_600)) }
-        catch { cancelled = true; throw error }
-        return .delivered
     }
 }
 
@@ -1009,7 +752,7 @@ private actor RouteComputer: ModuleRoutingClient {
     private var sendWait: CheckedContinuation<Data, any Error>?
     private(set) var calls: [Call] = []
     var sessionCalls: [Call] { calls.filter { $0.method.hasPrefix("session.") || $0.method.hasPrefix("attachment.") || $0.method.hasPrefix("upload.") } }
-    var hasHeldReadAndSend: Bool { readWait != nil && sendWait != nil }
+    var hasHeldRead: Bool { readWait != nil }
     var hasHeldLookup: Bool { lookupWait != nil }
     var lookupCount: Int { calls.filter { $0.method == FedOperation.agentSessionForHarness.rawValue }.count }
     var lookupAgents: [String] {
@@ -1038,7 +781,7 @@ private actor RouteComputer: ModuleRoutingClient {
     func setHeadRunner(_ runner: String) {
         lookup = SessionRouteTests.row(runner: runner, session: session)
     }
-    func holdReadAndSend() { holdOldWork = true }
+    func holdRead() { holdOldWork = true }
     func releaseOldWork() {
         holdOldWork = false
         readWait?.resume(returning: Data(#"{"entries":[],"from":"old-route"}"#.utf8))
@@ -1316,14 +1059,13 @@ extension SessionRouteTests {
         let client = RouteComputer(session: session, lookup: route == .occipital
             ? Self.row(runner: "thalamus-harness", session: session) : Self.missing)
         let registry = SessionRouteRegistry()
-        let coordinator = HomeShellLiveCoordinator(client: client, routeRegistry: registry, fleetCache: nil)
+        let coordinator = HomeShellLiveCoordinator(client: client, outbox: .scratch(), sentMessages: .scratch(), routeRegistry: registry, fleetCache: nil)
         let home = HomeViewController(pageProvider: coordinator)
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
         await coordinator.pollOnce()
-        let base = LiveAlfonChatSender(client: client, session: session)
         #expect(await WatchTestSupport.eventually {
-            registry.gate(base: base, session: session, computerID: client.computerID)?.route == route
+            registry.binding(computer: 0, computerID: client.computerID, harness: "opencode", session: session).route == route
         })
         let chat = try #require(coordinator.chatController(for: agent) as? AlfonChatViewController)
         chat.loadViewIfNeeded()
@@ -1445,56 +1187,6 @@ extension SessionRouteTests {
         await watch.cancel()
     }
 
-    @Test func thePinnedNoRunnerSendWaitsAndForcesAFreshDirectoryLookup() async throws {
-        let root = TestFolders.tests
-        let refusal = try Data(contentsOf: root.appendingPathComponent("Fixtures/phone-reader-no-runner-v1/04-head-send.refusal.json"))
-        let session = "ses_00000000000000000000000002"
-        let client = RouteComputer(session: session, lookup: Self.row(runner: "thalamus-harness", session: session))
-        let registry = SessionRouteRegistry()
-        let outbox = MessageOutbox(retryInterval: .seconds(3_600))
-        let coordinator = HomeShellLiveCoordinator(client: client, outbox: outbox, routeRegistry: registry, fleetCache: nil)
-        let home = HomeViewController(pageProvider: coordinator)
-        home.loadViewIfNeeded()
-        coordinator.attach(to: home)
-        defer { coordinator.stopPolling(); coordinator.stopWatches(); outbox.stop() }
-        await coordinator.pollOnce()
-        let base = LiveAlfonChatSender(client: client, session: session)
-        #expect(await WatchTestSupport.eventually { registry.gate(base: base, session: session, computerID: client.computerID)?.route == .occipital })
-        #expect(await client.lookupCount == 1)
-        await client.holdNextLookup()
-        await client.setSendRefusal(refusal)
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let record = SentMessage(text: "send after the head moved")
-        outbox.enqueue(record: record, session: session, computer: client.computerID, attachments: [],
-                       sender: SessionRouteOutboxSender(base: base, session: session, computerID: client.computerID, registry: registry),
-                       store: SentMessageStore(directory: directory), route: .occipital)
-        #expect(await WatchTestSupport.eventually { await client.hasHeldLookup })
-        #expect(await client.lookupCount == 2)
-        #expect(outbox.holds(recordID: record.id))
-        #expect(outbox.standing(for: record.id)?.provablyUnsent == true)
-        #expect(outbox.routeNeeds.first { $0.session == session }?.waiting == true)
-        let send = await client.sessionCalls.filter { $0.method == "session.enqueue_user_message" }
-        #expect(send.count == 1 && send.first?.module == "occipital")
-        await client.releaseLookup(nil)
-    }
-
-    @Test(arguments: [SessionRoute.occipital])
-    func aNotFoundWithoutARunnerHintStaysRefusedOnEitherRoute(route: SessionRoute) async throws {
-        let client = RouteComputer(session: "s", lookup: nil)
-        await client.setSendRefusal(Data(#"{"code":"not_found","message":"not here"}"#.utf8))
-        let outbox = MessageOutbox()
-        defer { outbox.stop() }
-        let directory = Self.directory()
-        defer { try? FileManager.default.removeItem(at: directory) }
-        let record = SentMessage(text: "refused")
-        outbox.enqueue(record: record, session: "s", computer: client.computerID, attachments: [],
-                       sender: SessionRouteSender(base: LiveAlfonChatSender(client: client, session: "s"), route: route, lifetime: SessionRouteLifetime(), harness: "opencode"),
-                       store: SentMessageStore(directory: directory), route: route)
-        #expect(await WatchTestSupport.eventually { outbox.visibleProblem(for: record.id)?.kind == .refused })
-        #expect(outbox.routeNeeds.first?.waiting == false)
-    }
-
 }
 
 private enum UserSendSamples {
@@ -1610,12 +1302,6 @@ extension SessionRouteTests {
 
 
 
-}
-
-extension SendFailureDispositionTests {
-}
-
-extension SendProblemTests {
 }
 
 extension ShareCallTests {
@@ -1788,11 +1474,11 @@ struct SessionRouteScreenTests {
         let binding = SessionRouteBinding(computer: 0, harness: ConversationHarness.chat, session: session, route: nil,
                                           confirmedThisLaunch: false)
         let chat = AlfonChatViewController(
-            agentLabel: "Sable", session: session, sender: ChatScreenSupport.SilentSender(),
+            agentLabel: "Sable", session: session,
             client: binding.reader(over: computer), harness: ConversationHarness.chat,
             levelWiring: .fixture(values: ChatTranscriptFixture.everything),
             store: SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)),
-            outbox: MessageOutbox(), copies: copies, isForeground: { true }, sessionRoute: nil, routeLookupPending: true,
+            outbox: OutboxDriver.scratch(), copies: copies, isForeground: { true }, sessionRoute: nil, routeLookupPending: true,
             pacesWords: false)
         defer { chat.invalidateSessionRoute() }
         first.window.rootViewController = chat
@@ -1811,14 +1497,16 @@ struct SessionRouteScreenTests {
     /// chat's list had it. The phone's record is all there is of the message,
     /// also in a chat that is built anew: without it the message is gone.
     @Test func aDeliveredMessageStandsInAChatThatIsBuiltAnewUntilTheListHasIt() async throws {
-        let session = UUID().uuidString
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        let message = SentMessage(text: "Is the release out?")
-        await store.append(message, forSession: session)
-        await store.markDelivered(id: message.id, forSession: session)
+        let rig = SendingRig()
+        let message = SendingRig.letter("Is the release out?")
         let computer = ChatListComputer([.chat(isWorking: false)])
+        rig.studio.chat = computer
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: "ses_1"))
+        rig.studio.comes()
+        #expect(await rig.driver.send(message, from: .init()) == .done(id: message.id))
+        try #require(await rig.eventually { if case .taken? = rig.driver.message(message.id)?.state { true } else { false } })
         computer.refuse("runner_unavailable")
-        let screen = try ChatScreenSupport.makeScreen(client: computer, session: session, store: store, outbox: MessageOutbox())
+        let screen = try ChatScreenSupport.makeScreen(client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         defer { screen.controller.invalidateSessionRoute(); screen.window.isHidden = true }
         let own = AlfonChatEntry.sentID(message.id)
         try #require(await ChatScreenSupport.eventually { screen.controller.sentMessages.count == 1 })
@@ -1881,7 +1569,7 @@ private struct HomeWithChats {
         let client = HomeChatsComputer(sessions: sessions)
         let clock = ReadTestClock()
         let coordinator = HomeShellLiveCoordinator(
-            client: client, outbox: MessageOutbox(),
+            client: client, outbox: OutboxDriver.scratch(), sentMessages: .scratch(),
             routeRegistry: SessionRouteRegistry(), fleetCache: nil, now: clock.now)
         let controller = HomeViewController(pageProvider: coordinator)
         coordinator.attach(to: controller)
@@ -1975,7 +1663,7 @@ struct IdleHomeChatBudgetTests {
         home.controller.openBoard(home.order[4])
         try #require(await ChatScreenSupport.eventually { left.parent == nil })
         computer.put(.passage("A new reply", message: 2))
-        #expect(await ChatScreenSupport.eventually { left.heldMessages.last?.text == "A new reply" })
+        #expect(await ChatScreenSupport.eventually { left.drawnRows.compactMap(\.replyTurn).last?.text == "A new reply" })
         home.controller.openBoard(home.focusedID)
         try #require(await ChatScreenSupport.eventually { left.parent === home.controller })
         await WatchTestSupport.settle()

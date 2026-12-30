@@ -7,12 +7,6 @@ import UIKit
 @MainActor
 @Suite(.serialized)
 struct SummarizerScreenTests {
-    private struct Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
-    }
 
     private final class Pages: HomePageProviding {
         let chat: AlfonChatViewController
@@ -263,10 +257,10 @@ struct SummarizerScreenTests {
         let entries = try ChatListSample.entries(page: transcript()) + [.chat(isWorking: false)]
         let scratch = FileManager.default.temporaryDirectory.appendingPathComponent("summarizer-chat-\(UUID())")
         let chat = AlfonChatViewController(
-            agentLabel: "Alfonso", session: "s", sender: Sender(), client: ChatListHost(chat: ChatListComputer(entries), other: host),
+            agentLabel: "Alfonso", session: "s", client: ChatListHost(chat: ChatListComputer(entries), other: host),
             harness: "opencode2", levelWiring: .fixture(values: ChatTranscriptFixture.messagesOnly), computerName: nil,
             store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
-            copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
+            outbox: .scratch(), copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
             isForeground: { true }, sessionRoute: .occipital, sessionRunner: "thalamus-harness")
         let pages = Pages(chat)
         let home = HomeViewController(pageProvider: pages)

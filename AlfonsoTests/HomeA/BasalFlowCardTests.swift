@@ -36,7 +36,9 @@ struct BasalFlowCardTests {
         #expect(unplaced.consents == page.records)
         let notes = AgentPagePresentation.attentionApprovals(consents: unplaced.consents, unreadable: [])
         #expect(notes.count == Card.allCases.count)
-        #expect(notes.allSatisfy { $0.byline == "Automations asks" })
+        let signedID = "consent:" + ElicitationRecord.key(Card.flowSecrets.id, computer: 0)
+        #expect(notes.first { $0.id == signedID }?.byline == "Approval needed")
+        #expect(notes.filter { $0.id != signedID }.allSatisfy { $0.byline == "Automations asks" })
     }
 
     @Test func theBellNamesTheInstallAndKeepsItsSignedDeadline() async throws {
@@ -44,10 +46,10 @@ struct BasalFlowCardTests {
         let page = try await BasalFlowCardSamples.list()
         let listed = try #require(page.records.first { $0.elicitationID == Card.flowSecrets.id })
         for record in [opened, listed] {
-            let summary = ElicitationScreen.attentionSummary(record, directory: AgentCreatureDirectory(),
-                members: .oneFakeVault, computerNames: ["Studio"])
-            #expect(summary.title == "Install sample-vault")
-            #expect(summary.expiresAtMs == BasalFlowCardSamples.deadline)
+            let row = try #require(AgentPagePresentation.attentionApprovals(consents: [record], unreadable: [],
+                directory: AgentCreatureDirectory(), members: .oneFakeVault, computerNames: ["Studio"]).first)
+            #expect(row.question == "Install the automation “sample-vault”?")
+            #expect(row.approvalExpiry == BasalFlowCardSamples.deadline)
             let entries = try #require(record.flowSecrets?.entries)
             #expect(entries.map(\.requestID) == ["01HF7YAT000000000000000001", "01HF7YAT000000000000000002"])
             let statements = try entries.map { entry in

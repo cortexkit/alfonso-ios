@@ -175,8 +175,8 @@ extension AlfonChatViewController {
         let state = readState
         let hasKeptMessages = !list.drawing.entries.isEmpty
         // A start reason can explain an empty chat, but not replace held messages or work hidden by the chat level.
-        if let status = chatStartStatus, !hasKeptMessages, !readsHaveMoved, chatNotReadable || state != .opening {
-            emptyStateView.showChatStartStatus(status)
+        if let words = chatStartWords, !hasKeptMessages, !readsHaveMoved, chatNotReadable || state != .opening {
+            emptyStateView.showChatStart(words)
         } else if chatNotReadable {
             emptyStateView.showMessageOnly(ChatLoadProblem.chatNotReadable.sentence(computerName: nil),
                                            reason: routeLifetime?.readPresentation.refusal?.trouble(on: computerName))

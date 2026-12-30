@@ -147,7 +147,7 @@ extension SignedCard {
     /// Where a card was read.
     public struct Place: Encodable, Sendable {
         /// This phone's own name for a computer. It wins over the one on the card.
-        public struct OwnName: Encodable, Sendable {
+        public struct OwnName: Encodable, Equatable, Sendable {
             public let machineID: String
             public let name: String
 

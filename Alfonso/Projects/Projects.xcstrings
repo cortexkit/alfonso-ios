@@ -1,24 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "chat_again_two_copies": {
-      "comment": "On the card of a message of which nobody knows whether it arrived, above the button “Send again”. It: the message. A Fonso is one of the person’s AI partners.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "If it already arrived, sending it again gives the Fonso two copies."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesaj zaten ulaştıysa yeniden gönderdiğinizde Fonso mesajı ikinci kez alır."
-          }
-        }
-      }
-    },
     "chat_attach_never": {
       "comment": "Below the message field of a chat, after the person tapped the button for a photo or a file. A Fonso is one of the person’s AI partners. name: the Fonso’s, such as Cedar.",
       "extractionState": "manual",
@@ -159,6 +141,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "En yeni mesajlar kontrol ediliyor"
+          }
+        }
+      }
+    },
+    "chat_choose_model": {
+      "comment": "Button on the card of a message that couldn’t be sent, because the Fonso’s AI model isn’t available any more. It opens the list of models.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a model"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model seç"
           }
         }
       }
@@ -541,6 +541,24 @@
         }
       }
     },
+    "chat_not_stored": {
+      "comment": "Above the message field of a chat. The phone couldn’t keep the message, for example because its storage is full, so the words are in the field again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't keep your message on this phone. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesajınız bu telefonda saklanamadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
     "chat_parts_unread": {
       "comment": "Small line below a message in a chat: pieces of it are missing, because this version of the app doesn’t understand them. count: how many.",
       "extractionState": "manual",
@@ -651,24 +669,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sağlayıcının mesajını gösterir"
-          }
-        }
-      }
-    },
-    "chat_remove_here": {
-      "comment": "In the menu of a message that the person sent in a chat, which opens on a long press. A command. The message was perhaps sent; it goes away only on this phone or tablet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove from this device"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu cihazdan kaldır"
           }
         }
       }
@@ -939,24 +939,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yanıt durdurulsun mu?"
-          }
-        }
-      }
-    },
-    "chat_take_back_failed": {
-      "comment": "Short notice in a chat. The person wanted to change a message that waits to be sent, and the computer still has it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Couldn't take the message back. Try again."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mesaj geri alınamadı. Yeniden deneyin."
           }
         }
       }
@@ -1299,24 +1281,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Henüz mesaj yok"
-          }
-        }
-      }
-    },
-    "try_now": {
-      "comment": "Button on the card of a message that wasn’t sent. The app tries again by itself later; this sends the message at once.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Try now"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şimdi dene"
           }
         }
       }

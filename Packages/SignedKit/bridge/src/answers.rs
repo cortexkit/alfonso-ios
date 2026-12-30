@@ -1,9 +1,9 @@
-//! C entry points for delivery of signed vault answers. The caller owns the clocks and serializes access.
+//! C entry points for delivery of signed vault answers and signed permission records. The caller owns the clocks and serializes access.
 
 use std::ptr;
 
 use serde_json::{Value, json};
-use signed_answers::{Event, Now, SignedAnswers};
+use signed_answers::{Now, SignedAnswers};
 
 use crate::{Reply, approval::private_turn, input};
 
@@ -46,12 +46,8 @@ impl Refusal {
 
 impl Live {
     fn start(now: Now) -> Self {
-        let mut machine = SignedAnswers::start(now);
-        // This caller doesn't load or submit signed permission records. An empty load completes their startup
-        // without creating any record work; no later bridge event can create it either.
-        assert!(machine.handle(Event::RecordsFound(vec![]), now).is_empty());
         Self {
-            machine,
+            machine: SignedAnswers::start(now),
             ids: Ids::default(),
         }
     }

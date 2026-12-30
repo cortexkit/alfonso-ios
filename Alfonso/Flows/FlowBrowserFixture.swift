@@ -2,7 +2,7 @@
 import Foundation
 
 actor FlowBrowserFixture: ManagementClient {
-    enum Catalog: Equatable, Sendable { case available, old, refused, noBasal, offline }
+    enum Catalog: Equatable, Sendable { case available, old, refused, noBasal, offline, slowTemplates, lostTemplates }
 
     struct Read: Equatable {
         let method: String
@@ -32,6 +32,7 @@ actor FlowBrowserFixture: ManagementClient {
     }
 
     func disconnect() { availability = .offline }
+    func recover() { availability = .available }
 
     func isOperationAvailable(_ method: String) async -> Bool {
         if availability == .noBasal { return false }
@@ -48,6 +49,8 @@ actor FlowBrowserFixture: ManagementClient {
         switch method {
         case "flow.templates":
             if availability == .refused { throw ManagementCallError(message: "Internal test refusal", code: "not_permitted") }
+            if availability == .lostTemplates { throw ManagementCallError(message: "Fixture offline") }
+            if availability == .slowTemplates { try await Task.sleep(for: .seconds(600)) }
             return try JSONSerialization.data(withJSONObject: ["templates": Self.templates])
         case "flow.overview":
             let agent = params["agent_id"] as? String

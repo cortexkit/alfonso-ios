@@ -13,13 +13,38 @@ extension Trouble {
     }
 }
 
+private extension Trouble.Causes {
+    var codes: [String] {
+        let all = (try? JSONSerialization.jsonObject(with: object) as? [String: Any])?["causes"] as? [[String: Any]]
+        return (all ?? []).compactMap { $0["code"] as? String }
+    }
+}
+
 extension FlowSummary {
-    /// Why the flow is off or waits. The disable says it more exactly than the row.
+    /// What became of the approval that a paused automation needs before it goes on. The computer says it in the row, and it's newer than why
+    /// the automation was paused.
+    private static let approvalCodes: Set<String> = ["waiting_for_card", "waiting_for_key", "approval_declined", "approval_expired", "key_not_granted"]
+
+    /// Whether the computer says that a request for the person's approval stands open.
+    var waitsForApproval: Bool { causes?.codes.contains(FlowRefusal.waitingForCard) == true }
+
+    /// Why the flow is off or waits. Else the disable says it more exactly than the row.
     func trouble(on computer: String?) -> Trouble? {
         guard state != FlowState.removed else { return nil }
+        if let causes, causes.codes.contains(where: Self.approvalCodes.contains), let trouble = Trouble(automations: causes, on: computer) { return trouble }
         var off = disabled?.causes
         off?.message = disabled?.reason
         return Trouble(automations: off, on: computer) ?? Trouble(automations: causes, on: computer)
+    }
+
+    /// Why a removed flow ended although nobody removed it. It's part of the history, so there is nothing to press. The computer's own
+    /// words stand in for a cause that the shared words don't know yet.
+    func endedBecause(on computer: String?, words: CauseText = CauseText()) -> String? {
+        guard state == FlowState.removed, let overReason else { return nil }
+        guard let trouble = Trouble(automations: causes, on: computer), trouble.unknownCode == nil else {
+            return PushPayloadReader.displayText(overReason, limit: 400)
+        }
+        return words.string(trouble.first.says)
     }
 }
 
@@ -39,8 +64,17 @@ extension FlowRun {
 
 extension FlowActionLedger.Notice {
     func trouble(on computer: String?) -> Trouble? {
-        guard case let .refused(_, causes) = self else { return nil }
-        return Trouble(automations: causes, on: computer, changes: true)
+        switch self {
+        case let .refused(_, causes): Trouble(automations: causes, on: computer, changes: true)
+        // A request has been filed, so nothing is left open: no cause may add here that the automation may have gone on.
+        case .waitsForCard: Trouble(automations: .init(object: Data(#"{"causes":[{"code":"waiting_for_card","group":"wait"}]}"#.utf8)), on: computer)
+        case .notSent, .unsure: nil
+        }
+    }
+
+    /// The very request that the automation waits for.
+    func place(on computerID: String) -> TroublePlace? {
+        if case let .waitsForCard(id) = self { .approval(computerKey: computerID, id: id) } else { nil }
     }
 }
 

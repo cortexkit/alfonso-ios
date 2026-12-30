@@ -34,13 +34,6 @@ struct CommandPaletteRenderTests {
         }
     }
 
-private struct Sender: AlfonChatSender {
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ text: String, _ attachments: [MessageAttachment], clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            .delivered
-        }
-    }
-
 private struct Screen {
         let controller: AlfonChatViewController
         let window: UIWindow
@@ -54,10 +47,10 @@ private func open(_ host: CommandHost, style: UIUserInterfaceStyle,
             .appendingPathComponent("command-render-\(UUID().uuidString)", isDirectory: true)
         let entries = try ChatListSample.entries(page: Data(CommandPaletteRenderTestsHelpers.transcript.utf8)) + [.chat(isWorking: false)]
         let controller = AlfonChatViewController(
-            agentLabel: "Alfonso", session: "ses_opencode000000000000000001", sender: Sender(),
+            agentLabel: "Alfonso", session: "ses_opencode000000000000000001",
             client: ChatListHost(chat: ChatListComputer(entries), other: host),
             harness: "opencode2", levelWiring: .fixture(), computerName: "home-mac",
-            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+            store: SentMessageStore(directory: scratch.appendingPathComponent("sent")), outbox: .scratch(),
             copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
             isForeground: { true }, sessionRoute: .occipital)
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

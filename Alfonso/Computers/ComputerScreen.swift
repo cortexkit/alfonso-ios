@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// One paired computer's status, alert preferences and removal action.
@@ -13,10 +14,17 @@ final class ComputerScreen: MenuScrollPage {
         let hasNewIdentity: Bool
         let alertsOn: Bool
         let canRemove: Bool
+        let canRemoveFromAccount: Bool
         let operationsSummary: String?
         let proofState: String?
         let phoneFingerprint: String?
         let showsProofCommand: Bool
+        let comingBack: ComputerReturn?
+        let devices: DeviceRules.Section?
+        let devicePending: ComputerDevicesVisit.Row?
+        let deviceOutcome: ComputerDevicesVisit.Banner?
+        let deviceQuestion: ComputerDevicesVisit.Confirmation?
+        let isRemoving: Bool
     }
 
     private let computerKey: String
@@ -25,6 +33,7 @@ final class ComputerScreen: MenuScrollPage {
     private let readSnapshot: (() async -> ComputerConnectionSnapshot)?
     private let savedRemovalAvailable: () -> Bool
     private let removeFromPairings: () async -> Void
+    private let currentPairing: () -> PushPairingLifetime?
     private let pairAgain: () -> Void
     private var snapshot: ComputerConnectionSnapshot
     private var snapshotTask: Task<Void, Never>?
@@ -43,10 +52,23 @@ final class ComputerScreen: MenuScrollPage {
     private var showsProofCommand = false
     private var fingerprintTask: Task<Void, Never>?
     private(set) weak var pairingScanner: QRPairingController?
+    private let comingBack: ComputerReturnVisit?
+    private let openPlace: (TroublePlace) -> Void
+    private weak var partsSheet: ComputerPartsSheet?
     private let showsAlerts: Bool
+    private let canRemoveFromAccount: () -> Bool
+    private let openRemoval: OpenComputerRemoval?
+    private let devices: ComputerDevicesVisit?
+    private let removalMessage: (String) -> Void
+    private var removingFromPhone = false
+    private var leftPage = false
+    private weak var deviceQuestionSheet: PaperConfirmationController?
+    private var shownQuestion: DeviceRules.Ticket?
+    private var announcedOutcome: DeviceRules.Ticket?
 
     convenience init(computerKey: String, model: ComputersModel, attention: AttentionModel,
-                     environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void) {
+                     environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void,
+                     openPlace: @escaping (TroublePlace) -> Void = { _ in }, openRemoval: OpenComputerRemoval? = nil) {
         let source = environment.computerClients.first { $0.computer.id == computerKey }
         let name = environment.computerDisplayNames.label(for: computerKey)
             ?? model.computers.first { $0.key == computerKey }?.name
@@ -57,7 +79,8 @@ final class ComputerScreen: MenuScrollPage {
                       $0.computer.id == computerKey
                   }?.client.connectionSnapshot() ?? .disconnected },
                   canRemove: { pages.account && Self.canRemove(computerKey: computerKey, saved: PairedComputerList.load()) },
-                  remove: { await environment.removePairedComputer(key: computerKey) }, pairAgain: pairAgain, close: navigator.close,
+                  remove: { await environment.removePairedComputer(key: computerKey) },
+                  currentPairing: { PushSenderKeyStore.current.pairingLifetime(forComputer: computerKey) }, pairAgain: pairAgain, close: navigator.close,
                   operations: operations, openOperations: { navigator.open(.phoneOperations($0)) },
                   openFolders: pages.account ? { navigator.open(.folderApprovals($0)) } : nil,
                   proof: pages.account ? OwnProofVisit(computerName: name ?? String(localized: .Computers.theComputerFirst), client: source?.client) : nil,
@@ -71,13 +94,19 @@ final class ComputerScreen: MenuScrollPage {
                           reconnectAfterProof: { computerID in
                               await environment.reconnectAfterProof(computerID: computerID)
                           })
-                  }, showsAlerts: pages.phone)
+                  },
+                  comingBack: ComputerReturnVisit(computer: name ?? HiringWords.unnamedComputer, connection: source?.client as? any RestoreConnection),
+                  openPlace: openPlace, showsAlerts: pages.phone,
+                  canRemoveFromAccount: { RemoveComputerOffer.allowed(in: environment) }, openRemoval: openRemoval,
+                  devices: environment.devicesVisit(for: computerKey, name: name ?? HiringWords.unnamedComputer),
+                  removalMessage: { environment.toasts.show($0) })
     }
 
     init(computerKey: String, model: ComputersModel, attention: AttentionModel,
          snapshot: ComputerConnectionSnapshot = .disconnected,
          readSnapshot: (() async -> ComputerConnectionSnapshot)? = nil, canRemove: @escaping () -> Bool,
-         remove: @escaping () async -> Void = {}, pairAgain: @escaping () -> Void = {},
+         remove: @escaping () async -> Void = {}, currentPairing: @escaping () -> PushPairingLifetime? = { nil },
+         pairAgain: @escaping () -> Void = {},
          close: @escaping () -> Void = {}, clock: MenuPageClock = MenuPageClock(),
          operations: PhoneOperationsVisit? = nil, openOperations: @escaping (PhoneOperationsRoute) -> Void = { _ in },
          openFolders: ((FolderApprovalsRoute) -> Void)? = nil, proof: OwnProofVisit? = nil,
@@ -85,8 +114,11 @@ final class ComputerScreen: MenuScrollPage {
          phoneFingerprint: String? = nil,
          loadPhoneFingerprint: @escaping () async -> String? = { await QRPairingModel.phoneFingerprint() },
          makeQRPairing: @escaping () -> QRPairingModel? = { nil },
+         comingBack: ComputerReturnVisit? = nil, openPlace: @escaping (TroublePlace) -> Void = { _ in },
          hasNewIdentity: (() -> Bool)? = nil,
-         copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }, showsAlerts: Bool = true) {
+         copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }, showsAlerts: Bool = true,
+         canRemoveFromAccount: @escaping () -> Bool = { false }, openRemoval: OpenComputerRemoval? = nil,
+         devices: ComputerDevicesVisit? = nil, removalMessage: @escaping (String) -> Void = { _ in }) {
         self.computerKey = computerKey
         self.model = model
         self.attention = attention
@@ -94,6 +126,7 @@ final class ComputerScreen: MenuScrollPage {
         self.readSnapshot = readSnapshot
         savedRemovalAvailable = canRemove
         removeFromPairings = remove
+        self.currentPairing = currentPairing
         self.pairAgain = pairAgain
         self.operations = operations
         self.openOperations = openOperations
@@ -103,9 +136,15 @@ final class ComputerScreen: MenuScrollPage {
         self.phoneFingerprint = phoneFingerprint
         self.loadPhoneFingerprint = loadPhoneFingerprint
         self.makeQRPairing = makeQRPairing
+        self.comingBack = comingBack
+        self.openPlace = openPlace
         self.hasNewIdentity = hasNewIdentity ?? { ComputerMachineIDs.changed().contains(computerKey) }
         self.copyText = copyText
         self.showsAlerts = showsAlerts
+        self.canRemoveFromAccount = canRemoveFromAccount
+        self.openRemoval = openRemoval
+        self.devices = devices
+        self.removalMessage = removalMessage
         super.init(clock: clock, cadence: .periodic(60))
         self.close = close
     }
@@ -123,13 +162,17 @@ final class ComputerScreen: MenuScrollPage {
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        leftPage = false
         operations?.appear(self)
         proof?.appear(self)
+        comingBack?.appear(self)
+        devices?.appear(self)
         loadFingerprintIfNeeded()
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        updateDeviceQuestion()
         guard let readSnapshot, snapshotTask == nil else { return }
         snapshotTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -144,8 +187,13 @@ final class ComputerScreen: MenuScrollPage {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
+        if presentedViewController == nil || isMovingFromParent {
+            leftPage = true
+            devices?.disappear(self)
+        }
         operations?.disappear(self)
         proof?.disappear(self)
+        comingBack?.disappear(self)
         fingerprintTask?.cancel()
         fingerprintTask = nil
         snapshotTask?.cancel()
@@ -160,16 +208,29 @@ final class ComputerScreen: MenuScrollPage {
             holdsFonsos: (status?.agentCount ?? 0) > 0, connection: ComputerConnectionPresentation.line(snapshot),
             hasNewIdentity: hasNewIdentity(),
             alertsOn: !attention.muted.contains(computerKey), canRemove: savedRemovalAvailable(),
+            canRemoveFromAccount: openRemoval != nil && canRemoveFromAccount(),
             operationsSummary: PhoneOperationsCopy.summary(operations?.answer),
             proofState: proof?.answer?.state, phoneFingerprint: phoneFingerprint,
-            showsProofCommand: showsProofCommand)
+            showsProofCommand: showsProofCommand, comingBack: comingBack?.page, devices: devices?.section,
+            devicePending: devices?.pendingRow, deviceOutcome: devices?.outcome, deviceQuestion: devices?.confirmation,
+            isRemoving: removingFromPhone)
     }
 
     override func renderToken() -> MenuRenderToken { MenuRenderToken(copy) }
 
+    override func refresh() {
+        super.refresh()
+        updateDeviceQuestion()
+        if let outcome = devices?.outcome, announcedOutcome != outcome.ticket, viewIfLoaded?.window != nil, !leftPage {
+            announcedOutcome = outcome.ticket
+            UIAccessibility.post(notification: .announcement, argument: CauseText(now: now).attributed(outcome.line))
+        }
+    }
+
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let copy = copy
         setBar(copy.title)
+        followParts(copy.comingBack?.run)
         let inside = width - 32
         let headline = PaperText.font(.subheadline, category: category, weight: .semibold, design: .rounded)
         let detail = PaperText.font(.footnote, category: category)
@@ -196,7 +257,7 @@ final class ComputerScreen: MenuScrollPage {
             }
         }
         // Its computer answers, so there is nothing to try again.
-        if copy.state == .unconfirmed, copy.holdsFonsos {
+        if copy.state == .unconfirmed || copy.state == .comingBack, copy.holdsFonsos {
             status.append(text(String(localized: .Computers.bellComputerShowsLast)))
         }
         // Nor is there anything to try again with one that doesn't know this
@@ -212,6 +273,11 @@ final class ComputerScreen: MenuScrollPage {
         let statusCard = card(status)
         let statusBlock = status.count == 1 ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
+        if let page = copy.comingBack {
+            let layout = ComputerReturnLayout(width: width, category: category)
+            if let run = page.run { result.append(layout.card(run) { [weak self] in self?.openParts() }) }
+            result += layout.tasks(page, tick: { [comingBack] in comingBack?.tick($0, $1) }, open: openPlace)
+        }
         let offersNothing = copy.state == .unconfirmed
         if appAttestSupported, offersNothing || copy.proofState == "none", copy.state != .unpaired {
             result.append(proofCard(name: copy.name, offersNothing: offersNothing, category: category, font: headline, detailFont: detail, width: width))
@@ -229,14 +295,72 @@ final class ComputerScreen: MenuScrollPage {
             }
             result.append(PhoneOperationsListLayout.row(entry, width: width, category: category).card(style))
         }
+        if let section = copy.devices {
+            let layout = ComputerDevicesLayout(width: width, category: category, now: now)
+            result += layout.boxes(section, pending: copy.devicePending, outcome: copy.deviceOutcome?.line) { [weak self] key, row in
+                self?.pressDevice(key, row: row, rename: section.rename)
+            }
+        }
         if copy.canRemove {
             let label = String(localized: .Computers.removeFromPhone)
-            let remove = MenuBox.capsule(label, font: headline, width: inside, destructive: true, fullWidth: true) {}
-            result.append(card([remove]).action(label) { [weak self] in
-                self?.confirmRemoval()
-            })
+            if copy.canRemoveFromAccount, let words = RemoveComputerOffer.word(.text), let button = RemoveComputerOffer.word(.button) {
+                let remove = MenuBox.capsule(label, font: headline, width: inside, destructive: true, fullWidth: true, enabled: !copy.isRemoving) { [weak self] in
+                    self?.confirmRemoval()
+                }.waiting(copy.isRemoving)
+                let removeFromAccount = MenuBox.capsule(button.text, font: headline, width: inside, destructive: true, fullWidth: true) { [weak self] in
+                    self?.confirmAccountRemoval()
+                }.speaking(button.language)
+                result.append(card([remove, text(words.text).speaking(words.language), removeFromAccount]))
+            } else {
+                let remove = MenuBox.capsule(label, font: headline, width: inside, destructive: true, fullWidth: true) {}.waiting(copy.isRemoving)
+                result.append(card([remove]).action(label, enabled: !copy.isRemoving) { [weak self] in
+                    self?.confirmRemoval()
+                })
+            }
         }
         return result
+    }
+
+    private func pressDevice(_ key: UInt64, row: ComputerDevicesVisit.Row, rename: DeviceRules.Rename?) {
+        guard let devices, presentedViewController == nil else { return }
+        if row == .rename, let rename {
+            let sheet = ComputerRenameSheet(rename) { [weak devices] name in devices?.press(key, row: row, name: name) }
+            present(sheet, animated: true)
+        } else {
+            devices.press(key, row: row)
+            updateDeviceQuestion()
+        }
+    }
+
+    private func updateDeviceQuestion() {
+        guard let devices else { return }
+        guard let question = devices.confirmation else {
+            if let sheet = deviceQuestionSheet, !sheet.isBeingDismissed { sheet.dismiss(animated: true) }
+            shownQuestion = nil
+            return
+        }
+        guard question.ticket != shownQuestion, presentedViewController == nil, !leftPage,
+              viewIfLoaded?.window != nil else { return }
+        shownQuestion = question.ticket
+        let sheet = PaperConfirmationController(ComputerDevicesLayout.prompt(question.words), regularForm: Self.confirmationForm) { [weak devices] in
+            devices?.confirm(question.ticket, yes: true)
+        }
+        sheet.onCancel = { [weak devices] in devices?.confirm(question.ticket, yes: false) }
+        deviceQuestionSheet = sheet
+        sheet.present(from: self)
+    }
+
+    private func openParts() {
+        guard presentedViewController == nil, let run = comingBack?.page?.run else { return }
+        let sheet = ComputerPartsSheet(run)
+        partsSheet = sheet
+        present(sheet, animated: true)
+    }
+
+    /// The open sheet goes on with the restore, and closes when the computer has nothing more to say about it.
+    private func followParts(_ run: ComputerReturn.Run?) {
+        guard let partsSheet, !partsSheet.isBeingDismissed else { return }
+        if let run { partsSheet.show(run) } else { partsSheet.dismiss(animated: true) }
     }
 
     private func loadFingerprintIfNeeded() {
@@ -323,28 +447,58 @@ final class ComputerScreen: MenuScrollPage {
     }
 
     func confirmRemoval(animated: Bool = true) {
-        guard presentedViewController == nil, savedRemovalAvailable() else { return }
+        guard presentedViewController == nil, savedRemovalAvailable(), !removingFromPhone else { return }
         let status = model.computers.first { $0.key == computerKey }
+        let leave = status?.state == .unpaired ? nil : devices?.currentLeave
+        let pairing = currentPairing()
         var message = String(localized: .Computers.removalLoses)
-        // Removing happens on the phone alone. A computer that ended the
-        // pairing itself has nothing left to forget.
-        if status?.state != .unpaired {
-            message += " " + (status?.name.map { String(localized: .Computers.stillKnowsPhone(computer: $0, again: $0)) }
-                ?? String(localized: .Computers.stillKnowsPhoneTheComputer))
-        }
+        // A computer that ended the pairing itself has nothing left to forget.
+        let stillKnows = status?.state == .unpaired ? nil : (status?.name.map { String(localized: .Computers.stillKnowsPhone(computer: $0, again: $0)) }
+            ?? String(localized: .Computers.stillKnowsPhoneTheComputer))
+        if leave == nil, let stillKnows { message += " " + stillKnows }
         let prompt = PaperConfirmationContent.Prompt(title: String(localized: .Computers.removeComputerTitle(computer: status?.name)),
             message: message, confirmTitle: String(localized: .Computers.memberRemove), multilineTextSpacing: 1.8)
-        let confirmation = PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [weak self] in self?.remove() }
+        let confirmation = PaperConfirmationController(prompt, regularForm: Self.confirmationForm) { [weak self] in
+            self?.remove(pairing, leave: leave, stillKnows: stillKnows)
+        }
         confirmation.present(from: self, animated: animated)
+    }
+
+    private func confirmAccountRemoval() {
+        guard presentedViewController == nil, savedRemovalAvailable(), canRemoveFromAccount() else { return }
+        openRemoval?(.init(id: computerKey, name: copy.title)) { [weak self] in
+            guard let self else { return }
+            attention.setMuted(false, computerKey: computerKey)
+            close?()
+        }
     }
 
     /// Removing a pairing replaces the app's connection to the computers and rebuilds the home screen under
     /// this page, so the page closes before the removal starts.
-    private func remove() {
-        attention.setMuted(false, computerKey: computerKey)
-        close?()
-        let removeFromPairings = removeFromPairings
-        Task { await removeFromPairings() }
+    private func remove(_ pairing: PushPairingLifetime?, leave: ComputerDevicesVisit.Leave?, stillKnows: String?) {
+        guard !removingFromPhone else { return }
+        removingFromPhone = true
+        refresh()
+        if let leave, let devices {
+            Task {
+                let confirmed = await devices.tellComputerWeAreLeaving(leave)
+                finishRemoval(of: pairing, message: confirmed ? nil : stillKnows)
+            }
+        } else {
+            finishRemoval(of: pairing, message: nil)
+        }
+    }
+
+    /// Telling the computer can take seconds. Somebody who has paired it anew meanwhile keeps that pairing: the question
+    /// was about the one before.
+    private func finishRemoval(of pairing: PushPairingLifetime?, message: String?) {
+        if !leftPage { close?() }
+        Task { [removalMessage, removeFromPairings, attention, computerKey] in
+            guard pairing?.isCurrent != false else { return }
+            attention.setMuted(false, computerKey: computerKey)
+            await removeFromPairings()
+            if let message { removalMessage(message) }
+        }
     }
 
     static func canRemove(computerKey: String, saved: [PairedComputer]) -> Bool {
@@ -355,6 +509,29 @@ final class ComputerScreen: MenuScrollPage {
     static func keyLabel(_ key: String) -> String {
         guard key.count > 12 else { return key }
         return "\(key.prefix(8))\u{2026}\(key.suffix(4))"
+    }
+}
+
+private extension MenuBox {
+    /// The same button with a spinner in place of its words, so that nothing on the page moves.
+    func waiting(_ isWaiting: Bool) -> MenuBox {
+        guard isWaiting else { return self }
+        let spinner = MenuBox.spinner(PaperPalette.brick)
+        return MenuBox(size: size) {
+            let button = make()
+            func hideWords(_ view: UIView) {
+                if view is UILabel { view.alpha = 0 }
+                view.subviews.forEach(hideWords)
+            }
+            hideWords(button)
+            let indicator = spinner.make()
+            indicator.isUserInteractionEnabled = false
+            indicator.accessibilityElementsHidden = true
+            indicator.frame = CGRect(x: (size.width - spinner.size.width) / 2, y: (size.height - spinner.size.height) / 2,
+                                     width: spinner.size.width, height: spinner.size.height)
+            button.addSubview(indicator)
+            return button
+        }
     }
 }
 

@@ -1,6 +1,7 @@
 import Foundation
 import LocalAuthentication
 import Observation
+import SignedKit
 
 enum OperatorPresenceWatchAvailability { case offered, notOffered, retry }
 
@@ -236,6 +237,28 @@ final class OperatorPresenceService {
     @ObservationIgnored private var openWatches: [String: ObjectIdentifier] = [:]
     @ObservationIgnored private let tapSettlement: ConfirmationTapSettlement
     private var queue: [OperatorPresencePrompt] = []
+    /// What each computer says about the signed answers of this phone. Kept while the app runs, because a result can come after the watch
+    /// was lost and opened again.
+    @ObservationIgnored private var results: [String: Results] = [:]
+    /// Answers that didn't count, the oldest first. Each stays until the person has closed it.
+    private(set) var notCounted: [NotCounted] = []
+
+    private struct Results {
+        /// The pairing and the key that the answers belong to.
+        var binding: ConfigConsentComputerFacts?
+        var rules = PresenceResults()
+        /// The question that each answer was for.
+        var requests: [UInt64: String] = [:]
+    }
+
+    struct NotCounted: Equatable {
+        let computer: String
+        let answer: UInt64
+        let reason: PresenceResults.Reason
+        let words: PresenceResults.Words
+        /// What the person calls the computer.
+        let computerName: String
+    }
 
     var current: OperatorPresencePrompt? { queue.first }
     #if DEBUG
@@ -395,6 +418,8 @@ final class OperatorPresenceService {
                       computer.liveSession() == opened.session else { break }
                 switch event {
                 case .notice(let bytes):
+                    // Only an ordinary notice is a question or the end of one. A result is never read as an end.
+                    guard readResult(bytes, from: computer) else { continue }
                     if let notice = try? OperatorPresenceNotice.decode(bytes, receivedAt: timing.moment) {
                         if case let .request(request) = notice, request.isShared, !opened.includesShared { continue }
                         receive(notice, from: computer, session: opened.session)
@@ -418,6 +443,43 @@ final class OperatorPresenceService {
         }
         await opened.watch.cancel()
         return reason
+    }
+
+    /// False if `notice` says whether an answer of this phone counted, or tries to.
+    private func readResult(_ notice: Data, from computer: Computer) -> Bool {
+        let known = results[computer.id] ?? Results()
+        results[computer.id] = known
+        switch known.rules.notice(notice, now: AppApprovalHands.steady(timing.moment.monotonic)) {
+        case .ordinary: return true
+        case .ignored: return false
+        case .matched(let answer, let reason):
+            // The computer has the answer, even if the call that took it there hasn't come back.
+            if let request = known.requests[answer], let prompt = find(request, computer: computer) { finish(prompt) }
+            guard let reason else { return false }
+            let name = computerDisplayNames.label(for: computer.id) ?? computers.first { $0.id == computer.id }?.name ?? computer.name
+            guard let words = known.rules.words(reason, computer: name, languages: Bundle.main.preferredLocalizations) else { return false }
+            notCounted.append(.init(computer: computer.id, answer: answer, reason: reason, words: words, computerName: name))
+            return false
+        }
+    }
+
+    /// Notes a signed answer before it goes out, so that the computer's result finds it.
+    private func note(_ params: [String: any Sendable], of prompt: OperatorPresencePrompt) {
+        guard let statement = params["statement"] as? String, let signature = (params["signature"] as? String).flatMap({ Data(base64Encoded: $0) })
+        else { return }
+        let binding = prompt.request.legacy?.facts ?? prompt.request.reviewFacts
+        var known = results[prompt.computer.id] ?? Results()
+        if known.binding != binding { known = Results(binding: binding) }
+        if let answer = known.rules.sent(request: prompt.request.id, statement: Data(statement.utf8), signature: signature,
+                                         now: AppApprovalHands.steady(timing.moment.monotonic)) {
+            known.requests[answer] = prompt.request.id
+        }
+        results[prompt.computer.id] = known
+    }
+
+    /// The person has closed the oldest notice. Nothing is sent.
+    func closeNotCounted() {
+        if !notCounted.isEmpty { notCounted.removeFirst() }
     }
 
     private func receive(_ notice: OperatorPresenceNotice, from computer: Computer, session: UInt64) {
@@ -858,6 +920,7 @@ final class OperatorPresenceService {
         let method = FedOperation.presenceAnswer.rawValue
         let client = prompt.computer.client
         guard !Task.isCancelled, fence.allowsDispatch() else { return }
+        note(params, of: prompt)
         do {
             _ = try await client.callTracked(method: method, params: params, dispatchAllowed: fence.allowsDispatch)
             guard !Task.isCancelled else { return }

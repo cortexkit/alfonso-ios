@@ -7,7 +7,7 @@ extension AppStores {
         mainStore {
             ReviewServices(
                 drafts: try? ReviewDraftStore(url: places.reviewDrafts), reads: try? ReviewReadStore(url: places.reviewReads),
-                viewed: reviewsViewed)
+                viewed: reviewsViewed, settings: settings)
         }
     }
 }

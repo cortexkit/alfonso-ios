@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 final class ConnectionPage: ConnectionsPaperPage {
@@ -16,6 +17,7 @@ final class ConnectionPage: ConnectionsPaperPage {
     /// instead of replacing it.
     private let accessSwitch = UISwitch()
     private var isAtAccessCard = false
+    private var leaving: Set<String> = []
 
     init(model: ConnectionsModel, key: ConnectionKey, listedAs: ConnectionListing? = nil,
          openHistory: @escaping (ConnectionPresentation) -> Void,
@@ -53,6 +55,19 @@ final class ConnectionPage: ConnectionsPaperPage {
 
     override func leave() {
         if model.selectedKey == key { model.leaveDetails() }
+    }
+
+    /// Opens the sheets that ask about "Revoke" and "Allow again". Nil until the first tap on one of them.
+    var asksToRemove: PermissionAsking?
+
+    override func refresh() {
+        super.refresh()
+        asksToRemove?.follow()
+        guard let presentation = model.presentation, presentation.key == key else { return leaving = [] }
+        // What was taken away isn't in the connection's own list any more, once that's read again.
+        let removals = model.removals, over = leaving.filter { removals[$0]?.isUnderWay != true }
+        leaving = Set(removals.filter(\.value.isUnderWay).keys)
+        if !over.isEmpty { model.reloadPolicies(for: key) }
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
@@ -257,9 +272,9 @@ final class ConnectionPage: ConnectionsPaperPage {
             } else if list.rules.isEmpty, list.isComplete {
                 boxes.append(layout.note(String(localized: .Connections.connNoRules)))
             }
+            let removals = model.accepts(presentation) ? model.removals : [:]
             for (index, rule) in list.rules.enumerated() {
-                let availability = model.removal(of: rule, in: presentation)
-                boxes.append(ruleRow(rule, index: index, availability: availability, layout: layout, in: presentation).inset(top: index == 0 ? 0 : 8))
+                boxes.append(ruleRow(rule, index: index, removal: removals[rule.id], layout: layout, in: presentation).inset(top: index == 0 ? 0 : 8))
             }
             if (list.rulesOmitted ?? 0) > 0 { boxes.append(layout.note(String(localized: .Connections.connRulesNotAll)).inset(top: 8)) }
             if !model.isCheckingEditOperations, !model.operations.contains(.rulesAdd), let computer = model.computerNames[key.computerID] {

@@ -8,14 +8,15 @@ struct SharedRoomOrigin: Hashable {
 
 struct RoomPendingPost: Identifiable, Equatable {
     var write: PendingRoomWrite
-    var reasonLine: String?
-    var removalFailure: String?
-    var problem: SendProblem? = nil
+    /// What the mark beside it opens.
+    var trouble: MessageTrouble? = nil
+    /// What stands below it instead of the ordinary words.
+    var line: String? = nil
+    /// It was sent from this phone, and the outbox has it.
     var local = false
-    var urgent = false
     var id: String { write.eventId }
     var statusLine: String {
-        write.state == .rejected ? SharedRoomWording.refusedPost : SharedRoomWording.pendingLine(waiting: write.waiting)
+        line ?? (write.state == .rejected ? SharedRoomWording.refusedPost : SharedRoomWording.pendingLine(waiting: write.waiting))
     }
 }
 

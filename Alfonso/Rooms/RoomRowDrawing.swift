@@ -17,7 +17,7 @@ struct RoomRowDrawing: @unchecked Sendable {
         case avatar(RoomAuthor)
         case spinner
         case horizontalScroll(CGFloat, indicator: Bool)
-        case sendProblem(String, SendProblem)
+        case trouble(String, MessageTrouble)
     }
 
     var frame: CGRect
@@ -287,18 +287,18 @@ private final class RoomRowBuilder {
         var card = box(stack(parts, gap: 8), insets: (13, 11), fill: post.mine ? Self.mineFill : Ink.card,
             border: Ink.hairline, radius: 16)
         card.isPostCard = post.seq != nil
-        let footer: String? = if let pending = post.pending, pending.problem == nil { pending.statusLine }
+        let footer: String? = if let pending = post.pending, pending.trouble == nil { pending.statusLine }
             else { post.time.map { SentenceValues().time($0) } }
         let time = footer.map { label($0, font: Self.meta, color: Ink.inkFaint, width: bodyWidth) }
         let lane = width - side
         if post.mine {
             var children = [card.at(width - card.width, top)]
             var height = top + card.height
-            if let pending = post.pending, let problem = pending.problem {
+            if let pending = post.pending, let trouble = pending.trouble {
                 let side = SendProblemMarkButton.side
                 let frame = CGRect(x: width - card.width - side - 6, y: top + max(0, (card.height - side) / 2),
                                    width: side, height: side)
-                children.append(Draw(frame: frame, graphic: .sendProblem(pending.id, problem)))
+                children.append(Draw(frame: frame, graphic: .trouble(pending.id, trouble)))
             }
             if let time {
                 children.append(time.at(width - time.width, height + 6))

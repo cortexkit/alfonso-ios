@@ -19,20 +19,22 @@ struct AppStoresPlacesTests {
         let picker = try #require(ModelPickerCache.file(computer: "a", name: "models"))
         #expect(below(root, picker) == "Alfonso/ModelPicker/61/models.json")
         let places: [String: URL] = [
-            "unsent drafts": UnsentDraftStore.standardDirectory,
-            "outbox": OutboxPersistence.standardDirectory,
-            "chat uploads": await ChatUploadStore.shared.root,
-            "room post outbox": RoomPostOutbox.standardDirectory,
+            "unsent drafts": AppStores.current.places.unsentDrafts,
+            "written": AppStores.current.places.written,
+            "outbox": AppStores.current.places.outbox,
+            "chat uploads": AppStores.current.places.chatUploads,
+            "room post outbox": AppStores.current.places.roomPostOutbox,
             "conversations": try hiddenURL("directory", of: AppStores.current.chatCopies),
             "tool designs": try hiddenURL("file", of: AppStores.current.toolDesigns),
-            "sent messages": try hiddenURL("directory", of: SentMessageStore.shared),
+            "sent messages": AppStores.current.places.sentMessages,
             "sent photos": try hiddenURL("contents", of: SentPhotoStore.shared).deletingLastPathComponent(),
             "session routes": try hiddenURL("proofFile", of: SessionRouteRegistry.shared),
             "agent fleet": AgentFleetDiskCache.standard.file,
+            "joined lists": try hiddenURL("file", of: AppStores.current.joinedLists),
             "model picker": picker.deletingLastPathComponent().deletingLastPathComponent(),
             "ask drafts": try hiddenURL("directory", of: AskDraftStore.standard),
             "chat level tuning": ChatLevelTuningStore.defaultURL,
-            "unknown room shares": try hiddenURL("file", of: UnknownRoomShares.shared),
+            "unknown room shares": AppStores.current.places.unknownRoomShares,
             "pending enrollment": PendingEnrollmentFile.live.url,
             "account deletion notice": AccountDeletionNoticeInbox.live.file,
             "account deletion view": try hiddenURL("retained", of: AccountDeletionCenter.live),
@@ -42,6 +44,7 @@ struct AppStoresPlacesTests {
             "avatar failures": try hiddenURL("fileURL", of: AvatarRenderDiagnosticLog.shared),
             "voice recordings": VoiceRecordingStore.shared.directory,
             "vault answers": AppStores.current.vaultAnswers.folder,
+            "removed computer key lists": AppStores.current.places.removedComputerKeyLists,
             "room actions": RoomLifecycleActions.defaultURL,
             "review drafts": ReviewDraftStore.defaultURL,
             "review reads": ReviewReadStore.defaultURL,
@@ -59,7 +62,7 @@ struct AppStoresPlacesTests {
             "rooms": try hiddenURL("directory", of: RoomCacheStore.shared),
             "avatar genomes": AvatarGenomeDiskStore.standard.directory,
             "site icons": try hiddenURL("directory", of: SiteIconStore.shared),
-            "permissions": try hiddenURL("directory", of: PermissionsCache.shared),
+            "permissions": try hiddenURL("folder", of: AppStores.current.permissions),
         ]
         // The other four aren't made in a hosted test, or are only read once.
         let readFromSource = ["transcript videos", "former sent photos", "catalog logos", "catalog plugin faces"]

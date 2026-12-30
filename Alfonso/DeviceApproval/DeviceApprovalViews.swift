@@ -277,6 +277,7 @@ struct DeviceApprovalCardContent {
             let fitted = actions.map { action in MenuBox(size: .init(width: action.size.width * fraction, height: 38), make: action.make) }
             rows.append(Draw.working(.line(fitted, gap: 10), isWorking).inset(top: 2))
         }
+        if let cancelNote = presentation.cancelNote { rows.append(Draw.text(cancelNote, Draw.meta, PaperPalette.inkSoft, width: w)) }
         if let note, presentation.isNoteBelowActions { rows.append(note) }
         let symbol = presentation.isResolved ? "checkmark.circle" : pendingSymbol
             ?? (presentation.linksAccounts ? "person.2" : "checkmark.shield")
@@ -939,8 +940,8 @@ final class RemoveThisPhoneRow: UIViewController {
             Task {
                 let losses = await screen.losses()
                 guard presentedViewController == nil, view.window != nil else { return }
-                present(RemoveThisPhoneSheet(losses: losses, confirm: { [screen] in Task { await screen.removeThisPhone() } }),
-                        animated: true)
+                present(RemoveThisPhoneSheet(losses: losses, isLastApprover: { [screen] in await screen.isLastApprover() },
+                                             confirm: { [screen] in Task { await screen.removeThisPhone() } }), animated: true)
             }
         }
     }

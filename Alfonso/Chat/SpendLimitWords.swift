@@ -7,9 +7,6 @@ enum SpendingChanged {
     static let cause = "spending_placement_changed"
 
     static let stoppedReply = String(localized: .Chat.replySpendingChanged)
-    static let unsent = String(localized: .Chat.stopSpendingChanged)
-
-    static func isTheReason(runnerCode: String?, cause: String?) -> Bool { runnerCode == Self.runnerCode && cause == Self.cause }
 }
 
 /// A part of CortexKit sees each message before the Fonso does, and it wasn't there, took too long or gave no usable answer. Nothing goes out
@@ -18,7 +15,6 @@ enum MessageNotChecked {
     static let runnerCode = "pre_user_unavailable"
 
     static let stoppedReply = String(localized: .Chat.replyNotChecked)
-    static let unsent = String(localized: .Chat.stopNotChecked)
 }
 
 /// CortexKit asks before each request to a model whether the person's spending limits still allow it. This is what is said while there's no
@@ -40,13 +36,6 @@ enum SpendingCheck: String {
         switch self {
         case .unanswered: String(localized: .Chat.waitSpendCheck)
         case .unsettled: String(localized: .Chat.waitSpendUnsettled)
-        }
-    }
-
-    var unsent: String {
-        switch self {
-        case .unanswered: String(localized: .Chat.stopSpendCheck)
-        case .unsettled: String(localized: .Chat.stopSpendUnsettled)
         }
     }
 

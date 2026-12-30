@@ -173,6 +173,8 @@ struct DeviceApprovalCardPresentation: Equatable {
     let actions: [Action]
     /// A merge links two accounts; every other card is about one device.
     var linksAccounts = false
+    /// What cancelling costs the device that wants to join, said before anybody presses it. Drawn below the buttons.
+    var cancelNote: String?
     /// The note is about what the buttons do, so it is drawn below them.
     var isNoteBelowActions: Bool { note == Self.firstAnswerLine }
 
@@ -248,7 +250,8 @@ struct DeviceApprovalCardPresentation: Equatable {
                 note: keyNote ?? thisPhoneNote ?? firstAnswerNote,
                 notice: outcome.flatMap(noticeLine),
                 resolved: nil,
-                actions: actions)
+                actions: actions,
+                cancelNote: actions.contains { $0.button == .cancel } ? String(localized: .DeviceApproval.cancelCostsADay) : nil)
         case let .removal(card):
             let computer = isComputer(platformName: card.platformName, roster: card.view.target.roster)
             let isRotation = card.kind == "rotate-token"
@@ -656,7 +659,7 @@ struct DeviceApprovalConfirmation: Equatable {
                 bareName: bareName,
                 code: nil,
                 expectedCode: card.comparisonCode,
-                warning: String(localized: .DeviceApproval.approveWarning),
+                warning: String(localized: .DeviceApproval.approveWarning) + " " + String(localized: .DeviceApproval.cancelCostsADay),
                 confirmTitle: VerificationWords.approve,
                 isDestructive: false,
                 otherTitle: String(localized: .DeviceApproval.deviceCancelRequest),
@@ -717,6 +720,7 @@ enum DeviceApprovalRemovePhonePresentation {
     static let sheetBody = String(localized: .DeviceApproval.leavePhoneText)
     static let confirmTitle = String(localized: .DeviceApproval.leavePhoneYes)
     static let keepTitle = String(localized: .DeviceApproval.leaveKeep)
+    static let lastApprover = String(localized: .DeviceApproval.leaveLastApprover)
 
     /// What the row says after the attempt, or nil for nothing.
     static func outcomeLine(_ outcome: DeviceApprovalActionOutcome) -> String? {

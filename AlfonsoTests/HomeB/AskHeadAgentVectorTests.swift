@@ -126,7 +126,7 @@ struct AskHeadAgentVectorTests {
         let asks = try await pendingAsks(attribution: .omitted)
         let assembly = HomeFleetAssembler.assemble(
             rows: [try agent(Self.leadAgent, session: nil)], pendingAsks: asks,
-            activeID: Self.leadAgent, filter: FleetFilter(), face: { _ in nil })
+            order: nil, filter: FleetFilter(), face: { _ in nil })
         let item = try #require(assembly.dockItems.first { $0.agentID == Self.leadAgent })
         #expect(item.waitingCount == 1)
     }
@@ -146,9 +146,8 @@ struct AskHeadAgentVectorTests {
         #expect(AgentPagePresentation.unplaced(rows: [lead], asks: asks, consents: []).asks.isEmpty)
 
         let assembly = HomeFleetAssembler.assemble(
-            rows: [lead], pendingAsks: asks, activeID: lead.agentId,
+            rows: [lead], pendingAsks: asks, order: nil,
             filter: FleetFilter(), face: { _ in nil })
-        #expect(assembly.inputs.first?.pendingAskCount == 2)
         #expect(assembly.dockItems.first?.waitingCount == 2)
     }
 
@@ -168,7 +167,7 @@ struct AskHeadAgentVectorTests {
         #expect(AgentPagePresentation.unplaced(rows: rows, asks: asks, consents: []).asks.isEmpty)
 
         let assembly = HomeFleetAssembler.assemble(
-            rows: rows, pendingAsks: asks, activeID: lead.agentId,
+            rows: rows, pendingAsks: asks, order: nil,
             filter: FleetFilter(), face: { _ in nil })
         let counts = Dictionary(uniqueKeysWithValues: assembly.dockItems.map { ($0.agentID, $0.waitingCount) })
         #expect(counts == [Self.leadAgent: 2, other.agentId: 0])
@@ -190,7 +189,7 @@ struct AskHeadAgentVectorTests {
                 .map(\.requestID) == ["ask_head_agent_head_v1"])
 
             let assembly = HomeFleetAssembler.assemble(
-                rows: rows, pendingAsks: asks, activeID: lead.agentId,
+                rows: rows, pendingAsks: asks, order: nil,
                 filter: FleetFilter(), face: { _ in nil })
             #expect(assembly.dockItems.count == 2, "an unknown id must not create a fleet agent")
             #expect(assembly.dockItems.allSatisfy { $0.waitingCount == 1 })
@@ -275,7 +274,7 @@ struct AskHeadAgentVectorTests {
         #expect(groups.first?.items.map(\.id) == ["ask:ask-desk-unresident"])
         #expect(AgentPagePresentation.unplaced(rows: fleet.rows, asks: page.asks, consents: []).asks.isEmpty)
         let assembly = HomeFleetAssembler.assemble(
-            rows: fleet.rows, pendingAsks: page.asks, activeID: row.agentId,
+            rows: fleet.rows, pendingAsks: page.asks, order: nil,
             filter: FleetFilter(), face: { _ in nil })
         #expect(assembly.dockItems.first?.waitingCount == 1)
     }

@@ -159,17 +159,15 @@ struct DiagnosticsFactsTests {
         #expect(fixture.row(0).checkStatus == .couldntCheck)
     }
 
-    @Test func missingMeasurementsAndEmptyHistoriesAreDifferentFromRecordedZero() {
+    @Test func messageDiagnosticsDistinguishMissingMeasurementsAndBucketRefusals() {
         let empty = DiagnosticsLocalFacts.messageSnapshot(send: nil, interval: nil, refusals: [])
         #expect(empty.timeToAppearMilliseconds == .notRecorded)
-        #expect(empty.sendHistoryBytes == .notRecorded)
         #expect(empty.refreshInterval == .notRecorded)
         #expect(empty.attachmentRefusals.isEmpty)
 
         let diagnostics = SendBubbleDiagnostics()
         diagnostics.begin(id: "private-message-id")
         diagnostics.bubbleBecameVisible(id: "private-message-id", milliseconds: 18)
-        diagnostics.recordStoreSize(id: "private-message-id", bytes: 0)
         let at = Date(timeIntervalSince1970: 42)
         let facts = DiagnosticsLocalFacts.messageSnapshot(send: diagnostics.latest, interval: .seconds(5), refusals: [
             .init(at: at, reason: "too-large", mime: "image/jpeg", acceptedTypes: []),
@@ -178,7 +176,6 @@ struct DiagnosticsFactsTests {
             .init(at: at, reason: "error at private-address", mime: "private-file-name", acceptedTypes: []),
         ])
         #expect(facts.timeToAppearMilliseconds == .recorded(18))
-        #expect(facts.sendHistoryBytes == .recorded(0))
         #expect(facts.refreshInterval == .recorded(.seconds(5)))
         #expect(facts.attachmentRefusals == [
             .init(kind: .photo, reason: .tooLarge, count: 2),

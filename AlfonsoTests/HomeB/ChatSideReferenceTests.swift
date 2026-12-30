@@ -218,10 +218,8 @@ struct ChatSideReferenceTests {
         case .promptReader:
             let host = promptRow(Self.prompt)
             return (host, { host.present(SystemPromptReader(text: Self.prompt), animated: false) })
-        case .problemWaiting, .problemExpanded: return problem(.waiting, title: "Waiting for the Fonso", detail: true)
-        case .problemRefused: return problem(.refused, title: "Couldn't be sent", detail: true)
-        case .problemMoved: return problem(.agentMoved, title: "Couldn't be sent", detail: true)
-        case .problemUncertain: return problem(.uncertain, title: "Delivery uncertain", detail: false)
+        case .problemWaiting, .problemExpanded, .problemRefused, .problemMoved, .problemUncertain:
+            return problem(state)
         }
         return (root, nil)
     }
@@ -255,20 +253,25 @@ struct ChatSideReferenceTests {
         return root
     }
 
-    private func problem(_ kind: SendProblem.Kind, title: String, detail: Bool) -> (UIViewController, (() -> Void)?) {
-        let problem = SendProblem(kind: kind, title: title,
-            explanation: "The connection ended before the message could be confirmed.",
-            detail: detail ? "Confirmation was not returned before the connection closed." : nil,
-            since: Date(timeIntervalSince1970: 0))
-        let actions = SendProblemCard.ActionKind.offered(for: kind, sendingAgainAllowed: true).map { kind in
-            let title = switch kind { case .tryNow: "Try now"; case .edit: "Edit"; case .sendAgain: "Send again"; case .delete: "Delete" }
-            return SendProblemCard.Action(id: title, title: title, role: kind == .delete ? .destructive : nil,
-                isProminent: kind == .tryNow || kind == .sendAgain) {}
+    private func problem(_ state: State) -> (UIViewController, (() -> Void)?) {
+        let waiting = state == .problemWaiting || state == .problemExpanded
+        let uncertain = state == .problemUncertain
+        let title = waiting ? "Waiting for the Fonso" : uncertain ? "Delivery uncertain" : "Couldn't be sent"
+        let explanation = "The connection ended before the message could be confirmed."
+        var trouble = MessageTrouble(title: title,
+            text: state == .problemMoved ? explanation + "\nSending again makes a new message." : explanation,
+            detail: uncertain ? nil : "Confirmation was not returned before the connection closed.", isStopped: !waiting)
+        trouble.mayHaveArrived = uncertain
+        let labels = waiting ? ["Try now", "Delete"] : uncertain ? ["Send again", "Delete"]
+            : state == .problemMoved ? ["Send again", "Edit", "Delete"] : ["Edit", "Delete"]
+        let actions = labels.map { title in
+            SendProblemCard.Action(id: title, title: title, role: title == "Delete" ? .destructive : nil,
+                isProminent: title == "Try now" || title == "Send again") {}
         }
-        let card = SendProblemCard(problem: problem, note: kind == .agentMoved ? "Sending again makes a new message." : nil, actions: actions)
+        let card = SendProblemCard(trouble: trouble, actions: actions)
         let root = UIViewController()
         root.view.backgroundColor = AgentPagePalette.UIColors.paper
-        let mark = SendProblemMarkButton(problem: problem)
+        let mark = SendProblemMarkButton(trouble: trouble)
         root.view.addSubview(mark)
         mark.frame.origin = CGPoint(x: 18, y: 450)
         let delegate = SendProblemPopoverDelegate()

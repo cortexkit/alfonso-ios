@@ -105,7 +105,7 @@ final class PluginSigning: RecordSigning {
         self.shared = shared
         self.change = change
         self.isRestSaved = isRestSaved
-        super.init(.turnOn, on: computer, keys: phone.keys)
+        super.init(on: computer, keys: phone.keys)
     }
 
     override var now: Date { phone.now() }
@@ -173,7 +173,7 @@ final class PluginSigning: RecordSigning {
             isTooMuch = true
             return
         }
-        let content = Content(parts: parts, belongsTogether: false)
+        let content = Content(parts: parts)
         question = PermissionSigningWords.turnOnTitle(content.who, plugins: parts.count)
         shared.formUnion(packages)
         show(content, from: records)

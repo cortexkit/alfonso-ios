@@ -269,9 +269,9 @@ extension InstantSendTests {
             try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: isOn) {
                 let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
                 let session = "send-effect-\(UUID().uuidString)"
-                let sender = InstantSendTestsHelpers.Sender()
+                let rig = SendingRig()
                 let screen = try await screen(session: session, store: SentMessageStore(directory: directory),
-                                              sender: sender, rows: 12)
+                                              rig: rig, rows: 12)
                 defer { finish(screen) }
                 let composer = try #require(descendant(ScreenComposerContainer.self, in: screen.controller.composerSearchRoot))
                 #expect(composer.offersSendEffect)
@@ -292,7 +292,7 @@ extension InstantSendTests {
                     })
                     #expect(!placeholder.isHidden && placeholder.alpha == 1, "without a flight the placeholder returns immediately")
                 }
-                await sender.finish(.delivered)
+                rig.studio.letGo()
             }
         }
     }

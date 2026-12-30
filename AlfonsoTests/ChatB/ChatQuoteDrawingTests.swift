@@ -203,9 +203,7 @@ extension ChatQuoteTests {
     @Test func aSentAndThenStoredQuoteKeepsItsRuleAboveTheComment() throws {
         let screen = try screen()
         defer { screen.finish() }
-        var pending = SentMessage(text: Self.sentQuote, sentAt: Date())
-        pending.deliveredAt = Date()
-        pending.clientMessageID = pending.id
+        let pending = SentMessage(text: Self.sentQuote, sentAt: Date())
         let stored = try #require(ChatListEntry(ChatListSample.person(Self.sentQuote, message: 1, id: pending.id).raw))
         let rows = [AlfonChatEntry.sent(pending)] + ChatListRows.pieces(stored).compactMap(\.entry)
         #expect(rows.map(\.id) == [stored.id, stored.id])

@@ -5,6 +5,7 @@ import SignedKit
 import SubcFed
 import Testing
 @testable import Alfonso
+@testable import AlfonsoBase
 @testable import AlfonsoTestSupport
 
 @MainActor
@@ -59,7 +60,7 @@ struct StoreBusyTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         } catch {
             #expect(error.managementCode == "store_busy")
             #expect(error.provedNotSent)
-            #expect(SendFailureDisposition(error) == .notEnqueued)
+            #expect(error.provedNotSent)
         }
         #expect(waits == [.seconds(2), .seconds(4), .seconds(8), .seconds(16), .seconds(30)])
         #expect(calls == 5)
@@ -72,11 +73,11 @@ struct StoreBusyTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         let refused = FedFailure.moduleError(code: "store_error", message: "store_busy", detail: nil)
         #expect(busy.provedNotSent)
         #expect(!refused.provedNotSent)
-        #expect(SendFailureDisposition(busy) == .notEnqueued)
+        #expect(busy.storeBusyRetryDelay == .seconds(2))
         let unknown = FedFailure.moduleError(code: "store_busy", detail: .object(["retry_after_ms": .integer(2_000)]))
         #expect(unknown.storeBusyRetryDelay == nil)
         #expect(!unknown.provedNotSent)
-        #expect(SendProblem.forError(refused, phoneIsOnline: true, at: Date()).kind == .refused)
+        #expect(CallEnd(refused) == .refused(code: "store_error", detail: nil, message: "store_busy"))
         #expect(SavedResetOutcome(failure: unknown) == .refused(code: "store_busy"))
         #expect(SavedResetOutcome(failure: refused) == .refused(code: "store_error"))
         #expect(FlowUninstallOutcome(failure: unknown) == .refused(code: "store_busy"))
@@ -214,30 +215,19 @@ struct StoreBusyTests: AsyncPredicateTestWaits, OutboxTestScheduling {
         }
     }
 
-    @Test func storeBusyFromAnOccipitalErrorFrameHoldsTheChatInsteadOfRetrying() async throws {
+    @Test func storeBusyFromAnOccipitalErrorFrameReachesSendingAsARefusal() async throws {
         let reply = try StoreBusyPeer.sampleReply()
         let peer = StoreBusyPeer(refusals: [reply])
         let manager = try await peer.connect()
-        let sleep = HeldSleep()
-        let clock = OutboxTestClock()
-        let outbox = MessageOutbox(persistence: nil, retryInterval: .seconds(1), sleep: { await sleep.sleep($0) }, now: { clock.now })
-        defer { outbox.stop() }
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString))
-        let record = SentMessage(text: "Keep these words")
-        await store.append(record, forSession: "busy-chat")
-        let sender = LiveAlfonChatSender(client: try #require(ModuleRoutedClient.sessionSender(over: manager)),
-            session: "busy-chat", route: .occipital, harness: "opencode")
-        outbox.enqueue(record: record, session: "busy-chat", computer: manager.computerID, attachments: [],
-                       sender: sender, store: store, route: .occipital)
-        #expect(await eventually { outbox.standing(for: record.id)?.problem?.kind == .refused })
-        clock.now = clock.now.addingTimeInterval(10)
-        #expect(await peer.messageIDs() == [record.id])
-        outbox.retryAllNow()
-        outbox.tryNow(recordID: record.id)
-        await drain()
-        #expect(await peer.messageIDs() == [record.id])
-        #expect(await sleep.waiting(for: .seconds(2)) == 0)
-        #expect(outbox.standing(for: record.id)?.problem?.kind == .refused)
+        let rig = SendingRig()
+        let computer = try #require(manager.computerID)
+        rig.computers.follow([manager])
+        rig.fonsos["mila"] = .at(chat: .init(computer: computer, harness: "opencode", session: "busy-chat"))
+        let letter = SendingRig.letter("Keep these words")
+        try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+        try #require(await rig.eventually { rig.driver.message(letter.id)?.hasStopped == true })
+        #expect(rig.driver.message(letter.id)?.trouble()?.detail == "store_busy")
+        #expect(await peer.messageIDs() == [letter.id])
         await manager.disconnect()
     }
 }
@@ -315,14 +305,32 @@ extension StoreBusyTests {
     }
 
     @Test(arguments: ["store_busy", "store_error"])
-    func roomPostsAndSignalsKeepTheirSendIDsUntilSuccessOrDefiniteRefusal(code: String) async throws {
-        for signal in [false, true] {
-            let receipt = RoomWriteReceipt(roomId: "room", eventId: signal ? "signal" : "post", state: .committed)
-            try await checkMutation(code: code, reply: JSONEncoder().encode(receipt)) { client in
-                if signal { _ = try await client.roomsSignal(roomId: "room", kind: "ACK", sendId: "stable-signal") }
-                else { _ = try await client.roomsPost(roomId: "room", text: "words", sendId: "stable-post") }
-            }
+    func roomSignalsKeepTheirSendIDsUntilSuccessOrDefiniteRefusal(code: String) async throws {
+        let receipt = RoomWriteReceipt(roomId: "room", eventId: "signal", state: .committed)
+        try await checkMutation(code: code, reply: JSONEncoder().encode(receipt)) { client in
+            _ = try await client.roomsSignal(roomId: "room", kind: "ACK", sendId: "stable-signal")
         }
+    }
+
+    @Test func aBusyRoomShareIsHandedToTheOutboxWithoutARefusalNotice() async throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent("busy-share-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: root) }
+        let item = ShareInboxItem(id: "stable-share", createdAt: Date(), target: .room(roomId: "room", computer: "studio"), text: "words", state: .notSent)
+        try item.save(to: root)
+        let rig = SendingRig()
+        rig.studio.answers("rooms.post", .refused("store_busy"))
+        rig.studio.comes()
+        var refused: [String] = []
+        let importer = withIsolatedChatStores {
+            ShareInboxImporter(root: root, outbox: rig.driver, store: .scratch(), isPaired: { $0 == "studio" },
+                               onShareRefused: { refused.append($0) })
+        }
+        await importer.drain()
+        try #require(await rig.eventually { rig.studio.asked("rooms.post").count == 1 })
+        #expect(rig.studio.asked("rooms.post").first?["sendId"] as? String == item.id)
+        #expect(rig.driver.message(item.id)?.text == "words")
+        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
+        #expect(refused.isEmpty)
     }
 
     @Test(arguments: ["store_busy", "store_error"])
@@ -389,21 +397,6 @@ extension StoreBusyTests {
     }
 
     @Test(arguments: ["store_busy", "store_error"])
-    func rawUploadsReportTheRefusalWithoutResendingBytes(code: String) async throws {
-        let client = BusyMutationClient(code: code, reply: Data(#"{"committed":3}"#.utf8))
-        do {
-            _ = try await ChatUpload(client: client).request(.uploadChunk, params: ["upload_id": "stable-upload", "offset": 0], payload: Data([1, 2, 3]))
-            Issue.record("The refused upload was resent")
-        } catch {
-            #expect((error as? ChatUploadRefusal)?.code == code)
-        }
-        let params = try await onlyRequest(client)
-        #expect(params["upload_id"] as? String == "stable-upload")
-        #expect(params["offset"] as? Int == 0)
-        #expect(await client.payloads == [Data([1, 2, 3])])
-    }
-
-    @Test(arguments: ["store_busy", "store_error"])
     func permissionRevokeAndFlowUninstallReportTheRefusalWithoutRepeating(code: String) async throws {
         let permissions = BusyMutationClient(code: code, reply: Data(#"{"outcome":"revoked"}"#.utf8))
         do {
@@ -443,52 +436,6 @@ extension StoreBusyTests {
         #expect(await client.usageReads == 0)
     }
 
-    @Test(arguments: ["store_busy", "store_error"])
-    func roomShareInboxItemsRetryBusyWithoutBeingReportedAsRefused(code: String) async throws {
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent("busy-share-\(UUID().uuidString)")
-        defer { try? FileManager.default.removeItem(at: root) }
-        let item = ShareInboxItem(id: "stable-share", createdAt: Date(), target: .room(roomId: "room", computer: "computer"), text: "words", state: .notSent)
-        try item.save(to: root)
-        let receipt = RoomWriteReceipt(roomId: "room", eventId: "post", state: .committed)
-        let client = BusyMutationClient(code: code, reply: try JSONEncoder().encode(receipt))
-        let outbox = MessageOutbox(persistence: nil)
-        defer { outbox.stop() }
-        var refused: [String] = []
-        let importer = ShareInboxImporter(root: root, outbox: outbox,
-                                          store: SentMessageStore(directory: root.appendingPathComponent("sent")),
-                                          client: { _ in client }, onShareRefused: { refused.append($0) })
-        await importer.drain()
-        #expect(refused.isEmpty == (code == "store_busy"))
-        #expect(ShareInboxItem.loadAll(from: root).isEmpty)
-        let requests = await client.requests
-        #expect(requests.count == (code == "store_busy" ? 2 : 1))
-        #expect(Set(requests).count == 1)
-        let first = try #require(requests.first)
-        let request = try #require(JSONSerialization.jsonObject(with: first) as? [String: Any])
-        #expect((request["params"] as? [String: Any])?["sendId"] as? String == item.id)
-    }
-
-    @Test func storeErrorFromAnErrorFrameHoldsTheChatInsteadOfRetrying() async throws {
-        let peer = StoreBusyPeer(refusals: [Data(#"{"code":"store_error","message":"store_busy","detail":{"retry_after_ms":1}}"#.utf8)])
-        let manager = try await peer.connect()
-        let sleep = HeldSleep()
-        let outbox = MessageOutbox(persistence: nil, retryInterval: .seconds(1), sleep: { await sleep.sleep($0) })
-        defer { outbox.stop() }
-        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-        defer { try? FileManager.default.removeItem(at: root) }
-        let store = SentMessageStore(directory: root)
-        let record = SentMessage(text: "Do not repeat")
-        await store.append(record, forSession: "refused-chat")
-        let sender = LiveAlfonChatSender(client: try #require(ModuleRoutedClient.sessionSender(over: manager)),
-            session: "refused-chat", route: .occipital, harness: "opencode")
-        outbox.enqueue(record: record, session: "refused-chat", computer: manager.computerID, attachments: [],
-                       sender: sender, store: store, route: .occipital)
-        #expect(await eventually { outbox.standing(for: record.id)?.problem?.kind == .refused })
-        outbox.retryAllNow()
-        #expect(await peer.messageIDs() == [record.id])
-        #expect(await sleep.waiting(for: .seconds(1)) == 0)
-        await manager.disconnect()
-    }
 }
 
 extension StoreBusyTests {

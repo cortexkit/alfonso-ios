@@ -390,16 +390,12 @@ struct FedManagementClientModuleTests {
         #expect(home.attentionList.problems.isEmpty)
     }
 
-    @Test func aMissingStatusOperationDoesNotServeTheFleetViewOrSendAStatusCall() async throws {
+    /// Its names are there, and nothing is said about what runs.
+    @Test func aComputerThatOffersNoFleetStatusIsNotAskedForIt() async throws {
         let fixture = try await FleetStatusWireFixture.connected(includesFleetStatus: false)
-        let store = AgentFleetStore(client: fixture.manager)
-        do {
-            _ = try await store.fetch()
-            Issue.record("a computer without fleet status served the fleet view")
-        } catch {
-            #expect(error as? FedFailure == .catalogTargetUnavailable)
-        }
-        #expect(store.snapshot == nil)
+        let snapshot = try await AgentFleetStore(client: fixture.manager).fetch()
+        #expect(!snapshot.rows.isEmpty && snapshot.rows.allSatisfy { !$0.residenceIsKnown })
+        #expect(snapshot.staleSources.contains(.residence))
         #expect(await fixture.peer.requests.map(\.method) == [FedOperation.agentFleetIdentity.rawValue])
         await fixture.manager.disconnect()
     }

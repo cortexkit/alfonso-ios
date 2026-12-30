@@ -23,14 +23,15 @@ final class AppApprovalHands: ApprovalHands {
     private let field: ApprovalField
     private let moment: @Sendable () -> Rules.Now
     private let answers: VaultAnswers?
+    private let recoveryKeys: RecoveryKeyLog
     private let canCheckOwner: Bool
     private let deviceLock = DeviceLock()
 
-    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, answers: VaultAnswers? = nil,
+    init(calls: ApprovalCalls, keys: ApprovalKeys, field: ApprovalField, answers: VaultAnswers? = nil, recoveryKeys: RecoveryKeyLog,
          canCheckOwner: Bool = true, now: @escaping @Sendable () -> Rules.Now) {
         (self.calls, self.keys, self.answers) = (calls, keys, answers)
         (self.field, moment) = (field, now)
-        self.canCheckOwner = canCheckOwner
+        (self.canCheckOwner, self.recoveryKeys) = (canCheckOwner, recoveryKeys)
     }
 
     static func steady(_ moment: ContinuousClock.Instant) -> Int64 { Int64(((moment - start) / .milliseconds(1)).rounded(.down)) }
@@ -46,6 +47,9 @@ final class AppApprovalHands: ApprovalHands {
 
     func read(_ call: Rules.Call) async -> Rules.Reading { await calls.read(call) }
     func openText(_ call: Rules.Call) async -> Rules.TextEnd { await calls.openText(call) }
+    func unsettledRecoveryKeys() throws -> [Rules.TransferAttempt] { try recoveryKeys.entries() }
+    func keep(_ entry: Rules.TransferAttempt) throws { try recoveryKeys.write(entry) }
+    func forget(_ entry: Rules.TransferAttempt) throws { try recoveryKeys.delete(entry) }
     func answer(_ call: Rules.Call, mayLeave: @escaping @Sendable () -> Bool) async -> Rules.Answered { await calls.answer(call, mayLeave: mayLeave) }
 
     func check(saying words: ApprovalWords.Prompt) async -> (checked: Rules.Checked, at: Int64) {
@@ -56,6 +60,9 @@ final class AppApprovalHands: ApprovalHands {
         #endif
         return await OwnerPrompt.ask(reason)
     }
+
+    /// Ask with a reason already formatted for the system prompt. Keep the system's answer time even if the caller resumes later.
+    static func checkOwner(reason: String) async -> (checked: Rules.Checked, at: Int64) { await OwnerPrompt.ask(reason) }
 
     func sign(_ bytes: Data, saying words: ApprovalWords.Prompt, for about: Rules.SignsFor) async -> (end: Rules.SignEnd, at: Int64) {
         await keys.sign(bytes, reason: ApprovalText.prompt(words, now: now()), for: about)
@@ -104,7 +111,7 @@ final class AppApprovalHands: ApprovalHands {
     }
 }
 
-/// The hands of the shared rules that bring a signed yes to its vault.
+/// The hands of the shared rules that bring a signed yes to its vault, and signed records to their computer.
 struct AppVaultAnswerHands: VaultAnswerHands {
     private static let log = Logger(subsystem: "io.cortexkit.alfonso", category: "approvals")
 
@@ -114,7 +121,11 @@ struct AppVaultAnswerHands: VaultAnswerHands {
 
     func now() -> ApprovalMachine.Now { moment() }
     func sleep(_ duration: Duration) async throws { try await Task.sleep(for: duration, clock: .continuous) }
-    func send(_ call: ApprovalMachine.Call, within milliseconds: Int64) async -> SignedAnswers.Outcome { await calls.send(call, within: milliseconds) }
+    func send(_ call: ApprovalMachine.Call, within milliseconds: Int64) async -> SignedAnswers.Outcome {
+        // The computer checks who has signed records. Before it knows this phone's key, it would refuse them for good.
+        if call.operation == FedOperation.fleetRecordPublish.rawValue, await !keys.isKnown(on: call.computer) { return .didNotRun(updating: false) }
+        return await calls.send(call, within: milliseconds)
+    }
     func register(on computer: String) async { await keys.registerAgain(on: computer) }
 
     func note(_ failure: ApprovalMachine.Failure) {

@@ -608,7 +608,7 @@ struct PluginRevokeModelTests {
         let model = try await turnOff(lost)
         await model.save()
         #expect(model.pluginRemovals[Self.notion]?.phase == .unconfirmed)
-        #expect(model.pluginRemovals[Self.notion]?.line == PermissionsViewModel.unconfirmedRevokeNotice)
+        #expect(model.pluginRemovals[Self.notion]?.line == String(localized: .Permissions.permRevokeUnconfirmedNoComputer))
         #expect(model.status == nil)
         #expect(await lost.settledLookups == 0)
         try await lost.serveInventory(revokePending: false)
@@ -659,7 +659,7 @@ struct PluginRevokeModelTests {
         let second = try await turnOff(confirmed)
         await second.save()
         #expect(second.pluginRemovals.isEmpty)
-        #expect(second.pluginErrors[Self.notion] == PermissionsViewModel.stoppingNotice)
+        #expect(second.pluginErrors[Self.notion] == String(localized: .Permissions.permRevokeStopping(computer: nil)))
         #expect(second.status == "Saved")
     }
 
@@ -668,7 +668,7 @@ struct PluginRevokeModelTests {
             (.answer("served-revoke-provider-refused", listAfter: nil), "Couldn't revoke (the module refused the request)."),
             (.refusal("operator_declined"), "plugin-notion stays on. Verifying it’s you didn’t complete."),
             (.refusal("route_closed"), "plugin-notion stays on. Verifying it’s you didn’t complete."),
-            (.notSent, PermissionsViewModel.notSentNotice),
+            (.notSent, String(localized: .Permissions.permRevokeNotSent(computer: nil))),
         ]
         for (step, words) in cases {
             let host = PluginRevokeHost(list: try Self.granted(Self.handle))

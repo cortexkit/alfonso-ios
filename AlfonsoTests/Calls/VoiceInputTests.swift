@@ -140,6 +140,8 @@ struct VoiceInputTests {
                 #expect(page.traitCollection.preferredContentSizeCategory == category)
                 let question = try #require(page.voiceInputs["clarification"])
                 let answer = try #require(page.voiceInputs["free-answer"])
+                #expect(question.visibleWords() == ["Which checks should we run before sending the summary?"])
+                #expect(answer.visibleWords() == question.visibleWords())
                 let questionSend = try #require(page.clarificationComposer?.send)
                 try assertBesideSend(question, send: questionSend, in: window)
                 let name = category == .large ? "ask-clarification" : "ask-clarification-largest-text"
@@ -181,6 +183,8 @@ struct VoiceInputTests {
                 try await run.capture(input, in: window, name: name, text: text)
                 #expect(input.fieldForTesting?.text == text)
             }
+            #expect(page.voiceInputs["form-voice-form-1-short"]?.visibleWords() == ["Release name"])
+            #expect(page.voiceInputs["form-voice-form-1-choice-own"]?.visibleWords() == ["Which checks?", "All checks"])
             let values = model.formDrafts[form.requestID]?.values
             #expect(values?["short"] == .text(cases[0].2))
             #expect(values?["long"] == .text(cases[1].2))
@@ -296,11 +300,10 @@ struct VoiceInputTests {
         let run = Capture()
         try await VoiceInputButton.$testInput.withValue({ run.input }) {
             let roomID = "room_fixture_channel"
-            let model = RoomsViewModel(client: RoomsFixtureClient(), creatures: AgentCreatureDirectory())
+            let model = RoomsViewModel(client: RoomsFixtureClient(), creatures: AgentCreatureDirectory(), outbox: .scratch())
             await model.openRoom(roomID)
             model.composerText = "Update:"
-            let screen = RoomScreenController(model: model, roomId: roomID,
-                unknownShares: UnknownRoomShares(file: ReviewVectors.temporaryURL()))
+            let screen = RoomScreenController(model: model, roomId: roomID)
             let window = try host(UINavigationController(rootViewController: screen))
             defer { close(window) }
             if TestRenders.isEnabled { try await Task.sleep(for: .milliseconds(400)) }

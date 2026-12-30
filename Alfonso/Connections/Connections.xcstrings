@@ -2511,6 +2511,84 @@
         }
       }
     },
+    "conn_rule_not_shared": {
+      "comment": "After the rule was saved on one computer but the app could not confirm that it was shared. computer: a computer's name, such as Studio.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Regel gilt auf %(computer)@. Deine anderen Computer haben sie noch nicht erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The rule counts on %(computer)@. It hasn't reached your other computers yet."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La regla se aplica en %(computer)@. Aún no ha llegado a tus otros ordenadores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La règle s’applique sur %(computer)@. Elle n’est pas encore arrivée sur vos autres ordinateurs."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kural %(computer)@ bilgisayarında geçerli. Diğer bilgisayarlarınıza henüz ulaşmadı."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这条规则已在%(computer)@上生效，尚未同步到您的其他电脑。"
+          }
+        }
+      }
+    },
+    "conn_rule_only_here": {
+      "comment": "Beside Add a rule: the allow rule will apply only on the computer that hosts this connection.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts on this computer only."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bu bilgisayarda geçerli."
+          }
+        }
+      }
+    },
+    "conn_rule_only_here_from": {
+      "comment": "Beside Add a rule when it can only count on this computer for now. The rule stays there afterwards, too: only a new one can count on all computers then. time: a local time, including the date if it is not today.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts on this computer only. From %(time)@ you can allow it on all your computers."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca bu bilgisayarda geçerli. %(time)@ itibarıyla buna tüm bilgisayarlarınızda izin verebilirsiniz."
+          }
+        }
+      }
+    },
     "conn_rule_submit": {
       "comment": "Button at the end of the sheet for a new rule: adds it. A command.",
       "extractionState": "manual",

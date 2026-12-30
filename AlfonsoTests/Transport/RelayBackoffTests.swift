@@ -294,11 +294,10 @@ struct RelayBackoffTests {
     @Test func nonTrackedMutationEntryPointsDialWithoutWaiting() async throws {
         typealias Attempt = @MainActor (FedManagementClient) async -> Void
         let attempts: [(String, Attempt)] = [
-            ("upload limit", { _ = try? await $0.uploadPayloadLimit() }),
-            ("routed upload limit", { _ = try? await $0.uploadPayloadLimit(module: ModuleRoutedClient.sessionReaderModule) }),
             ("voice limit", { _ = try? await $0.voiceAppendPayloadLimit() }),
             ("read-back", { _ = try? await $0.settledOutcome(ofEffect: "fixture", method: FedOperation.roomsPost.rawValue, timeout: .seconds(1)) }),
-            ("upload", { _ = try? await $0.uploadCall(method: FedOperation.uploadBegin.rawValue, params: [:], payload: nil) }),
+            ("upload", { _ = try? await $0.uploadCall(method: FedOperation.uploadBegin.rawValue, params: [:], payload: nil,
+                                                      module: ModuleRoutedClient.sessionReaderModule) }),
             ("voice append", { _ = try? await $0.voiceAppend(params: [:], payload: Data([0])) }),
             ("voice append recovery", { _ = try? await $0.voiceCall(FedOperation.mediaUploadStatus.rawValue, params: [:]) }),
             ("attachment recovery", { _ = try? await $0.call(method: FedOperation.attachmentStatus.rawValue, params: [:]) }),

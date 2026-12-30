@@ -1,0 +1,615 @@
+[
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        32.5,
+        80.5
+      ],
+      [
+        9,
+        15
+      ]
+    ],
+    "label" : "Back",
+    "readingOrder" : 0,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        196.99931037425995,
+        77.83333333333333
+      ],
+      [
+        48.0013792514801,
+        20.33333333333333
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 1,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        156
+      ],
+      [
+        116.33333333333331,
+        20.333333333333343
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 2,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        180.33333333333331
+      ],
+      [
+        76.33333333333333,
+        14.333333333333343
+      ]
+    ],
+    "label" : "Broad access",
+    "readingOrder" : 3,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        198.66666666666666
+      ],
+      [
+        68.33333333333333,
+        14.333333333333343
+      ]
+    ],
+    "label" : "work-laptop",
+    "readingOrder" : 4,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        170.66666666666669
+      ],
+      [
+        69.66666666666663,
+        27.666666666666657
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 5,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        255
+      ],
+      [
+        183.33333333333334,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Create calendar events",
+    "readingOrder" : 6,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        279.3333333333333
+      ],
+      [
+        68.33333333333333,
+        14.333333333333314
+      ]
+    ],
+    "label" : "work-laptop",
+    "readingOrder" : 7,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        297.66666666666663
+      ],
+      [
+        149,
+        14.333333333333314
+      ]
+    ],
+    "label" : "Until December 4 at 10:49",
+    "readingOrder" : 8,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        269.6666666666667
+      ],
+      [
+        69.66666666666663,
+        27.666666666666686
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        354
+      ],
+      [
+        170.33333333333334,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Read calendar events",
+    "readingOrder" : 10,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        378.3333333333333
+      ],
+      [
+        61,
+        14.333333333333314
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 11,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        359.5
+      ],
+      [
+        69.66666666666663,
+        27.666666666666686
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 12,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        434.66666666666663
+      ],
+      [
+        77.66666666666667,
+        20.333333333333314
+      ]
+    ],
+    "label" : "Read files",
+    "readingOrder" : 13,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        458.99999999999994
+      ],
+      [
+        133.33333333333334,
+        14.333333333333314
+      ]
+    ],
+    "label" : "One of Cedar’s workers",
+    "readingOrder" : 14,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        477.33333333333326
+      ],
+      [
+        61,
+        14.333333333333314
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 15,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        449.3333333333333
+      ],
+      [
+        69.66666666666663,
+        27.666666666666686
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 16,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        533.6666666666666
+      ],
+      [
+        89,
+        20.33333333333337
+      ]
+    ],
+    "label" : "Read notes",
+    "readingOrder" : 17,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        558
+      ],
+      [
+        133.33333333333334,
+        14.333333333333371
+      ]
+    ],
+    "label" : "One of Cedar’s workers",
+    "readingOrder" : 18,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        576.3333333333333
+      ],
+      [
+        61,
+        14.333333333333371
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 19,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        548.3333333333333
+      ],
+      [
+        69.66666666666663,
+        27.66666666666663
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 20,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        632.6666666666666
+      ],
+      [
+        125,
+        20.33333333333337
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 21,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        657
+      ],
+      [
+        61,
+        14.333333333333371
+      ]
+    ],
+    "label" : "home-mac",
+    "readingOrder" : 22,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        638.1666666666666
+      ],
+      [
+        69.66666666666663,
+        27.66666666666663
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 23,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        713.3333333333333
+      ],
+      [
+        162,
+        20.33333333333337
+      ]
+    ],
+    "label" : "Run the backup flow",
+    "readingOrder" : 24,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        36,
+        737.6666666666666
+      ],
+      [
+        64.66666666666667,
+        14.333333333333371
+      ]
+    ],
+    "label" : "mac-studio",
+    "readingOrder" : 25,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        296.33333333333337,
+        718.8333333333333
+      ],
+      [
+        69.66666666666663,
+        27.66666666666663
+      ]
+    ],
+    "label" : "Revoke",
+    "readingOrder" : 26,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.12437810945275,
+        592.6633499170813
+      ],
+      [
+        232.6882255389718,
+        25.28524046434495
+      ]
+    ],
+    "label" : "Revoke this permission?",
+    "readingOrder" : 27,
+    "traits" : 65600
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        627.5505804311775
+      ],
+      [
+        69.13432835820895,
+        17.283582089552283
+      ]
+    ],
+    "label" : "For: Cedar",
+    "readingOrder" : 28,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452728,
+        654.436152570481
+      ],
+      [
+        96.33996683250413,
+        17.283582089552283
+      ]
+    ],
+    "label" : "Full file access",
+    "readingOrder" : 29,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        683.2421227197347
+      ],
+      [
+        186.59867330016584,
+        17.283582089552283
+      ]
+    ],
+    "label" : "Cedar will have to ask again.",
+    "readingOrder" : 30,
+    "traits" : 64
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        719.7296849087894
+      ],
+      [
+        343.7512437810945,
+        46.409618573797616
+      ]
+    ],
+    "label" : "Revoke on work-laptop",
+    "readingOrder" : 31,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        29.124378109452735,
+        775.7412935323383
+      ],
+      [
+        343.7512437810945,
+        42.24875621890544
+      ]
+    ],
+    "label" : "Cancel",
+    "readingOrder" : 32,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        164.51243781094527,
+        560.9767827529022
+      ],
+      [
+        72.97512437810943,
+        24.00497512437812
+      ]
+    ],
+    "label" : "Sheet Grabber",
+    "readingOrder" : 33,
+    "traits" : 1,
+    "value" : "Half screen"
+  }
+]

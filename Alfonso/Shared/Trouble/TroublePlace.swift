@@ -8,12 +8,24 @@ enum TroublePlace: Hashable, Sendable {
     case permissions
     /// The list behind the bell.
     case approvals
+    /// One request in that list. `id` is the one its computer gave it.
+    case approval(computerKey: String, id: String)
+    case automations
+    case computers
+    /// The home screen with the Fonsos.
+    case fonsos
+    /// The folders that one computer lets Fonsos work in.
+    case folderApprovals(computerKey: String)
 
     var title: String {
         switch self {
         case .signIns: String(localized: .Trouble.openSignIns)
         case .permissions: String(localized: .Trouble.openPermissions)
-        case .approvals: String(localized: .Trouble.openApprovals)
+        case .approvals, .approval: String(localized: .Trouble.openApprovals)
+        case .automations: String(localized: .Trouble.openAutomations)
+        case .computers: String(localized: .Trouble.openComputers)
+        case .fonsos: String(localized: .Trouble.openFonsos)
+        case .folderApprovals: String(localized: .FolderApprovals.folderApprovalsTitle)
         }
     }
 }
@@ -26,8 +38,11 @@ extension CauseWords.Step {
         case .signInAgain, .openSignIns, .replaceKey, .removeOneKey: .signIns
         case .openPermissions: .permissions
         case .openApprovals: .approvals
+        case .openAutomations: .automations
+        case .openComputers: .computers
+        case .openFonsos: .fonsos
         case .unlockVault, .openSettings, .openUpdates, .restartModule, .installProgram, .chooseModel, .raiseLimit, .openProvider,
-             .signInToCortexKit, .updateApp, .downloadModel, .openFonsos, .repairRoom, .openAutomations: nil
+             .signInToCortexKit, .updateApp, .downloadModel, .repairRoom: nil
         }
     }
 }

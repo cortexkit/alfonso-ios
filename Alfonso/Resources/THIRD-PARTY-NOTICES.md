@@ -2510,6 +2510,7 @@ THE SOFTWARE.
 
 ### MIT
 
+- [unicode-normalization](https://github.com/unicode-rs/unicode-normalization) 0.1.26
 - [unicode-segmentation](https://github.com/unicode-rs/unicode-segmentation) 1.14.0
 - [unicode-width](https://github.com/unicode-rs/unicode-width) 0.2.3
 
@@ -4496,7 +4497,7 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 <a id="license-text-107"></a>
 
@@ -4538,7 +4539,7 @@ SOFTWARE.
 - [cingulate-grant](https://github.com/cortexkit/cingulate) 0.6.8
   This package has no license file. The standard text is shown.
   Copyright holders: the authors of cingulate-grant, [repository](https://github.com/cortexkit/cingulate).
-- [cingulate-statements](https://github.com/cortexkit/cingulate) 0.3.0
+- [cingulate-statements](https://github.com/cortexkit/cingulate) 0.5.0
   This package has no license file. The standard text is shown.
   Copyright holders: the authors of cingulate-statements, [repository](https://github.com/cortexkit/cingulate).
 - [dispatch](http://github.com/SSheldon/rust-dispatch) 0.2.0
@@ -4884,6 +4885,7 @@ DEALINGS IN THE SOFTWARE.
 - [serde](https://github.com/serde-rs/serde) 1.0.230
 - [serde\_core](https://github.com/serde-rs/serde) 1.0.230
 - [serde\_derive](https://github.com/serde-rs/serde) 1.0.230
+- [serde\_ignored](https://github.com/dtolnay/serde-ignored) 0.1.14
 - [serde\_json](https://github.com/serde-rs/json) 1.0.151
 - [serde\_json](https://github.com/serde-rs/json) 1.0.154
 - [serde\_json](https://github.com/serde-rs/json) 1.0.157
@@ -4955,9 +4957,23 @@ SOFTWARE.
 
 ### MIT
 
-- [pulldown-cmark](https://github.com/raphlinus/pulldown-cmark) 0.13.5
+- [tinyvec](https://github.com/Lokathor/tinyvec) 1.13.3
 
 <a id="license-text-119"></a>
+
+```
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
+- [pulldown-cmark](https://github.com/raphlinus/pulldown-cmark) 0.13.5
+
+<a id="license-text-120"></a>
 
 ```
 The MIT License
@@ -4987,7 +5003,7 @@ THE SOFTWARE.
 
 - [tracing-core](https://github.com/tokio-rs/tracing) 0.1.37
 
-<a id="license-text-120"></a>
+<a id="license-text-121"></a>
 
 ```
 The MIT License (MIT)
@@ -5017,7 +5033,7 @@ SOFTWARE.
 
 - [typenum](https://github.com/paholg/typenum) 1.20.1
 
-<a id="license-text-121"></a>
+<a id="license-text-122"></a>
 
 ```
 The MIT License (MIT)
@@ -5047,7 +5063,7 @@ SOFTWARE.
 
 - [base64](https://github.com/marshallpierce/rust-base64) 0.22.1
 
-<a id="license-text-122"></a>
+<a id="license-text-123"></a>
 
 ```
 The MIT License (MIT)
@@ -5080,7 +5096,7 @@ THE SOFTWARE.
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.3
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.4
 
-<a id="license-text-123"></a>
+<a id="license-text-124"></a>
 
 ```
 The MIT License (MIT)
@@ -5110,7 +5126,7 @@ THE SOFTWARE.
 
 - [gif](https://github.com/image-rs/image-gif) 0.14.2
 
-<a id="license-text-124"></a>
+<a id="license-text-125"></a>
 
 ```
 The MIT License (MIT)
@@ -5140,7 +5156,7 @@ SOFTWARE.
 
 - [color\_quant](https://github.com/image-rs/color_quant.git) 1.1.0
 
-<a id="license-text-125"></a>
+<a id="license-text-126"></a>
 
 ```
 The MIT License (MIT)
@@ -5170,7 +5186,7 @@ SOFTWARE.
 
 - [ff](https://github.com/zkcrypto/ff) 0.13.1
 
-<a id="license-text-126"></a>
+<a id="license-text-127"></a>
 
 ```
 The MIT License (MIT)
@@ -5200,7 +5216,7 @@ THE SOFTWARE.
 
 - [simplecss](https://github.com/linebender/simplecss) 0.2.2
 
-<a id="license-text-127"></a>
+<a id="license-text-128"></a>
 
 ```
 The MIT License (MIT)
@@ -5230,7 +5246,7 @@ SOFTWARE.
 
 - [roxmltree](https://github.com/RazrFalcon/roxmltree) 0.21.3
 
-<a id="license-text-128"></a>
+<a id="license-text-129"></a>
 
 ```
 The MIT License (MIT)
@@ -5260,7 +5276,7 @@ SOFTWARE.
 
 - [xmlwriter](https://github.com/RazrFalcon/xmlwriter) 0.1.0
 
-<a id="license-text-129"></a>
+<a id="license-text-130"></a>
 
 ```
 The MIT License (MIT)
@@ -5291,7 +5307,7 @@ SOFTWARE.
 - [crossbeam-queue](https://github.com/crossbeam-rs/crossbeam) 0.3.14
 - [crossbeam-utils](https://github.com/crossbeam-rs/crossbeam) 0.8.23
 
-<a id="license-text-130"></a>
+<a id="license-text-131"></a>
 
 ```
 The MIT License (MIT)
@@ -5327,7 +5343,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [harfrust](https://github.com/harfbuzz/harfrust) 0.12.0
 
-<a id="license-text-131"></a>
+<a id="license-text-132"></a>
 
 ```
 The MIT License (MIT)
@@ -5358,7 +5374,7 @@ SOFTWARE.
 
 - [weezl](https://github.com/image-rs/weezl) 0.1.12
 
-<a id="license-text-132"></a>
+<a id="license-text-133"></a>
 
 ```
 The MIT License (MIT)
@@ -5389,7 +5405,7 @@ SOFTWARE.
 
 - [generic-array](https://github.com/fizyk20/generic-array.git) 0.14.9
 
-<a id="license-text-133"></a>
+<a id="license-text-134"></a>
 
 ```
 The MIT License (MIT)
@@ -5420,7 +5436,7 @@ SOFTWARE.
 - [constant\_time\_eq](https://github.com/cesarb/constant_time_eq) 0.4.2
 - [constant\_time\_eq](https://codeberg.org/cesarb/constant_time_eq) 0.6.2
 
-<a id="license-text-134"></a>
+<a id="license-text-135"></a>
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a
@@ -5443,8 +5459,9 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [unicode-ident](https://github.com/dtolnay/unicode-ident) 1.0.24
 - [unicode-ident](https://github.com/dtolnay/unicode-ident) 1.0.27
+- [unicode-normalization](https://github.com/unicode-rs/unicode-normalization) 0.1.26
 
-<a id="license-text-135"></a>
+<a id="license-text-136"></a>
 
 ```
 UNICODE LICENSE V3
@@ -5513,7 +5530,7 @@ authorization of the copyright holder.
 - [zerovec](https://github.com/unicode-org/icu4x) 0.11.9
 - [zerovec-derive](https://github.com/unicode-org/icu4x) 0.11.7
 
-<a id="license-text-136"></a>
+<a id="license-text-137"></a>
 
 ```
 UNICODE LICENSE V3
@@ -5568,7 +5585,7 @@ ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation a
 
 - [slotmap](https://github.com/orlp/slotmap) 1.1.1
 
-<a id="license-text-137"></a>
+<a id="license-text-138"></a>
 
 ```
 Copyright (c) 2021 Orson Peters <orsonpeters@gmail.com>
@@ -5596,7 +5613,7 @@ the following restrictions:
 
 - [foldhash](https://github.com/orlp/foldhash) 0.2.0
 
-<a id="license-text-138"></a>
+<a id="license-text-139"></a>
 
 ```
 Copyright (c) 2024 Orson Peters
@@ -5626,7 +5643,7 @@ the following restrictions:
 
 licenses/public-suffix-list.txt
 
-<a id="license-text-139"></a>
+<a id="license-text-140"></a>
 
 ```
 Mozilla Public License Version 2.0
@@ -6006,11 +6023,11 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-<a id="license-text-140"></a>
+<a id="license-text-141"></a>
 
 ```
 MIT License
@@ -6036,13 +6053,29 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
+### MIT
+
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
 ### CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 
 - [blake3](https://github.com/BLAKE3-team/BLAKE3) 1.8.6
 
 LICENSE\_A2
 
-<a id="license-text-141"></a>
+<a id="license-text-142"></a>
 
 ```
 
@@ -6251,7 +6284,7 @@ LICENSE\_A2
 
 LICENSE\_A2LLVM
 
-<a id="license-text-142"></a>
+<a id="license-text-143"></a>
 
 ```
                                  Apache License
@@ -6477,7 +6510,7 @@ Software.
 
 LICENSE\_CC0
 
-<a id="license-text-143"></a>
+<a id="license-text-144"></a>
 
 ```
 Creative Commons Legal Code
@@ -6609,36 +6642,42 @@ express Statement of Purpose.
 
 LICENSE\_A2
 
-[License text](#license-text-141)
+[License text](#license-text-142)
 
 LICENSE\_A2LLVM
 
-[License text](#license-text-142)
+[License text](#license-text-143)
 
 LICENSE\_CC0
 
-[License text](#license-text-143)
+[License text](#license-text-144)
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 tests/pages/notices.de.txt
 
-<a id="license-text-144"></a>
+<a id="license-text-145"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 „Key Guard“ wurde auf Studio ausgeschaltet
 „Key Guard“ wurde von Studio entfernt
+Die Persona von Mara ist auf Studio nicht mehr installiert.
+Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehmen
 Der Chat von Mara ist nicht gestartet
 Der Chat von Mara lehnt Nachrichten ab
 Eigene Dateien von Mara sind noch auf Studio
+Die eigenen Dateien von Mara fehlen im Archiv
+Einige eigene Dateien von Mara konnten auf Studio nicht gespeichert werden
+Einige eigene Dateien von Mara fehlen im Archiv
+Einige eigene Dateien von Mara sind auf Studio geblieben
 Eigene Dateien von Mara sind auf Studio geblieben
 Mara wartet, bis du den Ordner genehmigst
 Mara bekommt keine Nachrichten
@@ -6670,6 +6709,8 @@ Claude Code ist noch nicht bereit für Mara
 Mara bleibt bei OpenCode 2
 Deine Nachricht hat Mara nicht erreicht
 Deine Nachricht an Mara ist doch angekommen
+Einige Chats haben den Ordner ihres Projekts verloren
+Der Ordner eines Hilfsagenten fürs Programmieren ist nicht mit dem verschobenen Projekt verbunden
 Die Aufzeichnungen von CortexKit sind auf einem älteren Stand
 Raum „Design review“ gibt es jetzt nur noch auf Studio, mit dem ganzen Verlauf
 Die Kopie von Raum „Design review“ wurde auf Studio entfernt: Sie ließ sich nicht wiederherstellen
@@ -6682,6 +6723,14 @@ Nachrichten in gemeinsamen Räumen verlassen Studio nicht
 Raum „Design review“ hält Nachrichten zurück
 Raum „Design review“ ist pausiert
 Raum „Design review“ bekommt auf Studio keine Nachrichten mehr von deinen anderen Computern
+Die Arbeit wartet auf deine Entscheidung zu einem Schlüssel mit Abrechnung pro Nutzung.
+Juniper und Moss können auf Studio gerade keine Nachrichten annehmen
+Einige Chats haben den Ordner ihres Projekts verloren
+Der Ordner eines Hilfsagenten fürs Programmieren ist nicht mit dem verschobenen Projekt verbunden
+Die eigenen Dateien von Mara fehlen im Archiv
+Einige eigene Dateien von Mara fehlen im Archiv
+Einige eigene Dateien von Mara sind auf Studio geblieben
+Einige eigene Dateien von Mara konnten auf Studio nicht gespeichert werden
 Mara bleibt bei Claude Code
 Mara steckt beim Wechsel zu OpenCode fest
 OpenCode ist noch nicht bereit für Mara
@@ -6744,6 +6793,45 @@ Eine Arbeit von Mara kommt nicht weiter
 „Key Guard“ wurde von einem Computer entfernt
     Mara, Sable, Wren und noch 4 brauchen diesen Teil und können die Werkzeuge, die er prüft, erst wieder nutzen, wenn er wieder verfügbar ist. Deine anderen Chats laufen ohne diesen Teil weiter.
 
+=== fonso-persona-missing
+--- on that computer
+Die Persona von Mara ist auf diesem Computer nicht mehr installiert.
+    Mara arbeitet mit den bisherigen Anweisungen und Werkzeugen weiter. Um etwas zu ändern, installiere die Persona erneut aus dem Katalog oder wähle auf der Seite von Mara eine andere aus.
+
+--- on a phone, from Studio
+Die Persona von Mara ist auf Studio nicht mehr installiert.
+    Mara arbeitet mit den bisherigen Anweisungen und Werkzeugen weiter. Um etwas zu ändern, installiere die Persona erneut aus dem Katalog oder wähle auf der Seite von Mara eine andere aus.
+
+--- on a phone, from a computer without a name
+Die Persona von Mara ist auf dem Computer von Mara nicht mehr installiert.
+    Mara arbeitet mit den bisherigen Anweisungen und Werkzeugen weiter. Um etwas zu ändern, installiere die Persona erneut aus dem Katalog oder wähle auf der Seite von Mara eine andere aus.
+
+=== fonso-admission-waits
+--- on that computer
+Mara, Sable, Wren und noch 4 können auf diesem Computer gerade keine Nachrichten annehmen
+    Die Daten des Computers wurden kopiert oder wiederhergestellt, und CortexKit muss noch bestätigen, welche Fonsos auf ihm arbeiten. Nachrichten warten bis dahin. Sorg dafür, dass der Computer online ist. Falls es so bleibt, sieh nach, ob es ein Update gibt.
+
+--- on a phone, from Studio
+Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehmen
+    Die Daten des Computers wurden kopiert oder wiederhergestellt, und CortexKit muss noch bestätigen, welche Fonsos auf ihm arbeiten. Nachrichten warten bis dahin. Sorg dafür, dass der Computer online ist. Falls es so bleibt, sieh nach, ob es ein Update gibt.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren und noch 4 können auf einem deiner Computer gerade keine Nachrichten annehmen
+    Die Daten des Computers wurden kopiert oder wiederhergestellt, und CortexKit muss noch bestätigen, welche Fonsos auf ihm arbeiten. Nachrichten warten bis dahin. Sorg dafür, dass der Computer online ist. Falls es so bleibt, sieh nach, ob es ein Update gibt.
+
+=== fonso-chat-missing
+--- on that computer
+Mara, Sable, Wren und noch 4 können auf diesem Computer gerade keine Nachrichten annehmen
+    Der Chat ist nicht auf dem Computer, und ohne ihn kann niemand antworten. Stelle eine Sicherung wieder her, die den Chat enthält, oder stell für die Arbeit einen neuen Fonso ein.
+
+--- on a phone, from Studio
+Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehmen
+    Der Chat ist nicht auf dem Computer, und ohne ihn kann niemand antworten. Stelle eine Sicherung wieder her, die den Chat enthält, oder stell für die Arbeit einen neuen Fonso ein.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren und noch 4 können auf einem deiner Computer gerade keine Nachrichten annehmen
+    Der Chat ist nicht auf dem Computer, und ohne ihn kann niemand antworten. Stelle eine Sicherung wieder her, die den Chat enthält, oder stell für die Arbeit einen neuen Fonso ein.
+
 === fonso-chat-not-started
 --- on that computer
 Der Chat von Mara ist nicht gestartet
@@ -6768,6 +6856,42 @@ Eigene Dateien von Mara sind noch auf Studio
 --- on a phone, from a computer without a name
 Eigene Dateien von Mara sind noch auf einem Computer
     Mara ist im Ruhestand, aber die Dateien wurden nicht gelöscht. Sie liegen in /workspace/example. Kopiere, was du behalten willst. Danach kannst du den Ordner löschen.
+
+=== fonso-files-not-archived
+--- on that computer
+Die eigenen Dateien von Mara fehlen im Archiv
+    Die Dateien liegen noch in /workspace/example. Beim Archivieren werden sie nicht gelöscht.
+
+=== fonso-files-not-written
+--- on that computer
+Einige eigene Dateien von Mara konnten auf diesem Computer nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 2 Dateien wurden nicht übernommen: draft: one.md, aux.txt
+
+--- on a phone, from Studio
+Einige eigene Dateien von Mara konnten auf Studio nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 2 Dateien wurden nicht übernommen: draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+Einige eigene Dateien von Mara konnten auf dem neuen Computer nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 2 Dateien wurden nicht übernommen: draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+Einige eigene Dateien von Mara fehlen im Archiv
+    Alle Dateien liegen noch in /workspace/example. Nicht übernommen: clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Einige eigene Dateien von Mara sind auf diesem Computer geblieben
+    Alle Dateien liegen noch in /workspace/example. 7 Dateien wurden nicht übernommen: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Einige eigene Dateien von Mara sind auf Studio geblieben
+    Alle Dateien liegen noch in /workspace/example. 7 Dateien wurden nicht übernommen: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Einige eigene Dateien von Mara sind auf dem alten Computer geblieben
+    Alle Dateien liegen noch in /workspace/example. 7 Dateien wurden nicht übernommen: a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -7022,6 +7146,16 @@ Deine Nachricht an Mara ist doch angekommen
 Deine Nachricht an Mara ist doch angekommen
     Der andere Computer hat sie rechtzeitig angenommen, aber der Computer, der sie weitergegeben hat, hat es erst jetzt erfahren. Sende sie nicht noch einmal.
 
+=== project-folder-gone
+--- on that computer
+Einige Chats haben den Ordner ihres Projekts verloren
+    Der Ordner /workspace/example wurde aus seinem Projekt entfernt, und kein anderer Ordner hat ihn ersetzt. Die Fonsos und Schnellchats, die dort gearbeitet haben, warten. Damit sie weitermachen können, füge diesen Ordner dem Projekt wieder hinzu.
+
+=== worker-folder-not-joined
+--- on that computer
+Der Ordner eines Hilfsagenten fürs Programmieren ist nicht mit dem verschobenen Projekt verbunden
+    Alle Dateien liegen noch in /workspace/checkouts/example. Jede Minute wird es automatisch noch einmal versucht. Wenn du es selbst reparieren willst, öffne den neuen Ordner des Projekts in einem Terminal und führe diesen Befehl aus: git worktree repair
+
 === alert-with-words
 --- on that computer
 Die Aufzeichnungen von CortexKit sind auf einem älteren Stand
@@ -7164,6 +7298,70 @@ Raum „Design review“ bekommt auf Studio keine Nachrichten mehr von deinen an
 
 --- on a phone, from a computer without a name
 Raum „Design review“ bekommt auf einem Computer keine Nachrichten mehr von den anderen
+
+=== waiting-for-payment-choice
+--- on that computer
+Die Arbeit wartet auf deine Entscheidung zu einem Schlüssel mit Abrechnung pro Nutzung.
+    Das einzige Modell, das diese Arbeit erledigen könnte, braucht einen Schlüssel, bei dem du für jede Nutzung zahlst. Entscheide unter „Anmeldungen und Schlüssel“, ob Fonsos ihn verwenden dürfen. Ohne deine Zustimmung wartet die Arbeit weiter.
+
+=== waiting-for-restored-chat
+--- on that computer
+Juniper und Moss können auf diesem Computer gerade keine Nachrichten annehmen
+    Nachrichten warten, während CortexKit den wiederhergestellten Chat mit dem Programm prüft, in dem er läuft.
+
+--- on a phone, from Studio
+Juniper und Moss können auf Studio gerade keine Nachrichten annehmen
+    Nachrichten warten, während CortexKit den wiederhergestellten Chat mit dem Programm prüft, in dem er läuft.
+
+--- on a phone, from a computer without a name
+Juniper und Moss können auf einem deiner Computer gerade keine Nachrichten annehmen
+    Nachrichten warten, während CortexKit den wiederhergestellten Chat mit dem Programm prüft, in dem er läuft.
+
+=== project-folder-gone
+--- on that computer
+Einige Chats haben den Ordner ihres Projekts verloren
+    Der Ordner /work/garden wurde aus seinem Projekt entfernt, und kein anderer Ordner hat ihn ersetzt. Die Fonsos und Schnellchats, die dort gearbeitet haben, warten. Damit sie weitermachen können, füge diesen Ordner dem Projekt wieder hinzu.
+
+=== worker-folder-not-joined
+--- on that computer
+Der Ordner eines Hilfsagenten fürs Programmieren ist nicht mit dem verschobenen Projekt verbunden
+    Alle Dateien liegen noch in /work/copies/garden-1. Jede Minute wird es automatisch noch einmal versucht. Wenn du es selbst reparieren willst, öffne den neuen Ordner des Projekts in einem Terminal und führe diesen Befehl aus: git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+Die eigenen Dateien von Mara fehlen im Archiv
+    Die Dateien liegen noch in /work/Mara. Beim Archivieren werden sie nicht gelöscht.
+
+=== own-files-archive-some
+--- on that computer
+Einige eigene Dateien von Mara fehlen im Archiv
+    Alle Dateien liegen noch in /work/Mara. Nicht übernommen: notes.txt
+
+=== own-files-move-some
+--- on that computer
+Einige eigene Dateien von Mara sind auf diesem Computer geblieben
+    Alle Dateien liegen noch in /work/Mara. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Einige eigene Dateien von Mara sind auf Studio geblieben
+    Alle Dateien liegen noch in /work/Mara. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Einige eigene Dateien von Mara sind auf dem alten Computer geblieben
+    Alle Dateien liegen noch in /work/Mara. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+Einige eigene Dateien von Mara konnten auf diesem Computer nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Einige eigene Dateien von Mara konnten auf Studio nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Einige eigene Dateien von Mara konnten auf dem neuen Computer nicht gespeichert werden
+    Alle Dateien sind noch auf dem Computer, von dem Mara kam. 7 Dateien wurden nicht übernommen: notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -7692,16 +7890,22 @@ Eine Arbeit von Mara kommt nicht weiter
 
 tests/pages/notices.en.txt
 
-<a id="license-text-145"></a>
+<a id="license-text-146"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 Key Guard was turned off on Studio.
 Key Guard was removed from Studio.
+Mara’s persona isn’t installed on Studio any more.
+Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
 Mara’s chat didn’t start.
 Mara’s chat refuses its messages.
 Mara’s own files are still on Studio.
+Mara’s own files aren’t in the archive.
+Some of Mara’s own files couldn’t be written on Studio.
+Some of Mara’s own files aren’t in the archive.
+Some of Mara’s own files stayed on Studio.
 Mara’s own files stayed on Studio.
 Mara waits until you approve its folder.
 Mara isn’t receiving messages.
@@ -7733,6 +7937,8 @@ Claude Code isn’t ready for Mara yet.
 Mara stays on OpenCode 2.
 Your message didn’t reach Mara.
 Your message to Mara did arrive after all.
+Some chats have lost their project’s folder.
+A coding worker’s folder isn’t connected to its moved project.
 CortexKit’s records are from an earlier time.
 Room “Design review” lives only on Studio now, with all its history.
 Studio’s copy of room “Design review” was removed, because it couldn’t be rebuilt.
@@ -7745,6 +7951,14 @@ Messages in shared rooms don’t leave Studio.
 Room “Design review” holds messages back.
 Room “Design review” is paused.
 Room “Design review” on Studio gets no messages from your other computers any more.
+Work waits for your decision about a pay-per-use key.
+Juniper and Moss can’t take messages on Studio right now.
+Some chats have lost their project’s folder.
+A coding worker’s folder isn’t connected to its moved project.
+Mara’s own files aren’t in the archive.
+Some of Mara’s own files aren’t in the archive.
+Some of Mara’s own files stayed on Studio.
+Some of Mara’s own files couldn’t be written on Studio.
 Mara stays on Claude Code.
 Mara’s change to OpenCode stopped halfway.
 OpenCode isn’t ready for Mara yet.
@@ -7807,6 +8021,45 @@ Key Guard was removed from Studio.
 Key Guard was removed from a computer.
     These Fonsos need it, and can’t use the tools that it checks until it’s back: Mara, Sable, Wren and 4 more. Your other chats go on without it.
 
+=== fonso-persona-missing
+--- on that computer
+Mara’s persona isn’t installed on this computer any more.
+    Mara goes on with the instructions and tools that it has. To change something about it, install the persona again from the Catalog, or choose another one on Mara’s page.
+
+--- on a phone, from Studio
+Mara’s persona isn’t installed on Studio any more.
+    Mara goes on with the instructions and tools that it has. To change something about it, install the persona again from the Catalog, or choose another one on Mara’s page.
+
+--- on a phone, from a computer without a name
+Mara’s persona isn’t installed on its computer any more.
+    Mara goes on with the instructions and tools that it has. To change something about it, install the persona again from the Catalog, or choose another one on Mara’s page.
+
+=== fonso-admission-waits
+--- on that computer
+Mara, Sable, Wren and 4 more can’t take messages on this computer right now.
+    The computer’s data was copied or restored, and CortexKit still has to confirm which Fonsos work on it. Messages wait until then. Make sure that the computer is online. If it stays like this, check for updates.
+
+--- on a phone, from Studio
+Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
+    The computer’s data was copied or restored, and CortexKit still has to confirm which Fonsos work on it. Messages wait until then. Make sure that the computer is online. If it stays like this, check for updates.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren and 4 more can’t take messages on one of your computers right now.
+    The computer’s data was copied or restored, and CortexKit still has to confirm which Fonsos work on it. Messages wait until then. Make sure that the computer is online. If it stays like this, check for updates.
+
+=== fonso-chat-missing
+--- on that computer
+Mara, Sable, Wren and 4 more can’t take messages on this computer right now.
+    There is no chat on the computer, and nobody can answer without one. Bring back a backup that has the chat, or hire a new Fonso for the work.
+
+--- on a phone, from Studio
+Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
+    There is no chat on the computer, and nobody can answer without one. Bring back a backup that has the chat, or hire a new Fonso for the work.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren and 4 more can’t take messages on one of your computers right now.
+    There is no chat on the computer, and nobody can answer without one. Bring back a backup that has the chat, or hire a new Fonso for the work.
+
 === fonso-chat-not-started
 --- on that computer
 Mara’s chat didn’t start.
@@ -7831,6 +8084,42 @@ Mara’s own files are still on Studio.
 --- on a phone, from a computer without a name
 Mara’s own files are still on a computer.
     Mara is retired, but its files aren’t deleted. They are in /workspace/example. Copy what you want to keep. Then you can delete the folder.
+
+=== fonso-files-not-archived
+--- on that computer
+Mara’s own files aren’t in the archive.
+    The files are still in /workspace/example. Archiving doesn’t delete them.
+
+=== fonso-files-not-written
+--- on that computer
+Some of Mara’s own files couldn’t be written on this computer.
+    All the files are still on the computer that Mara came from. 2 files were left out: draft: one.md, aux.txt
+
+--- on a phone, from Studio
+Some of Mara’s own files couldn’t be written on Studio.
+    All the files are still on the computer that Mara came from. 2 files were left out: draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+Some of Mara’s own files couldn’t be written on its new computer.
+    All the files are still on the computer that Mara came from. 2 files were left out: draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+Some of Mara’s own files aren’t in the archive.
+    All the files are still in /workspace/example. Left out: clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Some of Mara’s own files stayed on this computer.
+    All the files are still in /workspace/example. 7 files were left out: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Some of Mara’s own files stayed on Studio.
+    All the files are still in /workspace/example. 7 files were left out: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Some of Mara’s own files stayed on the old computer.
+    All the files are still in /workspace/example. 7 files were left out: a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -8085,6 +8374,16 @@ Your message to Mara did arrive after all.
 Your message to Mara did arrive after all.
     The other computer accepted it in time, and the computer that passed it on only heard of it now. Don’t send it again.
 
+=== project-folder-gone
+--- on that computer
+Some chats have lost their project’s folder.
+    The folder /workspace/example was taken out of its project, and no other folder took its place. The Fonsos and quick sessions that worked there wait. To let them go on, add this folder to the project again.
+
+=== worker-folder-not-joined
+--- on that computer
+A coding worker’s folder isn’t connected to its moved project.
+    All its files are still in /workspace/checkouts/example. This is tried again every minute. To repair it yourself, open the project’s new folder in a terminal and run: git worktree repair
+
 === alert-with-words
 --- on that computer
 CortexKit’s records are from an earlier time.
@@ -8227,6 +8526,70 @@ Room “Design review” on Studio gets no messages from your other computers an
 
 --- on a phone, from a computer without a name
 Room “Design review” on one computer gets no messages from your other computers any more.
+
+=== waiting-for-payment-choice
+--- on that computer
+Work waits for your decision about a pay-per-use key.
+    The only model that could do it uses a key where you pay for each use. Decide on the page “Sign-ins & keys” whether Fonsos may use it. Without your yes, the work goes on waiting.
+
+=== waiting-for-restored-chat
+--- on that computer
+Juniper and Moss can’t take messages on this computer right now.
+    The data comes from a backup, and CortexKit is still checking the chat with the program that runs it. Messages wait until then.
+
+--- on a phone, from Studio
+Juniper and Moss can’t take messages on Studio right now.
+    The data comes from a backup, and CortexKit is still checking the chat with the program that runs it. Messages wait until then.
+
+--- on a phone, from a computer without a name
+Juniper and Moss can’t take messages on one of your computers right now.
+    The data comes from a backup, and CortexKit is still checking the chat with the program that runs it. Messages wait until then.
+
+=== project-folder-gone
+--- on that computer
+Some chats have lost their project’s folder.
+    The folder /work/garden was taken out of its project, and no other folder took its place. The Fonsos and quick sessions that worked there wait. To let them go on, add this folder to the project again.
+
+=== worker-folder-not-joined
+--- on that computer
+A coding worker’s folder isn’t connected to its moved project.
+    All its files are still in /work/copies/garden-1. This is tried again every minute. To repair it yourself, open the project’s new folder in a terminal and run: git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+Mara’s own files aren’t in the archive.
+    The files are still in /work/Mara. Archiving doesn’t delete them.
+
+=== own-files-archive-some
+--- on that computer
+Some of Mara’s own files aren’t in the archive.
+    All the files are still in /work/Mara. Left out: notes.txt
+
+=== own-files-move-some
+--- on that computer
+Some of Mara’s own files stayed on this computer.
+    All the files are still in /work/Mara. 7 files were left out: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Some of Mara’s own files stayed on Studio.
+    All the files are still in /work/Mara. 7 files were left out: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Some of Mara’s own files stayed on the old computer.
+    All the files are still in /work/Mara. 7 files were left out: notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+Some of Mara’s own files couldn’t be written on this computer.
+    All the files are still on the computer that Mara came from. 7 files were left out: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Some of Mara’s own files couldn’t be written on Studio.
+    All the files are still on the computer that Mara came from. 7 files were left out: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Some of Mara’s own files couldn’t be written on its new computer.
+    All the files are still on the computer that Mara came from. 7 files were left out: notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -8755,16 +9118,22 @@ Some work of Mara is stuck.
 
 tests/pages/notices.es.txt
 
-<a id="license-text-146"></a>
+<a id="license-text-147"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 «Key Guard» se desactivó en Studio
 «Key Guard» se quitó de Studio
+La «persona» de Mara ya no está instalada en Studio.
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
 El chat de Mara no se inició
 El chat de Mara rechaza los mensajes
 Los archivos propios de Mara siguen en Studio
+Los archivos propios de Mara no se archivaron
+No se pudieron guardar algunos archivos propios de Mara en Studio
+Algunos archivos propios de Mara no se archivaron
+Algunos archivos propios de Mara se quedaron en Studio
 Los archivos propios de Mara se quedaron en Studio
 Mara espera a que apruebes su carpeta
 Mara no recibe mensajes
@@ -8796,6 +9165,8 @@ Claude Code aún no puede recibir a Mara
 Mara sigue en OpenCode 2
 Tu mensaje no llegó a Mara
 Tu mensaje a Mara al final sí llegó
+Algunos chats se han quedado sin la carpeta de su proyecto
+La carpeta de un agente auxiliar de programación no está conectada al proyecto que se movió
 Los registros de CortexKit son de un momento anterior
 La sala «Design review» sigue activa solo en Studio, con todo su historial
 Se quitó de Studio la copia de la sala «Design review» porque no se pudo reconstruir
@@ -8808,6 +9179,14 @@ Los mensajes de las salas compartidas no salen de Studio
 La sala «Design review» retiene mensajes
 La sala «Design review» está en pausa
 Sala «Design review»: a Studio ya no le llegan mensajes de tus otros equipos
+Hay trabajo pendiente de tu decisión sobre una clave de pago por uso.
+Juniper y Moss no pueden recibir mensajes en Studio ahora mismo
+Algunos chats se han quedado sin la carpeta de su proyecto
+La carpeta de un agente auxiliar de programación no está conectada al proyecto que se movió
+Los archivos propios de Mara no se archivaron
+Algunos archivos propios de Mara no se archivaron
+Algunos archivos propios de Mara se quedaron en Studio
+No se pudieron guardar algunos archivos propios de Mara en Studio
 Mara sigue en Claude Code
 El cambio de Mara a OpenCode se quedó a medias
 OpenCode aún no puede recibir a Mara
@@ -8870,6 +9249,45 @@ Un trabajo de Mara no avanza
 «Key Guard» se quitó de un equipo
     Mara, Sable, Wren y 4 más necesitan este módulo y, hasta que vuelva, no pueden usar las herramientas que el módulo comprueba. Tus otros chats siguen sin él.
 
+=== fonso-persona-missing
+--- on that computer
+La «persona» de Mara ya no está instalada en este equipo.
+    Mara sigue trabajando con las instrucciones y herramientas que tiene. Para hacer cambios, vuelve a instalar la «persona» desde el Catálogo o elige otra en la página de Mara.
+
+--- on a phone, from Studio
+La «persona» de Mara ya no está instalada en Studio.
+    Mara sigue trabajando con las instrucciones y herramientas que tiene. Para hacer cambios, vuelve a instalar la «persona» desde el Catálogo o elige otra en la página de Mara.
+
+--- on a phone, from a computer without a name
+La «persona» de Mara ya no está instalada en su equipo.
+    Mara sigue trabajando con las instrucciones y herramientas que tiene. Para hacer cambios, vuelve a instalar la «persona» desde el Catálogo o elige otra en la página de Mara.
+
+=== fonso-admission-waits
+--- on that computer
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en este equipo ahora mismo
+    Los datos del equipo se copiaron o restauraron, y CortexKit todavía tiene que confirmar qué Fonsos trabajan en él. Los mensajes esperan hasta entonces. Asegúrate de que el equipo esté en línea. Si la situación no cambia, busca actualizaciones.
+
+--- on a phone, from Studio
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
+    Los datos del equipo se copiaron o restauraron, y CortexKit todavía tiene que confirmar qué Fonsos trabajan en él. Los mensajes esperan hasta entonces. Asegúrate de que el equipo esté en línea. Si la situación no cambia, busca actualizaciones.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en uno de tus equipos ahora mismo
+    Los datos del equipo se copiaron o restauraron, y CortexKit todavía tiene que confirmar qué Fonsos trabajan en él. Los mensajes esperan hasta entonces. Asegúrate de que el equipo esté en línea. Si la situación no cambia, busca actualizaciones.
+
+=== fonso-chat-missing
+--- on that computer
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en este equipo ahora mismo
+    El chat no está en el equipo, y sin él nadie puede responder. Restaura una copia de seguridad que incluya el chat o contrata a un nuevo Fonso para el trabajo.
+
+--- on a phone, from Studio
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
+    El chat no está en el equipo, y sin él nadie puede responder. Restaura una copia de seguridad que incluya el chat o contrata a un nuevo Fonso para el trabajo.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en uno de tus equipos ahora mismo
+    El chat no está en el equipo, y sin él nadie puede responder. Restaura una copia de seguridad que incluya el chat o contrata a un nuevo Fonso para el trabajo.
+
 === fonso-chat-not-started
 --- on that computer
 El chat de Mara no se inició
@@ -8894,6 +9312,42 @@ Los archivos propios de Mara siguen en Studio
 --- on a phone, from a computer without a name
 Los archivos propios de Mara siguen en un equipo
     Mara se jubiló, pero sus archivos no se han eliminado. Están en /workspace/example. Copia lo que quieras conservar. Después puedes eliminar la carpeta.
+
+=== fonso-files-not-archived
+--- on that computer
+Los archivos propios de Mara no se archivaron
+    Los archivos siguen en /workspace/example. Al archivar el Fonso, no se borran.
+
+=== fonso-files-not-written
+--- on that computer
+No se pudieron guardar algunos archivos propios de Mara en este equipo
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 2 archivos: draft: one.md, aux.txt
+
+--- on a phone, from Studio
+No se pudieron guardar algunos archivos propios de Mara en Studio
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 2 archivos: draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+No se pudieron guardar algunos archivos propios de Mara en el equipo nuevo
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 2 archivos: draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+Algunos archivos propios de Mara no se archivaron
+    Todos los archivos siguen en /workspace/example. Se omitió este archivo: clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Algunos archivos propios de Mara se quedaron en este equipo
+    Todos los archivos siguen en /workspace/example. Se omitieron 7 archivos: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Algunos archivos propios de Mara se quedaron en Studio
+    Todos los archivos siguen en /workspace/example. Se omitieron 7 archivos: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Algunos archivos propios de Mara se quedaron en el equipo anterior
+    Todos los archivos siguen en /workspace/example. Se omitieron 7 archivos: a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -9148,6 +9602,16 @@ Tu mensaje a Mara al final sí llegó
 Tu mensaje a Mara al final sí llegó
     El otro equipo lo aceptó a tiempo, pero el equipo que lo reenvió no se ha enterado hasta ahora. No lo envíes otra vez.
 
+=== project-folder-gone
+--- on that computer
+Algunos chats se han quedado sin la carpeta de su proyecto
+    La carpeta /workspace/example se quitó de su proyecto y ninguna otra ocupó su lugar. Los Fonsos y los chats rápidos que trabajaban allí esperan. Para que puedan continuar, vuelve a añadir esta carpeta al proyecto.
+
+=== worker-folder-not-joined
+--- on that computer
+La carpeta de un agente auxiliar de programación no está conectada al proyecto que se movió
+    Todos los archivos siguen en /workspace/checkouts/example. Se vuelve a intentar automáticamente cada minuto. Si quieres repararlo tú, abre la carpeta nueva del proyecto en un terminal y ejecuta: git worktree repair
+
 === alert-with-words
 --- on that computer
 Los registros de CortexKit son de un momento anterior
@@ -9290,6 +9754,70 @@ Sala «Design review»: a Studio ya no le llegan mensajes de tus otros equipos
 
 --- on a phone, from a computer without a name
 Sala «Design review»: a un equipo ya no le llegan mensajes de los otros
+
+=== waiting-for-payment-choice
+--- on that computer
+Hay trabajo pendiente de tu decisión sobre una clave de pago por uso.
+    El único modelo que puede hacer este trabajo necesita una clave por la que pagas cada vez que se usa. Decide en «Sesiones y claves de API» si los Fonsos pueden usarla. Sin tu autorización, el trabajo seguirá en espera.
+
+=== waiting-for-restored-chat
+--- on that computer
+Juniper y Moss no pueden recibir mensajes en este equipo ahora mismo
+    Los mensajes esperan mientras CortexKit comprueba el chat restaurado con el programa que lo ejecuta.
+
+--- on a phone, from Studio
+Juniper y Moss no pueden recibir mensajes en Studio ahora mismo
+    Los mensajes esperan mientras CortexKit comprueba el chat restaurado con el programa que lo ejecuta.
+
+--- on a phone, from a computer without a name
+Juniper y Moss no pueden recibir mensajes en uno de tus equipos ahora mismo
+    Los mensajes esperan mientras CortexKit comprueba el chat restaurado con el programa que lo ejecuta.
+
+=== project-folder-gone
+--- on that computer
+Algunos chats se han quedado sin la carpeta de su proyecto
+    La carpeta /work/garden se quitó de su proyecto y ninguna otra ocupó su lugar. Los Fonsos y los chats rápidos que trabajaban allí esperan. Para que puedan continuar, vuelve a añadir esta carpeta al proyecto.
+
+=== worker-folder-not-joined
+--- on that computer
+La carpeta de un agente auxiliar de programación no está conectada al proyecto que se movió
+    Todos los archivos siguen en /work/copies/garden-1. Se vuelve a intentar automáticamente cada minuto. Si quieres repararlo tú, abre la carpeta nueva del proyecto en un terminal y ejecuta: git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+Los archivos propios de Mara no se archivaron
+    Los archivos siguen en /work/Mara. Al archivar el Fonso, no se borran.
+
+=== own-files-archive-some
+--- on that computer
+Algunos archivos propios de Mara no se archivaron
+    Todos los archivos siguen en /work/Mara. Se omitió este archivo: notes.txt
+
+=== own-files-move-some
+--- on that computer
+Algunos archivos propios de Mara se quedaron en este equipo
+    Todos los archivos siguen en /work/Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Algunos archivos propios de Mara se quedaron en Studio
+    Todos los archivos siguen en /work/Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Algunos archivos propios de Mara se quedaron en el equipo anterior
+    Todos los archivos siguen en /work/Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+No se pudieron guardar algunos archivos propios de Mara en este equipo
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+No se pudieron guardar algunos archivos propios de Mara en Studio
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+No se pudieron guardar algunos archivos propios de Mara en el equipo nuevo
+    Todos los archivos siguen en el equipo de origen de Mara. Se omitieron 7 archivos: notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -9818,16 +10346,22 @@ Un trabajo de Mara no avanza
 
 tests/pages/notices.fr.txt
 
-<a id="license-text-147"></a>
+<a id="license-text-148"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 La fonction « Key Guard » a été désactivée sur Studio
 La fonction « Key Guard » a été retirée de Studio
+Le persona de Mara n’est plus installé sur Studio.
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pour le moment
 La discussion de Mara n’a pas démarré
 La discussion de Mara refuse les messages
 Les fichiers propres à Mara sont encore sur Studio
+Les fichiers propres à Mara ne figurent pas dans l’archive
+Impossible d’enregistrer certains fichiers propres à Mara sur Studio
+Certains fichiers propres à Mara ne figurent pas dans l’archive
+Certains fichiers propres à Mara sont restés sur Studio
 Les fichiers propres à Mara sont restés sur Studio
 Mara attend que vous approuviez son dossier
 Mara ne reçoit pas les messages
@@ -9859,6 +10393,8 @@ Claude Code n’est pas encore prêt pour Mara
 Mara reste sur OpenCode 2
 Votre message n’est pas arrivé à Mara
 Votre message à Mara est finalement arrivé
+Certaines discussions ont perdu le dossier de leur projet
+Le dossier d’un agent auxiliaire de programmation n’est pas relié au projet déplacé
 Les données enregistrées de CortexKit datent d’un moment antérieur
 Le salon « Design review » n’existe plus que sur Studio, avec tout son historique
 Le salon « Design review » n’est plus sur Studio : sa copie n’a pas pu être reconstruite
@@ -9871,6 +10407,14 @@ Les messages des salons partagés ne quittent pas Studio
 Le salon « Design review » retient des messages
 Le salon « Design review » est en pause
 Salon « Design review » : sur Studio, plus aucun message n’arrive de vos autres ordinateurs
+Le travail est en attente de votre décision concernant une clé facturée à l’utilisation.
+Juniper et Moss ne peuvent pas recevoir de messages sur Studio pour le moment
+Certaines discussions ont perdu le dossier de leur projet
+Le dossier d’un agent auxiliaire de programmation n’est pas relié au projet déplacé
+Les fichiers propres à Mara ne figurent pas dans l’archive
+Certains fichiers propres à Mara ne figurent pas dans l’archive
+Certains fichiers propres à Mara sont restés sur Studio
+Impossible d’enregistrer certains fichiers propres à Mara sur Studio
 Mara reste sur Claude Code
 Le passage de Mara à OpenCode s’est arrêté à mi-chemin
 OpenCode n’est pas encore prêt pour Mara
@@ -9933,6 +10477,45 @@ La fonction « Key Guard » a été retirée de Studio
 La fonction « Key Guard » a été retirée d’un ordinateur
     Mara, Sable, Wren et 4 autres ont besoin de ce module et ne peuvent pas utiliser les outils que le module vérifie tant qu’il n’est pas de retour. Vos autres discussions continuent sans lui.
 
+=== fonso-persona-missing
+--- on that computer
+Le persona de Mara n’est plus installé sur cet ordinateur.
+    Mara continue de travailler avec les instructions et les outils dont il dispose. Pour apporter des modifications, réinstallez le persona depuis le Catalogue ou choisissez-en un autre sur la page de Mara.
+
+--- on a phone, from Studio
+Le persona de Mara n’est plus installé sur Studio.
+    Mara continue de travailler avec les instructions et les outils dont il dispose. Pour apporter des modifications, réinstallez le persona depuis le Catalogue ou choisissez-en un autre sur la page de Mara.
+
+--- on a phone, from a computer without a name
+Le persona de Mara n’est plus installé sur son ordinateur.
+    Mara continue de travailler avec les instructions et les outils dont il dispose. Pour apporter des modifications, réinstallez le persona depuis le Catalogue ou choisissez-en un autre sur la page de Mara.
+
+=== fonso-admission-waits
+--- on that computer
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur cet ordinateur pour le moment
+    Les données de l’ordinateur ont été copiées ou restaurées, et CortexKit doit encore confirmer quels Fonsos y travaillent. Les messages attendent cette confirmation. Vérifiez que l’ordinateur est en ligne. Si la situation ne change pas, recherchez les mises à jour.
+
+--- on a phone, from Studio
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pour le moment
+    Les données de l’ordinateur ont été copiées ou restaurées, et CortexKit doit encore confirmer quels Fonsos y travaillent. Les messages attendent cette confirmation. Vérifiez que l’ordinateur est en ligne. Si la situation ne change pas, recherchez les mises à jour.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur l’un de vos ordinateurs pour le moment
+    Les données de l’ordinateur ont été copiées ou restaurées, et CortexKit doit encore confirmer quels Fonsos y travaillent. Les messages attendent cette confirmation. Vérifiez que l’ordinateur est en ligne. Si la situation ne change pas, recherchez les mises à jour.
+
+=== fonso-chat-missing
+--- on that computer
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur cet ordinateur pour le moment
+    La discussion n’est pas sur l’ordinateur, et sans elle, personne ne peut répondre. Restaurez une sauvegarde qui contient la discussion, ou recrutez un nouveau Fonso pour ce travail.
+
+--- on a phone, from Studio
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pour le moment
+    La discussion n’est pas sur l’ordinateur, et sans elle, personne ne peut répondre. Restaurez une sauvegarde qui contient la discussion, ou recrutez un nouveau Fonso pour ce travail.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur l’un de vos ordinateurs pour le moment
+    La discussion n’est pas sur l’ordinateur, et sans elle, personne ne peut répondre. Restaurez une sauvegarde qui contient la discussion, ou recrutez un nouveau Fonso pour ce travail.
+
 === fonso-chat-not-started
 --- on that computer
 La discussion de Mara n’a pas démarré
@@ -9957,6 +10540,42 @@ Les fichiers propres à Mara sont encore sur Studio
 --- on a phone, from a computer without a name
 Les fichiers propres à Mara sont encore sur un ordinateur
     Mara a pris sa retraite, mais ses fichiers n’ont pas été supprimés. Ils sont dans /workspace/example. Copiez ce que vous voulez garder. Vous pourrez ensuite supprimer le dossier.
+
+=== fonso-files-not-archived
+--- on that computer
+Les fichiers propres à Mara ne figurent pas dans l’archive
+    Les fichiers sont encore dans /workspace/example. L’archivage ne les supprime pas.
+
+=== fonso-files-not-written
+--- on that computer
+Impossible d’enregistrer certains fichiers propres à Mara sur cet ordinateur
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 2 fichiers omis : draft: one.md, aux.txt
+
+--- on a phone, from Studio
+Impossible d’enregistrer certains fichiers propres à Mara sur Studio
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 2 fichiers omis : draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+Impossible d’enregistrer certains fichiers propres à Mara sur le nouvel ordinateur
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 2 fichiers omis : draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+Certains fichiers propres à Mara ne figurent pas dans l’archive
+    Tous les fichiers sont encore dans /workspace/example. Fichier omis : clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Certains fichiers propres à Mara sont restés sur cet ordinateur
+    Tous les fichiers sont encore dans /workspace/example. 7 fichiers omis : a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Certains fichiers propres à Mara sont restés sur Studio
+    Tous les fichiers sont encore dans /workspace/example. 7 fichiers omis : a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Certains fichiers propres à Mara sont restés sur l’ancien ordinateur
+    Tous les fichiers sont encore dans /workspace/example. 7 fichiers omis : a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -10211,6 +10830,16 @@ Votre message à Mara est finalement arrivé
 Votre message à Mara est finalement arrivé
     L’autre ordinateur l’a accepté à temps, mais l’ordinateur qui l’a transmis vient seulement de l’apprendre. Ne le renvoyez pas.
 
+=== project-folder-gone
+--- on that computer
+Certaines discussions ont perdu le dossier de leur projet
+    Le dossier /workspace/example a été retiré de son projet, et aucun autre dossier ne l’a remplacé. Les Fonsos et les discussions rapides qui y travaillaient attendent. Pour que tout puisse continuer, ajoutez à nouveau ce dossier au projet.
+
+=== worker-folder-not-joined
+--- on that computer
+Le dossier d’un agent auxiliaire de programmation n’est pas relié au projet déplacé
+    Tous les fichiers sont encore dans /workspace/checkouts/example. Un nouvel essai se fait automatiquement chaque minute. Pour réparer cela vous-même, ouvrez le nouveau dossier du projet dans un terminal et exécutez : git worktree repair
+
 === alert-with-words
 --- on that computer
 Les données enregistrées de CortexKit datent d’un moment antérieur
@@ -10353,6 +10982,70 @@ Salon « Design review » : sur Studio, plus aucun message n’arrive de vo
 
 --- on a phone, from a computer without a name
 Salon « Design review » : sur un ordinateur, plus aucun message n’arrive des autres
+
+=== waiting-for-payment-choice
+--- on that computer
+Le travail est en attente de votre décision concernant une clé facturée à l’utilisation.
+    Le seul modèle qui pourrait faire ce travail nécessite une clé dont chaque utilisation vous est facturée. Dans « Sessions et clés », indiquez si les Fonsos peuvent l’utiliser. Sans votre accord, le travail reste en attente.
+
+=== waiting-for-restored-chat
+--- on that computer
+Juniper et Moss ne peuvent pas recevoir de messages sur cet ordinateur pour le moment
+    Les messages attendent pendant que CortexKit vérifie la discussion restaurée avec le programme qui l’exécute.
+
+--- on a phone, from Studio
+Juniper et Moss ne peuvent pas recevoir de messages sur Studio pour le moment
+    Les messages attendent pendant que CortexKit vérifie la discussion restaurée avec le programme qui l’exécute.
+
+--- on a phone, from a computer without a name
+Juniper et Moss ne peuvent pas recevoir de messages sur l’un de vos ordinateurs pour le moment
+    Les messages attendent pendant que CortexKit vérifie la discussion restaurée avec le programme qui l’exécute.
+
+=== project-folder-gone
+--- on that computer
+Certaines discussions ont perdu le dossier de leur projet
+    Le dossier /work/garden a été retiré de son projet, et aucun autre dossier ne l’a remplacé. Les Fonsos et les discussions rapides qui y travaillaient attendent. Pour que tout puisse continuer, ajoutez à nouveau ce dossier au projet.
+
+=== worker-folder-not-joined
+--- on that computer
+Le dossier d’un agent auxiliaire de programmation n’est pas relié au projet déplacé
+    Tous les fichiers sont encore dans /work/copies/garden-1. Un nouvel essai se fait automatiquement chaque minute. Pour réparer cela vous-même, ouvrez le nouveau dossier du projet dans un terminal et exécutez : git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+Les fichiers propres à Mara ne figurent pas dans l’archive
+    Les fichiers sont encore dans /work/Mara. L’archivage ne les supprime pas.
+
+=== own-files-archive-some
+--- on that computer
+Certains fichiers propres à Mara ne figurent pas dans l’archive
+    Tous les fichiers sont encore dans /work/Mara. Fichier omis : notes.txt
+
+=== own-files-move-some
+--- on that computer
+Certains fichiers propres à Mara sont restés sur cet ordinateur
+    Tous les fichiers sont encore dans /work/Mara. 7 fichiers omis : notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Certains fichiers propres à Mara sont restés sur Studio
+    Tous les fichiers sont encore dans /work/Mara. 7 fichiers omis : notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Certains fichiers propres à Mara sont restés sur l’ancien ordinateur
+    Tous les fichiers sont encore dans /work/Mara. 7 fichiers omis : notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+Impossible d’enregistrer certains fichiers propres à Mara sur cet ordinateur
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 7 fichiers omis : notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Impossible d’enregistrer certains fichiers propres à Mara sur Studio
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 7 fichiers omis : notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Impossible d’enregistrer certains fichiers propres à Mara sur le nouvel ordinateur
+    Tous les fichiers sont encore sur l’ordinateur d’origine de Mara. 7 fichiers omis : notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -10881,16 +11574,22 @@ Un travail de Mara n’avance plus
 
 tests/pages/notices.tr.txt
 
-<a id="license-text-148"></a>
+<a id="license-text-149"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 Key Guard, Studio bilgisayarında kapatıldı
 Key Guard, Studio bilgisayarından kaldırıldı
+Mara için seçilen persona artık Studio bilgisayarında yüklü değil.
+Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
 Mara için sohbet başlamadı
 Mara için sohbet mesajları reddediyor
 Mara adlı Fonsonun kendi dosyaları hâlâ Studio bilgisayarında
+Mara arşivlendi, kendi dosyaları arşive alınmadı
+Mara taşındı, ama kendi dosyalarının bir kısmı Studio bilgisayarına kaydedilemedi
+Mara arşivlendi, kendi dosyalarının bir kısmı arşive alınmadı
+Mara taşındı, kendi dosyalarının bir kısmı Studio bilgisayarında kaldı
 Mara taşındı, kendi dosyaları Studio bilgisayarında kaldı
 Mara, klasörünü onaylamanızı bekliyor
 Mara mesajları alamıyor
@@ -10922,6 +11621,8 @@ Claude Code, Mara için henüz hazır değil
 Mara, OpenCode 2 programında kalıyor
 Mesajınız Mara adlı Fonsoya ulaşmadı
 Mara için yazdığınız mesaj aslında ulaşmış
+Bazı sohbetler projelerinin klasörünü kaybetti
+Kod yazan bir yardımcı ajanın klasörü, taşınan projesine bağlı değil
 CortexKit kayıtları daha eski bir zamana ait
 “Design review” odası artık yalnızca Studio bilgisayarında, tüm geçmişiyle birlikte
 “Design review” odası artık Studio bilgisayarında yok: kopyası yeniden oluşturulamadı
@@ -10934,6 +11635,14 @@ Ortak odalardaki mesajlar Studio bilgisayarından çıkamıyor
 “Design review” odasındaki mesajlar bekletiliyor
 “Design review” odası duraklatıldı
 “Design review” odasına artık mesaj gelmiyor: Studio diğer bilgisayarlarınızdan mesaj alamıyor
+İş, kullanım başına ücret alınan bir anahtarla ilgili kararınızı bekliyor.
+Juniper ve Moss şu anda Studio bilgisayarında mesaj alamıyor
+Bazı sohbetler projelerinin klasörünü kaybetti
+Kod yazan bir yardımcı ajanın klasörü, taşınan projesine bağlı değil
+Mara arşivlendi, kendi dosyaları arşive alınmadı
+Mara arşivlendi, kendi dosyalarının bir kısmı arşive alınmadı
+Mara taşındı, kendi dosyalarının bir kısmı Studio bilgisayarında kaldı
+Mara taşındı, ama kendi dosyalarının bir kısmı Studio bilgisayarına kaydedilemedi
 Mara, Claude Code programında kalıyor
 Mara, OpenCode programına geçerken yarı yolda kaldı
 OpenCode, Mara için henüz hazır değil
@@ -10996,6 +11705,45 @@ Key Guard, Studio bilgisayarından kaldırıldı
 Key Guard bir bilgisayardan kaldırıldı
     Mara, Sable, Wren ve 4 tane daha bu modüle ihtiyaç duyuyor ve modül geri gelene kadar onun kontrol ettiği araçları kullanamıyor. Diğer sohbetleriniz bu modül olmadan devam ediyor.
 
+=== fonso-persona-missing
+--- on that computer
+Mara için seçilen persona artık bu bilgisayarda yüklü değil.
+    Mara mevcut talimat ve araçlarla çalışmaya devam ediyor. Değişiklik yapmak için personayı Katalogdan yeniden yükleyin veya Mara sayfasında başka bir persona seçin.
+
+--- on a phone, from Studio
+Mara için seçilen persona artık Studio bilgisayarında yüklü değil.
+    Mara mevcut talimat ve araçlarla çalışmaya devam ediyor. Değişiklik yapmak için personayı Katalogdan yeniden yükleyin veya Mara sayfasında başka bir persona seçin.
+
+--- on a phone, from a computer without a name
+Mara için seçilen persona, bu Fonsonun çalıştığı bilgisayarda artık yüklü değil.
+    Mara mevcut talimat ve araçlarla çalışmaya devam ediyor. Değişiklik yapmak için personayı Katalogdan yeniden yükleyin veya Mara sayfasında başka bir persona seçin.
+
+=== fonso-admission-waits
+--- on that computer
+Mara, Sable, Wren ve 4 tane daha şu anda bu bilgisayarda mesaj alamıyor
+    Bilgisayarın verileri kopyalandı veya geri yüklendi. Mesajlar, CortexKit orada hangi Fonsoların çalıştığını doğrulayana kadar bekler. Bilgisayarın çevrimiçi olduğundan emin olun. Durum değişmezse güncelleme olup olmadığına bakın.
+
+--- on a phone, from Studio
+Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
+    Bilgisayarın verileri kopyalandı veya geri yüklendi. Mesajlar, CortexKit orada hangi Fonsoların çalıştığını doğrulayana kadar bekler. Bilgisayarın çevrimiçi olduğundan emin olun. Durum değişmezse güncelleme olup olmadığına bakın.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren ve 4 tane daha şu anda bilgisayarlarınızdan birinde mesaj alamıyor
+    Bilgisayarın verileri kopyalandı veya geri yüklendi. Mesajlar, CortexKit orada hangi Fonsoların çalıştığını doğrulayana kadar bekler. Bilgisayarın çevrimiçi olduğundan emin olun. Durum değişmezse güncelleme olup olmadığına bakın.
+
+=== fonso-chat-missing
+--- on that computer
+Mara, Sable, Wren ve 4 tane daha şu anda bu bilgisayarda mesaj alamıyor
+    Sohbet bilgisayarda yok ve sohbet olmadan kimse yanıt veremez. Sohbeti içeren bir yedeği geri yükleyin veya iş için yeni bir Fonso işe alın.
+
+--- on a phone, from Studio
+Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
+    Sohbet bilgisayarda yok ve sohbet olmadan kimse yanıt veremez. Sohbeti içeren bir yedeği geri yükleyin veya iş için yeni bir Fonso işe alın.
+
+--- on a phone, from a computer without a name
+Mara, Sable, Wren ve 4 tane daha şu anda bilgisayarlarınızdan birinde mesaj alamıyor
+    Sohbet bilgisayarda yok ve sohbet olmadan kimse yanıt veremez. Sohbeti içeren bir yedeği geri yükleyin veya iş için yeni bir Fonso işe alın.
+
 === fonso-chat-not-started
 --- on that computer
 Mara için sohbet başlamadı
@@ -11020,6 +11768,42 @@ Mara adlı Fonsonun kendi dosyaları hâlâ Studio bilgisayarında
 --- on a phone, from a computer without a name
 Mara adlı Fonsonun kendi dosyaları hâlâ bir bilgisayarda
     Mara emekli edildi, ama dosyaları silinmedi. Dosyaların bulunduğu klasör: /workspace/example. Saklamak istediklerinizi kopyalayın. Sonra klasörü silebilirsiniz.
+
+=== fonso-files-not-archived
+--- on that computer
+Mara arşivlendi, kendi dosyaları arşive alınmadı
+    Dosyalar hâlâ şu klasörde: /workspace/example. Arşivleme işlemi dosyaları silmez.
+
+=== fonso-files-not-written
+--- on that computer
+Mara taşındı, ama kendi dosyalarının bir kısmı bu bilgisayara kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 2 dosya atlandı: draft: one.md, aux.txt
+
+--- on a phone, from Studio
+Mara taşındı, ama kendi dosyalarının bir kısmı Studio bilgisayarına kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 2 dosya atlandı: draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+Mara taşındı, ama kendi dosyalarının bir kısmı yeni bilgisayara kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 2 dosya atlandı: draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+Mara arşivlendi, kendi dosyalarının bir kısmı arşive alınmadı
+    Tüm dosyalar hâlâ şu klasörde: /workspace/example. Atlanan dosya: clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Mara taşındı, kendi dosyalarının bir kısmı bu bilgisayarda kaldı
+    Tüm dosyalar hâlâ şu klasörde: /workspace/example. 7 dosya atlandı: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Mara taşındı, kendi dosyalarının bir kısmı Studio bilgisayarında kaldı
+    Tüm dosyalar hâlâ şu klasörde: /workspace/example. 7 dosya atlandı: a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Mara taşındı, kendi dosyalarının bir kısmı eski bilgisayarda kaldı
+    Tüm dosyalar hâlâ şu klasörde: /workspace/example. 7 dosya atlandı: a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -11274,6 +12058,16 @@ Mara için yazdığınız mesaj aslında ulaşmış
 Mara için yazdığınız mesaj aslında ulaşmış
     Diğer bilgisayar mesajı zamanında almış, mesajı ileten bilgisayar ise bunu ancak şimdi öğrendi. Yeniden göndermeyin.
 
+=== project-folder-gone
+--- on that computer
+Bazı sohbetler projelerinin klasörünü kaybetti
+    /workspace/example klasörü projesinden çıkarıldı ve yerine başka bir klasör gelmedi. Orada çalışan Fonsolar ve hızlı sohbetler bekliyor. Devam edebilmeleri için bu klasörü projeye yeniden ekleyin.
+
+=== worker-folder-not-joined
+--- on that computer
+Kod yazan bir yardımcı ajanın klasörü, taşınan projesine bağlı değil
+    Tüm dosyalar hâlâ şu klasörde: /workspace/checkouts/example. Her dakika otomatik olarak yeniden deneniyor. Kendiniz onarmak isterseniz projenin yeni klasörünü bir terminalde açıp şu komutu çalıştırın: git worktree repair
+
 === alert-with-words
 --- on that computer
 CortexKit kayıtları daha eski bir zamana ait
@@ -11416,6 +12210,70 @@ Ortak odalardaki mesajlar bir bilgisayarınızdan çıkamıyor
 
 --- on a phone, from a computer without a name
 “Design review” odasına artık mesaj gelmiyor: bir bilgisayar diğerlerinden mesaj alamıyor
+
+=== waiting-for-payment-choice
+--- on that computer
+İş, kullanım başına ücret alınan bir anahtarla ilgili kararınızı bekliyor.
+    Bu işi yapabilecek tek model, her kullanımında ücret ödediğiniz bir anahtar gerektiriyor. “Oturumlar ve anahtarlar” sayfasında Fonsoların bu anahtarı kullanıp kullanamayacağına karar verin. Onay vermediğiniz sürece iş bekleyecek.
+
+=== waiting-for-restored-chat
+--- on that computer
+Juniper ve Moss şu anda bu bilgisayarda mesaj alamıyor
+    CortexKit, geri yüklenen sohbeti onu yürüten programla birlikte kontrol ederken mesajlar bekler.
+
+--- on a phone, from Studio
+Juniper ve Moss şu anda Studio bilgisayarında mesaj alamıyor
+    CortexKit, geri yüklenen sohbeti onu yürüten programla birlikte kontrol ederken mesajlar bekler.
+
+--- on a phone, from a computer without a name
+Juniper ve Moss şu anda bilgisayarlarınızdan birinde mesaj alamıyor
+    CortexKit, geri yüklenen sohbeti onu yürüten programla birlikte kontrol ederken mesajlar bekler.
+
+=== project-folder-gone
+--- on that computer
+Bazı sohbetler projelerinin klasörünü kaybetti
+    /work/garden klasörü projesinden çıkarıldı ve yerine başka bir klasör gelmedi. Orada çalışan Fonsolar ve hızlı sohbetler bekliyor. Devam edebilmeleri için bu klasörü projeye yeniden ekleyin.
+
+=== worker-folder-not-joined
+--- on that computer
+Kod yazan bir yardımcı ajanın klasörü, taşınan projesine bağlı değil
+    Tüm dosyalar hâlâ şu klasörde: /work/copies/garden-1. Her dakika otomatik olarak yeniden deneniyor. Kendiniz onarmak isterseniz projenin yeni klasörünü bir terminalde açıp şu komutu çalıştırın: git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+Mara arşivlendi, kendi dosyaları arşive alınmadı
+    Dosyalar hâlâ şu klasörde: /work/Mara. Arşivleme işlemi dosyaları silmez.
+
+=== own-files-archive-some
+--- on that computer
+Mara arşivlendi, kendi dosyalarının bir kısmı arşive alınmadı
+    Tüm dosyalar hâlâ şu klasörde: /work/Mara. Atlanan dosya: notes.txt
+
+=== own-files-move-some
+--- on that computer
+Mara taşındı, kendi dosyalarının bir kısmı bu bilgisayarda kaldı
+    Tüm dosyalar hâlâ şu klasörde: /work/Mara. 7 dosya atlandı: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Mara taşındı, kendi dosyalarının bir kısmı Studio bilgisayarında kaldı
+    Tüm dosyalar hâlâ şu klasörde: /work/Mara. 7 dosya atlandı: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Mara taşındı, kendi dosyalarının bir kısmı eski bilgisayarda kaldı
+    Tüm dosyalar hâlâ şu klasörde: /work/Mara. 7 dosya atlandı: notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+Mara taşındı, ama kendi dosyalarının bir kısmı bu bilgisayara kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 7 dosya atlandı: notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Mara taşındı, ama kendi dosyalarının bir kısmı Studio bilgisayarına kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 7 dosya atlandı: notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Mara taşındı, ama kendi dosyalarının bir kısmı yeni bilgisayara kaydedilemedi
+    Tüm dosyalar, Mara adlı Fonsonun geldiği bilgisayarda hâlâ duruyor. 7 dosya atlandı: notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -11944,16 +12802,22 @@ Mara için yapılan bir iş takıldı
 
 tests/pages/notices.zh-Hans.txt
 
-<a id="license-text-149"></a>
+<a id="license-text-150"></a>
 
 ```
 Only the titles, on a phone, from Studio
 
 “Key Guard”已在 Studio 上关闭
 “Key Guard”已从 Studio 上移除
+Mara 的角色设定已不在 Studio 上。
+以下 Fonso 目前无法在 Studio 上接收消息：Mara、Sable、Wren以及另外 4 个
 Mara 的聊天没有开始
 Mara 的聊天拒收消息
 Mara 自己的文件仍在 Studio 上
+归档中没有包含 Mara 自己的文件
+无法将 Mara 自己的部分文件写入 Studio
+归档中缺少 Mara 自己的部分文件
+Mara 自己的部分文件留在了 Studio 上
 Mara 自己的文件留在了 Studio 上
 Mara 正在等你批准它的文件夹
 Mara 收不到消息
@@ -11985,6 +12849,8 @@ Claude Code 还没有为 Mara 准备好
 Mara 继续使用 OpenCode 2
 你的消息未能送达 Mara
 你发给 Mara 的消息其实已送达
+部分聊天失去了所属项目的文件夹
+一个编程辅助智能体的文件夹没有连接到移动后的项目
 CortexKit 的记录停留在较早的时间
 聊天室“Design review”现在只在 Studio 上，历史记录完整保留
 聊天室“Design review”在 Studio 上的副本无法重建，已被移除
@@ -11997,6 +12863,14 @@ Studio 没有进入共享聊天室的权限
 聊天室“Design review”有消息暂缓发送
 聊天室“Design review”已暂停
 Studio 上的聊天室“Design review”不再收到你其他电脑发来的消息
+有工作正在等你决定是否允许使用按次收费的密钥。
+以下 Fonso 目前无法在 Studio 上接收消息：Juniper 和 Moss
+部分聊天失去了所属项目的文件夹
+一个编程辅助智能体的文件夹没有连接到移动后的项目
+归档中没有包含 Mara 自己的文件
+归档中缺少 Mara 自己的部分文件
+Mara 自己的部分文件留在了 Studio 上
+无法将 Mara 自己的部分文件写入 Studio
 Mara 继续使用 Claude Code
 Mara 更换到 OpenCode 时中途停止了
 OpenCode 还没有为 Mara 准备好
@@ -12059,6 +12933,45 @@ Mara 的一项工作卡住了
 “Key Guard”已从那台电脑上移除
     以下 Fonso 需要这个程序，在程序恢复之前，无法使用由它检查的工具：Mara、Sable、Wren以及另外 4 个。你的其他聊天会在没有这个程序的情况下继续。
 
+=== fonso-persona-missing
+--- on that computer
+Mara 的角色设定已不在这台电脑上。
+    Mara 会继续使用现有的指令和工具工作。如需更改，请从目录重新安装该角色设定，或在 Mara 的页面上选择其他角色设定。
+
+--- on a phone, from Studio
+Mara 的角色设定已不在 Studio 上。
+    Mara 会继续使用现有的指令和工具工作。如需更改，请从目录重新安装该角色设定，或在 Mara 的页面上选择其他角色设定。
+
+--- on a phone, from a computer without a name
+Mara 的角色设定已不在它所在的电脑上。
+    Mara 会继续使用现有的指令和工具工作。如需更改，请从目录重新安装该角色设定，或在 Mara 的页面上选择其他角色设定。
+
+=== fonso-admission-waits
+--- on that computer
+以下 Fonso 目前无法在这台电脑上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑的数据经过复制或恢复，CortexKit 仍需确认哪些 Fonso 在其上工作。在此之前，消息会一直等待。请确保该电脑在线。如果一直这样，请检查是否有更新。
+
+--- on a phone, from Studio
+以下 Fonso 目前无法在 Studio 上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑的数据经过复制或恢复，CortexKit 仍需确认哪些 Fonso 在其上工作。在此之前，消息会一直等待。请确保该电脑在线。如果一直这样，请检查是否有更新。
+
+--- on a phone, from a computer without a name
+以下 Fonso 目前无法在你的其中一台电脑上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑的数据经过复制或恢复，CortexKit 仍需确认哪些 Fonso 在其上工作。在此之前，消息会一直等待。请确保该电脑在线。如果一直这样，请检查是否有更新。
+
+=== fonso-chat-missing
+--- on that computer
+以下 Fonso 目前无法在这台电脑上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑上没有这个聊天。没有它，谁都无法回复。请恢复包含这个聊天的备份，或招募一个新的 Fonso 来接手工作。
+
+--- on a phone, from Studio
+以下 Fonso 目前无法在 Studio 上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑上没有这个聊天。没有它，谁都无法回复。请恢复包含这个聊天的备份，或招募一个新的 Fonso 来接手工作。
+
+--- on a phone, from a computer without a name
+以下 Fonso 目前无法在你的其中一台电脑上接收消息：Mara、Sable、Wren以及另外 4 个
+    该电脑上没有这个聊天。没有它，谁都无法回复。请恢复包含这个聊天的备份，或招募一个新的 Fonso 来接手工作。
+
 === fonso-chat-not-started
 --- on that computer
 Mara 的聊天没有开始
@@ -12083,6 +12996,42 @@ Mara 自己的文件仍在 Studio 上
 --- on a phone, from a computer without a name
 Mara 自己的文件仍在一台电脑上
     Mara 已退休，但它的文件没有删除。文件在 /workspace/example 中。请复制你想保留的内容，然后就可以删除这个文件夹。
+
+=== fonso-files-not-archived
+--- on that computer
+归档中没有包含 Mara 自己的文件
+    文件仍在 /workspace/example 中。归档不会删除这些文件。
+
+=== fonso-files-not-written
+--- on that computer
+无法将 Mara 自己的部分文件写入这台电脑
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 2 个文件：draft: one.md, aux.txt
+
+--- on a phone, from Studio
+无法将 Mara 自己的部分文件写入 Studio
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 2 个文件：draft: one.md, aux.txt
+
+--- on a phone, from a computer without a name
+无法将 Mara 自己的部分文件写入新电脑
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 2 个文件：draft: one.md, aux.txt
+
+=== fonso-files-some-not-archived
+--- on that computer
+归档中缺少 Mara 自己的部分文件
+    所有文件仍在 /workspace/example 中。跳过的文件：clip.mov
+
+=== fonso-files-some-stayed
+--- on that computer
+Mara 自己的部分文件留在了这台电脑上
+    所有文件仍在 /workspace/example 中。跳过了 7 个文件：a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from Studio
+Mara 自己的部分文件留在了 Studio 上
+    所有文件仍在 /workspace/example 中。跳过了 7 个文件：a.bin, b.bin, c.bin, d.bin, e.bin, …
+
+--- on a phone, from a computer without a name
+Mara 自己的部分文件留在了原来的电脑上
+    所有文件仍在 /workspace/example 中。跳过了 7 个文件：a.bin, b.bin, c.bin, d.bin, e.bin, …
 
 === fonso-files-stayed
 --- on that computer
@@ -12337,6 +13286,16 @@ Mara 继续使用 OpenCode 2
 你发给 Mara 的消息其实已送达
     另一台电脑及时收到了消息，但转发消息的电脑现在才得知。请不要再次发送。
 
+=== project-folder-gone
+--- on that computer
+部分聊天失去了所属项目的文件夹
+    文件夹 /workspace/example 已从它的项目中移除，也没有其他文件夹取代它。在那里工作的 Fonso 和快速聊天正在等待。要让它们继续，请把这个文件夹重新添加到项目中。
+
+=== worker-folder-not-joined
+--- on that computer
+一个编程辅助智能体的文件夹没有连接到移动后的项目
+    所有文件仍在 /workspace/checkouts/example 中。系统每分钟会自动重试一次。如果想自己修复，请在终端中打开项目的新文件夹，然后运行：git worktree repair
+
 === alert-with-words
 --- on that computer
 CortexKit 的记录停留在较早的时间
@@ -12479,6 +13438,70 @@ Studio 上的聊天室“Design review”不再收到你其他电脑发来的消
 
 --- on a phone, from a computer without a name
 一台电脑上的聊天室“Design review”不再收到其他电脑发来的消息
+
+=== waiting-for-payment-choice
+--- on that computer
+有工作正在等你决定是否允许使用按次收费的密钥。
+    能完成这项工作的唯一模型需要使用一把按次收费的密钥。请在“登录与密钥”页面决定是否允许 Fonso 使用这把密钥。未经你同意，这项工作将继续等待。
+
+=== waiting-for-restored-chat
+--- on that computer
+以下 Fonso 目前无法在这台电脑上接收消息：Juniper 和 Moss
+    CortexKit 正在与运行这个聊天的程序核对恢复的聊天，在此期间消息会等待。
+
+--- on a phone, from Studio
+以下 Fonso 目前无法在 Studio 上接收消息：Juniper 和 Moss
+    CortexKit 正在与运行这个聊天的程序核对恢复的聊天，在此期间消息会等待。
+
+--- on a phone, from a computer without a name
+以下 Fonso 目前无法在你的其中一台电脑上接收消息：Juniper 和 Moss
+    CortexKit 正在与运行这个聊天的程序核对恢复的聊天，在此期间消息会等待。
+
+=== project-folder-gone
+--- on that computer
+部分聊天失去了所属项目的文件夹
+    文件夹 /work/garden 已从它的项目中移除，也没有其他文件夹取代它。在那里工作的 Fonso 和快速聊天正在等待。要让它们继续，请把这个文件夹重新添加到项目中。
+
+=== worker-folder-not-joined
+--- on that computer
+一个编程辅助智能体的文件夹没有连接到移动后的项目
+    所有文件仍在 /work/copies/garden-1 中。系统每分钟会自动重试一次。如果想自己修复，请在终端中打开项目的新文件夹，然后运行：git worktree repair
+
+=== own-files-archive-none
+--- on that computer
+归档中没有包含 Mara 自己的文件
+    文件仍在 /work/Mara 中。归档不会删除这些文件。
+
+=== own-files-archive-some
+--- on that computer
+归档中缺少 Mara 自己的部分文件
+    所有文件仍在 /work/Mara 中。跳过的文件：notes.txt
+
+=== own-files-move-some
+--- on that computer
+Mara 自己的部分文件留在了这台电脑上
+    所有文件仍在 /work/Mara 中。跳过了 7 个文件：notes.txt, draft.md, …
+
+--- on a phone, from Studio
+Mara 自己的部分文件留在了 Studio 上
+    所有文件仍在 /work/Mara 中。跳过了 7 个文件：notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+Mara 自己的部分文件留在了原来的电脑上
+    所有文件仍在 /work/Mara 中。跳过了 7 个文件：notes.txt, draft.md, …
+
+=== own-files-move-not-written
+--- on that computer
+无法将 Mara 自己的部分文件写入这台电脑
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 7 个文件：notes.txt, draft.md, …
+
+--- on a phone, from Studio
+无法将 Mara 自己的部分文件写入 Studio
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 7 个文件：notes.txt, draft.md, …
+
+--- on a phone, from a computer without a name
+无法将 Mara 自己的部分文件写入新电脑
+    所有文件仍在 Mara 原来所在的电脑上。跳过了 7 个文件：notes.txt, draft.md, …
 
 === change-not-possible-unknown-chat
 --- on that computer
@@ -13005,13 +14028,45 @@ Mara 的一项工作卡住了
 
 ```
 
+### MIT
+
+- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
 ### MIT OR Apache-2.0
 
 - [chrono](https://github.com/chronotope/chrono) 0.4.45
 
 LICENSE.txt
 
-<a id="license-text-150"></a>
+<a id="license-text-151"></a>
 
 ```
 Rust-chrono is dual-licensed under The MIT License [1] and
@@ -13262,7 +14317,15 @@ limitations under the License.
 
 LICENSE.txt
 
-[License text](#license-text-150)
+[License text](#license-text-151)
+
+### MIT
+
+- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
 
 ### BSD-3-Clause
 
@@ -13270,7 +14333,7 @@ LICENSE.txt
 
 LICENSE
 
-<a id="license-text-151"></a>
+<a id="license-text-152"></a>
 
 ```
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
@@ -13340,6 +14403,14 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+### MIT
+
+- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
 ### Apache-2.0 AND MIT
 
 - [dpi](https://github.com/rust-windowing/winit) 0.1.2
@@ -13350,7 +14421,7 @@ LICENSE
 
 LICENSE-LIBM-MIT
 
-<a id="license-text-152"></a>
+<a id="license-text-153"></a>
 
 ```
 rust-lang/libm as a whole is available for use under the MIT license:
@@ -13412,7 +14483,7 @@ have been licensed under extremely permissive terms.
 
 LICENSE.txt
 
-<a id="license-text-153"></a>
+<a id="license-text-154"></a>
 
 ```
 rust-lang/libm as a whole is available for use under the MIT license:
@@ -13677,43 +14748,107 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 LICENSE-MPL-2.0
 
-[License text](#license-text-139)
-
-### MIT
-
-- [model-change](https://github.com/cortexkit/alfonso-rules) 0.37.0
-
-../../LICENSE
-
 [License text](#license-text-140)
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [model-change](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
 
 ### MIT
 
@@ -13721,7 +14856,7 @@ LICENSE-MPL-2.0
 
 ../../LICENSE
 
-<a id="license-text-154"></a>
+<a id="license-text-155"></a>
 
 ```
 MIT License
@@ -13749,11 +14884,35 @@ SOFTWARE.
 
 ### MIT
 
+- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [review-news](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
 - [rune](https://github.com/cortexkit/rune.git) 0.0.1
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -13761,7 +14920,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -13769,7 +14928,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -13777,7 +14936,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT AND Apache-2.0
 
@@ -13785,11 +14944,11 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 vendor/LICENSE.md
 
-<a id="license-text-155"></a>
+<a id="license-text-156"></a>
 
 ```
                                  Apache License
@@ -13989,7 +15148,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -13997,7 +15156,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14005,7 +15164,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14013,7 +15172,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14021,7 +15180,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14029,7 +15188,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14037,7 +15196,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14045,7 +15204,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14053,7 +15212,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14061,7 +15220,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14069,7 +15228,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14077,7 +15236,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
@@ -14085,31 +15244,31 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-154)
+[License text](#license-text-155)
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
 
 ### MIT OR Apache-2.0
 
@@ -14117,7 +15276,7 @@ specific language governing permissions and limitations under the License.
 
 COPYING
 
-<a id="license-text-156"></a>
+<a id="license-text-157"></a>
 
 ```
 Copyright 2012-2016 The Rust Project Developers.
@@ -14131,17 +15290,33 @@ option.
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.37.0
+- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.40.0
 
 ../../LICENSE
 
-[License text](#license-text-140)
+[License text](#license-text-141)
+
+### MIT
+
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
+
+### MIT
+
+- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.40.0
+
+../../LICENSE
+
+[License text](#license-text-141)
 
 ### Further license files in these packages
 
 - [aho-corasick](https://github.com/BurntSushi/aho-corasick) 1.1.5: COPYING
 
-<a id="license-text-157"></a>
+<a id="license-text-158"></a>
 
 ```
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -14151,7 +15326,7 @@ You may use this code under the terms of either license.
 
 - [group](https://github.com/zkcrypto/group) 0.13.0: COPYRIGHT
 
-<a id="license-text-158"></a>
+<a id="license-text-159"></a>
 
 ```
 Copyrights in the "group" library are retained by their contributors. No
@@ -14172,15 +15347,15 @@ conditions.
 
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.3: COPYING
 
-[License text](#license-text-157)
+[License text](#license-text-158)
 
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.4: COPYING
 
-[License text](#license-text-157)
+[License text](#license-text-158)
 
 - [regex-syntax](https://github.com/rust-lang/regex) 0.8.11: src/unicode\_tables/LICENSE-UNICODE
 
-<a id="license-text-159"></a>
+<a id="license-text-160"></a>
 
 ```
 UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
@@ -14244,7 +15419,7 @@ written authorization of the copyright holder.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: LICENSE
 
-<a id="license-text-160"></a>
+<a id="license-text-161"></a>
 
 ```
 *ring* uses an "ISC" license, like BoringSSL used to use, for new code
@@ -14260,7 +15435,7 @@ for the license to code that was sourced from the once_cell project.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: src/polyfill/once\_cell/LICENSE-MIT
 
-<a id="license-text-161"></a>
+<a id="license-text-162"></a>
 
 ```
 Permission is hereby granted, free of charge, to any
@@ -14290,7 +15465,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: third\_party/fiat/LICENSE
 
-<a id="license-text-162"></a>
+<a id="license-text-163"></a>
 
 ```
 The Apache License, Version 2.0 (Apache-2.0)
@@ -14312,7 +15487,7 @@ limitations under the License.
 
 - [typenum](https://github.com/paholg/typenum) 1.20.1: LICENSE
 
-<a id="license-text-163"></a>
+<a id="license-text-164"></a>
 
 ```
 MIT OR Apache-2.0
@@ -14326,7 +15501,7 @@ MIT OR Apache-2.0
 - . — MIT
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-<a id="license-text-200"></a>
+<a id="license-text-201"></a>
 
 ```
 MIT License
@@ -14344,9 +15519,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   Copyright: 2003-2019 University of Illinois at Urbana-Champaign
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
-<a id="license-text-201"></a>
+<a id="license-text-202"></a>
 
 ```
 Apache License
@@ -14424,7 +15599,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-<a id="license-text-202"></a>
+<a id="license-text-203"></a>
 
 ```
 ---- LLVM Exceptions to the Apache 2.0 License ----
@@ -14448,12 +15623,12 @@ limitations under the License.
   Copyright: 2014 Alex Crichton
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - library/core/src/unicode — Unicode-3.0
   Copyright: 1991-2024 Unicode, Inc
 
-<a id="license-text-203"></a>
+<a id="license-text-204"></a>
 
 ```
 UNICODE LICENSE V3
@@ -14500,21 +15675,21 @@ authorization of the copyright holder.
 - library/core/src/unicode/mod.rs — MIT
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - library/std/src/sync/mpmc — MIT
   Copyright: 2019 The Crossbeam Project Developers
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - library/std/src/sys/sync/mutex/fuchsia.rs — MIT AND BSD-2-Clause
   Copyright: 2016 The Fuchsia Authors
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
-<a id="license-text-204"></a>
+<a id="license-text-205"></a>
 
 ```
 Copyright (c) <year> <owner> 
@@ -14533,11 +15708,11 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 - [aho-corasick](https://crates.io/crates/aho-corasick/1.1.4) 1.1.4 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [anstream](https://crates.io/crates/anstream/1.0.0) 1.0.0 — MIT
 
-<a id="license-text-205"></a>
+<a id="license-text-206"></a>
 
 ```
 Copyright (c) Individual contributors
@@ -14563,19 +15738,19 @@ SOFTWARE.
 
 - [anstyle](https://crates.io/crates/anstyle/1.0.14) 1.0.14 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [anstyle-parse](https://crates.io/crates/anstyle-parse/1.0.0) 1.0.0 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [anstyle-query](https://crates.io/crates/anstyle-query/1.1.5) 1.1.5 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [anstyle-wincon](https://crates.io/crates/anstyle-wincon/3.0.11) 3.0.11 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [anyhow](https://crates.io/crates/anyhow/1.0.102) 1.0.102 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
@@ -14585,7 +15760,7 @@ SOFTWARE.
 - [autocfg](https://crates.io/crates/autocfg/1.5.0) 1.5.0 — MIT
   Authors: Josh Stone \<cuviper@gmail.com\>
 
-<a id="license-text-206"></a>
+<a id="license-text-207"></a>
 
 ```
 Copyright (c) 2018 Josh Stone
@@ -14623,7 +15798,7 @@ DEALINGS IN THE SOFTWARE.
 - [bstr](https://crates.io/crates/bstr/1.13.1) 1.13.1 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-<a id="license-text-207"></a>
+<a id="license-text-208"></a>
 
 ```
 The MIT License (MIT)
@@ -14665,40 +15840,40 @@ THE SOFTWARE.
 
 - [clap](https://crates.io/crates/clap/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [clap\_builder](https://crates.io/crates/clap_builder/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [clap\_derive](https://crates.io/crates/clap_derive/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [clap\_lex](https://crates.io/crates/clap_lex/1.1.0) 1.1.0 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [colorchoice](https://crates.io/crates/colorchoice/1.0.5) 1.0.5 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [crossbeam-deque](https://crates.io/crates/crossbeam-deque/0.8.6) 0.8.6 — MIT
 
-[License text](#license-text-130)
+[License text](#license-text-131)
 
 - [crossbeam-epoch](https://crates.io/crates/crossbeam-epoch/0.9.18) 0.9.18 — MIT
 
-[License text](#license-text-130)
+[License text](#license-text-131)
 
 - [crossbeam-utils](https://crates.io/crates/crossbeam-utils/0.8.21) 0.8.21 — MIT
 
-[License text](#license-text-130)
+[License text](#license-text-131)
 
 - [darling](https://crates.io/crates/darling/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-<a id="license-text-208"></a>
+<a id="license-text-209"></a>
 
 ```
 MIT License
@@ -14727,12 +15902,12 @@ SOFTWARE.
 - [darling\_core](https://crates.io/crates/darling_core/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-[License text](#license-text-208)
+[License text](#license-text-209)
 
 - [darling\_macro](https://crates.io/crates/darling_macro/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-[License text](#license-text-208)
+[License text](#license-text-209)
 
 - [dlmalloc](https://crates.io/crates/dlmalloc/0.2.14) 0.2.14 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
@@ -14742,7 +15917,7 @@ SOFTWARE.
 - [either](https://crates.io/crates/either/1.15.0) 1.15.0 — MIT
   Authors: bluss
 
-<a id="license-text-209"></a>
+<a id="license-text-210"></a>
 
 ```
 Copyright (c) 2015
@@ -14774,15 +15949,15 @@ DEALINGS IN THE SOFTWARE.
 
 - [env\_filter](https://crates.io/crates/env_filter/1.0.1) 1.0.1 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [env\_logger](https://crates.io/crates/env_logger/0.10.2) 0.10.2 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [env\_logger](https://crates.io/crates/env_logger/0.11.10) 0.11.10 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [equivalent](https://crates.io/crates/equivalent/1.0.2) 1.0.2 — MIT
 
@@ -14791,7 +15966,7 @@ DEALINGS IN THE SOFTWARE.
 - [errno](https://crates.io/crates/errno/0.3.14) 0.3.14 — MIT
   Authors: Chris Wong \<lambda.fairy@gmail.com\>, Dan Gohman \<dev@sunfishcode.online\>
 
-<a id="license-text-210"></a>
+<a id="license-text-211"></a>
 
 ```
 Copyright (c) 2014 Chris Wong
@@ -14837,19 +16012,19 @@ DEALINGS IN THE SOFTWARE.
 - [foldhash](https://crates.io/crates/foldhash/0.1.5) 0.1.5 — Zlib
   Authors: Orson Peters \<orsonpeters@gmail.com\>
 
-[License text](#license-text-138)
+[License text](#license-text-139)
 
 - [foldhash](https://crates.io/crates/foldhash/0.2.0) 0.2.0 — Zlib
   Authors: Orson Peters \<orsonpeters@gmail.com\>
 
-[License text](#license-text-138)
+[License text](#license-text-139)
 
 - [fortanix-sgx-abi](https://crates.io/crates/fortanix-sgx-abi/0.6.1) 0.6.1 — MPL-2.0
   Authors: Fortanix, Inc.
   The toolchain did not supply a package license file. The standard text is shown.
   [Source code for this version](https://docs.rs/crate/fortanix-sgx-abi/0.6.1/source/).
 
-<a id="license-text-211"></a>
+<a id="license-text-212"></a>
 
 ```
 Mozilla Public License Version 2.0
@@ -15235,7 +16410,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 - [getrandom](https://crates.io/crates/getrandom/0.3.4) 0.3.4 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-212"></a>
+<a id="license-text-213"></a>
 
 ```
 Copyright (c) 2018-2025 The rust-random Project Developers
@@ -15269,7 +16444,7 @@ DEALINGS IN THE SOFTWARE.
 - [getrandom](https://crates.io/crates/getrandom/0.4.2) 0.4.2 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-213"></a>
+<a id="license-text-214"></a>
 
 ```
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -15338,7 +16513,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [humantime](https://crates.io/crates/humantime/2.3.0) 2.3.0 — MIT
 
-<a id="license-text-214"></a>
+<a id="license-text-215"></a>
 
 ```
 Copyright (c) 2016 The humantime Developers
@@ -15392,7 +16567,7 @@ SOFTWARE.
 
 [License text](#license-text-117)
 
-<a id="license-text-215"></a>
+<a id="license-text-216"></a>
 
 ```
 Portions of this project are derived from atty, which bears the following
@@ -15422,12 +16597,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [is\_terminal\_polyfill](https://crates.io/crates/is_terminal_polyfill/1.70.2) 1.70.2 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [itertools](https://crates.io/crates/itertools/0.15.0) 0.15.0 — MIT
   Authors: bluss
 
-[License text](#license-text-209)
+[License text](#license-text-210)
 
 - [itoa](https://crates.io/crates/itoa/1.0.18) 1.0.18 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
@@ -15458,7 +16633,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 [License text](#license-text-117)
 
-<a id="license-text-216"></a>
+<a id="license-text-217"></a>
 
 ```
 Short version for non-lawyers:
@@ -15500,12 +16675,12 @@ at your option.
 - [memchr](https://crates.io/crates/memchr/2.8.0) 2.8.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>, bluss
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [moto-rt](https://crates.io/crates/moto-rt/0.17.4) 0.17.4 — MIT
   Authors: The Motor OS Project Developers
 
-<a id="license-text-217"></a>
+<a id="license-text-218"></a>
 
 ```
 Copyright (c) 2023 The Motor OS Project Developers
@@ -15542,12 +16717,12 @@ DEALINGS IN THE SOFTWARE.
 
 - [once\_cell\_polyfill](https://crates.io/crates/once_cell_polyfill/1.70.2) 1.70.2 — MIT
 
-[License text](#license-text-205)
+[License text](#license-text-206)
 
 - [ppv-lite86](https://crates.io/crates/ppv-lite86/0.2.21) 0.2.21 — MIT
   Authors: The CryptoCorrosion Contributors
 
-<a id="license-text-218"></a>
+<a id="license-text-219"></a>
 
 ```
 Copyright (c) 2019 The CryptoCorrosion Contributors
@@ -15580,7 +16755,7 @@ DEALINGS IN THE SOFTWARE.
 - [pretty\_env\_logger](https://crates.io/crates/pretty_env_logger/0.5.0) 0.5.0 — MIT
   Authors: Sean McArthur \<sean@seanmonstar\>
 
-<a id="license-text-219"></a>
+<a id="license-text-220"></a>
 
 ```
 Copyright (c) 2017 Sean McArthur
@@ -15617,7 +16792,7 @@ THE SOFTWARE.
 
 - [quick-xml](https://crates.io/crates/quick-xml/0.33.0) 0.33.0 — MIT
 
-<a id="license-text-220"></a>
+<a id="license-text-221"></a>
 
 ```
 The MIT License (MIT)
@@ -15647,12 +16822,12 @@ THE SOFTWARE.
 
 - [quick-xml](https://crates.io/crates/quick-xml/0.37.5) 0.37.5 — MIT
 
-[License text](#license-text-220)
+[License text](#license-text-221)
 
 - [quickcheck](https://crates.io/crates/quickcheck/1.1.0) 1.1.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [quote](https://crates.io/crates/quote/1.0.45) 1.0.45 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
@@ -15663,9 +16838,9 @@ THE SOFTWARE.
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi, [project](https://crates.io/crates/r-efi/5.3.0).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
-<a id="license-text-221"></a>
+<a id="license-text-222"></a>
 
 ```
 LICENSE:
@@ -15748,9 +16923,9 @@ AUTHORS: (ordered alphabetically)
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi, [project](https://crates.io/crates/r-efi/6.0.0).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
-<a id="license-text-222"></a>
+<a id="license-text-223"></a>
 
 ```
 LICENSE:
@@ -15834,9 +17009,9 @@ AUTHORS: (ordered alphabetically)
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi-alloc, [project](https://crates.io/crates/r-efi-alloc/2.1.0).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
-<a id="license-text-223"></a>
+<a id="license-text-224"></a>
 
 ```
 LICENSE:
@@ -15908,7 +17083,7 @@ AUTHORS: (ordered alphabetically)
 
 [License text](#license-text-93)
 
-<a id="license-text-224"></a>
+<a id="license-text-225"></a>
 
 ```
 Copyrights in the Rand project are retained by their contributors. No
@@ -15930,26 +17105,26 @@ published under these same licenses.
 
 [License text](#license-text-93)
 
-[License text](#license-text-224)
+[License text](#license-text-225)
 
 - [rand](https://crates.io/crates/rand/0.9.5) 0.9.5 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
 [License text](#license-text-93)
 
-[License text](#license-text-224)
+[License text](#license-text-225)
 
 - [rand\_chacha](https://crates.io/crates/rand_chacha/0.9.0) 0.9.0 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers, The CryptoCorrosion Contributors
 
 [License text](#license-text-93)
 
-[License text](#license-text-224)
+[License text](#license-text-225)
 
 - [rand\_core](https://crates.io/crates/rand_core/0.10.0) 0.10.0 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-225"></a>
+<a id="license-text-226"></a>
 
 ```
 Copyright (c) 2018-2026 The Rand Project Developers
@@ -15979,7 +17154,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-<a id="license-text-226"></a>
+<a id="license-text-227"></a>
 
 ```
 Copyrights in the Rand project are retained by their contributors. No
@@ -15998,18 +17173,18 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 
 [License text](#license-text-93)
 
-[License text](#license-text-224)
+[License text](#license-text-225)
 
 - [rand\_xorshift](https://crates.io/crates/rand_xorshift/0.4.0) 0.4.0 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
 [License text](#license-text-93)
 
-[License text](#license-text-224)
+[License text](#license-text-225)
 
 - [rayon](https://crates.io/crates/rayon/1.11.0) 1.11.0 — MIT
 
-<a id="license-text-227"></a>
+<a id="license-text-228"></a>
 
 ```
 Copyright (c) 2010 The Rust Project Developers
@@ -16041,7 +17216,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [rayon-core](https://crates.io/crates/rayon-core/1.13.0) 1.13.0 — MIT
 
-[License text](#license-text-227)
+[License text](#license-text-228)
 
 - [regex](https://crates.io/crates/regex/1.12.3) 1.12.3 — MIT
   Authors: The Rust Project Developers, Andrew Gallant \<jamslam@gmail.com\>
@@ -16072,7 +17247,7 @@ DEALINGS IN THE SOFTWARE.
 
 [License text](#license-text-117)
 
-<a id="license-text-228"></a>
+<a id="license-text-229"></a>
 
 ```
 Short version for non-lawyers:
@@ -16114,7 +17289,7 @@ at your option.
 - [same-file](https://crates.io/crates/same-file/1.0.6) 1.0.6 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-<a id="license-text-229"></a>
+<a id="license-text-230"></a>
 
 ```
 The MIT License (MIT)
@@ -16168,12 +17343,12 @@ THE SOFTWARE.
 - [serde\_with](https://crates.io/crates/serde_with/3.18.0) 3.18.0 — MIT
   Authors: Jonas Bushart, Marcin Kaźmierczak
 
-[License text](#license-text-209)
+[License text](#license-text-210)
 
 - [serde\_with\_macros](https://crates.io/crates/serde_with_macros/3.18.0) 3.18.0 — MIT
   Authors: Jonas Bushart
 
-[License text](#license-text-209)
+[License text](#license-text-210)
 
 - [serde\_yaml](https://crates.io/crates/serde_yaml/0.8.26) 0.8.26 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
@@ -16183,7 +17358,7 @@ THE SOFTWARE.
 - [shlex](https://crates.io/crates/shlex/1.3.0) 1.3.0 — MIT
   Authors: comex \<comexk@gmail.com\>, Fenhl \<fenhl@fenhl.net\>, Adrian Taylor \<adetaylor@chromium.org\>, Alex Touchet \<alextouchet@outlook.com\>, Daniel Parks \<dp+git@oxidized.org\>, Garrett Berg \<googberg@gmail.com\>
 
-<a id="license-text-230"></a>
+<a id="license-text-231"></a>
 
 ```
 The MIT License (MIT)
@@ -16212,7 +17387,7 @@ THE SOFTWARE.
 - [shlex](https://crates.io/crates/shlex/2.0.1) 2.0.1 — MIT
   Authors: comex \<comexk@gmail.com\>, Fenhl \<fenhl@fenhl.net\>, Adrian Taylor \<adetaylor@chromium.org\>, Alex Touchet \<alextouchet@outlook.com\>, Daniel Parks \<dp+git@oxidized.org\>, Garrett Berg \<googberg@gmail.com\>
 
-[License text](#license-text-230)
+[License text](#license-text-231)
 
 - [similar](https://crates.io/crates/similar/3.2.0) 3.2.0 — Apache-2.0
   Authors: Armin Ronacher \<armin.ronacher@active-4.com\>, Pierre-Étienne Meunier \<pe@pijul.org\>, Brandon Williams \<bwilliams.eng@gmail.com\>
@@ -16222,7 +17397,7 @@ THE SOFTWARE.
 - [strsim](https://crates.io/crates/strsim/0.11.1) 0.11.1 — MIT
   Authors: Danny Guo \<danny@dannyguo.com\>, maxbachmann \<oss@maxbachmann.de\>
 
-<a id="license-text-231"></a>
+<a id="license-text-232"></a>
 
 ```
 The MIT License (MIT)
@@ -16258,7 +17433,7 @@ SOFTWARE.
 - [syscalls](https://crates.io/crates/syscalls/0.6.18) 0.6.18 — BSD-2-Clause
   Authors: Jason White \<rust@jasonwhite.io\>, Baojun Wang \<wangbj@gmail.com\>
 
-<a id="license-text-232"></a>
+<a id="license-text-233"></a>
 
 ```
 The below Copyright and License apply uniformly to all files in this
@@ -16300,7 +17475,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - [tempfile](https://crates.io/crates/tempfile/3.27.0) 3.27.0 — MIT
   Authors: Steven Allen \<steven@stebalien.com\>, The Rust Project Developers, Ashley Mannix \<ashleymannix@live.com.au\>, Jason White \<me@jasonwhite.io\>
 
-<a id="license-text-233"></a>
+<a id="license-text-234"></a>
 
 ```
 Copyright (c) 2015 Steven Allen
@@ -16333,21 +17508,21 @@ DEALINGS IN THE SOFTWARE.
 - [termcolor](https://crates.io/crates/termcolor/1.4.1) 1.4.1 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [unicode-ident](https://crates.io/crates/unicode-ident/1.0.24) 1.0.24 — MIT AND Unicode-3.0
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
 [License text](#license-text-117)
 
-[License text](#license-text-135)
+[License text](#license-text-136)
 
 - [unicode-xid](https://crates.io/crates/unicode-xid/0.2.6) 0.2.6 — MIT
   Authors: erick.tryzelaar \<erick.tryzelaar@gmail.com\>, kwantam \<kwantam@gmail.com\>, Manish Goregaokar \<manishsmail@gmail.com\>
 
 [License text](#license-text-47)
 
-<a id="license-text-234"></a>
+<a id="license-text-235"></a>
 
 ```
 Licensed under the Apache License, Version 2.0
@@ -16367,7 +17542,7 @@ according to those terms.
 - [utf8parse](https://crates.io/crates/utf8parse/0.2.2) 0.2.2 — MIT
   Authors: Joe Wilm \<joe@jwilm.com\>, Christian Duerr \<contact@christianduerr.com\>
 
-<a id="license-text-235"></a>
+<a id="license-text-236"></a>
 
 ```
 Copyright (c) 2016 Joe Wilm
@@ -16401,24 +17576,24 @@ DEALINGS IN THE SOFTWARE.
   Authors: Tropical
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [walkdir](https://crates.io/crates/walkdir/2.5.0) 2.5.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [wasip1](https://crates.io/crates/wasip1/1.0.0) 1.0.0 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip1, [project](https://crates.io/crates/wasip1/1.0.0).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasip2](https://crates.io/crates/wasip2/1.0.2+wasi-0.2.9) 1.0.2+wasi-0.2.9 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip2, [project](https://crates.io/crates/wasip2/1.0.2+wasi-0.2.9).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasip2](https://crates.io/crates/wasip2/2.0.1+wasi-0.2.12) 2.0.1+wasi-0.2.12 — MIT
 
@@ -16428,7 +17603,7 @@ DEALINGS IN THE SOFTWARE.
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip3, [project](https://crates.io/crates/wasip3/0.4.0+wasi-0.3.0-rc-2026-01-06).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasip3](https://crates.io/crates/wasip3/0.9.0+wasi-0.3.0) 0.9.0+wasi-0.3.0 — MIT
 
@@ -16438,40 +17613,40 @@ DEALINGS IN THE SOFTWARE.
   Authors: Nick Fitzgerald \<fitzgen@gmail.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasm-metadata](https://crates.io/crates/wasm-metadata/0.244.0) 0.244.0 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasm-metadata, [project](https://crates.io/crates/wasm-metadata/0.244.0).
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasmparser](https://crates.io/crates/wasmparser/0.235.0) 0.235.0 — MIT
   Authors: Yury Delendik \<ydelendik@mozilla.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasmparser](https://crates.io/crates/wasmparser/0.244.0) 0.244.0 — MIT
   Authors: Yury Delendik \<ydelendik@mozilla.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wasmprinter](https://crates.io/crates/wasmprinter/0.235.0) 0.235.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [winapi-util](https://crates.io/crates/winapi-util/0.1.11) 0.1.11 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-229)
+[License text](#license-text-230)
 
 - [windows-link](https://crates.io/crates/windows-link/0.2.1) 0.2.1 — MIT
 
-<a id="license-text-236"></a>
+<a id="license-text-237"></a>
 
 ```
     MIT License
@@ -16499,7 +17674,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [windows-sys](https://crates.io/crates/windows-sys/0.61.2) 0.61.2 — MIT
 
-[License text](#license-text-236)
+[License text](#license-text-237)
 
 - [wit-bindgen](https://crates.io/crates/wit-bindgen/0.51.0) 0.51.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
@@ -16530,18 +17705,18 @@ DEALINGS IN THE SOFTWARE.
   Authors: Peter Huene \<peter@huene.dev\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [wit-parser](https://crates.io/crates/wit-parser/0.244.0) 0.244.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-200)
+[License text](#license-text-201)
 
 - [yaml-rust](https://crates.io/crates/yaml-rust/0.4.5) 0.4.5 — MIT
   Authors: Yuheng Chen \<yuhengchen@sensetime.com\>
 
-<a id="license-text-237"></a>
+<a id="license-text-238"></a>
 
 ```
 The MIT License (MIT)
@@ -16591,7 +17766,7 @@ SOFTWARE.
 
 - [Abseil](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/abseil-cpp/) 8a83e63525b4 — Apache-2.0
 
-<a id="license-text-164"></a>
+<a id="license-text-165"></a>
 
 ```
 
@@ -16801,7 +17976,7 @@ SOFTWARE.
 
 - [App Check](https://github.com/google/app-check/tree/b7c71458b70284cc0f5a87103f66f0b1d98b1873) 12.1.0 — Apache-2.0
 
-<a id="license-text-165"></a>
+<a id="license-text-166"></a>
 
 ```
 
@@ -17010,11 +18185,11 @@ SOFTWARE.
 
 - [AppAuth for iOS](https://github.com/openid/AppAuth-iOS/tree/4f9e72bbebe597420d014e4a24ea154bc45adb77) 3.1.0 — Apache-2.0
 
-[License text](#license-text-165)
+[License text](#license-text-166)
 
 - [BIP-39 English word list](https://github.com/trezor/python-mnemonic/tree/b57a5ad77a981e743f4167ab2f7927a55c1e82a8/src/mnemonic/wordlist) b57a5ad77a98 — MIT
 
-<a id="license-text-166"></a>
+<a id="license-text-167"></a>
 
 ```
 The MIT License (MIT)
@@ -17042,7 +18217,7 @@ SOFTWARE.
 
 - [BoringSSL](https://boringssl.googlesource.com/boringssl/+/5fbad2285b096858fc9afa3e4c949fde39452070/) 5fbad2285b09 — Apache-2.0
 
-<a id="license-text-167"></a>
+<a id="license-text-168"></a>
 
 ```
 
@@ -17291,7 +18466,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Chromium](https://chromium.googlesource.com/chromium/src/+/d7aeebe574b0c93057699fd575a7cfe1fcfb2bcc/) d7aeebe574b0 — BSD-3-Clause
 
-<a id="license-text-168"></a>
+<a id="license-text-169"></a>
 
 ```
 // Copyright 2015 The Chromium Authors
@@ -17325,23 +18500,23 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Fiat Cryptography](https://boringssl.googlesource.com/boringssl/+/5fbad2285b096858fc9afa3e4c949fde39452070/third_party/fiat/) 5fbad2285b09 — Apache-2.0
 
-[License text](#license-text-162)
+[License text](#license-text-163)
 
 - [GTMAppAuth](https://github.com/google/GTMAppAuth/tree/8e73d208591247772b86415553d59b16486775a6) 6.1.0 — Apache-2.0
 
-[License text](#license-text-165)
+[License text](#license-text-166)
 
 - [GTMSessionFetcher](https://github.com/google/gtm-session-fetcher/tree/724a52eea6329b7e12d3ad8300d76ca9f3895fcc) 5.3.1 — Apache-2.0
 
-[License text](#license-text-165)
+[License text](#license-text-166)
 
 - [Google Sign-In for iOS](https://github.com/google/GoogleSignIn-iOS/tree/bfaebbc04a4d13ed7a89b0fc1fb8ad66b362cc1c) 10.1.0 — Apache-2.0
 
-[License text](#license-text-165)
+[License text](#license-text-166)
 
 - [GoogleUtilities](https://github.com/google/GoogleUtilities/tree/99383563de9881dab42b7e49b684f3a17eff7a8c) 8.1.6 — Apache-2.0
 
-<a id="license-text-169"></a>
+<a id="license-text-170"></a>
 
 ```
 
@@ -17572,11 +18747,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [Interop for Google SDKs](https://github.com/google/interop-ios-for-google-sdks/tree/040d087ac2267d2ddd4cca36c757d1c6a05fdbfe) 101.0.0 — Apache-2.0
 
-[License text](#license-text-165)
+[License text](#license-text-166)
 
 - [IsAppEncrypted](https://github.com/google/GoogleUtilities/tree/99383563de9881dab42b7e49b684f3a17eff7a8c/third_party/IsAppEncrypted) 8.1.6 — MIT
 
-<a id="license-text-170"></a>
+<a id="license-text-171"></a>
 
 ```
 Copyright (c) 2017 Landon J. Fuller <landon@landonf.org>
@@ -17600,7 +18775,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN 
 
 - [LLVM libc](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc/+/ffb2c561c35da92f5f7b11c1b6934de43ba2baac/) ffb2c561c35d — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-171"></a>
+<a id="license-text-172"></a>
 
 ```
 ==============================================================================
@@ -17885,7 +19060,7 @@ SOFTWARE.
 
 - [Lucide](https://registry.npmjs.org/lucide-static/-/lucide-static-0.548.0.tgz) 0.548.0 — ISC
 
-<a id="license-text-172"></a>
+<a id="license-text-173"></a>
 
 ```
 ISC License
@@ -17931,7 +19106,7 @@ SOFTWARE.
 
 - [Ooura FFT](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/common_audio/third_party/ooura/) 95554e4a0c5c — LicenseRef-Ooura-FFT
 
-<a id="license-text-173"></a>
+<a id="license-text-174"></a>
 
 ```
 /*
@@ -17946,7 +19121,7 @@ SOFTWARE.
 
 - [Opus](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/opus/) 8a83e63525b4 — BSD-3-Clause
 
-<a id="license-text-174"></a>
+<a id="license-text-175"></a>
 
 ```
 Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic,
@@ -17997,7 +19172,7 @@ https://datatracker.ietf.org/ipr/1526/
 
 - [PFFFT](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/pffft/) 8a83e63525b4 — LicenseRef-PFFFT-FFTPACK
 
-<a id="license-text-175"></a>
+<a id="license-text-176"></a>
 
 ```
 Copyright (c) 2013  Julien Pommier ( pommier@modartt.com )
@@ -18049,7 +19224,7 @@ SOFTWARE.
 
 - [Perfetto](https://chromium.googlesource.com/external/github.com/google/perfetto/+/f6966cacc016c3dfddfbc74b74c77867e03f8d7a/) f6966cacc016 — Apache-2.0
 
-<a id="license-text-176"></a>
+<a id="license-text-177"></a>
 
 ```
                                  Apache License
@@ -18341,7 +19516,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Protocol Buffers](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/protobuf/) 36.0 — BSD-3-Clause
 
-<a id="license-text-177"></a>
+<a id="license-text-178"></a>
 
 ```
 Copyright 2008 Google Inc.  All rights reserved.
@@ -18380,7 +19555,7 @@ support library is itself covered by the above license.
 
 - [RNNoise](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/rnnoise/) 8a83e63525b4 — BSD-3-Clause
 
-<a id="license-text-178"></a>
+<a id="license-text-179"></a>
 
 ```
 Copyright (c) 2017, Mozilla
@@ -18418,7 +19593,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Rust standard library in WebRTC](https://github.com/rust-lang/rust/tree/1edd55dcfcd573872c727fa3e086369a71661ee0/library) 1edd55dcfcd5 — MIT
 
-<a id="license-text-179"></a>
+<a id="license-text-180"></a>
 
 ```
 Copyright (c) The Rust Project Contributors
@@ -18450,7 +19625,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [Ryu](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/97b436da4c33663581d394f4ee0a5977fc38c2f4/src/include/ryu/) 97b436da4c33 — BSL-1.0
 
-<a id="license-text-180"></a>
+<a id="license-text-181"></a>
 
 ```
 // Copyright (c) Microsoft Corporation.
@@ -18486,7 +19661,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [SFrame](https://chromium.googlesource.com/external/github.com/cisco/sframe/+/6a37f061f4eda0c6594c91ecf99b5ff498c8c124/) 6a37f061f4ed — BSD-2-Clause
 
-<a id="license-text-181"></a>
+<a id="license-text-182"></a>
 
 ```
 BSD 2-Clause License
@@ -18544,7 +19719,7 @@ SOFTWARE.
 
 - [SpanDSP G.711](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/modules/third_party/g711/) 95554e4a0c5c — LicenseRef-SpanDSP-G711-Public-Domain
 
-<a id="license-text-182"></a>
+<a id="license-text-183"></a>
 
 ```
 /*
@@ -18565,7 +19740,7 @@ SOFTWARE.
 
 - [SpanDSP G.722](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/modules/third_party/g722/) 95554e4a0c5c — LicenseRef-SpanDSP-G722-Public-Domain-CMU
 
-<a id="license-text-183"></a>
+<a id="license-text-184"></a>
 
 ```
 /*
@@ -18592,7 +19767,7 @@ SOFTWARE.
 
 - [Square root by Wilco Dijkstra](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/common_audio/third_party/spl_sqrt_floor/) 95554e4a0c5c — LicenseRef-Dijkstra-Sqrt-Public-Domain
 
-<a id="license-text-184"></a>
+<a id="license-text-185"></a>
 
 ```
 /*
@@ -18625,9 +19800,9 @@ SOFTWARE.
 ```
 
 - [Unicode Character Database and IDNA mapping data](https://www.unicode.org/Public/16.0.0/) 16.0.0 — Unicode-3.0
-  Part of cortexkit-occipital-lang 0.2.1.
+  Part of cortexkit-occipital-lang 0.2.3.
 
-<a id="license-text-185"></a>
+<a id="license-text-186"></a>
 
 ```
 UNICODE LICENSE V3
@@ -18673,7 +19848,7 @@ authorization of the copyright holder.
 
 - [WebRTC](https://github.com/stasel/WebRTC/tree/c6cde72c7638acf8dc2b070aaecca054e9e20720) 157.0.0 — BSD-3-Clause
 
-<a id="license-text-186"></a>
+<a id="license-text-187"></a>
 
 ```
 BSD 3-Clause License
@@ -18738,7 +19913,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [addr2line](https://docs.rs/crate/addr2line/0.27.1/source/) 0.27.1 — MIT
 
-<a id="license-text-187"></a>
+<a id="license-text-188"></a>
 
 ```
 Copyright (c) 2016-2018 The gimli Developers
@@ -18770,7 +19945,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [compiler-builtins in WebRTC](https://github.com/rust-lang/rust/tree/1edd55dcfcd573872c727fa3e086369a71661ee0/library/compiler-builtins) 1edd55dcfcd5 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-188"></a>
+<a id="license-text-189"></a>
 
 ```
 The compiler-builtins crate is available for use under both the MIT license
@@ -19052,7 +20227,7 @@ or licenses.
 
 - [compiler-rt](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/+/5296d7a681a50c1ada10faf4b88b5613edb40d4d/) 5296d7a681a5 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-189"></a>
+<a id="license-text-190"></a>
 
 ```
 ==============================================================================
@@ -19370,7 +20545,7 @@ THE SOFTWARE.
 
 - [dav1d](https://chromium.googlesource.com/external/github.com/videolan/dav1d/+/854dd6f4cbc4ce92c3d837b12bb0beb5f1ac8336/) 854dd6f4cbc4 — BSD-2-Clause
 
-<a id="license-text-190"></a>
+<a id="license-text-191"></a>
 
 ```
 Copyright © 2018-2025, VideoLAN and dav1d authors
@@ -19404,7 +20579,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [libaom](https://aomedia.googlesource.com/aom/+/7b6197cb8fdc1ce555a03d23a9d25242c61d38e6/) 7b6197cb8fdc — BSD-2-Clause
 
-<a id="license-text-191"></a>
+<a id="license-text-192"></a>
 
 ```
 Copyright (c) 2016, Alliance for Open Media. All rights reserved.
@@ -19442,7 +20617,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 - [libc++](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/97b436da4c33663581d394f4ee0a5977fc38c2f4/) 97b436da4c33 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-192"></a>
+<a id="license-text-193"></a>
 
 ```
 ==============================================================================
@@ -19760,7 +20935,7 @@ THE SOFTWARE.
 
 - [libc++abi](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi/+/136b7ca4a0a837995584e728758a07a502dd4a08/) 136b7ca4a0a8 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-193"></a>
+<a id="license-text-194"></a>
 
 ```
 ==============================================================================
@@ -20078,7 +21253,7 @@ THE SOFTWARE.
 
 - [libsrtp](https://chromium.googlesource.com/chromium/deps/libsrtp/+/cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e/) cd5d177bf1fd — BSD-3-Clause
 
-<a id="license-text-194"></a>
+<a id="license-text-195"></a>
 
 ```
 /*
@@ -20120,7 +21295,7 @@ THE SOFTWARE.
 
 - [libvpx](https://chromium.googlesource.com/webm/libvpx/+/5e680f30801d03c21078f8c4b772464752516211/) 5e680f30801d — BSD-3-Clause
 
-<a id="license-text-195"></a>
+<a id="license-text-196"></a>
 
 ```
 Copyright (c) 2010, The WebM Project authors. All rights reserved.
@@ -20158,7 +21333,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [libyuv](https://chromium.googlesource.com/libyuv/libyuv/+/41a6e684a68950f07912b7e6f57ba3fa2e10fb65/) 41a6e684a689 — BSD-3-Clause
 
-<a id="license-text-196"></a>
+<a id="license-text-197"></a>
 
 ```
 Copyright 2011 The LibYuv Project Authors. All rights reserved.
@@ -20194,7 +21369,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [memchr](https://docs.rs/crate/memchr/2.8.3/source/) 2.8.3 — MIT
 
-[License text](#license-text-123)
+[License text](#license-text-124)
 
 - [models.dev provider logos and names](https://github.com/sst/models.dev/tree/9afe121d524c044965ab0442daac933d99edf010) 9afe121d524c — MIT
 
@@ -20202,7 +21377,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [object](https://docs.rs/crate/object/0.39.1/source/) 0.39.1 — MIT
 
-<a id="license-text-197"></a>
+<a id="license-text-198"></a>
 
 ```
 Copyright (c) 2015 The Gimli Developers
@@ -20238,7 +21413,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [utf8\_range](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/protobuf/third_party/utf8_range/) 8a83e63525b4 — MIT
 
-<a id="license-text-198"></a>
+<a id="license-text-199"></a>
 
 ```
 MIT License
@@ -20267,7 +21442,7 @@ SOFTWARE.
 
 - [vector by Peter Goldsborough](https://aomedia.googlesource.com/aom/+/7b6197cb8fdc1ce555a03d23a9d25242c61d38e6/third_party/vector/) 7b6197cb8fdc — MIT
 
-<a id="license-text-199"></a>
+<a id="license-text-200"></a>
 
 ```
 The MIT License (MIT)

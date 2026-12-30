@@ -217,6 +217,7 @@ actor AgentBoardRowPreparer {
         let ink: Ink
         let project: ProjectInformation?
         let mentions: MentionDisplaySnapshot
+        var isLiteral = false
     }
     private struct ProseSizeKey: Hashable {
         let prose: ProseKey
@@ -538,14 +539,17 @@ private extension AgentBoardRowPreparer {
 
     func note(_ item: AgentPagePresentation.NeedsYouItem, _ input: AgentBoardInput, now: Date) -> Row {
         let w = input.width - 32
-        let key = ProseKey(text: item.question, font: .question, ink: .normal, project: input.agent.projectInformation, mentions: input.mentions)
+        let key = ProseKey(text: item.question, font: .question, ink: .normal, project: input.agent.projectInformation, mentions: input.mentions,
+                           isLiteral: item.isApproval)
         let question: NSAttributedString
         if let held = questions[key] {
             question = held
         } else {
-            question = BellDrawing.standardLineBreaks(MarkdownAttributedText.inline(TextReferenceLinks.markdown(item.question, project: key.project),
-                font: Font.question.ui, lineSpacing: 0, keepingLinks: true, mentions: input.mentions,
-                color: AgentPagePalette.UIColors.ink, underlineLinks: true, preservingBaseFont: true))
+            question = BellDrawing.standardLineBreaks(item.isApproval
+                ? NSAttributedString(string: item.question, attributes: [.font: Font.question.ui, .foregroundColor: AgentPagePalette.UIColors.ink])
+                : MarkdownAttributedText.inline(TextReferenceLinks.markdown(item.question, project: key.project),
+                    font: Font.question.ui, lineSpacing: 0, keepingLinks: true, mentions: input.mentions,
+                    color: AgentPagePalette.UIColors.ink, underlineLinks: true, preservingBaseFont: true))
             questions[key] = question
         }
         let sizeKey = ProseSizeKey(prose: key, width: w)
@@ -556,7 +560,8 @@ private extension AgentBoardRowPreparer {
             ? textHeight("", .meta, w, 1) + (item.showsTag ? 6 : 0)
             : textHeight(AgentPagePresentation.unreadableAdvice, .meta, w - 18, 0)
         let noteHeight = item.parkMark?.listNote.map { textHeight($0, .note, w) + 4 } ?? 0
-        let h = 42 + byline + foot + questionHeight + noteHeight
+        let newsHeight = item.news.map { textHeight($0.text, .note, w - NeedsYouNoteView.newsInset) + 4 } ?? 0
+        let h = 42 + byline + foot + questionHeight + newsHeight + noteHeight
         let age = item.raisedAtMs.map { AgentPagePresentation.compactAge($0, now: now) }
         return Row(id: .note(item.id), width: input.width, bodyHeight: h, before: 10,
                    note: Row.Note(item: item, question: question, age: age))

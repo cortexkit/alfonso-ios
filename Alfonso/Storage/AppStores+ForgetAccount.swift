@@ -10,7 +10,6 @@ protocol ForgetsAccount: AnyObject {
     func forgetAccount()
 }
 
-extension RoomPostOutbox: ForgetsAccount {}
 extension RoomLifecycleActions: ForgetsAccount {}
 extension AttentionModel: ForgetsAccount {}
 extension UserProfileStore: ForgetsAccount {}
@@ -26,11 +25,9 @@ extension AppStores {
     /// Only for a removal. After an account was deleted the phone keeps its data.
     @MainActor func forgetAccount(alsoPins: Bool = false) async throws {
         // What waits to be sent.
-        await messageOutbox.forgetAccount()
-        await outboxPersistence.deleteAll()
+        await outbox.stop()
         await compositions.forgetEverything()
         askDrafts.forgetAll()
-        unknownRoomShares.forgetAll()
         voiceRecordings.forgetAll()
         try reviews.forgetAccount()
         for store in storesElsewhere.allObjects { (store as? any ForgetsAccount)?.forgetAccount() }
@@ -39,6 +36,8 @@ extension AppStores {
         await sentMessages.forgetAll()
         await sentPhotos.clear()
         vaultAnswers.forgetAll()
+        removedComputerKeyLists?.forgetInMemory()
+        recoveryKeys.forgetAll()
         accountDeletion.forgetDeletedAccount()
         await attachmentRefusals.forgetAll()
         await pushWakes.forgetAll()
@@ -51,13 +50,14 @@ extension AppStores {
         await thumbnails.clear()
         await boards.clear()
         await rooms.clear()
-        await permissions.clear()
+        permissions.clear()
         avatarGenomes.clear()
         await catalogLogos.clear()
         catalogPluginFaces.clear()
         siteIcons.clear()
         sessionRoutes.forgetAll()
         agentFleet.clear()
+        joinedLists.clear()
         for choices in headModelChoices.values { await choices.forgetAll() }
         for names in modelNames.values { await names.forgetAll() }
         headModelChoices = [:]
@@ -70,7 +70,6 @@ extension AppStores {
         configConsentKeys.forgetAll()
         agentCreatures.update([])
         chatLinks.setWaitingAsks([])
-        await attachmentLimits.forgetAll()
         await voiceWordLists.forget()
         thinkingLatency.forgetAll()
         pageGreetings.forgetAll()
@@ -87,9 +86,15 @@ extension AppStores {
     @MainActor private func forgetFiles() async throws {
         let kept = Set(places.ofThePhone.map(\.lastPathComponent))
         let own = places.own, caches = places.caches.appendingPathComponent("Alfonso", isDirectory: true)
-        try Self.delete(places.ofTheAccount)
+        try await written.erase()
+        outbox.mayStartAgain()
+        let writtenPlaces = [places.written, places.unsentDrafts]
+        try Self.delete(places.ofTheAccount.filter { !writtenPlaces.contains($0) })
         // Beside the places that have a name, a few logs, and what earlier builds left.
-        try Self.delete(Self.contents(of: own).filter { !kept.contains($0.lastPathComponent) } + [caches])
+        let managed = kept.union(writtenPlaces.map(\.lastPathComponent))
+        try Self.delete(Self.contents(of: own).filter {
+            !managed.contains($0.lastPathComponent) && !WrittenStore.isRecovered($0, for: places.written)
+        } + [caches])
 
         guard let group = places.group() else { return }
         await connectionLog.forgetAll()

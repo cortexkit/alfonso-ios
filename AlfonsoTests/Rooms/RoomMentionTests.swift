@@ -138,24 +138,27 @@ struct RoomMembersTests {
 
     /// Urgent goes out only when it is on and the post addresses someone, and
     /// it is off again after the post.
-    @Test func urgentIsSentOnlyWhenOnAndThePostAddressesSomeone() async {
+    @Test func urgentIsSentOnlyWhenOnAndThePostAddressesSomeone() async throws {
         let posts = PostRecorder()
-        let model = RoomsViewModel(client: MembersRoomClient(roomID: Self.roomID, posts: posts))
+        let client = MembersRoomClient(roomID: Self.roomID, posts: posts)
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         await model.openRoom(Self.roomID)
 
         model.composerText = "@all standup in five"
         model.composerUrgent = true
         await model.post()
         #expect(model.composerUrgent == false, "urgent stayed on after the post")
+        try #require(await WatchTestSupport.eventually { posts.urgent.count == 1 })
 
         model.composerText = "@SUKI please look"
         await model.post()
+        try #require(await WatchTestSupport.eventually { posts.urgent.count == 2 })
 
         model.composerText = "nobody is named here"
         model.composerUrgent = true
         await model.post()
 
-        #expect(posts.urgent == [true, nil, nil])
+        #expect(await WatchTestSupport.eventually { posts.urgent == [true, nil, nil] })
     }
 
     /// The switch shows while the draft addresses someone, says what it does
@@ -197,14 +200,15 @@ struct RoomMembersTests {
     /// never go out urgent.
     @Test func aMeetingOffersNoUrgentSwitch() async throws {
         let posts = PostRecorder()
-        let model = RoomsViewModel(client: MembersRoomClient(roomID: Self.roomID, posts: posts, mode: "meeting"))
+        let client = MembersRoomClient(roomID: Self.roomID, posts: posts, mode: "meeting")
+        let model = RoomsViewModel(client: client, outbox: RoomSendingFixture([client]).outbox)
         await model.openRoom(Self.roomID)
         #expect(!model.offersUrgency, "a meeting offered urgency")
 
         model.composerText = "@all decision time"
         model.composerUrgent = true
         await model.post()
-        #expect(posts.urgent == [nil], "a meeting post went out urgent")
+        #expect(await WatchTestSupport.eventually { posts.urgent == [nil] }, "a meeting post went out urgent or never went out")
 
         let (screen, _, window) = try await openScreen(mode: "meeting")
         defer { window.isHidden = true }
@@ -239,24 +243,20 @@ struct RoomMembersTests {
                 "the card is \(grown.shown) tall where its content needs \(grown.needed)")
     }
 
-    /// The two room cards and the suggestion card share the composer shape.
+    /// The urgency and suggestion cards share the composer shape.
     @Test func theCardsAboveTheBarShareItsCorners() throws {
         let width: CGFloat = 360
         let urgent = RoomUrgencyCard(urgent: false, addressing: .everyone, onChange: { _ in })
-        let share = RoomShareCard(text: "Check the release notes.", more: 0, onEdit: {}, onDelete: {})
-        for (card, height) in [(urgent as UIView, urgent.height(width: width, category: .large)),
-                               (share as UIView, share.height(width: width, category: .large))] {
-            card.frame = CGRect(x: 0, y: 0, width: width, height: height)
-            card.layoutIfNeeded()
-            let surface = try #require(card.subviews.first as? PaperSurface)
-            #expect(surface.layer.cornerRadius == ComposerMetrics.floatingCardCornerRadius)
-            #expect(surface.layer.cornerCurve == .continuous)
-            #expect(surface.layer.borderWidth == 0.75)
-            #expect(surface.layer.shadowOpacity > 0)
-            let visible = surface.content.subviews.filter { !$0.isHidden }
-            let leading = try #require(visible.map(\.frame.minX).min())
-            #expect(abs(leading - RoomFloatingCard.inset) < 0.001)
-        }
+        urgent.frame = CGRect(x: 0, y: 0, width: width, height: urgent.height(width: width, category: .large))
+        urgent.layoutIfNeeded()
+        let surface = try #require(urgent.subviews.first as? PaperSurface)
+        #expect(surface.layer.cornerRadius == ComposerMetrics.floatingCardCornerRadius)
+        #expect(surface.layer.cornerCurve == .continuous)
+        #expect(surface.layer.borderWidth == 0.75)
+        #expect(surface.layer.shadowOpacity > 0)
+        let visible = surface.content.subviews.filter { !$0.isHidden }
+        let leading = try #require(visible.map(\.frame.minX).min())
+        #expect(abs(leading - RoomFloatingCard.inset) < 0.001)
         let root = TestFolders.repository
         func source(_ path: String) throws -> String {
             try String(contentsOf: root.appendingPathComponent(path), encoding: .utf8)
@@ -264,54 +264,6 @@ struct RoomMembersTests {
         #expect(try source("Alfonso/Mentions/MentionSuggestionListView.swift").contains("private let card = CommandCardView()"))
         #expect(try source("Alfonso/Rooms/RoomScreenController.swift").contains("private let mentionList = MentionSuggestionListView("))
         #expect(CommandOverlayMetrics.cornerRadius == ComposerMetrics.floatingCardCornerRadius)
-    }
-
-    // MARK: Shares that may already be posted
-
-    /// A post the share sheet couldn't confirm waits above the bar in its own
-    /// room on its own computer; Edit puts its words in the bar as a new draft
-    /// and drops it from the list, so it is never posted under its old id.
-    @Test func aShareThatMayBePostedOffersItsWordsForANewPost() async throws {
-        let shares = Self.emptyShares()
-        try shares.add(Self.share(id: "s1", computer: "computer-a", text: "Look at this article"))
-        let (screen, _, window) = try await openScreen(computer: "computer-a", shares: shares)
-        defer { window.isHidden = true }
-        #expect(screen.shareCardShownForTesting, "a waiting share showed no card")
-
-        screen.editShareForTesting()
-        let field = try #require(Self.field(in: screen.view))
-        #expect(field.text == "Look at this article")
-        #expect(shares.all.isEmpty, "an edited share stayed listed, so it could be offered again")
-        #expect(!screen.shareCardShownForTesting)
-    }
-
-    /// The list keys shares by the computer that keeps the room, so a share
-    /// for a room of the same id on another computer isn't this room's.
-    @Test func aShareFromAnotherComputersRoomShowsNoCard() async throws {
-        let shares = Self.emptyShares()
-        try shares.add(Self.share(id: "s1", computer: "computer-b", text: "Elsewhere"))
-        let (screen, _, window) = try await openScreen(computer: "computer-a", shares: shares)
-        defer { window.isHidden = true }
-        #expect(!screen.shareCardShownForTesting)
-    }
-
-    @Test func theShareCardGivesWayToTheNamesAndTheUrgentSwitch() {
-        #expect(RoomScreenController.showsShareCard(waiting: 1, mayPost: true, mentionsShowing: false, urgencyShowing: false))
-        #expect(!RoomScreenController.showsShareCard(waiting: 0, mayPost: true, mentionsShowing: false, urgencyShowing: false))
-        #expect(!RoomScreenController.showsShareCard(waiting: 1, mayPost: false, mentionsShowing: false, urgencyShowing: false))
-        #expect(!RoomScreenController.showsShareCard(waiting: 1, mayPost: true, mentionsShowing: true, urgencyShowing: false))
-        #expect(!RoomScreenController.showsShareCard(waiting: 1, mayPost: true, mentionsShowing: false, urgencyShowing: true))
-    }
-
-    private static func emptyShares() -> UnknownRoomShares {
-        UnknownRoomShares(file: FileManager.default.temporaryDirectory
-            .appendingPathComponent("room-shares-\(UUID().uuidString).json"))
-    }
-
-    private static func share(id: String, computer: String, text: String) -> UnknownRoomShares.Share {
-        UnknownRoomShares.Share(
-            shareId: id, roomId: roomID, computer: computer, text: text, sendId: id,
-            sharedAt: Date(), problem: .shareMayHaveArrived(since: Date()))
     }
 
     @Test func theSwitchSaysWhatItDoesForEachDraft() {
@@ -335,19 +287,16 @@ struct RoomMembersTests {
         return read()
     }
 
-    private func openScreen(
-        mode: String = "channel", computer: String? = nil, shares: UnknownRoomShares? = nil
-    ) async throws -> (RoomScreenController, RoomsViewModel, UIWindow) {
+    private func openScreen(mode: String = "channel") async throws -> (RoomScreenController, RoomsViewModel, UIWindow) {
         let scene = try #require(
             UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         // A directory of its own, so agents another test lists in the shared
         // one never show up among the names offered here.
         let model = RoomsViewModel(
-            client: MembersRoomClient(roomID: Self.roomID, mode: mode, computerID: computer),
-            creatures: AgentCreatureDirectory())
+            client: MembersRoomClient(roomID: Self.roomID, mode: mode),
+            creatures: AgentCreatureDirectory(), outbox: .scratch())
         await model.openRoom(Self.roomID)
-        let screen = RoomScreenController(
-            model: model, roomId: Self.roomID, unknownShares: shares ?? Self.emptyShares())
+        let screen = RoomScreenController(model: model, roomId: Self.roomID)
         let window = UIWindow(windowScene: scene)
         window.frame = scene.screen.bounds
         window.rootViewController = UINavigationController(rootViewController: screen)

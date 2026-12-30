@@ -319,7 +319,7 @@ struct ConnectionsMutationTests {
         #expect(!model.canSet("send", in: page))
     }
 
-    @Test func aClippedRuleListNeedsTheCompletePermissionsReadBeforeANewDecision() async throws {
+    @Test func aManualReviewCanReleaseATerminalAddWhenTheRulesNeverFit() async throws {
         let client = ConnectionsFixtureClient()
         await client.respond(.policiesList, .body(fixture.policies(omitted: true)))
         await client.respond(.rulesAdd, .lost(nil))
@@ -331,26 +331,17 @@ struct ConnectionsMutationTests {
         model.chooseRuleEffect(.deny, in: draft)
         let decision = try #require(model.ruleDecision(in: draft))
         try #require(model.submit(decision))
-        try await readTestProgress { model.feedback == .unconfirmed && model.inventory.value != nil }
-        await client.respond(.permissionsListAll, .offline)
-        model.refresh()
-        try await readTestProgress {
-            if case .failed = model.inventory { return model.policies.value != nil && !model.isCheckingEditOperations }
-            return false
-        }
+        try await readTestProgress { model.feedback == .unconfirmed }
         #expect(!model.canAdd(in: draft))
         #expect(model.feedback == .unconfirmed)
         let held = ConnectionLatch()
         defer { Task { await held.release() } }
-        let list = try FedManagementClient.decodeReply(body: RemovalInventoryFixture.list([]),
-                                                       method: FedOperation.permissionsListAll.rawValue)
-        await client.enqueue(.permissionsListAll, .body(list), gate: held)
+        await client.enqueue(.policiesList, .body(fixture.policies(omitted: true)), gate: held)
         model.refresh()
-        try await readTestProgress { await client.calls.filter { $0.method == FedOperation.policiesList.rawValue }.count == 4 }
-        try await readTestProgress { model.policyReadInProgress == nil && !model.isCheckingEditOperations }
+        try await readTestProgress { model.policyReadInProgress != nil }
         #expect(!model.canAdd(in: draft))
         await held.release()
-        try await readTestProgress { model.inventory.value != nil }
+        try await readTestProgress { model.policyReadInProgress == nil && !model.isCheckingEditOperations }
         #expect(model.canAdd(in: draft))
         #expect(model.feedback == nil)
         #expect(!model.submit(decision))

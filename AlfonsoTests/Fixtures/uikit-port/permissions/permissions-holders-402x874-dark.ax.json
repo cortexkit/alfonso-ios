@@ -49,7 +49,7 @@
         15.666666666666657
       ]
     ],
-    "label" : "Checked 3 min ago",
+    "label" : "Checked just now",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -77,7 +77,7 @@
     ],
     "frame" : [
       [
-        19.999999999999996,
+        20.000000000000004,
         235.66666666666666
       ],
       [
@@ -144,7 +144,7 @@
     "label" : "Cedar",
     "readingOrder" : 7,
     "traits" : 1,
-    "value" : "5 permissions"
+    "value" : "7 permissions"
   },
   {
     "customActions" : [

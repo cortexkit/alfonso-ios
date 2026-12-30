@@ -243,6 +243,8 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
     var unheard: Set<Int> { fleet.unheard }
     /// Computers that answer but haven't confirmed this app (`AgentFleetStore.unconfirmed`).
     var unconfirmed: Set<Int> { fleet.unconfirmed }
+    /// Computers that are being brought back from a backup (`AgentFleetStore.comingBack`).
+    var comingBack: Set<Int> { fleet.comingBack }
 
     /// `genomeStore` keeps fetched genomes across launches. The app passes
     /// `.standard`; without one, genomes last only as long as this loader.
@@ -252,12 +254,12 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
 
     /// `clients` holds every paired computer's client, and at least one.
     nonisolated init(clients: [any ManagementClient], genomeStore: AvatarGenomeDiskStore? = nil,
-                     fleetCache: AgentFleetDiskCache? = nil,
+                     fleetCache: AgentFleetDiskCache? = nil, fleet: AgentFleetStore? = nil,
                      now: @escaping @Sendable () -> Date = { Date() },
                      readSleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) }) {
         self.clients = clients
         self.cache = AgentAvatarGenomeCache(disk: genomeStore)
-        self.fleet = AgentFleetStore(clients: clients, disk: fleetCache, now: now, readSleep: readSleep)
+        self.fleet = fleet ?? AgentFleetStore(clients: clients, disk: fleetCache, now: now, readSleep: readSleep)
         self.avatarReads = ComputerReadBatch(count: clients.count, now: now, sleep: readSleep)
     }
 
@@ -281,6 +283,9 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
         return rows
     }
 
+    /// Where the order of the row is kept, too.
+    var joined: JoinedLists { fleet.joined }
+
     func restore() -> [AgentFleetAvatarRow]? {
         guard let snapshot = fleet.restore() else { return nil }
         adopt(snapshot, readAvatars: false)
@@ -299,8 +304,9 @@ struct AgentFleetAvatarRow: Identifiable, Equatable, Sendable {
 
     func waitForAvatars() async { await avatarReads.wait() }
 
-    func refreshLocation(for agentID: String) async { await fleet.refreshLocation(for: agentID) }
-    func followMove(of agentID: String) { fleet.followMove(of: agentID) }
+    func refreshLocation() async { await fleet.refreshLocation() }
+
+    func absence(of agentID: String) -> AgentAbsence? { fleet.absence(of: agentID) }
 
     func freshlyClaimedHolder(for agentID: String) -> Int? { fleet.freshlyClaimedHolder(for: agentID) }
 

@@ -9,8 +9,8 @@ import UIKit
     @Test func actualCardsAndPages() async throws {
         let set = NoticeSampleSet.commands
         let chat = AlfonChatViewController(agentLabel: "ALE", session: "ses_aft_notice_samples",
-            sender: ChatScreenSupport.SilentSender(), client: set.computer, harness: "opencode2",
-            levelWiring: .fixture(), isForeground: { true })
+            client: set.computer, harness: "opencode2",
+            levelWiring: .fixture(), store: .scratch(), outbox: .scratch(), isForeground: { true })
         let cases: [(String, String, String, Bool)] = [
             ("msg_2", "finished", "Upload TestFlight 428", false),
             ("msg_3", "failed", "Build the release", true),

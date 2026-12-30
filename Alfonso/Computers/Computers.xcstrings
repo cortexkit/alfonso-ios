@@ -349,6 +349,48 @@
         }
       }
     },
+    "devices_unpair_authentication": {
+      "comment": "The system check before unpairing a device that can approve things. device: the name of the device being removed. computer: the name of the computer that knows it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unpair %(device)@ from %(computer)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(device)@ ile %(computer)@ arasındaki eşleştirmeyi kaldır"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(device)@ von %(computer)@ trennen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Desvincular %(device)@ de %(computer)@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dissocier %(device)@ de %(computer)@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消配对 %(device)@ 和 %(computer)@"
+          }
+        }
+      }
+    },
     "done_command": {
       "comment": "Button that closes the page to add a computer.",
       "extractionState": "manual",
@@ -655,6 +697,24 @@
         }
       }
     },
+    "removal_app_last_seen": {
+      "comment": "An entry still on the account after a removal. system: operating system name; ago: age of the last connection, such as 3d ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(system)@ · last seen %(ago)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(system)@ · son görülme: %(ago)@"
+          }
+        }
+      }
+    },
     "removal_loses": {
       "comment": "In the small window that asks whether to remove a computer from this phone. Fonsos are the assistants on that computer; asks are their questions; approval cards are requests to allow something.",
       "extractionState": "manual",
@@ -759,6 +819,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Eşleştirme kodu tara veya yapıştır"
+          }
+        }
+      }
+    },
+    "state_coming_back": {
+      "comment": "State of a computer in a list, in the place of “Connected”: it takes over from a lost computer, and its data is still on its way from the backup.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being brought back"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geri yükleniyor"
           }
         }
       }

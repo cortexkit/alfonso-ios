@@ -36,9 +36,9 @@ struct ConfigurationPluginRemoval: Equatable {
     var line: String? {
         switch phase {
         case .sending: nil
-        case .confirming(let outcome): PermissionsViewModel.notice(for: outcome)
-        case .pending: PermissionsViewModel.notice(for: .pending(message: pendingMessage), module: ConfigurationWire.pluginModule)
-        case .unconfirmed: PermissionsViewModel.unconfirmedRevokeNotice
+        case .confirming(let outcome): PermissionNotes.notice(for: outcome)
+        case .pending: PermissionNotes.notice(for: .pending(message: pendingMessage), module: ConfigurationWire.pluginModule)
+        case .unconfirmed: PermissionNotes.unconfirmedRevoke
         }
     }
 }

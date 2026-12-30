@@ -270,11 +270,12 @@ struct CausesBesideTests {
     }
 
     /// Approvals passes a module's own reasons on beside the outcome of a removal, and beside the state of a list that it couldn't read.
-    @Test func removalsAndListsOfPermissionsReadTheSame() throws {
+    @MainActor @Test func removalsAndListsOfPermissionsReadTheSame() async throws {
         let folder = "causes-cingulate-v1", cases = try #require(try CausesBesideTestsHelpers.json("\(folder)/module-removals.json") as? [[String: Any]])
         let read: [String: PermissionRevokeOutcome] = [
             "refused": .refused(code: "store_error"), "refused_and_stored": .pending(message: nil),
             "save_unconfirmed": .pending(message: "An email is already with Apple Mail."), "revoked": .revoked,
+            "catching_up": .refused(code: "permissions_unavailable"), "catching_up_and_stored": .pending(message: nil),
         ]
         #expect(Set(cases.compactMap { $0["case"] as? String }) == Set(read.keys))
         for exchange in cases {
@@ -287,12 +288,18 @@ struct CausesBesideTests {
         }
 
         let list = try #require(try CausesBesideTestsHelpers.object("\(folder)/module-list-unread.json")["reply"])
+        var titles: [[String]] = []
+        let now = Date(timeIntervalSince1970: 1_060)
         for answer in [list, CausesBesideTestsHelpers.withoutCauses(list)] {
             let body = try FedManagementClient.decodeReply(body: CausesBesideTestsHelpers.data(answer), method: FedOperation.permissionsListAll.rawValue)
-            guard case let .inventory(_, modules, _) = try PermissionsReplyParser.listReply(from: body) else { throw FixtureError.notRefused }
-            #expect(modules.map(\.module) == ["example-module", "other-module"])
-            #expect(modules.map(\.state) == [.unreadable(.unreachable), .listed(grants: [], unreadableRows: 0)])
+            let input = await PermissionsDesignFixture.recorded(body, now: now)
+            let page = try #require(input.driver.page())
+            #expect(page.holders.isEmpty)
+            #expect(input.hands.said.unexpected == 0)
+            titles.append(page.notes.map { PermissionSays(now: now)($0.title).text })
         }
+        // The person never reads the id of a service that this app has no name for.
+        #expect(titles == .init(repeating: ["Couldn’t read what Unnamed service allows on Studio."], count: 2))
     }
 
     /// What the app does after a refusal of Approvals depends on its code alone.

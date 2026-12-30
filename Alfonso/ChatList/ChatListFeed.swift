@@ -17,6 +17,7 @@ actor ChatListFeed {
         /// The first entry that is different from the last snapshot, or nil
         /// when none is.
         let changedFrom: Int?
+        var end: ChatListFollower.End?
         let trouble: ChatListFollower.Trouble?
         let refused: ChatListFollower.Trouble?
         /// How often a watch was opened: the list is up to date as of then.
@@ -73,7 +74,7 @@ actor ChatListFeed {
         var state = follower.state
         state?.lastRun?.retryWaitReceivedAt = retry?.began
         return Snapshot(view: follower.view, entries: follower.entries, runs: follower.runs, state: state,
-                        changedFrom: follower.changedFrom, trouble: follower.trouble, refused: follower.refused, openings: openings)
+                        changedFrom: follower.changedFrom, end: follower.end, trouble: follower.trouble, refused: follower.refused, openings: openings)
     }
 
     /// Says what the screen shows. Costs next to nothing when that leaves

@@ -276,56 +276,6 @@ struct ChatListScreenTests {
         #expect(await Support.eventually { Self.texts(screen).contains("news 150") })
     }
 
-    /// A refused message that another device sent can be edited here as long as
-    /// its words are all of it, because its files are on that device. Only the
-    /// device that sent it can send it again as it was.
-    @Test(arguments: [false, true])
-    func anotherDevicesRefusedMessageCanBeEditedWithoutFiles(isMine: Bool) async throws {
-        let facts = ["reason": "runner_unavailable"]
-        let refused: [String: Any] = ["reason": "host_refused", "cause": "attachment_unreadable"]
-        // The outbox outlives a screen and remembers what was deleted, so each case has ids of its own.
-        let first = "\(isMine)-1", second = "\(isMine)-2"
-        let computer = ChatListComputer([
-            .say("Hello.", message: 1),
-            .waiting("Pack the maps", id: first, sentAtMs: 10, state: "refused", facts),
-            .waiting("Read the report", id: second, sentAtMs: 11, state: "refused", refused),
-        ])
-        computer.answer(.sessionChatTakeBack, #"{"gone":["\#(first)"],"stays":{}}"#)
-        let records = [SentMessage(id: first, text: "Pack the maps"), SentMessage(id: second, text: "Read the report")]
-        let session = UUID().uuidString
-        let store = SentMessageStore(directory: FileManager.default.temporaryDirectory.appendingPathComponent(session))
-        for record in isMine ? records : [] { await store.append(record, forSession: session) }
-        let screen = try Support.makeScreen(client: computer, session: session, store: store)
-        defer { screen.window.isHidden = true }
-        let chat = screen.controller
-        try #require(await Support.eventually {
-            chat.waitingEntries.count == 2 && chat.sentMessages.count == (isMine ? 2 : 0)
-        })
-        for record in records {
-            #expect(chat.isFromAnotherDevice(record) == !isMine)
-            #expect(chat.canTakeBack(record))
-        }
-        #expect(chat.waitingPresentation(for: records[0])?.canSendAgain == isMine)
-        #expect(chat.waitingPresentation(for: records[0])?.text.contains("was restarting and didn't come back in time.") == true)
-        let problem = try #require(chat.waitingPresentation(for: records[1])?.problem)
-        #expect(chat.sendProblemActions(for: records[1], problem: problem).map(\.title) == ["Edit", "Delete"])
-        var photographed = records[1]
-        photographed.attachments = [SentAttachment(filename: "map.png", mime: "image/png", encodedByteCount: 10, thumbnail: nil)]
-        #expect(!chat.isWordsAlone(photographed))
-        if !isMine { #expect(chat.sendProblemActions(for: photographed, problem: problem).map(\.title) == ["Delete"]) }
-        // Of a very long one the list holds only the beginning. Editing that would lose the rest.
-        computer.put(.waiting("Read the report", id: second, sentAtMs: 11, state: "refused", refused.merging(["length": 90_000]) { $1 }))
-        try #require(await Support.eventually { chat.waitingEntries[second]?.isCut == true })
-        #expect(chat.isWordsAlone(records[1]) == isMine)
-
-        let actions = try #require(chat.waitingActions(for: records[0]))
-        let edit = try #require(actions.edit)
-        edit()
-        #expect(await Support.eventually { chat.draft == "Pack the maps" })
-        #expect(await Support.eventually { !chat.drawnRows.contains { $0.sentRecord?.id == first } })
-        #expect(await Support.eventually { computer.calls.contains { $0.method == FedOperation.sessionChatTakeBack.rawValue } })
-    }
-
     /// What a jump looks for isn't in the chat, or the person goes elsewhere
     /// first: the chat stays at its end.
     @Test func aJumpToNothingLeavesTheChatWhereItIs() async throws {
@@ -364,16 +314,46 @@ struct ChatListScreenTests {
     /// A message that never reached the computer is sent again: the new one
     /// takes the place of the old one.
     @Test func aMessageSentAgainStandsOnce() async throws {
-        let screen = try Support.makeScreen(client: ChatListComputer(Self.conversation))
+        let rig = SendingRig(), first = OutboxDriver.newID()
+        func refused(_ id: String) -> ChatListSample { .waiting("And the release?", id: id, state: "refused", ["reason": "runner_unavailable"]) }
+        let computer = ChatListComputer(Self.conversation.dropLast() + [.chat(isWorking: false, ChatListSample.sendsAgain), refused(first)])
+        rig.studio.chat = computer
+        rig.studio.comes()
+        rig.fonsos["mila"] = .at(chat: .init(computer: "studio", harness: ConversationHarness.chat, session: "ses_1"))
+        let address = SendingRig.Rules.Address(computer: "studio", harness: ConversationHarness.chat, session: "ses_1")
+        let stopped = SendingRig.Rules.Brought(id: first, firstID: nil, to: .fonso(fonso: "mila", mode: .steer),
+            text: "And the release?", files: [], written: TurnedClock.begin,
+            was: .stopped(why: .unknown, code: "runner_unavailable", since: TurnedClock.begin,
+                          again: .newID(notBefore: nil), left: .chat(address)))
+        try #require(await rig.driver.takeIn(stopped, from: .init()) == .done(id: first))
+        let screen = try Support.makeScreen(client: rig.studio, session: "ses_1", fonso: "mila", outbox: rig.driver)
         defer { screen.window.isHidden = true }
         #expect(await Support.eventually { Self.texts(screen).contains("All tests pass.") })
-        var first = SentMessage(id: "c-1", text: "And the release?")
-        first.resentAsMessageID = "c-2"
-        screen.controller.sentHere = ["c-1", "c-2"]
-        screen.controller.adoptStoredSent([first, SentMessage(id: "c-2", text: "And the release?")])
-        screen.controller.refreshScreen()
-        #expect(await Support.eventually { Self.ids(screen).contains("s:c-2") })
-        #expect(!Self.ids(screen).contains("s:c-1"))
+        try #require(await Support.eventually { screen.controller.own.buttons(of: first).contains { $0.command == .sendAgain } })
+        func rows() -> Int { Self.texts(screen).components(separatedBy: "And the release?").count - 1 }
+        #expect(rows() == 1)
+
+        rig.studio.answers("session.retry_unsent", .lost)
+        var isAnswered = false
+        Task {
+            _ = await rig.driver.sendAgain(first)
+            isAnswered = true
+        }
+        try #require(await Support.eventually { rig.studio.asked("session.retry_unsent").count == 1 })
+        let request = try JSONSerialization.jsonObject(with: #require(rig.studio.asked("session.retry_unsent").first).params) as? [String: String]
+        let replacement = try #require(request?["clientMessageId"])
+        #expect(replacement != first && request?["previousClientMessageId"] == first)
+        // The chat shows the new message before the phone has the answer.
+        computer.withdraw(first)
+        computer.put(.waiting("And the release?", id: replacement))
+        #expect(await Support.eventually { rows() == 1 && screen.controller.own.buttons(of: first).isEmpty })
+        rig.studio.answers("session.retry_unsent", .body(#"{"ok":true,"clientMessageId":"\#(replacement)","duplicate":true}"#))
+        // A clock that jumps looks to the outbox as if iOS had stopped the app, and then it waits a second longer. So time passes step by step.
+        #expect(await Support.eventually {
+            rig.clock.turn(by: 500)
+            return isAnswered
+        })
+        #expect(await Support.eventually { rows() == 1 && rig.driver.message(first) == nil })
     }
 
     /// A new connection can come up before the app has proved to the computer

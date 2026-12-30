@@ -33,6 +33,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     var clarificationText: String
     var earlierRoundsOpen = false
     var parkDraft: String? { didSet { if (oldValue == nil) != (parkDraft == nil) { refreshContent() } } }
+    var openAgainDraft: String? { didSet { if (oldValue == nil) != (openAgainDraft == nil) { refreshContent() } } }
     var mentionEditors: [String: MentionTextBoxView] = [:]
     private weak var mentioning: MentionTextBoxView?
     var voiceInputs: [String: VoiceInputButton] = [:]
@@ -44,7 +45,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     var clarificationComposer: (block: AskPageColumn, actions: AskPageControlSlot, send: AskPageButton)?
     enum PageSection: Equatable {
         case keptDraft, recipient
-        case opening, evidence, defaultDecision, notice, status, form, options, freeText, notes, clarification, dismiss
+        case opening, evidence, defaultDecision, notice, status, form, options, freeText, notes, clarification, dismiss, openAgain
         case hireFacts, hireReason, hireNote, hireActions
     }
     typealias PageSectionRow = (id: PageSection, view: UIView)
@@ -58,6 +59,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
         let attachments: [AskAttachment]
         let fetchStates: [AskAttachmentFetchState?]
         let notes: [String?]
+        let news: AskReviewNews.Lines
         let failureComputerName: String?
     }
     var evidenceSection: (key: EvidenceSectionKey, block: UIView, rows: AskEvidenceRowsView)?
@@ -90,7 +92,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     let scroll = UIScrollView()
     private(set) var viewsReconfigured = 0
     enum SendControl: Equatable {
-        case question, freeText, form, option(AskOption.ID), dismiss, park, unpark, hireDecision
+        case question, freeText, form, option(AskOption.ID), dismiss, park, unpark, openAgain, hireDecision
     }
     private var sendingControl: SendControl?
     /// Diagrams in the ask's notes, by note text, laid out before the page is
@@ -199,6 +201,9 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         appeared = false
+        if let ask = input?.record, let computer = model.attachmentClient(for: ask.requestID).computerID {
+            model.reviews.news.leftQuestion(ask, on: computer)
+        }
         keepOpenDraft()
         stopRefresh()
         model.disarmAnswer()
@@ -500,6 +505,8 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
         let parkingAvailable: Bool
         let parked: AskParkMark?
         let editingParkNote: Bool
+        let canOpenAgain: Bool
+        let editingOpenAgainNote: Bool
         let clarification: RoomActionAvailability
         let armed: AskListViewModel.ArmedAnswer?
         let dismissalArmed: Bool
@@ -575,6 +582,7 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
             preparing: model.isPreparingPhotos, awaiting: model.isAwaitingOutcome(id), dismissal: model.dismissAvailability,
             dismissNeedsUpdate: model.dismissNeedsUpdate(requestID: id),
             parkingAvailable: model.canChangeParking(requestID: id), parked: record.appParkMark, editingParkNote: parkDraft != nil,
+            canOpenAgain: model.canOpenAgain(record), editingOpenAgainNote: openAgainDraft != nil,
             clarification: model.clarificationAvailability, armed: model.armedAnswer, dismissalArmed: model.isDismissalArmed(requestID: id, expectedRevision: record.revision ?? 1),
             formArmed: model.isFormArmed(requestID: id), draft: model.formDrafts[id], formProblems: model.formRefusals[id],
             status: model.status(for: id), notice: model.actionNotice, photos: model.answerPhotos[id] ?? [],
@@ -616,6 +624,10 @@ final class AskDetailView: UIViewController, UIScrollViewDelegate {
         }
         if next.parked != nil, parkDraft != nil {
             parkDraft = nil
+            return
+        }
+        if next.isOpen, openAgainDraft != nil {
+            openAgainDraft = nil
             return
         }
         if next.record != input?.record {

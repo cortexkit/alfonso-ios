@@ -185,14 +185,14 @@ struct AddComputerTests {
             var account = "first-account"
             PairedComputerList.save([first])
             let environment = makePairingEnvironment(account: { account }, paired: [first])
-            let original = environment.connections.removals
+            let original = environment.connections.accountVisit
             await environment.credentialDidChange()
             try #require(environment.connections.computerIDs == [first.id])
-            #expect(environment.connections.removals === original)
+            #expect(environment.connections.accountVisit === original)
             account = "second-account"
             await environment.credentialDidChange()
             #expect(environment.connections.computerIDs.isEmpty)
-            #expect(environment.connections.removals !== original)
+            #expect(environment.connections.accountVisit !== original)
         }
     }
 
@@ -283,9 +283,9 @@ struct AddComputerTests {
             let environment = makePairingEnvironment(account: { "signed-in" }, paired: [first])
             let store = environment.catalogReviews
             let binding = try #require(store.binding(accountID: "signed-in", computerKey: first.id))
-            let original = environment.connections.removals
+            let original = environment.connections.accountVisit
             environment.connections.updateComputers([], accountID: "another-account")
-            try #require(environment.connections.removals !== original)
+            try #require(environment.connections.accountVisit !== original)
             #expect(!binding.isLive)
             #expect(store.binding(accountID: "signed-in", computerKey: first.id) == nil)
         }

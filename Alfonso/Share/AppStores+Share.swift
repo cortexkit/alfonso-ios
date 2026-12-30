@@ -1,7 +1,6 @@
 import Foundation
 
 extension AppStores {
-    @MainActor var unknownRoomShares: UnknownRoomShares { mainStore { UnknownRoomShares(file: places.unknownRoomShares) } }
 
     @MainActor var shareTargets: ShareTargetsPublisher {
         mainStore {

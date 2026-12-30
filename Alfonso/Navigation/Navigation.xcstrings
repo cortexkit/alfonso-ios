@@ -37,24 +37,6 @@
         }
       }
     },
-    "computer_without_name": {
-      "comment": "Stands where the name of a computer belongs on the page of a project's folders, when the computer has none.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Computer"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bilgisayar"
-          }
-        }
-      }
-    },
     "demo_leave": {
       "comment": "Button on the persistent demo notice. Ends the demo and returns to setup without keeping changes.",
       "extractionState": "manual",

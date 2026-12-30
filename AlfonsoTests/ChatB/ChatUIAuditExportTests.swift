@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 import SubcChatAskSupport
 import SwiftUI
 import Testing
@@ -558,8 +559,9 @@ struct RunnerContract096DrawingTests {
         for style in [UIUserInterfaceStyle.light, .dark] {
             let appearance = style == .light ? "light" : "dark"
             let screen = AlfonChatViewController(agentLabel: "Agent", session: "fallback-reason-\(UUID())",
-                sender: ChatScreenSupport.SilentSender(), client: client, harness: "claude-code", levelWiring: .fixture(),
+                client: client, harness: "claude-code", levelWiring: .fixture(),
                 store: SentMessageStore(directory: scratch.appendingPathComponent("sent")),
+                outbox: .scratch(),
                 copies: ChatListCopies(directory: scratch.appendingPathComponent("conversation")),
                 isForeground: { true })
             let previous = scene.keyWindow
@@ -831,16 +833,26 @@ private extension ChatUIAuditExport {
         let request = try ToolDisplayWire.object(bytes(refusal, "01-send-refused.request"))
         let params = try #require(request["params"] as? [String: Any])
         let text = try #require(params["text"] as? String)
-        let refused = try #require(SendProblem.forOutcome(.hostRefused(cause: nil), at: Date(timeIntervalSince1970: 0)))
-        let waiting = try #require(SendProblem.forOutcome(.notSent, at: Date(timeIntervalSince1970: 0)))
-        var unsent = SentMessage(text: text)
-        unsent.outboxStanding = .init(problem: refused, provablyUnsent: true)
-        try row(.sent(unsent), "send-problem-mark")
-        for (problem, title, name) in [(refused, "Edit", "send-problem-refused"), (waiting, "Try now", "send-problem-waiting")] {
-            let card = SendProblemCard(problem: problem, note: nil, actions: [
-                .init(id: "try", title: title, role: nil, isProminent: true, perform: {}),
-                .init(id: "delete", title: "Delete", role: .destructive, isProminent: false, perform: {}),
-            ])
+        for (hasRefusal, name) in [(true, "send-problem-refused"), (false, "send-problem-waiting")] {
+            let rig = SendingRig()
+            if hasRefusal {
+                rig.studio.answers("session.enqueue_user_message", try RecordedSendAnswer.decode(bytes(refusal, "01-send-refused")))
+                rig.studio.comes()
+            }
+            let letter = SendingRig.letter(text)
+            try #require(await rig.driver.send(letter, from: .init()) == .done(id: letter.id))
+            try #require(await rig.eventually {
+                guard let message = rig.driver.message(letter.id), message.hasStopped == hasRefusal else { return false }
+                return message.trouble() != nil
+            })
+            let trouble = try #require(rig.driver.message(letter.id)?.trouble())
+            var unsent = SentMessage(id: letter.id, text: text)
+            unsent.standing = .init(trouble: trouble)
+            if hasRefusal { try row(.sent(unsent), "send-problem-mark") }
+            let chat = AlfonChatViewController(agentLabel: "Ada", session: "ses_1", client: rig.studio, harness: "opencode2",
+                                              levelWiring: .fixture(), store: SentMessageStore(directory: rig.folder.appendingPathComponent("looks")),
+                                              outbox: rig.driver)
+            let card = SendProblemCard(trouble: trouble, actions: chat.cardActions(for: unsent, trouble))
             try await sendProblem(card, for: unsent, name: name)
         }
     }
@@ -856,9 +868,7 @@ private extension ChatUIAuditExport {
         defer { window.isHidden = true; window.rootViewController = nil }
         window.isHidden = false
         controller.view.backgroundColor = AgentPagePalette.UIColors.paper
-        var message = unsent
-        message.outboxStanding = .init(problem: card.problem, provablyUnsent: true)
-        let entry = AlfonChatEntry.sent(message)
+        let entry = AlfonChatEntry.sent(unsent)
         let row = TranscriptRowView(frame: CGRect(x: 0, y: 300, width: width,
             height: TranscriptRowView.height(entry: entry, width: width)))
         row.render(entry: entry, onSelectCall: { _ in })

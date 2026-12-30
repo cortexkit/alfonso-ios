@@ -28,6 +28,46 @@ struct ChatLevelTuningStoreTests {
         }
     }
 
+    /// A level that somebody changed is stored whole. It still takes over that work notes stay in their place, once.
+    @Test func aChangedLevelTakesOverThatNotesStayInTheirPlaceOnlyOnce() throws {
+        try ChatLevelTestSupport.withTuningFile { file in
+            try ChatLevelTestSupport.withDefaults { settings in
+                let grouped = try Self.table(notesGrouped: true), inPlace = try Self.table(notesGrouped: false)
+                let before = ChatLevelTuningStore(table: grouped, file: file, settings: settings)
+                var work = try #require(before.values(for: "work"))
+                work.time.toggle()
+                #expect(before.set(work, for: "work"))
+                #expect(!settings.bool(forKey: ChatLevelTuningStore.notesInPlaceKey), "the library still groups them")
+
+                let after = ChatLevelTuningStore(table: inPlace, file: file, settings: settings)
+                work.kinds["commentary"]?.group = false
+                #expect(after.values(for: "work") == work, "everything else stays as it was set")
+                #expect(!after.changed("activity"))
+
+                // A later choice to group the notes is kept.
+                work.kinds["commentary"]?.group = true
+                #expect(after.set(work, for: "work"))
+                let later = ChatLevelTuningStore(table: inPlace, file: file, settings: settings)
+                #expect(later.values(for: "work") == work)
+            }
+        }
+    }
+
+    private static func table(notesGrouped: Bool) throws -> ChatLevelsTable {
+        try #require(ChatLevelsTable.load(readResource: { resource in
+            let data = try ChatLevelsTable.readBundledResource(resource)
+            guard resource == .levels, var table = try JSONSerialization.jsonObject(with: data) as? [String: Any],
+                  let levels = table["levels"] as? [[String: Any]] else { return data }
+            table["levels"] = levels.map { level in
+                var level = level, defaults = level["defaults"] as? [String: [String: Any]] ?? [:]
+                defaults["commentary"]?["group"] = notesGrouped
+                level["defaults"] = defaults
+                return level
+            }
+            return try JSONSerialization.data(withJSONObject: table)
+        }, onFailure: { Issue.record("Could not load the changed table: \($0)") }))
+    }
+
     @Test func resettingOneLevelKeepsTheOtherLevelsAndPicks() throws {
         try ChatLevelTestSupport.withTuningFile { file in
             try ChatLevelTestSupport.withDefaults { defaults in

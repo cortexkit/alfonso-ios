@@ -164,8 +164,12 @@ extension ChatFoldDesktopTests {
 
     @Test func workOpensTheNewestStretchAndLeavesHousekeepingOut() throws {
         let fold = try shown(turn(), level: "work")
-        #expect(F.ids(fold) == ["u1", "run:t1:Line", "s1", "u2", "run:b1:Open", "s2"])
-        let newest = try stretch(fold.rows[4])
+        // A work note stays where it was written, so the steps before and after it are two stretches.
+        #expect(F.ids(fold) == ["u1", "run:t1:Line", "s1", "u2", "run:b1:Line", "c1", "run:b2:Open", "s2"])
+        let table = try F.table()
+        var grouping = try F.values("work", in: table)
+        grouping.kinds["commentary"]?.group = true
+        let newest = try stretch(ChatFold(turn(), values: grouping, table: table).rows[4])
         let parts = newest.parts.map { part in
             switch part {
             case .block(let block): F.blockIDs(block).joined(separator: "+")
@@ -179,7 +183,7 @@ extension ChatFoldDesktopTests {
         let items = turn()
         let chosen = ["run:b1": false, "run:t1": true]
         let work = try shown(items, level: "work", chosen: chosen)
-        #expect(F.ids(work) == ["u1", "run:t1:Open", "s1", "u2", "run:b1:Line", "s2"])
+        #expect(F.ids(work) == ["u1", "run:t1:Open", "s1", "u2", "run:b1:Line", "c1", "run:b2:Open", "s2"])
         let everything = try shown(items, level: "everything", chosen: chosen)
         #expect(everything.rows.allSatisfy { row in
             if case .stretch(let stretch) = row { return stretch.how == .full }
@@ -189,7 +193,7 @@ extension ChatFoldDesktopTests {
 
     @Test func everythingShowsEveryStretchInFullWithWhatCameWithResults() throws {
         let fold = try shown(turn(), level: "everything")
-        #expect(F.ids(fold) == ["u1", "run:t1:Full", "s1", "u2", "run:b1:Full", "s2"])
+        #expect(F.ids(fold) == ["u1", "run:t1:Full", "s1", "u2", "run:b1:Full", "c1", "run:b2:Full", "s2"])
         let first = try stretch(fold.rows[1])
         #expect(F.blockIDs(try firstBlock(first)) == ["t1", "r1", "n1"])
     }
@@ -225,7 +229,7 @@ extension ChatFoldDesktopTests {
             #expect(folded.rows.last == .now(.working), "\(level)")
         }
         let active = try shown(items, level: "work", live: true)
-        #expect(Array(F.ids(active).suffix(2)) == ["run:b1:Open", "now:Working"])
+        #expect(Array(F.ids(active).suffix(2)) == ["run:b2:Open", "now:Working"])
         let thinking = try shown([F.message("u", .user, "Hello")], level: "conversation", live: true)
         #expect(thinking.rows.last == .now(.doing("Thinking")))
         let idle = try shown(items, level: "conversation", live: false)

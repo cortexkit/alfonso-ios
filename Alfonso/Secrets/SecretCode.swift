@@ -34,7 +34,8 @@ enum SecretCode: String, CaseIterable, Sendable {
     case permissionsOperatorRequired = "permissions_operator_required"
     /// Arrives as a transport error frame with no class.
     case invalidParams = "invalid_params"
-    /// A storage or audit failure; the vault rolled the mutation back.
+    /// A storage or audit failure. The vault usually takes the change back,
+    /// but this code doesn't prove that it did.
     case storeError = "store_error"
     /// The vault's uniform answer to a caller it does not serve. Not in the
     /// secrets table, but the one every refused route gets.
@@ -115,6 +116,9 @@ struct SecretRefusal: Equatable, Sendable {
     var remedyMemberID: String?
     /// What `secret_key_unusable` found wrong with the key.
     var reason: String?
+    /// The vault's own reply says that the request started or may have, or it
+    /// was the computer that answered in place of the vault.
+    var mayHaveStarted = false
     /// The vault's reasons, which a page puts into words. What the app does goes by the members above.
     ///
     /// **Never show it on an approval card**, where the person allows a Fonso to use a secret. Those cards say what a refusal means
@@ -142,7 +146,10 @@ struct SecretRefusal: Equatable, Sendable {
         }
         self.init(code: code, sentClass: error["class"] as? String, remedyMemberID: remedy)
         reason = error["reason"] as? String
-        causes = Trouble.Causes(in: error["detail"] as? [String: Any], message: error["message"] as? String)
+        let detail = error["detail"] as? [String: Any]
+        let reasons = [error, detail ?? [:]] + (detail?["causes"] as? [[String: Any]] ?? [])
+        mayHaveStarted = reasons.contains { $0["started"] != nil && $0["started"] as? String != "no" }
+        causes = Trouble.Causes(in: detail, message: error["message"] as? String)
     }
 
     /// The code as a value this build knows, or nil for one it does not.
@@ -161,6 +168,9 @@ struct SecretRefusal: Equatable, Sendable {
         return known.isRetryable
     }
 
+    /// Whether the change that was refused may be there all the same.
+    var provesNothing: Bool { known == .storeError || mayHaveStarted }
+
     /// Whether `text` is shaped like a vault code: 1 to 64 characters of
     /// lowercase ASCII letters, digits and underscores.
     static func isPlainCode(_ text: String) -> Bool {
@@ -177,10 +187,10 @@ enum SecretCallFailure: Error, Equatable, Sendable {
     case refused(SecretRefusal)
     /// The request never left this phone: a local validation or sealing fault.
     case local(SecretFault)
-    /// No answer arrived: no connection or a lost reply. Whether anything
-    /// happened is unknown. The text is always this app's own sentence, never
-    /// the transport's.
-    case transport(String)
+    /// No answer arrived: no connection or a lost reply. The text is always
+    /// this app's own sentence, never the transport's. `mayHaveRun` is false
+    /// only when the request provably never ran.
+    case transport(String, mayHaveRun: Bool = true)
     /// An answer arrived but this build couldn't read it. The text is always
     /// this app's own sentence, never the reply's.
     case unreadable(String)
@@ -195,5 +205,24 @@ enum SecretCallFailure: Error, Equatable, Sendable {
         case .local: false
         case .transport, .unreadable: true
         }
+    }
+
+    /// Whether the vault may have ended the permission that it was asked to.
+    /// A code that this app doesn't know proves nothing either.
+    var mayHaveRevoked: Bool {
+        switch self {
+        case let .refused(refusal): refusal.known == nil || refusal.provesNothing
+        case .local: false
+        case let .transport(_, mayHaveRun): mayHaveRun
+        case .unreadable: true
+        }
+    }
+
+    /// The same for a permission that another computer reports. The vault
+    /// first writes such a request down and starts it later, so most refusals
+    /// say nothing. Only `pairing_unavailable` comes before that.
+    var mayHaveRevokedReported: Bool {
+        guard case let .refused(refusal) = self else { return mayHaveRevoked }
+        return refusal.known != .pairingUnavailable || refusal.sentClass != SecretCodeClass.transient.rawValue || refusal.mayHaveStarted
     }
 }

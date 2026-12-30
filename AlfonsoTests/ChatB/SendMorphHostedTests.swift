@@ -24,9 +24,9 @@ extension InstantSendTests {
 
     /// Opens the long chat at a level without the Fonso's work, with all of
     /// its rows drawn and the keyboard up.
-    private func openLongChat(_ computer: ChatListComputer, directory: URL, sender: InstantSendTestsHelpers.Sender) async throws -> Screen {
+    private func openLongChat(_ computer: ChatListComputer, directory: URL, rig: SendingRig) async throws -> Screen {
         let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                      sender: sender, client: computer, values: ChatTranscriptFixture.level("conversation"))
+                                      rig: rig, client: computer, values: ChatTranscriptFixture.level("conversation"))
         let chat = screen.controller
         chat.renderWindow = TranscriptRenderWindow.everything
         chat.refreshScreen()
@@ -48,9 +48,9 @@ extension InstantSendTests {
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let computer = Self.longChat()
-            let screen = try await openLongChat(computer, directory: directory, sender: sender)
+            let screen = try await openLongChat(computer, directory: directory, rig: rig)
             defer { finish(screen) }
             let chat = screen.controller
             let list = try #require(chat.collectionController)
@@ -90,8 +90,8 @@ extension InstantSendTests {
                 #expect(chat.sendMorphFlight == nil)
                 #expect(bubble(in: screen)?.text == "Instant words")
             }
-            #expect(await eventually { await sender.calls == 1 })
-            await sender.finish()
+            #expect(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -104,9 +104,9 @@ extension InstantSendTests {
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, rows: 40)
+                                          rig: rig, rows: 40)
             defer { finish(screen) }
             let chat = screen.controller
             let list = try #require(chat.collectionController)
@@ -130,8 +130,8 @@ extension InstantSendTests {
                 #expect(chat.sendMorphFlight == nil)
                 #expect(bubble(in: screen)?.text == "Instant words")
             }
-            #expect(await eventually { await sender.calls == 1 })
-            await sender.finish()
+            #expect(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -143,9 +143,9 @@ extension InstantSendTests {
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let computer = Self.longChat()
-            let screen = try await openLongChat(computer, directory: directory, sender: sender)
+            let screen = try await openLongChat(computer, directory: directory, rig: rig)
             defer { finish(screen) }
             let chat = screen.controller
             let list = try #require(chat.collectionController)
@@ -179,8 +179,8 @@ extension InstantSendTests {
                 let row = bubble.capsule.convert(bubble.capsule.bounds, to: chat.view)
                 #expect(abs(landed.minY - row.minY) < 1 && abs(landed.maxY - row.maxY) < 1)
             }
-            #expect(await eventually { await sender.calls == 1 })
-            await sender.finish()
+            #expect(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -189,9 +189,9 @@ extension InstantSendTests {
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, rows: 80)
+                                          rig: rig, rows: 80)
             defer { finish(screen) }
             let chat = screen.controller
             let list = try #require(chat.collectionController)
@@ -218,32 +218,30 @@ extension InstantSendTests {
                 screen.collection.positionAtNewest()
                 #expect(bubble(in: screen)?.text == "Instant words")
             }
-            #expect(await eventually { await sender.calls == 1 })
-            await sender.finish()
+            #expect(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
     /// Sends to a computer whose chat has twelve replies. It says that a
     /// message was delivered, and gives it its place in the chat, when told to.
-    actor EchoSender: AlfonChatSender {
-        nonisolated let computer = InstantSendTestsHelpers.Client(rows: 12).chat
-        private var sent: (text: String, id: String)?
-        private var continuation: CheckedContinuation<EnqueueMessageOutcome, Never>?
-        var hasSent: Bool { sent != nil }
+    @MainActor private final class LandingComputer {
+        let rig = SendingRig()
+        let computer = InstantSendTestsHelpers.Client(rows: 12).chat
+        var hasSent: Bool { !rig.studio.asked(InstantSendTests.enqueue).isEmpty }
 
-        func availability() async -> AlfonChatAvailability { .available }
-        func send(_ message: String, _ attachments: [MessageAttachment],
-                  clientMessageID: String) async throws -> EnqueueMessageOutcome {
-            sent = (message, clientMessageID)
-            return await withCheckedContinuation { continuation = $0 }
-        }
-        func deliver() {
-            continuation?.resume(returning: .delivered)
-            continuation = nil
+        func deliver() async {
+            guard let id = rig.studio.asked(InstantSendTests.enqueue).last?["clientMessageId"] as? String else { return }
+            _ = await rig.eventually {
+                rig.studio.letGo()
+                if case .onItsWay? = rig.driver.message(id)?.state { return false }
+                return true
+            }
         }
         func store() {
-            guard let sent else { return }
-            computer.put(.person(sent.text, message: 13, id: sent.id))
+            guard let sent = rig.studio.asked(InstantSendTests.enqueue).last,
+                  let text = sent["text"] as? String, let id = sent["clientMessageId"] as? String else { return }
+            computer.put(.person(text, message: 13, id: id))
         }
     }
 
@@ -308,10 +306,11 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: effectOn, landingTime: 0.5) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, rows: 4)
+                                          rig: rig, rows: 4)
             defer { finish(screen) }
+            rig.studio.takesUploads()
             type("", into: screen)
             screen.controller.textViewDidChange(screen.field)
             let data = try #require(photo().pngData())
@@ -339,8 +338,8 @@ extension InstantSendTests {
                 }
                 #expect(!placeholder.isHidden && placeholder.alpha == 1)
             }
-            try #require(await eventually { await sender.calls == 1 })
-            await sender.finish(.delivered)
+            try #require(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -349,9 +348,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true, landingTime: fromRecording ? 2 : 0.5) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, rows: 4)
+                                          rig: rig, rows: 4)
             defer { finish(screen) }
             if fromRecording {
                 type("", into: screen)
@@ -384,8 +383,8 @@ extension InstantSendTests {
                 for _ in 0..<12 { clock.advance() }
                 #expect(placeholder.alpha == 1)
             }
-            try #require(await eventually { await sender.calls == 1 })
-            await sender.finish(.delivered)
+            try #require(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -394,9 +393,9 @@ extension InstantSendTests {
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true, landingTime: 0.5) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             defer { try? FileManager.default.removeItem(at: directory) }
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, rows: 16)
+                                          rig: rig, rows: 16)
             let chat = screen.controller
             defer { chat.sendMorphFlight?.finish(); finish(screen) }
             #expect(screen.field.becomeFirstResponder())
@@ -445,8 +444,8 @@ extension InstantSendTests {
                 // At 60 fps that is about 4.7 pt per frame; allow 1.3 pt for sampling.
                 #expect(largest <= 6, "Older row moved \(largest) pt on display step \(frame)→\(frame + 1)")
             }
-            try #require(await eventually { await sender.calls == 1 })
-            await sender.finish(.delivered)
+            try #require(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -454,9 +453,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: "send-three-lines-\(UUID().uuidString)",
-                                          store: SentMessageStore(directory: directory), sender: sender, rows: 4)
+                                          store: SentMessageStore(directory: directory), rig: rig, rows: 4)
             defer { finish(screen) }
             screen.window.overrideUserInterfaceStyle = .light
             screen.window.traitOverrides.preferredContentSizeCategory = .large
@@ -522,14 +521,14 @@ extension InstantSendTests {
                 return abs(stage.capsuleFrame(in: page).maxX - page.bounds.maxX + ComposerMetrics.restingSideMargin) < 0.5
             }, "the cleared capsule returns to its resting margins after landing")
             try capture("06-empty-rest")
-            await sender.finish(.delivered)
+            rig.studio.letGo()
         }
     }
 
     @Test func aDraftKeepsItsWidthWhenFocusLeavesAndReturns() async throws {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         let screen = try await screen(session: "chat-draft-width-\(UUID().uuidString)",
-                                      store: SentMessageStore(directory: directory), sender: InstantSendTestsHelpers.Sender())
+                                      store: SentMessageStore(directory: directory), rig: SendingRig())
         defer { finish(screen) }
         try #require(screen.field.becomeFirstResponder())
         type(ChatRowRenderExportTestsHelpers.threeLineChatDraft, into: screen)
@@ -553,9 +552,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: "send-effect-long-\(UUID().uuidString)",
-                                          store: SentMessageStore(directory: directory), sender: sender, rows: 12)
+                                          store: SentMessageStore(directory: directory), rig: rig, rows: 12)
             defer { finish(screen) }
             type(Self.longDraft, into: screen)
             try #require(await eventually { screen.field.contentSize.height > screen.field.bounds.height + 1 },
@@ -580,7 +579,7 @@ extension InstantSendTests {
                 #expect(last.size == 1, "the bubble ends at the row's size")
                 if screen.controller.sendMorphFlight != nil { flight.finish() }
             }
-            await sender.finish(.delivered)
+            rig.studio.letGo()
         }
     }
 
@@ -593,9 +592,9 @@ extension InstantSendTests {
         for colour in [SendEffectSettings.Colour.ours, .clearGlass, .deeperTint] {
             try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true, colour: colour) {
                 let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-                let sender = InstantSendTestsHelpers.Sender()
+                let rig = SendingRig()
                 let screen = try await screen(session: "send-effect-colour-\(UUID().uuidString)",
-                                              store: SentMessageStore(directory: directory), sender: sender, rows: 12)
+                                              store: SentMessageStore(directory: directory), rig: rig, rows: 12)
                 defer { finish(screen) }
                 type("Change color setting and trying couple more, the long text didn't work well.", into: screen)
                 try await withSteppedClock(screen.window) { clock in
@@ -617,7 +616,7 @@ extension InstantSendTests {
                     #expect(checked > 10, "\(colour): the bubble is under the glass in the first frames")
                     if screen.controller.sendMorphFlight != nil { flight.finish() }
                 }
-                await sender.finish(.delivered)
+                rig.studio.letGo()
             }
         }
     }
@@ -630,9 +629,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = EchoSender()
+            let sender = LandingComputer()
             let screen = try await screen(session: "send-effect-echo-\(UUID().uuidString)",
-                                          store: SentMessageStore(directory: directory), sender: sender,
+                                          store: SentMessageStore(directory: directory), rig: sender.rig,
                                           client: sender.computer)
             defer { finish(screen) }
             let collection = try #require(screen.controller.collectionController)
@@ -643,8 +642,8 @@ extension InstantSendTests {
                 // Past the hand-over, while the row's own bubble draws the flight.
                 await step(clock, frames: 40)
                 let sentID = try #require(Self.sentRow(collection))
-                try #require(await eventually { await sender.hasSent })
-                await sender.store()
+                try #require(await eventually { sender.hasSent })
+                sender.store()
                 await sender.deliver()
                 try #require(await eventually { collection.isDrawingStoredTurn(messageID: "m13") },
                              "the chat's list has the message")
@@ -673,9 +672,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true, landingTime: 0.5) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = InstantSendTestsHelpers.Sender()
+            let rig = SendingRig()
             let screen = try await screen(session: "send-effect-duration-\(UUID().uuidString)",
-                                          store: SentMessageStore(directory: directory), sender: sender, rows: 12)
+                                          store: SentMessageStore(directory: directory), rig: rig, rows: 12)
             defer { finish(screen) }
             let text: String
             let duration: TimeInterval
@@ -721,8 +720,8 @@ extension InstantSendTests {
                 #expect(screen.controller.sendMorphFlight == nil)
                 #expect(abs(clock.now - beforeTap - duration) <= frame + 0.001)
             }
-            try #require(await eventually { await sender.calls == 1 })
-            await sender.finish(.delivered)
+            try #require(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
+            rig.studio.letGo()
         }
     }
 
@@ -730,9 +729,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = EchoSender()
+            let sender = LandingComputer()
             let screen = try await screen(session: UUID().uuidString, store: SentMessageStore(directory: directory),
-                                          sender: sender, client: sender.computer)
+                                          rig: sender.rig, client: sender.computer)
             defer { finish(screen); try? FileManager.default.removeItem(at: directory) }
             let collection = try #require(screen.controller.collectionController)
             let page = try #require(screen.controller.view)
@@ -745,7 +744,7 @@ extension InstantSendTests {
             try await withSteppedClock(screen.window) { clock in
                 try press(screen)
                 let flight = try #require(screen.controller.sendMorphFlight)
-                try #require(await eventually { await sender.hasSent })
+                try #require(await eventually { sender.hasSent })
                 defer { Task { await sender.deliver() } }
                 let sentID = try #require(Self.sentRow(collection))
                 let land = try #require(SendMorph.heldLandingForTesting)
@@ -801,9 +800,9 @@ extension InstantSendTests {
         guard !UIAccessibility.isReduceMotionEnabled else { return }
         try await SendEffectSettingsTestsHelpers.withSharedSettings(isOn: true) {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
-            let sender = EchoSender()
+            let sender = LandingComputer()
             let screen = try await screen(session: "send-effect-phase-\(UUID().uuidString)",
-                                          store: SentMessageStore(directory: directory), sender: sender,
+                                          store: SentMessageStore(directory: directory), rig: sender.rig,
                                           client: sender.computer)
             defer { finish(screen) }
             let collection = try #require(screen.controller.collectionController)
@@ -847,8 +846,8 @@ extension InstantSendTests {
                     drawn.append((label, pose.fill))
                 }
                 @MainActor func store() async throws {
-                    try #require(await eventually { await sender.hasSent })
-                    await sender.store()
+                    try #require(await eventually { sender.hasSent })
+                    sender.store()
                     await sender.deliver()
                     try #require(await eventually { collection.isDrawingStoredTurn(messageID: "m13") },
                                  "the chat's list has the message")

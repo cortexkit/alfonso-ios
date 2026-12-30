@@ -101,22 +101,6 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     private lazy var urgencyHeight = urgencyCard.heightAnchor.constraint(equalToConstant: 0)
     /// Between the card and the page's sides.
     private static let urgencySideMargin: CGFloat = 12
-    /// The card for a post the share sheet may already have made in this
-    /// room (`RoomShareCard`); it stands where the Urgent switch does and
-    /// gives way to it and to the names to mention.
-    private lazy var shareCard = RoomShareCard(text: "", more: 0, onEdit: { [weak self] in
-        guard let self, let id = shareCardDrawn?.id else { return }
-        editShare(id)
-    }, onDelete: { [weak self] in
-        guard let self, let id = shareCardDrawn?.id else { return }
-        deleteShare(id)
-    })
-    private lazy var shareHeight = shareCard.heightAnchor.constraint(equalToConstant: 0)
-    private var showsShareCard = false
-    /// The share the card last drew, and how many waited behind it.
-    private var shareCardDrawn: (id: String, more: Int)?
-    /// Where the share sheet's unconfirmed room posts are kept.
-    private let unknownShares: UnknownRoomShares
     /// Holds the bar's height in the page.
     private var barHeightConstraint: NSLayoutConstraint?
     private var observation: Task<Void, Never>?
@@ -157,12 +141,11 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     /// kept clear at the bottom of the transcript while it shows.
     private static let refusalLineHeight: CGFloat = 44
 
-    init(model: RoomsViewModel, roomId: String, targetPostSeq: UInt64? = nil, unknownShares: UnknownRoomShares = .shared,
+    init(model: RoomsViewModel, roomId: String, targetPostSeq: UInt64? = nil,
          openAsk: OpenAskAction = OpenAskAction(perform: nil)) {
         self.model = model
         self.roomId = roomId
         self.targetPostSeq = targetPostSeq
-        self.unknownShares = unknownShares
         self.openAsk = openAsk
         super.init(nibName: nil, bundle: nil)
         navigationItem.title = String(localized: .Rooms.roomNameUnknown)
@@ -316,71 +299,9 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
         ])
     }
 
-    /// Whether the share card shows: while the room keeps a share that may
-    /// already be posted and the room can be posted to, unless the names to
-    /// mention or the Urgent switch are showing in its place.
-    static func showsShareCard(waiting: Int, mayPost: Bool, mentionsShowing: Bool, urgencyShowing: Bool) -> Bool {
-        waiting > 0 && mayPost && !mentionsShowing && !urgencyShowing
-    }
-
-    /// The room's shares that may already be posted, oldest first.
-    private var waitingShares: [UnknownRoomShares.Share] {
-        guard let computer = model.computerID(ofRoom: roomId) else { return [] }
-        return unknownShares.shares(inRoom: roomId, computer: computer)
-    }
-
-    private func updateShareCard() {
-        let waiting = waitingShares
-        let shown = Self.showsShareCard(
-            waiting: waiting.count, mayPost: state.mayPost,
-            mentionsShowing: !mentionItems.isEmpty, urgencyShowing: showsUrgency)
-        if shown, shareCard.superview == nil { installFloatingCard(shareCard, height: shareHeight) }
-        if shown, let first = waiting.first,
-           shareCardDrawn?.id != first.id || shareCardDrawn?.more != waiting.count - 1 {
-            shareCardDrawn = (first.id, waiting.count - 1)
-            shareCard.configure(text: first.text, more: waiting.count - 1)
-            fitShareCard()
-        }
-        if shown != showsShareCard {
-            showsShareCard = shown
-            shareCard.isHidden = !shown
-        }
-    }
-
-    private func fitShareCard() {
-        let width = view.bounds.width - Self.urgencySideMargin * 2
-        guard width > 0 else { return }
-        let height = shareCard.height(width: width, category: traitCollection.preferredContentSizeCategory)
-        if shareHeight.constant != height { shareHeight.constant = height }
-    }
-
-    /// Puts a share's words in the message bar as a new draft, to post as a
-    /// new message with its own send id. The share leaves the list: it is
-    /// never posted under its old id.
-    private func editShare(_ id: String) {
-        guard let text = unknownShares.takeForEditing(shareId: id) else { return }
-        field.text = text
-        field.selectedRange = NSRange(location: (text as NSString).length, length: 0)
-        textViewDidChange(field)
-        field.becomeFirstResponder()
-        updateShareCard()
-    }
-
-    private func deleteShare(_ id: String) {
-        unknownShares.delete(shareId: id)
-        updateShareCard()
-    }
-
-    /// Whether the share card shows, for tests.
-    var shareCardShownForTesting: Bool { showsShareCard }
-
-    /// Taps Edit on the share card, for tests.
-    func editShareForTesting() { shareCardDrawn.map { editShare($0.id) } }
-
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         if showsUrgency { fitUrgencyCard() }
-        if showsShareCard { fitShareCard() }
         // The bar stands on the keyboard layout guide, and this pass has just
         // placed it; the transcript's clearance is taken from the same guide.
         let inset = ComposerPagePlacement.bottomInset(of: view)
@@ -501,7 +422,7 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
     /// The jump button shows while the newest post is out of view, except
     /// while the names to mention or the Urgent switch cover its place.
     private func updateJumpButton(away: Bool) {
-        let shown = away && mentionItems.isEmpty && !showsUrgency && !showsShareCard
+        let shown = away && mentionItems.isEmpty && !showsUrgency
         guard shown != showsJumpButton else { return }
         showsJumpButton = shown
         ComposerControlStyle.setJumpButton(jumpButton, shown: shown)
@@ -632,7 +553,6 @@ final class RoomScreenController: UIViewController, UITextViewDelegate {
             showsUrgency = shown
             urgencyCard.isHidden = !shown
         }
-        updateShareCard()
         updateJumpButton(away: transcriptControl.awayFromNewest)
     }
 
@@ -974,137 +894,3 @@ final class RoomUrgencyCard: UIView {
     }
 }
 
-/// A share with no conclusive reply is never sent again automatically.
-/// Edit and Delete act on the oldest waiting share.
-final class RoomShareCard: UIView {
-    private static let heading = String(localized: .Rooms.shareUnknown)
-    private static let warning = String(localized: .Rooms.shareUnknownExplained)
-    private let surface = RoomFloatingCard.surface()
-    private let question = RoomsUI.symbol("questionmark.circle.fill", size: 15, color: RoomsUI.Ink.amber)
-    private lazy var questionAccessibility = UIAccessibilityElement(accessibilityContainer: question)
-    private let title = UILabel()
-    private let tail = UILabel()
-    private let words = UILabel()
-    private let hint = UILabel()
-    private let edit: UIButton
-    private let delete: UIButton
-    private var shareText: String
-    private var more: Int
-
-    init(text: String, more: Int, onEdit: @escaping () -> Void, onDelete: @escaping () -> Void) {
-        shareText = text
-        self.more = more
-        edit = UIButton(type: .system, primaryAction: UIAction { _ in onEdit() })
-        delete = UIButton(type: .system, primaryAction: UIAction { _ in onDelete() })
-        super.init(frame: .zero)
-        title.text = Self.heading
-        title.textColor = RoomsUI.Ink.ink
-        title.numberOfLines = 0
-        tail.textColor = RoomsUI.Ink.inkFaint
-        words.textColor = RoomsUI.Ink.ink
-        words.numberOfLines = 2
-        hint.text = Self.warning
-        hint.textColor = RoomsUI.Ink.inkSoft
-        hint.numberOfLines = 0
-        question.isAccessibilityElement = false
-        questionAccessibility.accessibilityLabel = "questionmark.circle.fill"
-        questionAccessibility.accessibilityTraits = .image
-        question.accessibilityElements = [questionAccessibility]
-        edit.tintColor = RoomsUI.Ink.ink
-        delete.tintColor = RoomsUI.Ink.brick
-        edit.accessibilityIdentifier = "room-share-edit"
-        delete.accessibilityIdentifier = "room-share-delete"
-        addSubview(surface)
-        [question, title, tail, words, hint, edit, delete].forEach(surface.content.addSubview)
-        configure(text: text, more: more)
-    }
-
-    required init?(coder: NSCoder) { nil }
-
-    func configure(text: String, more: Int) {
-        shareText = text
-        self.more = more
-        words.text = text
-        tail.text = String(localized: .Rooms.sharesMore(count: more))
-        tail.isHidden = more == 0
-        setNeedsLayout()
-    }
-
-    private struct Frames {
-        let question: CGRect, title: CGRect, tail: CGRect, words: CGRect, hint: CGRect, edit: CGRect, delete: CGRect
-        var height: CGFloat { max(edit.maxY, delete.maxY) + RoomFloatingCard.inset }
-    }
-
-    private static func frames(text: String, more: Int, width: CGFloat, category: UIContentSizeCategory) -> Frames {
-        let inset = RoomFloatingCard.inset
-        let available = width - 2 * inset
-        let actionFont = PaperText.font(.subheadline, category: category, weight: .semibold)
-        let bodyFont = RoomFormFont.footnote(category)
-        let tail = more > 0 ? RoomsUI.textSize(String(localized: .Rooms.sharesMore(count: more)), font: RoomStyle.meta, width: available, lines: 1) : .zero
-        let titleWidth = available - 34 - (more > 0 ? tail.width + 8 : 0)
-        var title = RoomsUI.textSize(heading, font: actionFont, width: titleWidth)
-        if title.height > PaperText.lineHeight(actionFont) {
-            let drawn = RoomRowTextMeter().size(NSAttributedString(string: heading, attributes: [.font: actionFont]), width: titleWidth, rounds: false)
-            title.width = min(titleWidth, max(1, drawn.width))
-            // As in `multilineSize`: a label draws its lines farther apart than they measure, and without the room it cuts the last one.
-            if !category.isAccessibilityCategory {
-                title.height += ((title.height / PaperText.lineHeight(actionFont)).rounded() - 1) * 2.67
-            }
-        }
-        let headingY = inset
-        let wordsY = headingY + max(18, title.height) + 8
-        var quote = Self.multilineSize(text, font: bodyFont, width: available, lines: 2, category: category)
-        if category.isAccessibilityCategory, RoomsUI.textSize(text, font: bodyFont, width: available).height > quote.height {
-            quote.width = max(1, available - 3)
-        }
-        let hint = Self.multilineSize(warning, font: bodyFont, width: available, category: category)
-        let hintY = wordsY + quote.height + 8
-        let actionY = hintY + hint.height + 10
-        let edit = RoomsUI.textSize(String(localized: .Rooms.shareEdit), font: actionFont, width: available)
-        let delete = RoomsUI.textSize(String(localized: .Rooms.shareDelete), font: actionFont, width: available)
-        let questionY = headingY + 1.33 + max(0, actionFont.pointSize - 15) * 0.95
-        return Frames(question: CGRect(x: inset, y: questionY, width: 18, height: 15.33),
-            title: RoomsUI.place(title, x: inset + 26, y: headingY - 0.5),
-            tail: RoomsUI.place(tail, x: width - inset - tail.width, y: headingY + 2.5),
-            words: RoomsUI.place(quote, x: inset, y: wordsY), hint: RoomsUI.place(hint, x: inset, y: hintY),
-            edit: RoomsUI.place(edit, x: inset, y: actionY), delete: RoomsUI.place(delete, x: inset + edit.width + 18, y: actionY))
-    }
-
-    private static func multilineSize(_ text: String, font: UIFont, width: CGFloat, lines: Int = 0, category: UIContentSizeCategory) -> CGSize {
-        var size = RoomsUI.textSize(text, font: font, width: width, lines: lines)
-        let lineHeight = PaperText.lineHeight(font)
-        let extraLines = max(0, (size.height / lineHeight).rounded() - 1)
-        size.height += extraLines * (category.isAccessibilityCategory ? 0.67 : 2.67)
-        return size
-    }
-
-    static func height(text: String, more: Int, width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
-        frames(text: text, more: more, width: width, category: category).height
-    }
-
-    func height(width: CGFloat, category: UIContentSizeCategory) -> CGFloat {
-        Self.height(text: shareText, more: more, width: width, category: category)
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        surface.frame = bounds
-        let category = traitCollection.preferredContentSizeCategory
-        let frames = Self.frames(text: shareText, more: more, width: bounds.width, category: category)
-        let actionFont = PaperText.font(.subheadline, category: category, weight: .semibold)
-        question.frame = frames.question
-        questionAccessibility.accessibilityFrameInContainerSpace = question.bounds.insetBy(dx: 1.33, dy: 0)
-        title.font = actionFont
-        tail.font = RoomStyle.meta
-        words.font = RoomFormFont.footnote(category)
-        hint.font = words.font
-        title.frame = frames.title
-        tail.frame = frames.tail
-        words.frame = frames.words
-        hint.frame = frames.hint
-        for (button, text, frame) in [(edit, String(localized: .Rooms.shareEdit), frames.edit), (delete, String(localized: .Rooms.shareDelete), frames.delete)] {
-            button.setAttributedTitle(NSAttributedString(string: text, attributes: [.font: actionFont, .foregroundColor: button.tintColor ?? RoomsUI.Ink.ink]), for: .normal)
-            button.frame = frame
-        }
-    }
-}

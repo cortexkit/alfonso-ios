@@ -19,8 +19,9 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
     public var debugDescription: String { description }
     public var customMirror: Mirror { Mirror(self, children: [:]) }
 
-    public init(now: Now) throws(Failure) {
-        let bytes = try Self.encode(now)
+    /// - Parameter transfers: Every entry of the app's log. When one can't be read there must be no machine and no answer.
+    public init(now: Now, transfers: [TransferAttempt]) throws(Failure) {
+        let bytes = try Self.encode(Start(now: now, transfers: transfers))
         guard let made = Bridge.withBytes(bytes, { rules_approval_new($0, $1) }) else { throw .notStarted }
         core = made
     }
@@ -49,8 +50,9 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
 
     /// Ask right before the bytes of any answer go out, beside its deadline: the request may ask something else by now.
     /// A false answer, or a thrown failure, must not result in a send.
-    public func mayLeave(answer: UInt64) throws(Failure) -> Bool {
-        let request = try Self.encode(["answer": answer])
+    /// - Parameter steady: This moment. An end that has come since the last event counts already for a recovery key.
+    public func mayLeave(answer: UInt64, at steady: Int64) throws(Failure) -> Bool {
+        let request = try Self.encode(LeaveQuery(answer: answer, steady: steady))
         return try Self.call { reply in
             Bridge.withBytes(request) { rules_approval_may_leave(core, $0, $1, reply) }
         }
@@ -61,7 +63,7 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         try decode(data)
     }
 
-    private static func call<T: Decodable>(
+    static func call<T: Decodable>(
         _ run: (UnsafeMutablePointer<SignedKitReply>) -> Void
     ) throws(Failure) -> T {
         var reply = SignedKitReply(bytes: nil, len: 0)
@@ -142,6 +144,8 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
 
     public struct Reply: Decodable, ApprovalPayload {
         public let actions: [Action]
+        /// These entries have an end. Delete each from the log if it's still the same.
+        public let settledTransfers: [TransferAttempt]
         public let page: Page?
         /// The app's words for this page. Nil exactly when `page` is.
         public let words: ApprovalWords.Page?
@@ -155,6 +159,41 @@ public final class ApprovalMachine: CustomStringConvertible, CustomDebugStringCo
         public let couldTakeATap: Bool
         public let unknown: [String]
     }
+
+    /// A yes to a computer's recovery key whose end isn't known yet. It holds names and digests, and nothing of what was signed.
+    public struct TransferAttempt: Codable, Equatable, ApprovalPayload {
+        /// The key of the computer that gives its recovery key away.
+        public let computer: String
+        public let id: String
+        public let statementSha256: String
+        public let envelopeSha256: String
+        public let pairing: String
+
+        public init(computer: String, id: String, statementSha256: String, envelopeSha256: String, pairing: String) {
+            (self.computer, self.id, self.pairing) = (computer, id, pairing)
+            (self.statementSha256, self.envelopeSha256) = (statementSha256, envelopeSha256)
+        }
+    }
+
+    private struct Start: Encodable {
+        let now: Now, transfers: [TransferAttempt]
+
+        func encode(to encoder: Encoder) throws {
+            try ApprovalFields(("now", now), ("transfers", transfers.map(Entry.init))).encode(to: encoder)
+        }
+
+        private struct Entry: Encodable {
+            let entry: TransferAttempt
+            init(_ entry: TransferAttempt) { self.entry = entry }
+
+            func encode(to encoder: Encoder) throws {
+                try ApprovalFields(("computer", entry.computer), ("id", entry.id), ("statement_sha256", entry.statementSha256),
+                                   ("envelope_sha256", entry.envelopeSha256), ("pairing", entry.pairing)).encode(to: encoder)
+            }
+        }
+    }
+
+    private struct LeaveQuery: Encodable { let answer: UInt64, steady: Int64 }
 
     public struct OpenCard: Decodable, ApprovalPayload {
         public let computer: String
@@ -299,7 +338,7 @@ extension ApprovalMachine {
         }
     }
 
-    public struct Names: Encodable, ApprovalPayload {
+    public struct Names: Encodable, Equatable, ApprovalPayload {
         public let computer: String
         public let vaults: [VaultName]
         public let computers: Computers
@@ -311,7 +350,7 @@ extension ApprovalMachine {
         }
     }
 
-    public struct VaultName: Encodable, ApprovalPayload {
+    public struct VaultName: Encodable, Equatable, ApprovalPayload {
         public let id: String
         public let name: String
 
@@ -321,7 +360,7 @@ extension ApprovalMachine {
         }
     }
 
-    public struct Computers: Encodable, ApprovalPayload {
+    public struct Computers: Encodable, Equatable, ApprovalPayload {
         public let thisComputer: ThisComputer
         public let thisVault: String?
         public let ownNames: [SignedCard.Place.OwnName]
@@ -340,7 +379,7 @@ extension ApprovalMachine {
         }
     }
 
-    public enum ThisComputer: Encodable, ApprovalPayload {
+    public enum ThisComputer: Encodable, Equatable, ApprovalPayload {
         case known(id: String)
         case notKnown
     }
@@ -591,14 +630,16 @@ extension ApprovalMachine {
         case showText(number: UInt64, paragraphs: [Paragraph])
         case check(number: UInt64, words: ApprovalWords.Prompt)
         case endCheck(number: UInt64)
-        case sign(id: UInt64, words: ApprovalWords.Prompt, bytes: Data)
+        /// Without words nothing may be signed: what the signature would allow can't be said to the person.
+        case sign(id: UInt64, words: ApprovalWords.Prompt?, bytes: Data)
         case signByTap(id: UInt64, key: Data, bytes: Data)
         case introduce(id: UInt64, key: Data, statement: Data, signature: Data)
         case endSign(id: UInt64)
         case toTheVault(number: UInt64, computer: String, id: String, round: UInt64, vault: String?, call: VaultCalls.Call,
                         params: String, requests: [String], allOrNothing: Bool, answer: String, tapped: Int64, until: Int64)
         case note(note: Note)
-        case answer(number: UInt64, call: Call, until: Int64, sealed: Bool, sealedAfterCheck: Bool)
+        /// `transfer` has to stand on the disk before the answer leaves. Without it on the disk, the answer ends as not sent.
+        case answer(number: UInt64, call: Call, until: Int64, sealed: Bool, sealedAfterCheck: Bool, transfer: TransferAttempt?)
     }
 
     public struct Call: Decodable, ApprovalPayload {
@@ -644,7 +685,6 @@ extension ApprovalMachine {
         public let state: State
         public let place: Place
         public let who: Who?
-        public let requestCallsItself: CardText?
         public let what: What?
         public let end: End
         public let continueUntil: Int64?
@@ -710,6 +750,8 @@ extension ApprovalMachine {
         case expired
         case withdrawn
         case accessAdded
+        /// The yes to a recovery key was taken down. It says nothing about whether the key has arrived.
+        case approvalRecorded
     }
 
     public enum By: String, Decodable, ApprovalPayload {
@@ -946,7 +988,7 @@ extension ApprovalMachine {
 
     public enum Kind: Decodable, ApprovalPayload {
         case consent, toolPermission, macosPermission, sandboxEscape, install, flowDecision, permission, settings, secretUse
-        case vaultAccess, recoveryFile
+        case vaultAccess, recoveryFile, recoveryTransfer
         case other(word: String)
     }
 
@@ -1185,6 +1227,8 @@ extension ApprovalMachine {
     public enum NoDoes: String, Decodable, ApprovalPayload {
         case putsBack = "puts_back"
         case leavesTheFile = "leaves_the_file"
+        /// The computer doesn't say it.
+        case notSaid = "not_said"
         case notKnown = "not_known"
     }
 

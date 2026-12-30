@@ -228,7 +228,8 @@ struct UserFacingCopyTests {
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "On all your computers"),
         (path: "Alfonso/Configuration/ConfigurationWords.swift", text: "Turns off on all your computers"),
         (path: "Alfonso/Permissions/Signing/PermissionSigningSheet.swift", text: "On all your computers"),
-        (path: "Alfonso/Permissions/Signing/PermissionSigningWords.swift", text: "This “no” goes away on all your computers."),
+        (path: "Alfonso/Connections/Pages/ConnectionRuleSheet.swift",
+         text: "Counts on this computer only. From %(time)@ you can allow it on all your computers."),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "Reading your computers…"),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "%(computer)@ isn’t one of your computers any more."),
         (path: "Alfonso/Home/ComputerMoveWords.swift", text: "The other computer isn’t one of your computers any more."),
@@ -371,8 +372,6 @@ struct UserFacingCopyTests {
             let file = try #require(files.first { $0.lastPathComponent == name }, "\(name) is not scanned")
             return try Self.copyLiterals(in: file).map(\.text)
         }
-        #expect(try literals(in: "SendProblem.swift")
-            .contains("Your phone is offline. The message sends when you're back online."))
         #expect(try literals(in: "ElicitationCardPresentation.swift")
             .contains("This request is unavailable."))
         #expect(try literals(in: "ConnectionWording.swift")
@@ -394,6 +393,6 @@ struct UserFacingCopyTests {
     /// Read English from the catalog symbols that the file uses, not from all
     /// the area’s keys. Words from another screen must not satisfy this file’s copy checks.
     static func copyLiterals(in file: URL) throws -> [UserFacingCopyTestsHelpers.Literal] {
-        try UserFacingCopyTestsHelpers.stringLiterals(in: String(contentsOf: file, encoding: .utf8)) + UserFacingCopyTestsHelpers.catalogLiterals(in: file)
+        try UserFacingCopyTestsHelpers.copyLiterals(in: file)
     }
 }

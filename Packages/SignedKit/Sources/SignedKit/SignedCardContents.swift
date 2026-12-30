@@ -36,6 +36,8 @@ extension SignedCard {
         case install(install: Install)
         case secretUse(secretUse: SecretUse)
         case vaultAccess(vaultAccess: VaultAccess)
+        /// A computer's recovery key for another of the person's computers. All that the page shows of it comes in sentences.
+        case recoveryTransfer
     }
 
     public enum OnlyNo: Decodable, Sendable, Equatable {
@@ -320,6 +322,9 @@ extension SignedCard {
         case secret(name: String, secretVersion: String, goesTo: Destination)
         case sudo(name: String, secretVersion: String, user: String, command: String, folder: String, purpose: String,
                   expects: String, undoable: Undoable)
+        /// A program reads the saved password itself. The argument lines are for reading and are no command line.
+        case program(name: String, secretVersion: String, program: String, path: String, file: String?, argumentLines: [String],
+                     folder: String, purpose: String, expects: String, undoable: Undoable)
         case ssh(key: String, keyVersion: String, fingerprint: String, user: String, host: String, port: UInt16,
                  command: String, folder: String)
     }

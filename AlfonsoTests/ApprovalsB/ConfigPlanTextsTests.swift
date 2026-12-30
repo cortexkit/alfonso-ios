@@ -33,7 +33,7 @@ extension ApprovalSignedPageTests {
 struct ConfigPlanTextsServedTests {
     private typealias Samples = ServedSampleFolder
     private static let samples = Samples(name: "config-plan-texts-v1",
-                                         manifest: "852f2c0b66622fe06ce43fcbc9a98fec6c93571b4360ca9ed1e8d9cae8ad8558")
+                                         manifest: "207e0cadfd6b9d6c2bf626b1b8e9ed86d27019a59eaebdde443068e21d72bc89")
 
     @Test func theSamplesAreTheRecordedOnes() throws { try Self.samples.checkManifest() }
 

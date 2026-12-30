@@ -333,7 +333,12 @@ final class FlowSheet: MenuScrollPage {
         if let hold = value.installHold {
             items.append(.text(FlowPresentation.holdDetail(hold, computerName: computerName), FlowRow.meta, PaperPalette.inkSoft, width: width))
         }
-        if let trouble = value.trouble(on: computerName) {
+        if let held = controls?.held() {
+            items.append(.text([held.label, held.reason].compactMap(\.self).joined(separator: "\n"), FlowRow.meta,
+                               PaperPalette.inkSoft, width: width))
+        } else if let ended = value.endedBecause(on: computerName) {
+            items.append(.text(ended, FlowRow.meta, PaperPalette.inkSoft, width: width))
+        } else if let trouble = value.trouble(on: computerName) {
             items.append(reason(trouble, PaperPalette.inkSoft, width: width, category: layout.category))
         } else if let moved = AgentNameLine.writeIfAny(agentName: agentName, { names in
             FlowPresentation.movedDetail(value, computerName: computerName, agentName: names.name)
@@ -376,8 +381,8 @@ final class FlowSheet: MenuScrollPage {
 
 private extension FlowSheet {
     /// Why something is as it is. Most of this page keeps its size at every text size, and a reason between such texts does, too.
-    func reason(_ trouble: Trouble, _ color: UIColor, width: CGFloat, category: UIContentSizeCategory = .large) -> MenuBox {
-        TroubleView.box(trouble, look: .line(.footnote, color), width: width, category: category, text: CauseText(now: now), open: openPlace)
+    func reason(_ trouble: Trouble, _ color: UIColor, width: CGFloat, category: UIContentSizeCategory = .large, place: TroublePlace? = nil) -> MenuBox {
+        TroubleView.box(trouble, look: .line(.footnote, color), width: width, category: category, text: CauseText(now: now), place: place, open: openPlace)
     }
 
     func keyRows(_ layout: FlowBrowserLayout) -> MenuBox? {
@@ -585,7 +590,10 @@ private extension FlowSheet {
             return .column([button, silent.inset(x: 2, bottom: 6)], gap: 8)
         }
         if let notice = controls?.notice {
-            let text = notice.trouble(on: computerName).map { reason($0, PaperPalette.brick, width: width - 4) }
+            let place = controls.flatMap { notice.place(on: $0.key.computerID) }
+            // A wait for the person is no failure.
+            let color = place == nil ? PaperPalette.brick : PaperPalette.inkSoft
+            let text = notice.trouble(on: computerName).map { reason($0, color, width: width - 4, place: place) }
                 ?? MenuBox.text(notice.message(computerName: computerName), PaperText.font(14), PaperPalette.brick, width: width - 4)
             // It is about Pause or Resume, which stand first.
             rows.insert(text.inset(x: 2, bottom: 6), at: shown.first.map { $0 == .uninstall ? 0 : 1 } ?? 0)

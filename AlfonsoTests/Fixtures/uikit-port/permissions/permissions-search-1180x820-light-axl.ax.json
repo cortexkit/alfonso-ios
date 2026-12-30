@@ -49,7 +49,7 @@
         39.5
       ]
     ],
-    "label" : "Checked 3 min ago",
+    "label" : "Checked just now",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -118,10 +118,10 @@
       ],
       [
         1140,
-        114.5
+        115
       ]
     ],
-    "label" : "Read the shared calendar",
+    "label" : "Read reminders",
     "readingOrder" : 6,
     "traits" : 1,
     "value" : "home-mac"
@@ -133,35 +133,17 @@
     "frame" : [
       [
         20,
-        458
-      ],
-      [
-        1140,
-        86
-      ]
-    ],
-    "label" : "Cedar",
-    "readingOrder" : 7,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        552
+        438.5
       ],
       [
         1140,
         115
       ]
     ],
-    "label" : "Create calendar events",
-    "readingOrder" : 8,
+    "label" : "Read the shared calendar",
+    "readingOrder" : 7,
     "traits" : 1,
-    "value" : "work-laptop · Ends tomorrow"
+    "value" : "home-mac"
   },
   {
     "customActions" : [
@@ -170,14 +152,33 @@
     "frame" : [
       [
         20,
-        667
+        553.5
+      ],
+      [
+        1140,
+        115
+      ]
+    ],
+    "label" : "Show the weather",
+    "readingOrder" : 8,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        668.5
       ],
       [
         1140,
         114.5
       ]
     ],
-    "label" : "Read calendar events",
+    "label" : "Write a note",
     "readingOrder" : 9,
     "traits" : 1,
     "value" : "home-mac"
@@ -189,14 +190,14 @@
     "frame" : [
       [
         20,
-        801.5
+        803
       ],
       [
         1140,
         86
       ]
     ],
-    "label" : "Dune",
+    "label" : "Bram",
     "readingOrder" : 10,
     "traits" : 1
   },
@@ -207,16 +208,53 @@
     "frame" : [
       [
         20,
-        895.5
+        897
+      ],
+      [
+        1140,
+        115
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 11,
+    "traits" : 1,
+    "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1012
       ],
       [
         1140,
         114.5
       ]
     ],
-    "label" : "Update calendar events",
-    "readingOrder" : 11,
+    "label" : "Read the inbox",
+    "readingOrder" : 12,
     "traits" : 1,
     "value" : "home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1146.5
+      ],
+      [
+        1140,
+        86
+      ]
+    ],
+    "label" : "Cedar",
+    "readingOrder" : 13,
+    "traits" : 1
   }
 ]

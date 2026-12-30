@@ -1,0 +1,527 @@
+{
+  "notices": [
+    {
+      "after": 101,
+      "asOf": 102,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "parts": [
+              {
+                "partIndex": 0,
+                "partKey": "0",
+                "text": "Run a command to count the boxes.",
+                "type": "text"
+              }
+            ],
+            "text": "Run a command to count the boxes."
+          },
+          "id": "g0000000000000001.5",
+          "kind": "person",
+          "message": "g0000000000000001.5",
+          "ordinal": 1,
+          "place": "0000000001.00000",
+          "rev": 102,
+          "simple": true,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 102,
+      "asOf": 103,
+      "atMs": 0,
+      "entries": [
+        {
+          "content": {
+            "text": "I'll count them."
+          },
+          "id": "g0000000000000001.6#0",
+          "kind": "passage",
+          "message": "g0000000000000001.6",
+          "part": "0",
+          "place": "0000000002.00000",
+          "rev": 103,
+          "state": "writing",
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 103,
+      "asOf": 104,
+      "atMs": 0,
+      "entries": [
+        {
+          "content": {
+            "callId": "count-boxes",
+            "tool": "work"
+          },
+          "id": "g0000000000000001.6#1",
+          "kind": "call",
+          "message": "g0000000000000001.6",
+          "place": "0000000002.00001",
+          "rev": 104,
+          "state": "writing",
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 104,
+      "asOf": 106,
+      "atMs": 0,
+      "entries": [
+        {
+          "content": {
+            "text": "I'll count them."
+          },
+          "id": "g0000000000000001.6#0",
+          "kind": "passage",
+          "message": "g0000000000000001.6",
+          "part": "0",
+          "place": "0000000002.00000",
+          "rev": 105,
+          "turn": "run-sid-exampleCountBoxes1"
+        },
+        {
+          "content": {
+            "callId": "count-boxes",
+            "tool": "work"
+          },
+          "id": "g0000000000000001.6#1",
+          "kind": "call",
+          "message": "g0000000000000001.6",
+          "part": "1",
+          "place": "0000000002.00001",
+          "rev": 106,
+          "state": "writing",
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 106,
+      "asOf": 108,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "partIndex": 0,
+            "step": {
+              "completedAtMs": 1800000000000,
+              "model": {
+                "model": "fake",
+                "provider": "fake"
+              }
+            },
+            "text": "I'll count them."
+          },
+          "id": "g0000000000000001.6#0",
+          "kind": "passage",
+          "message": "g0000000000000001.6",
+          "ordinal": 2,
+          "part": "0",
+          "place": "0000000002.00000",
+          "rev": 107,
+          "turn": "run-sid-exampleCountBoxes1"
+        },
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "arguments": "{\"command\":\"count boxes\"}",
+            "argumentsTruncated": false,
+            "callId": "count-boxes",
+            "callKey": "00000000000000000000000000000002:11",
+            "finishedAtMs": 1800000000000,
+            "outputBytes": 2,
+            "partIndex": 1,
+            "startedAtMs": 1800000000000,
+            "step": {
+              "completedAtMs": 1800000000000,
+              "model": {
+                "model": "fake",
+                "provider": "fake"
+              }
+            },
+            "tool": "work"
+          },
+          "id": "g0000000000000001.6#1",
+          "kind": "call",
+          "message": "g0000000000000001.6",
+          "ordinal": 2,
+          "part": "1",
+          "place": "0000000002.00001",
+          "rev": 108,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 108,
+      "asOf": 109,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "arguments": "{\"command\":\"count boxes\"}",
+            "argumentsTruncated": false,
+            "callId": "count-boxes",
+            "callKey": "00000000000000000000000000000002:11",
+            "finishedAtMs": 1800000000000,
+            "input": {
+              "command": "count boxes"
+            },
+            "outputBytes": 2,
+            "partIndex": 1,
+            "startedAtMs": 1800000000000,
+            "step": {
+              "completedAtMs": 1800000000000,
+              "model": {
+                "model": "fake",
+                "provider": "fake"
+              }
+            },
+            "tool": "work"
+          },
+          "id": "g0000000000000001.6#1",
+          "kind": "call",
+          "message": "g0000000000000001.6",
+          "ordinal": 2,
+          "part": "1",
+          "place": "0000000002.00001",
+          "rev": 109,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 109,
+      "asOf": 110,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "arguments": "{\"command\":\"count boxes\"}",
+            "argumentsTruncated": false,
+            "callId": "count-boxes",
+            "callKey": "00000000000000000000000000000002:11",
+            "finishedAtMs": 1800000000000,
+            "input": {
+              "command": "count boxes"
+            },
+            "outputBytes": 2,
+            "partIndex": 1,
+            "resultMessage": "g0000000000000001.10",
+            "startedAtMs": 1800000000000,
+            "step": {
+              "completedAtMs": 1800000000000,
+              "model": {
+                "model": "fake",
+                "provider": "fake"
+              }
+            },
+            "tool": "work"
+          },
+          "id": "g0000000000000001.6#1",
+          "kind": "call",
+          "message": "g0000000000000001.6",
+          "ordinal": 2,
+          "part": "1",
+          "place": "0000000002.00001",
+          "rev": 110,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 110,
+      "asOf": 111,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "parts": [
+              {
+                "partIndex": 0,
+                "partKey": "0",
+                "text": "Just give me the count, please.",
+                "type": "text"
+              }
+            ],
+            "text": "Just give me the count, please."
+          },
+          "id": "chat-message-2",
+          "kind": "person",
+          "message": "g0000000000000001.20",
+          "ordinal": 4,
+          "place": "0000000004.00000",
+          "rev": 111,
+          "simple": true,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 111,
+      "asOf": 112,
+      "atMs": 0,
+      "entries": [
+        {
+          "content": {
+            "text": "The"
+          },
+          "id": "g0000000000000001.19#0",
+          "kind": "passage",
+          "message": "g0000000000000001.19",
+          "part": "0",
+          "place": "0000000005.00000",
+          "rev": 112,
+          "state": "writing",
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 112,
+      "asOf": 113,
+      "atMs": 0,
+      "growth": [
+        {
+          "id": "g0000000000000001.19#0",
+          "onto": 112,
+          "rev": 113,
+          "text": " count"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 113,
+      "asOf": 114,
+      "atMs": 0,
+      "growth": [
+        {
+          "id": "g0000000000000001.19#0",
+          "onto": 113,
+          "rev": 114,
+          "text": " is"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 114,
+      "asOf": 115,
+      "atMs": 0,
+      "growth": [
+        {
+          "id": "g0000000000000001.19#0",
+          "onto": 114,
+          "rev": 115,
+          "text": " 12."
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    },
+    {
+      "after": 115,
+      "asOf": 116,
+      "atMs": 0,
+      "entries": [
+        {
+          "atMs": 1800000000000,
+          "content": {
+            "partIndex": 0,
+            "step": {
+              "completedAtMs": 1800000000000,
+              "model": {
+                "model": "fake",
+                "provider": "fake"
+              }
+            },
+            "text": "The count is 12."
+          },
+          "id": "g0000000000000001.19#0",
+          "kind": "passage",
+          "message": "g0000000000000001.19",
+          "ordinal": 5,
+          "part": "0",
+          "place": "0000000005.00000",
+          "rev": 116,
+          "turn": "run-sid-exampleCountBoxes1"
+        }
+      ],
+      "log": "log",
+      "view": "full"
+    }
+  ],
+  "opened": {
+    "asOf": 101,
+    "atMs": 0,
+    "entries": [
+      {
+        "id": "chat",
+        "kind": "chat",
+        "place": "~~",
+        "rev": 101,
+        "simple": true
+      }
+    ],
+    "log": "log",
+    "stretches": [
+      {}
+    ],
+    "view": "full"
+  },
+  "screen": [
+    {
+      "atMs": 1800000000000,
+      "content": {
+        "parts": [
+          {
+            "partIndex": 0,
+            "partKey": "0",
+            "text": "Run a command to count the boxes.",
+            "type": "text"
+          }
+        ],
+        "text": "Run a command to count the boxes."
+      },
+      "id": "g0000000000000001.5",
+      "kind": "person",
+      "message": "g0000000000000001.5",
+      "ordinal": 1,
+      "place": "0000000001.00000",
+      "rev": 102,
+      "simple": true,
+      "turn": "run-sid-exampleCountBoxes1"
+    },
+    {
+      "atMs": 1800000000000,
+      "content": {
+        "partIndex": 0,
+        "step": {
+          "completedAtMs": 1800000000000,
+          "model": {
+            "model": "fake",
+            "provider": "fake"
+          }
+        },
+        "text": "I'll count them."
+      },
+      "id": "g0000000000000001.6#0",
+      "kind": "passage",
+      "message": "g0000000000000001.6",
+      "ordinal": 2,
+      "part": "0",
+      "place": "0000000002.00000",
+      "rev": 107,
+      "turn": "run-sid-exampleCountBoxes1"
+    },
+    {
+      "atMs": 1800000000000,
+      "content": {
+        "arguments": "{\"command\":\"count boxes\"}",
+        "argumentsTruncated": false,
+        "callId": "count-boxes",
+        "callKey": "00000000000000000000000000000002:11",
+        "finishedAtMs": 1800000000000,
+        "input": {
+          "command": "count boxes"
+        },
+        "outputBytes": 2,
+        "partIndex": 1,
+        "resultMessage": "g0000000000000001.10",
+        "startedAtMs": 1800000000000,
+        "step": {
+          "completedAtMs": 1800000000000,
+          "model": {
+            "model": "fake",
+            "provider": "fake"
+          }
+        },
+        "tool": "work"
+      },
+      "id": "g0000000000000001.6#1",
+      "kind": "call",
+      "message": "g0000000000000001.6",
+      "ordinal": 2,
+      "part": "1",
+      "place": "0000000002.00001",
+      "rev": 110,
+      "turn": "run-sid-exampleCountBoxes1"
+    },
+    {
+      "atMs": 1800000000000,
+      "content": {
+        "parts": [
+          {
+            "partIndex": 0,
+            "partKey": "0",
+            "text": "Just give me the count, please.",
+            "type": "text"
+          }
+        ],
+        "text": "Just give me the count, please."
+      },
+      "id": "chat-message-2",
+      "kind": "person",
+      "message": "g0000000000000001.20",
+      "ordinal": 4,
+      "place": "0000000004.00000",
+      "rev": 111,
+      "simple": true,
+      "turn": "run-sid-exampleCountBoxes1"
+    },
+    {
+      "atMs": 1800000000000,
+      "content": {
+        "partIndex": 0,
+        "step": {
+          "completedAtMs": 1800000000000,
+          "model": {
+            "model": "fake",
+            "provider": "fake"
+          }
+        },
+        "text": "The count is 12."
+      },
+      "id": "g0000000000000001.19#0",
+      "kind": "passage",
+      "message": "g0000000000000001.19",
+      "ordinal": 5,
+      "part": "0",
+      "place": "0000000005.00000",
+      "rev": 116,
+      "turn": "run-sid-exampleCountBoxes1"
+    }
+  ]
+}

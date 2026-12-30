@@ -308,6 +308,12 @@ extension DemoComputer: PairedComputerClient {
     nonisolated func presenceSessionSerial() -> UInt64? { connection.withLock { $0.session } }
     func liveSessionSerial() -> UInt64? { presenceSessionSerial() }
 
+    func sendingSession() -> SendingSession? {
+        presenceSessionSerial().map { SendingSession(serial: $0, wakesSleeping: true) }
+    }
+
+    func reach() {}
+
     func connectionSnapshot() -> ComputerConnectionSnapshot {
         presenceSessionSerial() == nil ? .disconnected : .init(isReady: true, connectedVia: .lanDirect)
     }

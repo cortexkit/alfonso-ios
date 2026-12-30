@@ -107,7 +107,7 @@ struct RichReplyLiveProse {
         func inline(_ text: String) -> RichJSON {
             .object([("m", .string("live-prose")), ("text", .string(written(text))), ("liveComponents", .array(components))])
         }
-        // Each line as the evaluated reply will have it: without the spaces around its break and without the backslash that marks one.
+        // Each line as the finished reply shows it: without the spaces around its break and without the backslash that marks one.
         func written(_ text: String) -> String {
             guard text.contains("\n") else { return text }
             let lines = text.components(separatedBy: "\n")

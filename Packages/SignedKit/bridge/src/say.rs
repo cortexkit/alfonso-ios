@@ -60,6 +60,12 @@ impl<T: Say> Say for Vec<T> {
     }
 }
 
+impl<T: Say, const COUNT: usize> Say for [T; COUNT] {
+    fn say(&self) -> Value {
+        self.as_slice().say()
+    }
+}
+
 impl<T: Say> Say for [T] {
     fn say(&self) -> Value {
         self.iter().map(Say::say).collect()
@@ -185,6 +191,8 @@ enums! {
         Facts::Install(install) => "install"(install),
         Facts::SecretUse(secret_use) => "secret_use"(secret_use),
         Facts::VaultAccess(vault_access) => "vault_access"(vault_access),
+        // The page needs only its sentences, which come with the words of the card.
+        Facts::RecoveryTransfer(_) => "recovery_transfer"(),
     }
     Lasts {
         Lasts::Once => "once"(),
@@ -272,6 +280,8 @@ enums! {
         Wants::Secret { name, secret_version, goes_to } => "secret"(name, secret_version, goes_to),
         Wants::Sudo { name, secret_version, user, command, folder, purpose, expects, undoable } =>
             "sudo"(name, secret_version, user, command, folder, purpose, expects, undoable),
+        Wants::Program { name, secret_version, program, path, file, argument_lines, folder, purpose, expects, undoable } =>
+            "program"(name, secret_version, program, path, file, argument_lines, folder, purpose, expects, undoable),
         Wants::Ssh { key, key_version, fingerprint, user, host, port, command, folder } =>
             "ssh"(key, key_version, fingerprint, user, host, port, command, folder),
     }

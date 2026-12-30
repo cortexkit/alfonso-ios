@@ -8,7 +8,7 @@ final class AskEvidenceRowsView: UIView {
             case link(title: String, address: String)
             case missingLink(title: String, explanation: String)
             case file(title: String, digest: String, enabled: Bool, explanation: String?,
-                      failure: String?, label: String, notes: String? = nil)
+                      failure: String?, label: String, notes: String? = nil, news: String? = nil)
         }
         let kind: Kind
     }
@@ -316,10 +316,11 @@ private extension AskEvidenceRowsView {
                           frame: CGRect(origin: CGPoint(x: 0, y: 6 + caption.height), size: line)),
                 ]
                 return RowPlan(height: 8 + caption.height + line.height, leaves: leaves)
-            case let .file(title, digest, enabled, explanation, failure, label, notes):
+            case let .file(title, digest, enabled, explanation, failure, label, notes, news):
                 var buttonHeight = fileButtonHeight(title: title, detail: digest)
+                if let news { buttonHeight += 2 + fit(news, font: fonts.caption, width: max(1, width - 52)).height }
                 if let failure { buttonHeight += 2 + fit(failure, font: fonts.caption, width: max(1, width - 52)).height }
-                var leaves: [Leaf] = [.init(label: label, value: AskDetailView.rowValue(notes: notes, failure: failure), traits: enabled ? .button : [.button, .notEnabled],
+                var leaves: [Leaf] = [.init(label: label, value: AskDetailView.rowValue(news: news, notes: notes, failure: failure), traits: enabled ? .button : [.button, .notEnabled],
                                            frame: CGRect(x: 0, y: 2, width: width, height: buttonHeight))]
                 var y = 2 + buttonHeight
                 if let explanation {

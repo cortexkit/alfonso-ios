@@ -242,8 +242,8 @@ enum RoomRowView {
             let progress = UIActivityIndicatorView(style: .medium)
             progress.startAnimating()
             view = progress
-        case let .sendProblem(id, problem):
-            let mark = SendProblemMarkButton(problem: problem)
+        case let .trouble(id, trouble):
+            let mark = SendProblemMarkButton(trouble: trouble)
             mark.addAction(UIAction { [weak mark] _ in
                 if let mark { showProblem(id, mark) }
             }, for: .touchUpInside)

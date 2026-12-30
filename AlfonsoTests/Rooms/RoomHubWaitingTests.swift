@@ -69,9 +69,10 @@ struct RoomHubWaitingTests {
         let localRoom = try #require(rows.compactMap { $0["room"] as? [String: Any] }
             .first { $0["roomId"] as? String == local.id })
         // The list sample includes a local room, but does not capture its read.
-        first.replies[.roomsReadForUser] = try Self.bytes([
-            "snapshot": ["room": localRoom, "headSeq": 1], "servedSeq": 1, "canPost": true,
-        ])
+        let read = try Self.bytes(["snapshot": ["room": localRoom, "headSeq": 1], "servedSeq": 1, "canPost": true])
+        // Both list it, and the one that answered first serves it.
+        first.replies[.roomsReadForUser] = read
+        second.replies[.roomsReadForUser] = read
         await model.openRoom(local.id)
         #expect(model.snapshot?.room.roomId == localID)
         #expect(model.roomHubLine == nil)

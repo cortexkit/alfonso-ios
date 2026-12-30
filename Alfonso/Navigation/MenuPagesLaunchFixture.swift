@@ -1,4 +1,5 @@
 #if DEBUG
+import SignedKit
 import UIKit
 
 /// Opens the same offline inputs in the hosted and native versions of the pages.
@@ -116,14 +117,15 @@ final class MenuPagesLaunchFixture: UIViewController {
             return ShellScreenView(row: row, list: input.shells, output: output, tint: .neutral, who: "Cedar", place: "Studio",
                                    sceneState: input.state == .shellUnavailable ? .foregroundActive : .foregroundInactive, clock: clock)
         case .permissions, .permissionsLoading, .permissionsFailed, .permissionsEmpty, .permissionsExpanded, .permissionsConfirm:
-            let pending = input.state == .permissionsConfirm ? input.permissions.sections.first?.directGrants.first : nil
             let route: PermissionsRoute = switch input.state {
-            case .permissionsExpanded: .workers(.agent("fixture-agent"))
-            case .permissionsConfirm: .holder(.agent("fixture-agent"))
+            case .permissionsExpanded, .permissionsConfirm: .holder(.fonso(id: "fixture-agent"))
             default: .holders
             }
-            return PermissionsScreen(model: input.permissions, route: route, pendingRevoke: pending,
-                                     sceneState: .foregroundInactive, clock: clock)
+            // A page in the foreground reads the list as soon as it shows, and the loading one stays before that.
+            let page = PermissionsScreen(driver: input.permissions, fleet: PermissionsFleetContext(), route: route,
+                                         sceneState: input.state == .permissionsLoading ? .foregroundInactive : .foregroundActive, clock: clock)
+            page.pressesTheFirstRow = input.state == .permissionsConfirm
+            return page
         }
     }
 }
@@ -137,7 +139,7 @@ extension MenuPagesLaunchFixture {
         let computers = ComputersModel()
         let attention: AttentionModel
         let flows: FlowsModel
-        let permissions: PermissionsFleetViewModel
+        let permissions: PermissionDriver
         let shells: ShellsTabModel
         let agents = [FlowsAgentChoice(id: "fixture-agent", name: "Cedar", computerID: "fixture")]
         var shell: ShellRow?
@@ -162,10 +164,10 @@ extension MenuPagesLaunchFixture {
             attention = AttentionModel(defaults: defaults)
             let client = Client(state: state, minimum: minimum)
             flows = FlowsModel(computers: [.init(id: "fixture", name: "Studio", client: client)])
-            permissions = PermissionsFleetViewModel(computers: [.init(id: "fixture", name: "Studio", client: client)],
-                resolveAgentNames: { ids in Dictionary(uniqueKeysWithValues: ids.map { id in
-                    (id, id == "fixture-agent" ? "Cedar" : "Agent \(id.suffix(2))")
-                }) })
+            permissions = PermissionDriver(computers: [.init(id: "fixture", name: "Studio")],
+                hands: AppPermissionHands(client: { _ in client }, clock: { _ in nil }, registry: .shared))
+            permissions.know([PermissionRules.Fonso(id: "fixture-agent", name: "Cedar")]
+                + (1..<38).map { .init(id: String(format: "fixture-agent-%02d", $0), name: String(format: "Agent %02d", $0)) })
             shells = ShellsTabModel(agentID: "fixture-agent", client: client)
             switch state {
             case .computersEmpty: break
@@ -202,7 +204,7 @@ extension MenuPagesLaunchFixture {
                 if state == .flowsStale { await flows.refresh() }
             case .permissionsLoading: break
             case .permissions, .permissionsFailed, .permissionsEmpty, .permissionsExpanded, .permissionsConfirm:
-                await permissions.reload()
+                await permissions.readForTest()
             case .shellLines, .shellWaiting, .shellEmpty, .shellUnavailable, .shellEnded, .shellPTY:
                 await shells.refresh()
                 guard let row = shells.rows.first(where: { $0.taskId == "shell-01" }) else {
@@ -269,10 +271,10 @@ extension MenuPagesLaunchFixture {
                 let rows: [[String: Any]] = (0..<count).map { index in
                     let worker = index >= 2 && !minimum
                     let agent = minimum && index % 38 != 0 ? String(format: "fixture-agent-%02d", index % 38) : "fixture-agent"
-                    return ["id": "permission-\(index)", "module": "reports", "agentId": agent,
-                            "holder": ["kind": worker ? "worker" : "agent", "agentId": agent],
-                            "subjectLabel": String(format: "Report %03d", index + 1), "scope": "report",
-                            "scopeLabel": "Only this report", "grantedAtMs": 1_735_689_600_000, "grantedAtBound": "at_or_before"]
+                    return ["id": "permission-\(index)", "module": "reports", "agent_id": agent,
+                            "holder": ["kind": worker ? "worker" : "agent", "agent_id": agent],
+                            "subject_label": String(format: "Report %03d", index + 1), "scope": "report",
+                            "scope_label": "Only this report", "granted_at_ms": 1_735_689_600_000, "granted_at_bound": "at_or_before"]
                 }
                 return try JSONSerialization.data(withJSONObject: ["version": "menu-fixture", "modules": [
                     ["module": "reports", "status": "ok", "grants": rows]

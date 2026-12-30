@@ -1,11 +1,11 @@
 import PhotosUI
+import SignedKit
 import SubcChatAskSupport
 import UIKit
 import UniformTypeIdentifiers
 
 extension AlfonChatViewController {
     #if DEBUG
-    var sentStoreForTesting: SentMessageStore { store }
     var isReadyForSubmitTesting: Bool { list.hasAnswered && availability == .available }
 
     @discardableResult
@@ -66,16 +66,12 @@ extension AlfonChatViewController {
             diagnostic.bubbleBecameVisible(
                 id: optimistic.id, milliseconds: (CACurrentMediaTime() - startedAt) * 1000)
         }
-        memoryOnlySent[optimistic.id] = optimistic
-        sentHere.insert(optimistic.id)
-        hasShownOptimisticSend = true
-        sentMessages.append(optimistic)
-        sentStoreRevision &+= 1
+        own.show(optimistic)
         refreshLibraryVideoAvailability()
         // Show the cleared field, optimistic send and start of the thinking
         // bubble together, on the frame that would first show the spinner.
         CATransaction.begin()
-        let morph = beginSendMorph(id: AlfonChatEntry.sent(optimistic).id, recordID: optimistic.id, startedAt: startedAt)
+        let morph = beginSendMorph(id: AlfonChatEntry.sent(optimistic).id, messageID: optimistic.id, startedAt: startedAt)
         let offsetBeforeClear = morph.map { _ in collectionView.contentOffset.y }
         compositions.holdSending(message, id: optimistic.id, with: stages, for: session, on: client.computerID)
         draft = ""
@@ -132,7 +128,7 @@ extension AlfonChatViewController {
     /// Starts the send effect and mounts its first frame in the send's transaction.
     /// Returns nil for a draft it can't draw, Reduce Motion, or when the effect
     /// is off in Diagnostics. The message then appears directly in its row.
-    private func beginSendMorph(id: String, recordID: String, startedAt: TimeInterval) -> SendMorph.Flight? {
+    private func beginSendMorph(id: String, messageID: String, startedAt: TimeInterval) -> SendMorph.Flight? {
         sendMorphFlight?.finish("another send")
         guard composerContainer.runsSendEffect else { return nil }
         #if DEBUG
@@ -172,11 +168,8 @@ extension AlfonChatViewController {
                 updateComposer()
             }
         }
-        // The client id is read when it is needed: the outbox may give the
-        // record one after this.
-        collectionController.beginSendMorph(id: id, echoID: { [weak self] in
-            self?.sentMessages.first { $0.id == recordID }.map { $0.clientMessageID ?? $0.id }
-        }, rowDisplayed: { [weak flight] in flight?.rowRedisplayed() })
+        collectionController.beginSendMorph(id: id, echoID: { messageID },
+                                            rowDisplayed: { [weak flight] in flight?.rowRedisplayed() })
         sendMorphFlight = flight
         // Keep the composer capsule aligned with the flying words, then let
         // the unfocused empty bar narrow after landing.
@@ -205,11 +198,10 @@ extension AlfonChatViewController {
         collectionView.layoutIfNeeded()
         guard let controller = collectionController,
               let cell = controller.sendMorphCell(id: id) else {
-            // A send the chat couldn't draw in the tap's frame
-            // (`appendOptimisticSendToFold` says when) gets its row a few
-            // frames later, once the chat's rows for its detail level have
-            // been worked out off the main thread, and the effect waits for
-            // it. A row drawn outside the viewport has nowhere to land.
+            // A send that couldn't be drawn in the tap's frame, because other
+            // rows were still being prepared, gets its row a few frames later,
+            // and the effect waits for it. A row drawn outside the viewport
+            // has nowhere to land.
             if collectionController?.drawsSentRow(id: id) == false {
                 flight.awaitRow { [weak self, weak flight] in
                     guard let self, let flight else { return }
@@ -257,9 +249,7 @@ extension AlfonChatViewController {
         _ optimistic: SentMessage, message: String, stages: [StagedComposerAttachment]
     ) {
         thinkingTracker.fail(id: optimistic.id)
-        memoryOnlySent[optimistic.id] = nil
-        sentMessages.removeAll { $0.id == optimistic.id }
-        sentStoreRevision &+= 1
+        own.takeAway(optimistic.id)
         stagedAttachments = stages + stagedAttachments
         synchronizePreparedAttachmentCache()
         putBackUnsentWords(message)
@@ -363,38 +353,16 @@ extension AlfonChatViewController {
         // can occupy the same run-loop turn as the tap, before any pixels draw.
         if prepared != optimistic.attachments {
             optimistic.attachments = prepared
-            memoryOnlySent[optimistic.id] = optimistic
-            if let index = sentMessages.firstIndex(where: { $0.id == optimistic.id }) {
-                sentMessages[index] = optimistic
-            }
-            sentStoreRevision &+= 1
-            refreshScreen()
+            own.redraw(optimistic)
         }
-        // Attempt persistence before handing the message over. Its best-effort
-        // contract is unchanged: a local disk failure must not prevent messaging
-        // the daemon.
-        let stored = await store.append(optimistic, forSession: session)
-        memoryOnlySent[optimistic.id] = nil
-        adoptStoredSent(stored)
-        let diagnostic = sendBubbleDiagnostic
-        let store = store
-        let session = session
-        Task {
-            diagnostic.recordStoreSize(id: optimistic.id, bytes: await store.fileSize(forSession: session))
-        }
-        // From here the message belongs to the outbox, which sends it even if
-        // this screen closes and keeps trying while nothing reaches the computer.
-        // What happens to it comes back through `handleOutbox`. The composer is
-        // free again at once: the outbox sends this conversation's messages in
-        // the order they were sent.
-        let written = outbox.enqueue(
-            record: optimistic, session: session, computer: client.computerID,
-            attachments: sending, sender: sender, store: store, route: sessionRoute,
-            agentID: linkScope.reviewTarget?.agentID, modelName: composerModelName)
-        let compositions = compositions, sentID = optimistic.id
-        Task {
-            // A message that only the running app holds keeps its saved words.
-            if await written.value { compositions.finishSending(sentID) }
+        // From here the message belongs to the outbox, which brings it to the
+        // Fonso even if this screen closes or the app ends. The field is free
+        // again at once.
+        guard await own.send(optimistic, with: sending) else {
+            sendError = String(localized: .Projects.chatNotStored)
+            restoreUnsentSubmission(optimistic, message: message, stages: sendingStages)
+            updateComposerBanner()
+            return
         }
         if let agent = linkScope.reviewTarget, let name = agent.agentName {
             agentInteractions.messageSent(toAgent: agent.agentID, name: name)
@@ -402,79 +370,56 @@ extension AlfonChatViewController {
         // The outbox has the text now, so the recording it came from goes.
         if optimistic.fromRecording { voiceSession.textSent() }
         updateComposerBanner()
-        refreshScreen()
     }
 
     // MARK: Messages being sent
 
-    /// Follows this conversation's messages in the outbox, which sends them
-    /// after the screen has handed them over.
-    func observeOutbox() {
-        outbox.observe(session: session, owner: self) { [weak self] event in
-            self?.handleOutbox(event)
-        }
-        collectionController.uploadProgressForRecord = { [outbox] id in outbox.uploadProgress(for: id) }
-        outbox.observeUploadProgress(session: session, owner: self) { [weak self] recordID in
+    /// The person's messages that the chat's list doesn't have for sure.
+    var sentMessages: [SentMessage] { own.messages }
+
+    func followOwnMessages() {
+        own.onChange = { [weak self] in
             guard let self, routeIsActive else { return }
-            collectionController.updateVisibleUploadProgress(for: recordID)
+            refreshLibraryVideoAvailability()
+            refreshScreen()
         }
-    }
-
-    private func handleOutbox(_ event: MessageOutbox.Event) {
-        if !routeIsActive {
-            // A superseded chat loses the local echo even if its reader closed.
-            guard case .relocated = event else { return }
+        own.onProgress = { [weak self] id in
+            guard let self, routeIsActive else { return }
+            collectionController.updateVisibleUploadProgress(for: id)
         }
-        switch event {
-        case let .replaced(records), let .relocated(records):
-            adoptStoredSent(records)
-            refreshScreen()
-        case .changed:
-            sentStoreRevision &+= 1
-            refreshScreen()
-        case let .delivered(recordID, records):
-            compositions.finishSending(recordID)
-            guard sessionRoute != nil else { return }
-            // Its row stays until the list has the message.
-            if !listedSends.contains(recordID) { sentHere.insert(recordID) }
-            adoptStoredSent(records)
-            refreshScreen()
-        case .failed:
-            sentStoreRevision &+= 1
-            refreshScreen()
-            refreshAvailability()
-        case .attachmentLimitsChanged:
-            sessionStop.refreshDetails()
-        }
-    }
-
-    /// Re-reads whether this device may send. The computer decides that, and
-    /// it can change while the screen is open, so a failed send starts a fresh
-    /// read. Kept apart from the redraw, which must not wait for the network.
-    private func refreshAvailability() {
-        let sender = sender
-        Task { @MainActor [weak self] in
-            let refreshed = await sender.availability()
+        own.onFilesRefused = { [weak self] in self?.sessionStop.refreshDetails() }
+        own.onNote = { [weak self] note in
             guard let self else { return }
-            guard routeIsActive else { return }
-            availability = refreshed
+            onShortNote?(note.words(agentName: agentLabel))
+        }
+        collectionController.uploadProgressForRecord = { [own] id in own.progress(of: id) }
+        own.open()
+        guard !isReadOnly else { return }
+        compositions.open(session, on: client.computerID, field: self) { [weak self] words in
+            guard let self else { return }
+            putBack(words.text, words.files)
+            if words.hasLostFiles { showLostAttachmentNotice() }
+        }
+    }
+
+    func refreshAvailability() {
+        // Nobody knows yet which service has this chat, so there is none to ask.
+        guard sessionRoute != nil else { return }
+        Task { @MainActor [weak self, client] in
+            let isOffered = await client.isOperationAvailable(FedOperation.sessionEnqueueUserMessage.rawValue)
+            guard let self, routeIsActive else { return }
+            availability = isOffered ? .available : .notPermitted
             updateComposer()
         }
     }
 
-    /// A local record with the outbox's state for it attached, when the outbox
-    /// holds it.
-    func withOutboxStanding(_ record: SentMessage) -> SentMessage {
-        var marked = record
-        marked.outboxStanding = outbox.standing(for: record.id)
-        if let problem = marked.outboxStanding?.problem, problem.kind == .waitingForAgentMove {
-            marked.outboxStanding?.problem = problem.namingAgent(agentLabel)
-        }
-        for index in marked.attachments.indices {
-            marked.attachments[index].libraryVideoAvailable = marked.attachments[index].libraryVideo?.assetIdentifier
+    func withAvailableVideos(_ message: SentMessage) -> SentMessage {
+        var message = message
+        for index in message.attachments.indices {
+            message.attachments[index].libraryVideoAvailable = message.attachments[index].libraryVideo?.assetIdentifier
                 .map(availableLibraryVideos.contains) ?? false
         }
-        return marked
+        return message
     }
 
     /// Checks in one Photos query which sent library videos still exist, before
@@ -482,188 +427,112 @@ extension AlfonChatViewController {
     /// upload piece the computer acknowledges. Returning to the app checks
     /// again, so a video deleted meanwhile is noticed.
     func refreshLibraryVideoAvailability() {
-        let identifiers = Set(sentMessages.flatMap { $0.attachments.compactMap { $0.libraryVideo?.assetIdentifier } })
-        var available = Set<String>()
-        if !identifiers.isEmpty {
-            let fetched = PHAsset.fetchAssets(withLocalIdentifiers: Array(identifiers), options: nil)
-            for index in 0..<fetched.count { available.insert(fetched.object(at: index).localIdentifier) }
-        }
-        guard availableLibraryVideos != available else { return }
-        availableLibraryVideos = available
-        sentStoreRevision &+= 1
+        let identifiers = Set((sentMessages + own.knownLooks).flatMap { $0.attachments.compactMap { $0.libraryVideo?.assetIdentifier } })
+        availableLibraryVideos = identifiers.isEmpty ? [] : findLibraryVideos(identifiers)
     }
 
-    /// Opens the card that says why a message hasn't got through, beside its mark.
-    func presentSendProblem(for record: SentMessage, from mark: UIView) {
-        if waitingPresentation(for: record)?.canSendAgain == true {
-            Task { @MainActor [weak self] in
-                guard let self else { return }
-                if let records = await outbox.sendHeldAgain(record: record, session: session,
-                     computer: client.computerID, sender: sender, store: store, agentID: linkScope.reviewTarget?.agentID) {
-                    adoptStoredSent(records)
-                    refreshScreen()
-                }
-            }
-            return
-        }
-        guard presentedViewController == nil, let problem = sendProblem(for: record) else { return }
-        let card = SendProblemCard(
-            problem: problem,
-            note: problem.kind == .uncertain && outbox.allowsSendingAgain(recordID: record.id)
-                ? String(localized: .Projects.chatAgainTwoCopies)
-                : nil,
-            actions: sendProblemActions(for: record, problem: problem))
+    /// Those of the videos that are still in the person's photo library.
+    static func libraryVideos(among identifiers: Set<String>) -> Set<String> {
+        let fetched = PHAsset.fetchAssets(withLocalIdentifiers: Array(identifiers), options: nil)
+        return Set((0..<fetched.count).map { fetched.object(at: $0).localIdentifier })
+    }
+
+    /// Opens the card that says why a message hasn't got through, beside its
+    /// mark, or sends it again when the tap was on that button below it.
+    func presentTrouble(of message: SentMessage, from mark: UIView) {
+        guard mark is SendProblemMarkButton else { return carryOut(.sendAgain, on: message) }
+        guard presentedViewController == nil, let trouble = trouble(of: message) else { return }
+        let card = SendProblemCard(trouble: trouble, actions: cardActions(for: message, trouble))
         let delegate = SendProblemPopoverDelegate()
         // A popover holds its delegate weakly.
         sendProblemPopoverDelegate = delegate
         delegate.onDismiss = { [weak self] in self?.missingProgramWatch = nil }
-        followMissingProgram(of: record, problem, on: card, mark: mark)
+        followMissingProgram(of: message, trouble, on: card, mark: mark)
         letKeyboardGoForCoveringScreen()
         card.present(from: self, at: mark, delegate: delegate)
     }
 
-    func sendProblem(for record: SentMessage) -> SendProblem? {
-        let problem = outbox.visibleProblem(for: record.id)
-            ?? waitingPresentation(for: record)?.problem
-        // Only the popover shows the computer name; the timeline mark has a
-        // fixed size and its row need not be remeasured after a location read.
-        let destination = problem?.kind == .agentMoved ? movedSendDestination?().computerName : nil
-        return problem?.namingAgent(agentLabel, movedTo: destination, move: openComputerMove?()).worded(on: computerName)
+    func trouble(of message: SentMessage) -> MessageTrouble? {
+        waitingEntries[message.id].flatMap(own.trouble(of:))
+            ?? sentMessages.first { $0.id == message.id }?.standing?.trouble
     }
 
-    private func canSendAgain(_ record: SentMessage, problem: SendProblem) -> Bool {
-        guard !problem.prohibitsResending else { return false }
-        if problem.kind.sendsAgainAsNewMessage {
-            guard problem.kind != .agentMoved || problem.isEndedMoveWait || movedSendDestination?().canSend != false
-            else { return false }
-            return outbox.canSendHeldAgain(record)
-        }
-        return outbox.allowsSendingAgain(recordID: record.id)
-    }
-
-    func sendProblemActions(
-        for record: SentMessage, problem: SendProblem
-    ) -> [SendProblemCard.Action] {
-        let offered = isFromAnotherDevice(record) ? (isWordsAlone(record) ? [.edit] : []) + [.delete] : SendProblemCard.ActionKind.offered(
-            for: problem.kind, sendingAgainAllowed: canSendAgain(record, problem: problem),
-            canRetryPlacement: problem.placementRetry != nil, canTryNow: problem.waitsForNamedTime != true,
-            canEditWaiting: outbox.canEditWaiting(recordID: record.id))
-        return offered.map { kind in
-            switch kind {
-            case .tryNow:
-                return SendProblemCard.Action(
-                    id: "try", title: String(localized: .Projects.tryNow), role: nil, isProminent: true
-                ) { [weak self] in
-                    self?.closeSendProblem { self?.outbox.tryNow(recordID: record.id) }
-                }
-            case .edit:
-                return SendProblemCard.Action(
-                    id: "edit", title: String(localized: .Projects.chatEdit), role: nil, isProminent: !offered.contains(.tryNow)
-                ) { [weak self] in
-                    self?.closeSendProblem {
-                        Task { problem.kind == .waiting ? await self?.editWaiting(record) : await self?.editUnsent(record, problem: problem) }
-                    }
-                }
-            case .sendAgain:
-                return SendProblemCard.Action(
-                    id: "again", title: String(localized: .Projects.offerSendAgain), role: nil, isProminent: false
-                ) { [weak self] in
-                    self?.closeSendProblem {
-                        guard let self else { return }
-                        if problem.kind.sendsAgainAsNewMessage {
-                            Task { @MainActor in
-                                guard !problem.kind.isMoveRefusal ||
-                                    (self.routeIsActive && self.sessionRoute != nil
-                                     && self.canSendAgain(record, problem: problem)) else { return }
-                                if let records = await self.outbox.sendHeldAgain(record: record, session: self.session,
-                                     computer: self.client.computerID, sender: self.sender, store: self.store,
-                                     agentID: self.linkScope.reviewTarget?.agentID) {
-                                    self.adoptStoredSent(records)
-                                    self.refreshScreen()
-                                }
-                            }
-                        } else {
-                            self.outbox.sendAgain(recordID: record.id)
-                        }
-                    }
-                }
-            case .delete:
-                return SendProblemCard.Action(
-                    id: "delete", title: String(localized: .Projects.chatDelete), role: .destructive, isProminent: false
-                ) { [weak self] in
-                    self?.closeSendProblem { Task { await self?.deleteUnsent(record) } }
-                }
+    func cardActions(for message: SentMessage, _ trouble: MessageTrouble) -> [SendProblemCard.Action] {
+        let help = trouble.help.flatMap(helpAction)
+        let first = trouble.buttons.first { $0.command != .delete }?.command
+        return [help].compactMap(\.self) + trouble.buttons.map { button in
+            .init(id: button.command.name, title: button.title, role: button.command == .delete ? .destructive : nil,
+                  isProminent: help == nil && button.command == first) { [weak self] in
+                self?.closeCard { self?.carryOut(button.command, on: message) }
             }
         }
     }
 
-    private func closeSendProblem(then action: @escaping @MainActor () -> Void) {
+    /// The place in the app where the person can do something about it. A
+    /// missing program has a card of its own (`followMissingProgram`).
+    private func helpAction(_ help: SendingRules.Help) -> SendProblemCard.Action? {
+        switch help {
+        case .step(let step):
+            guard let place = step.place, let openPlace else { return nil }
+            return .init(id: "help", title: place.title, role: nil, isProminent: true) { [weak self] in
+                self?.closeCard { openPlace(place) }
+            }
+        case .models:
+            guard creaturePanelModel != nil else { return nil }
+            return .init(id: "help", title: String(localized: .Projects.chatChooseModel), role: nil, isProminent: true) { [weak self] in
+                self?.closeCard { self?.openModelList() }
+            }
+        case .installProgram, .switchProgramOn, .chooseFolder, .allowProjectFiles, .other: return nil
+        }
+    }
+
+    private func closeCard(then action: @escaping @MainActor () -> Void) {
         missingProgramWatch = nil
         dismiss(animated: true)
         action()
     }
 
-    /// Removes a message the reader gave up on: from the outbox, so it is
-    /// never sent, from this device's records, and from the chat's list.
-    func deleteUnsent(_ record: SentMessage) async {
-        guard await outbox.delete(recordID: record.id) else { return }
-        if canTakeBack(record) { takeBack.take([record.clientMessageID ?? record.id]) }
-        compositions.finishSending(record.id)
-        adoptStoredSent(await store.remove(id: record.id, forSession: session))
-        refreshScreen()
+    func carryOut(_ command: SendingRules.Command, on message: SentMessage) {
+        Task { [own] in await own.carryOut(command, on: message.id) }
     }
 
-    /// Takes back a message that waits, then deletes it or puts it back in the
-    /// composer.
-    func takeBackWaiting(_ record: SentMessage, toEdit: Bool) async {
-        if toEdit, await !outbox.wantBack(recordID: record.id) {
-            onShortNote?(String(localized: .Projects.chatTakeBackFailed))
-            return
-        }
-        takeBack.takeWaiting(record.clientMessageID ?? record.id) { [weak self] stay in
-            guard let self else { return }
-            guard let stay else {
-                Task { toEdit ? await self.editUnsent(record) : await self.deleteUnsent(record) }
-                return
-            }
-            if stay != .unknown { outbox.stopWantingBack(recordID: record.id) }
-            if let words = stay.words(agentName: agentLabel) { onShortNote?(words) }
-        }
-    }
-
-    /// Puts a message that waits on this phone back in the composer.
-    private func editWaiting(_ record: SentMessage) async {
-        switch await outbox.takeWaitingForEditing(recordID: record.id) {
-        case let .taken(text, attachments): await putBackUnsent(record, text: text, attachments: attachments)
-        case let .stays(stay): if let words = stay.words(agentName: agentLabel) { onShortNote?(words) }
-        }
-    }
-
-    /// Puts a message that didn't go back in the composer for the reader to
-    /// change, before any words already there.
-    func editUnsent(_ record: SentMessage, problem: SendProblem? = nil) async {
-        let heldContent = await outbox.takeForEditing(recordID: record.id)
-        guard let content = heldContent
-            ?? (isWordsAlone(record) || problem?.isHostRefused == true && !outbox.hasPayloadForEditing(recordID: record.id)
-                ? (text: record.text, attachments: []) : nil) else { return }
-        if heldContent == nil, !(await outbox.delete(recordID: record.id)) { return }
-        if canTakeBack(record) { takeBack.take([record.clientMessageID ?? record.id]) }
-        await putBackUnsent(record, text: content.text, attachments: content.attachments)
-    }
-
-    private func putBackUnsent(_ record: SentMessage, text: String, attachments: [MessageAttachment]) async {
-        putBackUnsentWords(text)
+    /// The words and the files of a message that didn't go are in the field
+    /// again, before any that are there already.
+    private func putBack(_ words: String, _ files: [StagedComposerAttachment]) {
+        putBackUnsentWords(words)
         // Keep every refused file for editing, even when the model now takes fewer.
-        stagedAttachments += attachments.enumerated().map { index, attachment in
-            let preview = attachment.libraryVideo != nil && record.attachments.indices.contains(index)
-                ? record.attachments[index].thumbnail : nil
-            return StagedComposerAttachment(attachment: attachment, preview: preview)
-        }
-        compositions.finishSending(record.id)
+        stagedAttachments = files + stagedAttachments
         synchronizePreparedAttachmentCache()
         updateComposer()
+        loadRestoredThumbnails()
         if isInView, presentedViewController == nil { composerField.becomeFirstResponder() }
-        adoptStoredSent(await store.remove(id: record.id, forSession: session))
-        refreshScreen()
+    }
+}
+
+private extension SendingRules.Command {
+    var name: String {
+        switch self {
+        case .send: "send"
+        case .takeIn: "take-in"
+        case .tryNow: "try"
+        case .sendAgain: "again"
+        case .edit: "edit"
+        case .delete: "delete"
+        case .agree: "agree"
+        case .other(let name): name
+        }
+    }
+}
+
+extension ChatOwnMessages.Note {
+    /// Why a message couldn't be taken back or sent again.
+    func words(agentName: String) -> String {
+        switch self {
+        case .stays(.hasArrived): String(localized: .Chat.takeBackLate(name: agentName))
+        case .stays(.stillWaits), .stays(.other): String(localized: .Chat.takeBackFailed)
+        case .stays(.cannotBe): String(localized: .Chat.takeBackUnsupported(name: agentName))
+        case .isIncomplete: String(localized: .Chat.retryIncomplete)
+        case .notNow: String(localized: .Chat.retryUnavailable)
+        }
     }
 }

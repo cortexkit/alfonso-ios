@@ -181,6 +181,24 @@
         }
       }
     },
+    "cancel_costs_a_day": {
+      "comment": "On the card of a device that wants to join the person's account, and in the sheet before approving. The account service makes a cancelled device wait a day, so that nobody can ask again and again.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you cancel, this device can ask again only after 24 hours."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İsteği iptal ederseniz bu cihaz ancak 24 saat sonra yeniden istek gönderebilir."
+          }
+        }
+      }
+    },
     "cannot_answer_until_readded": {
       "comment": "Message on a card. To answer means to press “Approve” or “Cancel request”.",
       "extractionState": "manual",
@@ -1729,6 +1747,24 @@
         }
       }
     },
+    "leave_last_approver": {
+      "comment": "Warning in the question whether to remove this phone from the account: no device would be left that can approve another device.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After this, none of your devices can approve a new one."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bundan sonra hiçbir cihazınız yeni bir cihazı onaylayamaz."
+          }
+        }
+      }
+    },
     "leave_not_confirmed": {
       "comment": "Error after “Remove this phone”.",
       "extractionState": "manual",
@@ -2031,6 +2067,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cihazı şimdi kaldırmak için"
+          }
+        }
+      }
+    },
+    "reason_remove_computer": {
+      "comment": "Face ID or passcode reason for removing a computer or an app from the account. The placeholder is the name shown on the removal sheet.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove %(name)@ from your account"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ öğesini hesabınızdan kaldırın"
           }
         }
       }
