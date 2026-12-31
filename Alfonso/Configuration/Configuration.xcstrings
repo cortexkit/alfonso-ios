@@ -3356,7 +3356,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kısa bir not, %(name)@ için araçları kod içinden çağırmanın yolunu anlatır."
+            "value": "%(name)@, araçları kod içinden nasıl çağıracağını kısa bir nottan öğrenir."
           }
         }
       }
@@ -4004,7 +4004,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(skill)@ için şuna geri dön: %(choice)@"
+            "value": "%(skill)@ ayarını “%(choice)@” seçeneğine döndür"
           }
         }
       }

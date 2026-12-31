@@ -15,10 +15,10 @@ struct ConnectionsWireTests {
 
     @Test func fixtureInventoriesMatchTheProducerManifests() throws {
         let pins = [
-            ("connections-app-v1", "64f61a5afcca670b5a1ebd8ea27b11287a14f966a2eb4507f5f5de4b7fddc2ab", [:]),
-            ("person-action-rules-v1", "39eb209873fcffa0adf2baa64024e4efc7d3a3d7e0517ccf2e0bd067eaeabeb7",
-             ["README.md": "fbb8086d098374fd790cc0e9d969d1ee38919b190db61b023faae14a6cee3537"]),
-            ("connections-local-mcp-v1", "3d3da61eecfd563357aa4c3274927cc1c977964c44aded9c4d8490db3dd9f447", [:]),
+            ("connections-app-v1", "03fcadbd94af55969c290df05e928aa5e5823baeea624327d2976323edf2b12d", [:]),
+            ("person-action-rules-v1", "3a6f9f362e3440ebb1dff96f005a8a1d0d5e9bf8ec8b6fee78cf76fdf0a2e87d",
+             ["README.md": "4e0963cdd3063289002c65ece5d5b28a0aa7e42ed7f903928f38e5c9eb563c23"]),
+            ("connections-local-mcp-v1", "372d97fc4425071f05263a8f5992b05ee62592da0f54af06da5a31bfab476c91", [:]),
         ]
         for (name, manifestDigest, extras) in pins {
             let folder = Self.fixtures.appendingPathComponent(name)
@@ -188,7 +188,7 @@ struct ConnectionsWireTests {
 
     /// The row of a call that waited stays where it is and says how the waiting ended.
     @Test func aCallThatWaitedKeepsItsRowInTheHistory() throws {
-        let recording = try Self.fixture("person-action-rules-v1.1-pretag/history-of-calls-that-asked.json")
+        let recording = try Self.fixture("person-action-rules-v1/history-of-calls-that-asked.json")
         func page(_ name: String) throws -> Wire.AuditPage {
             let reply = try #require((recording[name] as? [String: Any])?["reply"])
             let page = try Self.decode(Wire.AuditPage.self, body: JSONSerialization.data(withJSONObject: reply), operation: .auditList)
@@ -341,7 +341,6 @@ struct ConnectionsWireTests {
             ("not_admitted", .policiesList, "caller_not_allowed", nil),
             ("check_unavailable", .rulesAdd, "operator_confirmation_unavailable", nil),
             ("policies_set_check_unavailable", .policiesSet, "operator_confirmation_unavailable", nil),
-            ("check_summary_too_long", .rulesAdd, "operator_confirmation_unavailable", nil),
             ("invalid_kind", .rulesAdd, "invalid_request", nil),
             ("invalid_scope", .rulesAdd, "invalid_request", nil),
             ("invalid_value", .rulesAdd, "invalid_target_value", .targetValue),

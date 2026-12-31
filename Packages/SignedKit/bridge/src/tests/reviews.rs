@@ -138,7 +138,7 @@ fn a_review_says_which_ticks_need_a_signature() {
     assert_eq!(c_count(review, &ALL), Ok(json!(0)));
     unsafe { signed_kit_free_review(review) };
     assert_eq!(ALIVE.get(), 0);
-    assert_eq!(signed_kit_max_picked(), phone_signed::MAX_PICKED);
+    assert_eq!(signed_kit_max_picked(), phone_signed::MAX_THINGS);
 }
 
 /// A promise that can't be read whole makes the review unreadable, and so does one that is there twice in the computer's bytes.

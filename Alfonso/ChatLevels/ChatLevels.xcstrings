@@ -3012,7 +3012,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yalnızca mesajlar. %(agent)@ çalışırken tek bir satır ne yaptığını söyler."
+            "value": "Yalnızca mesajlar. %(agent)@ çalışırken ne yaptığı tek satırda görünür."
           }
         }
       }

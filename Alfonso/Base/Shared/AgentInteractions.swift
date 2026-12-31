@@ -11,6 +11,14 @@ package struct AgentInteractions {
     package var donate: (INInteraction) -> Void = { $0.donate(completion: nil) }
     package var deleteAll: () -> Void = { INInteraction.deleteAll(completion: nil) }
 
+    /// The first picture that a process makes for iOS connects it to one of iOS's services, and the thread that makes it waits: 170 ms on a
+    /// simulator. In the middle of a send, the sent bubble stood still for that time and then jumped to its place. So a chat that comes on
+    /// screen makes one empty picture on another thread, once per process.
+    package static func connectAhead() { _ = connection }
+    private static let connection: Void = {
+        Task.detached(priority: .utility) { _ = INImage(imageData: Data()) }
+    }()
+
     package func messageSent(toAgent agentID: String, name: String) {
         let recipient = person(agentID: agentID, name: name)
         let intent = INSendMessageIntent(

@@ -4740,7 +4740,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ geri dönerse veya %(computer)@ bilgisayarında %(service)@ çalışmaya başlarsa bu veriler Fonsoya geri gelir."
+            "value": "%(name)@ geri dönerse veya %(computer)@ bilgisayarında %(service)@ çalışmaya başlarsa Fonso bu verilere yeniden kavuşur."
           }
         }
       }
@@ -4758,7 +4758,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ geri dönerse veya diğer bilgisayarda %(service)@ çalışmaya başlarsa bu veriler Fonsoya geri gelir."
+            "value": "%(name)@ geri dönerse veya diğer bilgisayarda %(service)@ çalışmaya başlarsa Fonso bu verilere yeniden kavuşur."
           }
         }
       }
@@ -5730,7 +5730,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(source)@ bilgisayarında %(name)@ için artık taşınma yok."
+            "value": "%(source)@ bilgisayarında %(name)@ için süren bir taşınma kalmadı."
           }
         }
       }
@@ -8250,7 +8250,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm geçmişi %(harness)@ programında %(model)@ modeliyle açılan yeni sohbete aktarılırken %(name)@ duraklar. Belleğini korur ve orada çalışmaya devam eder. Bu sırada gönderdiğiniz mesajlar geçiş bitince ulaşır. İkinci bir geçişle Fonsoyu geri alabilirsiniz."
+            "value": "Tüm geçmişi %(harness)@ programında %(model)@ modeliyle açılan yeni sohbete aktarılırken %(name)@ duraklar. Belleğini korur ve orada çalışmaya devam eder. Bu sırada gönderdiğiniz mesajlar geçiş bitince ulaşır. Bir kez daha geçiş yaparak Fonsoyu eski programına döndürebilirsiniz."
           }
         }
       }
@@ -8970,7 +8970,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ yeni planı, önbellek yeniden oluşturulduğunda kullanmaya başlayacak."
+            "value": "%(name)@ yeni planı önbellek bir daha oluşturulduğunda kullanmaya başlayacak."
           }
         }
       }
@@ -10896,7 +10896,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapalı"
+            "value": "Çalışmıyor"
           }
         }
       }
@@ -10914,7 +10914,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kapalı · %(age)@ kapandı"
+            "value": "Çalışmıyor · %(age)@ durdu"
           }
         }
       }
@@ -11022,7 +11022,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Sonuç"
+            "value": "Çıktı"
           }
         }
       }

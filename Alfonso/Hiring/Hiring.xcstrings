@@ -968,7 +968,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeni Fonso bu Fonsoya bağlanamaz. Sorumlular birbirine döngü oluşturacak şekilde bağlanmış olur."
+            "value": "Yeni Fonso bu Fonsoya bağlanamaz, yoksa dolaylı olarak kendisine bağlı olur."
           }
         }
       }

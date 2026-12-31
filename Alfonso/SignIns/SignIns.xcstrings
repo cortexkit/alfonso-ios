@@ -936,7 +936,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ UTF-8 %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ UTF-8 %#@count@"
           },
           "substitutions": {
             "count": {
@@ -998,7 +998,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1078,7 +1078,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1118,7 +1118,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %(unit)@."
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %(unit)@."
           }
         }
       }
@@ -1158,7 +1158,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1220,7 +1220,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1282,7 +1282,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1344,7 +1344,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ UTF-16 %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ UTF-16 %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1406,7 +1406,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {
@@ -1468,7 +1468,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı kaldırılır: %(amount)@ %#@count@"
+            "value": "Kaydederseniz aylık ücretsiz kullanım hakkı bilgisi silinir: %(amount)@ %#@count@"
           },
           "substitutions": {
             "count": {

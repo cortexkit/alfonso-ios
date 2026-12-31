@@ -601,7 +601,7 @@ unsafe fn input<'a>(bytes: *const u8, len: usize) -> &'a [u8] {
 /// The most permissions that one signature can be over when the person has put them together: by ticks, and by "Confirm…".
 #[unsafe(no_mangle)]
 pub extern "C" fn signed_kit_max_picked() -> usize {
-    phone_signed::MAX_PICKED
+    phone_signed::MAX_THINGS
 }
 
 /// Reads a card and says what's on it.

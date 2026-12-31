@@ -344,7 +344,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(confirmer)@, “%(claimed)@” adlı bir bilgisayar önerdi (anahtar kodu: %(fingerprint)@). Kod hesabınızın listesinde yok, bu yüzden o bilgisayar eşleştirme listesine alınmadı."
+            "value": "%(confirmer)@, “%(claimed)@” adlı bir bilgisayar önerdi (anahtar: %(fingerprint)@). Bu anahtar hesabınızın listesinde yok, bu yüzden o bilgisayar eşleştirme listesine alınmadı."
           }
         }
       }
@@ -362,7 +362,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(confirmer)@ bir bilgisayar önerdi (anahtar kodu: %(fingerprint)@). Kod hesabınızın listesinde yok, bu yüzden o bilgisayar eşleştirme listesine alınmadı."
+            "value": "%(confirmer)@ bir bilgisayar önerdi (anahtar: %(fingerprint)@). Bu anahtar hesabınızın listesinde yok, bu yüzden o bilgisayar eşleştirme listesine alınmadı."
           }
         }
       }

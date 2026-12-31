@@ -800,7 +800,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odayı herkes için kapatırsınız. Bu işlemi geri alamazsınız."
+            "value": "Oda herkes için kapanır. Bunu geri alamazsınız."
           }
         }
       }

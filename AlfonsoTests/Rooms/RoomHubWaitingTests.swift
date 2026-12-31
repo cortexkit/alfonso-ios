@@ -190,11 +190,13 @@ struct RoomHubWaitingTests {
                     await model.openRoom(Self.roomID)
                     try await show(RoomScreenController(model: model, roomId: Self.roomID))
                 }
-                func updateRoom(_ data: Data) async throws {
+                func updateRoom(_ data: Data, until isShown: () -> Bool) async throws {
                     client.replies[.roomsReadForUser] = data
                     await model.refreshOpenRoom()
-                    try await Task.sleep(for: .milliseconds(100))
-                    window.layoutIfNeeded()
+                    try #require(await WatchTestSupport.eventually {
+                        window.layoutIfNeeded()
+                        return isShown()
+                    }, "the room didn't show its new reading")
                 }
                 func label(_ text: String) throws -> UILabel {
                     try #require(Self.views(UILabel.self, in: window).first { $0.text == text }, "missing \(text)")
@@ -226,11 +228,14 @@ struct RoomHubWaitingTests {
                 }
                 try check("room")
 
-                try await updateRoom(waitingRead)
-                #expect(UIKitComparison.accessibility(in: window).contains { $0.label?.contains(Self.waiting) == true })
+                try await updateRoom(waitingRead) {
+                    UIKitComparison.accessibility(in: window).contains { $0.label?.contains(Self.waiting) == true }
+                }
                 try check("post")
 
-                try await updateRoom(Self.bytes(combined))
+                try await updateRoom(Self.bytes(combined)) {
+                    Self.views(UILabel.self, in: window).contains { $0.text == "This room stopped syncing with your other computers." }
+                }
                 let bottom = try label(Self.examples[1].1)
                 let top = try label("This room stopped syncing with your other computers.")
                 #expect(top.convert(top.bounds, to: window).maxY < bottom.convert(bottom.bounds, to: window).minY)

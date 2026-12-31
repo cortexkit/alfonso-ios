@@ -136,7 +136,7 @@ struct ConnectionsPageTests {
                       ("list-of-removed-permissions", "Service Connections can’t start, because its list of revoked permissions is damaged")], [1, 2])
     func aDamagedServiceSaysWhyItListsNothing(_ damage: (String, String), computers: Int) async throws {
         let recorded = try JSONSerialization.jsonObject(with: Data(contentsOf: TestFolders.fixtures
-            .appendingPathComponent("damaged-store-v1-pretag/\(damage.0).json")))
+            .appendingPathComponent("damaged-store-v1/\(damage.0).json")))
         let refusal = try ConnectionsFixture.data(#require((recorded as? [String: Any])?["refused_call"] as? [String: Any]))
         let home = ConnectionsFixtureClient(), test = ConnectionsFixtureClient("test")
         await home.respond(.connectionsOverview, .refusal(refusal))

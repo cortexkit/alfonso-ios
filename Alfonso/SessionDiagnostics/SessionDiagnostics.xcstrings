@@ -820,7 +820,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bağlam ve Bellek Yöneticisi, bu bilgisayarda sohbet bağlamının dağılımını gösteremiyor."
+            "value": "Bağlam ve Bellek Yöneticisi bu sohbetin bağlam dağılımını burada gösteremiyor."
           }
         }
       }

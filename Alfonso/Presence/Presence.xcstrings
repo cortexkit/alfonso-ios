@@ -104,7 +104,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Reddederseniz istek tüm cihazlarda sona erer. Sayfayı burada kapatırsanız istek diğer cihazlarda açık kalır."
+            "value": "Reddederseniz istek tüm cihazlarda sona erer. Burada yalnızca sayfayı kapatırsanız istek diğer cihazlarda açık kalır."
           }
         }
       }

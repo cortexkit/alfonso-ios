@@ -154,11 +154,11 @@ struct AgentWorkCardReferenceTests {
         }
         let folded = try #require(brief(in: sheet.view))
         #expect(folded.textContainer.maximumNumberOfLines == 6)
-        try press("Show all", in: sheet.view, window: window)
+        try await press("Show all", in: sheet.view, window: window)
         #expect(control("Show all", in: sheet.view) == nil)
         let expanded = try #require(brief(in: sheet.view))
         #expect(expanded.textContainer.maximumNumberOfLines == 0)
-        try press("Show how it ran", in: sheet.view, window: window)
+        try await press("Show how it ran", in: sheet.view, window: window)
         try #require(await WatchTestSupport.eventually { presenter.presentedViewController == nil })
         return result
     }
@@ -170,12 +170,16 @@ struct AgentWorkCardReferenceTests {
         return view.subviews.lazy.compactMap { control(label, in: $0) }.first
     }
 
-    private func press(_ label: String, in view: UIView, window: UIWindow) throws {
-        window.layoutIfNeeded()
+    /// Waits until a finger would reach the button: on a slow machine the sheet still grows when a part of a second is over.
+    private func press(_ label: String, in view: UIView, window: UIWindow) async throws {
         let button = try #require(control(label, in: view))
-        let point = button.convert(CGPoint(x: button.bounds.midX, y: button.bounds.midY), to: window)
-        let hit = window.hitTest(point, with: nil)
-        try #require(hit === button || hit?.isDescendant(of: button) == true, "\(label) misses at \(point)")
+        func isReached() -> Bool {
+            window.layoutIfNeeded()
+            let point = button.convert(CGPoint(x: button.bounds.midX, y: button.bounds.midY), to: window)
+            let hit = window.hitTest(point, with: nil)
+            return hit === button || hit?.isDescendant(of: button) == true
+        }
+        try #require(await WatchTestSupport.eventually { isReached() }, "nothing reaches \(label)")
         button.sendActions(for: .touchUpInside)
     }
 

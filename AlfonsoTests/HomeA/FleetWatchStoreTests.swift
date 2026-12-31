@@ -463,9 +463,11 @@ struct FleetWatchStoreTests {
         #expect(await eventually { await computer.identityOpens.count == 2 })
         older.cancel()
         await older.value
-        _ = try await store.fetch()
-        #expect(await eventually { await computer.identityOpens.count == 3 },
-                "the older run's ending dropped the newer run's watch")
+        // Read again and again, as in the app: on a slow machine the first answer can come before the newer run waits for one.
+        #expect(await eventually {
+            _ = try? await store.fetch()
+            return await computer.identityOpens.count == 3
+        }, "the older run's ending dropped the newer run's watch")
         newer.cancel()
         await newer.value
     }

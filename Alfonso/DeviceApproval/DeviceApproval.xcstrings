@@ -896,7 +896,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesabınız kaldırma isteğini aldı ama işlem bitmedi. “Şimdi kaldır” düğmesine yeniden dokunun."
+            "value": "Hesabınız kaldırma isteğini aldı ama cihaz henüz kaldırılmadı. Tamamlamak için cihazı yeniden kaldırın."
           }
         }
       }
@@ -1778,7 +1778,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaldırma isteği hesabınıza ulaşmamış olabilir. Henüz doğrulanmadı."
+            "value": "Kaldırma isteği hesabınıza ulaşmamış olabilir. Telefonun kaldırıldığı henüz doğrulanmadı."
           }
         }
       }

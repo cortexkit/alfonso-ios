@@ -32,12 +32,11 @@ its actual reply. `rules_add` and `rules_add_unchanged` show allow checks;
 a check and `policies_set_allow` widens with a check. A `block` or `ask_first`
 that holds back less than what is set now asks, too, with the same replies as
 `allow`: `ask_first` where the action, or every action (`*`), is blocked
-(`policies_set_ask_first_where_blocked`). Its summary then reads like "Stop blocking calls to send mail with Test Mail (work);
-ask first unless you always allowed it". If the settings change while the person
+(`policies_set_ask_first_where_blocked`). Its summary then reads like "stop blocking Send mail in Test Mail (work). It asks you first then, unless you always allowed it". If the settings change while the person
 answers, the reply is `operator_confirmation_unavailable` and nothing is saved.
 `rules_add_stopped_by_deny` refuses an allow covered by the new domain deny
 before asking the person to verify and returns the deny's ID in `detail.rule_id`.
-The confirmation summaries use the action wording from the manifest and the
+The confirmation summaries use a reviewed action title or wording and the
 connection display name, including the account label in `Test Mail (work)`.
 They do not show internal connection IDs or action selectors.
 
@@ -52,7 +51,8 @@ They do not show internal connection IDs or action selectors.
 - `unknown_connection`, `unknown_action`, and `foreign_connection` show lookup
   refusals. The foreign connection is reported as unknown, not as somebody
   else's connection.
-- `check_summary_too_long` and `store_failure` show two other error paths.
+- `check_with_shortened_target` shows the English check when a target is too long
+  to display in full. `store_failure` shows the store error path.
 
 `policies_list` rows include the action's own `setting` (formerly `effect`,
 null when unset), the catalog `default`, and the `in_force` effect (formerly
@@ -86,6 +86,18 @@ short per-action `title` as the policy rows. The sample has a call that was
 allowed, one whose card ran out without an answer (`consent_expired`) and one
 whose card was withdrawn (`consent_withdrawn`). Nobody refused the last two,
 although their `verdict_code` is `refused`: show their `reason`.
+
+A call that asked reads `held` only while its request is open. After that it
+reads `allowed` with `approved_by_person`, or `refused` with `consent_denied`,
+`approval_expired` or `approval_withdrawn`. The call sent after a yes has no
+entry of its own. Versions before 0.1.23 kept `held` for good and added that
+second entry.
+
+`history-of-calls-that-asked.json` records that with real calls of a code program: two that wait
+(`first_page`), one that wasn't allowed and one that was allowed and ran (`second_page_after_an_answer`),
+then the first page once more, on which a waiting call has got its yes. Its row keeps its `journal_id`
+and its place. `ended_without_an_answer` has a call whose card ran out and one that ended because the
+plugin was turned off for the Fonso. Its request IDs and times are replaced by fixed ones.
 
 The captures normalize generated rule IDs and the audit entries' timestamps.
 All other fields come from the handlers unchanged.

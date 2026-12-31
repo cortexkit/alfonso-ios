@@ -386,13 +386,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "What stays: usage and billing records, for 13 months. Packages you published in the catalog stay, and nothing new can be published under your name."
+            "value": "What stays: usage and billing records, for 13 months, without your name. Packages you published in the catalog stay, and nothing new can be published under your name."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kullanım ve fatura kayıtları 13 ay saklanır. Katalogda yayımladığınız paketler kalır, ama adınıza yeni bir şey yayımlanamaz."
+            "value": "Kullanım ve fatura kayıtları, adınız olmadan 13 ay saklanır. Katalogda yayımladığınız paketler kalır, ama adınıza yeni bir şey yayımlanamaz."
           }
         }
       }

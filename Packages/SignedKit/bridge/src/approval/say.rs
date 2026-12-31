@@ -187,6 +187,7 @@ enums! {
         Self::Expired => "expired" (),
         Self::Withdrawn => "withdrawn" (),
         Self::AccessAdded => "access_added" (),
+        Self::PersonStopped => "person_stopped" (),
         Self::ApprovalRecorded => "approval_recorded" (),
     }
     Outcome {

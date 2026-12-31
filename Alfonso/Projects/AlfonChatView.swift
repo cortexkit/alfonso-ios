@@ -836,6 +836,8 @@ final class AlfonChatViewController: UIViewController {
         // The next chat to open, and the next message, find their bubbles and
         // reply text views made.
         ChatRowViewPool.fill()
+        // The first message finds the connection that its picture for iOS needs.
+        if !isReadOnly, AppStores.current.reachesOutside { AgentInteractions.connectAhead() }
         #if DEBUG
         if let window = view.window { TouchLineIndicator.installIfRequested(in: window) }
         #endif

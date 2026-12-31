@@ -760,6 +760,8 @@ extension ApprovalMachine {
         case expired
         case withdrawn
         case accessAdded
+        /// The person stopped the Fonso that had asked.
+        case personStopped
         /// The yes to a recovery key was taken down. It says nothing about whether the key has arrived.
         case approvalRecorded
     }

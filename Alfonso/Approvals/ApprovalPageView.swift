@@ -1012,7 +1012,7 @@ private extension ApprovalMachine.Settled {
     var symbol: String {
         switch how {
         case .allowed, .accessAdded, .approvalRecorded: "checkmark.circle"
-        case .declined, .withdrawn: "xmark.circle"
+        case .declined, .withdrawn, .personStopped: "xmark.circle"
         case .expired: "clock"
         case .unclear: "questionmark.circle"
         }

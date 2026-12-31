@@ -183,6 +183,7 @@ fn success(value: Value) -> Reply {
 /// The optional parts of a request that the iPhone draws. The machine and the declared features have to agree about them.
 pub(crate) const DRAWS: phone_approval::Draws = phone_approval::Draws {
     folder_choice: true,
+    program_input: true,
 };
 
 /// Makes one machine from the times and the complete log of recovery keys that this phone has said yes to and whose end isn't known.

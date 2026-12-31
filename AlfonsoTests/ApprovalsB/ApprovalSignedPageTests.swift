@@ -237,7 +237,8 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
 
     /// A yes that needs a second tap says so on its button, and only the second one asks for the signature.
     @Test func theYesNamesItsLengthAndAsksForASignature() async throws {
-        for file in ["grant-card-batch-v2/two-records.json", "config-plan-authors-v1/two-changes.json"] {
+        let most = "grant-card-batch-v2.1-pretag/most-records.json"  // 64 permissions, the most that one signature is over.
+        for file in ["grant-card-batch-v2/two-records.json", most, "config-plan-authors-v1/two-changes.json"] {
             let phone = try ApprovalSignedPageTestsHelpers.open(try #require(try RecordedApprovalCards.cards(in: file, isSigned: true).first).data)
             phone.advance(1_000)
             let why = phone.words?.signed?.noYes.map { ApprovalText(now: phone.now).plain($0) } ?? []
