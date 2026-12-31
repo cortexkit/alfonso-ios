@@ -9,6 +9,25 @@ import UIKit
         try await walk()
     }
 
+    /// Home is built anew when a computer comes or goes. The person who does that is on Computers.
+    @Test func thePageStaysWhenAComputerComesOrGoes() throws {
+        var account = "signed-in"
+        let (_, router) = makeRouter([], account: { account })
+        let host = try ConnectionsPageHost(router.navigation)
+        defer { router.stop(); host.close() }
+        let before = try #require(router.home?.shell)
+        before.show(.computers)
+        router.replaceHome()
+        let after = try #require(router.home?.shell)
+        #expect(after !== before && after.section == .computers)
+        #expect(after.children.contains { $0 is ComputersController })
+        // Another account begins with its Fonsos.
+        account = "another-account"
+        router.replaceHome()
+        host.window.layoutIfNeeded()
+        #expect(router.home?.shell?.section == .alfonsos)
+    }
+
     @Test func aServiceWithNoSignInOpensItsOwnRulesAndHistory() async throws {
         let client = ConnectionsFixtureClient()
         await client.respond(.connectorsList, .body(ConnectionsFixture.data(["rows": []])))
@@ -574,7 +593,17 @@ import UIKit
         #expect(!host.texts().contains { $0.contains("PRIVATE-") || $0 == "target_denied" })
         try host.tap("connection-see-all")
         let history = try #require(navigation.topViewController as? ConnectionHistoryPage)
-        try await readTestProgress { model.history.entries.count == 50 }
+        let audits = await selected.calls.filter { $0.method == FedOperation.auditList.rawValue }.count
+        try await readTestProgress(describing: {
+            let scene = host.window.windowScene.map { "\($0.activationState.rawValue)" } ?? "none"
+            return """
+                the history wasn't read: selected \(model.selectedKey.map { "\($0)" } ?? "nothing"), details \(model.detailState), \
+                loading \(model.history.isLoading), problem \(model.history.problem.map { "\($0)" } ?? "none"), \
+                current visit \(model.presentation.map(model.isCurrentVisit) ?? false), accepted \(model.presentation.map(model.accepts) ?? false), \
+                \(audits) audit reads before, scene \(scene), on top \(navigation.topViewController === history), \
+                on screen \(history.viewIfLoaded?.window != nil), page's parent \(page.parent != nil)
+                """
+        }) { model.history.entries.count == 50 }
         try await settle(navigation)
         #expect(!host.texts().contains { $0.contains("PRIVATE-") || $0 == "target_denied" })
         try host.tap("connection-history-0")

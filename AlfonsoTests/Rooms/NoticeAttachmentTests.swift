@@ -258,6 +258,19 @@ import Testing
         #expect(store.readFailureSentences.isEmpty)
     }
 
+    /// The bell already says that the pairing ended. "Trying again" beside it would be wrong.
+    @Test func aComputerThatEndedItsPairingIsNotCalledUnread() async throws {
+        let home = NoticeTestClient(page: try NoticeTestData.page([])), away = NoticeTestClient(page: try NoticeTestData.page([]))
+        var ended: Set<String> = []
+        let store = NoticeStore(computers: [.init(id: "key-home", name: "home-mac", client: home),
+                                          .init(id: "key-away", name: "Studio", client: away)], hasEndedPairing: { ended.contains($0) })
+        await away.enqueue(.noticeList, .error(.moduleError(code: "revoked")))
+        await store.refresh()
+        #expect(store.readFailureSentences == ["Couldn't read notices from Studio. Trying again."] && !store.showsEmptyNotices)
+        ended = ["key-away"]
+        #expect(store.readFailureSentences.isEmpty && store.showsEmptyNotices)
+    }
+
     @Test func firstFailedReadIsNotAnEmptyListAndDoesNotChangeTheFleetCount() async throws {
         let client = NoticeTestClient(page: try NoticeTestData.page([]))
         let store = NoticeStore(computers: [.init(id: "key-home", name: "home-mac", client: client)])

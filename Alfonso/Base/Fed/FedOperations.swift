@@ -397,6 +397,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case mediaUploadAppend = "media.upload_append"
     case mediaUploadStatus = "media.upload_status"
     case mediaUploadCommit = "media.upload_commit"
+    /// A recording has begun, so its engine on the computer can get ready.
+    case mediaPrepare = "media.prepare"
     case mediaSubmit = "media.submit"
     case mediaStatus = "media.status"
     case mediaResult = "media.result"
@@ -453,8 +455,11 @@ package enum FedOperation: String, CaseIterable, Sendable {
 
     package var schedulesAsRead: Bool { dispatch == .queuedRead }
     package var isMutation: Bool { dispatch == .mutation }
-    // Folder locations are optional; don't wait for a relay retry to label hiring places.
-    package var waitsForRelayRetry: Bool { !isMutation && dispatch != .writeFlowRead && self != .projectComputers }
+    // Neither exception is worth the wait for the relay to be tried again: the page for hiring a Fonso shows its folders without knowing
+    // which other computers have them, and `mediaPrepare` is of no use once the recording is over.
+    package var waitsForRelayRetry: Bool {
+        !isMutation && dispatch != .writeFlowRead && self != .projectComputers && self != .mediaPrepare
+    }
 
     /// Not every read can use the plain-call queue. Conversely, an operation
     /// the catalog calls a query can act like a mutation: `realtime.token` mints a key.
@@ -505,7 +510,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .pushSenderKeys, .pushSecretsRead, .secretList, .secretHome, .secretCopiesCheck, .secretCopies,
              .connectDescribe, .connectorsList, .planPrices, .harnessStatus,
              .contextForAgent,
-             .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
+             .mediaPrepare, .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
              .userGet, .userScopeInventory, .projectComputers:
             return .queuedRead
 

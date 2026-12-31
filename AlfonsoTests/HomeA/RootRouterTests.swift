@@ -200,7 +200,14 @@ struct RootRouterTests: AsyncPredicateTestWaits {
                 } else {
                     sheet = nil
                     root.showConnectionSettings()
-                    try #require(await eventually { root.coverage.connectionSettings })
+                    let covered = await eventually { root.coverage.connectionSettings }
+                    try #require(covered, """
+                        the page didn't open: cover \(String(describing: root.currentCover)), \
+                        presents \(String(describing: root.presentedViewController)), \
+                        opening \(root.presentedViewController?.isBeingPresented == true), \
+                        closing \(root.presentedViewController?.isBeingDismissed == true), \
+                        in a window \(root.viewIfLoaded?.window != nil), scene \(scene.activationState.rawValue)
+                        """)
                     await removeLocal()
                 }
                 try #require(await eventually { root.children.contains { $0 is PairingFlowController } && root.router.home == nil })

@@ -682,7 +682,7 @@ final class AppEnvironment {
 
     /// The names and the language for what the app says about messages that haven't arrived.
     private var wordsForSending: SendingRules.Around {
-        let names = computerDisplayNames, fonsos = stores.agentCreatures.names
+        let names = computerDisplayNames, fonsos = stores.agentCreatures.namesByAgentID
         let computers = computerClients.compactMap { entry in names.label(for: entry.computer.id).map { (entry.computer.id, $0) } }
         return .init(languages: Bundle.main.preferredLocalizations, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone,
                      isOffline: isOffline, computers: Dictionary(uniqueKeysWithValues: computers), fonsos: fonsos)

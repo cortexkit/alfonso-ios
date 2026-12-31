@@ -33,6 +33,11 @@ import UIKit
         #expect(newest.options?.map(\.label) == ["Ship now", "Hold until you review the diff"])
     }
 
+    /// A level that only a newer version of Agent Coordination knows is shown as the computer sent it, with a capital.
+    @Test func aQuestionsUrgencyIsSaidInTheAppsOwnWords() {
+        #expect(["low", "high", "urgent", "critical"].map(AskOpeningSections.urgency) == ["Low", "High", "Urgent", "Critical"])
+    }
+
     @Test func askGetReturnsRecordAndNilForUnknown() async throws {
         let client = FixtureManagementClient()
         let known = try await client.ask(requestID: "ask_fixture_release")

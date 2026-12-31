@@ -115,6 +115,7 @@ struct VoiceMessageSessionTests {
         var result: Result<String, VoiceTranscriptionFailure> = .success("Hello there")
         let store: VoiceRecordingStore
         let recorder = FakeVoiceRecorder()
+        var prepared = 0
         var session: VoiceMessageSession!
 
         init(microphone: VoicePermissions.State = .granted) {
@@ -128,6 +129,7 @@ struct VoiceMessageSessionTests {
                     guard let self else { throw CancellationError() }
                     return try self.result.get()
                 },
+                prepare: { [weak self] in self?.prepared += 1 },
                 now: { [weak self] in self?.now ?? 0 },
                 microphone: { microphone }, requestMicrophone: { false },
                 haptic: { [weak self] in self?.haptics.append($0) })
@@ -138,6 +140,24 @@ struct VoiceMessageSessionTests {
         func settle() async {
             for _ in 0..<200 where session.phase == .transcribing { try? await Task.sleep(for: .milliseconds(5)) }
         }
+    }
+
+    /// Once for each recording and when it begins, not when it's turned into text. A hold that records nothing says nothing.
+    @Test func theComputerHearsThatARecordingBegins() async {
+        let harness = Harness()
+        harness.session.startBlocked = { true }
+        harness.session.handle(.began)
+        harness.session.startBlocked = { false }
+        harness.session.handle(.began)
+        #expect(await WatchTestSupport.eventually { harness.prepared == 1 })
+        #expect(harness.session.phase == .recording)
+        harness.now += 2
+        harness.session.handle(.ended(CGPoint(x: 20, y: 20), button))
+        await harness.settle()
+        #expect(harness.texts == ["Hello there"] && harness.prepared == 1)
+        harness.session.handle(.began)
+        #expect(await WatchTestSupport.eventually { harness.prepared == 2 })
+        harness.session.close()
     }
 
     /// One microphone: while something else holds it, such as a call, a hold

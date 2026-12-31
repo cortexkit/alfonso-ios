@@ -320,7 +320,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silme işlemi en erken 48 saat sonra başlayacak."
+            "value": "Hesabınız en erken 48 saat sonra silinmeye başlayacak."
           }
         }
       }
@@ -392,7 +392,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kullanım ve fatura kayıtları, adınız olmadan 13 ay saklanır. Katalogda yayımladığınız paketler kalır, ama adınıza yeni bir şey yayımlanamaz."
+            "value": "Kullanım ve fatura kayıtları adınıza yer verilmeden 13 ay saklanır. Katalogda yayımladığınız paketler kalır ama adınıza yeni bir şey yayımlanamaz."
           }
         }
       }
@@ -428,7 +428,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesabınız silinir. CortexKit hizmetinin hesabınız için çevrimiçi sakladığı her şey de silinir: oturumlar, cihazlar, bildirimler, GitHub bağlantıları, hizmetin derleme için size ödünç verdiği bilgisayarlar ve bulut yedekleri."
+            "value": "Hesabınızla birlikte CortexKit’in hesabınız için çevrimiçi sakladığı her şey silinir: oturumlar, cihazlar, bildirimler, GitHub bağlantıları, derlemeler için size ödünç verdiği bilgisayarlar ve bulut yedekleri."
           }
         }
       }

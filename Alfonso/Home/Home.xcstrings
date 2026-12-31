@@ -350,7 +350,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz çıktı yok. Bu Fonso ile incelemekte olduğunuz dosyalar ve Fonsonun hazırladıkları burada görünür."
+            "value": "Henüz çıktı yok. Bu Fonso ile incelediğiniz dosyalar ve Fonsonun hazırladıkları burada görünür."
           }
         }
       }
@@ -368,7 +368,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En son okunan çıktılar gösteriliyor. Son yenileme başarısız oldu."
+            "value": "Yenilenemedi. Son okunan çıktılar gösteriliyor."
           }
         }
       }
@@ -530,7 +530,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsoları, bilgisayarın en son bildirdiği haliyle görünüyor."
+            "value": "Fonsoların son bildirilen durumu gösteriliyor."
           }
         }
       }
@@ -1526,7 +1526,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En son okunan pano gösteriliyor. Son yenileme başarısız oldu."
+            "value": "Pano yenilenemedi. Son okunan hali gösteriliyor."
           }
         }
       }
@@ -2798,7 +2798,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dışarıya bağlı bekleme sona erdi"
+            "value": "Artık dışarıdan bir şey beklemiyor"
           }
         }
       }
@@ -7314,7 +7314,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bağlam bir daha küçültülünce uygula"
+            "value": "Bağlam küçültülünce uygula"
           }
         }
       }

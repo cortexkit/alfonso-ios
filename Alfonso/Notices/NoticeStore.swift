@@ -57,8 +57,12 @@ final class NoticeStore {
     /// Counts complete sorts in tests without observing individual comparisons.
     @ObservationIgnored var noticeSortDidRun: (() -> Void)?
 
-    init(computers: [Computer], noticeReadGap: Duration = PollCadence.active) {
+    @ObservationIgnored private let hasEndedPairing: (String) -> Bool
+
+    init(computers: [Computer], noticeReadGap: Duration = PollCadence.active,
+         hasEndedPairing: @escaping (String) -> Bool = { EndedPairings.computers().contains($0) }) {
         self.computers = computers
+        self.hasEndedPairing = hasEndedPairing
         pacer = NoticeReadPacer(gap: noticeReadGap)
     }
 
@@ -99,11 +103,11 @@ final class NoticeStore {
         computers.flatMap { computer in (muted[computer.id] ?? []).map { LocatedNoticeMute(computer: computer.id, mute: $0) } }
     }
     var readFailureSentences: [String] {
-        computers.filter { failedReads.contains($0.id) }.map {
-            String(localized: .Notices.noticesNotRead(name: $0.name))
-        }
+        unreadComputers.map { String(localized: .Notices.noticesNotRead(name: $0.name)) }
     }
-    var showsEmptyNotices: Bool { notices.isEmpty && failedReads.isEmpty }
+    /// The computers that couldn't be read and are tried again. One that ended its pairing isn't: the bell says that about it.
+    private var unreadComputers: [Computer] { computers.filter { failedReads.contains($0.id) && !hasEndedPairing($0.id) } }
+    var showsEmptyNotices: Bool { notices.isEmpty && unreadComputers.isEmpty }
     func notice(_ key: NoticeKey) -> LocatedNotice? { noticesByKey[key] }
 
     func attachmentScope(for key: NoticeKey) -> ChatLinkScope? {

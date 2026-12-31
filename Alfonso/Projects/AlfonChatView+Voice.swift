@@ -6,7 +6,8 @@ import UniformTypeIdentifiers
 extension AlfonChatViewController {
     func makeVoiceSession() -> VoiceMessageSession {
         let transcriber = VoiceTranscriber(transport: client.voiceTransport, phone: OnDeviceSpeechRecognizer())
-        return VoiceMessageSession(transcribe: { job in try await transcriber.transcribe(job) })
+        return VoiceMessageSession(transcribe: { job in try await transcriber.transcribe(job) },
+                                   prepare: { await transcriber.prepare() })
     }
 }
 

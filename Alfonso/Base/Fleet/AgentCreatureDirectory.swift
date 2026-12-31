@@ -41,11 +41,11 @@ package final class AgentCreatureDirectory {
         }
     }
 
+    /// The Fonsos that run, by the session they run in.
     package private(set) var entries: [String: Entry] = [:]
-    /// Each known Fonso's name, by its id.
-    package var names: [String: String] {
-        Dictionary(entries.values.map { ($0.agentID, $0.name) }, uniquingKeysWith: { first, _ in first })
-    }
+    /// The Fonsos without a known session, by their id: those that don't run, and those whose status their computer can't report. A
+    /// request or a message of theirs still names them.
+    private var others: [String: Entry] = [:]
     /// Stopped agents still own notices and asks even without a session entry.
     package private(set) var projectsByAgentID: [String: ProjectInformation] = [:]
     /// The name of each workspace that has an agent, by its id.
@@ -74,8 +74,8 @@ package final class AgentCreatureDirectory {
         }
     }
 
-    /// Replaces what the directory knows with the fleet's prepared appearances.
-    package func update(_ agents: [Agent], projects: [String: ProjectInformation] = [:], workspaceNames: [String: String] = [:]) {
+    /// Replaces what the directory knows with the fleet's prepared appearances. `others` have no known session.
+    package func update(_ agents: [Agent], others: [Entry] = [], projects: [String: ProjectInformation] = [:], workspaceNames: [String: String] = [:]) {
         if self.workspaceNames != workspaceNames { self.workspaceNames = workspaceNames }
         let fromSessions = Dictionary(agents.compactMap { agent in
             agent.projectInformation.map { (agent.agentID, $0) }
@@ -92,6 +92,8 @@ package final class AgentCreatureDirectory {
                 computerName: agent.computerName)
         }
         if next != entries { entries = next }
+        let nextOthers = Dictionary(others.map { ($0.agentID, $0) }, uniquingKeysWith: { first, _ in first })
+        if nextOthers != self.others { self.others = nextOthers }
     }
 
     package func entry(harness: String?, session: String?) -> Entry? {
@@ -109,7 +111,7 @@ package final class AgentCreatureDirectory {
 
     package func entry(agentID: String?) -> Entry? {
         guard let agentID, !agentID.isEmpty else { return nil }
-        return entries.values.first { $0.agentID == agentID }
+        return entries.values.first { $0.agentID == agentID } ?? others[agentID]
     }
 
     /// The creature the phone shows for an agent, or nil when it has none.
@@ -122,9 +124,10 @@ package final class AgentCreatureDirectory {
         return entries.values.first { $0.name.caseInsensitiveCompare(name) == .orderedSame }?.agentID
     }
 
-    /// Each running agent's name, by its agent id.
+    /// Each known Fonso's name, by its id, whether it runs or not.
     package var namesByAgentID: [String: String] {
-        Dictionary(entries.values.map { ($0.agentID, $0.name) }, uniquingKeysWith: { first, _ in first })
+        Dictionary(entries.values.map { ($0.agentID, $0.name) } + others.values.map { ($0.agentID, $0.name) },
+                   uniquingKeysWith: { first, _ in first })
     }
 
     private static func key(harness: String, session: String) -> String {

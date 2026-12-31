@@ -301,7 +301,7 @@ final class AttentionModel {
         !visibleProblems.isEmpty || !approvals.isEmpty || !askGroups.isEmpty || !otherAsks.isEmpty
             || unreadNoticeCount > 0 || notices?.notices.isEmpty == false
             || notices?.mutes.isEmpty == false
-            || notices?.failedReads.isEmpty == false
+            || notices?.readFailureSentences.isEmpty == false
             || accountDeletion?.pending != nil
     }
 

@@ -842,7 +842,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Son 30 dakikada kaydedilen bağlantı yok"
+            "value": "Son 30 dakikada günlüğe bağlantı kaydedilmedi"
           }
         }
       }

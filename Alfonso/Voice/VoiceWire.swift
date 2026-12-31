@@ -32,6 +32,7 @@ enum VoiceWire {
         static let uploadAppend = FedOperation.mediaUploadAppend.rawValue
         static let uploadStatus = FedOperation.mediaUploadStatus.rawValue
         static let uploadCommit = FedOperation.mediaUploadCommit.rawValue
+        static let prepare = FedOperation.mediaPrepare.rawValue
         static let submit = FedOperation.mediaSubmit.rawValue
         static let status = FedOperation.mediaStatus.rawValue
         static let result = FedOperation.mediaResult.rawValue

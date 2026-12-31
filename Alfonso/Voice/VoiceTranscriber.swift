@@ -232,6 +232,13 @@ final class VoiceTranscriber: @unchecked Sendable {
 
     static func newClientJobID() -> String { "phone-voice-\(UUID().uuidString.lowercased())" }
 
+    /// Tells the Fonso's computer that a recording has begun, so that its engine is loaded by the time the recording ends. It names no
+    /// engine, because routing chooses one only then. Whatever comes of it, the recording goes its usual way.
+    func prepare() async {
+        guard let transport, await transport.voiceOperationAvailable(VoiceWire.Method.prepare) else { return }
+        _ = try? await transport.voiceCall(VoiceWire.Method.prepare, params: ["kind": VoiceWire.kind])
+    }
+
     func transcribe(_ job: Job) async throws -> String {
         try Task.checkCancellation()
         do {

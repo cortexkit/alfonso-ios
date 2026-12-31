@@ -482,7 +482,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "E-posta kodu"
+            "value": "E-postayla gelen kod"
           }
         }
       }
@@ -842,7 +842,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cevabınız hesabınıza ulaşmamış olabilir. Ne olduğunu görmek için yeniden kontrol edin."
+            "value": "Cevabınız hesabınıza ulaşmamış olabilir. Sonucu görmek için yeniden kontrol edin."
           }
         }
       }
@@ -1238,7 +1238,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“%(name)@” cihazında görünen kodu yazın."
+            "value": "“%(name)@” cihazındaki kodu girin."
           }
         }
       }
@@ -1256,7 +1256,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Yeni cihazda görünen kodu yazın."
+            "value": "Yeni cihazdaki kodu girin."
           }
         }
       }
@@ -2174,7 +2174,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu hesap silinmeyi bekliyor. Silme işlemi durdurulana kadar hiçbir cihaz hesaba katılamaz."
+            "value": "Bu hesap silinmeyi bekliyor. Silme durdurulana kadar hiçbir cihaz hesaba katılamaz."
           }
         }
       }

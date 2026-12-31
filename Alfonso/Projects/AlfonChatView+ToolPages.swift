@@ -259,7 +259,7 @@ extension AlfonChatViewController {
         let author = linkScope.reviewTarget.map { (id: $0.agentID, name: $0.agentName) }
         guard let input = CallViewInput(call: call, whole: wholeCall, records: records, detail: detail,
                                         isRunning: toolDisplay.isRunning(call), author: author,
-                                        names: toolPageDirectory.names),
+                                        names: toolPageDirectory.namesByAgentID),
               !input.isShortened, let shown = await callViewShown(input) else { return nil }
         return RichJSON.parse(shown).flatMap(CallView.init(shown:))
     }

@@ -1653,6 +1653,14 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                     tint: avatarRenderer.tint(for: row.displayAvatar, creature: creature),
                     projectInformation: row.agent.projectInformation,
                     computerName: Self.computerName(holders[row.agent.agentId] ?? 0, names: computerNames))
+            }, others: rows.compactMap { row in
+                guard row.agent.residence?.session == nil, let name = row.agent.displayName, !name.isEmpty else { return nil }
+                let creature = face(for: row.agent.agentId, needsFocus: false)
+                return AgentCreatureDirectory.Entry(
+                    agentID: row.agent.agentId, name: name, creature: creature,
+                    tint: creature == nil ? .neutral : avatarRenderer.tint(for: row.displayAvatar, creature: creature),
+                    projectInformation: row.agent.projectInformation,
+                    computerName: Self.computerName(holders[row.agent.agentId] ?? 0, names: computerNames))
             }, projects: Dictionary(rows.compactMap { row in
                 row.agent.projectInformation.map { (row.agent.agentId, $0) }
             }, uniquingKeysWith: { first, _ in first }), workspaceNames: budgetNames.workspaces)
@@ -1835,10 +1843,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         .sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
-    /// Only agents listed for the chosen computer and found in the agent directory can be invited.
+    /// Only agents that run on the chosen computer and are found in the agent directory can be invited.
     func roomCreationCandidates(computer: Int) -> [RoomsViewModel.InviteCandidate] {
         latestRows.compactMap { row in
-            guard holders[row.agent.agentId] == computer,
+            guard holders[row.agent.agentId] == computer, row.agent.residence?.session != nil,
                   let entry = AgentCreatureDirectory.shared.entry(agentID: row.agent.agentId)
             else { return nil }
             return RoomsViewModel.InviteCandidate(agentID: entry.agentID, name: entry.name,

@@ -50,7 +50,7 @@ struct AnswerHistorySampleTests: AsyncPredicateTestWaits {
 
     /// What a card warned of can still be read after it was answered, before its other facts.
     @Test func aWarningStandsFirstInItsEntry() throws {
-        let step = try #require(AnswerHistorySamples.steps("warned", set: "answer-history-words-v1.2-pretag").first)
+        let step = try #require(AnswerHistorySamples.steps("warned", set: "answer-history-words-v1").first)
         let rules = try loaded(FedManagementClient.decodeReply(body: step.body, method: step.method))
         let row = try #require(try rules.page(now: 1)?.rows.first)
         let facts = try answer(row.key, from: rules).facts

@@ -74,7 +74,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Her çalışma alanında veya projede neler bildiğinizi yazın. Fonsolar açıklamalarını buna göre yapar."
+            "value": "Her çalışma alanında veya projede neler bildiğinizi yazın. Açıklamalar buna göre olur."
           }
         }
       }
@@ -110,7 +110,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsoların size hitap şekli"
+            "value": "Fonsolar size nasıl seslensin?"
           }
         }
       }
@@ -272,7 +272,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsolarınızın yanıtlarının uzunluğunu belirler."
+            "value": "Fonsolarınızın yanıtlarının uzunluğu."
           }
         }
       }
@@ -326,7 +326,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsolarınızın kullanacağı tam adınız."
+            "value": "Fonsolarınızın yazacağı tam ad."
           }
         }
       }
@@ -524,7 +524,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fonsolarınızın ve uygulamaların size ne kadar ayrıntı göstereceğini belirler."
+            "value": "Fonsoların ve uygulamaların göstereceği ayrıntı."
           }
         }
       }

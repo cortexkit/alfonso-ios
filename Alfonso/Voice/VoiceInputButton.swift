@@ -47,7 +47,7 @@ final class VoiceInputButton: UIButton {
         let phone = OnDeviceSpeechRecognizer()
         makeSession = {
             let transcriber = VoiceTranscriber(transport: transport, phone: phone)
-            let session = VoiceMessageSession(transcribe: { try await transcriber.transcribe($0) })
+            let session = VoiceMessageSession(transcribe: { try await transcriber.transcribe($0) }, prepare: { await transcriber.prepare() })
             session.agentID = { agentID }
             return session
         }

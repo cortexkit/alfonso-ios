@@ -734,6 +734,16 @@ final class AskOpeningSections: UIView {
         UI.markdown(text, style: style, project: project, mentions: mentions, linkScope: linkScope, diagrams: diagrams)
     }
 
+    /// A level that this version doesn't know is shown as the computer sent it, with a capital.
+    static func urgency(_ level: String) -> String {
+        switch level.lowercased() {
+        case "low": String(localized: .Asks.askUrgencyLow)
+        case "high": String(localized: .Asks.askUrgencyHigh)
+        case "urgent": String(localized: .Asks.askUrgencyUrgent)
+        default: level.prefix(1).uppercased() + level.dropFirst()
+        }
+    }
+
     private static func question(_ ask: AskRequest, project: ProjectInformation?, mentions: MentionDisplaySnapshot, now: Date,
                                  linkScope: ChatLinkScope?, recipient: AskRecipientFacts?) -> UIView {
         var children: [UIView] = [markdown(ask.question, style: AskPageProse.question, project: project,
@@ -744,7 +754,7 @@ final class AskOpeningSections: UIView {
         }
         var tags: [UIView] = []
         if let urgency = ask.urgency, !urgency.isEmpty, urgency.lowercased() != "normal" {
-            tags.append(tag(urgency.prefix(1).uppercased() + urgency.dropFirst(), color: Pal.amber))
+            tags.append(tag(Self.urgency(urgency), color: Pal.amber))
         }
         if ask.materialDamage == true { tags.append(tag(String(localized: .Asks.askDamage), color: Pal.brick)) }
         if AskDetailView.isHardToUndo(ask) { tags.append(tag(String(localized: .Asks.bellHardToUndo), color: Pal.amber)) }

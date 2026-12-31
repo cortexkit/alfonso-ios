@@ -832,7 +832,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kaynak: Bir onay kartına verdiğiniz cevap"
+            "value": "Onay kartına verdiğiniz cevaptan"
           }
         }
       }
@@ -868,7 +868,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Henüz kayıt yok. Bir Fonso bu bağlantıyı her kullandığında burada bir kayıt görünür."
+            "value": "Henüz kayıt yok. Fonsolar bu bağlantıyı kullandıkça kayıtları burada görünür."
           }
         }
       }
@@ -994,7 +994,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "“İzin ver” seçeneği e-posta göndermeyi kapsamaz. Tüm işlemleri engelleyen bir kural e-posta göndermeyi de engeller."
+            "value": "“İzin ver” e-posta göndermeyi kapsamaz. Tüm işlemleri engelleyen bir kural, e-posta göndermeyi de engeller."
           }
         }
       }

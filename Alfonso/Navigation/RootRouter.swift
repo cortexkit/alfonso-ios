@@ -223,8 +223,14 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             stopCatalogPages()
             environment.connections.close()
         }
+        let section = sameAccount ? home?.shell?.section : nil
         stopHome()
         installHome(restoring: routes)
+        // Adding or removing a computer builds home anew. The person does that on Computers, and stays there.
+        if let section {
+            home?.loadViewIfNeeded()
+            homeHost?.coordinator.showBehindPushedPage(section)
+        }
     }
 
     private func installHome(restoring routes: [(route: RootRoute, retained: UIViewController?)]) {

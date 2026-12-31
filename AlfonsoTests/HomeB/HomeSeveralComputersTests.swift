@@ -604,6 +604,8 @@ struct HomeSeveralComputersTests {
         let pane = coordinator.chatController(for: "kim")
         #expect(pane.parent === home)
         expectNoChat(pane, state: "On Test VM · status unknown")
+        // A request of it still has its name.
+        #expect(AgentCreatureDirectory.shared.namesByAgentID["kim"] == "Kim")
 
         let session = "ses_no_chat_\(UUID().uuidString)"
         await vm.start("kim", session: session)

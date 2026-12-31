@@ -21,6 +21,7 @@ final class FakeVoiceTransport: VoiceMediaTransport, @unchecked Sendable {
     func params(of method: String) -> [[String: Any]] { calls.filter { $0.method == method }.map(\.params) }
 
     var selectAvailable = true
+    var prepareAvailable = true
     /// Successive answers to the catalog's append limit; the last repeats.
     var limits: [Int] = [2_097_152]
     private var limitReads = 0
@@ -67,6 +68,8 @@ final class FakeVoiceTransport: VoiceMediaTransport, @unchecked Sendable {
             return try VoiceSamples.mediaResult("result_done")
         case VoiceWire.Method.uploadStatus:
             return try VoiceSamples.json(["state": "open", "received": lock.withLock { received }])
+        case VoiceWire.Method.prepare:
+            return try VoiceSamples.json([String: Any]())
         case VoiceWire.Method.contextForAgent:
             return try VoiceSamples.mediaResult(params["if_version"] == nil ? "context_full" : "context_unchanged")
         default:
@@ -152,7 +155,11 @@ final class FakeVoiceTransport: VoiceMediaTransport, @unchecked Sendable {
     }
 
     func voiceOperationAvailable(_ method: String) async -> Bool {
-        method == VoiceWire.Method.select ? selectAvailable : true
+        switch method {
+        case VoiceWire.Method.select: selectAvailable
+        case VoiceWire.Method.prepare: prepareAvailable
+        default: true
+        }
     }
 }
 

@@ -39,6 +39,21 @@ private func transcriber(
 
     // MARK: Engine choice
 
+    /// The signal names no engine and says nothing about the recording. A computer that doesn't know it isn't asked.
+    @Test(arguments: [true, false])
+    func aBeginningRecordingGetsTheComputersEngineReady(_ offered: Bool) async throws {
+        let transport = try remoteTransport()
+        transport.prepareAvailable = offered
+        transport.callErrors[VoiceWire.Method.prepare] = VoiceRefusal(code: "model_not_installed")
+        await transcriber(transport).prepare()
+        #expect(transport.methods() == (offered ? [VoiceWire.Method.prepare] : []))
+        // The first request in the recorded sample. Voice and Media refuses a request with any other member.
+        let sample = try JSONSerialization.jsonObject(with: Data(contentsOf: TestFolders.fixtures.appendingPathComponent("media-v1/prepare.json")))
+        let recorded = try #require(((sample as? [String: Any])?["requests"] as? [NSDictionary])?.first)
+        #expect(transport.params(of: VoiceWire.Method.prepare).allSatisfy { $0 as NSDictionary == recorded })
+        #expect(FedOperation.mediaPrepare.schedulesAsRead && !FedOperation.mediaPrepare.waitsForRelayRetry)
+    }
+
     @Test(arguments: ["en-US", "fr-FR"])
     func thePhoneOffersItsLanguageAndNamesNoneForTheRecording(_ language: String) async throws {
         let transport = try remoteTransport()

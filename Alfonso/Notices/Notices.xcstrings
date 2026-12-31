@@ -380,7 +380,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(sender)@ kaynaklı tüm duyurular"
+            "value": "Tüm duyurular · Gönderen: %(sender)@"
           }
         }
       }
@@ -650,7 +650,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(sender)@ kaynaklı bazı duyurular"
+            "value": "Bazı duyurular · Gönderen: %(sender)@"
           }
         }
       }

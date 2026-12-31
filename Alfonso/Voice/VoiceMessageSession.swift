@@ -63,6 +63,8 @@ final class VoiceMessageSession {
     private let microphoneUse: VoiceMicrophoneUse?
     private let recorder: any VoiceRecorderControlling
     private let transcribe: @MainActor (VoiceTranscriber.Job) async throws -> String
+    /// Called once when a recording begins.
+    private let prepare: @MainActor () async -> Void
     private let now: @MainActor () -> TimeInterval
     private let microphone: @MainActor () -> VoicePermissions.State
     private let requestMicrophone: @MainActor () async -> Bool
@@ -83,6 +85,7 @@ final class VoiceMessageSession {
         store: VoiceRecordingStore = .shared,
         recorder: (any VoiceRecorderControlling)? = nil,
         transcribe: @escaping @MainActor (VoiceTranscriber.Job) async throws -> String,
+        prepare: @escaping @MainActor () async -> Void = {},
         now: @escaping @MainActor () -> TimeInterval = VoiceMessageSession.mediaTime,
         microphone: @escaping @MainActor () -> VoicePermissions.State = VoiceMessageSession.microphoneState,
         requestMicrophone: (@MainActor () async -> Bool)? = nil,
@@ -93,6 +96,7 @@ final class VoiceMessageSession {
         self.recorder = recorder ?? VoiceRecorder()
         self.microphoneUse = microphoneUse ?? (recorder == nil ? .shared : nil)
         self.transcribe = transcribe
+        self.prepare = prepare
         self.now = now
         self.microphone = microphone
         self.requestMicrophone = requestMicrophone ?? { await VoicePermissions.requestMicrophone() }
@@ -171,6 +175,7 @@ final class VoiceMessageSession {
         haptic(.start)
         phase = .recording
         startMeter()
+        Task { [prepare] in await prepare() }
     }
 
     private func finish(_ effect: VoiceHoldMachine.Effect) {

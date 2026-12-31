@@ -300,7 +300,8 @@ extension ChatSideReferenceTests {
             #expect(try endOfRow(count - 2) < budget)
             #expect(try endOfRow(count - 1) >= budget)
             let before = try #require(list.firstViewportRow)
-            // Typing searches again after a third of a second. On a slow machine that comes first, and the page says so meanwhile.
+            // Typing starts another search after a third of a second. On a slow machine it begins before this point, and its first row is
+            // "loading" meanwhile.
             try await until { !page.isMeasuringRows && list.firstViewportRow?.id != "loading" }
             let after = try #require(list.firstViewportRow)
             #expect(after.id == before.id)

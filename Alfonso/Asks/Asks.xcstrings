@@ -2378,7 +2378,61 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu cevabın ulaşıp ulaşmadığı henüz belli değil. Bilgisayar cevabı doğrulamadan bağlantı kesildi, yani cevap zaten kaydedilmiş olabilir. Yeniden bağlanınca belli olur."
+            "value": "Bilgisayar cevabınızı doğrulamadan bağlantı kesildi. Cevabınız kaydedilmiş olabilir. Durum yeniden bağlanınca belli olur."
+          }
+        }
+      }
+    },
+    "ask_urgency_high": {
+      "comment": "A small label on a question's page: how urgent the Fonso says the question is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "High"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yüksek"
+          }
+        }
+      }
+    },
+    "ask_urgency_low": {
+      "comment": "A small label on a question's page: how urgent the Fonso says the question is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Low"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Düşük"
+          }
+        }
+      }
+    },
+    "ask_urgency_urgent": {
+      "comment": "A small label on a question's page: how urgent the Fonso says the question is. The highest level.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Urgent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acil"
           }
         }
       }
@@ -3170,7 +3224,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Formun gönderilebilmesi için bazı cevapların değiştirilmesi gerekiyor."
+            "value": "Formu göndermeden önce bazı cevapları değiştirmeniz gerekiyor."
           }
         }
       }

@@ -70,6 +70,11 @@ struct ApprovalGlanceTests {
         let known = try row(record, facts(vault: vault, fonsos: ["agent-A": "Cedar"]), directory: directory)
         #expect(known.question == "Cedar wants to run restic on Studio")
         #expect(known.byline == "Cedar asks" && known.creature === creature && known.approvalQuestion == nil)
+        // A Fonso that doesn't run, or whose status its computer can't report, keeps its name.
+        let idle = AgentCreatureDirectory()
+        idle.update([], others: [.init(agentID: "agent-A", name: "Cedar", creature: creature, tint: .neutral)])
+        let named = try row(record, facts(vault: vault, fonsos: idle.namesByAgentID), directory: idle)
+        #expect(named.question == known.question && named.byline == known.byline && named.creature === creature)
         var tampered = card
         tampered["requesterName"] = "Unsigned requester"
         tampered["title"] = "Unsigned heading"

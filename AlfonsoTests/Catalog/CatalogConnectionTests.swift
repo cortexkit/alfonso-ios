@@ -37,6 +37,8 @@ import Testing
         try await readTestProgress { expected.list?.rows.isEmpty == false }
         let rows = try #require(real.list?.rows)
         #expect(rows == expected.list?.rows)
+        // Each also asks the Catalog on the internet, which has no answer here. Either may learn that first.
+        _ = await WatchTestSupport.eventually { rows.allSatisfy { real.package($0.key) == expected.package($0.key) } }
         for row in rows { #expect(real.package(row.key) == expected.package(row.key), "\(row.key.name)") }
     }
 

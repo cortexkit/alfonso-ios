@@ -212,7 +212,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arama sona erdi: bir harcama sınırına ulaşıldı."
+            "value": "Harcama sınırına ulaşıldığı için arama sona erdi."
           }
         }
       }
@@ -230,7 +230,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arama sona erdi. Bir ayar, sesinizin cihazlarınızdan çıkmasını engelliyor."
+            "value": "Sesinizin cihazlarınızda kalmasını sağlayan ayar nedeniyle arama sona erdi."
           }
         }
       }
@@ -284,7 +284,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Arama yapmak için Ayarlar uygulamasında Alfonso uygulamasına mikrofon izni verin."
+            "value": "Arama yapabilmek için Ayarlar’dan Alfonso’ya mikrofon izni verin."
           }
         }
       }
@@ -500,7 +500,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Burada arama yapamazsınız. Bir ayar, sesinizin cihazlarınızdan çıkmasını engelliyor."
+            "value": "Sesinizin cihazlarınızda kalmasını sağlayan ayar nedeniyle burada arama yapamazsınız."
           }
         }
       }
