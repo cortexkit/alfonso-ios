@@ -8,7 +8,9 @@ struct FlowVersionPageTests {
     private static let now = Date(timeIntervalSince1970: 26)
     private let approval = "Version 4 is waiting for approval."
     private let vault = "Version 5 needs a key from the vault."
-    private let filingFailure = "Version 5 couldn’t request approval."
+    /// Outside of the details a version's number says nothing to the person.
+    private let approvalInList = "An update is waiting for approval."
+    private let vaultInList = "An update needs a key from the vault."
 
     @Test(arguments: FlowKeyWaitSamples.Event.allCases)
     func projectedCardsSpeakTheStateButCannotOpenDetails(_ event: FlowKeyWaitSamples.Event) async throws {
@@ -28,7 +30,7 @@ struct FlowVersionPageTests {
         let spoken = try #require(card.accessibilityLabel)
         #expect(flow.title == flow.flowId)
         #expect(spoken.hasPrefix(purpose + ", ") && !spoken.contains(flow.flowId))
-        #expect(spoken.components(separatedBy: purpose).count == 2)
+        #expect(spoken.components(separatedBy: purpose).count == 2, "the purpose is its name and doesn't stand below it, too")
         #expect(AgentDetailsTestPage.labels(in: card).filter { $0.text == purpose }.count == 1)
         #expect(!card.accessibilityTraits.contains(.button))
         #expect(!card.accessibilityActivate())
@@ -61,15 +63,9 @@ struct FlowVersionPageTests {
             (.init(flowId: "not-pending", purpose: purpose, projected: true), "not-pending", purpose),
         ]
         let lookup = FlowLookup(catalog: FlowCatalogIndex(), dates: FlowDateText(now: Self.now, zoneID: "UTC"), agentName: { _ in nil })
-        let layout = FlowBrowserLayout(width: 350, category: .large)
         for (flow, heading, body) in cases {
-            let row = LocatedFlow(flow: flow, computerID: "studio", computerName: "Studio")
-            let card = layout.copy(row, lookup: lookup, personaName: { $0 }, style: .standalone, now: Self.now,
-                                   showComputer: false, avatar: { _ in nil }, open: {}).make()
-            let spoken = try #require(card.accessibilityLabel)
-            let prefix = [heading, body].compactMap { $0 }.joined(separator: ", ") + ", "
-            #expect(spoken.hasPrefix(prefix), "\(flow.flowId): \(spoken)")
-            #expect(spoken.components(separatedBy: purpose).count == (heading == purpose || body == purpose ? 2 : 1))
+            let row = AutomationFacts(LocatedFlow(flow: flow, computerID: "studio", computerName: "Studio"), lookup: lookup)
+            #expect(row.told.name == heading && row.told.purpose == body && row.told.line == body, "\(flow.flowId)")
 
             let facts = ConfigurationFlowsTestsHelpers.facts([flow])
             let copy = try #require((facts.active + facts.notActive).first)
@@ -97,14 +93,14 @@ struct FlowVersionPageTests {
         await host.dismiss(try #require(page.presentedViewController))
     }
 
-    @Test func aWrappedDeclineAddsHeightBeforeTheCardIsMade() throws {
-        let layout = FlowBrowserLayout(width: 230, category: .accessibilityExtraLarge)
+    /// A reason is cut in the list at ordinary sizes and wraps at the largest.
+    @Test func aWrappedDeclineAddsHeightBeforeTheRowIsMade() throws {
         let lookup = FlowLookup(catalog: FlowCatalogIndex(), dates: FlowDateText(now: Self.now, zoneID: "UTC"), agentName: { _ in nil })
         func height(_ event: FlowKeyWaitSamples.Event) throws -> CGFloat {
-            let flow = try FlowKeyWaitSamples.overviewRow(event.firstFile)
-            let copy = LocatedFlow(flow: flow, computerID: "studio", computerName: "Studio")
-            return layout.copy(copy, lookup: lookup, personaName: { $0 }, style: .standalone, now: Self.now,
-                               showComputer: false, avatar: { _ in nil }, open: {}).size.height
+            let copy = LocatedFlow(flow: try FlowKeyWaitSamples.overviewRow(event.firstFile), computerID: "studio", computerName: "Studio")
+            let cards = AutomationRowMaker([copy], lookup: lookup, now: Self.now, zoneID: "UTC", showsComputer: false).main(removed: false, links: false).cards
+            return AutomationRowLayout(layout: FlowBrowserLayout(width: 230, category: .accessibilityExtraLarge), avatar: { _ in nil }, open: { _ in })
+                .boxes(cards).map(\.size.height).reduce(0, +)
         }
         #expect(try height(.deadline) > height(.waiting))
     }
@@ -112,14 +108,16 @@ struct FlowVersionPageTests {
     @Test func theFlowSheetDoesNotReadAKeyTimeoutAsDeclined() async throws {
         let event = FlowKeyWaitSamples.Event.deadline
         let flow = try FlowKeyWaitSamples.overviewRow("overview-update-deadline.json")
-        let details = try FlowDetails(reply: FlowKeyWaitSamples.served("details-update-deadline.json", method: .flowDetails))
-        let sheet = FlowSheet(flow: flow, audience: "Cedar", loadDetails: { details }, uninstall: nil)
+        let read = try FlowDetails(reply: FlowKeyWaitSamples.served("details-update-deadline.json", method: .flowDetails))
+        let sheet = FlowSheet(flow: flow, audience: "Cedar", loadDetails: { read }, uninstall: nil)
         let host = try Window()
         defer { host.close() }
         try await host.mount(sheet)
+        #expect(host.labels.contains(event.updateLine), "why the update isn't there stands on the page itself")
+        let details = try await host.openDetails(of: sheet)
         #expect(host.labels.contains("Current version, 1, \(event.updateLine)"))
         try await host.wait {
-            let scroll = sheet.scroll
+            let scroll = details.scroll
             scroll.setContentOffset(CGPoint(x: 0, y: max(0, scroll.contentSize.height - scroll.bounds.height)), animated: false)
             return host.labels.contains { $0.hasPrefix("Version 2, ·, Not installed") }
         }
@@ -139,83 +137,36 @@ struct FlowVersionPageTests {
             defer { host.close() }
             try await host.mount(browser, style: style, category: category)
             let page = try #require(browser.topViewController as? FlowsPage)
-            if category.isAccessibilityCategory {
-                try host.reveal(approval, on: page)
-            } else {
-                let unchanged = try host.action("Check the weekly report,", in: page.view)
-                #expect(unchanged.accessibilityLabel?.hasSuffix("Running · Version 3 · Reaches Cedar") == true)
+            // One whose update waits needs the person, and it goes on running.
+            for (title, notice, line) in [("Review new issues", approvalInList, approval), ("Summarize support requests", vaultInList, vault)] {
+                let row = try host.action("\(title), \(notice)", in: page.view)
+                try host.checkText(notice, in: row, color: PaperPalette.warning, large: category.isAccessibilityCategory)
+                try host.capture("browser-\(name)-\(notice == approvalInList ? "approval" : "vault")")
+                row.sendActions(for: .touchUpInside)
+                try await host.wait { host.hasAppeared(page.presentedViewController as? FlowSheet) }
+                let sheet = try #require(page.presentedViewController as? FlowSheet)
+                try await host.waitForDetails(sheet)
+                #expect(host.labels.contains(notice) && !host.labels.contains { $0.contains("card:example") || $0.contains("Current version") })
+                try host.capture("detail-\(name)-\(notice == approvalInList ? "approval" : "vault")")
+                let details = try await host.openDetails(of: sheet)
+                #expect(host.labels.contains("Current version, 3, \(line)"))
+                try host.checkText(line, in: details.view, color: notice == approvalInList ? PaperPalette.warning : PaperPalette.brick,
+                                   large: category.isAccessibilityCategory)
+                await host.dismiss(details)
+                await host.dismiss(sheet)
             }
-            let row = try host.action("Review new issues,", in: page.view)
-            #expect(row.accessibilityLabel?.hasSuffix("Running · Version 3 · Reaches Cedar, \(approval)") == true)
-            try host.checkText(approval, in: row, color: PaperPalette.warning, large: category.isAccessibilityCategory)
-            try host.capture("browser-\(name)")
-            row.sendActions(for: .touchUpInside)
-            try await host.wait { host.hasAppeared(page.presentedViewController as? FlowSheet) }
-            let detail = try #require(page.presentedViewController as? FlowSheet)
-            try await host.waitForDetails(detail)
-            if category.isAccessibilityCategory { try host.reveal(approval, on: detail) }
-            try await host.wait { host.labels.contains("Current version, 3, \(approval)") }
-            try host.checkText(approval, in: detail.view, color: PaperPalette.warning, large: category.isAccessibilityCategory)
-            #expect(host.labels.contains("Current version, 3, \(approval)"))
-            #expect(!host.labels.contains(where: { $0.contains("card:example") || $0 == approval }))
-            try host.capture("approval-detail-\(name)")
-            await host.dismiss(detail)
-
-            if category.isAccessibilityCategory {
-                try host.reveal(vault, on: page)
-                try host.capture("browser-large-text-vault")
-            }
-            let vaultRow = try host.action("Summarize support requests,", in: page.view)
-            #expect(vaultRow.accessibilityLabel?.hasSuffix("Running · Version 3 · Reaches Cedar, \(vault)") == true)
-            try host.checkText(vault, in: vaultRow, color: PaperPalette.brick, large: category.isAccessibilityCategory)
-            if category != .large { continue }
-            vaultRow.sendActions(for: .touchUpInside)
-            try await host.wait { host.hasAppeared(page.presentedViewController) && host.labels.contains("Current version, 3, \(vault)") }
-            try await host.waitForDetails(try #require(page.presentedViewController))
-            try host.capture("vault-detail-\(name)")
-            await host.dismiss(try #require(page.presentedViewController))
-
-            if style == .light {
+            if name == "light" {
                 try host.action("Check the weekly report,", in: page.view).sendActions(for: .touchUpInside)
-                try await host.wait { host.hasAppeared(page.presentedViewController) && host.labels.contains("Current version, 3") }
-                try await host.waitForDetails(try #require(page.presentedViewController))
-                #expect(!host.labels.contains { $0.contains(approval) || $0.contains(vault) })
-                try host.capture("no-update-detail-light")
-                await host.dismiss(try #require(page.presentedViewController))
+                try await host.wait { host.hasAppeared(page.presentedViewController as? FlowSheet) }
+                let sheet = try #require(page.presentedViewController as? FlowSheet)
+                try await host.waitForDetails(sheet)
+                let details = try await host.openDetails(of: sheet)
+                #expect(host.labels.contains("Current version, 3"))
+                await host.dismiss(details)
+                #expect(!host.labels.contains { $0.contains("update") })
+                await host.dismiss(sheet)
             }
         }
-    }
-
-    @Test func groupsSearchAndTemplatePreviewsKeepTheirOwnLabels() async throws {
-        let browser = try await browser(client: FlowVersionClient(grouped: true))
-        let host = try Window()
-        defer { host.close() }
-        try await host.mount(browser)
-        let page = try #require(browser.topViewController as? FlowsPage)
-        try host.action("Release reports,", in: page.view).sendActions(for: .touchUpInside)
-        try await host.wait {
-            browser.topViewController is FlowGroupPage && host.hasAppeared(browser.topViewController)
-                && host.labels.contains(where: { $0.contains(filingFailure) })
-        }
-        #expect(host.labels.contains { $0.contains("Paused · Version 3 · Reaches Cedar, \(filingFailure), last run succeeded just now, Waiting for Studio") })
-        try host.capture("group-filing-failure-light")
-        browser.popViewController(animated: false)
-        try await host.wait { browser.topViewController === page && host.hasAppeared(page) }
-        let search = try #require(AgentDetailsTestPage.first(UITextField.self, in: page.view))
-        search.text = "release"
-        search.sendActions(for: .editingChanged)
-        try await host.wait { host.labels.contains(where: { $0.contains(filingFailure) }) }
-        #expect(host.labels.contains { $0.contains("Paused · Version 3 · Reaches Cedar, \(filingFailure)") })
-
-        try host.action("Templates", in: page.view).sendActions(for: .touchUpInside)
-        try host.action("Release reports,", in: page.view).sendActions(for: .touchUpInside)
-        try await host.wait {
-            browser.topViewController is FlowTemplatePage && host.hasAppeared(browser.topViewController)
-                && host.labels.contains(where: { $0.contains(filingFailure) })
-        }
-        #expect(host.labels.contains("Version, 9"))
-        #expect(host.labels.contains { $0.contains("Paused · Version 3, \(filingFailure)") })
-        #expect(!host.labels.contains { $0.contains("private_filing_code") || $0.contains("Internal details") })
     }
 
     @Test func anUninstalledCopyLosesItsPendingNoticeWithoutClosingTheDetail() async throws {
@@ -225,19 +176,19 @@ struct FlowVersionPageTests {
         let sheet = FlowSheet(flow: details.flow, audience: "Cedar", loadDetails: { details }, uninstall: { .uninstalled })
         try await host.mount(sheet)
         try await host.waitForDetails(sheet)
-        #expect(host.labels.contains("Current version, 3, \(approval)"))
-        sheet.scroll.setContentOffset(CGPoint(x: 0, y: max(0, sheet.scroll.contentSize.height - sheet.scroll.bounds.height)), animated: false)
-        try host.action("Uninstall", in: sheet.view).sendActions(for: .touchUpInside)
+        #expect(host.labels.contains(approvalInList))
+        try host.action("Remove…", in: sheet.view).sendActions(for: .touchUpInside)
         try await host.wait { host.hasAppeared(sheet.presentedViewController as? PaperConfirmationController) }
         let confirmation = try #require(sheet.presentedViewController)
         let confirm = try #require(WindowAccessibilityTree.elements(in: host.window).compactMap { $0 as? PaperButton }
-            .first { $0.accessibilityLabel == "Uninstall" })
+            .first { $0.accessibilityLabel == "Remove" })
         try #require(confirm.accessibilityActivate())
         try await host.wait {
             confirmation.presentingViewController == nil && confirmation.transitionCoordinator == nil
-                && sheet.presentedViewController == nil && host.labels.contains { $0.hasPrefix("Uninstalled.") }
+                && sheet.presentedViewController == nil && host.labels.contains { $0.hasPrefix("Removed. The automation won't run again") }
         }
-        sheet.scroll.setContentOffset(.zero, animated: false)
+        #expect(!host.labels.contains(approvalInList))
+        _ = try await host.openDetails(of: sheet)
         try await host.wait { host.labels.contains("Version, 3") }
         #expect(!host.labels.contains { $0.contains(approval) || $0.hasPrefix("Current version") })
     }
@@ -333,7 +284,13 @@ private final class Window {
     }
 
     func waitForDetails(_ detail: UIViewController) async throws {
-        try await wait { AgentDetailsTestPage.labels(in: detail.view).contains { $0.text == "No runs yet." } }
+        try await wait { AgentDetailsTestPage.labels(in: detail.view).contains { ["It hasn't run yet.", "All runs"].contains($0.text) } }
+    }
+
+    func openDetails(of sheet: FlowSheet) async throws -> FlowSheetPart {
+        try action("Details", in: sheet.view).sendActions(for: .touchUpInside)
+        try await wait { self.hasAppeared(sheet.presentedViewController as? FlowSheetPart) }
+        return try #require(sheet.presentedViewController as? FlowSheetPart)
     }
 
     func action(_ prefix: String, in view: UIView) throws -> UIButton {
@@ -396,9 +353,8 @@ private struct FlowVersionClient: ManagementClient {
     private let details: [String: Data]
     private let templates: Data
 
-    init(grouped: Bool = false) throws {
-        let cases = grouped ? [("filing", "Send the release summary", "Share the latest release notes.", "update-vault-failed")]
-            : [("steady", "Check the weekly report", "Check last week’s totals.", "no-growth"),
+    init() throws {
+        let cases = [("steady", "Check the weekly report", "Check last week’s totals.", "no-growth"),
                ("approval", "Review new issues", "Flag new issues.", "update-open"),
                ("vault", "Summarize support requests", "Group by topic.", "update-vault-failed")]
         var rows: [[String: Any]] = []
@@ -409,16 +365,7 @@ private struct FlowVersionClient: ManagementClient {
             detail["flow_id"] = id
             detail["title"] = title
             detail["purpose"] = purpose
-            detail["icon"] = ["steady": "chart-column", "approval": "clipboard-list", "vault": "message-square-text",
-                              "filing": "file-text"][id]
-            if grouped {
-                detail["template"] = "release"
-                detail["name"] = ["text": title]
-                detail["state"] = "disabled"
-                detail["last_run"] = ["at_ms": 25_000, "outcome": "succeeded"]
-                detail["install_hold"] = ["reason": "catalog_status_stale"]
-                detail["update_pending"] = ["version": 5, "code": "private_filing_code", "message": "Internal details"]
-            }
+            detail["icon"] = ["steady": "chart-column", "approval": "clipboard-list", "vault": "message-square-text"][id]
             detailByID[id] = try JSONSerialization.data(withJSONObject: detail)
             for key in ["approval", "manifest", "installs", "runs"] { detail.removeValue(forKey: key) }
             rows.append(detail)
@@ -433,8 +380,7 @@ private struct FlowVersionClient: ManagementClient {
         cedarID = owner
         overview = try JSONSerialization.data(withJSONObject: ["as_of_ms": 26_000, "flows": rows])
         details = detailByID
-        templates = grouped ? Data(#"{"templates":[{"name":"release","title":"Release reports","version":9,"copies":1,"params":[],"made_by":{"agents":true}}]}"#.utf8)
-            : Data(#"{"templates":[]}"#.utf8)
+        templates = Data(#"{"templates":[]}"#.utf8)
     }
 
     func isOperationAvailable(_ method: String) async -> Bool {

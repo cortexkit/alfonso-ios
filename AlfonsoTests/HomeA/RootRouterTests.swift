@@ -1230,7 +1230,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
         }
         printMeasurement(holders, for: "holders")
         #expect(input.driver.page()?.holders.compactMap(\.fonso).count == 38)
-        #expect(WindowAccessibilityTree.contains(label: "Checked just now", in: window))
+        #expect(!WindowAccessibilityTree.contains(label: "Checked just now", in: window))
         try capture("holders")
         let page = try #require(root.router.navigation.topViewController as? PermissionsScreen)
         let end = page.scroll.contentSize.height + page.scroll.adjustedContentInset.bottom - page.scroll.bounds.height

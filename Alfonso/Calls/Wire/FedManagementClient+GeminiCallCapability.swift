@@ -47,7 +47,8 @@ extension FedManagementClient: GeminiCallCapability {
         guard let serial = presenceSessionSerial(),
               let (_, snapshot) = try? await provedGeminiSession(serial: serial),
               geminiSessionIsCurrent(serial) else { return nil }
-        return GeminiCatalogProof(serial: serial, stamp: snapshot.stamp, pairingGeneration: pushPairingGeneration)
+        return GeminiCatalogProof(serial: serial, stamp: snapshot.stamp, pairingGeneration: pushPairingGeneration,
+                                  takesLanguage: snapshot.provides(moduleID: VoiceWire.mediaModule).contains(RealtimeWire.takesLanguage))
     }
 
     func installedGeminiOperation(method: String, proof: GeminiCatalogProof) async -> GeminiOperationKind? {
@@ -153,7 +154,8 @@ extension FedManagementClient: GPTLiveCallCapability {
         guard let serial = presenceSessionSerial(),
               let (_, snapshot) = try? await provedGeminiSession(serial: serial, requiring: need.operations),
               geminiSessionIsCurrent(serial) else { return nil }
-        return GeminiCatalogProof(serial: serial, stamp: snapshot.stamp, pairingGeneration: pushPairingGeneration)
+        return GeminiCatalogProof(serial: serial, stamp: snapshot.stamp, pairingGeneration: pushPairingGeneration,
+                                  takesLanguage: snapshot.provides(moduleID: VoiceWire.mediaModule).contains(RealtimeWire.takesLanguage))
     }
 
     func openGPTLiveWatch(params: [String: any Sendable], installedSerial: UInt64, requireCatalog: FedCatalogStamp,

@@ -29,8 +29,8 @@ struct FlowKeyWaitVectorTests {
         #expect(flow.state == FlowState.pendingApproval)
         #expect(flow.waitingOn == (event == .waiting ? "keys" : nil))
         #expect(flow.installDeclineReason == event.reason)
-        #expect(FlowPresentation.statusWithVersion(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }),
-                                                   for: flow) == event.firstLine)
+        #expect(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }) == event.firstLine)
+        #expect(FlowPresentation.currentVersion(flow) == nil)
         #expect(FlowPresentation.updateNotice(flow) == nil)
         #expect(!FlowPresentation.offersUninstall(flow, computerServesUninstall: true))
     }
@@ -48,8 +48,8 @@ struct FlowKeyWaitVectorTests {
         #expect(flow.updatePending?.waitingOn == (event == .waiting ? "keys" : nil))
         #expect(flow.updatePending?.version == (event == .waiting ? 2 : nil))
         #expect(flow.installDeclineReason == event.reason)
-        #expect(FlowPresentation.statusWithVersion(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }),
-                                                   for: flow) == "Running · Version 1")
+        #expect(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }) == "Running")
+        #expect(FlowPresentation.currentVersion(flow) == 1)
         #expect(FlowPresentation.updateNotice(flow) == .init(text: event.updateLine, tone: event == .waiting ? .warning : .failure))
         #expect(FlowPresentation.offersUninstall(flow, computerServesUninstall: true))
     }

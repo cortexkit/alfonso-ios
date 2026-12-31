@@ -10,8 +10,8 @@ package struct HiringLayout {
     package var inside: CGFloat { max(1, width - 2 * cardInset) }
 
     package func words(_ text: String, width: CGFloat, style: UIFont.TextStyle = .subheadline,
-               weight: UIFont.Weight = .regular, color: UIColor = PaperPalette.ink) -> MenuBox {
-        .text(text, PaperText.font(style, category: category, weight: weight), color, width: width)
+               weight: UIFont.Weight = .regular, color: UIColor = PaperPalette.ink, alignment: NSTextAlignment = .natural) -> MenuBox {
+        .text(text, PaperText.font(style, category: category, weight: weight), color, width: width, alignment: alignment)
     }
 
     package func note(_ text: String, width: CGFloat? = nil, color: UIColor = PaperPalette.inkSoft) -> MenuBox {
@@ -52,11 +52,51 @@ package struct HiringLayout {
         return .positioned(pieces, width: inside, height: height)
     }
 
-    package func group(_ rows: [MenuBox], ruleStart: CGFloat? = nil) -> MenuBox {
+    /// What something is, and at the right what it's set to. `opens` when a tap leads to a choice.
+    package func fact(_ title: String, _ value: String, picture: MenuBox? = nil, caption: String? = nil, opens: Bool = false,
+                      color: UIColor = PaperPalette.ink) -> MenuBox {
+        let arrow = opens ? chevron() : nil
+        let right = arrow.map { $0.size.width + leadingGap } ?? 0
+        let side = picture.map { $0.size.width + 6 } ?? 0
+        let room = inside - right
+        let label = words(title, width: room, color: PaperPalette.inkSoft)
+        let stacked = category.isAccessibilityCategory
+        let valueRoom = max(1, stacked ? room - side : room - side - min(label.size.width, room / 2) - 14)
+        let name = words(value, width: valueRoom, weight: .semibold, color: color, alignment: stacked ? .natural : .right)
+        let note = caption.map { words($0, width: valueRoom + side, style: .caption1, color: PaperPalette.inkSoft, alignment: stacked ? .natural : .right) }
+        let first = max(name.size.height, picture?.size.height ?? 0)
+        var pieces: [(MenuBox, CGPoint)] = []
+        var height: CGFloat
+        if stacked {
+            pieces.append((label, .zero))
+            let top = label.size.height + 3
+            if let picture { pieces.append((picture, CGPoint(x: 0, y: top + (first - picture.size.height) / 2))) }
+            pieces.append((name, CGPoint(x: side, y: top + (first - name.size.height) / 2)))
+            height = top + first
+            if let note { pieces.append((note, CGPoint(x: 0, y: height + 3))); height += 3 + note.size.height }
+        } else {
+            let short = words(title, width: max(1, room - side - name.size.width - 14), color: PaperPalette.inkSoft)
+            let top = max(first, short.size.height)
+            pieces = [(short, CGPoint(x: 0, y: (top - short.size.height) / 2)), (name, CGPoint(x: room - name.size.width, y: (top - name.size.height) / 2))]
+            if let picture { pieces.append((picture, CGPoint(x: room - name.size.width - side, y: (top - picture.size.height) / 2))) }
+            height = top
+            if let note { pieces.append((note, CGPoint(x: room - note.size.width, y: height + 3))); height += 3 + note.size.height }
+        }
+        if let arrow { pieces.append((arrow, CGPoint(x: inside - arrow.size.width, y: (height - arrow.size.height) / 2))) }
+        return .positioned(pieces, width: inside, height: height)
+    }
+
+    /// A row of a group without padding: its own padding belongs to it, so that a finger finds it over its whole height.
+    package func touchRow(_ row: MenuBox) -> MenuBox {
+        let padding = max(12, (44 - row.size.height) / 2)
+        return row.inset(top: padding, bottom: padding, width: inside)
+    }
+
+    package func group(_ rows: [MenuBox], ruleStart: CGFloat? = nil, padded: Bool = true) -> MenuBox {
         var pieces: [MenuBox] = []
         for (index, row) in rows.enumerated() {
-            pieces.append(row.inset(x: cardInset, top: index == 0 ? 14 : 12,
-                                     bottom: index == rows.count - 1 ? 14 : 12, width: width))
+            pieces.append(row.inset(x: cardInset, top: !padded ? 0 : index == 0 ? 14 : 12,
+                                     bottom: !padded ? 0 : index == rows.count - 1 ? 14 : 12, width: width))
             if let ruleStart, index < rows.count - 1 {
                 let rule = MenuBox(size: CGSize(width: width - ruleStart, height: 1 / scale)) {
                     let line = UIView()
@@ -90,6 +130,8 @@ package struct HiringLayout {
     package func button(_ title: String, perform: @escaping () -> Void) -> MenuBox {
         button(.init(title: title, perform: perform), width: width)
     }
+
+    package func button(_ action: Action) -> MenuBox { button(action, width: width) }
 
     private func button(_ action: Action, width: CGFloat) -> MenuBox {
         let control = PaperButton(action.title, style: .init(kind: action.kind), action: action.perform)

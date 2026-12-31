@@ -5,17 +5,17 @@
     ],
     "frame" : [
       [
-        20,
-        72
+        57.33000000000001,
+        81
       ],
       [
-        181,
-        36
+        258.66999999999996,
+        22
       ]
     ],
-    "label" : "Automations",
     "readingOrder" : 0,
-    "traits" : 9
+    "traits" : 0,
+    "value" : "Search"
   },
   {
     "customActions" : [
@@ -23,15 +23,15 @@
     ],
     "frame" : [
       [
-        201,
-        72
+        340,
+        70
       ],
       [
-        181,
-        36
+        44,
+        44
       ]
     ],
-    "label" : "Templates",
+    "label" : "Filter: Every Fonso",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -41,44 +41,8 @@
     ],
     "frame" : [
       [
-        57.33,
-        131
-      ],
-      [
-        139.67000000000002,
-        22
-      ]
-    ],
-    "readingOrder" : 2,
-    "traits" : 0,
-    "value" : "Search automations"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        219,
-        120
-      ],
-      [
-        165,
-        44
-      ]
-    ],
-    "label" : "Filter: All automations",
-    "readingOrder" : 3,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         79.33333333333333,
-        282
+        232
       ],
       [
         243.33333333333337,
@@ -86,7 +50,7 @@
       ]
     ],
     "label" : "The automations could not be read.",
-    "readingOrder" : 4,
+    "readingOrder" : 2,
     "traits" : 64
   },
   {
@@ -96,7 +60,7 @@
     "frame" : [
       [
         169,
-        312
+        262
       ],
       [
         64,
@@ -104,7 +68,7 @@
       ]
     ],
     "label" : "Try again",
-    "readingOrder" : 5,
+    "readingOrder" : 3,
     "traits" : 1
   }
 ]

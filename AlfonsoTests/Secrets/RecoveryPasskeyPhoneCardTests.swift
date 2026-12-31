@@ -40,7 +40,7 @@ struct RecoveryPasskeyPhoneCardTests {
             let page = dependencies.page(now: now)
             try await withPage(page, style: style, text: text) { host in
                 let expected = ["Approval needed", "Vault on home-mac", "Expires in 9 min", "Make a recovery passkey file",
-                                "Computer · home-mac", "Recovery key · 98eb 7541", "Verify it’s you to approve", "Decline",
+                                "Computer · home-mac", "Recovery key · 98eb 7541", "Approve, then verify it’s you", "Decline",
                                 "You verify it’s you twice: once for the passkey, once to approve."]
                 #expect(host.labels.filter { expected.contains($0) } == expected)
                 try host.render("02-card-page-\(name)")
@@ -132,7 +132,7 @@ struct RecoveryPasskeyPhoneCardTests {
             await (try #require(page.card.approve())).value
             #expect(host.labels.contains("Couldn't make the file"))
             #expect(!host.labels.contains("Details"))
-            #expect(host.labels.contains("Verify it’s you to approve"))
+            #expect(host.labels.contains("Approve, then verify it’s you"))
             #expect(!page.isModalInPresentation)
             dependencies.reply = success
             await (try #require(page.card.approve())).value
@@ -150,7 +150,7 @@ struct RecoveryPasskeyPhoneCardTests {
         try await withPage(page) { host in
             await (try #require(page.card.approve())).value
             #expect(Array(host.labels.suffix(2)) == ["Couldn't make the file", "Done"])
-            #expect(!host.labels.contains("Verify it’s you to approve"))
+            #expect(!host.labels.contains("Approve, then verify it’s you"))
             #expect(!page.isModalInPresentation)
         }
     }
@@ -164,7 +164,7 @@ struct RecoveryPasskeyPhoneCardTests {
             await (try #require(page.card.approve())).value
             #expect(host.labels.contains("Couldn't make the file"))
             #expect(host.labels.contains("Try again"))
-            #expect(!host.labels.contains("Verify it’s you to approve"))
+            #expect(!host.labels.contains("Approve, then verify it’s you"))
             dependencies.reply = success
             await (try #require(page.card.retry())).value
             #expect(dependencies.requests.count == 2)
@@ -212,12 +212,12 @@ struct RecoveryPasskeyPhoneCardTests {
             await (try #require(page.card.approve())).value
             #expect(host.labels.contains("Couldn't make the file"))
             #expect(!host.labels.contains { $0.contains("approval_invalid") })
-            #expect(host.labels.contains("Verify it’s you to approve"))
+            #expect(host.labels.contains("Approve, then verify it’s you"))
             dependencies.reply = .refused(.init(code: "transport_invalid"))
             await (try #require(page.card.approve())).value
             #expect(Array(host.labels.suffix(2)) == ["Couldn't make the file", "Done"])
             #expect(!host.labels.contains { $0.contains("transport_invalid") })
-            #expect(!host.labels.contains("Verify it’s you to approve"))
+            #expect(!host.labels.contains("Approve, then verify it’s you"))
             #expect(!host.labels.contains("Try again"))
         }
     }
@@ -256,7 +256,7 @@ struct RecoveryPasskeyPhoneCardTests {
         let page = dependencies.page()
         try await withPage(page) { host in
             await (try #require(page.card.approve())).value
-            #expect(host.labels.contains("Verify it’s you to approve"))
+            #expect(host.labels.contains("Approve, then verify it’s you"))
             #expect(host.labels.contains("Decline"))
             #expect(!host.labels.contains("No file was made, but your passkey may have been saved."))
             #expect(dependencies.declines == 0)
@@ -342,7 +342,7 @@ struct RecoveryPasskeyPhoneCardTests {
             #expect(dependencies.sealCalls == 0)
             let labels = host.labels
             let warning = try #require(labels.firstIndex(of: "No file was made, but your passkey may have been saved."))
-            let approve = try #require(labels.firstIndex(of: "Verify it’s you to approve"))
+            let approve = try #require(labels.firstIndex(of: "Approve, then verify it’s you"))
             #expect(warning < approve)
         }
     }
@@ -358,7 +358,7 @@ struct RecoveryPasskeyPhoneCardTests {
             #expect(labels.contains("Couldn't make the file"))
             #expect(!labels.contains("Details"))
             #expect(!labels.contains { $0.contains("secret_home_elsewhere") })
-            #expect(labels.contains("Verify it’s you to approve"))
+            #expect(labels.contains("Approve, then verify it’s you"))
         }
     }
 

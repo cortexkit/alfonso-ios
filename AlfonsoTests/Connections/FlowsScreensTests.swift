@@ -88,24 +88,24 @@ struct FlowsScreensTests {
             func shows(_ text: String) -> Bool {
                 ConfigurationModelTestsHelpers.descendants(sheet.view).contains { ($0 as? UILabel)?.text?.contains(text) == true }
             }
-            try #require(await WatchTestSupport.eventually { button("Manifest") != nil }, "The details were not read")
+            try #require(await WatchTestSupport.eventually { button("All runs") != nil || shows("It hasn't run yet.") }, "The details were not read")
 
             let pause = try #require(button("Pause"))
             #expect(pause.accessibilityHint == "Pausing also stops a run that's under way.")
-            #expect(try #require(button("Uninstall")).isEnabled)
+            #expect(try #require(button("Remove…")).isEnabled)
             try draw(window, sheet, name: "paused-flow-running-\(suffix)")
 
             await computer.hold()
             pause.sendActions(for: .touchUpInside)
             try #require(await WatchTestSupport.eventually { button("Pausing…") != nil })
-            #expect(button("Pausing…")?.isEnabled == false && button("Uninstall")?.isEnabled == false)
+            #expect(button("Pausing…")?.isEnabled == false && button("Remove…")?.isEnabled == false)
             #expect(!shows("Paused"), "the page said paused before its computer did")
 
             await computer.serve(FlowComputer.overview([paused]))
             await computer.release()
             try #require(await WatchTestSupport.eventually { button("Resume") != nil && shows("Paused") })
             #expect(button("Resume")?.accessibilityHint == "After Resume, it goes on from its next time.")
-            #expect(button("Pause") == nil && button("Uninstall")?.isEnabled == true)
+            #expect(button("Pause") == nil && button("Remove…")?.isEnabled == true)
             try draw(window, sheet, name: "paused-flow-paused-\(suffix)")
         }
     }
@@ -130,7 +130,7 @@ struct FlowsScreensTests {
         if controller is FlowSheet {
             try #require(await WatchTestSupport.eventually {
                 controller.view.layoutIfNeeded()
-                return ConfigurationModelTestsHelpers.descendants(controller.view).contains { $0.accessibilityLabel == "Manifest" }
+                return ConfigurationModelTestsHelpers.descendants(controller.view).contains { ["All runs", "It hasn't run yet."].contains($0.accessibilityLabel ?? "") }
             }, "The automation sheet did not finish loading its details")
         }
         window.layoutIfNeeded()

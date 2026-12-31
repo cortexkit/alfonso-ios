@@ -5,17 +5,17 @@
     ],
     "frame" : [
       [
-        20,
-        72
+        57.33000000000001,
+        81
       ],
       [
-        181,
-        36
+        258.66999999999996,
+        22
       ]
     ],
-    "label" : "Automations",
     "readingOrder" : 0,
-    "traits" : 9
+    "traits" : 0,
+    "value" : "Search"
   },
   {
     "customActions" : [
@@ -23,15 +23,15 @@
     ],
     "frame" : [
       [
-        201,
-        72
+        340,
+        70
       ],
       [
-        181,
-        36
+        44,
+        44
       ]
     ],
-    "label" : "Templates",
+    "label" : "Filter: A workspace",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -41,35 +41,17 @@
     ],
     "frame" : [
       [
-        57.33,
-        131
+        22,
+        134
       ],
       [
-        156.67000000000002,
-        22
+        261.6666666666667,
+        18
       ]
     ],
+    "label" : "No automations reach this workspace.",
     "readingOrder" : 2,
-    "traits" : 0,
-    "value" : "Search automations"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        236,
-        120
-      ],
-      [
-        148,
-        44
-      ]
-    ],
-    "label" : "Filter: A workspace",
-    "readingOrder" : 3,
-    "traits" : 1
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -78,15 +60,15 @@
     "frame" : [
       [
         18,
-        174
+        172
       ],
       [
-        210,
-        14.333333333333343
+        366,
+        50
       ]
     ],
-    "label" : "No automations reach this workspace.",
-    "readingOrder" : 4,
-    "traits" : 64
+    "label" : "What Fonsos can set up",
+    "readingOrder" : 3,
+    "traits" : 1
   }
 ]

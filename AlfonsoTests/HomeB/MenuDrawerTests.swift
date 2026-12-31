@@ -23,8 +23,7 @@ import UIKit
         #expect(opened.map(\.section) == [.alfonsos, .rooms, .flows, nil, .computers, nil, .quotas, nil, nil])
     }
 
-    /// A new Fonso is hired with the plus on the Fonsos row, and only once a paired computer offers it. It opens its page and not the
-    /// row's.
+    /// A new Fonso is hired with the plus on the Fonsos row. It opens its own page and not the row's.
     @Test func thePlusOnTheFonsosRowHires() throws {
         let drawer = MenuDrawerViewController(current: .rooms)
         drawer.loadViewIfNeeded()

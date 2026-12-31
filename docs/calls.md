@@ -48,6 +48,12 @@ three models, by their exact names, on their exact provider and module:
 Every other route, an ordinary OpenAI realtime model included, ends the call as
 unsupported (`CallSelectionError.unsupported`) before a token is asked for.
 
+The token request also says in which language the voice begins (`languages`,
+`RealtimeWire.saying`): the first one that the phone is set to, without its
+region, and nothing more about the person's settings. It goes only to a computer
+whose Voice and Media provides `realtime-languages/v1`, because an earlier one
+refuses the member. The voice follows the person into any other language.
+
 `realtime.token` is a query whose reply is not recorded in the computer's
 mutation ledger, keeping the call's pass out of durable storage. Both companions
 wait for the computer's catalog to offer the call's operations before they send

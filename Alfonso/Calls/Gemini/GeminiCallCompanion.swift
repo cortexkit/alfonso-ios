@@ -337,7 +337,7 @@ final class GeminiCallCompanion {
             let reply = try await capability.callTracked(
                 method: FedOperation.realtimeToken.rawValue, installedSerial: proof.serial,
                 requireCatalog: proof.stamp, dispatchAllowed: liveGate.dispatchCheck(for: proof, on: capability),
-                makeParams: { params })
+                makeParams: { RealtimeWire.saying(in: params, takesLanguage: proof.takesLanguage) })
             return .success(reply.body)
         } catch {
             return .failure(error)

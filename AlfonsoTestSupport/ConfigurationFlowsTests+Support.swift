@@ -87,13 +87,13 @@ extension Hosted {
         let sheet = try #require(page.presentedViewController as? FlowSheet)
         try await ConfigurationFlowsTestsHelpers.until {
             sheet.view.layoutIfNeeded()
-            return ConfigurationModelTestsHelpers.descendants(sheet.view).contains { $0.accessibilityLabel == "Manifest" }
+            return ConfigurationModelTestsHelpers.descendants(sheet.view).contains { ["All runs", "It hasn't run yet."].contains($0.accessibilityLabel ?? "") }
         }
         sheet.view.layoutIfNeeded()
         sheet.scroll.setContentOffset(CGPoint(x: 0, y: max(0, sheet.scroll.contentSize.height - sheet.scroll.bounds.height)), animated: false)
         sheet.view.layoutIfNeeded()
         let views = ConfigurationModelTestsHelpers.descendants(sheet.view)
-        let offers = views.contains { $0.accessibilityLabel == "Uninstall" && !$0.isHidden }
+        let offers = views.contains { $0.accessibilityLabel == "Remove…" && !$0.isHidden }
         #expect(!views.contains { $0.accessibilityLabel?.contains("flow settings") == true }, "the sheet linked back to the settings")
         await withCheckedContinuation { continuation in sheet.dismiss(animated: false) { continuation.resume() } }
         return offers

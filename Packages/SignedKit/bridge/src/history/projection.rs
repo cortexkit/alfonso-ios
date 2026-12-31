@@ -21,6 +21,7 @@ impl Live {
                 Check::FaceId => words::CheckBy::FaceId,
                 Check::TouchId => words::CheckBy::TouchId,
                 Check::ScreenLock => words::CheckBy::ScreenLock,
+                Check::Sign => words::CheckBy::Icon,
             },
             computer: &|_| None,
             fonso: &|_| None,

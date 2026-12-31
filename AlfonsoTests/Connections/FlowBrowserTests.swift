@@ -127,8 +127,8 @@ struct FlowBrowserTests {
     func onlyWhatThePersonaRunsStandsUnderIt(_ sample: String, isPersonas: Bool) throws {
         let flow = try #require(JSONDecoder().decode(FlowOverview.self, from: FlowSamples.served(sample, method: .flowOverview)).flows.first)
         #expect(flow.persona != nil)
-        let group = LocatedFlow(flow: flow, computerID: "a", computerName: "Studio").group
-        if case .persona = group { #expect(isPersonas) } else { #expect(!isPersonas && group == .template("remind-at")) }
+        #expect(FlowPresentation.isKeptByPersona(flow) == isPersonas)
+        #expect(AutomationFacts.kindID(flow) == (isPersonas ? flow.persona?.package : "remind-at"))
         #expect(FlowPresentation.offersUninstall(flow, computerServesUninstall: true) != isPersonas)
     }
 
@@ -140,8 +140,6 @@ struct FlowBrowserTests {
             FlowPresentation.cardStatus(flow(state), audience: "Juniper", agentName: { _ in nil })
         }
         #expect(status(FlowState.disabled) == "Paused" && status(FlowState.enabled) == "Last run failed")
-        #expect(!FlowListFilter.failed.includes(flow(FlowState.disabled)) && FlowListFilter.failed.includes(flow(FlowState.enabled)))
-        #expect(FlowListFilter.paused.includes(flow(FlowState.disabled)))
     }
 
     @Test func schedulesDoNotLoseTheirZoneOrSecondaryTrigger() {
@@ -179,34 +177,21 @@ struct FlowBrowserTests {
         #expect(FlowIcons.image(nil) == nil)
     }
 
-    @Test func thePinnedPersonaTemplateOpensItsPersonaGroupAndMixedCopiesStayTogether() throws {
-        let overview = try JSONDecoder().decode(FlowOverview.self, from: FlowSamples.served(
-            "overview-copies-and-removed.json", method: .flowOverview))
+    /// The persona's copy and a Fonso's own copy of one template are one kind.
+    @Test func aPersonasCopyAndAFonsosOwnStandTogether() throws {
+        let overview = try JSONDecoder().decode(FlowOverview.self, from: FlowSamples.served("overview-copies-and-removed.json", method: .flowOverview))
         let templates = try JSONDecoder().decode(FlowTemplates.self, from: FlowSamples.served("templates.json", method: .flowTemplates))
-        let catalog = FlowCatalogIndex(computers: [("studio", "Studio", templates.templates)])
-        let lookup = FlowLookup(catalog: catalog, dates: FlowDateText(now: FlowBrowserFixture.now, zoneID: nil), agentName: { $0 })
-        let item = try #require(catalog.listed.first { $0.id == "phone-persona" })
+        let lookup = FlowLookup(catalog: FlowCatalogIndex(computers: [("studio", "Studio", templates.templates)]),
+                                dates: FlowDateText(now: FlowBrowserFixture.now, zoneID: nil), agentName: { $0 })
         let rows = overview.flows.map { LocatedFlow(flow: $0, computerID: "studio", computerName: "Studio") }
-        let group = lookup.group(for: item, rows: rows)
-        #expect(group.id == .persona(id: "docs", package: "phone-persona"))
-        #expect(group.copies.map(\.flow.flowId) == ["phone-persona_44946cad107a11de"])
-        #expect(group.badge(personaName: { $0 }) == "docs persona")
-        let untitled = try #require(group.copies.first?.flow)
-        #expect(FlowPresentation.cameFrom(untitled, template: nil, personaName: { $0 }, agentName: { $0 }, dates: lookup.dates)
-                == "Comes with the docs persona")
-
-        let titledOverview = try JSONDecoder().decode(FlowOverview.self, from: FlowSamples.served(
-            "overview-persona-title.json", method: .flowOverview))
-        let titled = try #require(titledOverview.flows.first)
-        let titledGroup = lookup.group(for: item, rows: rows + [LocatedFlow(flow: titled, computerID: "desk", computerName: "Desk")])
-        #expect(titledGroup.id == group.id)
-        #expect(titledGroup.badge(personaName: { $0 }) == "Docs Helper persona")
-
-        let templateCopy = LocatedFlow(flow: .init(flowId: "another", template: "phone-persona"), computerID: "desk", computerName: "Desk")
-        let mixed = lookup.group(for: item, rows: rows + [templateCopy])
-        #expect(mixed.id == .template("phone-persona"))
-        #expect(mixed.copies.map(\.flow.flowId) == ["phone-persona_44946cad107a11de", "another"])
-        #expect(lookup.groups(rows + [templateCopy]).filter { $0.copies.contains(templateCopy) || $0.id == group.id }.count == 2)
+            + [LocatedFlow(flow: .init(flowId: "another", template: "phone-persona"), computerID: "desk", computerName: "Desk")]
+        let page = AutomationRowMaker(rows, lookup: lookup, now: FlowBrowserFixture.now, zoneID: nil, showsComputer: false).kind("phone-persona")
+        #expect(Set(page?.cards.flatMap(\.rows).map(\.target) ?? []) == [
+            .automation(.init(computer: "studio", flow: "phone-persona_44946cad107a11de")), .automation(.init(computer: "desk", flow: "another")),
+        ])
+        let kept = try #require(rows.first { $0.flow.flowId.hasPrefix("phone-persona") }?.flow)
+        #expect(FlowPresentation.cameFrom(kept, template: nil, personaName: { $0 }, agentName: { $0 }, dates: lookup.dates) == "Comes with the docs persona")
+        #expect(FlowPresentation.setUpBy(kept, personaName: { $0 }, agentName: { $0 }) == "docs persona")
     }
 
     @Test func anUnansweredComputerDoesNotHideTheOthersOrGetAnOldBasalLine() async {
@@ -223,10 +208,10 @@ struct FlowBrowserTests {
         #expect(model.served["Without Basal"]?.unavailable == true)
         #expect(model.served["Offline computer"]?.lastReadFailed == true)
         let browser = FlowBrowserData(model: model, catalog: catalog, zoneID: { nil }, agentName: { $0 }, personaName: { $0 }, avatar: { _ in nil })
-        let reminders = browser.groups(lookup: browser.lookup(now: FlowBrowserFixture.now)).first { $0.id == .template("remind-at") }
-        #expect(reminders?.copies.count == 164)
-        #expect(reminders?.singleComputer == nil)
-        #expect(Set(reminders?.copies.map(\.id).filter { $0.flow == "remind-at_0" } ?? []).count == 4)
+        let reminders = browser.rows(browser.locatedFlows(unfiltered: false), now: FlowBrowserFixture.now).kind("remind-at")?.cards ?? []
+        let targets = reminders.flatMap(\.rows).compactMap(\.target)
+        #expect(Set(targets).count == 164 && reminders.last?.rows.count == 4)
+        #expect(names.filter { targets.contains(.automation(.init(computer: $0, flow: "remind-at_0"))) }.count == 4)
         #expect(catalog.index(computers: computers).listed.first?.copies == 82)
         #expect(await models[2].reads.isEmpty)
     }
@@ -249,41 +234,63 @@ struct FlowBrowserTests {
         #expect(await WatchTestSupport.eventually { host.labels.contains(line) }, "\(host.labels.filter { $0.contains("Desk") })")
     }
 
-    @Test func noBasalKeepsTheOldPageInBothTabsButOlderBasalGetsTheTemplatesLine() async throws {
-        for variant in [FlowBrowserFixture.Catalog.noBasal, .old, .refused] {
-            let fixture = try await TestPage(client: FlowBrowserFixture(variant, removedCount: 0))
-            defer { fixture.close() }
-            if variant == .noBasal {
-                #expect(fixture.labels.contains("Studio doesn't share its automations with this phone."))
-            } else {
-                #expect(fixture.labels.contains(where: { $0.hasPrefix("remind-at,") }))
-            }
-            #expect(!fixture.labels.contains("Templates aren't available on Studio."))
-            try fixture.tap("Templates")
-            #expect(fixture.labels.contains("Templates aren't available on Studio.") == (variant != .noBasal))
-            #expect(fixture.labels.contains("Studio doesn't share its automations with this phone.") == (variant == .noBasal))
-            #expect(!fixture.labels.contains(where: { $0.contains("Internal test refusal") || $0.contains("not_permitted") }))
+    /// The list was read three minutes before the fixture's own time.
+    @Test func thePageSaysItsAgeOnlyWhenTheListIsOld() async throws {
+        for (later, line) in [(0.0, nil), (6 * 60, nil), (7 * 60, "Checked 10 min ago")] as [(TimeInterval, String?)] {
+            let page = try await TestPage(client: FlowBrowserFixture(), now: FlowBrowserFixture.now.addingTimeInterval(later))
+            defer { page.close() }
+            #expect(page.labels.first { $0.hasPrefix("Checked") } == line)
         }
     }
 
-    @Test func theTemplatesTabSaysThatItIsReadingOrCouldNotRead() async throws {
+    @Test func aComputerWithoutAutomationsSaysSoAndAnOlderOneHasNoTemplates() async throws {
+        for variant in [FlowBrowserFixture.Catalog.noBasal, .old, .refused] {
+            let fixture = try await TestPage(client: FlowBrowserFixture(variant, removedCount: 0))
+            defer { fixture.close() }
+            #expect(fixture.labels.contains("Studio doesn't share its automations with this phone.") == (variant == .noBasal))
+            #expect(!fixture.labels.contains("Templates aren't available on Studio."))
+            if variant == .noBasal {
+                #expect(!fixture.labels.contains("What Fonsos can set up"))
+                continue
+            }
+            // Its kinds have no title without their templates.
+            #expect(fixture.labels.contains { $0.hasPrefix("Remind at,") })
+            try await fixture.openTemplates()
+            #expect(fixture.labels.contains("Templates aren't available on Studio."))
+            #expect(!fixture.labels.contains { $0.contains("Internal test refusal") || $0.contains("not_permitted") })
+        }
+    }
+
+    @Test func thePageOfTemplatesSaysThatItIsReadingOrCouldNotRead() async throws {
         let slow = try await TestPage(client: FlowBrowserFixture(.slowTemplates, removedCount: 0), isStillReading: true)
-        try slow.tap("Templates")
+        try await slow.openTemplates()
         try await slow.wait { slow.labels.contains("Reading templates…") }
         slow.close()
 
         let client = FlowBrowserFixture(.lostTemplates, removedCount: 0)
         let lost = try await TestPage(client: client)
         defer { lost.close() }
-        try lost.tap("Templates")
-        try await lost.wait { lost.labels.contains("The templates on Studio could not be read.") }
-        // The page reads only while the app is in front.
+        // The pages read only while the app is in front.
         lost.page.setSceneState(.foregroundActive)
         try await lost.wait { await client.reads.count { $0.method == "flow.templates" } == 2 }
+        try await lost.openTemplates()
+        try await lost.wait { lost.labels.contains("The templates on Studio could not be read.") }
+        try await lost.wait { await client.reads.count { $0.method == "flow.templates" } == 3 }
         await client.recover()
         try lost.tap("Try again")
         try await lost.wait { !lost.labels.contains("The templates on Studio could not be read.") }
         #expect(!lost.labels.contains("Try again") && !lost.labels.contains("No templates."))
+        #expect(lost.labels.contains { $0.hasPrefix("Reminders, Each wakes one Fonso once, at a time it chose., 41") })
+    }
+
+    /// Only the rows near the screen are views, however long the list is.
+    @Test func aLongListMakesOnlyTheRowsNearTheScreen() async throws {
+        let host = try await TestPage(client: FlowBrowserFixture())
+        defer { host.close() }
+        try host.tap("Reminders,", prefix: true)
+        try await host.wait { host.top is AutomationKindPage && host.labels.contains { $0.hasPrefix(TestPage.firstReminder) } }
+        let page = try #require(host.top as? AutomationKindPage)
+        #expect(page.viewsConfigured < 41, "\(page.viewsConfigured) rows of 41 are views")
     }
 
     @Test func aPersonaCopyOpensFlowSettingsEvenWhenAlreadyOff() async throws {
@@ -295,10 +302,7 @@ struct FlowBrowserTests {
             return (ConfigurationClient(management: computer), .init(id: "agent_00000002", name: id,
                 persona: nil, computer: "Studio", elsewhere: false))
         }
-        try host.tap("Tidy this Fonso's board,", prefix: true)
-        try await host.wait { host.top is FlowGroupPage && host.labels.contains { $0.contains("Turned off for ACE") } }
-        try host.tap("Tidy ACE's board,", prefix: true)
-        try await host.wait { host.sheet != nil && host.labels.contains("Came from, Comes with the Alfonso persona") }
+        try await host.openTidyOfACE()
         #expect(!host.labels.contains { $0.contains("Turn it off") })
         try host.tap("Open ACE’s automation settings")
         let sheet = try #require(host.sheet)
@@ -333,10 +337,7 @@ struct FlowBrowserTests {
             return (ConfigurationClient(management: computer), .init(id: "agent_00000002", name: id,
                 persona: nil, computer: "Studio", elsewhere: false, residenceEpoch: epoch))
         }
-        try host.tap("Tidy this Fonso's board,", prefix: true)
-        try await host.wait { host.top is FlowGroupPage && host.labels.contains { $0.contains("Turned off for ACE") } }
-        try host.tap("Tidy ACE's board,", prefix: true)
-        try await host.wait { host.sheet != nil && host.labels.contains("Came from, Comes with the Alfonso persona") }
+        try await host.openTidyOfACE()
         try host.tap("Open ACE’s automation settings")
         let sheet = try #require(host.sheet)
         let nav = try #require(sheet.presentedViewController as? UINavigationController)
@@ -364,24 +365,33 @@ struct FlowBrowserTests {
         await withCheckedContinuation { done in sheet.dismiss(animated: false) { done.resume() } }
     }
 
-    @Test func realButtonsOpenAndCloseTheGroupTemplateFlowSheetAndRemovedPages() async throws {
+    @Test func realButtonsOpenAndCloseTheKindItsAutomationTheTemplatesAndTheRemoved() async throws {
         let host = try await TestPage(client: FlowBrowserFixture(removedCount: 51))
         defer { host.close() }
-        let filter = try host.button("Filter: All automations")
+        let filter = try host.button("Filter: Every Fonso")
         try host.checkHit(filter)
         #expect(filter.showsMenuAsPrimaryAction)
         let menus = try #require(filter.menu?.children as? [UIMenu])
-        #expect(menus.map { $0.children.map(\.title) } == [["All", "Running", "Paused", "Failed"],
-            ["Every Fonso"] + FlowBrowserFixture.agentIDs])
+        #expect(menus.map { $0.children.map(\.title) } == [["Every Fonso"] + FlowBrowserFixture.agentIDs])
+        #expect(host.labels.contains("NEEDS YOU") && host.labels.contains("RUNNING"))
+        #expect(host.labels.contains { $0.hasPrefix("cortexkit/magic-context issue #212, Failed ") })
 
         try host.tap("Reminders,", prefix: true)
-        try await host.wait { host.top is FlowGroupPage }
-        try await host.wait { host.labels.contains(where: { $0.hasPrefix("Remind MO at ") }) }
+        try await host.wait { host.top is AutomationKindPage && host.labels.contains { $0.hasPrefix(TestPage.firstReminder + ",") } }
+        #expect(host.labels.contains("TODAY") && host.labels.contains("TOMORROW"))
         try host.tap(TestPage.firstReminder + ",", prefix: true)
-        try await host.wait { host.sheet != nil && host.labels.contains("Manifest") }
+        try await host.wait { host.sheet != nil && host.labels.contains("It hasn't run yet.") }
+        #expect(host.labels.contains("Wakes, MO") && host.labels.contains("Set up by, MO"))
+        #expect(!host.labels.contains("Manifest"))
+        try host.tap("Details")
+        try await host.wait { host.sheet?.presentedViewController is FlowSheetPart && host.labels.contains("Manifest") }
+        #expect(host.labels.contains("Came from, Made from Reminders by MO") && host.labels.contains("Current version, 2"))
+        #expect(host.labels.contains("remind-at_0"))
         try host.tap("Manifest")
         #expect(host.labels.contains { $0.contains("\"purpose\"") })
-        try host.tap("Uninstall")
+        try host.tap("Back")
+        try await host.wait { host.sheet != nil && host.sheet?.presentedViewController == nil }
+        try host.tap("Remove…")
         try await host.wait { host.sheet?.presentedViewController is PaperConfirmationController }
         let confirmation = try #require(host.sheet?.presentedViewController)
         let cancel = try #require(host.visibleViews.compactMap { $0 as? PaperButton }.first { $0.accessibilityLabel == "Cancel" })
@@ -391,49 +401,46 @@ struct FlowBrowserTests {
             confirmation.presentingViewController == nil && confirmation.transitionCoordinator == nil
                 && host.sheet?.presentedViewController == nil && host.labels.contains("Close")
         }
-        let reminderSheet = try #require(host.sheet)
-        try host.tap("Close")
-        try await host.wait {
-            host.sheet == nil && reminderSheet.presentingViewController == nil && reminderSheet.transitionCoordinator == nil
-        }
+        try await host.closeSheet()
         try host.tap("Back")
         try await host.wait { host.top === host.page }
 
-        #expect(try host.button("Tidy this Fonso's board,", prefix: true).accessibilityLabel?.contains("Alfonso persona") == true)
-        try host.tap("Tidy this Fonso's board,", prefix: true)
-        try await host.wait { host.top is FlowGroupPage && host.labels.contains(where: { $0.contains("Turned off for ACE") }) }
-        #expect(host.labels.contains("Alfonso persona"))
-        try host.tap("Tidy ACE's board,", prefix: true)
-        try await host.wait { host.sheet != nil && host.labels.contains("Agent Coordination puts this automation back if it's removed.") }
+        try await host.openTidyOfACE()
+        #expect(host.labels.contains("Set up by, Alfonso persona") && !host.labels.contains("Remove…"))
+        try host.tap("Details")
+        try await host.wait { host.labels.contains("Agent Coordination puts this automation back if it's removed.") }
         #expect(host.labels.contains("Came from, Comes with the Alfonso persona"))
-        #expect(!host.labels.contains("Uninstall"))
-        let personaSheet = try #require(host.sheet)
-        try host.tap("Close")
-        try await host.wait {
-            host.sheet == nil && personaSheet.presentingViewController == nil && personaSheet.transitionCoordinator == nil
-        }
+        try host.tap("Back")
+        try await host.wait { host.sheet != nil && host.sheet?.presentedViewController == nil }
+        try await host.closeSheet()
         try host.tap("Back")
         try await host.wait { host.top === host.page }
 
-        try host.tap("Templates")
-        let maker = "Every Fonso with the Alfonso persona may make one"
-        #expect(try host.button("Reminders,", prefix: true).accessibilityLabel?.contains(maker) == true)
+        try await host.openTemplates()
         try host.tap("Reminders,", prefix: true)
         try await host.wait { host.top is FlowTemplatePage && host.labels.contains("Show its automations") }
-        #expect(host.labels.contains("Who may use it, \(maker)"))
+        #expect(host.labels.contains("Who may use it, Every Fonso with the Alfonso persona may make one"))
+        #expect(host.labels.last == "remind-at", "the id stands last")
         try host.tap("Show its automations")
-        try await host.wait { host.top is FlowGroupPage }
+        try await host.wait { host.top is AutomationKindPage }
         try host.tap("Back")
         try await host.wait { host.top is FlowTemplatePage }
         try host.tap("Back")
+        try await host.wait { host.top is AutomationTemplatesPage }
+        try host.tap("Back")
         try await host.wait { host.top === host.page }
-        try host.tap("Automations")
+
+        host.scrollToEnd()
+        try host.tap("Paused, 3")
+        try await host.wait { host.top is PausedAutomationsPage && host.labels.contains { $0.hasPrefix("Tidy ACE's board, Tidy this Fonso's board") } }
+        try host.tap("Back")
+        try await host.wait { host.top === host.page }
 
         #expect(await host.client.reads.filter(\.includesRemoved).isEmpty)
         host.scrollToEnd()
-        try host.tap("Removed · 51")
+        try host.tap("Removed")
         try await host.wait { host.top is RemovedFlowsPage && host.labels.contains { $0.hasPrefix("Remind") } }
-        #expect(host.labels.contains { $0.hasPrefix("Docs proposals for MO's project, Alfonso persona,") })
+        #expect(host.labels.contains { $0.hasPrefix("Docs proposals for MO's project, Docs proposals for one project, 30 min ago") })
         let first = await host.client.reads.filter(\.includesRemoved)
         #expect(first.map(\.limit) == [50] && first.map(\.cursor) == [nil])
         host.scrollToEnd()

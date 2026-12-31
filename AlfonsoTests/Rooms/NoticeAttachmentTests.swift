@@ -271,6 +271,27 @@ import Testing
         #expect(store.readFailureSentences.isEmpty && store.showsEmptyNotices)
     }
 
+    /// The card of a computer that doesn't answer says enough. The line would only repeat it, and bring back what the person put away.
+    @Test func aSilentComputersCardSpeaksForItsNoticesToo() async throws {
+        let client = NoticeTestClient(page: try NoticeTestData.page([]))
+        let store = NoticeStore(computers: [.init(id: "key-home", name: "home-mac", client: client)])
+        await client.enqueue(.noticeList, .error(.moduleError(code: "decode_failed")))
+        await store.refresh()
+        let model = AttentionModel(defaults: try #require(UserDefaults(suiteName: "notice-card.\(UUID())")))
+        model.notices = store
+        func problem(_ kind: ComputerProblem.Kind) -> ComputerProblem {
+            ComputerProblem(computerKey: "key-home", computerName: "home-mac", kind: kind, since: Date(timeIntervalSince1970: 0))
+        }
+        #expect(model.noticeReadFailures == ["Couldn't read notices from home-mac. Trying again."])
+        // It answers, but its questions can't be read. That says nothing of its notices.
+        model.update(problems: [problem(.asksUnread)])
+        #expect(!model.noticeReadFailures.isEmpty)
+        model.update(problems: [problem(.notAnswering)])
+        #expect(model.noticeReadFailures.isEmpty && model.hasAnything)
+        model.hideUntilBack("key-home")
+        #expect(model.noticeReadFailures.isEmpty && !model.hasAnything)
+    }
+
     @Test func firstFailedReadIsNotAnEmptyListAndDoesNotChangeTheFleetCount() async throws {
         let client = NoticeTestClient(page: try NoticeTestData.page([]))
         let store = NoticeStore(computers: [.init(id: "key-home", name: "home-mac", client: client)])

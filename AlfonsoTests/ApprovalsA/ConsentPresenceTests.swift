@@ -322,14 +322,17 @@ struct ConsentPresenceTests {
             try await AppearanceProbe().show(page, in: window)
             try #require(await WatchTestSupport.eventually { button("Deny", in: page.view) != nil })
             try saveRender("rule-5-owner-check", in: window)
-            func labels(_ view: UIView) -> [UILabel] {
-                ((view as? UILabel).map { [$0] } ?? []) + view.subviews.flatMap(labels)
+            func descendants(_ view: UIView) -> [UIView] {
+                [view] + view.subviews.flatMap(descendants)
             }
             for title in ["Approve once", "Approve always for this workspace"] {
                 let choice = try #require(button("\(title), then verify it’s you", in: page.view))
-                let words = try #require(labels(choice).first { $0.text == title })
-                let badge = labels(choice).first { $0.text == "Verify it’s you" }
-                #expect(badge.map { $0.convert($0.bounds, to: choice).minX >= words.convert(words.bounds, to: choice).maxX } == true)
+                let views = descendants(choice)
+                let words = try #require(views.compactMap { $0 as? UILabel }.first { $0.text == title })
+                let glyph = try #require(views.compactMap { $0 as? UIImageView }.first { $0.accessibilityIdentifier == "faceid" })
+                #expect(glyph.image != nil && glyph.tintColor == words.textColor)
+                #expect(glyph.convert(glyph.bounds, to: choice).minX >= words.convert(words.bounds, to: choice).maxX)
+                #expect(!UIKitComparison.visibleTexts(in: choice).contains("Verify it’s you"))
             }
             let decline = try #require(button("Deny", in: page.view))
             #expect(!UIKitComparison.visibleTexts(in: decline).contains("Verify it’s you"))
@@ -352,8 +355,8 @@ struct ConsentPresenceTests {
             let primary = capsule(.primary, enabled: enabled)
             let views = descendants(primary)
             let labels = views.compactMap { ($0 as? UILabel)?.text }
-            #expect(primary.accessibilityLabel == "Verify it’s you to approve")
-            #expect(labels == ["Verify it’s you to approve"])
+            #expect(primary.accessibilityLabel == "Allow, then verify it’s you")
+            #expect(labels == ["Allow"])
             #expect(views.filter { $0 is AskPageCard }.count == 1)
             let words = try #require(views.compactMap { $0 as? UILabel }.first)
             let glyph = try #require(views.compactMap { $0 as? UIImageView }.first)
@@ -366,9 +369,11 @@ struct ConsentPresenceTests {
         let views = descendants(secondary)
         let labels = views.compactMap { $0 as? UILabel }
         let words = try #require(labels.first { $0.text == "Allow" })
-        let badgeText = try #require(labels.first { $0.text == "Verify it’s you" })
-        #expect(views.filter { $0 is AskPageCard }.count == 2)
-        #expect(badgeText.convert(badgeText.bounds, to: secondary).minX > words.convert(words.bounds, to: secondary).maxX)
+        let glyph = try #require(views.compactMap { $0 as? UIImageView }.first { $0.accessibilityIdentifier == "faceid" })
+        #expect(secondary.accessibilityLabel == "Allow, then verify it’s you")
+        #expect(labels.compactMap(\.text) == ["Allow"])
+        #expect(views.filter { $0 is AskPageCard }.count == 1)
+        #expect(glyph.convert(glyph.bounds, to: secondary).minX > words.convert(words.bounds, to: secondary).maxX)
     }
 
     @Test func incompletePicksHoldApprovalButDeclineSendsNoPicksOrMark() async throws {
@@ -419,8 +424,9 @@ struct ConsentPresenceTests {
             #expect(!work.accessibilityTraits.contains(.selected))
             #expect(hasMark("circle", in: work))
             let allow = try #require(card.option(id: "allow"))
-            #expect(button(VerificationWords.after(allow.label), in: view)?.isEnabled == true)
-            #expect(UIKitComparison.visibleTexts(in: view).contains(VerificationWords.title))
+            let choice = try #require(button(VerificationWords.after(allow.label), in: view))
+            #expect(choice.isEnabled && hasMark(DeviceOwnerCheck.faceID.symbol, in: choice))
+            #expect(!UIKitComparison.visibleTexts(in: choice).contains(VerificationWords.title))
             #expect(UIKitComparison.visibleTexts(in: view).contains("Choose up to 1"))
 
             #expect(work.accessibilityActivate())
@@ -826,7 +832,7 @@ extension ConsentPresenceTests {
                 try await withPresentedSheet(sheet, from: presenter) {
                     sheet.refresh()
                     window.layoutIfNeeded()
-                    try #require(UIKitComparison.visibleTexts(in: sheet.view).contains("Verify it’s you to approve"))
+                    try #require(UIKitComparison.visibleTexts(in: sheet.view).contains("Approve"))
                     try saveAbilityRender("03-check-sheet", in: window, to: folder)
                 }
             }

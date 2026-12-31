@@ -91,7 +91,7 @@ struct ConnectionToolPageTests {
         let texts = host.texts()
         for text in ["New tools", "No Fonso can use these tools before you approve them.", "move_page", "list_comments", "old_page",
                      "The server says:", "Moves a page to another space.", "Reads the comments of a page.",
-                     "The server says nothing about it.", "This tool has changed.", VerificationWords.title] {
+                     "The server says nothing about it.", "This tool has changed."] {
             #expect(texts.contains(text), "\(text)")
         }
         #expect(texts.contains("Changes") && texts.contains("Reads"))
@@ -101,7 +101,10 @@ struct ConnectionToolPageTests {
         let answer = ConnectionLatch()
         await client.holdReply(answer)
         let button = try Self.approveButton(host)
-        #expect(button.accessibilityLabel == "Approve 3 tools")
+        #expect(button.title == "Approve 3 tools")
+        #expect(button.symbol == DeviceOwnerCheck.current().symbol)
+        #expect(button.accessibilityLabel == "Approve 3 tools, then verify it’s you")
+        #expect(!texts.contains(VerificationWords.title))
         try host.tap("connection-approve-tools")
         button.sendActions(for: .touchUpInside)
         try await readTestProgress { await client.writes.count == 1 }
@@ -154,7 +157,7 @@ struct ConnectionToolPageTests {
         #expect(model.pending.isEmpty)
         await client.respond(.connectionsToolsApprove, Self.approved("move_page", "list_comments"))
         await client.respond(.connectionsTools, Self.list([]))
-        #expect(try Self.approveButton(host).accessibilityLabel == "Approve 2 tools")
+        #expect(try Self.approveButton(host).accessibilityLabel == "Approve 2 tools, then verify it’s you")
         try host.tap("connection-approve-tools")
         try await readTestProgress { model.feedback == .saved && model.pending.isEmpty }
         #expect(await Self.sent(client).map(\.count) == [2])
@@ -248,7 +251,7 @@ struct ConnectionToolPageTests {
         defer { host.close(); model.close() }
         #expect(host.texts().contains(
             "1 tool can't be shown in full on this phone, so it can't be approved here. Approve it in Alfonso on Home."))
-        #expect(try Self.approveButton(host).accessibilityLabel == "Approve 1 tool")
+        #expect(try Self.approveButton(host).accessibilityLabel == "Approve 1 tool, then verify it’s you")
         await client.respond(.connectionsToolsApprove, Self.approved("move_page"))
         try host.tap("connection-approve-tools")
         try await readTestProgress { await client.writes.count == 1 }

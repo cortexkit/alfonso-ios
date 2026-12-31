@@ -188,6 +188,8 @@ private func measureFirstUse(_ name: String, action: @escaping @MainActor () -> 
                 try await pick("Flush context", on: screen)
                 let row = try #require(descendants(screen.window).compactMap { $0 as? CommandComposerRow }.first)
                 #expect(row.runTitleForTesting == "Run Flush context")
+                let runButton = try #require(row.subviews.compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "command-run" })
+                #expect(runButton.configuration?.image == nil && runButton.accessibilityLabel == "Run Flush context")
                 try export(screen, "02-flush-available-\(appearance)")
 
                 row.setHoldProgressForTesting(0.45)

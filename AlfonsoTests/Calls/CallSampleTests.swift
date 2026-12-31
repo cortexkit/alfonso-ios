@@ -94,7 +94,7 @@ struct CallSampleTests {
     }
 
     @Test func everyHeldByteMatchesTheProducerManifests() throws {
-        for (set, count) in [("phone-voice-front-v1", 10), ("head-reader-v3", 8), ("phone-gemini-live-v1", 23)] {
+        for (set, count) in [("phone-voice-front-v1", 10), ("head-reader-v3", 8), ("phone-gemini-live-v1", 24)] {
             let folder = CallSamples.folder(set)
             let manifest = try String(contentsOf: folder.appendingPathComponent("SHA256SUMS"), encoding: .utf8)
             var listed = Set<String>()
@@ -108,6 +108,29 @@ struct CallSampleTests {
             let names = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path))
             #expect(names == listed.union(["README.md", "SHA256SUMS"]))
             #expect(names.filter { $0.hasSuffix(".json") }.count == count)
+        }
+    }
+
+    /// Voice and Media refuses a request with a member that it doesn't know, so the phone's has to be exactly the recorded one.
+    @Test(arguments: ["phone-gemini-live-v1", "phone-gpt-live-v1"])
+    func theLanguageStandsInTheRequestAsRecorded(_ set: String) throws {
+        let file = CallSamples.folder(set).appendingPathComponent("token_languages_ok.json")
+        let exchange = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        let recorded = try #require((exchange["request"] as? [String: Any])?["params"] as? [String: Any])
+        let without = recorded.filter { $0.key != "languages" }
+        /// What was read from a file, as the values that a request takes.
+        func value(_ read: Any) throws -> any Sendable {
+            switch read {
+            case let object as [String: Any]: try object.mapValues(value)
+            case let list as [Any]: try list.map(value)
+            case let text as String: text
+            default: try #require(read as? NSNumber)
+            }
+        }
+        let asked = try without.mapValues(value)
+        for (takes, expected) in [(true, recorded), (false, without)] {
+            let isAsExpected = NSDictionary(dictionary: RealtimeWire.saying(language: "tr-TR", in: asked, takesLanguage: takes)).isEqual(to: expected)
+            #expect(isAsExpected, "with languages: \(takes)")
         }
     }
 

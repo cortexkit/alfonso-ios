@@ -67,6 +67,25 @@ final class DeviceApprovalScreenModel {
     /// How many entries the Account section holds.
     var shownCount: Int { Self.shownCount(in: model, finished: finished) }
 
+    /// How many of them wait for the person. A card that says how a request ended doesn't.
+    var waitingCount: Int { shownCount - finished.count }
+
+    /// Called when the person has closed the page on which these cards stood. They have read how each one ended.
+    func forgetFinished() {
+        if !finished.isEmpty { finished = [] }
+    }
+
+    /// Whether a computer that the person approved here hasn't been online yet. Nothing tells the phone when it is, so the open list reads
+    /// again.
+    var waitsForAJoin: Bool {
+        finished.contains { $0.resolution == .decidedHere(.approve) && !hasJoined($0.subject) }
+    }
+
+    private func hasJoined(_ subject: DeviceApprovalSubject) -> Bool {
+        guard case let .enrollment(card) = subject else { return false }
+        return model.hasBeenOnline(card.view.target)
+    }
+
     static func shownCount(in model: DeviceApprovalModel, finished: [DeviceApprovalFinishedCard] = []) -> Int {
         let key = DeviceApprovalKeyPresentation.make(model.actionKey)
         return (key == nil ? 0 : 1) + pendingSubjects(in: model, finished: finished).count + finished.count
@@ -83,7 +102,7 @@ final class DeviceApprovalScreenModel {
             subject, outcome: outcomes[subject.id],
             resolution: finished.first { $0.id == subject.id }?.resolution,
             keyStatus: model.actionKey, predecessorName: predecessorName,
-            isAlsoJoining: isAlsoJoining(subject), clock: DeviceApprovalClock(now: now))
+            isAlsoJoining: isAlsoJoining(subject), hasJoined: hasJoined(subject), clock: DeviceApprovalClock(now: now))
     }
 
     /// Whether the device of this removal is waiting to join as well. A device

@@ -94,7 +94,7 @@ struct ArtifactsTabRenderTests {
         scope.computerName = "Studio"
         var summary = ArtifactSummary(id: "art_00000000000000a1", title: "notes.html", kind: "file",
                                       mime: "text/html", byteCount: bytes.count, url: nil)
-        summary.opensAsListedPage = true
+        summary.isSealed = true
         let model = ChatDocumentReaderModel(document: .artifact(summary), scope: scope)
         let reader = DocumentReaderPage(model: model, close: {})
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

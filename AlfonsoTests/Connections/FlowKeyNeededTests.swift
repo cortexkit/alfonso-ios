@@ -904,7 +904,7 @@ struct FlowKeyNeededTests {
             PaperSheetStyle.apply(to: detail)
             root.present(detail, animated: false)
             try await host.wait {
-                AgentDetailsTestPage.labels(in: detail.view).contains { $0.text == "No runs yet." }
+                AgentDetailsTestPage.labels(in: detail.view).contains { $0.text == "It hasn't run yet." }
                     && Self.buttons(in: [detail.view]).filter { $0.accessibilityLabel?.hasPrefix("Add key for ") == true }.count == summary.keyNeeds.count
             }
             if category.isAccessibilityCategory {
@@ -1131,7 +1131,7 @@ private extension FlowKeyNeededTests {
     /// `taken` names. An empty name is the provider's default key.
     @MainActor final class OpenForm {
         typealias KeyUI = CatalogKeyUIKitFixture
-        static let saveTitle = "Verify it’s you to save"
+        static let saveTitle = "Save, then verify it’s you"
         static let unnamed = "Another OpenAI key is already saved. Give this one a name."
         static let tryAgain = "Studio may already have the key. Try again sends the same key and won’t add a second one."
         static func taken(_ name: String) -> String { "A key named \(name) already exists. Choose another name." }

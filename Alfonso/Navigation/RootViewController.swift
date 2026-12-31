@@ -746,6 +746,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
             router.attentionList.isPresented = false
         case .securityNotice:
             environment.deviceApprovalScreen.model.pushOpening = nil
+            environment.forgetEndedDeviceApprovals()
         case .connectionSettings, .addComputer, .removeComputer:
             break
         }

@@ -82,10 +82,11 @@ extension ApprovalPageView {
                 // The label is the guard's word, and the key is what counts.
                 if what.label != what.key { facts.append(.init(label: "", values: [what.key], isExact: true)) }
             }
-            for (ability, effect) in zip(row.abilities, said.effects) {
+            for (index, (ability, effect)) in zip(row.abilities, said.effects).enumerated() {
                 let label = plain(effect)
-                if let last = facts.last, last.label == label, !last.isExact { facts[facts.count - 1] = .init(label: label, values: last.values + [ability.label]) }
-                else { facts.append(.init(label: label, values: [ability.label])) }
+                let name = (said.abilities.indices.contains(index) ? said.abilities[index] : nil).map(plain) ?? ability.label
+                if let last = facts.last, last.label == label, !last.isExact { facts[facts.count - 1] = .init(label: label, values: last.values + [name]) }
+                else { facts.append(.init(label: label, values: [name])) }
             }
             if let place = row.subject.destination, let label = said.destination {
                 facts.append(.init(label: plain(label.title), values: ApprovalPageView.places(place), isExact: true))
@@ -214,11 +215,10 @@ extension ApprovalPageView {
                 isWorking ? ApprovalUI.padded(ApprovalUI.progress($0), horizontally: 4) : ApprovalUI.padded(ApprovalUI.text($0, AskPageFonts.body, Palette.inkSoft), horizontally: 4)
             }
             if let settings {
-                rows.append(ApprovalUI.capsule(settings, symbol: "lock", traits: traitCollection) { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) })
+                rows.append(ApprovalUI.capsule(settings, symbol: "gear", traits: traitCollection) { UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!) })
             }
             if let note { rows.append(ApprovalUI.padded(ApprovalUI.text(note, AskPageFonts.body, Palette.inkSoft), horizontally: 4)) }
             if let (yes, title) = yes {
-                // The title names the check already.
                 rows.append(ApprovalUI.capsule(title, symbol: ownerCheck.symbol, traits: traitCollection, kind: yes.isArmed ? .secondary : .primary,
                                                enabled: isOpen, armed: yes.isArmed, longLabel: true) { [weak self] in
                     self?.actions.tell(.allow(version: version, length: yes.choice.id, things: yes.things))

@@ -55,8 +55,16 @@ struct FlowAuthorTextRenderTests {
                 try await Task.sleep(for: .milliseconds(20))
             }
             try #require(loaded, "the flow page never read its details")
-            try await Task.sleep(for: .milliseconds(250))
-            page.view.layoutIfNeeded()
+            func button(_ label: String, in view: UIView) -> UIButton? {
+                view.subviews.lazy.compactMap { ($0 as? UIButton)?.accessibilityLabel == label ? $0 as? UIButton : button(label, in: $0) }.first
+            }
+            // The author's two texts stand on the page behind "Details".
+            try #require(button("Details", in: page.view)).sendActions(for: .touchUpInside)
+            try await readTestProgress("the details didn't open") {
+                window.layoutIfNeeded()
+                guard let details = page.presentedViewController, details.transitionCoordinator == nil else { return false }
+                return button("Manifest", in: details.view) != nil
+            }
             let labels = try UIKitComparison.capture(window).accessibility.compactMap(\.label)
             #expect(labels.contains(FlowAuthorTextFixture.explanation) == withAuthorText)
             #expect(labels.contains(FlowAuthorTextFixture.changes) == withAuthorText)
@@ -139,10 +147,10 @@ struct FlowAuthorTextTests {
     @Test func pageReusesThePlainSelectableBlocksAfterFactsAndBeforeHistory() throws {
         let root = TestFolders.repository
         let source = try UserFacingCopyTestsHelpers.sourceWithCatalogCopy(at: root.appendingPathComponent("Alfonso/Flows/FlowViews.swift"))
-        let markers = ["[header(layout), facts(layout)]",
-                       "if let changes = details?.changes", "authorText(\"WHAT CHANGED\", changes, width)",
-                       "if let explanation = details?.explanation", "authorText(\"WHAT IT DOES\", explanation, width)",
-                       "sections.append(runs(width))", "installs.map", "sections.append(manifest(text, width))"]
+        let markers = ["[detailFacts(layout), layout.identifier(summary.flowId)]",
+                       "if let changes = details?.changes", "authorText(\"WHAT CHANGED\", changes, layout)",
+                       "if let explanation = details?.explanation", "authorText(\"WHAT IT DOES\", explanation, layout)",
+                       "installs.map", "sections.append(manifest(text, layout))"]
         var end = source.startIndex
         for marker in markers {
             end = try #require(source.range(of: marker, range: end..<source.endIndex), "\(marker) is missing or out of order").upperBound

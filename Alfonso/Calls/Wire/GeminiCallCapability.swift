@@ -5,6 +5,8 @@ struct GeminiCatalogProof: Equatable, Sendable {
     let serial: UInt64
     let stamp: FedCatalogStamp
     let pairingGeneration: UUID
+    /// Whether `realtime.token` takes the language that the voice begins in.
+    var takesLanguage = false
 }
 
 enum GeminiOperationKind: Equatable, Sendable {

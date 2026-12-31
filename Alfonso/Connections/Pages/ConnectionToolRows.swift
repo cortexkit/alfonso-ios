@@ -46,7 +46,7 @@ struct ConnectionToolRows {
         guard waiting > 0 || !tools.isEmpty else { return boxes }
         // Without a list there is nothing a yes could name.
         if case .offered(let approve) = approval, review.status != .unavailable {
-            if !tools.isEmpty { boxes += button(tools.count, approve: approve) }
+            if !tools.isEmpty { boxes.append(button(tools.count, approve: approve).inset(top: 16)) }
         } else {
             boxes.append(layout.note(ConnectionPageCopy.approveOnComputer(computer)).inset(top: 8))
         }
@@ -81,19 +81,17 @@ struct ConnectionToolRows {
         return MenuBox(size: CGSize(width: width, height: ceil(height)), make: make)
     }
 
-    private func button(_ count: Int, approve: (() -> Void)?) -> [MenuBox] {
+    private func button(_ count: Int, approve: (() -> Void)?) -> MenuBox {
         let title = ConnectionPageCopy.approveTools(count)
+        let symbol = DeviceOwnerCheck.current().symbol
         let style = PaperButton.Style(kind: .primary)
-        let height = max(44, PaperButton.size(for: title, width: layout.width, category: layout.category, style: style).height)
-        let button = MenuBox(size: CGSize(width: layout.width, height: height)) {
-            let button = PaperButton(title, style: style) { approve?() }
+        let height = max(44, PaperButton.size(for: title, width: layout.width, category: layout.category, style: style, symbol: symbol).height)
+        return MenuBox(size: CGSize(width: layout.width, height: height)) {
+            let button = PaperButton(title, symbol: symbol, style: style) { approve?() }
             button.isEnabled = approve != nil
             button.accessibilityIdentifier = "connection-approve-tools"
             return button
         }
-        let check = MenuBox.icon(DeviceOwnerCheck.current().symbol, size: 15)
-        let note = layout.note(VerificationWords.title, width: max(1, layout.width - check.size.width - 6))
-        return [button.inset(top: 16), MenuBox.line([check, note], gap: 6).inset(top: 6, width: layout.width, centered: true)]
     }
 }
 

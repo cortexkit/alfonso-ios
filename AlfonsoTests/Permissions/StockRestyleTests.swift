@@ -50,14 +50,14 @@ struct StockRestyleTests {
 
     @Test func flowAndAccountConfirmationsKeepTheirQuestionsAndChoices() {
         let flow = FlowSheet.uninstallPrompt(title: "Morning briefing", computerName: "Studio")
-        #expect(flow.title == "Uninstall “Morning briefing”?")
+        #expect(flow.title == "Remove “Morning briefing”?")
         #expect(flow.message == "It stops running on Studio. Its history stays.")
-        #expect(flow.confirmTitle == "Uninstall")
+        #expect(flow.confirmTitle == "Remove")
         #expect(flow.cancelTitle == "Cancel")
         let global = FlowSheet.uninstallPrompt(title: "Morning briefing", computerName: "Studio", isGlobal: true)
-        #expect(global.title == "Uninstall “Morning briefing”?")
+        #expect(global.title == "Remove “Morning briefing”?")
         #expect(global.message == "It stops for every Fonso on Studio. Its history stays.")
-        #expect(global.confirmTitle == "Uninstall")
+        #expect(global.confirmTitle == "Remove")
         #expect(global.cancelTitle == "Cancel")
         let key = JoiningApprovalScreen.forgetKeyPrompt
         #expect(key.title == "Forget the recorded account key?")

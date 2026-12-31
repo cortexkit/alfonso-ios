@@ -41,33 +41,15 @@
     ],
     "frame" : [
       [
-        20,
-        140
-      ],
-      [
-        362,
-        15.666666666666657
-      ]
-    ],
-    "label" : "Checked just now",
-    "readingOrder" : 2,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         61.99666666666667,
-        180.66666666666666
+        153
       ],
       [
         306.00333333333333,
         22
       ]
     ],
-    "readingOrder" : 3,
+    "readingOrder" : 2,
     "traits" : 0,
     "value" : "Search permissions"
   },
@@ -78,7 +60,7 @@
     "frame" : [
       [
         36,
-        247.66666666666666
+        220
       ],
       [
         192.66666666666666,
@@ -86,7 +68,7 @@
       ]
     ],
     "label" : "Nothing is allowed without asking.",
-    "readingOrder" : 4,
+    "readingOrder" : 3,
     "traits" : 64
   },
   {
@@ -96,7 +78,7 @@
     "frame" : [
       [
         19.999999999999996,
-        298
+        270.33333333333337
       ],
       [
         39.66666666666666,
@@ -104,7 +86,7 @@
       ]
     ],
     "label" : "Other",
-    "readingOrder" : 5,
+    "readingOrder" : 4,
     "traits" : 65600
   },
   {
@@ -114,7 +96,7 @@
     "frame" : [
       [
         20,
-        322.33333333333337
+        294.6666666666667
       ],
       [
         362,
@@ -122,6 +104,25 @@
       ]
     ],
     "label" : "Services of CortexKit",
+    "readingOrder" : 5,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        339.33333333333337
+      ],
+      [
+        362,
+        44.666666666666686
+      ]
+    ],
+    "label" : "Programs",
     "readingOrder" : 6,
     "traits" : 1,
     "value" : "0"
@@ -133,14 +134,14 @@
     "frame" : [
       [
         20,
-        367
+        384
       ],
       [
         362,
         44.666666666666686
       ]
     ],
-    "label" : "Programs",
+    "label" : "Automations",
     "readingOrder" : 7,
     "traits" : 1,
     "value" : "0"
@@ -152,26 +153,7 @@
     "frame" : [
       [
         20,
-        411.6666666666667
-      ],
-      [
-        362,
-        44.666666666666686
-      ]
-    ],
-    "label" : "Automations",
-    "readingOrder" : 8,
-    "traits" : 1,
-    "value" : "0"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        456.33333333333337
+        428.6666666666667
       ],
       [
         362,
@@ -179,7 +161,7 @@
       ]
     ],
     "label" : "Yours",
-    "readingOrder" : 9,
+    "readingOrder" : 8,
     "traits" : 1,
     "value" : "0"
   }

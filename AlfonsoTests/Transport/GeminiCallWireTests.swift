@@ -100,8 +100,9 @@ struct GeminiCallWireTests {
             case RealtimeWire.Method.token:
                 let model = try string(params["model"])
                 #expect(model == (tag.hasPrefix("duplex_") ? "gemini-live-duplex-1" : "gemini-live-1"))
-                outgoing = try Wire.tokenParams(agentID: string(params["agent_id"]), callID: callID,
-                                                decisionID: string(params["decision_id"]), model: model)
+                let plain = try Wire.tokenParams(agentID: string(params["agent_id"]), callID: callID,
+                                                 decisionID: string(params["decision_id"]), model: model)
+                outgoing = RealtimeWire.saying(language: "tr-TR", in: plain, takesLanguage: tag == "token_languages_ok")
                 if frame == "error" {
                     let refusal = try #require(Wire.refusal(recordedError(answer, method: method)))
                     if tag == "token_admission_lapsed" {
@@ -169,7 +170,7 @@ struct GeminiCallWireTests {
             }
             #expect(try encode(outgoing, method) == params, "\(tag)")
         }
-        #expect(frames == ["response": 17, "error": 3, "stream_data": 3])
+        #expect(frames == ["response": 18, "error": 3, "stream_data": 3])
         #expect(negativeRequestsWritten == 0)
     }
 

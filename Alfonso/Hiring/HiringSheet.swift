@@ -51,8 +51,11 @@ class HiringSheet: UIViewController {
         }
     }
 
-    init(title: String, subtitle: String? = nil) {
-        titleBar = PaperSheetBarView(title: title)
+    /// `closes` puts a cross beside the title, for a sheet without a button that leaves it.
+    init(title: String, subtitle: String? = nil, closes: Bool = false) {
+        var leave: () -> Void = {}
+        titleBar = PaperSheetBarView(title: title, trailing: closes
+            ? .init(title: String(localized: .Hiring.verifyClose), symbol: "xmark", style: .init(compact: true)) { leave() } : nil)
         self.subtitle = subtitle
         super.init(nibName: nil, bundle: nil)
         PaperSheetStyle.apply(to: self, detents: [PaperSheetStyle.fittedDetent { [weak self] in
@@ -60,7 +63,10 @@ class HiringSheet: UIViewController {
             return self.measure(width: self.measurementWidth).fitted
         }])
         sheetPresentationController?.prefersScrollingExpandsWhenScrolledToEdge = false
+        leave = { [weak self] in self?.closePressed() }
     }
+
+    func closePressed() { dismiss(animated: true) }
 
     @available(*, unavailable)
     required init?(coder: NSCoder) { fatalError("Not used") }
@@ -216,6 +222,8 @@ class HiringSheet: UIViewController {
         topFade.show(hidden: scroll.contentOffset.y)
         bottomFade.show(hidden: scroll.contentSize.height - scroll.bounds.height - scroll.contentOffset.y)
     }
+
+    func scrollToStart() { scroll.setContentOffset(.zero, animated: false) }
 
     @discardableResult
     func scrollToEnd() -> Bool {

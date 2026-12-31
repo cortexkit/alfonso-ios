@@ -236,19 +236,19 @@
       }
     },
     "check_to_delete": {
-      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that deletes something after the check.",
+      "comment": "Button that deletes something after the phone checks who is using it. The icon shows the check, so the button text says only what it does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verify it’s you to delete"
+            "value": "Delete"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Silmek için siz olduğunuzu doğrulayın"
+            "value": "Sil"
           }
         }
       }
@@ -1112,37 +1112,37 @@
       }
     },
     "makeup_save_check": {
-      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that saves changes after the check.",
+      "comment": "Button that saves changes after the phone checks who is using it. The icon shows the check, so the button text says only what it does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verify it’s you to save"
+            "value": "Save"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Kimliği doğrula ve kaydet"
+            "value": "Kaydet"
           }
         }
       }
     },
     "offer_checks": {
-      "comment": "“Verify it’s you” is the app's fixed phrase for the check with Face ID, Touch ID or the passcode; translate it the same way everywhere. Button that approves a request after the check.",
+      "comment": "Button that approves a request after the phone checks who is using it. The icon shows the check, so the button text says only what it does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Verify it’s you to approve"
+            "value": "Approve"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Onaylamak için siz olduğunuzu doğrulayın"
+            "value": "Onayla"
           }
         }
       }

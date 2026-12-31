@@ -136,10 +136,7 @@ final class ChatDocumentReaderModel {
                                                computerName: scope.computerName)
                     page = opened
                     opened.showPage()
-                } else if page == nil, summary.opensAsListedPage, summary.ask == nil,
-                          PageViewModel.isHTML(mime: summary.mime, title: summary.title) {
-                    // A sealed HTML file opened from the Artifacts list opens on
-                    // its page, bundled by the artifact's id alone.
+                } else if page == nil, summary.ask == nil, summary.opensAsPage {
                     let opened = PageViewModel(listedArtifact: summary.id, client: scope.client,
                                                computerName: scope.computerName)
                     page = opened

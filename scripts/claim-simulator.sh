@@ -19,6 +19,7 @@
 
 set -euo pipefail
 . "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/prepare-simulator.sh"
+. "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/lib/slim-simulator.sh"
 
 SIM_DEVICE="${ALFONSO_SIM_DEVICE-iphone}"
 case "$SIM_DEVICE" in
@@ -172,6 +173,7 @@ clear_rebuilt_caches() {
 # stderr.
 boot_prepared() {
   local u="$1"
+  slim_simulator "$u"
   # bootstatus -b boots the simulator if needed and returns once it is up;
   # the setting needs a running simulator.
   xcrun simctl bootstatus "$u" -b >/dev/null 2>&1 || true

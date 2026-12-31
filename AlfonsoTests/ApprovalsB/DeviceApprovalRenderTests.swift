@@ -57,7 +57,7 @@ struct DeviceApprovalRenderTests {
             let field = try #require(elements.firstIndex { $0.label == check.lead && $0.value == "8770-3" })
             let warning = try #require(elements.firstIndex { $0.label == check.warning })
             let name = try #require(elements.firstIndex { $0.label == "Calls itself \(check.deviceName ?? "")" })
-            let approve = try #require(elements.firstIndex { $0.label == check.confirmTitle })
+            let approve = try #require(elements.firstIndex { $0.label == "Approve, then verify it’s you" })
             #expect(name < warning && warning < field && field < approve)
         }
     }

@@ -28,17 +28,14 @@ enum HiringPlaceList {
         }
         return order.flatMap { key -> [(offer: Offer, sortName: String)] in
             guard let group = groups[key] else { return [] }
-            switch key {
-            case .project:
-                return group.first(where: { offer in
-                    guard case .project(_, let head) = offer.place.kind else { return false }
-                    return holders[head.id] == offer.computer
-                }).map { [($0, "")] } ?? []
-            case .workspace:
-                let approved = group.filter(\.place.enabled)
-                if approved.isEmpty { return group.first.map { [($0, "")] } ?? [] }
-                return approved.map { ($0, approved.count > 1 ? computerName($0.computer) : "") }
+            // Who joins a head works where the head is. A computer that knows of no head can be one that hasn't heard of it.
+            let led = group.filter { $0.place.head != nil }
+            if !led.isEmpty {
+                return led.first { offer in offer.place.head.map { holders[$0.id] } == offer.computer }.map { [($0, "")] } ?? []
             }
+            let approved = group.filter(\.place.enabled)
+            if approved.isEmpty { return group.first.map { [($0, "")] } ?? [] }
+            return approved.map { ($0, approved.count > 1 ? computerName($0.computer) : "") }
         }.sorted { first, second in
             if first.offer.place.isWorkspace != second.offer.place.isWorkspace { return !first.offer.place.isWorkspace }
             return (first.offer.place.name, first.sortName, first.offer.computer)
@@ -49,13 +46,11 @@ enum HiringPlaceList {
     struct Paired {
         let id: String?
         let name: String?
-        let isAway: Bool
     }
 
     struct Locations {
         private let paired: [Paired]
         private let machineForPaired: [Int: String]
-        private let matches: [String: [Int]]
         private var facts: [Key: [String: String]] = [:]
 
         init(paired: [Paired], machineIDs: [String: String], replies: [Int: HiringWire.ProjectComputers]) {
@@ -68,7 +63,6 @@ enum HiringPlaceList {
                 matches[machine, default: []].append(index)
             }
             self.machineForPaired = machineForPaired
-            self.matches = matches
             func record(_ computers: [HiringWire.ProjectComputers.Computer], at key: Key) {
                 for computer in computers {
                     let machine = computer.machine
@@ -90,28 +84,6 @@ enum HiringPlaceList {
             if let name = paired[computer].name { return name }
             if let machine = machineForPaired[computer], let name = facts[Key(place)]?[machine], !name.isEmpty { return name }
             return HiringWords.unnamedComputer
-        }
-
-        func otherLines(for offer: Offer, listed: [Offer]) -> [String] {
-            let key = Key(offer.place)
-            guard let computers = facts[key] else { return [] }
-            let selectable = Set(listed.compactMap { Key($0.place) == key && $0.place.enabled ? $0.computer : nil })
-            // Until the offers are mapped, an unmatched fact could be one of
-            // the places the picker already shows, including this row itself.
-            let represented = selectable.union([offer.computer])
-            let showUnpaired = represented.allSatisfy { machineForPaired[$0] != nil }
-            let others = computers.compactMap { machine, reportedName -> (machine: String, name: String, isAway: Bool)? in
-                if let computer = matches[machine]?.first {
-                    guard !represented.contains(computer) else { return nil }
-                    return (machine, name(of: computer, at: offer.place), paired[computer].isAway)
-                }
-                guard showUnpaired else { return nil }
-                return (machine, reportedName.isEmpty ? HiringWords.unnamedComputer : reportedName, false)
-            }
-            return others.sorted { ($0.name, $0.machine) < ($1.name, $1.machine) }
-                .map {
-                    $0.isAway ? String(localized: .Hiring.hireAlsoOnUnreachable(name: $0.name)) : String(localized: .Hiring.hireAlsoOn(name: $0.name))
-                }
         }
     }
 }

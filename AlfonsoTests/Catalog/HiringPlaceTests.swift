@@ -1,0 +1,219 @@
+import SubcFed
+import Testing
+import UIKit
+@testable import Alfonso
+@testable import AlfonsoTestSupport
+
+/// The form that the plus opens: where the new Fonso works is picked in it, from lists that can be searched.
+@MainActor @Suite(.serialized)
+struct HiringPlaceTests {
+    private static let maple = HiringPerson(id: "maple", name: "Maple"), cedar = HiringPerson(id: "cedar", name: "Cedar")
+
+    private static func project(_ id: String, _ name: String, in workspace: String?, head: HiringPerson? = nil, enabled: Bool = true,
+                                folders: [String] = ["/work"]) -> HiringPlace {
+        .init(kind: .project(id: id, head: head), name: name, folders: folders, enabled: enabled, workspaceID: workspace)
+    }
+
+    private static func workspace(_ id: String, _ name: String, takesHead: Bool = true) -> HiringPlace {
+        .init(kind: .workspace(id: id, heads: [cedar]), name: name, folders: takesHead ? ["/home"] : [], enabled: takesHead)
+    }
+
+    @MainActor private struct Stage {
+        let base: HiringRenderStage
+        let form: HiringForm
+        var view: UIView { form.view }
+
+        func value(_ row: String) -> String? { base.control(row, in: form.view)?.accessibilityValue }
+
+        /// Opens a row's list, types, and gives its rows from top to bottom.
+        func open(_ row: String, typing typed: String = "") async throws -> HiringPickerSheet {
+            try base.press(row, in: form.view)
+            try await base.waitForPresentation(from: form)
+            let sheet = try #require(form.presentedViewController as? HiringPickerSheet)
+            if !typed.isEmpty { type(typed, in: sheet) }
+            sheet.view.layoutIfNeeded()
+            return sheet
+        }
+
+        func type(_ typed: String, in sheet: HiringPickerSheet) {
+            guard let field = Self.first(UITextField.self, in: sheet.view) else { return }
+            field.text = typed
+            field.sendActions(for: .editingChanged)
+            sheet.view.layoutIfNeeded()
+        }
+
+        func rows(_ sheet: HiringPickerSheet) -> [String] {
+            Self.all(UIButton.self, in: sheet.bodyView).sorted { $0.convert(CGPoint.zero, to: nil).y < $1.convert(CGPoint.zero, to: nil).y }
+                .compactMap(\.accessibilityLabel)
+        }
+
+        func pick(_ title: String, in sheet: HiringPickerSheet) async throws {
+            try base.press(title, in: sheet.view)
+            try #require(await WatchTestSupport.eventually { form.presentedViewController == nil && form.transitionCoordinator == nil })
+            form.view.layoutIfNeeded()
+        }
+
+        static func first<View: UIView>(_ type: View.Type, in view: UIView) -> View? { all(type, in: view).first }
+        static func all<View: UIView>(_ type: View.Type, in view: UIView) -> [View] {
+            ((view as? View).map { [$0] } ?? []) + view.subviews.flatMap { all(type, in: $0) }
+        }
+    }
+
+    private static func offer(_ offers: [HiringPlaceList.Offer], notes: [String] = [], computers: [HiringRenderComputer]) -> HiringOffer {
+        let names = ["Studio", "Attic"], connections = computers.map { HiringConnection(client: Box($0)) }
+        return .init(choices: .init(offers, holders: ["maple": 0, "cedar": 0]) { names[$0] }, notes: notes,
+                     first: connections.first.map { (names[0], $0) }) {
+            .init(place: $0.place, computerName: names[$0.computer], connection: connections[$0.computer])
+        }
+    }
+
+    /// Two computers must be told apart, which two equal values can't be.
+    private final class Box: ManagementClient {
+        let inner: HiringRenderComputer
+        init(_ inner: HiringRenderComputer) { self.inner = inner }
+        func isOperationAvailable(_ method: String) async -> Bool { await inner.isOperationAvailable(method) }
+        func call(method: String, params: [String: any Sendable]) async throws -> Data { try await inner.call(method: method, params: params) }
+    }
+
+    private static func stage(_ offers: [HiringPlaceList.Offer], notes: [String] = []) async throws -> Stage {
+        let base = try HiringRenderStage()
+        let form = HiringForm(offer: offer(offers, notes: notes, computers: [.init(workspace: false), .init(workspace: false)]), knownNames: ["Maple-2"],
+                              avatarSeed: "Juniper", refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        try #require(await WatchTestSupport.eventually { form.view.layoutIfNeeded(); return base.control("Model", in: form.view)?.accessibilityValue == "Claude Opus 5.5" })
+        return Stage(base: base, form: form)
+    }
+
+    private static let places: [HiringPlaceList.Offer] = [
+        .init(place: project("garden", "Community garden", in: "home", head: maple), computer: 0),
+        .init(place: project("photos", "Garden photos", in: "home"), computer: 0),
+        .init(place: project("photos", "Garden photos", in: "home"), computer: 1),
+        .init(place: project("bread", "Bakery website", in: "bakery"), computer: 0),
+        .init(place: project("cards", "Library cards", in: nil, enabled: false), computer: 0),
+        .init(place: workspace("home", "Home"), computer: 0), .init(place: workspace("bakery", "Bakery", takesHead: false), computer: 0),
+    ]
+
+    @Test func theProjectBringsItsWorkspaceAndAnotherWorkspaceTakesTheProjectBack() async throws {
+        let stage = try await Self.stage(Self.places)
+        defer { stage.base.close() }
+        #expect(stage.value("Project") == "Choose…" && stage.value("Workspace") == "Choose…")
+        #expect(stage.base.control("Hire", in: stage.view)?.isEnabled == false)
+
+        var list = try await stage.open("Project")
+        #expect(stage.rows(list) == ["Bakery website", "Community garden", "Garden photos", "Library cards"])
+        stage.type("garden", in: list)
+        #expect(stage.rows(list) == ["Community garden", "Garden photos"], "a word of each begins like that, and nothing can be made")
+        try await stage.pick("Community garden", in: list)
+        #expect(stage.value("Project") == "Community garden" && stage.value("Workspace") == "Home")
+        #expect(stage.base.texts(in: stage.view).contains("Maple"), "it joins under the Fonso that leads the project")
+        #expect(stage.form.nameEditor.text == "Maple-3")
+
+        list = try await stage.open("Workspace")
+        #expect(stage.rows(list) == ["Bakery", "Home", "No workspace", "Head of Home"])
+        try await stage.pick("Bakery", in: list)
+        #expect(stage.value("Workspace") == "Bakery" && stage.value("Project") == "Choose…")
+        #expect(stage.form.nameEditor.text == "", "the name was only a suggestion for the other project")
+    }
+
+    @Test func whatThePersonWroteStaysInAnotherPlace() async throws {
+        let stage = try await Self.stage(Self.places)
+        defer { stage.base.close() }
+        stage.form.nameEditor.text = "Juniper"
+        stage.form.purposeEditor.text = "Plans our trips."
+        try await stage.pick("Community garden", in: stage.open("Project"))
+        try await stage.pick("Garden photos", in: stage.open("Project"))
+        #expect(stage.form.nameEditor.text == "Juniper" && stage.form.purposeEditor.text == "Plans our trips.")
+        #expect(stage.form.seat?.place.placement(reportsTo: nil) == .init(projectID: "photos"))
+    }
+
+    /// Somebody who leads a project has all of it, so the person may leave out what it's in charge of.
+    @Test func aProjectOnTwoComputersLetsThePersonPickOne() async throws {
+        let stage = try await Self.stage(Self.places)
+        defer { stage.base.close() }
+        #expect(stage.base.control("Computer", in: stage.view) == nil)
+        try await stage.pick("Garden photos", in: stage.open("Project"))
+        #expect(stage.value("Computer") == "Attic")
+        try await stage.pick("Studio", in: stage.open("Computer"))
+        #expect(stage.value("Computer") == "Studio" && stage.value("Project") == "Garden photos")
+        stage.form.nameEditor.text = "Juniper"
+        try #require(await WatchTestSupport.eventually { stage.form.redraw(); stage.view.layoutIfNeeded(); return stage.base.control("Hire Juniper", in: stage.view)?.isEnabled == true })
+    }
+
+    @Test func aWorkspacesHeadIsPickedWithTheWorkspace() async throws {
+        let stage = try await Self.stage(Self.places)
+        defer { stage.base.close() }
+        #expect(try await stage.rows(stage.open("Workspace")).contains { $0.hasPrefix("Head of") } == false, "no workspace is picked yet")
+        try await stage.pick("Home", in: #require(stage.form.presentedViewController as? HiringPickerSheet))
+        try await stage.pick("Head of Home", in: stage.open("Workspace"))
+        #expect(stage.base.control("Project", in: stage.view) == nil && stage.value("Workspace") == "Home")
+        #expect(stage.form.seat?.place.placement(reportsTo: "cedar") == .init(role: "workspace_head", workspaceID: "home", reportsTo: "cedar"))
+        try await stage.pick("Cedar", in: stage.open("Reports to"))
+        #expect(stage.value("Reports to") == "Cedar")
+        try await stage.pick("Home", in: stage.open("Workspace"))
+        #expect(stage.value("Project") == "Choose…", "picking the workspace again leads back to its projects")
+    }
+
+    @Test func aPlaceThatCantBeTakenSaysWhy() async throws {
+        let stage = try await Self.stage(Self.places, notes: ["Asking Attic…"])
+        defer { stage.base.close() }
+        #expect(stage.base.texts(in: stage.view).contains("Asking Attic…"))
+        let list = try await stage.open("Project")
+        #expect(stage.base.texts(in: list.view).contains("Asking Attic…"))
+        try await stage.pick("Library cards", in: list)
+        #expect(stage.base.texts(in: stage.view).contains("The project's folder isn't approved yet. Approve it in Projects first."))
+        #expect(stage.base.control("Hire", in: stage.view)?.isEnabled == false)
+    }
+
+    /// Both stand there from the start, however long a computer takes.
+    @Test func theFormStandsBeforeAnyComputerHasAnswered() async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let form = HiringForm(offer: .init(choices: .init(), notes: ["Asking Studio…"], first: nil) { _ in preconditionFailure("there's no place") },
+                              knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        #expect(base.texts(in: form.view).contains("Asking Studio…") && base.control("Model", in: form.view) == nil)
+        form.show(Self.offer(Self.places, computers: [.init(workspace: false), .init(workspace: false)]))
+        try #require(await WatchTestSupport.eventually { form.view.layoutIfNeeded(); return base.control("Model", in: form.view)?.accessibilityValue == "Claude Opus 5.5" })
+        #expect(!base.texts(in: form.view).contains("Asking Studio…"))
+    }
+
+    @Test(.enabled(if: TestRenders.isEnabled), arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge], [UIUserInterfaceStyle.light, .dark])
+    func pictures(_ size: UIContentSizeCategory, _ style: UIUserInterfaceStyle) async throws {
+        let output = try #require(try TestRenders.folder("new-fonso"))
+        let names = ["Address book", "Apartment repairs", "Bakery website", "Balcony plants", "Bike trips", "Birthday list", "Book club", "Cake orders",
+                     "Car papers", "Community garden", "Concert tickets", "Family photos", "Garden photos", "Heating bills", "Holiday flats", "Insurance"]
+        let offers = names.enumerated().map { index, name in
+            HiringPlaceList.Offer(place: Self.project("p\(index)", name, in: index.isMultiple(of: 3) ? "bakery" : "home",
+                                                      head: index == 9 ? Self.maple : nil), computer: 0)
+        } + [.init(place: Self.workspace("home", "Home"), computer: 0), .init(place: Self.workspace("bakery", "Bakery"), computer: 0)]
+        let stage = try await Self.stage(offers)
+        defer { stage.base.close() }
+        stage.base.window.overrideUserInterfaceStyle = style
+        stage.base.window.traitOverrides.preferredContentSizeCategory = size
+        let suffix = (style == .dark ? "-dark" : "") + (size == .large ? "" : "-largest")
+        func take(_ name: String) async throws {
+            try await Task.sleep(for: .milliseconds(400))
+            try stage.base.capture(name + suffix, in: output)
+        }
+        try await take("1-form-empty")
+        stage.form.nameEditor.text = "Juniper"
+        stage.form.purposeEditor.text = "Plan our trips: trains, places to stay, and what to pack."
+        let projects = try await stage.open("Project")
+        try await take("2-projects")
+        stage.type("garden", in: projects)
+        try await take("3-projects-search")
+        #expect(UIKitComparison.truncations(in: stage.base.window).isEmpty)
+        try await stage.pick("Community garden", in: projects)
+        try await take("4-form-filled")
+        #expect(UIKitComparison.truncations(in: stage.base.window).isEmpty)
+        let workspaces = try await stage.open("Workspace")
+        try await take("5-workspaces")
+        try await stage.pick("Home", in: workspaces)
+        _ = try await stage.open("Model")
+        try await take("6-models")
+    }
+}

@@ -199,8 +199,8 @@ struct FlowVectorTests {
 
         let failure = try decode(["version": 3, "update_pending": ["version": 5, "code": "future_failure", "message": "Raw prose"]])
         for flow in failure {
-            #expect(FlowPresentation.statusWithVersion(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }),
-                                                       for: flow) == "Paused · Version 3")
+            #expect(FlowPresentation.cardStatus(flow, audience: "", agentName: { _ in nil }) == "Paused")
+            #expect(FlowPresentation.currentVersion(flow) == 3)
             #expect(FlowPresentation.updateNotice(flow) == .init(text: "Version 5 couldn’t request approval.", tone: .failure))
         }
 
@@ -457,13 +457,13 @@ struct FlowVectorTests {
             // flow.enable's refusal of an uninstalled flow. The page of a paused
             // flow has its own sentence for it. This is the one for uninstalling.
             ("refusal-enable-flow-removed.json", .flowUninstall, "flow_removed",
-             "This automation was uninstalled, so it can't be turned back on."),
+             "This automation was removed, so it can't be turned back on."),
             ("refusal-overview-not-permitted.json", .flowOverview, "not_permitted",
              "The computer lets only its owner manage automations, and didn't accept this request as theirs."),
             ("refusal-overview-operator-carrier-required.json", .flowOverview, "operator_carrier_required",
              "The computer couldn't confirm this request came from your paired phone, so it refused it."),
             ("refusal-uninstall-managed-by-core.json", .flowUninstall, "managed_by_core",
-             "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."),
+             "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be removed here. Change that configuration on the computer instead."),
             ("refusal-uninstall-not-found.json", .flowUninstall, "not_found",
              "The computer no longer has this automation."),
             ("refusal-uninstall-not-permitted.json", .flowUninstall, "not_permitted",

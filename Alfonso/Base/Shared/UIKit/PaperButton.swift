@@ -43,7 +43,7 @@ package final class PaperButton: UIControl {
         didSet {
             guard title != oldValue else { return }
             text.text = title
-            accessibilityLabel = [title, note].compactMap(\.self).joined(separator: ", ")
+            updateAccessibilityLabel()
             invalidateIntrinsicContentSize()
             setNeedsLayout()
         }
@@ -54,7 +54,7 @@ package final class PaperButton: UIControl {
             guard note != oldValue else { return }
             noteText.text = note
             noteText.isHidden = note == nil
-            accessibilityLabel = [title, note].compactMap(\.self).joined(separator: ", ")
+            updateAccessibilityLabel()
             invalidateIntrinsicContentSize()
             setNeedsLayout()
         }
@@ -107,7 +107,7 @@ package final class PaperButton: UIControl {
         if symbol != nil { addSubview(icon) }
         backgroundColor = style.ground
         isAccessibilityElement = true
-        accessibilityLabel = title
+        updateAccessibilityLabel()
         accessibilityTraits = .button
         addAction(UIAction { _ in action() }, for: .touchUpInside)
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (view: Self, _) in
@@ -116,6 +116,11 @@ package final class PaperButton: UIControl {
         }
         registerForTraitChanges(UITraitCollection.systemTraitsAffectingColorAppearance) { (view: Self, _) in view.refreshEdge() }
         refreshEdge()
+    }
+
+    private func updateAccessibilityLabel() {
+        let action = VerificationWords.accessibilityLabel(for: title, symbol: symbol)
+        accessibilityLabel = [action, note].compactMap(\.self).joined(separator: ", ")
     }
 
     @available(*, unavailable)

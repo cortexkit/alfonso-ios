@@ -48,6 +48,7 @@ impl Live {
                 Check::FaceId => words::CheckBy::FaceId,
                 Check::TouchId => words::CheckBy::TouchId,
                 Check::ScreenLock => words::CheckBy::ScreenLock,
+                Check::Sign => words::CheckBy::Icon,
             },
             computer: &|id| {
                 self.computers
@@ -220,10 +221,13 @@ fn said(said: &[phone::Said], lang: words::Language) -> Vec<Value> {
     }).collect()
 }
 
+/// A list that was read more recently is the usual case, and a page doesn't say it.
+const SAYS_ITS_AGE_MS: i64 = 10 * 60_000;
+
 fn checked(at: Option<i64>, now: i64, lang: words::Language) -> Option<Value> {
     at.map(|when| {
         let says = view::checked(when, now, lang);
-        json!({"words": says.words.say(), "changes_at": says.changes_at})
+        json!({"words": says.words.say(), "old": now - when >= SAYS_ITS_AGE_MS, "changes_at": says.changes_at})
     })
 }
 

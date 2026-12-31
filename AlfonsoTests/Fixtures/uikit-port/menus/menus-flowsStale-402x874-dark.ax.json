@@ -5,17 +5,17 @@
     ],
     "frame" : [
       [
-        20,
-        72
+        57.33000000000001,
+        81
       ],
       [
-        181,
-        36
+        258.66999999999996,
+        22
       ]
     ],
-    "label" : "Automations",
     "readingOrder" : 0,
-    "traits" : 9
+    "traits" : 0,
+    "value" : "Search"
   },
   {
     "customActions" : [
@@ -23,15 +23,15 @@
     ],
     "frame" : [
       [
-        201,
-        72
+        340,
+        70
       ],
       [
-        181,
-        36
+        44,
+        44
       ]
     ],
-    "label" : "Templates",
+    "label" : "Filter: Every Fonso",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -41,17 +41,17 @@
     ],
     "frame" : [
       [
-        57.33,
-        131
+        22,
+        134
       ],
       [
-        139.67000000000002,
-        22
+        358.6666666666667,
+        14.333333333333343
       ]
     ],
+    "label" : "Studio didn't answer. Its automations are from Jan 1, 1970, 01:00.",
     "readingOrder" : 2,
-    "traits" : 0,
-    "value" : "Search automations"
+    "traits" : 64
   },
   {
     "customActions" : [
@@ -59,17 +59,17 @@
     ],
     "frame" : [
       [
-        219,
-        120
+        22,
+        168.33333333333331
       ],
       [
-        165,
-        44
+        80.66666666666667,
+        14.333333333333343
       ]
     ],
-    "label" : "Filter: All automations",
+    "label" : "NEEDS YOU",
     "readingOrder" : 3,
-    "traits" : 1
+    "traits" : 65536
   },
   {
     "customActions" : [
@@ -78,14 +78,14 @@
     "frame" : [
       [
         18,
-        174
+        190.66666666666666
       ],
       [
         366,
-        108.66666666666663
+        58
       ]
     ],
-    "label" : "Flow 01, Keeps the report current., Needs reconciling · Reaches Reports, Waiting for Studio to confirm this version",
+    "label" : "Flow 01, Needs reconciling",
     "readingOrder" : 4,
     "traits" : 1
   },
@@ -95,17 +95,17 @@
     ],
     "frame" : [
       [
-        18,
-        292.66666666666663
+        22,
+        268.66666666666663
       ],
       [
-        366,
-        89.33333333333331
+        65.33333333333333,
+        14.333333333333314
       ]
     ],
-    "label" : "Flow 02, Keeps the report current., Running · Reaches Reports",
+    "label" : "RUNNING",
     "readingOrder" : 5,
-    "traits" : 1
+    "traits" : 65536
   },
   {
     "customActions" : [
@@ -114,14 +114,14 @@
     "frame" : [
       [
         18,
-        392
+        291
       ],
       [
         366,
-        89.33333333333331
+        58
       ]
     ],
-    "label" : "Flow 03, Keeps the report current., Running · Reaches Reports",
+    "label" : "Flow 01, Keeps the report current.",
     "readingOrder" : 6,
     "traits" : 1
   },
@@ -132,14 +132,14 @@
     "frame" : [
       [
         18,
-        491.3333333333333
+        349
       ],
       [
         366,
-        89.33333333333331
+        58
       ]
     ],
-    "label" : "Flow 04, Keeps the report current., Running · Reaches Reports",
+    "label" : "Flow 02, Keeps the report current.",
     "readingOrder" : 7,
     "traits" : 1
   },
@@ -150,15 +150,51 @@
     "frame" : [
       [
         18,
-        590.6666666666666
+        407
       ],
       [
-        358.6666666666667,
-        14.333333333333371
+        366,
+        58
       ]
     ],
-    "label" : "Studio didn't answer. Its automations are from Jan 1, 1970, 01:00.",
+    "label" : "Flow 03, Keeps the report current.",
     "readingOrder" : 8,
-    "traits" : 64
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        465
+      ],
+      [
+        366,
+        58
+      ]
+    ],
+    "label" : "Flow 04, Keeps the report current.",
+    "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        18,
+        543
+      ],
+      [
+        366,
+        50
+      ]
+    ],
+    "label" : "What Fonsos can set up",
+    "readingOrder" : 10,
+    "traits" : 1
   }
 ]

@@ -127,6 +127,9 @@ public enum ApprovalWords {
     public struct ToRead: Decodable, Equatable, ApprovalPayload {
         public let label: SharedSentence
         public let status: SharedSentence?
+        /// Sentences of the service that asks about the text, in the person's language. All of them have to stand above it, each as a
+        /// paragraph of its own. The text itself has them in English.
+        public let notes: [SharedSentence]
     }
 
     public struct Programs: Decodable, Equatable, ApprovalPayload {
@@ -310,6 +313,8 @@ extension ApprovalWords {
         public let unnamed: SharedSentence?
         public let resource: SharedSentence?
         public let effects: [SharedSentence]
+        /// What each ability is, in the order of the effects, in place of its signed English label where the rules are sure to say the same.
+        public let abilities: [SharedSentence?]
         public let methods: SharedSentence?
         public let destination: Destination?
         public let signsIn: SharedSentence?
@@ -362,6 +367,10 @@ extension ApprovalWords {
 
     public struct Change: Decodable, Equatable, ApprovalPayload {
         public let module: SharedSentence?
+        /// The setting's name and its values in the person's language, each in place of the computer's own words where the rules know it.
+        public let title: SharedSentence?
+        public let from: SharedSentence?
+        public let to: SharedSentence?
         public let values: Pair<Value, Value>?
         public let sources: Pair<SharedSentence, SharedSentence>?
         public let applies: SharedSentence?
@@ -436,6 +445,8 @@ extension ApprovalMachine {
             case faceID = "face_id"
             case touchID = "touch_id"
             case screenLock = "screen_lock"
+            /// The button wears the sign of the check, so its words don't name it.
+            case sign
         }
 
         /// The app's languages, the wanted one first.

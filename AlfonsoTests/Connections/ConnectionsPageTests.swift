@@ -328,7 +328,8 @@ struct ConnectionsPageTests {
         #expect(try host.control("connection-setting-1", as: UIButton.self).accessibilityLabel == "Other actions")
         #expect(button.menu?.children.map(\.title) == ["Ask first", "Allow", "Block"])
         let allow = try #require(button.menu?.children[1] as? UIAction)
-        #expect(allow.subtitle == "Verify it’s you")
+        #expect(allow.subtitle == nil)
+        #expect(allow.accessibilityLabel == "Allow, then verify it’s you")
         #expect(allow.image != nil)
 
         let held = ConnectionLatch()

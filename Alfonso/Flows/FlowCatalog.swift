@@ -13,7 +13,8 @@ final class FlowCatalog {
 
     /// Nothing about a computer that is still being asked for the first time.
     private(set) var entries: [String: Entry] = [:]
-    @ObservationIgnored private var reading: Set<String> = []
+    /// Each says at its end whether it was left to finish.
+    @ObservationIgnored private var reading: [String: Task<Bool, Never>] = [:]
 
     func refresh(_ computers: [FlowsModel.Computer]) async {
         await withTaskGroup(of: Void.self) { group in
@@ -24,8 +25,20 @@ final class FlowCatalog {
     }
 
     private func read(_ computer: FlowsModel.Computer) async {
-        guard reading.insert(computer.id).inserted else { return }
-        defer { reading.remove(computer.id) }
+        // The page before this one may be asking already. When it goes away, its read ends without an answer, and this one asks itself.
+        while let other = reading[computer.id] {
+            if await other.value || Task.isCancelled { return }
+        }
+        let task = Task {
+            defer { reading[computer.id] = nil }
+            await ask(computer)
+            return !Task.isCancelled
+        }
+        reading[computer.id] = task
+        await withTaskCancellationHandler { _ = await task.value } onCancel: { task.cancel() }
+    }
+
+    private func ask(_ computer: FlowsModel.Computer) async {
         let client = computer.client
         guard await client.isOperationAvailable(FedOperation.flowTemplates.rawValue) else {
             if !Task.isCancelled { entries[computer.id] = .unavailable }

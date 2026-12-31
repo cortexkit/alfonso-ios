@@ -41,15 +41,15 @@
     ],
     "frame" : [
       [
-        20,
-        140
+        36,
+        207.6666666666667
       ],
       [
-        362,
-        39.66666666666666
+        327.3333333333333,
+        336
       ]
     ],
-    "label" : "Checked just now",
+    "label" : "The permissions on Studio were restored from December 20. Some that you revoked since then may be back.",
     "readingOrder" : 2,
     "traits" : 64
   },
@@ -60,25 +60,7 @@
     "frame" : [
       [
         36,
-        259.33333333333337
-      ],
-      [
-        327.3333333333333,
-        336
-      ]
-    ],
-    "label" : "The permissions on Studio were restored from December 20. Some that you revoked since then may be back.",
-    "readingOrder" : 3,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        36,
-        607.3333333333334
+        555.6666666666667
       ],
       [
         164,
@@ -86,7 +68,7 @@
       ]
     ],
     "label" : "Dismiss",
-    "readingOrder" : 4,
+    "readingOrder" : 3,
     "traits" : 1
   },
   {
@@ -96,14 +78,14 @@
     "frame" : [
       [
         88.99666666666667,
-        704.8333333333334
+        653.1666666666667
       ],
       [
         279.00333333333333,
         43
       ]
     ],
-    "readingOrder" : 5,
+    "readingOrder" : 4,
     "traits" : 0,
     "value" : "Search permissions"
   },
@@ -114,7 +96,7 @@
     "frame" : [
       [
         20,
-        770.3333333333334
+        718.6666666666667
       ],
       [
         114,
@@ -122,7 +104,7 @@
       ]
     ],
     "label" : "Fonsos",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 65600
   },
   {
@@ -132,15 +114,15 @@
     "frame" : [
       [
         20,
-        818.6666666666667
+        767.0000000000001
       ],
       [
         362,
-        128.66666666666674
+        128.66666666666663
       ]
     ],
     "label" : "Alder",
-    "readingOrder" : 7,
+    "readingOrder" : 6,
     "traits" : 1,
     "value" : "2 permissions"
   },
@@ -151,7 +133,7 @@
     "frame" : [
       [
         20,
-        947.3333333333335
+        895.6666666666667
       ],
       [
         362,
@@ -159,7 +141,7 @@
       ]
     ],
     "label" : "Unknown Fonso",
-    "readingOrder" : 8,
+    "readingOrder" : 7,
     "traits" : 1,
     "value" : "1 permission\nagent-dune"
   },
@@ -170,7 +152,7 @@
     "frame" : [
       [
         20,
-        1134.6666666666667
+        1083
       ],
       [
         91,
@@ -178,7 +160,7 @@
       ]
     ],
     "label" : "Other",
-    "readingOrder" : 9,
+    "readingOrder" : 8,
     "traits" : 65600
   },
   {
@@ -188,7 +170,7 @@
     "frame" : [
       [
         20,
-        1183
+        1131.3333333333335
       ],
       [
         362,
@@ -196,6 +178,25 @@
       ]
     ],
     "label" : "Services of CortexKit",
+    "readingOrder" : 9,
+    "traits" : 1,
+    "value" : "0"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1296.0000000000002
+      ],
+      [
+        362,
+        116.66666666666674
+      ]
+    ],
+    "label" : "Programs",
     "readingOrder" : 10,
     "traits" : 1,
     "value" : "0"
@@ -207,14 +208,14 @@
     "frame" : [
       [
         20,
-        1347.6666666666667
+        1412.666666666667
       ],
       [
         362,
         116.66666666666674
       ]
     ],
-    "label" : "Programs",
+    "label" : "Automations",
     "readingOrder" : 11,
     "traits" : 1,
     "value" : "0"
@@ -226,26 +227,7 @@
     "frame" : [
       [
         20,
-        1464.3333333333335
-      ],
-      [
-        362,
-        116.66666666666674
-      ]
-    ],
-    "label" : "Automations",
-    "readingOrder" : 12,
-    "traits" : 1,
-    "value" : "0"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        1581.0000000000002
+        1529.3333333333337
       ],
       [
         362,
@@ -253,7 +235,7 @@
       ]
     ],
     "label" : "Yours",
-    "readingOrder" : 13,
+    "readingOrder" : 12,
     "traits" : 1,
     "value" : "0"
   }

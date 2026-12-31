@@ -173,10 +173,11 @@ struct PermissionsPageTests {
         let expected = try Samples.json(["module": "cerebellum", "id": #require(params["id"] as? String)])
         let empty = try PretendPermissions.list([], module: "cerebellum", version: "after-revoke")
         let answer = try Samples.json(reply)
-        input.hands.change { $0.end = .answer(body: answer); $0.lists["studio"] = empty }
 
         try press("Revoke", beside: title, host: host)
         let question = try await question(on: page, in: input)
+        // Not before the question stands: a list without the permission takes the question away.
+        input.hands.change { $0.end = .answer(body: answer); $0.lists["studio"] = empty }
         let choice = try #require(question.choices.first)
         try host.tap(label: words(choice.button, in: input))
         try await readTestProgress { page.presentedViewController == nil && host.texts().contains(message) }
@@ -251,7 +252,7 @@ struct PermissionsPageTests {
         #expect(input.hands.said.prepared.count == 1)
         #expect(input.hands.said.signed.isEmpty)
         let button = try #require(sheet.button)
-        try host.tap(label: words(button, in: input))
+        try host.tap(label: VerificationWords.after(words(button, in: input)))
         try await readTestProgress {
             _ = host.texts()
             return page.presentedViewController?.isModalInPresentation == true && input.hands.said.signed.count == 1
@@ -328,19 +329,19 @@ struct PermissionsPageTests {
         defer { host.close() }
         try host.tap(label: "Confirm…")
         let sheet = try await signingSheet(on: page, in: input)
-        let sign = try #require(sheet.button)
+        let sign = VerificationWords.after(words(try #require(sheet.button), in: input))
         guard case let .sheet(blockedSheet)? = input.driver.asking(cannotSign: blocked) else {
             Issue.record("The rules did not say why signing was blocked")
             return
         }
         let reason = try #require(blockedSheet.blocked)
         try await readTestProgress { host.texts().contains(words(reason, in: input)) }
-        #expect(host.view(label: words(sign, in: input)) == nil)
+        #expect(host.view(label: sign) == nil)
         #expect(input.hands.said.signed.isEmpty)
         if blocked == .preparing {
             input.hands.change { $0.blocked = nil }
             try await readTestProgress {
-                (host.view(label: words(sign, in: input)) as? UIControl)?.isEnabled == true
+                (host.view(label: sign) as? UIControl)?.isEnabled == true
             }
             #expect(!host.texts().contains(words(reason, in: input)))
             #expect(input.hands.said.prepared.count == 1)

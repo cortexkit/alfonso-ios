@@ -258,8 +258,7 @@ struct ChatListPace {
         var moved = false
         while front < 0 || shown >= limit {
             if frontIsOpen { break }
-            // An answer can stand below a message that goes on waiting.
-            guard let next = entries.indices.dropFirst(front + 1).first(where: { !entries[$0].waits }) else { break }
+            guard let next = entries.indices.dropFirst(front + 1).first, !entries[next].waits else { break }
             front = next
             shown = 0
             cursor = 0

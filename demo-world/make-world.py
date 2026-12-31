@@ -734,6 +734,10 @@ def board(key, story):
     return {"result": reply}
 
 
+# An invented one: the example names no company. With a single model there's nothing to change, which this computer couldn't do.
+MODEL = {"provider": "example", "model": "example-large"}
+
+
 def details(key, *answer):
     fonso = FONSO[key]
     reply = sample("agent-details-v1/no-session-work.json", "reply")
@@ -744,7 +748,7 @@ def details(key, *answer):
         if answer[0] != "left":
             closed[0]["answer"] = {"later": LATER_TRAIN, "earlier": EARLIER_TRAIN, "own": "@answer"}[answer[0]]
     reply["result"].update(activeCounts={}, closedAsks=closed, project=fonso.project, running=[], runningCounts={}, work=[],
-                           workCounts={}, statusHistory=[], timeline={"events": []})
+                           workCounts={}, statusHistory=[], timeline={"events": []}, runnerHeadModel=MODEL)
     return reply
 
 
@@ -784,6 +788,11 @@ def pages():
     answers[f"artifact.list_for_user {cedar.id}"] = answers["artifact.list_for_user"]
     begin(answers={
         **answers,
+        # The panel behind the creature in a chat shows the model.
+        "route.head_choices": write("fonsos/models.json", {"result": {
+            "catalog_version": "example", "runner_module": "broca", "models": [{**MODEL, "billing": "subscription"}]}}),
+        "display.model_names": write("fonsos/model-names.json", {"result": {
+            "models": {"example/example-large": {"name": "Example Large", "provider": "Example"}}}}),
         "board.versions": states("boards/versions", [JUNIPER, CEDAR, MAPLE], versions),
         # The Artifacts tab is only there when a computer has this list, too.
         "review.list": write("boards/reviews.json", {"result": {"nextCursor": None, "reviews": []}}),
@@ -1302,7 +1311,9 @@ def the_menu():
     flow = overview["flows"][0]
     schedule = {"repeats": True, "schedule": {"cron": "30 7 * * *", "tz": "Europe/Lisbon"}}
     flow.update(flow_id=FLOW_ID, title=AUTOMATION["title"], purpose=AUTOMATION["purpose"], owner=maple.id, trigger="every day at 07:30",
-                when=schedule, last_run={"at_ms": ran, "outcome": "succeeded"})
+                when=schedule, last_run={"at_ms": ran, "outcome": "succeeded"},
+                # The example has no answer for a pause or a removal, so its page offers neither.
+                allowed_actions=[])
     overview.update(as_of_ms=START, flows=[flow])
     page = sample("flows-phone-v1/details.json")
     page.update(flow)

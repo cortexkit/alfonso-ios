@@ -220,7 +220,7 @@ final class GPTLiveCallCompanion {
                 let reply = try await capability.callTracked(
                     method: GPTLiveCallWire.TokenRequest.method, installedSerial: access.proof.serial,
                     requireCatalog: access.proof.stamp, dispatchAllowed: access.dispatchAllowed,
-                    makeParams: { request.params })
+                    makeParams: { RealtimeWire.saying(in: request.params, takesLanguage: access.proof.takesLanguage) })
                 // An unreadable success is not asked for again; the end
                 // report closes whatever it bound.
                 guard let answer = try? GPTLiveCallWire.Answer(reply.body) else { return .failure(.failed) }

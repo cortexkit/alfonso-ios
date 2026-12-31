@@ -203,11 +203,12 @@ struct DeviceApprovalCardPresentation: Equatable {
         keyStatus: DeviceApprovalActionKeyStatus,
         predecessorName: String? = nil,
         isAlsoJoining: Bool = false,
+        hasJoined: Bool = false,
         clock: DeviceApprovalClock
     ) -> DeviceApprovalCardPresentation {
         let ending = resolution ?? implicitResolution(subject, outcome: outcome)
         if let ending {
-            return resolvedPresentation(subject, ending: ending, isAlsoJoining: isAlsoJoining, clock: clock)
+            return resolvedPresentation(subject, ending: ending, isAlsoJoining: isAlsoJoining, hasJoined: hasJoined, clock: clock)
         }
         let canSign: Bool
         let keyNote: String?
@@ -513,7 +514,7 @@ struct DeviceApprovalCardPresentation: Equatable {
 
     private static func resolvedPresentation(
         _ subject: DeviceApprovalSubject, ending: DeviceApprovalResolution, isAlsoJoining: Bool,
-        clock: DeviceApprovalClock
+        hasJoined: Bool, clock: DeviceApprovalClock
     ) -> DeviceApprovalCardPresentation {
         let title: String
         var deviceName: String?
@@ -540,10 +541,10 @@ struct DeviceApprovalCardPresentation: Equatable {
         return DeviceApprovalCardPresentation(
             title: title, deviceName: deviceName, code: code, summary: nil, rows: facts,
             deadline: nil, holdNote: nil, predecessor: nil, note: nil, notice: nil,
-            resolved: resolvedLine(subject, ending: ending), actions: [])
+            resolved: resolvedLine(subject, ending: ending, hasJoined: hasJoined), actions: [])
     }
 
-    static func resolvedLine(_ subject: DeviceApprovalSubject, ending: DeviceApprovalResolution) -> String {
+    static func resolvedLine(_ subject: DeviceApprovalSubject, ending: DeviceApprovalResolution, hasJoined: Bool) -> String {
         let isRotation: Bool
         if case let .removal(card) = subject { isRotation = card.kind == "rotate-token" } else { isRotation = false }
         switch ending {
@@ -551,7 +552,7 @@ struct DeviceApprovalCardPresentation: Equatable {
             switch action {
             case .approve:
                 // A computer still has to hear of the approval, and looks for it only every few minutes.
-                guard case let .enrollment(card) = subject,
+                guard !hasJoined, case let .enrollment(card) = subject,
                       isComputer(platformName: card.platformName, roster: card.view.target.roster) else {
                     return String(localized: .DeviceApproval.youJoined)
                 }

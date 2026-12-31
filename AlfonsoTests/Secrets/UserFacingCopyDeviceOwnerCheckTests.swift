@@ -92,10 +92,42 @@ struct UserFacingCopyDeviceOwnerCheckTests {
             == "Nothing changed. Verifying it’s you didn’t complete.")
         #expect(SecretsScreen.deleteQuestion(computer: "Studio")
             == "Studio removes it for good, with every grant on it. This phone asks you to verify it’s you.")
-        #expect(ApprovalUI.choiceLabel("Allow until revoked", check: .passcode, inline: true)
+        #expect(VerificationWords.accessibilityLabel(for: "Allow until revoked", symbol: DeviceOwnerCheck.passcode.symbol)
             == "Allow until revoked, then verify it’s you")
         #expect(DeviceApprovalCardPresentation.firstAnswerLine
             == "The first time, this phone asks twice: once to let Alfonso approve here, once for this request.")
+    }
+
+    @MainActor @Test(arguments: ["faceid", "touchid", "lock", "gear"])
+    func checkSymbolsChangeOnlyTheSpokenAction(symbol: String) {
+        let spoken = symbol == "gear" ? "Save" : "Save, then verify it’s you"
+        let paper = PaperButton("Save", symbol: symbol) {}
+        let approval = ApprovalUI.capsule("Save", symbol: symbol, traits: UITraitCollection(), kind: .primary) {}
+        let device = DeviceApprovalCapsule("Save", destructive: false, symbol: symbol) {}
+        let configuration = ConfigurationViews.button("Save", primary: true, symbol: symbol) {}
+        let menu = ConnectionPage.toolMenuAction("Save", symbol: symbol) {}
+
+        func drawnText(_ view: UIView) -> [String] {
+            guard !view.isHidden else { return [] }
+            return [(view as? UILabel)?.text].compactMap { $0 } + view.subviews.flatMap(drawnText)
+        }
+        #expect(drawnText(paper) == ["Save"])
+        #expect(drawnText(approval) == ["Save"])
+        #expect(device.title(for: .normal) == "Save")
+        #expect(configuration.configuration?.title == "Save")
+        #expect(menu.title == "Save" && menu.subtitle == nil)
+        for label in [paper.accessibilityLabel, approval.accessibilityLabel, device.accessibilityLabel,
+                      configuration.accessibilityLabel, menu.accessibilityLabel] {
+            #expect(label == spoken)
+        }
+
+        paper.note = "On this phone"
+        #expect(paper.accessibilityLabel == "\(spoken), On this phone")
+        let spokenDelete = symbol == "gear" ? "Delete" : "Delete, then verify it’s you"
+        paper.title = "Delete"
+        #expect(paper.accessibilityLabel == "\(spokenDelete), On this phone")
+        paper.note = nil
+        #expect(paper.accessibilityLabel == spokenDelete)
     }
 
     @Test func checkNamesAndSymbols() {

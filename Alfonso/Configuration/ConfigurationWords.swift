@@ -154,6 +154,7 @@ enum ConfigurationWords {
         case "calendar": .Configuration.makeupChangesCalendars(name: name)
         case "group": .Configuration.makeupChangesGroups(name: name)
         case "list": .Configuration.makeupChangesLists(name: name)
+        case "note_folder": .Configuration.makeupChangesNoteFolders(name: name)
         default: .Configuration.makeupChangesOther(name: name)
         }
         return String(localized: words)
@@ -335,6 +336,7 @@ enum ConfigurationWords {
         case .string("cap/calendar.read@1"): reader = ("@cortexkit/ability-calendar", String(localized: .Configuration.makeupReaderCalendar))
         case .string("cap/contacts.read@1"): reader = ("@cortexkit/ability-contacts", String(localized: .Configuration.makeupReaderContacts))
         case .string("cap/reminders.read@1"): reader = ("@cortexkit/ability-reminders", String(localized: .Configuration.makeupReaderReminders))
+        case .string("cap/notes.read@1"): reader = ("@cortexkit/ability-notes", String(localized: .Configuration.makeupReaderNotes))
         case .string("cap/mail.read@1"): reader = ("@cortexkit/ability-mail", String(localized: .Configuration.makeupReaderMail))
         case .string("cap/messages.read@1"): reader = ("@cortexkit/ability-messages", String(localized: .Configuration.makeupReaderMessages))
         default: reader = nil

@@ -132,10 +132,11 @@ struct EmptyModelListTests: AsyncPredicateTestWaits {
         let form = HiringForm(place: stage.project, computerName: "Studio", connection: .init(client: client), knownNames: [],
                               proposal: .init(askID: "ask-persona-sample", decision: decision), focusesPurpose: false, refreshFleet: {})
         stage.show(form)
-        let install = "Model, Install…"
+        let install = "Install…"
         #expect(await eventually {
             form.view.layoutIfNeeded()
-            return stage.control(install, in: form.view)?.accessibilityValue?.contains("Needs OpenCode 2, which isn’t on Studio.") == true
+            return stage.control(install, in: form.view) != nil
+                && stage.control("Model", in: form.view)?.accessibilityValue?.contains("Needs OpenCode 2, which isn’t on Studio.") == true
         }, "\(stage.texts(in: form.view))")
         #expect(!stage.texts(in: form.view).contains { $0.contains("sign-in") })
         try stage.press(install, in: form.view)

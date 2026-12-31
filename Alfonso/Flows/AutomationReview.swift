@@ -212,9 +212,6 @@ final class AutomationReviewPage: FlowChildPage {
     }
 
     required init?(coder: NSCoder) { nil }
-    override var sides: CGFloat { 18 }
-    override var topPadding: CGFloat { 8 }
-    override var bottomPadding: CGFloat { 40 }
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -234,15 +231,9 @@ final class AutomationReviewPage: FlowChildPage {
             return text(last?.lead) + (last?.reminders ?? []).map { AutomationReviewLayout(layout: layout).reminder($0, avatar: browser.avatar) }
                 + text(last?.incomplete)
         case .canGoOn:
-            let lookup = browser.lookup(now: now)
             let copies = canGoOn()
-            return text(last?.lead) + copies.map { copy in
-                layout.copy(copy, lookup: lookup, personaName: browser.personaName, style: .group, now: now,
-                            showComputer: false, avatar: browser.avatar) { [weak self] in
-                    guard let self else { return }
-                    browser.open(copy, from: self)
-                }
-            } + text(last.flatMap { notListed(copies.count, $0.count) })
+            return text(last?.lead) + boxes(browser.rows(copies, now: now).cards(of: copies), layout)
+                + text(last.flatMap { notListed(copies.count, $0.count) })
         }
     }
 }

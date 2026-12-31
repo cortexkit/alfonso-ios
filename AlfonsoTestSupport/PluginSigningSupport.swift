@@ -345,7 +345,7 @@ final class PluginPhone {
     }
 
     func untilTheSheet(says text: String? = nil) async throws {
-        try #require(await eventually { control("Allow with Face ID")?.isEnabled == true && (text.map(sheetTexts.contains) ?? true) },
+        try #require(await eventually { control("Allow, then verify it’s you")?.isEnabled == true && (text.map(sheetTexts.contains) ?? true) },
                      "\(sheetTexts) over \(shown.visibleLabels)")
     }
 

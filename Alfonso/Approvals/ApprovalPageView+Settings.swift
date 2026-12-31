@@ -91,7 +91,10 @@ extension ApprovalPageView {
         init(row: Rules.ChangeRow, change: SignedCard.Change, said: ApprovalWords.Change, project: String?, isExact: Bool,
              plain: (SharedSentence) -> String, face: (String) -> Bool, values: (ApprovalWords.Value, ApprovalWords.Value) -> Line) {
             var lines: [Line] = []
-            if let words = row.words { lines += [.strong(words.title.written), .change(words.from.written, words.to.written, isExact: false)] }
+            if let words = row.words {
+                lines += [.strong(said.title.map(plain) ?? words.title.written),
+                          .change(said.from.map(plain) ?? words.from.written, said.to.map(plain) ?? words.to.written, isExact: false)]
+            }
             if isExact {
                 lines.append(.exact(change.path))
                 if let pair = said.values { lines.append(values(pair.first, pair.second)) }

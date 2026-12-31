@@ -343,16 +343,16 @@ final class ApprovalPrompt: UIView {
         let stroke = kind == .primary ? UIColor.clear : kind == .destructive
             ? Palette.brick.withAlphaComponent(0.45) : Palette.inkFaint.withAlphaComponent(0.6)
         let font = scaledFont(compact ? .footnote : .subheadline, traits, rounded: true, weight: .semibold)
-        let primaryCheck = kind == .primary ? ownerCheck : nil
-        let actionLabel = choiceLabel(title, check: ownerCheck, inline: primaryCheck != nil)
-        let words = text(primaryCheck == nil ? title : actionLabel, font, ink)
+        let buttonSymbol = ownerCheck?.symbol ?? symbol
+        let words = text(title, font, ink)
         let label: UIView
-        if let ownerCheck, primaryCheck == nil, enabled {
-            label = checkedChoice(words, check: ownerCheck, ink: ink, traits: traits, fitsContent: true).view
-        } else if let symbol = primaryCheck?.symbol ?? symbol {
+        if let ownerCheck, kind != .primary {
+            label = checkedChoice(words, check: ownerCheck, ink: ink, traits: traits, fitsContent: true)
+        } else if let symbol = buttonSymbol {
             let image = AskPageUI.symbol(symbol, font: font, color: ink)
+            image.accessibilityIdentifier = symbol
             let mark = AskPageFixedView(image, width: image.image?.size.width ?? 0, height: font.lineHeight)
-            if longLabel, primaryCheck != nil, traits.preferredContentSizeCategory.isAccessibilityCategory {
+            if longLabel, ownerCheck != nil, traits.preferredContentSizeCategory.isAccessibilityCategory {
                 // Give a long approval label the full width at large text sizes.
                 words.textAlignment = .center
                 label = AskPageColumn([.init(view: mark, alignment: .center, fillsWidth: false),
@@ -375,14 +375,8 @@ final class ApprovalPrompt: UIView {
         // A disabled capsule fades its words over the faded fill, not over the page.
         card.layer.allowsGroupOpacity = false
         if kind != .primary { card.layer.borderWidth = 1 }
-        return AskPageButton(actionLabel, content: card, enabled: enabled,
+        return AskPageButton(VerificationWords.accessibilityLabel(for: title, symbol: buttonSymbol), content: card, enabled: enabled,
                              disabledOpacity: 0.35, action: action)
-    }
-
-    static func choiceLabel(_ title: String, check: DeviceOwnerCheck?, inline: Bool) -> String {
-        guard check != nil else { return title }
-        if inline && (title == String(localized: .Elicitations.actApprove) || title == String(localized: .Elicitations.actAllow)) { return VerificationWords.approve }
-        return VerificationWords.after(title)
     }
 
     /// `text` with places where a mail address that doesn't fit on one line may
@@ -398,12 +392,13 @@ final class ApprovalPrompt: UIView {
     }
 
     static func checkedChoice(_ words: UIView, check: DeviceOwnerCheck, ink: UIColor, traits: UITraitCollection,
-                              fitsContent: Bool = false) -> (view: UIView, badge: UIView) {
-        let badge = ApprovalCheckBadge(check: check, ink: ink, traits: traits)
-        if traits.preferredContentSizeCategory.isAccessibilityCategory {
-            return (ApprovalAdaptiveCheckedChoice(words: words, badge: badge, fitsContent: fitsContent), badge)
-        }
-        return (AskPageLine(body: words, trailing: badge, gap: 8, fitsContent: fitsContent), badge)
+                              fitsContent: Bool = false) -> UIView {
+        let font = scaledFont(.caption1, traits, rounded: true, weight: .semibold)
+        let image = AskPageUI.symbol(check.symbol, font: font, color: ink)
+        image.accessibilityIdentifier = check.symbol
+        let mark = AskPageFixedView(image, width: image.image?.size.width ?? 0, height: font.lineHeight)
+        mark.accessibilityElementsHidden = true
+        return AskPageLine(body: words, trailing: mark, gap: 8, fitsContent: fitsContent, topAligned: true)
     }
 
     static func disclosure(_ label: String, expanded: Bool, gap: CGFloat = 10, color: UIColor = Palette.ink,
@@ -425,81 +420,6 @@ final class ApprovalPrompt: UIView {
                 label.text = title
                 button.accessibilityLabel = title
             }, makeBody: makeBody, didToggle: didToggle, relayout: relayout)
-    }
-}
-
-/// Keeps the optical space around a symbol alongside a baseline-aligned row.
-/// Keep the pill beside a short choice even at larger text sizes. Longer
-/// choices get the whole width, with the pill below their trailing edge.
-private final class ApprovalAdaptiveCheckedChoice: UIView {
-    private let words: UIView
-    private let badge: UIView
-    private let fitsContent: Bool
-
-    init(words: UIView, badge: UIView, fitsContent: Bool) {
-        self.words = words
-        self.badge = badge
-        self.fitsContent = fitsContent
-        super.init(frame: .zero)
-        addSubview(words)
-        addSubview(badge)
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("Not used") }
-
-    override func sizeThatFits(_ size: CGSize) -> CGSize { arrange(width: size.width, place: false) }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        _ = arrange(width: bounds.width, place: true)
-    }
-
-    private func arrange(width: CGFloat, place: Bool) -> CGSize {
-        let proposal = CGSize(width: width, height: .greatestFiniteMagnitude)
-        let text = words.sizeThatFits(proposal)
-        let pill = badge.sizeThatFits(proposal)
-        let inlineWidth = text.width + 8 + pill.width
-        let inline = inlineWidth <= width
-        let height = inline ? max(text.height, pill.height) : text.height + 6 + pill.height
-        let usedWidth = fitsContent ? (inline ? inlineWidth : min(width, max(text.width, pill.width))) : width
-        if place {
-            words.frame = CGRect(x: 0, y: inline ? (height - text.height) / 2 : 0,
-                                 width: min(text.width, width), height: text.height)
-            badge.frame = CGRect(x: usedWidth - pill.width, y: inline ? (height - pill.height) / 2 : text.height + 6,
-                                 width: pill.width, height: pill.height)
-        }
-        return CGSize(width: usedWidth, height: height)
-    }
-}
-
-private final class ApprovalCheckBadge: UIView {
-    private let words: UIView
-    private let pill: AskPageCard
-
-    init(check: DeviceOwnerCheck, ink: UIColor, traits: UITraitCollection) {
-        let font = ApprovalUI.scaledFont(.caption1, traits, rounded: true, weight: .semibold)
-        words = AskPageUI.caption(VerificationWords.title, symbol: check.symbol, font: font, color: ink, gap: 4)
-        let padding = UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8)
-        pill = AskPageCard(AskPageColumn([.init(view: words)], padding: padding), radius: 0,
-            fill: ApprovalUI.Palette.amber.withAlphaComponent(0.14),
-            stroke: ApprovalUI.Palette.amber.withAlphaComponent(0.4), inset: 0, castsShadow: false, isCapsule: true)
-        super.init(frame: .zero)
-        addSubview(pill)
-        accessibilityElementsHidden = true
-    }
-
-    @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("Not used") }
-
-    override func sizeThatFits(_ size: CGSize) -> CGSize {
-        let text = words.sizeThatFits(CGSize(width: max(0, size.width - 16), height: size.height))
-        return CGSize(width: min(size.width, text.width + 16), height: text.height + 8)
-    }
-
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        pill.frame = bounds
     }
 }
 

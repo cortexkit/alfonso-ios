@@ -385,6 +385,13 @@ final class AppEnvironment {
         return DeviceApprovalScreenModel.shownCount(in: deviceApprovalsInstance?.model ?? DeviceApprovalModel.shared)
     }
 
+    /// The same without the requests that have ended. Before the screen exists none can have ended on it.
+    var deviceApprovalWaitingCount: Int { deviceApprovalScreenInstance?.waitingCount ?? deviceApprovalAccountCount }
+
+    var waitsForAnApprovedComputer: Bool { deviceApprovalScreenInstance?.waitsForAJoin ?? false }
+
+    func forgetEndedDeviceApprovals() { deviceApprovalScreenInstance?.forgetFinished() }
+
     #if DEBUG
     var hasDeviceApprovalCenterForTesting: Bool { deviceApprovalsInstance != nil }
     #endif

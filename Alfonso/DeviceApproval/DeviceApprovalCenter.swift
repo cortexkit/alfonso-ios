@@ -832,7 +832,7 @@ extension DeviceApprovalCenter {
         return DeviceApprovalControlState(
             capabilities: rows.first { $0.x25519PubkeyHex == ownID }?.capabilities, noticesHandled: handled,
             registeredDevices: rows.map {
-                DeviceApprovalRegisteredDevice(x25519Hex: $0.x25519PubkeyHex, ed25519Hex: $0.ed25519PubkeyHex, name: $0.name)
+                DeviceApprovalRegisteredDevice(x25519Hex: $0.x25519PubkeyHex, ed25519Hex: $0.ed25519PubkeyHex, name: $0.name, isOnline: $0.online)
             })
     }
 }

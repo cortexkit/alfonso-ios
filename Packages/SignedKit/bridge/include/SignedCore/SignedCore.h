@@ -79,6 +79,16 @@ void rules_notice(const uint8_t *request, size_t len, SignedKitReply *reply);
 // What is new on a question's documents: a Fonso's answers to the person's notes, and replaced documents. The module `news` has the forms.
 void rules_review_news(const uint8_t *request, size_t len, SignedKitReply *reply);
 
+// The rows of the lists in which a person picks where a new Fonso works.
+void rules_new_fonso_rows(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+// What stands where on the page of automations. The module `automations` has the forms.
+typedef struct RulesAutomations RulesAutomations;
+RulesAutomations *rules_automations_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automations_handle(RulesAutomations *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automations_ask(RulesAutomations *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_automations_free(RulesAutomations *rules);
+
 // Display texts of a permission row, an answer history entry or a question. See `permission_words` for the request and reply format.
 void rules_permission_words(const uint8_t *request, size_t len, SignedKitReply *reply);
 

@@ -292,6 +292,13 @@ final class AttentionModel {
         problems.filter { !hiddenUntilBack.contains($0.computerKey) && !muted.contains($0.computerKey) }
     }
 
+    /// The computers whose notices couldn't be read, except those whose own card, shown or put away, already says that nothing
+    /// comes from them.
+    var noticeReadFailures: [String] {
+        let silent = problems.filter { [.notAnswering, .unconfirmed, .unpaired].contains($0.kind) }
+        return notices?.readFailureSentences(besides: Set(silent.map(\.computerKey))) ?? []
+    }
+
     /// The bell counts approvals, computer problems and unread notices. Asks
     /// already badge their agents in the dock, so unlike All they stay out.
     var badgeCount: Int { approvals.count + visibleProblems.count + unreadNoticeCount + (accountDeletion?.pending == nil ? 0 : 1) }
@@ -301,7 +308,7 @@ final class AttentionModel {
         !visibleProblems.isEmpty || !approvals.isEmpty || !askGroups.isEmpty || !otherAsks.isEmpty
             || unreadNoticeCount > 0 || notices?.notices.isEmpty == false
             || notices?.mutes.isEmpty == false
-            || notices?.readFailureSentences.isEmpty == false
+            || !noticeReadFailures.isEmpty
             || accountDeletion?.pending != nil
     }
 

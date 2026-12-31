@@ -295,8 +295,6 @@ struct AgentArtifactsVectorTests {
         #expect(rows.map(\.id) == ["artifact:art_00000000000000a3", "artifact:art_00000000000000a1"])
         #expect(rows.map(\.title) == ["report.html", "notes.html"])
         #expect(rows.map(\.detail) == ["HTML · 10 bytes", "HTML · 10 bytes"])
-        let allPages = rows.allSatisfy { $0.opensAsPage }
-        #expect(allPages, "both are sealed HTML files")
         #expect(rows.map(\.opening) == [
             .artifact(id: "art_00000000000000a3", askID: nil), .artifact(id: "art_00000000000000a1", askID: nil),
         ])
@@ -330,7 +328,6 @@ struct AgentArtifactsVectorTests {
         #expect(row.detail == "example.com")
         #expect(row.title == "Document 2")
         #expect(row.opening == .artifact(id: "art_0000000000000002", askID: nil))
-        #expect(!row.opensAsPage, "a link has no page")
         #expect(row.activity == Date(timeIntervalSince1970: 0.2))
     }
 }

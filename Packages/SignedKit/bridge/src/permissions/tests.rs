@@ -577,6 +577,8 @@ fn a_changed_date_makes_no_list_old() {
     assert!(now.is_object());
     assert_eq!(checked(NOW - 31_536_000_000, 0), now);
     assert_ne!(checked(NOW, 300_000), now);
+    assert_eq!(checked(NOW, 9 * 60_000)["old"], false);
+    assert_eq!(checked(NOW, 10 * 60_000)["old"], true);
 }
 
 #[test]

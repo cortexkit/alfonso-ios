@@ -41,33 +41,15 @@
     ],
     "frame" : [
       [
-        20,
-        140
-      ],
-      [
-        362,
-        15.666666666666657
-      ]
-    ],
-    "label" : "Checked just now",
-    "readingOrder" : 2,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         61.99666666666667,
-        180.66666666666666
+        153
       ],
       [
         306.00333333333333,
         22
       ]
     ],
-    "readingOrder" : 3,
+    "readingOrder" : 2,
     "traits" : 0,
     "value" : "Search permissions"
   },
@@ -78,7 +60,7 @@
     "frame" : [
       [
         20.000000000000004,
-        235.66666666666666
+        208
       ],
       [
         49.33333333333334,
@@ -86,7 +68,7 @@
       ]
     ],
     "label" : "Fonsos",
-    "readingOrder" : 4,
+    "readingOrder" : 3,
     "traits" : 65600
   },
   {
@@ -96,15 +78,15 @@
     "frame" : [
       [
         20,
-        260
+        232.33333333333334
       ],
       [
         362,
-        60
+        60.00000000000003
       ]
     ],
     "label" : "Ada",
-    "readingOrder" : 5,
+    "readingOrder" : 4,
     "traits" : 1,
     "value" : "4 permissions"
   },
@@ -115,7 +97,7 @@
     "frame" : [
       [
         20,
-        320
+        292.33333333333337
       ],
       [
         362,
@@ -123,7 +105,7 @@
       ]
     ],
     "label" : "Bram",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 1,
     "value" : "2 permissions"
   },
@@ -134,7 +116,7 @@
     "frame" : [
       [
         20,
-        380
+        352.33333333333337
       ],
       [
         362,
@@ -142,7 +124,7 @@
       ]
     ],
     "label" : "Cedar",
-    "readingOrder" : 7,
+    "readingOrder" : 6,
     "traits" : 1,
     "value" : "7 permissions"
   },
@@ -153,7 +135,7 @@
     "frame" : [
       [
         20,
-        440
+        412.33333333333337
       ],
       [
         362,
@@ -161,7 +143,7 @@
       ]
     ],
     "label" : "Dune",
-    "readingOrder" : 8,
+    "readingOrder" : 7,
     "traits" : 1,
     "value" : "1 permission"
   },
@@ -172,7 +154,7 @@
     "frame" : [
       [
         20,
-        500
+        472.33333333333337
       ],
       [
         362,
@@ -180,7 +162,7 @@
       ]
     ],
     "label" : "Echo",
-    "readingOrder" : 9,
+    "readingOrder" : 8,
     "traits" : 1,
     "value" : "3 permissions"
   },
@@ -191,7 +173,7 @@
     "frame" : [
       [
         20,
-        560
+        532.3333333333334
       ],
       [
         362,
@@ -199,7 +181,7 @@
       ]
     ],
     "label" : "Fern",
-    "readingOrder" : 10,
+    "readingOrder" : 9,
     "traits" : 1,
     "value" : "8 permissions"
   },
@@ -210,7 +192,7 @@
     "frame" : [
       [
         20,
-        620
+        592.3333333333334
       ],
       [
         362,
@@ -218,7 +200,7 @@
       ]
     ],
     "label" : "Glen",
-    "readingOrder" : 11,
+    "readingOrder" : 10,
     "traits" : 1,
     "value" : "6 permissions"
   },
@@ -229,7 +211,7 @@
     "frame" : [
       [
         20,
-        680
+        652.3333333333334
       ],
       [
         362,
@@ -237,7 +219,7 @@
       ]
     ],
     "label" : "Hale",
-    "readingOrder" : 12,
+    "readingOrder" : 11,
     "traits" : 1,
     "value" : "4 permissions"
   },
@@ -248,7 +230,7 @@
     "frame" : [
       [
         20,
-        740
+        712.3333333333334
       ],
       [
         362,
@@ -256,7 +238,7 @@
       ]
     ],
     "label" : "Indigo",
-    "readingOrder" : 13,
+    "readingOrder" : 12,
     "traits" : 1,
     "value" : "7 permissions"
   },
@@ -267,7 +249,7 @@
     "frame" : [
       [
         20,
-        800
+        772.3333333333334
       ],
       [
         362,
@@ -275,7 +257,7 @@
       ]
     ],
     "label" : "Jade",
-    "readingOrder" : 14,
+    "readingOrder" : 13,
     "traits" : 1,
     "value" : "2 permissions"
   },
@@ -286,7 +268,7 @@
     "frame" : [
       [
         20,
-        860
+        832.3333333333334
       ],
       [
         362,
@@ -294,7 +276,7 @@
       ]
     ],
     "label" : "Kai",
-    "readingOrder" : 15,
+    "readingOrder" : 14,
     "traits" : 1,
     "value" : "3 permissions"
   },
@@ -305,7 +287,7 @@
     "frame" : [
       [
         20,
-        920
+        892.3333333333334
       ],
       [
         362,
@@ -313,7 +295,7 @@
       ]
     ],
     "label" : "Lark",
-    "readingOrder" : 16,
+    "readingOrder" : 15,
     "traits" : 1,
     "value" : "4 permissions"
   },
@@ -324,7 +306,7 @@
     "frame" : [
       [
         20,
-        980
+        952.3333333333334
       ],
       [
         362,
@@ -332,7 +314,7 @@
       ]
     ],
     "label" : "Maple",
-    "readingOrder" : 17,
+    "readingOrder" : 16,
     "traits" : 1,
     "value" : "5 permissions"
   },
@@ -343,15 +325,15 @@
     "frame" : [
       [
         20,
-        1040
+        1012.3333333333334
       ],
       [
         362,
-        60
+        60.000000000000114
       ]
     ],
     "label" : "Nell",
-    "readingOrder" : 18,
+    "readingOrder" : 17,
     "traits" : 1,
     "value" : "6 permissions"
   },
@@ -362,7 +344,7 @@
     "frame" : [
       [
         20,
-        1100
+        1072.3333333333335
       ],
       [
         362,
@@ -370,7 +352,7 @@
       ]
     ],
     "label" : "Oak",
-    "readingOrder" : 19,
+    "readingOrder" : 18,
     "traits" : 1,
     "value" : "7 permissions"
   },
@@ -381,7 +363,7 @@
     "frame" : [
       [
         20,
-        1160
+        1132.3333333333335
       ],
       [
         362,
@@ -389,7 +371,7 @@
       ]
     ],
     "label" : "Pax",
-    "readingOrder" : 20,
+    "readingOrder" : 19,
     "traits" : 1,
     "value" : "8 permissions"
   },
@@ -400,7 +382,7 @@
     "frame" : [
       [
         20,
-        1220
+        1192.3333333333335
       ],
       [
         362,
@@ -408,7 +390,7 @@
       ]
     ],
     "label" : "Quinn",
-    "readingOrder" : 21,
+    "readingOrder" : 20,
     "traits" : 1,
     "value" : "1 permission"
   }

@@ -1576,6 +1576,11 @@
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
+      "file": "Alfonso/Flows/AutomationFacts.swift",
+      "literal": "\"the rules for automations couldn't begin\"",
+      "reason": "Diagnostic log, not displayed."
+    },
+    {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
       "literal": "\"Agent \\($0)\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
@@ -1587,7 +1592,7 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"Docs proposals for MO's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago\"",
+      "literal": "\"Docs proposals for MO's project, Docs proposals for one project, 30 min ago\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -1618,28 +1623,13 @@
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"Reminders, Each wakes one Fonso once, at a time it chose., Template, 41\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"Removed · 369\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
-      "count": 2
-    },
-    {
-      "file": "Alfonso/Flows/FlowBrowserProbe.swift",
       "literal": "\"Removed\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
+      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture.",
+      "count": 3
     },
     {
       "file": "Alfonso/Flows/FlowBrowserProbe.swift",
       "literal": "\"Studio\"",
-      "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
-    },
-    {
-      "file": "Alfonso/Flows/FlowBrowserProbe.swift",
-      "literal": "\"\\(firstName), Check the gate on release-12., Waiting · Reaches MO\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4780,7 +4770,7 @@
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"No automations are installed.\"",
+      "literal": "\"No automations yet.\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -4847,7 +4837,7 @@
     },
     {
       "file": "Alfonso/Navigation/MenuPagesLaunchFixture.swift",
-      "literal": "\"Flow 01, Keeps the report current., Needs reconciling · Reaches Reports, Waiting for Studio to confirm this version\"",
+      "literal": "\"Flow 01, Needs reconciling\"",
       "reason": "Fixed sample content or diagnostics for a debug-only launch and render fixture."
     },
     {
@@ -9432,7 +9422,7 @@
       "file": "Alfonso/Elicitations/ApprovalCardLayout.swift",
       "literal": "\"Not used\"",
       "reason": "Programmer diagnostic for an unavailable initializer.",
-      "count": 9
+      "count": 7
     },
     {
       "file": "Alfonso/Elicitations/CingulateClient.swift",
@@ -14440,19 +14430,6 @@
           "%(check)@"
         ],
         "perm_sign_button_lift__passcode": [
-          "your passcode"
-        ]
-      }
-    },
-    {
-      "file": "Alfonso/Permissions/Signing/PermissionSigningWords.swift",
-      "literal": "\"Allow with \\(check)\"",
-      "reason": "The passcode has a sentence of its own, because it takes a possessive.",
-      "forms": {
-        "perm_sign_button_turn_on": [
-          "%(check)@"
-        ],
-        "perm_sign_button_turn_on__passcode": [
           "your passcode"
         ]
       }

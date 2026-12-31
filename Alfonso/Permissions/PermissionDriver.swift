@@ -196,14 +196,9 @@ final class PermissionDriver {
         guard starts < 4 else { return }
         starts += 1
         (reading, readAgain) = ([:], [])
-        let check: Rules.Check = switch DeviceOwnerCheck.current() {
-        case .faceID: .faceID
-        case .touchID: .touchID
-        case .passcode: .screenLock
-        }
         do throws(Refusal) {
             let begun = try Rules(start: .init(languages: Bundle.main.preferredLocalizations, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone,
-                                               check: check))
+                                               check: .sign))
             rules = begun
             take(begun.firstTurn)
         } catch { return Self.log.fault("the rules for permissions couldn't begin") }

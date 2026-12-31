@@ -85,7 +85,7 @@ final class GeminiCallComputer: GeminiCallCapability, GPTLiveCallCapability {
     var currentProof: GeminiCatalogProof {
         let replaced = state.withLock { $0.sessionsReplaced }
         return GeminiCatalogProof(serial: proof.serial + replaced, stamp: proof.stamp,
-                                  pairingGeneration: proof.pairingGeneration)
+                                  pairingGeneration: proof.pairingGeneration, takesLanguage: proof.takesLanguage)
     }
 
     /// Another session of the same pairing takes the installed one's place.
@@ -483,8 +483,8 @@ final class GeminiCallHarness {
     /// no reference of its own still has a live call.
     private var companions: [GeminiCallCompanion] = []
 
-    static func make() async throws -> GeminiCallHarness {
-        let fixture = try await GeminiGateFixture.connected()
+    static func make(catalog: GeminiGateFixture.Catalog = .full) async throws -> GeminiCallHarness {
+        let fixture = try await GeminiGateFixture.connected(catalog: catalog)
         let proof = try #require(await fixture.client.proveGeminiCatalog())
         return GeminiCallHarness(fixture: fixture, proof: proof)
     }

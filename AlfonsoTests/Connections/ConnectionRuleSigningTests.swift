@@ -216,7 +216,7 @@ struct ConnectionRuleSigningTests {
         await client.enqueue(.fleetRecordPublish, .refused("record_conflict"))
         let (model, page, host, phone, _) = try await Self.openSharedRule(on: client)
         defer { host.close(); model.close() }
-        try host.tap(label: PermissionSigningWords.button(.current()))
+        try host.tap(label: "Allow, then verify it’s you")
         try await readTestProgress { host.texts().contains(Self.hereOnlyLine) }
         #expect(model.feedback != .saved)
         #expect(phone.approvalMaker.signatures == 1)
@@ -237,7 +237,7 @@ struct ConnectionRuleSigningTests {
         await client.enqueue(.fleetRecordPublish, success)
         let (model, page, host, phone, _) = try await Self.openSharedRule(on: client)
         defer { host.close(); model.close() }
-        try host.tap(label: PermissionSigningWords.button(.current()))
+        try host.tap(label: "Allow, then verify it’s you")
         try await readTestProgress { page.presentedViewController == nil }
         #expect(await client.lookups == 1)
         let writes = await client.writes
@@ -254,7 +254,7 @@ struct ConnectionRuleSigningTests {
         await client.enqueue(.fleetRecordPublish, Self.published(try Self.signed()))
         let (model, page, host, phone, _) = try await Self.openSharedRule(on: client)
         defer { host.close(); model.close() }
-        try host.tap(label: PermissionSigningWords.button(.current()))
+        try host.tap(label: "Allow, then verify it’s you")
         try await readTestProgress { host.texts().contains(Self.hereOnlyLine) }
         let draftID = try #require(model.draft?.id)
         model.chooseWho(.anyLocal, in: draftID)
@@ -272,7 +272,7 @@ struct ConnectionRuleSigningTests {
         await client.enqueue(.fleetRecordPublish, .refused("record_conflict"))
         let (model, _, host, phone, clock) = try await Self.openSharedRule(on: client)
         defer { host.close(); model.close() }
-        try host.tap(label: PermissionSigningWords.button(.current()))
+        try host.tap(label: "Allow, then verify it’s you")
         try await readTestProgress { host.view(label: PermissionSigningWords.tryAgain) != nil }
         let until = try Self.signed().publish.deliverUntilMs
         clock.advance(Double(until - Self.ms) / 1_000 + 1)
@@ -315,7 +315,7 @@ struct ConnectionRuleSigningTests {
             let id = try #require(model.draft?.id)
             model.chooseWho(.agent(fonso), in: id)
             try host.tap("connection-rule-submit")
-            let button = PermissionSigningWords.button(.current())
+            let button = "Allow, then verify it’s you"
             try await readTestProgress {
                 sheet.presentedViewController?.viewIfLoaded?.window != nil && sheet.presentedViewController?.transitionCoordinator == nil
                     && (host.view(label: button) as? UIControl)?.isEnabled == true

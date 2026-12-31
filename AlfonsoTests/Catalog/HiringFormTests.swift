@@ -20,6 +20,16 @@ private func projectComputers(_ vector: String) throws -> HiringWire.ProjectComp
         FedManagementClient.decodeReply(body: projectComputerReply(vector), method: FedOperation.projectComputers.rawValue))
 }
 
+/// Says whether it lets this phone hire, and answers nothing else.
+private actor HiringProbe: ManagementClient {
+    let offersHiring: Bool
+
+    init(offersHiring: Bool) { self.offersHiring = offersHiring }
+
+    func isOperationAvailable(_ method: String) async -> Bool { method == "agent.hire" && offersHiring }
+    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw URLError(.networkConnectionLost) }
+}
+
 private actor ProjectComputerReadProbe: ManagementClient {
     let reply: Data?
     let granted: Bool
@@ -182,7 +192,8 @@ struct HiringFormTests {
             Data(#"{"workspaces":[{"workspaceId":"workspace-ocean","name":"Ocean Lab","root":"/sea","approval":{"state":"approved"}}],"projects":[{"projectId":"project-reef","name":"Reef"}]}"#.utf8))
         let people = Dictionary(uniqueKeysWithValues: fleet.agents.map { ($0.agentId, HiringPerson(id: $0.agentId, name: "\($0.agentId.suffix(2))")) })
         let list = HiringPlace.assemble(fleet: fleet, inventory: inventory, people: people, projectNames: [:])
-        #expect(list.map(\.title) == ["Into Reef · reports to 05", "A workspace head for the Ocean Lab workspace"])
+        #expect(list.map(\.name) == ["Reef", "Ocean Lab"])
+        #expect(list.first?.head?.name == "05")
         guard case .workspace(_, let heads) = list.last?.kind else { Issue.record("Expected the workspace"); return }
         #expect(heads.map(\.name) == ["02", "03", "04"])
     }
@@ -196,13 +207,13 @@ struct HiringFormTests {
         let projects = [HiringPlaceList.Offer(place: project, computer: 0), .init(place: project, computer: 2)]
         let onlyOne = HiringPlaceList.listed(unapproved + projects + [.init(place: off, computer: 2)], holders: ["head": 2]) { names[$0] }
         #expect(onlyOne.map(\.computer) == [2, 2])
-        #expect(onlyOne.map(\.place.title) == ["Into Project · reports to MO", "A workspace head for the Workspace workspace"])
+        #expect(onlyOne.map(\.place.name) == ["Project", "Workspace"])
         let unavailable = HiringPlaceList.listed(unapproved, holders: [:]) { names[$0] }
         #expect(unavailable.map(\.place.enabled) == [false])
         let multiple = HiringPlaceList.listed([unapproved[0], .init(place: off, computer: 1), .init(place: off, computer: 2)],
                                                holders: [:]) { names[$0] }
         #expect(multiple.map(\.computer) == [2, 1])
-        #expect(multiple.map(\.place.title) == Array(repeating: "A workspace head for the Workspace workspace", count: 2))
+        #expect(multiple.map(\.place.isWorkspace) == [true, true])
     }
 
     // The added thisComputer field must not change which folders are listed. The picker
@@ -240,72 +251,40 @@ struct HiringFormTests {
         #expect(await missing.reads == 1)
     }
 
-    @Test func folderHintsDoNotChangeTheExistingOffers() throws {
-        let reply = try projectComputers("fleet")
-        let project = HiringPlace(kind: .project(id: "pj-field", head: .init(id: "head", name: "MO")), name: "Field", folders: ["/field"])
-        let workspace = HiringPlace(kind: .workspace(id: "wk-studio", heads: []), name: "Studio", folders: ["/studio"])
-        var off = workspace
-        off.enabled = false
-        let paired: [HiringPlaceList.Paired] = [.init(id: "studio-key", name: "Studio", isAway: false),
-                                               .init(id: "atlas-key", name: "Atlas", isAway: true)]
-        let locations = HiringPlaceList.Locations(paired: paired, machineIDs: projectComputerIDs, replies: [0: reply])
-        let existing = HiringPlaceList.listed([.init(place: project, computer: 0), .init(place: project, computer: 1),
-                                               .init(place: workspace, computer: 0), .init(place: off, computer: 1)],
-                                              holders: ["head": 0]) { paired[$0].name ?? "" }
-        #expect(existing.map(\.computer) == [0, 0])
-        #expect(existing.map(\.place.folders) == [["/field"], ["/studio"]])
-        #expect(existing.map { locations.otherLines(for: $0, listed: existing) } == [["Also on Atlas (away)"], ["Also on Atlas (away)"]])
-        let twoOffers = HiringPlaceList.listed(existing + [.init(place: workspace, computer: 1)], holders: ["head": 0]) {
-            paired[$0].name ?? ""
-        }
-        #expect(twoOffers.map(\.computer) == [0, 1, 0])
-        #expect(twoOffers.map { locations.otherLines(for: $0, listed: twoOffers) } == [["Also on Atlas (away)"], [], []])
-        let disabled = HiringPlaceList.listed([.init(place: off, computer: 0)], holders: [:]) { paired[$0].name ?? "" }
-        let entry = try #require(disabled.first)
-        #expect(!entry.place.enabled)
-        #expect(locations.otherLines(for: entry, listed: disabled) == ["Also on Atlas (away)"])
+    /// A computer that is off must not keep the others' places from the page.
+    @MainActor @Test func placesStandThereWhileAnotherComputerIsStillAsked() async throws {
+        let names = ["Desk", "Attic", "Workshop"]
+        let connections = [true, true, false].map { HiringConnection(client: HiringProbe(offersHiring: $0)) }
+        let place = HiringPlace(kind: .project(id: "garden", head: .init(id: "maple", name: "Maple")), name: "Garden", folders: [])
+        let (attic, answersNow) = AsyncStream.makeStream(of: Void.self)
+        let reading = HiringPlacesReading(connections: connections, places: { connection in
+            if connection.client as AnyObject === connections[0].client as AnyObject { return [place] }
+            for await _ in attic { break }
+            return nil
+        }, onChange: { _ in })
+        try #require(await WatchTestSupport.eventually { reading.answers.count == 2 })
+        #expect(reading.offers.map(\.place.name) == ["Garden"])
+        let refused = "You can't hire a Fonso on Workshop from this phone. CortexKit may need an update there."
+        #expect(reading.notes { names[$0] } == ["Asking Attic…", refused])
+        answersNow.yield()
+        try #require(await WatchTestSupport.eventually { reading.answers.count == 3 })
+        #expect(reading.notes { names[$0] } == ["Attic didn't answer. Its projects are missing here.", refused])
     }
 
-    @Test func folderLabelsUseNamesButNeverMatchByNameOrByAnAmbiguousMachine() throws {
+    @Test func aComputerWithoutANameIsCalledAsTheOthersKnowIt() throws {
         let reply = try projectComputers("fleet")
         let workspace = HiringPlace(kind: .workspace(id: "wk-studio", heads: []), name: "Studio", folders: [])
-        let offer = HiringPlaceList.Offer(place: workspace, computer: 0)
-        func labels(_ names: [String?], ids: [String: String] = projectComputerIDs,
-                    facts: [Int: HiringWire.ProjectComputers]? = nil) -> HiringPlaceList.Locations {
-            let paired: [HiringPlaceList.Paired] = [.init(id: "studio-key", name: names[0], isAway: false),
-                                                   .init(id: "atlas-key", name: names[1], isAway: false)]
-            return .init(paired: paired, machineIDs: ids, replies: facts ?? [0: reply])
+        func labels(_ names: [String?], ids: [String: String] = projectComputerIDs, facts: [Int: HiringWire.ProjectComputers]? = nil) -> HiringPlaceList.Locations {
+            .init(paired: zip(["studio-key", "atlas-key"], names).map { .init(id: $0, name: $1) }, machineIDs: ids, replies: facts ?? [0: reply])
         }
-        let unnamed = labels([nil, nil])
-        #expect(unnamed.name(of: 0, at: workspace) == "Studio Mac")
-        #expect(unnamed.otherLines(for: offer, listed: [offer]) == ["Also on Unnamed computer"])
-        let sameName = labels(["Lab", "Lab"])
-        #expect(sameName.name(of: 0, at: workspace) == "Lab")
-        #expect(sameName.otherLines(for: offer, listed: [offer]) == ["Also on Lab"])
-        let atlasMachine = try #require(projectComputerIDs["atlas-key"])
-        let studioMachine = try #require(projectComputerIDs["studio-key"])
-        let ambiguous = HiringPlaceList.Locations(paired: [
-            .init(id: "studio-key", name: "Studio", isAway: false),
-            .init(id: "atlas-key", name: "Atlas", isAway: true),
-            .init(id: "backup-key", name: "Backup", isAway: false),
-        ], machineIDs: ["studio-key": studioMachine, "atlas-key": atlasMachine, "backup-key": atlasMachine], replies: [0: reply])
-        #expect(ambiguous.otherLines(for: offer, listed: [offer]).isEmpty)
-        let absent = labels(["Studio", nil], facts: [:])
-        #expect(absent.name(of: 0, at: workspace) == "Studio")
-        #expect(absent.name(of: 1, at: workspace) == "Unnamed computer")
-        #expect(absent.otherLines(for: offer, listed: [offer]).isEmpty)
-
-        let onlyStudio = labels(["Studio", "Atlas"], ids: ["studio-key": studioMachine])
-        let onlyAtlas = labels(["Studio", "Atlas"], ids: ["atlas-key": atlasMachine])
-        let atlas = HiringPlaceList.Offer(place: workspace, computer: 1)
-        #expect(onlyStudio.otherLines(for: offer, listed: [offer]) == ["Also on Unnamed computer"])
-        #expect(onlyAtlas.otherLines(for: atlas, listed: [atlas]) == ["Also on Studio Mac"])
-        #expect(onlyStudio.otherLines(for: atlas, listed: [atlas]) == ["Also on Studio"])
-        #expect(onlyAtlas.otherLines(for: offer, listed: [offer]) == ["Also on Atlas"])
-        let noMapping = labels(["Studio", "Atlas"], ids: [:])
-        #expect(noMapping.otherLines(for: offer, listed: [offer]).isEmpty)
-        #expect(onlyStudio.otherLines(for: offer, listed: [offer, atlas]).isEmpty)
-        #expect(onlyAtlas.otherLines(for: atlas, listed: [offer, atlas]).isEmpty)
+        #expect(labels([nil, nil]).name(of: 0, at: workspace) == "Studio Mac")
+        #expect(labels(["Lab", nil]).name(of: 0, at: workspace) == "Lab")
+        let unknown = labels([nil, nil], facts: [:])
+        #expect(unknown.name(of: 0, at: workspace) == "Unnamed computer")
+        // Two pairings with one machine: nobody can say which of them is meant.
+        let atlas = try #require(projectComputerIDs["atlas-key"])
+        let twice = labels([nil, nil], ids: ["studio-key": atlas, "atlas-key": atlas])
+        #expect(twice.name(of: 1, at: workspace) == "Unnamed computer")
     }
 
     @Test func composedProposalRetainsItsWireShapeWhenEdited() throws {
@@ -336,12 +315,43 @@ struct HiringFormTests {
         let workspace = HiringPlace(kind: .workspace(id: "workspace", heads: []), name: "Workspace", folders: [])
         #expect(HiringForm.suggestedName(for: project, knownNames: ["mo-2", "MO-3"]) == "MO-4")
         #expect(HiringForm.suggestedName(for: workspace, knownNames: []) == "")
-        #expect(!HiringForm.valid(name: "   ", purpose: "purpose", workspace: true))
-        #expect(!HiringForm.valid(name: "MO", purpose: "  ", workspace: false))
-        #expect(HiringForm.valid(name: "MO", purpose: "  ", workspace: true))
-        #expect(!HiringForm.valid(name: String(repeating: "a", count: 25), purpose: "purpose", workspace: false))
-        #expect(HiringForm.valid(name: "MO", purpose: String(repeating: "é", count: 500), workspace: false))
-        #expect(!HiringForm.valid(name: "MO", purpose: String(repeating: "e\u{301}", count: 251), workspace: false))
+        #expect(project.needsPurpose && !workspace.needsPurpose)
+        #expect(!HiringForm.valid(name: "   ", purpose: "purpose", needsPurpose: false))
+        #expect(!HiringForm.valid(name: "MO", purpose: "  ", needsPurpose: true))
+        #expect(HiringForm.valid(name: "MO", purpose: "  ", needsPurpose: false))
+        #expect(!HiringForm.valid(name: String(repeating: "a", count: 25), purpose: "purpose", needsPurpose: true))
+        #expect(HiringForm.valid(name: "MO", purpose: String(repeating: "é", count: 500), needsPurpose: true))
+        #expect(!HiringForm.valid(name: "MO", purpose: String(repeating: "e\u{301}", count: 251), needsPurpose: true))
+    }
+
+    /// The recorded list has a project that nobody leads, whose folder isn't approved, and the recorded ones without folders. The computer
+    /// takes a project's first Fonso without `hire`, which is for a further one.
+    @Test func aProjectThatNobodyLeadsCanGetItsFirstFonso() throws {
+        func inventory(_ file: String) throws -> HiringWire.Inventory {
+            let rows = try #require(JSONSerialization.jsonObject(with: hiringData("projects-place-v1.17", file)) as? [[String: Any]])
+            let row = try #require(rows.last { ($0["request"] as? [String: Any])?["method"] as? String == "enumerate" })
+            return try JSONDecoder().decode(HiringWire.Inventory.self, from: hiringResult(#require(row["reply"]), method: .userScopeInventory))
+        }
+        let listed = HiringPlace.assemble(fleet: nil, inventory: try inventory("list.json"), people: [:], projectNames: [:])
+        let notes = try #require(listed.first { $0.name == "Field Notes" })
+        #expect(notes.head == nil && !notes.enabled && notes.folders == ["/fixture/notes"] && notes.workspaceID == nil)
+        let atlas = try #require(listed.first { $0.name == "Atlas" })
+        #expect(atlas.enabled && atlas.workspaceID == "wk-studio" && !atlas.needsPurpose)
+        #expect(try JSONSerialization.jsonObject(with: JSONEncoder().encode(atlas.placement(reportsTo: nil))) as? [String: String] == ["project_id": "pj-atlas"])
+
+        let rootless = HiringPlace.assemble(fleet: nil, inventory: try inventory("rootless-projects.json"), people: [:], projectNames: [:])
+        let garden = try #require(rootless.first { $0.name == "Garden Notes" })
+        #expect(garden.enabled && garden.folders.isEmpty && garden.workspaceID == "wk-garden")
+    }
+
+    /// Two computers have the project's folder. One of them hasn't heard of the Fonso that leads it on the other.
+    @Test func aProjectIsLedAsSoonAsOneComputerSaysSo() {
+        let led = HiringPlace(kind: .project(id: "p", head: .init(id: "maple", name: "Maple")), name: "Garden", folders: ["/garden"], workspaceID: "home")
+        let unled = HiringPlace(kind: .project(id: "p", head: nil), name: "Garden", folders: ["/garden"], workspaceID: "home")
+        let choices = HiringChoices([.init(place: unled, computer: 0), .init(place: led, computer: 1)], holders: ["maple": 1])
+        #expect(choices.projects.map(\.head?.name) == ["Maple"] && choices.projects.first?.seats.map(\.computer) == [1])
+        let free = HiringChoices([.init(place: unled, computer: 0), .init(place: unled, computer: 1)])
+        #expect(free.projects.first?.head == nil && free.projects.first?.seats.map(\.computer) == [0, 1])
     }
 
     @Test func explicitNullConfigurationIsNotAnUndisplayedChange() throws {

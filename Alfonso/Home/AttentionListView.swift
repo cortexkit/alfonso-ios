@@ -13,7 +13,10 @@ struct AttentionClock {
 final class AttentionListController: UIViewController, UIScrollViewDelegate {
     typealias Item = AgentPagePresentation.NeedsYouItem
     struct Account {
+        /// Everything the section shows, also requests that have ended.
         let count: @MainActor () -> Int
+        /// Only what waits for the person, for the numbers.
+        var waiting: (@MainActor () -> Int)?
         let makeScreen: @MainActor () -> DeviceApprovalScreenModel
     }
 
@@ -168,8 +171,8 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
         accountScreen = count > 0 && model.tab == .all ? account?.makeScreen() : nil
         // Every observation pass reads the cards, even before layout knows their width.
         let accountContent = accountScreen.map { DeviceApprovalAccountCards.State(screen: $0, now: now) }
-        let next = Snapshot(model: model, accountCount: accountScreen?.shownCount ?? count,
-                            deletion: accountDeletion?.presentation)
+        let next = Snapshot(model: model, accountCount: accountScreen?.waitingCount ?? account?.waiting?() ?? count,
+                            showsAccount: (accountScreen?.shownCount ?? count) > 0, deletion: accountDeletion?.presentation)
         guard next != snapshot else {
             if let layoutKey, updateAccount(shown: next.rows.contains { $0.row == .account }, width: layoutKey.width - 32, state: accountContent) {
                 prepare()
@@ -410,14 +413,13 @@ private extension AttentionListController {
         let titles: [String]
         let rows: [Entry]
 
-        @MainActor init(model: AttentionModel, accountCount: Int, deletion: AccountDeletionPresentation?) {
+        @MainActor init(model: AttentionModel, accountCount: Int, showsAccount: Bool, deletion: AccountDeletionPresentation?) {
             let store = model.notices
             let tab = model.tab
             let opened = tab == .notices ? store?.opened : nil
             let muted = tab == .notices && model.showsMutedNotices
             page = Page(tab: tab, opened: opened, muted: muted)
             order = model.order
-            let showsAccount = accountCount > 0
             let deletionCount = deletion == nil ? 0 : 1
             // Each number counts what stands below its own tab. The card about the account's deletion stands above every tab's list, but
             // belongs to none of them, so only "All" counts it.
@@ -445,7 +447,8 @@ private extension AttentionListController {
             }
             if let sentence = store?.sentence { append(.message(sentence, padding: 0)) }
             if tab == .all || tab == .notices {
-                for sentence in store?.readFailureSentences ?? [] {
+                // The tab with notices alone shows no computer's card.
+                for sentence in tab == .all ? model.noticeReadFailures : store?.readFailureSentences ?? [] {
                     append(.message(sentence, padding: 0, centered: tab == .notices && store?.notices.isEmpty == true))
                 }
             }
@@ -695,7 +698,8 @@ private extension AttentionListController {
             case .notices: Ink.inkSoft
             }
             let font = AgentBoardRow.Font.section.ui
-            let number = "\(count)"
+            // Under the account only an ended request may be left, and that waits for nobody.
+            let number = count == 0 ? "" : "\(count)"
             let titleSize = BellDrawing.size(title, font, width, tracking: 1.1)
             let countSize = BellDrawing.size(number, font, width, tracking: 1.1)
             let x: CGFloat = style == .asks ? 0 : 2
@@ -724,7 +728,7 @@ private extension AttentionListController {
                 }
                 if style != .asks {
                     pair.isAccessibilityElement = true
-                    pair.accessibilityLabel = "\(title), \(count)"
+                    pair.accessibilityLabel = count == 0 ? title : "\(title), \(count)"
                     pair.accessibilityTraits = [.header, .staticText]
                 }
                 group.addSubview(pair)

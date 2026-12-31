@@ -314,6 +314,7 @@ enum ConfigurationViews {
         appearance.baseForegroundColor = primary ? PaperPalette.paper : PaperPalette.ink
         appearance.contentInsets = .init(top: 8, leading: 14, bottom: 8, trailing: 14)
         let button = UIButton(configuration: appearance, primaryAction: UIAction { _ in action() })
+        button.accessibilityLabel = VerificationWords.accessibilityLabel(for: title, symbol: symbol)
         button.isEnabled = enabled
         button.setContentCompressionResistancePriority(.required, for: .horizontal)
         button.heightAnchor.constraint(greaterThanOrEqualToConstant: 44).isActive = true

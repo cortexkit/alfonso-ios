@@ -30,6 +30,8 @@ pub(super) enum Check {
     FaceId,
     TouchId,
     ScreenLock,
+    /// The button wears the sign of the check, so its words don't name it.
+    Sign,
 }
 
 #[derive(Deserialize)]

@@ -95,7 +95,7 @@ import UIKit
             #expect(!cancelled.allowsMultipleSelection)
             page.documentPickerWasCancelled(cancelled)
             await dismiss(cancelled)
-            #expect(try !CatalogKeyUIKitFixture.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try !CatalogKeyUIKitFixture.control("Save, then verify it’s you", in: page).isEnabled)
 
             let older = try await picker(in: page)
             page.documentPicker(older, didPickDocumentsAt: [URL(fileURLWithPath: "/first")])
@@ -110,19 +110,19 @@ import UIKit
 
             await first.finish("invented obsolete content")
             await olderRead.value
-            #expect(try !CatalogKeyUIKitFixture.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try !CatalogKeyUIKitFixture.control("Save, then verify it’s you", in: page).isEnabled)
             #expect(!page.hasSelectedFileForTesting)
             #expect(!CatalogKeyUIKitFixture.text(in: page).contains("File selected"))
             await second.finish("invented selected content")
             await newerRead.value
             #expect(page.hasSelectedFileForTesting)
             #expect(CatalogKeyUIKitFixture.mountedControl("Change file…", in: page) != nil)
-            #expect(try CatalogKeyUIKitFixture.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try CatalogKeyUIKitFixture.control("Save, then verify it’s you", in: page).isEnabled)
             #expect(CatalogKeyUIKitFixture.text(in: page).contains("File selected"))
             let replacement = try await picker(in: page, title: "Change file…")
             page.documentPickerWasCancelled(replacement)
             await dismiss(replacement)
-            #expect(try CatalogKeyUIKitFixture.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try CatalogKeyUIKitFixture.control("Save, then verify it’s you", in: page).isEnabled)
 
             try CatalogKeyUIKitFixture.control("Cancel", in: page).sendActions(for: .touchUpInside)
             let editorsCleared = Self.editorsAreEmpty([issuer, keyID, label])
@@ -173,9 +173,9 @@ import UIKit
             NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
             // Somebody who leaves to copy a key comes back to the form, but nothing that was in it stays.
             try await readTestProgress("The form did not return") {
-                CatalogKeyUIKitFixture.mountedControl("Verify it’s you to save", in: page) != nil
+                CatalogKeyUIKitFixture.mountedControl("Save, then verify it’s you", in: page) != nil
             }
-            #expect(CatalogKeyUIKitFixture.mountedControl("Verify it’s you to save", in: page)?.isEnabled == false)
+            #expect(CatalogKeyUIKitFixture.mountedControl("Save, then verify it’s you", in: page)?.isEnabled == false)
             #expect(Self.editorsAreEmpty([issuer, keyID, label]))
             #expect(!CatalogKeyUIKitFixture.text(in: page).contains("File selected"))
             #expect(cover.isHidden)
@@ -191,7 +191,7 @@ import UIKit
         try await fixture.host { _, sheet, parent in
             let page = try await KeyUI.openChild(in: sheet, from: parent)
             Self.fill(try KeyUI.field("API key", in: page), with: "Invented key")
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("Missing retained key status") {
                 KeyUI.mountedControl("Check status", in: page) != nil
             }
@@ -219,7 +219,7 @@ import UIKit
             fields.forEach { $0.text = "invented" }
             try await selectInventedFile(in: page)
             #expect(page.hasSelectedFileForTesting)
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             #expect(save.hasInputForTesting)
             try await readTestProgress("The stand-in device check did not start") { await check.didStart }
             let editorsCleared = Self.editorsAreEmpty(fields)
@@ -248,7 +248,7 @@ import UIKit
             let save = page.saveForTesting
             let fields = try ["API key", "Label (optional)"].map { try KeyUI.field($0, in: page) }
             fields.forEach { $0.text = "invented"; $0.sendActions(for: .editingChanged) }
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("The stand-in vault read did not start") { await target.didStart }
             #expect(save.hasInputForTesting)
             try KeyUI.control("Cancel", in: page).sendActions(for: .touchUpInside)
@@ -268,7 +268,7 @@ import UIKit
             let page = try await KeyUI.openChild(in: sheet, from: parent)
             await fixture.client.dropVaultKeyReads()
             Self.fill(try KeyUI.field("API key", in: page), with: "Invented key")
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("The unreached computer was not explained") {
                 KeyUI.text(in: page).contains("Couldn’t reach Studio (paired). Nothing was saved.")
             }
@@ -286,7 +286,7 @@ import UIKit
             let page = try await KeyUI.openChild(in: sheet, from: parent)
             await fixture.client.withdrawKeyForm()
             Self.fill(try KeyUI.field("API key", in: page), with: "Invented key")
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("The changed form was not explained") {
                 KeyUI.text(in: page).contains("Finish setting up this key on Studio (paired).")
             }
@@ -354,15 +354,15 @@ import UIKit
             for invalid in [" ", "\t", " Work", "Work label", "Work:1", "Work/1", "Wörk", Self.longestLabel + "a"] {
                 Self.fill(label, with: invalid)
                 // Typing only disables Save; the note waits for editing to end.
-                #expect(try !KeyUI.control("Verify it’s you to save", in: page).isEnabled, "\(invalid.debugDescription)")
+                #expect(try !KeyUI.control("Save, then verify it’s you", in: page).isEnabled, "\(invalid.debugDescription)")
                 #expect(!KeyUI.text(in: page).contains(Self.labelRequirement))
                 label.sendActions(for: .editingDidEnd)
                 try await Self.waitForLabelRequirement(true, on: page)
                 // A disabled control still runs its actions when they are sent directly.
-                try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+                try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
                 #expect(apiKey.text == "invented" && label.text == invalid)
                 #expect(!save.hasInputForTesting && save.state == .editing)
-                #expect(try !KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+                #expect(try !KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
                 #expect(KeyUI.text(in: page).contains(Self.labelRequirement))
                 Self.fill(label, with: "")
                 label.sendActions(for: .editingDidEnd)
@@ -371,7 +371,7 @@ import UIKit
 
             // A refused Save shows the requirement before the label's editing ends.
             Self.fill(label, with: "Work label")
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             #expect(KeyUI.text(in: page).contains(Self.labelRequirement))
             #expect(apiKey.text == "invented" && label.text == "Work label")
             #expect(await fixture.client.count(.target) == 0)
@@ -380,12 +380,12 @@ import UIKit
 
             for valid in ["", "a", Self.longestLabel] {
                 Self.fill(label, with: valid)
-                #expect(try KeyUI.control("Verify it’s you to save", in: page).isEnabled, "\(valid.debugDescription)")
+                #expect(try KeyUI.control("Save, then verify it’s you", in: page).isEnabled, "\(valid.debugDescription)")
                 label.sendActions(for: .editingDidEnd)
                 try await Self.waitForLabelRequirement(false, on: page)
-                #expect(try KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+                #expect(try KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
             }
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("The longest valid label did not reach the stand-in vault") {
                 await fixture.client.count(.deposit) == 1
             }
@@ -423,10 +423,10 @@ import UIKit
 
             try await selectFile("/chosen-good.p8", in: page)
             #expect(page.hasSelectedFileForTesting)
-            #expect(try KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
             try await selectFile("/chosen-broken.p8", in: page, title: "Change file…")
             #expect(!page.hasSelectedFileForTesting)
-            #expect(try !KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try !KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
             #expect(KeyUI.mountedControl("Choose file…", in: page) != nil)
             #expect(!KeyUI.text(in: page).contains("File selected"))
             #expect(KeyUI.text(in: page).contains(Self.unreadableFile))
@@ -434,7 +434,7 @@ import UIKit
 
             let readsBeforeSave = reads.withLock { $0 }
             // A disabled control still runs its actions when they are sent directly.
-            try KeyUI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try KeyUI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             let inputsKept = editors.allSatisfy { $0.text == "invented" }
             #expect(inputsKept)
             #expect(!save.hasInputForTesting && save.state == .editing && !page.hasSelectedFileForTesting)
@@ -447,7 +447,7 @@ import UIKit
             try await selectFile("/chosen-good.p8", in: page)
             #expect(page.hasSelectedFileForTesting)
             #expect(!KeyUI.text(in: page).contains(Self.unreadableFile))
-            #expect(try KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
 
             // A read that finishes after the form was cleared must not restore anything.
             try await selectFile("/chosen-broken.p8", in: page, title: "Change file…")
@@ -465,8 +465,8 @@ import UIKit
             await pending.value
             #expect(!page.hasSelectedFileForTesting)
             NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
-            try await readTestProgress("The form did not return") { KeyUI.mountedControl("Verify it’s you to save", in: page) != nil }
-            #expect(KeyUI.mountedControl("Verify it’s you to save", in: page)?.isEnabled == false && Self.editorsAreEmpty(editors))
+            try await readTestProgress("The form did not return") { KeyUI.mountedControl("Save, then verify it’s you", in: page) != nil }
+            #expect(KeyUI.mountedControl("Save, then verify it’s you", in: page)?.isEnabled == false && Self.editorsAreEmpty(editors))
             #expect(!KeyUI.text(in: page).contains(Self.unreadableFile))
             #expect(!KeyUI.text(in: page).contains("File selected"))
             #expect(!leaksSelection())
@@ -520,7 +520,7 @@ import UIKit
             let inputStillPresent = !(field.text ?? "").isEmpty
             #expect(originalSaveIsLive)
             #expect(inputStillPresent)
-            #expect(try KeyUI.control("Verify it’s you to save", in: page).isEnabled)
+            #expect(try KeyUI.control("Save, then verify it’s you", in: page).isEnabled)
             #expect(await fixture.client.count(.deposit) == 0)
         }
     }
@@ -560,7 +560,7 @@ import UIKit
                 try await readTestProgress("The short viewport did not keep the focused editor visible") {
                     cancel.isDescendant(of: scroll) && Self.isReachable(label, in: scroll, on: page)
                 }
-                for title in ["Verify it’s you to save", "Cancel"] {
+                for title in ["Save, then verify it’s you", "Cancel"] {
                     let button = try KeyUI.control(title, in: page)
                     #expect(button.isEnabled)
                     let frame = button.convert(button.bounds, to: scroll)
@@ -658,7 +658,7 @@ import UIKit
                     Self.fill(try KeyUI.field("API key", in: page), with: "Invented key fixture")
                     Self.fill(try KeyUI.field("Label (optional)", in: page), with: "Demo")
                 }
-                let saveTitle = "Verify it’s you to save"
+                let saveTitle = "Save, then verify it’s you"
                 if let title = sample.outcomeTitle {
                     try KeyUI.control(saveTitle, in: page).sendActions(for: .touchUpInside)
                     try await readTestProgress("The invented response did not appear") { KeyUI.text(in: page).contains(title) }

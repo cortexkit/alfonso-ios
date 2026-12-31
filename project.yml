@@ -1779,9 +1779,9 @@ samplePins:
     fixtures: phone-voice-message-v3
   phone-gemini-live-v1:
     repository: colliculus
-    commit: 789282f9556193a21fd7d59aebbf9016740990a3
-    tag: v0.2.13
-    tagObject: 789282f9556193a21fd7d59aebbf9016740990a3
+    commit: edf94d86f4607d9dae19547f77a0a9573684c0d8
+    tag: v0.2.18
+    tagObject: edf94d86f4607d9dae19547f77a0a9573684c0d8
     directory: samples/phone-gemini-live-v1
     fixtures: phone-gemini-live-v1
   call-card-v1:
@@ -1793,9 +1793,9 @@ samplePins:
     fixtures: call-card-v1
   phone-gpt-live-v1:
     repository: colliculus
-    commit: 789282f9556193a21fd7d59aebbf9016740990a3
-    tag: v0.2.13
-    tagObject: 789282f9556193a21fd7d59aebbf9016740990a3
+    commit: edf94d86f4607d9dae19547f77a0a9573684c0d8
+    tag: v0.2.18
+    tagObject: edf94d86f4607d9dae19547f77a0a9573684c0d8
     directory: samples/phone-gpt-live-v1
     fixtures: phone-gpt-live-v1
   colliculus-spend-limit-v1:

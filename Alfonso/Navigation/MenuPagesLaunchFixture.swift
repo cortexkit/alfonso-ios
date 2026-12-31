@@ -23,7 +23,7 @@ final class MenuPagesLaunchFixture: UIViewController {
             case .flowsLoading: "Reading automations…"
             case .flowsUnavailable: "doesn't share its automations"
             case .flowsFailed: "The automations could not be read."
-            case .flowsEmpty: "No automations are installed."
+            case .flowsEmpty: "No automations yet."
             case .flowsRemovedEmpty: "No automations."
             case .flowsWorkspaceEmpty: "No automations reach this workspace."
             case .flowsAgentEmpty: "No automations reach this Fonso."
@@ -43,7 +43,7 @@ final class MenuPagesLaunchFixture: UIViewController {
         var probeLabel: String {
             switch self {
             case .flows, .flowsStale, .flowsMembership:
-                "Flow 01, Keeps the report current., Needs reconciling · Reaches Reports, Waiting for Studio to confirm this version"
+                "Flow 01, Needs reconciling"
             default: contentLabel
             }
         }

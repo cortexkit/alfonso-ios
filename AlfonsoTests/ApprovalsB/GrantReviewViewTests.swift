@@ -9,7 +9,7 @@ import UIKit
     private let requestCreatedAtMs: Int64 = 1_800_000_000_000
     private let deliveryDeadlineMs: Int64 = 1_800_000_600_000
     private let permissionExpiryMs: Int64 = 1_800_000_120_000
-    private let approve = "Verify it’s you to approve"
+    private let approve = "Allow, then verify it’s you"
     private let decline = "Decline"
 
     @Test func savedSecretHeadingsUseTheSignedWorkerChoice() throws {
@@ -661,7 +661,7 @@ import UIKit
             host.show(review, expiresAtMs: deliveryDeadlineMs)
             host.layout()
             let button = try host.button("Keep all 37 permissions, then verify it’s you")
-            let label = try #require(host.labelsIn(button).first { $0.text == button.accessibilityLabel })
+            let label = try #require(host.labelsIn(button).first { $0.text == "Keep all 37 permissions" })
             try #require(label.traitCollection.preferredContentSizeCategory == .accessibilityExtraExtraExtraLarge)
             let word = ("permissions" as NSString).size(withAttributes: [.font: try #require(label.font)]).width
             #expect(label.bounds.width >= word)

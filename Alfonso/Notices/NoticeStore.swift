@@ -102,8 +102,9 @@ final class NoticeStore {
     var mutes: [LocatedNoticeMute] {
         computers.flatMap { computer in (muted[computer.id] ?? []).map { LocatedNoticeMute(computer: computer.id, mute: $0) } }
     }
-    var readFailureSentences: [String] {
-        unreadComputers.map { String(localized: .Notices.noticesNotRead(name: $0.name)) }
+    var readFailureSentences: [String] { readFailureSentences(besides: []) }
+    func readFailureSentences(besides explained: Set<String>) -> [String] {
+        unreadComputers.filter { !explained.contains($0.id) }.map { String(localized: .Notices.noticesNotRead(name: $0.name)) }
     }
     /// The computers that couldn't be read and are tried again. One that ended its pairing isn't: the bell says that about it.
     private var unreadComputers: [Computer] { computers.filter { failedReads.contains($0.id) && !hasEndedPairing($0.id) } }

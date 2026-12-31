@@ -1444,8 +1444,8 @@ final class ConfigurationModel {
         expandedAbility = first
     }
 
-    /// Reads back an uncertain grant without sending it again. A transport receipt can name a different
-    /// changes value than the request, so read the whole receipt, not just whether it arrived.
+    /// Reads back an uncertain grant without sending it again. What the computer saved can differ from what was asked
+    /// (reading on, but no changes), so this reads its whole answer, not only that there is one.
     private func checkAbilityGrants(_ effect: String?, _ grants: [Client.AbilityGrant], rows: [Wire.Ability], batch: Bool,
                                     _ client: Client, _ agent: Agent) async -> Bool? {
         guard targetIsCurrent() else { return false }

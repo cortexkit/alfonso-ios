@@ -18,7 +18,7 @@ enum FlowAction: String, CaseIterable, Sendable {
         switch self {
         case .pause: String(localized: .Flows.flowActionPause)
         case .resume: String(localized: .Flows.flowActionResume)
-        case .uninstall: String(localized: .Flows.flowUninstall)
+        case .uninstall: String(localized: .Flows.flowRemove)
         }
     }
 

@@ -43,6 +43,7 @@ The simulator shares its general pasteboard with the clipboard of the computer r
 | `ALFONSO_SIM_DEVICE=ipad` | Claim an iPad when using the pool. Unset or `iphone` claims an iPhone. |
 | `ALFONSO_SIM_POOL=0` | Skip the pool and use an available iPhone, preferring the runtime that matches the Xcode SDK. CI sets this. |
 | `ALFONSO_TEST_PARTS` | On how many pool simulators the tests run at once. Unset, 4 for the full suite and 1 for named suites. |
+| `ALFONSO_SIMSLIM` | The path of [simslim](https://github.com/MobAI-App/simslim). Set, a pool simulator is booted without the background services that no test needs, which saves about 3 GB of memory. They stay off until `simslim off <udid>`. |
 | `TEST_LOG` | Where to write the `xcodebuild` log. Defaults to a temporary file. |
 | `DERIVED_DATA` | Passed to `xcodebuild` as `-derivedDataPath`. Unset, the suite uses its own folder inside the checkout, `DerivedData/suite` (ignored by git), which is removed with the checkout. An app-only build in Xcode's default folder leaves a stale `SubcFed.swiftmodule` that a later test build would compile against. |
 | `ALFONSO_FRAME_PNGS` | Exported to the tests as `TEST_RUNNER_ALFONSO_FRAME_PNGS` (default `0`). |
@@ -133,7 +134,7 @@ It has three kinds of jobs. One macOS machine alone would take hours, so the tes
 
 - **checks** (Linux) compares the held samples with their public sources and tests the checking scripts themselves.
 - **build** (macOS, Xcode 27.3) checks out `cortexkit/subconscious` beside this repository, builds the app and its tests once with `scripts/ci-suite.sh build`, and passes them on.
-- **tests** (macOS 26, 13 machines) runs what was built: twelve parts of the suite on an iOS 26.5 iPhone simulator, planned by `scripts/test-shards.py`, and the tests that need the on-screen keyboard.
+- **tests** (macOS 26, 13 machines) runs what was built: twelve parts of the suite on an iOS 26.5 iPhone simulator, planned by `scripts/test-shards.py`, and the tests that need the on-screen keyboard. The simulator runs without the background services that no test needs (`scripts/lib/slim-simulator.sh`), because these machines have only 7 GB of memory.
 
 The job **suite** is green only when all of them are. Each machine uploads its log, and the stacks of a test that got stuck.
 

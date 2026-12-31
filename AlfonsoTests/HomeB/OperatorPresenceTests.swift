@@ -1032,7 +1032,7 @@ struct OperatorPresenceTests {
             let labels = views.compactMap { ($0 as? UILabel)?.text }
             #expect(labels.contains("Verify it’s you"))
             #expect(labels.contains(summary), "\(recorded.operation) \(recorded.name)")
-            let approve = try #require(views.compactMap { $0 as? PaperButton }.first { $0.title == "Verify it’s you to approve" })
+            let approve = try #require(views.compactMap { $0 as? PaperButton }.first { $0.title == "Approve" })
             #expect(approve.isEnabled)
         }
     }
@@ -1380,10 +1380,10 @@ struct OperatorPresenceTests {
                 guard let page = root.presentedViewController as? OperatorPresenceSheet else { return false }
                 window.layoutIfNeeded()
                 return page.viewIfLoaded?.window === window && page.transitionCoordinator == nil
-                    && buttons(in: page.view).contains { $0.title.hasPrefix("Verify it’s you to approve") && $0.isEnabled }
+                    && buttons(in: page.view).contains { $0.title == "Approve" && $0.isEnabled }
             }
             let page = try #require(root.presentedViewController as? OperatorPresenceSheet)
-            let approve = try #require(buttons(in: page.view).first { $0.title.hasPrefix("Verify it’s you to approve") })
+            let approve = try #require(buttons(in: page.view).first { $0.title == "Approve" })
             approve.sendActions(for: .touchUpInside)
             if !cancelled {
                 try await readTestProgress("The refusal did not release Decline and Close") {

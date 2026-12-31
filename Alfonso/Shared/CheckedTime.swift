@@ -2,6 +2,9 @@ import Foundation
 
 /// When something was last read or happened, as a page says it.
 enum CheckedTime {
+    /// A list that was read more recently is the usual case, and a page doesn't say it.
+    static let saysItsAge: TimeInterval = 10 * 60
+
     static func checked(_ date: Date, now: Date) -> String {
         let minutes = Int(max(0, now.timeIntervalSince(date)) / 60)
         if minutes == 0 { return String(localized: .Permissions.permCheckedNow) }

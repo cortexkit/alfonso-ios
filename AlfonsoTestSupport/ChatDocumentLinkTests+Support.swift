@@ -76,6 +76,7 @@ actor LinkComputer: ManagementClient {
                 "artifactId": summary.id, "title": summary.title, "kind": summary.kind, "mime": summary.mime,
             ]
             reply["byteCount"] = summary.byteCount
+            reply["sealed"] = summary.isSealed
             reply["url"] = summary.url?.absoluteString
             return try JSONSerialization.data(withJSONObject: reply)
         case FedOperation.operatorFileRead.rawValue:

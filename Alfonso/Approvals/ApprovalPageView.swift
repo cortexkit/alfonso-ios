@@ -671,19 +671,23 @@ final class ApprovalPageView: UIScrollView {
 
     private func textBlock(_ page: Rules.Page, _ words: ApprovalWords.Page) -> Block? {
         guard let toRead = page.text, let said = words.toRead else { return nil }
-        let label = plain(said.label), status = said.status.map(plain)
+        let label = plain(said.label), status = said.status.map(plain), notes = said.notes.map(plain)
+        // What a service says about the text stands above it, whether the text is there or not.
+        func below(_ view: UIView) -> UIView {
+            notes.isEmpty ? view : ApprovalUI.column(notes.map { ApprovalUI.text($0, AskPageFonts.body, Palette.ink) } + [view], gap: 12)
+        }
         switch toRead.is {
         case let .here(number, _):
             guard let text = showing.text, text.number == number else { return nil }
             let whole = text.paragraphs.map(\.string).joined(separator: "\n")
-            return Block(id: "text", says: [label, "\(number)"]) { [unowned self] in
+            return Block(id: "text", says: [label, "\(number)"] + notes) { [unowned self] in
                 let view = TransientPreviewTextView(whole, font: TransientPreviewTextView.font(traitCollection), ink: Palette.ink)
                 view.isHidden = isTextCovered
                 privateText = view
-                return TransientPreviewBlock(label: label, text: view)
+                return below(TransientPreviewBlock(label: label, text: view))
             }
-        case .opening: return Block(id: "text", says: [label, "opening"]) { ApprovalUI.block(label, [ApprovalUI.progress(status ?? "")]) }
-        case .failed, .notOnThisPhone: return Block(id: "text", says: [label, status ?? ""]) { ApprovalUI.block(label, [ApprovalUI.warning(status ?? "")]) }
+        case .opening: return Block(id: "text", says: [label, "opening"] + notes) { below(ApprovalUI.block(label, [ApprovalUI.progress(status ?? "")])) }
+        case .failed, .notOnThisPhone: return Block(id: "text", says: [label, status ?? ""] + notes) { below(ApprovalUI.block(label, [ApprovalUI.warning(status ?? "")])) }
         }
     }
 
@@ -896,7 +900,7 @@ final class ApprovalPageView: UIScrollView {
         var rows: [UIView] = []
         if !title.string.isEmpty {
             let label = AskPageUI.caption(shown, symbol: symbol, font: font, color: ink)
-            rows.append(offer.needsCheck ? ApprovalUI.checkedChoice(label, check: ownerCheck, ink: ink, traits: traitCollection).view : label)
+            rows.append(offer.needsCheck ? ApprovalUI.checkedChoice(label, check: ownerCheck, ink: ink, traits: traitCollection) : label)
         }
         let own = offer.signs?.choice.map { [$0] } ?? [], ends = words.permission.map { said([$0]) }
         rows += permissionLines.views(own, limit: nil, said: ends)

@@ -29,7 +29,7 @@ enum PermissionSigningWords {
         if case let .fonso(name) = who { String(localized: .Permissions.permTurnOnFor(fonso: name, count: plugins)) } else { String(localized: .Permissions.permTurnOn(count: plugins)) }
     }
 
-    static func button(_ check: DeviceOwnerCheck) -> String { String(localized: .Permissions.permSignButtonTurnOn(check: check.biometry)) }
+    static let button = String(localized: .Permissions.permSignButtonAllow)
     static let sending = String(localized: .Permissions.makeupSaving)
     static let reading = String(localized: .Permissions.permSignReading)
     static let tryAgain = String(localized: .Permissions.tryAgain)
@@ -52,9 +52,4 @@ enum PermissionSigningWords {
     static func otherKeyAgain(_ computer: String) -> String { String(localized: .Permissions.permSignKeyChangedAllow(computer: computer)) }
     static let tooLate = String(localized: .Permissions.permSignTooLate(request: onceMore))
     static func tooLateAgain(_ computer: String) -> String { String(localized: .Permissions.permSignTooLateAgain(computer: computer)) }
-}
-
-extension DeviceOwnerCheck {
-    /// The name of the check, or nil for the passcode, for which the sentences have a form of their own.
-    var biometry: String? { self == .passcode ? nil : name }
 }

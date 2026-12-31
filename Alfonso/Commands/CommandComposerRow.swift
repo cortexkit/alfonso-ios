@@ -110,6 +110,8 @@ final class CommandComposerRow: UIView {
         run.contentInsets = NSDirectionalEdgeInsets(top: 0, leading: 12, bottom: 0, trailing: 12)
         run.titleLineBreakMode = .byTruncatingTail
         let runFont = UIFont.systemFont(ofSize: 14, weight: .semibold)
+        run.imagePadding = 6
+        run.preferredSymbolConfigurationForImage = UIImage.SymbolConfiguration(font: runFont)
         run.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { attributes in
             var attributes = attributes
             attributes.font = runFont
@@ -190,15 +192,19 @@ final class CommandComposerRow: UIView {
         removeButton.isEnabled = !running
         runButton.isHidden = !showsRun
         runGap?.isActive = showsRun
-        runButton.configuration?.title = running ? String(localized: .Commands.commandRunning) : String(localized: .Commands.commandRun(title: command.title))
+        let title = String(localized: .Commands.commandRun(title: command.title))
+        let symbol = confirmation.needsBiometric && !running ? DeviceOwnerCheck.current().symbol : nil
+        let spoken = VerificationWords.accessibilityLabel(for: title, symbol: symbol)
+        runButton.configuration?.title = running ? String(localized: .Commands.commandRunning) : title
+        runButton.configuration?.image = symbol.flatMap { UIImage(systemName: $0) }
         // While its run is out, Run stays drawn in ink and reads "Running…";
         // taps and holds do nothing then, since `runEnabled` is false.
         runButton.isEnabled = self.runEnabled || running
         runButton.setNeedsUpdateConfiguration()
-        runButton.accessibilityLabel = String(localized: .Commands.commandRun(title: command.title))
+        runButton.accessibilityLabel = spoken
         runButton.accessibilityHint = confirmation.needsHold ? String(localized: .Commands.commandHoldHint) : nil
         runButton.accessibilityCustomActions = confirmation.needsHold && self.runEnabled
-            ? [UIAccessibilityCustomAction(name: String(localized: .Commands.commandRun(title: command.title)), target: self, selector: #selector(accessibleRun))]
+            ? [UIAccessibilityCustomAction(name: spoken, target: self, selector: #selector(accessibleRun))]
             : nil
         holdRecognizer.isEnabled = confirmation.needsHold && self.runEnabled
         if !self.runEnabled { resetHold() }

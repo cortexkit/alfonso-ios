@@ -386,7 +386,7 @@ struct FlowsModelTests: TwentyYieldTestScheduling {
     @Test func anUnsentFlowUninstallSaysNothingChanged() {
         let outcome = FlowUninstallOutcome(failure: UndispatchedCallError(ManagementCallError(message: "no route")))
         #expect(outcome == .notSent)
-        #expect(outcome.message == "Couldn't reach the computer. Nothing was uninstalled.")
+        #expect(outcome.message == "Couldn't reach the computer. Nothing was removed.")
     }
 
     /// Details are read when a flow's page opens, with basal's twenty runs.

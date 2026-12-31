@@ -162,12 +162,8 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
         if !model.isCheckingEditOperations, !model.operations.contains(.rulesAdd), let computer {
             boxes.append(layout.note(ConnectionPageCopy.unavailable(computer, rules: true)).inset(top: 8))
         }
-        boxes.append(addButton(layout, enabled: canSubmit).inset(top: 16))
-        if !draft.requiresAccount, let owner = model.ruleOwnerCheck(in: draftID) {
-            let check = MenuBox.icon(owner.symbol, size: 15)
-            let note = layout.note(VerificationWords.title, width: max(1, width - check.size.width - 6))
-            boxes.append(MenuBox.line([check, note], gap: 6).inset(top: 6, width: width, centered: true))
-        }
+        let symbol = draft.requiresAccount ? nil : model.ruleOwnerCheck(in: draftID)?.symbol
+        boxes.append(addButton(layout, enabled: canSubmit, symbol: symbol).inset(top: 16))
         return boxes
     }
 
@@ -298,11 +294,12 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
         })
     }
 
-    private func addButton(_ layout: ConnectionPageLayout, enabled: Bool) -> MenuBox {
+    private func addButton(_ layout: ConnectionPageLayout, enabled: Bool, symbol: String?) -> MenuBox {
+        let title = String(localized: .Connections.connRuleSubmit)
         let style = PaperButton.Style(kind: .primary)
-        let height = max(44, PaperButton.size(for: String(localized: .Connections.connRuleSubmit), width: layout.width, category: layout.category, style: style).height)
+        let height = max(44, PaperButton.size(for: title, width: layout.width, category: layout.category, style: style, symbol: symbol).height)
         return MenuBox(size: CGSize(width: layout.width, height: height)) { [weak self] in
-            let button = PaperButton(String(localized: .Connections.connRuleSubmit), style: style) { [weak self] in self?.submit() }
+            let button = PaperButton(title, symbol: symbol, style: style) { [weak self] in self?.submit() }
             button.isEnabled = enabled
             button.accessibilityIdentifier = "connection-rule-submit"
             return button

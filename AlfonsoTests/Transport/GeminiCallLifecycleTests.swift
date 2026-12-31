@@ -56,6 +56,25 @@ struct GeminiCallLifecycleTests {
         await h.tearDown()
     }
 
+    /// An older computer refuses the member, and then the call wouldn't begin.
+    @Test(arguments: [GeminiGateFixture.Catalog.takingLanguage, .full])
+    func theLanguageGoesOnlyToAComputerThatTakesIt(_ catalog: GeminiGateFixture.Catalog) async throws {
+        let h = try await H.make(catalog: catalog)
+        let companion = try await h.attached()
+        let languages = h.computer.sent(.realtimeToken).first?["languages"]
+        if catalog == .takingLanguage {
+            guard case let .array(all) = try #require(languages), case let .string(code) = try #require(all.first) else { throw RealtimeWireError.malformed }
+            #expect(all.count == 1 && !code.isEmpty && !code.contains("-"), "only the first language, and no region")
+        } else {
+            #expect(languages == nil)
+        }
+        companion.end(.hangUp)
+        await h.tearDown()
+
+        func said(_ preferred: String?) -> [String]? { RealtimeWire.saying(language: preferred, in: [:], takesLanguage: true)["languages"] as? [String] }
+        #expect(said("tr-TR") == ["tr"] && said("zh-Hans-CN") == ["zh"] && said(nil) == nil)
+    }
+
     @Test(arguments: [true, false])
     func aToolCallBeforeConfirmationTimesOutAndIsAnsweredOnceAfterIt(confirmed: Bool) async throws {
         let h = try await H.make()

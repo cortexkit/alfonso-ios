@@ -158,6 +158,13 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
     /// so a value a newer basal adds still hides Uninstall rather than
     /// failing the row or the list.
     let managedBy: FlowManagedBy?
+    /// Which automations it belongs to, under every package name that one kind has had. An older computer doesn't say it, and
+    /// then the persona's package or the template stands in (`AutomationFacts`).
+    let kind: FlowKind?
+    /// Its purpose in one short line, in its author's words.
+    let summary: String?
+    /// When it runs next. Missing for one that waits for an event.
+    let nextRunAtMs: Int64?
 
     var id: String { flowId }
 
@@ -179,7 +186,7 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
          updatePending: FlowPendingUpdate? = nil, when: FlowTrigger? = nil, ends: String? = nil,
           projected: Bool? = nil, waitingOn: String? = nil, installDeclineReason: String? = nil,
           connectNeeded: [FlowKeyNeed]? = nil, allowedActions: Set<FlowAction>? = nil, causes: Trouble.Causes? = nil,
-          overReason: String? = nil, restore: Data? = nil) {
+          overReason: String? = nil, restore: Data? = nil, kind: FlowKind? = nil, summary: String? = nil, nextRunAtMs: Int64? = nil) {
         self.flowId = flowId
         self.title = title ?? flowId
         self.purpose = purpose
@@ -210,6 +217,9 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         self.madeBy = madeBy
         self.managedBy = managedBy
         self.allowedActions = allowedActions
+        self.kind = kind
+        self.summary = summary
+        self.nextRunAtMs = nextRunAtMs
     }
 
     init(from decoder: any Decoder) throws {
@@ -245,6 +255,10 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         params = try container.decodeIfPresent([String: JSONValue].self, forKey: .params)
         madeBy = try container.decodeIfPresent(FlowMaker.self, forKey: .madeBy)
         managedBy = try container.decodeIfPresent(FlowManagedBy.self, forKey: .managedBy)
+        // These three only arrange and word the row, so a value that this version can't read must not hide the automation.
+        kind = try? container.decodeIfPresent(FlowKind.self, forKey: .kind)
+        summary = try? container.decodeIfPresent(String.self, forKey: .summary)
+        nextRunAtMs = try? container.decodeIfPresent(Int64.self, forKey: .nextRunAtMs)
         // A list that can't be read offers nothing, rather than what an older basal would allow.
         allowedActions = container.contains(.allowedActions)
             ? Set(((try? container.decode([JSONValue].self, forKey: .allowedActions)) ?? []).compactMap {
@@ -261,7 +275,16 @@ struct FlowSummary: Decodable, Equatable, Sendable, Identifiable {
         case lastRun = "last_run", template, expiresAtMs = "expires_at_ms"
         case overReason = "over_reason", installHold = "install_hold", allowedActions = "allowed_actions"
         case icon, name, persona, params, madeBy = "made_by", managedBy = "managed_by"
+        case kind, summary, nextRunAtMs = "next_run_at_ms"
     }
+}
+
+/// What automations of one kind have in common: the id of their package or template, and the words of the version that the
+/// computer has installed.
+struct FlowKind: Decodable, Equatable, Sendable {
+    let id: String
+    var title: String? = nil
+    var summary: String? = nil
 }
 
 struct FlowTrigger: Decodable, Equatable, Sendable {
@@ -432,11 +455,29 @@ struct FlowTemplate: Decodable, Equatable, Sendable, Identifiable {
     let copies: Int
     let params: [Parameter]
     let madeBy: Makers
+    /// The purpose in one short line. An older computer sends none.
+    var summary: String? = nil
 
     var id: String { name }
 
     private enum CodingKeys: String, CodingKey {
-        case name, title, purpose, icon, version, copies, params, madeBy = "made_by"
+        case name, title, purpose, icon, version, copies, params, madeBy = "made_by", summary
+    }
+}
+
+extension FlowTemplate {
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        name = try container.decode(String.self, forKey: .name)
+        title = try container.decodeIfPresent(String.self, forKey: .title)
+        purpose = try container.decodeIfPresent(String.self, forKey: .purpose)
+        icon = try container.decodeIfPresent(String.self, forKey: .icon)
+        version = try container.decode(Int.self, forKey: .version)
+        copies = try container.decode(Int.self, forKey: .copies)
+        params = try container.decode([Parameter].self, forKey: .params)
+        madeBy = try container.decode(Makers.self, forKey: .madeBy)
+        // A short line that this version can't read must not hide the template.
+        summary = try? container.decodeIfPresent(String.self, forKey: .summary)
     }
 }
 

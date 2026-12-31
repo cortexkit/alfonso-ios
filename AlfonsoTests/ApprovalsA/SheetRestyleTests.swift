@@ -105,10 +105,10 @@ struct SheetRestyleTests {
         ]
         for (name, client, text) in clients {
             let model = ChatHistorySearch(client: client, runner: "pi", harness: "pi", session: "s", availability: ChatSearchAvailability())
+            // The page takes its search with it when it goes, so the picture waits for the answer while the page stands.
+            let answers = name != "search-idle" && name != "search-loading"
             try await draw(ChatHistorySearchScreen(search: model, agentName: "Alfonso", openNewest: {}, initialQuery: text),
-                           name: name, style: style)
-            // On a slow computer the picture is drawn before the search has answered.
-            if name != "search-idle", name != "search-loading" { try await ReviewVectors.waitUntil { model.state != .idle && model.state != .loading } }
+                           name: name, style: style, when: { !answers || (model.state != .idle && model.state != .loading) })
             switch name {
             case "search-idle": #expect(model.state == .idle)
             case "search-results": #expect(model.state == .ready && model.hits.count == 2)
@@ -511,7 +511,8 @@ struct SheetRestyleTests {
         try await draw(UIHostingController(rootView: view), name: name, style: style)
     }
 
-    private func draw(_ controller: UIViewController, name: String, style: UIUserInterfaceStyle) async throws {
+    private func draw(_ controller: UIViewController, name: String, style: UIUserInterfaceStyle,
+                      when ready: @MainActor () async -> Bool = { true }) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let window = UIWindow(windowScene: scene)
         window.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
@@ -520,6 +521,7 @@ struct SheetRestyleTests {
         window.makeKeyAndVisible()
         defer { window.isHidden = true; window.rootViewController = nil }
         try await Task.sleep(for: .seconds(1))
+        try await ReviewVectors.waitUntil(ready)
         window.layoutIfNeeded()
         #expect(window.traitCollection.userInterfaceStyle == style)
         var layout: [String] = ["Appearance: \(style == .dark ? "dark" : "light")"]

@@ -100,6 +100,7 @@ extension PermissionRules {
     public enum Device: String, Encodable, Sendable { case iPhone = "iphone", iPad = "ipad" }
     public enum Check: String, Encodable, Sendable {
         case faceID = "face_id", touchID = "touch_id", screenLock = "screen_lock"
+        case sign
     }
 
     public struct Computer: Encodable, Equatable, ApprovalPayload {

@@ -100,7 +100,7 @@ struct MenuPagesReferenceTests {
         let boundary = Date(timeIntervalSince1970: 120)
         let time = ManualMenuTime(boundary.addingTimeInterval(-20))
         defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey(); time.finish() }
-        let model = FlowsModel(computers: [.init(id: "clock", name: "Studio", client: TimedFlowClient())])
+        let model = FlowsModel(computers: [.init(id: "clock", name: "Studio", client: TimedFlowClient(outcome: "failed"))])
         await model.refresh()
         let page = FlowsPage(model: model, sceneState: .foregroundInactive, clock: time.clock)
         window.rootViewController = page
@@ -126,6 +126,26 @@ struct MenuPagesReferenceTests {
         await Task.yield()
         #expect(page.clockRedraws == 1)
         #expect(page.snapshotsApplied == snapshots + 1)
+    }
+
+    /// The list of two hundred automations would otherwise be laid out anew every minute.
+    @Test func aNewMinuteDrawsNoAutomationsWhileItChangesNoWord() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let previous = scene.keyWindow, window = UIWindow(windowScene: scene)
+        let time = ManualMenuTime(Date(timeIntervalSince1970: 100))
+        defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey(); time.finish() }
+        let model = FlowsModel(computers: [.init(id: "clock", name: "Studio", client: TimedFlowClient(outcome: "succeeded"))])
+        await model.refresh()
+        let page = FlowsPage(model: model, sceneState: .foregroundInactive, clock: time.clock)
+        window.rootViewController = page
+        window.makeKeyAndVisible()
+        try await readTestProgress("the page's clock didn't start") { time.deadline != nil }
+        window.layoutIfNeeded()
+        let snapshots = page.snapshotsApplied
+        time.advance(to: Date(timeIntervalSince1970: 120))
+        try await readTestProgress("the minute didn't reach the page") { page.clockRedraws == 1 }
+        window.layoutIfNeeded()
+        #expect(page.snapshotsApplied == snapshots)
     }
 
     @Test func secretGrantAgesUseAnOpenRelativeThirtySecondClock() async throws {
@@ -267,7 +287,7 @@ struct MenuPagesReferenceTests {
         try #require(retried.accessibilityActivate())
         try await until { page.presentedViewController is PaperConfirmationController }
         #expect(await vault.vault.calls(.secretDelete).map { $0.params["name"] } == ["second-key", "second-key"])
-        try await confirm("Verify it’s you to delete")
+        try await confirm("Delete, then verify it’s you")
         try await until { await vault.vault.calls(.secretDelete).count == 3 }
         #expect(await vault.vault.calls(.secretDelete).last?.keys == ["envelope_b64url", "signature_b64url"])
     }
@@ -530,10 +550,12 @@ private final class ManualMenuTime {
 }
 
 private struct TimedFlowClient: ManagementClient {
+    let outcome: String
+
     func isOperationAvailable(_ method: String) async -> Bool { true }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
-        Data(#"{"as_of_ms":0,"flows":[{"flow_id":"report","title":"Daily report","state":"enabled","last_run":{"at_ms":60000,"outcome":"succeeded"}}]}"#.utf8)
+        Data(#"{"as_of_ms":0,"flows":[{"flow_id":"report","title":"Daily report","state":"enabled","last_run":{"at_ms":60000,"outcome":"\#(outcome)"}}]}"#.utf8)
     }
 }
 

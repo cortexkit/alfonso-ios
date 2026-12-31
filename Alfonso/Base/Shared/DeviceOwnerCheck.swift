@@ -128,4 +128,9 @@ package enum VerificationWords {
     package static let incomplete = String(localized: .Shared.verifyIncomplete)
 
     package static func after(_ action: String) -> String { String(localized: .Shared.checkAfterAction(action: action)) }
+
+    package static func accessibilityLabel(for title: String, symbol: String?) -> String {
+        guard let symbol, DeviceOwnerCheck.allCases.contains(where: { $0.symbol == symbol }) else { return title }
+        return after(title)
+    }
 }

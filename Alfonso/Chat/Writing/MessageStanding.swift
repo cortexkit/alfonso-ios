@@ -69,7 +69,8 @@ extension SendingRules.Message {
     func trouble(words: CauseText = CauseText()) -> MessageTrouble? {
         var code: String?, isStopped = false
         switch state {
-        case .onItsWay: return nil
+        // Its pictures and files take longer over a slow connection. They show how far they are, and nobody has to do anything.
+        case .onItsWay, .waiting(what: .files, _, _): return nil
         case let .stopped(_, why, _): (code, isStopped) = (why, true)
         case .waiting, .taken, .other: break
         }

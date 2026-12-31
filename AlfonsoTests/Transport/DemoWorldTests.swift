@@ -301,6 +301,8 @@ struct DemoWorldReaderTests {
             guard case .plan(let plan) = try await RequestContextReply.read(using: client, harness: "broca", session: "s")
             else { throw Unread(why: "no plan") }
             try check(!plan.tools.isEmpty, "its tools")
+        case .displayModelNames: try check(decode(ModelNamesReply.self).models.values.contains { $0.name != nil }, "a model's name")
+        case .routeHeadChoices: try check(!HeadChoicesReply.decode(body).models.isEmpty, "its models")
         case .displayViews:
             let views = raw?["views"] as? [String: [String: Any]] ?? [:]
             try check(views.count == 5 && views.values.allSatisfy { ToolDisplayView.decode($0)?.page == nil }, "a view for each tool")

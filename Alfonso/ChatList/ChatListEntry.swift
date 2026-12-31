@@ -37,8 +37,8 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     let name: String
     let kind: Kind
     var state: State
-    /// Where it stands. Entries sort by it. It begins with a tilde while the
-    /// computer hasn't stored the message, or the message it answers.
+    /// Where it stands. Entries sort by it, and a waiting message's begins
+    /// with a tilde.
     let place: String
     let turn: String?
     /// Whether a passage speaks to the person.
@@ -137,13 +137,8 @@ struct ChatListEntry: Equatable, Sendable, Identifiable {
     /// Whether the list holds only the beginning of its words.
     let isCut: Bool
 
-    /// Whether it waits below the chat for its place. A message that is being
-    /// answered and the answer can stand there for a moment, too, but they
-    /// belong to the chat already.
-    var waits: Bool {
-        guard place.isEmpty || place.hasPrefix("~") else { return false }
-        return kind == .person ? state != .settled : !isOfAStep
-    }
+    /// Whether it waits below the chat for its place.
+    var waits: Bool { place.isEmpty || place.hasPrefix("~") }
 
     /// The words of a thought, a passage or a `say`.
     var words: String {

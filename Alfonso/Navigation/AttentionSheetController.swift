@@ -50,6 +50,7 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         sheetPresentationController?.prefersGrabberVisible = true
         let accountContent = AttentionListController.Account(
             count: { account?.shownCount ?? environment.deviceApprovalAccountCount },
+            waiting: { account?.waitingCount ?? environment.deviceApprovalWaitingCount },
             makeScreen: { account ?? environment.deviceApprovalScreen })
         let list = AttentionListController(model: model, account: accountContent,
             accountDeletion: environment.accountDeletion, clock: clock,
@@ -81,7 +82,13 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         super.viewDidAppear(animated)
         if !didRefresh {
             didRefresh = true
-            approvalRefresh = Task { [environment] in await environment.refreshDeviceApprovals() }
+            approvalRefresh = Task { [environment] in
+                await environment.refreshDeviceApprovals()
+                while !Task.isCancelled {
+                    try? await Task.sleep(for: .seconds(15))
+                    if !Task.isCancelled, environment.waitsForAnApprovedComputer { await environment.refreshDeviceApprovals() }
+                }
+            }
         }
         #if DEBUG
         model.openAskForTesting = { [weak self] in self?.open(.ask(AskRoute(requestID: $0))) }
@@ -92,6 +99,7 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         super.viewDidDisappear(animated)
         guard isBeingDismissed || presentingViewController == nil else { return }
         approvalRefresh?.cancel()
+        environment.forgetEndedDeviceApprovals()
         didClose?()
         #if DEBUG
         model.openAskForTesting = nil

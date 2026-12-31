@@ -2084,7 +2084,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ öğesini hesabınızdan kaldırın"
+            "value": "%(name)@ öğesini hesabınızdan kaldırmak için"
           }
         }
       }

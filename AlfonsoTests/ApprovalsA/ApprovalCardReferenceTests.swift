@@ -223,7 +223,9 @@ struct ApprovalCardReferenceTests {
             }
             assertVisibleControlsHit(in: screen.view, window: window, name: name)
             let review = UIKitComparison.ReviewArtifacts(folder: folder.appendingPathComponent("diff", isDirectory: true), referencePNGFolder: Self.before)
+            // The minutes go by while a slow machine draws, so their number can be another one than in the recording.
             let differences = try UIKitComparison.compare(window, referenceIn: Self.fixtures, named: name, review: review, capture: capture)
+                .filter { $0.wholeMatch(of: /Element \d+ \(Expires in \d+ min\): label/) == nil }
             #expect(differences.isEmpty, "\(name): \(differences.joined(separator: "; "))")
         }
     }
@@ -417,6 +419,8 @@ struct ApprovalCardReferenceTests {
             wire["state"] = "answered"
             wire["answeredChoiceId"] = "transfer:chrome"
             if state == .genericExecuted { wire["execution"] = "executed" }
+            // The computer says how long a report can still come. Without it the card says only what was answered.
+            if state == .genericAwaitingExecution { wire["awaitsExecutionUntilMs"] = 1_800_000_600_000 as Int64 }
             if state == .genericNotRun { wire["execution"] = ElicitationWireKeys.executionApprovedNotExecuted }
         case .genericUnverified, .settingsUnverified:
             wire["round"] = 1

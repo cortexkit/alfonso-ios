@@ -889,6 +889,24 @@
         }
       }
     },
+    "makeup_changes_note_folders": {
+      "comment": "Below the changes checkbox for folders of Apple Notes. Name is the name of the Fonso, who asks permission before making a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the note folders you picked. %(name)@ asks first, unless you allowed that kind of change before."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçtiğiniz not klasörlerinde. Bu tür bir değişikliğe daha önce izin vermediyseniz %(name)@ önce size sorar."
+          }
+        }
+      }
+    },
     "makeup_changes_other": {
       "comment": "Below the changes checkbox when the app cannot name which kind of items was picked. Name is the name of the Fonso.",
       "extractionState": "manual",
@@ -3861,6 +3879,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alfonso, %(computer)@ bilgisayarındaki %(feature)@ okuyucusunu doğrulayamadı. Orada Tarayıcı ve Bilgisayar Kullanımı bölümünü güncelleyin."
+          }
+        }
+      }
+    },
+    "makeup_reader_notes": {
+      "comment": "Name of an ability in sentences such as “Alfonso couldn’t verify the Calendar reader”: it reads the person’s notes in Apple Notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notlar"
           }
         }
       }

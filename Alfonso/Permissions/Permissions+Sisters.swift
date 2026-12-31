@@ -56,9 +56,4 @@ nonisolated extension LocalizedStringResource.Permissions {
         guard let computer else { return permServiceUnreachableNoComputer }
         return permServiceUnreachable(computer: computer)
     }
-
-    static func permSignButtonTurnOn(check: String?) -> LocalizedStringResource {
-        guard let check else { return permSignButtonTurnOnPasscode }
-        return permSignButtonTurnOn(check: check)
-    }
 }

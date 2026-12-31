@@ -330,7 +330,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
     private func holders(_ layout: PermissionsLayout) -> [MenuBox] {
         var result: [MenuBox] = []
         let width = layout.width, category = layout.category, page = snapshot.page
-        if let checked = page?.checked?.words { result.append(self.checked(checked, layout)) }
+        if let checked = page?.checked, checked.old { result.append(self.checked(checked.words, layout)) }
         for card in page?.restored ?? [] {
             result.append(layout.restored(card) { [driver] in
                 driver.tell(.dismissWentBack(computer: card.computer, noticedAtMs: card.noticedAtMs))

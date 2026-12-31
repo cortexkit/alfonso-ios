@@ -54,6 +54,8 @@ extension PermissionRules {
 
     public struct Timed: Decodable, Equatable, ApprovalPayload {
         public let words: SharedSentence
+        /// The list is old enough that a page says its age.
+        public let old: Bool
         public let changesAt: Int64?
     }
 

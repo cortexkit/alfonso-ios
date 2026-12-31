@@ -150,7 +150,7 @@ final class PermissionSigningSheet: MenuScrollPage {
         switch signing.stage {
         case .verifying: title = VerificationWords.waiting
         case .sending: title = PermissionSigningWords.sending
-        default: title = PermissionSigningWords.button(ownerCheck)
+        default: title = PermissionSigningWords.button
         }
         let reason = signing.title
         return layout.button(title, primary: true, symbol: signing.isBusy ? nil : ownerCheck.symbol, enabled: signing.canSign) { [weak self] in

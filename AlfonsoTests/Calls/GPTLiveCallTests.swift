@@ -14,6 +14,13 @@ import WebRTC
 struct GPTLiveCallTests {
     private typealias Rig = GPTLiveRig
 
+    @Test func theVoiceIsToldInWhichLanguageToBegin() async throws {
+        let rig = try await Rig.make(catalog: .takingLanguage)
+        _ = try await rig.answered()
+        let languages = try #require(rig.computer.sent(.realtimeToken).first?["languages"])
+        #expect(languages == .array([.string(try #require(Locale.Language(identifier: Locale.preferredLanguages[0]).languageCode).identifier)]))
+    }
+
     @Test func theSelectedRouteSendsOneWholeOfferAndWaitsForTheVendorsStart() async throws {
         let rig = try await Rig.make()
         let peer = try await rig.answered()

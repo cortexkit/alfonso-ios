@@ -188,7 +188,7 @@ final class DeviceApprovalCapsule: UIButton {
         stroke = destructive ? PaperPalette.brick.withAlphaComponent(0.45) : PaperPalette.inkFaint.withAlphaComponent(0.6)
         super.init(frame: .zero)
         setTitle(title, for: .normal)
-        accessibilityLabel = title
+        accessibilityLabel = VerificationWords.accessibilityLabel(for: title, symbol: symbol)
         setTitleColor(destructive ? PaperPalette.brick : PaperPalette.ink, for: .normal)
         titleLabel?.font = DeviceApprovalDrawing.action
         titleLabel?.adjustsFontSizeToFitWidth = true

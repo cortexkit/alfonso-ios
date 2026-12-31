@@ -78,9 +78,6 @@ struct AgentArtifact: Identifiable, Equatable, Sendable {
     /// Nil when the row names nothing the phone can open, such as an
     /// artifact review that names no artifact.
     let opening: AgentArtifactOpening?
-    /// A sealed HTML file the agent made, which opens as a page with its
-    /// files (`page.bundle {artifact}`), with its source a switch away.
-    var opensAsPage = false
 }
 
 /// The rows on an agent's Artifacts tab, from what prefrontal listed.
@@ -176,17 +173,7 @@ enum AgentArtifactMerge {
             activity: date(item.createdAt ?? 0),
             hasNewReply: false,
             reviewID: nil,
-            opening: .artifact(id: item.artifactId, askID: nil),
-            opensAsPage: opensAsPage(item))
-    }
-
-    /// Whether a listed artifact opens as a page: a file, sealed, whose type
-    /// is `text/html`. A link, a file still being written, or any other type
-    /// opens as it always has.
-    static func opensAsPage(_ item: AgentArtifactItem) -> Bool {
-        let type = (item.mime ?? "").lowercased().split(separator: ";").first
-            .map { $0.trimmingCharacters(in: .whitespaces) } ?? ""
-        return item.kind == "file" && item.sealed == true && type == "text/html"
+            opening: .artifact(id: item.artifactId, askID: nil))
     }
 
     /// "3 open notes" while any note is open; "Done · 2 notes" once none is.

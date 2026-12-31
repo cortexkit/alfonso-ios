@@ -45,6 +45,8 @@ enum CheckSays {
     FaceId,
     TouchId,
     ScreenLock,
+    /// The button wears the sign of the check, so its words don't name it.
+    Sign,
 }
 
 impl Default for AppSays {
@@ -72,6 +74,7 @@ impl AppSays {
                 CheckSays::FaceId => CheckBy::FaceId,
                 CheckSays::TouchId => CheckBy::TouchId,
                 CheckSays::ScreenLock => CheckBy::ScreenLock,
+                CheckSays::Sign => CheckBy::Icon,
             },
             device: match self.device {
                 DeviceSays::Iphone => Device::IPhone,
@@ -131,7 +134,7 @@ structs! {
     RowWords { stays_out, more, no_longer_follows }
     TicksWords { title, reason, permissions }
     PermissionWords { computers, replaces }
-    TextWords { label, status }
+    TextWords { label, status, notes }
     ProgramWords { title, project, programs, worktrees, note }
     LeftOut { heading, command, paths, pattern }
     FolderWords { title, parts, covers, button, option }
@@ -142,9 +145,9 @@ structs! {
     LabelledWords { label, value }
     CrossedRow { covers, title, amounts }
     SpendsFor { covers, title }
-    SettingsWords { changes, exact, safety, replaces, policies, programs_title, starts, files_title, files, projects_title,
+    SettingsWords { before_and_after, changes, exact, safety, replaces, policies, programs_title, starts, files_title, files, projects_title,
                     effects_title, effects, modules, rollback, not_shown, no_note }
-    ChangeWords { module, values, sources, applies, loosens, changed_by }
+    ChangeWords { module, title, from, to, values, sources, applies, loosens, changed_by }
     ChangedByWords { authors, others }
     AuthorWords { line, wrote }
     PolicyWords { title, note, entries, programs }
@@ -157,7 +160,7 @@ structs! {
     RequestProgramWords { path, file, arguments, folder, computer, computer_name }
     DestinationWords { title, key_place }
     SignedPermission { rows, computers, lasts, replaces }
-    PermissionRow { holder, subject, unnamed, resource, effects, methods, destination, signs_in }
+    PermissionRow { holder, subject, unnamed, resource, effects, abilities, methods, destination, signs_in }
     InstallWords { runs_on, version, allows, requests, says_itself, source, trial, comparison, capabilities }
     InstallRequestWords { subject, destination, methods, lasts }
     VaultWords { grants, asked_name, lasts }

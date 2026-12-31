@@ -16,6 +16,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 . scripts/lib/check-tests.sh
 . scripts/lib/prepare-simulator.sh
+. scripts/lib/slim-simulator.sh
 . scripts/lib/stuck-test.sh
 
 DATA="$PWD/DerivedData/suite"
@@ -89,6 +90,8 @@ print(found[0] if found else "")
     SIM_UDID="$(xcrun simctl create 'Suite iPhone' com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro \
       "com.apple.CoreSimulator.SimRuntime.iOS-${wanted//./-}")"
   fi
+  fetch_simslim "$DATA"
+  slim_simulator "$SIM_UDID"
   xcrun simctl boot "$SIM_UDID" 2>/dev/null || true
   xcrun simctl bootstatus "$SIM_UDID" -b >/dev/null
   prepare_simulator "$SIM_UDID"

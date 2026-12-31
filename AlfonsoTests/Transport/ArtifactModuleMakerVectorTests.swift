@@ -87,7 +87,6 @@ struct ArtifactModuleMakerVectorTests {
         #expect(AgentPageTab.symbol(row.kind) == "photo")
         #expect(row.opening == .artifact(id: "<inline-artifact>", askID: nil))
         #expect(AgentPageTab.opens(row))
-        #expect(!row.opensAsPage, "only a sealed HTML file opens as a page")
     }
 
     // MARK: get-inline.json and get-stream.json (`artifact.get`)

@@ -63,16 +63,11 @@ struct PadGridContent {
         showsAsksColumn(contentWidth: contentWidth) ? contentWidth - asksWidth - columnDividerWidth : contentWidth
     }
 
-    func waitingCount(for agentID: String) -> Int { waitingByAgent[agentID, default: 0] }
-
-    private let waitingByAgent: [String: Int]
-
     @MainActor
     init(items: [DockItem], summaries: [String: PadAgentSummary], attention: AttentionModel) {
         self.items = items
         self.summaries = summaries
         let groups = attention.shownAskGroups
-        waitingByAgent = Dictionary(groups.map { ($0.agentID, $0.items.count(where: \.countsAsWaiting)) }, uniquingKeysWith: +)
         asks = groups.flatMap { group in group.items.map { AskRow(agentID: group.agentID, item: $0) } }
             + attention.shownOtherAsks.map { AskRow(agentID: nil, item: $0) }
     }
@@ -83,7 +78,7 @@ struct PadGridContent {
             let working = summaries[item.agentID]?.isWorking == true
             let matches = switch filter {
             case .all: true
-            case .needsYou: waitingCount(for: item.agentID) > 0
+            case .needsYou: item.waitingCount > 0
             case .working: working
             case .idle: !working
             }
@@ -369,7 +364,7 @@ final class PadAgentGrid: UIViewController {
         for (index, agent) in visible.enumerated() {
             let column = index % columns
             if index > 0, column == 0 { y += tallest + 14; tallest = 0 }
-            let row = agentCard(agent, summary: grid.summaries[agent.agentID], waiting: grid.waitingCount(for: agent.agentID),
+            let row = agentCard(agent, summary: grid.summaries[agent.agentID], waiting: agent.waitingCount,
                                 width: cardWidth, category: input.category)
             let frame = CGRect(origin: CGPoint(x: 20 + CGFloat(column) * (cardWidth + 14), y: y), size: row.box.size)
             let element = PadCardAccessibilityElement(scroll: cards, frame: frame, label: row.label,

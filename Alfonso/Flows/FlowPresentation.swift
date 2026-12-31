@@ -8,18 +8,15 @@ enum FlowPresentation {
         return flow.version
     }
 
-    static func statusWithVersion(_ status: String, for flow: FlowSummary) -> String {
-        guard let version = currentVersion(flow) else { return status }
-        return "\(status) · \(String(localized: .Flows.flowVersion(version: String(version))))"
-    }
-
     struct UpdateNotice: Equatable, Sendable {
         enum Tone: Equatable, Sendable { case warning, failure }
         let text: String
         let tone: Tone
     }
 
-    static func updateNotice(_ flow: FlowSummary) -> UpdateNotice? {
+    /// What became of a newer version. `namesVersion` is for a place that tells versions apart; elsewhere the number means nothing to
+    /// the person.
+    static func updateNotice(_ flow: FlowSummary, namesVersion: Bool = true) -> UpdateNotice? {
         guard flow.state != FlowState.pendingApproval, flow.state != FlowState.removed else { return nil }
         if let reason = flow.installDeclineReason {
             return UpdateNotice(text: updateDeclined(reason), tone: .failure)
@@ -27,16 +24,20 @@ enum FlowPresentation {
         guard let update = flow.updatePending, update.version > 0 else { return nil }
         let version = String(update.version)
         if update.waitingOn == "keys" {
-            return UpdateNotice(text: String(localized: .Flows.flowUpdateWaitsKey(version: version)), tone: .warning)
+            return UpdateNotice(text: String(localized: namesVersion ? .Flows.flowUpdateWaitsKey(version: version) : .Flows.flowAnUpdateWaitsKey), tone: .warning)
         }
         if let cardID = update.cardID {
             // The BASAL card ID confirms filing but cannot open an approval on the phone.
             guard trimmed(cardID) != nil else { return nil }
-            return UpdateNotice(text: String(localized: .Flows.flowUpdateWaitsApproval(version: version)), tone: .warning)
+            return UpdateNotice(text: String(localized: namesVersion ? .Flows.flowUpdateWaitsApproval(version: version) : .Flows.flowAnUpdateWaitsApproval), tone: .warning)
         }
         guard let code = trimmed(update.code) else { return nil }
-        return UpdateNotice(text: code == "secret_vault_choice_required" ? String(localized: .Flows.flowUpdateNeedsKey(version: version))
-            : String(localized: .Flows.flowUpdateNotAsked(version: version)), tone: .failure)
+        let text: LocalizedStringResource = if code == "secret_vault_choice_required" {
+            namesVersion ? .Flows.flowUpdateNeedsKey(version: version) : .Flows.flowAnUpdateNeedsKey
+        } else {
+            namesVersion ? .Flows.flowUpdateNotAsked(version: version) : .Flows.flowAnUpdateNotAsked
+        }
+        return UpdateNotice(text: String(localized: text), tone: .failure)
     }
 
     private static func updateDeclined(_ reason: String) -> String {
@@ -189,17 +190,6 @@ enum FlowPresentation {
             case .aWorkspace: String(localized: .Flows.flowAWorkspace)
             case .aFonso: String(localized: .Flows.aFonsoFirst)
             case .nobody: String(localized: .Flows.flowNobody)
-            }
-        }
-
-        /// In the line below a flow's name.
-        var reaches: String {
-            switch self {
-            case let .named(name): String(localized: .Flows.flowReachesWho(name: name))
-            case .everyFonso: String(localized: .Flows.flowReachesWhoEveryFonso)
-            case .aWorkspace: String(localized: .Flows.flowReachesWhoAWorkspace)
-            case .aFonso: String(localized: .Flows.flowReachesWhoAFonso)
-            case .nobody: String(localized: .Flows.flowReachesWhoNobody)
             }
         }
     }

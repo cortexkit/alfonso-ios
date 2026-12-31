@@ -32,15 +32,15 @@ struct ComputerMovePageTests {
             + "It moves only while it’s idle."))
         // Picking sends nothing and changes the button.
         try host.tap(host.target(MoveSamples.d))
-        #expect(host.control("Move to Laptop") != nil && host.control("Move to Home") == nil)
+        #expect(host.control("Move to Laptop, then verify it’s you") != nil && host.control("Move to Home, then verify it’s you") == nil)
         try host.tap(host.target(MoveSamples.b))
         #expect(await host.rig.studio.count(.agentMove) == 0)
-        #expect(host.symbol(on: "Move to Home") == DeviceOwnerCheck.current().symbol)
+        #expect(host.symbol(on: "Move to Home, then verify it’s you") == DeviceOwnerCheck.current().symbol)
 
         await host.rig.studio.hold(.agentMove)
         await host.rig.studio.answer(.agentMoveStatus, try MoveSamples.result(MoveSamples.move(["peer_name": "Home"])))
-        try host.tap(host.control("Move to Home"))
-        try #require(await WatchTestSupport.eventually { host.control("Move to Home")?.isEnabled == false })
+        try host.tap(host.control("Move to Home, then verify it’s you"))
+        try #require(await WatchTestSupport.eventually { host.control("Move to Home, then verify it’s you")?.isEnabled == false })
         #expect(host.control("Cancel")?.isEnabled == false && host.page.presentedViewController?.isModalInPresentation == true)
         await host.rig.studio.release()
         try #require(await WatchTestSupport.eventually { host.page.presentedViewController == nil })
@@ -63,10 +63,10 @@ struct ComputerMovePageTests {
         await host.rig.studio.answer(.agentArchiveTargets, try host.rig.targets([MoveSamples.d: ["can_take": true, "reasons": []]]))
         await host.rig.studio.answer(.agentMove, try MoveSamples.named("project-folder-missing", in: "folder-missing").answer)
         try await host.openSheet()
-        try host.tap(host.control("Move to Home"))
+        try host.tap(host.control("Move to Home, then verify it’s you"))
         let words = "Computer B has no folder for the project “Field notes” yet. Choose one there first: open Alfonso on Computer B, then Projects & Workspaces."
         try #require(await WatchTestSupport.eventually { host.words.contains(words) })
-        #expect(host.control("Move to Home")?.isEnabled == true && host.control("Cancel")?.isEnabled == true)
+        #expect(host.control("Move to Home, then verify it’s you")?.isEnabled == true && host.control("Cancel")?.isEnabled == true)
         try host.tap(host.target(MoveSamples.d))
         #expect(!host.words.contains(words))
         try host.tap(host.control("Cancel"))
@@ -85,7 +85,7 @@ struct ComputerMovePageTests {
         #expect(host.words.contains("Not paired with this phone · can take it") && !host.words.contains(unpaired))
         try host.tap(host.target(MoveSamples.d))
         #expect(!host.words.contains(away) && host.words.contains(unpaired))
-        #expect(host.control("Move to Laptop")?.isEnabled == true)
+        #expect(host.control("Move to Laptop, then verify it’s you")?.isEnabled == true)
     }
 
     @Test func aListThatCannotBeReadHasATryAgain() async throws {
@@ -95,7 +95,7 @@ struct ComputerMovePageTests {
         try await host.openSheet(ready: ComputerMoveWords.unread)
         await host.rig.studio.answer(.agentArchiveTargets, try host.rig.targets())
         try host.tap(host.control(ComputerMoveWords.tryAgain))
-        try #require(await WatchTestSupport.eventually { host.control("Move to Home") != nil })
+        try #require(await WatchTestSupport.eventually { host.control("Move to Home, then verify it’s you") != nil })
     }
 
     @Test func thePageStopsReadingInTheBackgroundAndFindsTheMoveAgain() async throws {
@@ -130,7 +130,7 @@ struct ComputerMovePageTests {
         sheet.expectRoom("sheet unpaired")
         try sheet.capture("sheet-not-paired")
         await sheet.rig.studio.answer(.agentMove, try MoveSamples.named("session-active", in: "admission").answer)
-        try sheet.tap(sheet.control("Move to Laptop"))
+        try sheet.tap(sheet.control("Move to Laptop, then verify it’s you"))
         try #require(await WatchTestSupport.eventually { sheet.rig.model.startNotice != nil && !sheet.rig.model.isStarting })
         await WatchTestSupport.settle()
         sheet.expectRoom("sheet refused")

@@ -224,10 +224,9 @@ final class ConnectionPage: ConnectionsPaperPage {
             let enabled = model.canSet(policy.action, in: presentation)
             let owner = DeviceOwnerCheck.current()
             let choices = policy.settingChoices.map { effect in
-                UIAction(title: effect.title, subtitle: effect == .allow ? VerificationWords.title : nil,
-                         image: effect == .allow ? UIImage(systemName: owner.symbol) : nil,
-                         attributes: policy.setting == .explicit(effect) ? .disabled : [],
-                         state: display == effect.title ? .on : .off) { [weak self] _ in
+                Self.toolMenuAction(effect.title, symbol: effect == .allow ? owner.symbol : nil,
+                                    attributes: policy.setting == .explicit(effect) ? .disabled : [],
+                                    state: display == effect.title ? .on : .off) { [weak self] in
                     guard let self, self.model.policyRow(for: policy.action) == policy,
                           let choice = self.model.policyDecision(policy.action, effect: effect, in: presentation) else { return }
                     self.model.submit(choice)
@@ -265,6 +264,14 @@ final class ConnectionPage: ConnectionsPaperPage {
             }
             return layout.padded(row, divider: index < rows.count - 1)
         })
+    }
+
+    static func toolMenuAction(_ title: String, symbol: String?, attributes: UIMenuElement.Attributes = [],
+                               state: UIMenuElement.State = .off, perform: @escaping () -> Void) -> UIAction {
+        let action = UIAction(title: title, image: symbol.flatMap { UIImage(systemName: $0) },
+                              attributes: attributes, state: state) { _ in perform() }
+        action.accessibilityLabel = VerificationWords.accessibilityLabel(for: title, symbol: symbol)
+        return action
     }
 
     private func rules(_ layout: ConnectionPageLayout, in presentation: ConnectionPresentation) -> [MenuBox] {

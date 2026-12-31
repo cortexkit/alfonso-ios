@@ -13,7 +13,7 @@ struct ApprovalSignedPageTests {
     private static let cards = Result { try RecordedApprovalCards.cards(isSigned: true) }
 
 @Test(arguments: [DeviceOwnerCheck.faceID, .touchID, .passcode], ["settings", "saved item"])
-    func theYesSaysOnceHowThePersonIsChecked(_ check: DeviceOwnerCheck, kind: String) async throws {
+    func theYesShowsTheSignOfTheCheckAndVoiceOverSaysIt(_ check: DeviceOwnerCheck, kind: String) async throws {
         let card = if kind == "settings" {
             try #require(try RecordedApprovalCards.cards(in: "config-plan-authors-v1/two-changes.json", isSigned: true).first).data
         } else {
@@ -26,9 +26,11 @@ struct ApprovalSignedPageTests {
             for attempt in 0..<2 where signing == nil {
                 let words = try #require(phone.words?.signed?.yes, "\(kind) has no yes")
                 let title = ApprovalText(now: phone.now).plain(words)
-                let button = try #require(all(AskPageButton.self, in: phone.view).first { $0.accessibilityLabel == title }, "\(kind), tap \(attempt + 1): \(title)")
-                #expect(!title.localizedCaseInsensitiveContains("verify it’s you"), "\(title)")
-                if attempt == 0, check != .passcode { #expect(title.hasSuffix("with \(check.name)"), "\(title)") }
+                let button = try #require(all(AskPageButton.self, in: phone.view).first { $0.accessibilityLabel == VerificationWords.after(title) },
+                                          "\(kind), tap \(attempt + 1): \(title)")
+                #expect(!title.localizedCaseInsensitiveContains("verify it’s you") && !title.contains(check.name), "\(title)")
+                #expect(all(UILabel.self, in: button).compactMap(\.text) == [title])
+                #expect(all(UIImageView.self, in: button).contains { $0.accessibilityIdentifier == check.symbol })
                 #expect(button.accessibilityActivate())
                 if case let .sign(id, _, _)? = phone.asked.last(where: { if case .sign = $0 { true } else { false } }) { signing = id }
                 phone.advance(1_000)

@@ -5,17 +5,17 @@
     ],
     "frame" : [
       [
-        20,
-        72
+        57.33000000000001,
+        81
       ],
       [
-        181,
-        36
+        258.66999999999996,
+        22
       ]
     ],
-    "label" : "Automations",
     "readingOrder" : 0,
-    "traits" : 9
+    "traits" : 0,
+    "value" : "Search"
   },
   {
     "customActions" : [
@@ -23,15 +23,15 @@
     ],
     "frame" : [
       [
-        201,
-        72
+        340,
+        70
       ],
       [
-        181,
-        36
+        44,
+        44
       ]
     ],
-    "label" : "Templates",
+    "label" : "Filter: Every Fonso",
     "readingOrder" : 1,
     "traits" : 1
   },
@@ -41,52 +41,16 @@
     ],
     "frame" : [
       [
-        57.33,
-        131
-      ],
-      [
-        139.67000000000002,
-        22
-      ]
-    ],
-    "readingOrder" : 2,
-    "traits" : 0,
-    "value" : "Search automations"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        219,
-        120
-      ],
-      [
-        165,
-        44
-      ]
-    ],
-    "label" : "Filter: All automations",
-    "readingOrder" : 3,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         185.33666666666664,
-        284.67
+        234.66999999999996
       ],
       [
         31.326666666666682,
-        33.326666666666654
+        33.32666666666671
       ]
     ],
     "label" : "Automation",
-    "readingOrder" : 4,
+    "readingOrder" : 2,
     "traits" : 4
   },
   {
@@ -96,7 +60,7 @@
     "frame" : [
       [
         19.5,
-        332.66666666666663
+        282.66666666666663
       ],
       [
         363,
@@ -104,7 +68,7 @@
       ]
     ],
     "label" : "Studio doesn't share its automations with this phone.",
-    "readingOrder" : 5,
+    "readingOrder" : 3,
     "traits" : 64
   }
 ]

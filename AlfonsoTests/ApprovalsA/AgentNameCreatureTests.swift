@@ -108,16 +108,14 @@ struct AgentNameCreatureTests {
     // MARK: The places
 
     enum Place: String, CaseIterable, Sendable {
-        case flowDetails, flowCards, configurationFlows, catalogReview, connectionHistory, budgetCheck, quietSheet
+        case flowSheet, flowDetails, configurationFlows, catalogReview, connectionHistory, budgetCheck, quietSheet
         case workGraph, reviewNotes, reviewReply
 
         /// The start of each line, and the names in it that have a creature before them.
         var lines: [(String, [String])] {
             switch self {
-            case .flowDetails: [("Paused by Birch", ["Birch"]), ("Installed by Birch", ["Birch"]), ("Asked by Cedar", ["Cedar"])]
-            case .flowCards: [("Installed by Birch", ["Birch"]), ("Paused by Birch · Version 1 · Reaches Cedar", ["Birch", "Cedar"]),
-                              ("Paused by Birch · Version 2 · Reaches Cedar", ["Birch"]),
-                              ("Paused by Cedar · Version 3 · Reaches Cedar", [])]
+            case .flowSheet: [("Paused by Birch", ["Birch"])]
+            case .flowDetails: [("Installed by Birch", ["Birch"]), ("Asked by Cedar", ["Cedar"])]
             case .configurationFlows: [("Paused by Birch", ["Birch"]), ("Custom automation by Birch", ["Birch"]), ("Custom automation by CORAL", [])]
             case .catalogReview: []
             case .connectionHistory: [("Cedar · ", ["Cedar"])]
@@ -132,7 +130,7 @@ struct AgentNameCreatureTests {
         /// The names with the creature to the left of the text, and its side.
         var titles: [(String, CGFloat)] {
             switch self {
-            case .flowDetails: [("Cedar", 20)]
+            case .flowSheet: [("Cedar", 20), ("Birch", 20)]
             case .catalogReview: [("Cedar", 20), ("Birch", 20)]
             default: []
             }
@@ -163,25 +161,19 @@ struct AgentNameCreatureTests {
                         state: FlowState.disabled, disabled: FlowDisable(by: "owner"))
         }
         switch place {
-        case .flowDetails:
+        case .flowSheet, .flowDetails:
             let flow = paused(1, owner: "birch")
             let install = FlowInstall(version: 1, codeHash: nil, requestedBy: "cedar", requestedAtMs: 1_777_593_600_000,
                                       approval: FlowApproval(kind: "card", rule: nil), state: "approved", decidedAtMs: 1_777_593_600_000)
             let sheet = FlowSheet(flow: flow, audience: "Cedar", ownerName: "Birch", agentName: { names[$0] }, creature: lookup,
                                   loadDetails: { FlowDetails(flow: flow, installs: [install]) }, uninstall: nil)
-            return Page(controller: sheet, ready: { find("Asked by", in: sheet.view) != nil })
-        case .flowCards:
-            let now = Date(timeIntervalSince1970: 1_777_593_600)
-            let flows = FlowLookup(catalog: FlowCatalogIndex(), dates: FlowDateText(now: now, zoneID: "UTC"), agentName: { names[$0] })
-            return Page(controller: BoxesPage { width, category in
-                let layout = FlowBrowserLayout(width: width, category: category)
-                let cards: [(FlowSummary, FlowBrowserLayout.CopyStyle)] = [
-                    (paused(1, owner: "birch"), .standalone), (paused(2, owner: "birch"), .group), (paused(3, owner: "cedar"), .group),
-                ]
-                return cards.map { flow, style in
-                    layout.copy(LocatedFlow(flow: flow, computerID: "studio", computerName: "Studio"), lookup: flows, personaName: { $0 },
-                                style: style, now: now, showComputer: false, avatar: { $0.flatMap(lookup) }, open: {})
-                }
+            if place == .flowSheet { return Page(controller: sheet, ready: { find("It hasn't run yet.", in: sheet.view) != nil }) }
+            return Page(controller: sheet, begin: {
+                let details = ConfigurationModelTestsHelpers.descendants(sheet.view).first { $0.accessibilityLabel == "Details" } as? UIButton
+                details?.sendActions(for: .touchUpInside)
+            }, ready: {
+                guard let details = sheet.presentedViewController, details.transitionCoordinator == nil else { return false }
+                return find("Asked by", in: details.view) != nil
             })
         case .configurationFlows:
             share(creature)

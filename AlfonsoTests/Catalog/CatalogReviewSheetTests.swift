@@ -145,8 +145,8 @@ import UIKit
             // A button that only just came under the finger waits a moment.
             hands.clock.turn(by: max(0, try #require(driver.sheet).yesReadyAt - driver.clockNow))
             try await readTestProgress("The permission end did not wake up Yes") {
-                guard let title = driver.sheet?.yes?.button else { return false }
-                return UI.mountedControl(CauseText().string(title), in: page)?.isEnabled == true
+                guard let sheet = driver.sheet, let yes = sheet.yes else { return false }
+                return UI.mountedControl(yesLabel(yes, in: sheet), in: page)?.isEnabled == true
             }
             #expect(driver.sheet?.rows?.wasRead == true)
             try checkAndCapture(window, "permission-end")
@@ -284,7 +284,7 @@ import UIKit
             let field = try UI.field("API key", in: page)
             field.text = "invented key"
             field.sendActions(for: .editingChanged)
-            try UI.control("Verify it’s you to save", in: page).sendActions(for: .touchUpInside)
+            try UI.control("Save, then verify it’s you", in: page).sendActions(for: .touchUpInside)
             try await readTestProgress("The key did not reach the review's computer") { await fixture.client.count(.deposit) == 1 }
             #expect(await fixture.client.depositedReferences == [save.need.connectRef])
             #expect(await fixture.client.count(.install) == 0)
@@ -350,7 +350,13 @@ import UIKit
     }
 
     private func yes(_ driver: CatalogDriver, in page: UIViewController) throws -> UIControl {
-        try UI.control(CauseText().string(#require(driver.sheet?.yes?.button)), in: page)
+        let sheet = try #require(driver.sheet)
+        return try UI.control(yesLabel(#require(sheet.yes), in: sheet), in: page)
+    }
+
+    private func yesLabel(_ yes: CatalogRules.Yes, in sheet: CatalogRules.Sheet) -> String {
+        let title = CauseText().string(yes.button)
+        return yes.isVerifying || sheet.rows == nil ? title : VerificationWords.after(title)
     }
 
     private func checkAndCapture(_ window: UIWindow, _ name: String) throws {

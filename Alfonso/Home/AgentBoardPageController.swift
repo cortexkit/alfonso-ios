@@ -431,7 +431,7 @@ final class AgentBoardPageController: UIViewController, HomeBoardPage, UICollect
         artifactProblem = nil
         let scope = source.linkScope
         Task { [weak self] in
-            let opened = await scope.confirmAndOpen(target, from: nil, asPage: artifact.opensAsPage)
+            let opened = await scope.confirmAndOpen(target, from: nil)
             guard let self, !opened else { return }
             self.artifactProblem = self.source.reach == .unconfirmed
                 ? String(localized: .Home.artifactNotOpened(title: artifact.title)) + " " + UnconfirmedAppWords.sentence(self.source.holderName)

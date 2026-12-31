@@ -11,6 +11,17 @@ enum RealtimeWire {
 
     // MARK: Requests
 
+    /// What Voice and Media provides from the version on that takes `languages` with a token request. An earlier one refuses the member.
+    static let takesLanguage = "realtime-languages/v1"
+
+    /// A token request that also says in which language the voice begins: the first one that the phone is set to, without its region. The
+    /// voice follows the person into any other one.
+    static func saying(language preferred: String? = Locale.preferredLanguages.first, in params: [String: any Sendable],
+                       takesLanguage: Bool) -> [String: any Sendable] {
+        guard takesLanguage, let code = preferred.flatMap({ Locale.Language(identifier: $0).languageCode?.identifier }) else { return params }
+        return params.merging(["languages": [code]]) { $1 }
+    }
+
     static func callStartedParams(callID: String, tokenRef: String, vendorSessionID: String) -> [String: any Sendable] {
         ["call_id": callID, "token_ref": tokenRef, "vendor_session_id": vendorSessionID]
     }

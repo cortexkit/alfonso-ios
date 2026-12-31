@@ -85,8 +85,7 @@ impl Rows {
     fn forget_all_but(&mut self, shown: &HashSet<u64>) {
         if self.says.len() > KEPT_ROWS {
             self.says.retain(|number, _| shown.contains(number));
-            self.numbers
-                .retain(|_, (_, number)| shown.contains(number));
+            self.numbers.retain(|_, (_, number)| shown.contains(number));
         }
     }
 }

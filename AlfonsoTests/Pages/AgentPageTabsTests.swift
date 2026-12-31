@@ -125,7 +125,7 @@ struct AgentPageTabsTests {
         #expect(rows.contains("if tabs.count > 1 { rows.append(tabBar("))
         #expect(rows.contains("if tabs.count == 1 {\n                rows.append(heading(\"board\", \"BOARD\""))
         #expect(rows.contains("let marked = tab == .artifacts && !input.newReplies.isEmpty"))
-        #expect(page.contains("let opened = await scope.confirmAndOpen(target, from: nil, asPage: artifact.opensAsPage)"))
+        #expect(page.contains("let opened = await scope.confirmAndOpen(target, from: nil)"))
     }
 
     /// The Artifacts model reads while the page shows, whichever tab is

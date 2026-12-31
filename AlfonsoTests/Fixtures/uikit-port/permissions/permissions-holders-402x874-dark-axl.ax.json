@@ -41,33 +41,15 @@
     ],
     "frame" : [
       [
-        20,
-        140
-      ],
-      [
-        362,
-        39.66666666666666
-      ]
-    ],
-    "label" : "Checked just now",
-    "readingOrder" : 2,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         88.99666666666667,
-        194.16666666666666
+        142.5
       ],
       [
         279.00333333333333,
         43
       ]
     ],
-    "readingOrder" : 3,
+    "readingOrder" : 2,
     "traits" : 0,
     "value" : "Search permissions"
   },
@@ -78,15 +60,15 @@
     "frame" : [
       [
         20,
-        259.66666666666663
+        208
       ],
       [
         114,
-        38.333333333333314
+        38.33333333333334
       ]
     ],
     "label" : "Fonsos",
-    "readingOrder" : 4,
+    "readingOrder" : 3,
     "traits" : 65600
   },
   {
@@ -96,7 +78,7 @@
     "frame" : [
       [
         20,
-        308
+        256.33333333333337
       ],
       [
         362,
@@ -104,7 +86,7 @@
       ]
     ],
     "label" : "Ada",
-    "readingOrder" : 5,
+    "readingOrder" : 4,
     "traits" : 1,
     "value" : "4 permissions"
   },
@@ -115,15 +97,15 @@
     "frame" : [
       [
         20,
-        478.66666666666663
+        427
       ],
       [
         362,
-        170.66666666666663
+        170.66666666666674
       ]
     ],
     "label" : "Bram",
-    "readingOrder" : 6,
+    "readingOrder" : 5,
     "traits" : 1,
     "value" : "2 permissions"
   },
@@ -134,7 +116,7 @@
     "frame" : [
       [
         20,
-        649.3333333333334
+        597.6666666666666
       ],
       [
         362,
@@ -142,7 +124,7 @@
       ]
     ],
     "label" : "Cedar",
-    "readingOrder" : 7,
+    "readingOrder" : 6,
     "traits" : 1,
     "value" : "7 permissions"
   },
@@ -153,15 +135,15 @@
     "frame" : [
       [
         20,
-        820
+        768.3333333333334
       ],
       [
         362,
-        170.66666666666674
+        170.66666666666663
       ]
     ],
     "label" : "Dune",
-    "readingOrder" : 8,
+    "readingOrder" : 7,
     "traits" : 1,
     "value" : "1 permission"
   },
@@ -172,7 +154,7 @@
     "frame" : [
       [
         20,
-        990.6666666666667
+        939
       ],
       [
         362,
@@ -180,7 +162,7 @@
       ]
     ],
     "label" : "Echo",
-    "readingOrder" : 9,
+    "readingOrder" : 8,
     "traits" : 1,
     "value" : "3 permissions"
   },
@@ -191,7 +173,7 @@
     "frame" : [
       [
         20,
-        1161.3333333333335
+        1109.6666666666665
       ],
       [
         362,
@@ -199,7 +181,7 @@
       ]
     ],
     "label" : "Fern",
-    "readingOrder" : 10,
+    "readingOrder" : 9,
     "traits" : 1,
     "value" : "8 permissions"
   }

@@ -115,48 +115,6 @@
         }
       }
     },
-    "cat_used_fonsos": {
-      "comment": "Beside a group of automations that a persona brings: how many Fonsos have them. count: 1 or more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 Fonso"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld Fonsos"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "1 Fonso"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld Fonso"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "flow_a_workspace": {
       "comment": "For whom an automation runs, after the label “Reaches”. Also on the filter’s button. A workspace is a group of Fonsos; its name isn’t known.",
       "extractionState": "manual",
@@ -333,6 +291,96 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(minutes)lld dk önce"
+          }
+        }
+      }
+    },
+    "flow_all_runs": {
+      "comment": "Row and page title: the list of an automation’s runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All runs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tüm çalışmalar"
+          }
+        }
+      }
+    },
+    "flow_an_update_needs_key": {
+      "comment": "In a list or at the top of an automation’s page. The automation goes on with the version that it has. The vault is where the computer keeps keys.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An update needs a key from the vault."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir güncelleme için kasadan bir anahtar gerekiyor."
+          }
+        }
+      }
+    },
+    "flow_an_update_not_asked": {
+      "comment": "In a list or at the top of an automation’s page. The automation goes on with the version that it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An update couldn’t request approval."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir güncelleme için onay istenemedi."
+          }
+        }
+      }
+    },
+    "flow_an_update_waits_approval": {
+      "comment": "In a list or at the top of an automation’s page. The automation goes on with the version that it has.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An update is waiting for approval."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir güncelleme onay bekliyor."
+          }
+        }
+      }
+    },
+    "flow_an_update_waits_key": {
+      "comment": "In a list or at the top of an automation’s page. The automation goes on with the version that it has. A key is an access key for a service.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An update is waiting for key access."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bir güncelleme için anahtara erişim bekleniyor."
           }
         }
       }
@@ -531,6 +579,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Her gün %(time)@"
+          }
+        }
+      }
+    },
+    "flow_details": {
+      "comment": "Link at the end of an automation’s page, and title of the page with its version, id and history.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Details"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ayrıntılar"
           }
         }
       }
@@ -787,20 +853,38 @@
         }
       }
     },
-    "flow_fires": {
-      "comment": "Label on an automation’s page before the one time at which it runs, such as “Tomorrow at 09:00”. A verb: the automation goes off, like an alarm.",
+    "flow_failed_ago": {
+      "comment": "Below the name of an automation whose last run failed. A sentence with the reason can follow. age: “3 min ago” or “2 days ago”.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fires"
+            "value": "Failed %(age)@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çalışma zamanı"
+            "value": "%(age)@ başarısız oldu."
+          }
+        }
+      }
+    },
+    "flow_failed_at": {
+      "comment": "Below the name of an automation whose last run failed earlier today. A sentence with the reason can follow. time: a time of day, such as 02:00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed at %(time)@."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saat %(time)@ çalışması başarısız oldu."
           }
         }
       }
@@ -878,7 +962,7 @@
       }
     },
     "flow_group_failed": {
-      "comment": "Red badge on a group of automations of the same kind: how many of them failed at their last run. count: 1 or more.",
+      "comment": "Value after “Last 20 runs” on an automation’s page. count: how many of them failed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
@@ -969,24 +1053,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "YÜKLEMELER"
-          }
-        }
-      }
-    },
-    "flow_head_runs": {
-      "comment": "Heading in capitals on an automation’s page, above the list of its last runs.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "RECENT RUNS"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "SON ÇALIŞMALAR"
           }
         }
       }
@@ -1333,6 +1399,42 @@
         }
       }
     },
+    "flow_last_failure": {
+      "comment": "Label on an automation’s page. Its value is when a run last failed, such as “Monday at 14:20”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last failure"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son hata"
+          }
+        }
+      }
+    },
+    "flow_last_ran": {
+      "comment": "At the top of an automation’s page, after its state: “Running · last run 2 min ago”. age: how long ago.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "last run %(age)@"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "son çalışma: %(age)@"
+          }
+        }
+      }
+    },
     "flow_list_from": {
       "comment": "Below a list that couldn’t be read again. It follows a sentence about why, such as “Automations couldn’t read the requested information.” With several computers, that sentence begins with the name of one, and this is about its part of the list. time: when it was read, such as 18:05, or 21 Dec, 18:05 for another day.",
       "extractionState": "manual",
@@ -1383,6 +1485,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manifest"
+          }
+        }
+      }
+    },
+    "flow_more": {
+      "comment": "At the end of a description that is cut after two lines. A tap shows the rest.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Devamı"
           }
         }
       }
@@ -1567,14 +1687,14 @@
         }
       }
     },
-    "flow_no_runs": {
-      "comment": "Below the heading “RECENT RUNS”: the automation hasn’t run yet.",
+    "flow_never_ran": {
+      "comment": "On an automation’s page, in place of its runs.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No runs yet."
+            "value": "It hasn't run yet."
           }
         },
         "tr": {
@@ -1945,114 +2065,6 @@
         }
       }
     },
-    "flow_ran": {
-      "comment": "Part of the line below an automation’s name, after a middle dot, so it begins small: how its last run went. outcome: succeeded, failed, cancelled, needs reconciling or waiting to run; age: such as 30 min ago.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "last run %(outcome)@ %(age)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "son çalışma: %(outcome)@, %(age)@"
-          }
-        }
-      }
-    },
-    "flow_ran_cancelled": {
-      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "cancelled"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iptal edildi"
-          }
-        }
-      }
-    },
-    "flow_ran_failed": {
-      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "failed"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "başarısız"
-          }
-        }
-      }
-    },
-    "flow_ran_pending": {
-      "comment": "Stands for the outcome in “last run succeeded 30 min ago”. The run hasn’t started.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "waiting to run"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "başlamayı bekliyor"
-          }
-        }
-      }
-    },
-    "flow_ran_reconcile": {
-      "comment": "Stands for the outcome in “last run succeeded 30 min ago”. Nobody knows how the run went, so somebody has to look.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "needs reconciling"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "sonucu kontrol edilmeli"
-          }
-        }
-      }
-    },
-    "flow_ran_succeeded": {
-      "comment": "Stands for the outcome in “last run succeeded 30 min ago”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "succeeded"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "başarılı"
-          }
-        }
-      }
-    },
     "flow_reaches": {
       "comment": "Label on an automation’s page before those for whom the automation runs, such as a Fonso or “Every Fonso”. A verb: the automation reaches them.",
       "extractionState": "manual",
@@ -2067,96 +2079,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kimin için"
-          }
-        }
-      }
-    },
-    "flow_reaches_who": {
-      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. name: a Fonso or a workspace.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reaches %(name)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ için"
-          }
-        }
-      }
-    },
-    "flow_reaches_who__a_fonso": {
-      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for a Fonso that the computer doesn’t name.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reaches a Fonso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir Fonso için"
-          }
-        }
-      }
-    },
-    "flow_reaches_who__a_workspace": {
-      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for a workspace whose name isn’t known.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reaches a workspace"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bir çalışma alanı için"
-          }
-        }
-      }
-    },
-    "flow_reaches_who__every_fonso": {
-      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for all Fonsos.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reaches every Fonso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tüm Fonsolar için"
-          }
-        }
-      }
-    },
-    "flow_reaches_who__nobody": {
-      "comment": "Part of the line below an automation’s name, after a middle dot: for whom it runs. Use this form for nobody, because the automation names no one.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reaches nobody in particular"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Belirli biri için değil"
           }
         }
       }
@@ -2319,6 +2241,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bilgisayar bu isteğin eşleştirilmiş telefonunuzdan geldiğini doğrulayamadı, bu yüzden isteği reddetti."
+          }
+        }
+      }
+    },
+    "flow_remove": {
+      "comment": "Button on an automation’s page. A question follows before anything is removed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kaldır…"
           }
         }
       }
@@ -2527,20 +2467,92 @@
         }
       }
     },
-    "flow_runs_on": {
-      "comment": "Label on an automation’s page before what makes it run, such as “Every 6 hours” or “A pull request gets feedback”.",
+    "flow_runs_fine": {
+      "comment": "Value after “Last 20 runs”: none of them failed.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Runs on"
+            "value": "All fine"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne zaman çalışır"
+            "value": "Hepsi sorunsuz"
+          }
+        }
+      }
+    },
+    "flow_runs_head": {
+      "comment": "Heading on an automation’s page, drawn in capitals, above how its last runs went.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Runs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışmalar"
+          }
+        }
+      }
+    },
+    "flow_runs_last": {
+      "comment": "Label on an automation’s page. Its value is “All fine” or “3 failed”. count: how many runs, two or more.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %(count)@ runs"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son %(count)@ çalışma"
+          }
+        }
+      }
+    },
+    "flow_runs_last_one": {
+      "comment": "Label on the page of an automation that has run once. Its value is the outcome.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last run"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son çalışma"
+          }
+        }
+      }
+    },
+    "flow_set_up_by": {
+      "comment": "Label before a fact about an automation: the Fonso or person who made it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set up by"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kuran"
           }
         }
       }
@@ -2732,7 +2744,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "It was uninstalled, so it can't be turned back on."
+            "value": "It was removed, so it can't be turned back on."
           }
         },
         "tr": {
@@ -2797,24 +2809,6 @@
         }
       }
     },
-    "flow_template": {
-      "comment": "Badge on a group of automations that were made from the same template.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Template"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şablon"
-          }
-        }
-      }
-    },
     "flow_template_asks": {
       "comment": "Label before the things that a Fonso has to fill in when it makes an automation from this template, such as a time. It: the template.",
       "extractionState": "manual",
@@ -2851,48 +2845,6 @@
         }
       }
     },
-    "flow_template_made": {
-      "comment": "Beside a template: how many automations have been made from it. count: 1 or more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld made"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld made"
-                }
-              }
-            }
-          }
-        },
-        "tr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld tane oluşturuldu"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%(count)lld tane oluşturuldu"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "flow_template_makers": {
       "comment": "Label before the Fonsos that may make an automation from this template. It: the template.",
       "extractionState": "manual",
@@ -2907,24 +2859,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Kimler kullanabilir"
-          }
-        }
-      }
-    },
-    "flow_template_none_made": {
-      "comment": "Beside a template: no automation has been made from it yet.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "None made"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hiç oluşturulmadı"
           }
         }
       }
@@ -2990,7 +2924,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstall"
+            "value": "Remove"
           }
         },
         "tr": {
@@ -3008,7 +2942,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstall “%(title)@”?"
+            "value": "Remove “%(title)@”?"
           }
         },
         "tr": {
@@ -3026,7 +2960,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Another automation is still being uninstalled. Try again once it finishes."
+            "value": "Another automation is still being removed. Try again once it finishes."
           }
         },
         "tr": {
@@ -3080,7 +3014,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on %(computer)@ instead."
+            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be removed here. Change that configuration on %(computer)@ instead."
           }
         },
         "tr": {
@@ -3098,7 +3032,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be uninstalled here. Change that configuration on the computer instead."
+            "value": "Agent Coordination manages this automation as part of a Fonso's persona or a package, so it can't be removed here. Change that configuration on the computer instead."
           }
         },
         "tr": {
@@ -3116,7 +3050,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't reach %(computer)@. Nothing was uninstalled."
+            "value": "Couldn't reach %(computer)@. Nothing was removed."
           }
         },
         "tr": {
@@ -3134,7 +3068,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Couldn't reach the computer. Nothing was uninstalled."
+            "value": "Couldn't reach the computer. Nothing was removed."
           }
         },
         "tr": {
@@ -3152,7 +3086,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This automation was uninstalled, so it can't be turned back on."
+            "value": "This automation was removed, so it can't be turned back on."
           }
         },
         "tr": {
@@ -3242,7 +3176,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The reply was lost, so the automation may already be uninstalled. Tap Uninstall again to find out: repeating it is safe."
+            "value": "The reply was lost, so the automation may already be removed. Tap Remove again to find out: repeating it is safe."
           }
         },
         "tr": {
@@ -3260,7 +3194,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstalled. The automation won't run again, and %(computer)@ keeps its history."
+            "value": "Removed. The automation won't run again, and %(computer)@ keeps its history."
           }
         },
         "tr": {
@@ -3278,7 +3212,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstalled. The automation won't run again, and the computer keeps its history."
+            "value": "Removed. The automation won't run again, and the computer keeps its history."
           }
         },
         "tr": {
@@ -3296,7 +3230,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This automation was already uninstalled."
+            "value": "This automation was already removed."
           }
         },
         "tr": {
@@ -3314,7 +3248,7 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Uninstalling…"
+            "value": "Removing…"
           }
         },
         "tr": {
@@ -3577,6 +3511,24 @@
         }
       }
     },
+    "flow_wakes": {
+      "comment": "Label before a fact about an automation: the Fonso that it gives work to. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wakes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kimi uyandırır"
+          }
+        }
+      }
+    },
     "flow_weekdays": {
       "comment": "How often an automation runs, after the label “Runs on”. Weekdays are Monday to Friday. time: such as 08:00, or 08:00 (Europe/Madrid) for another time zone.",
       "extractionState": "manual",
@@ -3721,6 +3673,24 @@
         }
       }
     },
+    "flow_when": {
+      "comment": "Label before a fact about an automation: when it runs, such as “Every 5 minutes”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne zaman"
+          }
+        }
+      }
+    },
     "flow_word_unknown": {
       "comment": "In place of an automation’s state, audience or outcome, when the computer sent an empty word.",
       "extractionState": "manual",
@@ -3739,110 +3709,38 @@
         }
       }
     },
-    "flows_all": {
-      "comment": "On the button that filters the list, when nothing is filtered.",
+    "flow_you": {
+      "comment": "After the label “Set up by”: the person who uses the app made this automation.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "All automations"
+            "value": "You"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Tüm otomasyonlar"
+            "value": "Siz"
           }
         }
       }
     },
-    "flows_failed_of": {
-      "comment": "Below the name of a group of automations, when only the failed ones are listed. count: how many failed; all: how many the group has.",
+    "flows_can_set_up": {
+      "comment": "Row and page title: the kinds of automation that Fonsos can make. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(count)@ of %(all)@ failed"
+            "value": "What Fonsos can set up"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Başarısız: %(count)@/%(all)@"
-          }
-        }
-      }
-    },
-    "flows_filter_all": {
-      "comment": "Choice in the menu that filters the list of automations, and on its button: every automation.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "All"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tümü"
-          }
-        }
-      }
-    },
-    "flows_filter_failed": {
-      "comment": "Choice in the menu that filters the list of automations, and on its button: automations whose last run failed.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Failed"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başarısız"
-          }
-        }
-      }
-    },
-    "flows_filter_paused": {
-      "comment": "Choice in the menu that filters the list of automations, and on its button: automations that somebody paused.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Paused"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Duraklatılanlar"
-          }
-        }
-      }
-    },
-    "flows_filter_running": {
-      "comment": "Choice in the menu that filters the list of automations, and on its button: automations that are switched on.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Running"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Etkin"
+            "value": "Fonsolar neler kurabilir"
           }
         }
       }
@@ -3883,24 +3781,6 @@
         }
       }
     },
-    "flows_no_template_match": {
-      "comment": "In place of the list of templates when a search finds nothing. query: what the person typed.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No templates match “%(query)@”"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%(query)@” ile eşleşen şablon yok"
-          }
-        }
-      }
-    },
     "flows_no_templates": {
       "comment": "In place of the list of templates when there are none. Fonsos make automations from templates.",
       "extractionState": "manual",
@@ -3915,24 +3795,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şablon yok."
-          }
-        }
-      }
-    },
-    "flows_none": {
-      "comment": "In place of the list when there are no automations. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No automations are installed."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yüklü otomasyon yok."
           }
         }
       }
@@ -3991,6 +3853,42 @@
         }
       }
     },
+    "flows_none_yet": {
+      "comment": "The page Automations while the computers have none at all. An automation is a small program that a Fonso, one of the person’s AI partners, has set up on the computer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No automations yet."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Henüz otomasyon yok."
+          }
+        }
+      }
+    },
+    "flows_paused_title": {
+      "comment": "Row, page title and heading on the page Automations: the ones that somebody paused.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatılanlar"
+          }
+        }
+      }
+    },
     "flows_reading": {
       "comment": "Below a spinner while the list is read for the first time.",
       "extractionState": "manual",
@@ -4023,24 +3921,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Şablonlar okunuyor…"
-          }
-        }
-      }
-    },
-    "flows_removed": {
-      "comment": "Last row of the list, which opens the page with uninstalled automations. total: how many there are.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Removed · %(total)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaldırılanlar · %(total)@"
           }
         }
       }
@@ -4088,67 +3968,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Search automations"
+            "value": "Search"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Otomasyonlarda ara"
-          }
-        }
-      }
-    },
-    "flows_search_templates_prompt": {
-      "comment": "Placeholder in the search field above the templates, from which Fonsos make automations.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Search templates"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şablonlarda ara"
-          }
-        }
-      }
-    },
-    "flows_tab_flows": {
-      "comment": "First tab of the Automations page: the automations that exist. An automation is a small automatic routine that wakes a Fonso, such as a reminder.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Automations"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Otomasyonlar"
-          }
-        }
-      }
-    },
-    "flows_tab_templates": {
-      "comment": "Second tab of the Automations page: patterns from which Fonsos make automations.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Templates"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Şablonlar"
+            "value": "Ara"
           }
         }
       }

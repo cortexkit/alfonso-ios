@@ -133,7 +133,7 @@ struct FlowPauseSampleTests {
             ("refusal-resume-persona-off.json", .flowEnable,
              "It's switched off for all Fonsos with this persona. Switch it on there first."),
             ("refusal-resume-agent-retired.json", .flowEnable, "Its Fonso has retired, so it can't run again."),
-            ("refusal-enable-flow-removed.json", .flowEnable, "It was uninstalled, so it can't be turned back on."),
+            ("refusal-enable-flow-removed.json", .flowEnable, "It was removed, so it can't be turned back on."),
             ("refusal-pause-operator-carrier-required.json", .flowDisable, "studio" + vouched),
             ("refusal-resume-operator-carrier-required.json", .flowEnable, "studio" + vouched),
         ]

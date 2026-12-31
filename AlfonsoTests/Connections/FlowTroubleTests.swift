@@ -80,16 +80,25 @@ struct FlowTroubleTests {
         boxes.flatMap { views(UILabel.self, in: $0.make()) }.compactMap { $0.attributedText?.string ?? $0.text }
     }
 
-    private func card(_ flow: FlowSummary) -> UIView {
-        let lookup = FlowLookup(catalog: FlowCatalogIndex(), dates: FlowDateText(now: now, zoneID: "UTC"), agentName: { _ in "Cedar" })
-        return FlowBrowserLayout(width: 361, category: .large).copy(
-            LocatedFlow(flow: flow, computerID: "studio", computerName: "studio"), lookup: lookup, personaName: { $0 }, style: .standalone,
-            now: now, showComputer: false, avatar: { _ in nil }, open: {}).make()
+    private var lookup: FlowLookup {
+        FlowLookup(catalog: FlowCatalogIndex(), dates: FlowDateText(now: now, zoneID: "UTC"), agentName: { _ in "Cedar" })
     }
 
-    private func label(_ flow: FlowSummary) -> String {
-        let card = card(flow)
-        return card.accessibilityAttributedLabel?.string ?? card.accessibilityLabel ?? ""
+    private func maker(_ flow: FlowSummary) -> (AutomationRowMaker, LocatedFlow) {
+        let located = LocatedFlow(flow: flow, computerID: "studio", computerName: "studio")
+        return (AutomationRowMaker([located], lookup: lookup, now: now, zoneID: "UTC", showsComputer: false), located)
+    }
+
+    /// The row of a list, whichever one the automation stands in.
+    private func row(_ flow: FlowSummary) throws -> AutomationRow {
+        let (maker, located) = maker(flow)
+        guard flow.state != FlowState.removed else { return maker.removed(located, lookup: lookup) }
+        // One that needs the person and is on stands twice, first with the reason.
+        return try #require((maker.main(removed: false, links: false).cards + maker.pausedCards).flatMap(\.rows).first { $0.target == nil || $0.target == .automation(located.id) })
+    }
+
+    private func need(_ flow: FlowSummary) -> AutomationFacts.Need? {
+        AutomationFacts(LocatedFlow(flow: flow, computerID: "studio", computerName: "studio"), lookup: lookup).need
     }
 
     private func sheetTexts(_ flow: FlowSummary, openPlace: ((TroublePlace) -> Void)? = nil) -> [String] {
@@ -133,7 +142,10 @@ struct FlowTroubleTests {
             #expect(FlowPresentation.attentionRank(now) == FlowPresentation.attentionRank(before))
             #expect(FlowPresentation.tone(now) == FlowPresentation.tone(before) && FlowPresentation.isOff(now) == FlowPresentation.isOff(before))
             #expect(FlowPresentation.stateLabel(now) == FlowPresentation.stateLabel(before))
-            #expect(FlowListFilter.allCases.map { $0.includes(now) } == FlowListFilter.allCases.map { $0.includes(before) })
+            func facts(_ flow: FlowSummary) -> AutomationFacts {
+                AutomationFacts(LocatedFlow(flow: flow, computerID: "studio", computerName: "studio"), lookup: lookup)
+            }
+            #expect(facts(now) == facts(before))
         }
     }
 
@@ -151,27 +163,32 @@ struct FlowTroubleTests {
 
     // MARK: A row of the list
 
-    @Test func onlyTheRowOfAFlowThatIsOffSaysItsReason() throws {
+    @Test func onlyTheRowOfAFlowThatFailedOrWasStoppedSaysItsReason() throws {
         for (now, before) in try FlowCauseSamples.rows() {
-            let said = label(now), older = label(before)
-            if FlowPresentation.isOff(now), let reason = now.trouble(on: "studio") {
-                #expect(said == "\(older) · \(CauseText().string(reason.short))", "\(now.flowId)")
-            } else {
+            let said = try row(now), older = try row(before)
+            if let need = need(now), !need.onlyWaits, let reason = now.trouble(on: "studio") {
+                #expect(said.small?.hasSuffix(CauseText().string(reason.short)) == true && said.tone == .failed, "\(now.flowId)")
+            } else if now.state != FlowState.removed {
                 #expect(said == older, "\(now.flowId)")
             }
         }
-        #expect(try label(FlowCauseSamples.row("grant")).hasSuffix("Reaches Cedar · This automation lost a permission it needs."))
-        #expect(try label(FlowCauseSamples.row("flow-phone-moved-declined")).hasSuffix(" · You declined the request to run this automation."))
+        #expect(try row(FlowCauseSamples.row("grant")).small == "This automation lost a permission it needs.")
+        // The person said no after the move, so it asks for nothing any more. Its page says why it's off.
+        #expect(try need(FlowCauseSamples.row("flow-phone-moved-declined")) == nil)
         for id in ["flow-phone-moved-card", "failed", "cancelled", "reconcile"] {
-            #expect(try !label(FlowCauseSamples.row(id)).contains("automation needs your approval"), "\(id)")
+            #expect(try row(FlowCauseSamples.row(id)).small?.contains("automation needs your approval") != true, "\(id)")
             #expect(try !FlowPresentation.isOff(FlowCauseSamples.row(id)), "\(id)")
         }
     }
 
     @Test func aRowTellsVoiceOverTheLanguageOfTheReason() throws {
-        let spoken = try #require(card(FlowCauseSamples.row("grant")).accessibilityAttributedLabel)
+        let card = AutomationCard(rows: [try row(FlowCauseSamples.row("grant"))])
+        let boxes = AutomationRowLayout(layout: FlowBrowserLayout(width: 361, category: .large), avatar: { _ in nil }, open: { _ in }).boxes([card])
+        let spoken = try #require(boxes.flatMap { views(UIButton.self, in: $0.make()) }.first?.accessibilityAttributedLabel)
+        let reason = (spoken.string as NSString).range(of: "This automation lost a permission it needs.")
+        try #require(reason.location != NSNotFound)
         #expect(spoken.attribute(.accessibilitySpeechLanguage, at: 0, effectiveRange: nil) == nil)
-        #expect(spoken.attribute(.accessibilitySpeechLanguage, at: spoken.length - 1, effectiveRange: nil) as? String == "en")
+        #expect(spoken.attribute(.accessibilitySpeechLanguage, at: reason.location, effectiveRange: nil) as? String == "en")
     }
 
     @Test func causesThatAreNoListReadAsNone() throws {
@@ -183,10 +200,10 @@ struct FlowTroubleTests {
             return try JSONDecoder().decode(FlowSummary.self, from: FlowCauseSamples.data(row))
         }
         off["causes"] = nil
-        let (without, page) = try (label(flow()), sheetTexts(flow()))
+        let (without, page) = try (self.row(flow()), sheetTexts(flow()))
         for unreadable in ["no list", [String](), ["code": "permission_lost"], NSNull()] as [Any] {
             off["causes"] = unreadable
-            #expect(try label(flow()) == without && sheetTexts(flow()) == page)
+            #expect(try self.row(flow()) == without && sheetTexts(flow()) == page)
         }
     }
 
@@ -195,7 +212,7 @@ struct FlowTroubleTests {
     @Test func thePageSaysWhyAFlowIsPausedAndWhatToDo() throws {
         let flow = try FlowCauseSamples.row("grant")
         let now = sheetTexts(flow, openPlace: { _ in }), before = sheetTexts(CausesBesideTestsHelpers.unsaid(flow))
-        #expect(now.contains("Paused") && before.contains("Paused"))
+        #expect(now.contains { $0.hasPrefix("Paused") } && before.contains { $0.hasPrefix("Paused") })
         #expect(Set(now).subtracting(before) == ["This automation lost a permission it needs.",
             "Check its permissions. If it stays paused after you restore them, choose Resume.", "Open Permissions"])
         #expect(Set(before).subtracting(now).isEmpty)
@@ -207,12 +224,12 @@ struct FlowTroubleTests {
         let now = sheetTexts(flow), before = sheetTexts(CausesBesideTestsHelpers.unsaid(flow))
         #expect(before.contains(english) && !now.contains(english))
         #expect(now.contains("You declined the request to run this automation."))
-        #expect(now.contains("Not running") && before.contains("Not running"))
+        #expect(now.contains { $0.hasPrefix("Not running") } && before.contains { $0.hasPrefix("Not running") })
     }
 
     @Test func aFlowThatWaitsForAnApprovalLeadsToTheApprovals() throws {
         let page = try sheetTexts(FlowCauseSamples.row("flow-phone-moved-card"), openPlace: { _ in })
-        #expect(page.contains("Waiting for approval") && page.contains("This automation needs your approval.") && page.contains("Open approvals"))
+        #expect(page.contains { $0.hasPrefix("Waiting for approval") } && page.contains("This automation needs your approval.") && page.contains("Open approvals"))
     }
 
     @Test func aCodeThatTheWordsDoNotKnowStandsOnThePageWithItsDetails() throws {
@@ -223,7 +240,7 @@ struct FlowTroubleTests {
         #expect(trouble.details.contains("basal") && trouble.details.contains("Message: grant_lost") && trouble.details.contains("Computer: studio"))
         let page = sheetTexts(flow)
         #expect(page.contains(sentence) && page.contains("plan_on_hold") && page.contains("Copy details"))
-        #expect(label(flow).hasSuffix(" · \(CauseText().string(trouble.short))") && !label(flow).contains("plan_on_hold"))
+        #expect(try row(flow).small == CauseText().string(trouble.short))
     }
 
     // MARK: Runs
@@ -517,8 +534,8 @@ struct FlowTroubleRenderTests {
 
     /// Each is the whole or a part of what one label shows.
     private static let sentences: [State: [String]] = [
-        .rows: [" · This automation lost a permission it needs.", " · Automations paused this automation because it repeatedly reached its limit.",
-                " · The settings of this automation don’t work on the new computer."],
+        .rows: ["This automation lost a permission it needs.", "Automations paused this automation because it repeatedly reached its limit.",
+                "The settings of this automation don’t work on the new computer."],
         .paused: ["This automation lost a permission it needs.", "Check its permissions.", "Open Permissions"],
         .unknownCode: ["plan_on_hold", "Copy details"],
         .runs: ["The run failed. Some steps may have finished.", "Synthetic failure second line"],
@@ -541,6 +558,13 @@ struct FlowTroubleRenderTests {
             window.traitOverrides.preferredContentSizeCategory = category
             defer { window.isHidden = true; previous?.makeKey() }
             try await AppearanceProbe().show(Self.controller(state), in: window)
+            if state == .runs {
+                func link() -> UIButton? {
+                    WindowAccessibilityTree.elements(in: window).first { $0.accessibilityLabel == "All runs" } as? UIButton
+                }
+                try await readTestProgress("the runs were not read") { link() != nil }
+                link()?.sendActions(for: .touchUpInside)
+            }
             let wanted = try #require(Self.sentences[state])
             func missing() -> [String] {
                 window.layoutIfNeeded()
@@ -550,7 +574,8 @@ struct FlowTroubleRenderTests {
             _ = await WatchTestSupport.eventually { missing().isEmpty }
             #expect(missing().isEmpty, "\(missing()) missing in \(UIKitComparison.visibleTexts(in: window))")
             let cut = UIKitComparison.truncations(in: window)
-            #expect(cut.isEmpty, "\(state.rawValue): \(cut.map(\.text))")
+            // A row has one line for its reason, and the page behind it has all of it. The largest letters wrap in the list, too.
+            #expect(cut.isEmpty || state == .rows && category == .large, "\(state.rawValue): \(cut.map(\.text))")
             if let folder {
                 let name = "\(state.rawValue)-\(style == .dark ? "dark" : "light")-\(category == .large ? "normal" : "largest")"
                 // A window much taller than the screen can't always be drawn, and the words don't depend on the picture.

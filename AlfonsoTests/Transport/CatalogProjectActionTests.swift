@@ -37,7 +37,7 @@ import UIKit
         case "no-kind":
             #expect(review.subject == .kind(domain: nil, title: "Not set"))
             #expect(CatalogProjectSheet.question(review.subject) == "Clear the project kind?")
-            #expect(CatalogProjectSheet.confirmTitle(review.subject) == "Clear kind, then verify it’s you")
+            #expect(CatalogProjectSheet.confirmTitle(review.subject) == "Clear kind")
         case "kind-count-unavailable": #expect(review.effect == .kind(.unknown))
         default: #expect(review.effect == .kind(.stopsSaving))
         }

@@ -263,10 +263,10 @@ extension CatalogProjectSheet {
 
     static func confirmTitle(_ subject: Action.Subject) -> String {
         switch subject {
-        case .kind(nil, _): VerificationWords.after(String(localized: .Catalog.projectClearKind))
-        case .kind: VerificationWords.after(String(localized: .Catalog.projectChangeKind))
-        case .pack(_, let title, _, _): VerificationWords.after(String(localized: .Catalog.makeupUse(choice: title)))
-        case .followDefault: VerificationWords.after(String(localized: .Catalog.projectUseDefault))
+        case .kind(nil, _): String(localized: .Catalog.projectClearKind)
+        case .kind: String(localized: .Catalog.projectChangeKind)
+        case .pack(_, let title, _, _): String(localized: .Catalog.makeupUse(choice: title))
+        case .followDefault: String(localized: .Catalog.projectUseDefault)
         }
     }
 

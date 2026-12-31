@@ -10,6 +10,7 @@ package final class PaperSearchRow: UIView, UITextFieldDelegate {
     private let compactGlyph: Bool
     package var onQuery: ((String) -> Void)?
     package var isEditing: Bool { field.isFirstResponder }
+    package func beginEditing() { field.becomeFirstResponder() }
 
     package init(prompt: String, style: PaperSurface.Style = .warm(radius: 14), compactGlyph: Bool = false) {
         self.compactGlyph = compactGlyph

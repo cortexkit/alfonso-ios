@@ -32,35 +32,31 @@ struct HiringPerson: Sendable {
 
 struct HiringPlace: Sendable {
     enum Kind: Sendable {
-        case project(id: String, head: HiringPerson)
+        /// Without a head, the new Fonso becomes it.
+        case project(id: String, head: HiringPerson?)
         case workspace(id: String, heads: [HiringPerson])
     }
 
     let kind: Kind
     let name: String
     let folders: [String]
+    /// Whether its folder is approved on that computer, which a hire needs.
     var enabled = true
+    /// The workspace a project belongs to.
+    var workspaceID: String? = nil
 
     var isWorkspace: Bool {
         if case .workspace = kind { true } else { false }
     }
-    var title: String {
-        switch kind {
-        case .project(_, let head): String(localized: .Hiring.hirePlaceProject(project: name, name: head.name))
-        case .workspace: String(localized: .Hiring.hirePlaceWorkspace(name: name))
-        }
+    var head: HiringPerson? {
+        if case .project(_, let head) = kind { head } else { nil }
     }
-    var subtitle: String { isWorkspace ? String(localized: .Hiring.hireOnWorkspace(name: name)) : title }
-    var folderNote: String {
-        switch kind {
-        case .project(_, let head): String(localized: .Hiring.hirePlaceProjectFolders(name: head.name))
-        case .workspace: String(localized: .Hiring.hireWorkspaceFoldersNote)
-        }
-    }
+    /// A project's first Fonso can do without words about what it's in charge of: it has the whole project.
+    var needsPurpose: Bool { head != nil }
 
     func placement(reportsTo: String?) -> HiringWire.Placement {
         switch kind {
-        case .project(let id, _): .init(projectID: id, hire: true)
+        case .project(let id, let head): .init(projectID: id, hire: head == nil ? nil : true)
         case .workspace(let id, _): .init(role: "workspace_head", workspaceID: id, reportsTo: reportsTo)
         }
     }
@@ -68,13 +64,21 @@ struct HiringPlace: Sendable {
     static func assemble(fleet: HiringWire.Fleet?, inventory: HiringWire.Inventory?,
                          people: [String: HiringPerson], projectNames: [String: String]) -> [Self] {
         let members = fleet?.agents ?? []
-        let projects = members.compactMap { member -> Self? in
-            guard let project = member.project, member.supervisorAgentId == nil, member.seat == nil,
-                  let person = people[member.agentId],
-                  let name = inventory?.projects.first(where: { $0.projectId == project.id })?.name
-                    ?? projectNames[project.id] else { return nil }
+        let heads = members.filter { $0.project != nil && $0.supervisorAgentId == nil && $0.seat == nil }
+        var projects = heads.compactMap { member -> Self? in
+            guard let project = member.project, let person = people[member.agentId] else { return nil }
+            let listed = inventory?.projects.first { $0.projectId == project.id }
+            guard let name = listed?.name ?? projectNames[project.id] else { return nil }
             return Self(kind: .project(id: project.id, head: person), name: name,
-                        folders: project.roots ?? project.workingRoot.map { [$0] } ?? [])
+                        folders: project.roots ?? project.workingRoot.map { [$0] } ?? [],
+                        workspaceID: listed?.workspaceId ?? member.workspace?.id)
+        }
+        let led = Set(heads.compactMap(\.project?.id))
+        projects += (inventory?.projects ?? []).compactMap { project in
+            // One that has no folder on this computer, though it isn't one without folders, is another computer's.
+            guard !led.contains(project.projectId), let name = project.name, project.rootless == true || !project.folders.isEmpty else { return nil }
+            return Self(kind: .project(id: project.projectId, head: nil), name: name, folders: project.folders,
+                        enabled: project.isApproved, workspaceID: project.workspaceId)
         }
         let workspaces = (inventory?.workspaces ?? []).compactMap { workspace -> Self? in
             let workspaceHeads = members.filter { $0.seat == "workspace_head" && $0.workspace?.id == workspace.workspaceId }
@@ -93,6 +97,12 @@ struct HiringConnection: Sendable {
     func offers(_ operation: FedOperation = .agentHire) async -> Bool {
         if let live = client as? FedManagementClient { return await live.offersProfileOperation(operation.rawValue) }
         return await client.isOperationAvailable(operation.rawValue)
+    }
+
+    /// Whether this phone can hire there. Nil when the computer didn't answer.
+    func offersHiring() async -> Bool? {
+        if client is FedManagementClient { return await client.listsOperation(FedOperation.agentHire.rawValue) }
+        return await offers()
     }
 
     func fleet() async -> HiringWire.Fleet? { await read(.fleetStatus) }

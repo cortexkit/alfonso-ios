@@ -34,20 +34,18 @@ struct HireDecisionPageTests {
                 presentationFinished(from: page)
             })
             let form = try #require(page.presentedViewController as? HiringForm)
-            #expect(form.place.name == "Reef")
-            #expect(form.place.title == "Into Reef · reports to MO")
+            #expect(form.place?.name == "Reef")
             let texts = form.view.descendants.compactMap { ($0 as? UILabel)?.text }
-            #expect(texts.contains("Into Reef · reports to MO\nOn Studio"))
-            #expect(texts.filter { $0 == "On Studio" }.count == 1)
-            #expect(texts.contains("/work/hire-persona/project"))
+            #expect(Set(["Reef", "Studio", "MO"]).isSubset(of: texts))
+            #expect(texts.contains { $0.contains("/work/hire-persona/project") })
             #expect(form.nameEditor.text == "persona-hire")
             #expect(form.purposeEditor.text == "Triage new GitHub issues for this project.")
             try #require(await WatchTestSupport.eventually {
-                form.view.hiringControl("Model")?.accessibilityValue == "Claude Opus 4.7"
-                    && form.view.hiringControl("Issue Triage") != nil
+                form.view.hiringControl("Model")?.accessibilityValue?.hasPrefix("Claude Opus 4.7") == true
+                    && form.view.hiringControl("Kind")?.accessibilityValue?.hasPrefix("Issue Triage") == true
             })
             if replacePersona {
-                try #require(form.view.hiringControl("Issue Triage")).sendActions(for: .touchUpInside)
+                try #require(form.view.hiringControl("Kind")).sendActions(for: .touchUpInside)
                 try #require(await WatchTestSupport.eventually {
                     presentationFinished(from: form)
                 })
@@ -56,7 +54,7 @@ struct HireDecisionPageTests {
                 try #require(await WatchTestSupport.eventually {
                     form.presentedViewController == nil && form.transitionCoordinator == nil && picker.viewIfLoaded?.window == nil
                 })
-                #expect(form.view.hiringControl("SWE head") != nil)
+                #expect(form.view.hiringControl("Kind")?.accessibilityValue?.hasPrefix("SWE head") == true)
             }
             try #require(await WatchTestSupport.eventually {
                 form.view.hiringControl("Hire persona-hire")?.isEnabled == true

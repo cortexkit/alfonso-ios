@@ -177,8 +177,8 @@ final class GPTLiveRig {
     var audioActive = true { didSet { refresh() } }
     var foreground = true { didSet { refresh() } }
 
-    static func make(route: Data = GPTLiveRig.route, capable: Bool = true) async throws -> GPTLiveRig {
-        try GPTLiveRig(harness: await GeminiCallHarness.make(), route: route, capable: capable)
+    static func make(route: Data = GPTLiveRig.route, capable: Bool = true, catalog: GeminiGateFixture.Catalog = .full) async throws -> GPTLiveRig {
+        try GPTLiveRig(harness: await GeminiCallHarness.make(catalog: catalog), route: route, capable: capable)
     }
 
     private init(harness: GeminiCallHarness, route: Data, capable: Bool) throws {

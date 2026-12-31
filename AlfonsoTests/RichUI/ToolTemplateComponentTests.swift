@@ -212,8 +212,7 @@ extension EngineTests.ToolTemplateComponentTests {
         defer { window.isHidden = true }
         #expect(view.label.text == "0:00")
         now = 3_100
-        try await Task.sleep(for: .milliseconds(1_100))
-        #expect(view.label.text == "0:02")
+        #expect(await WatchTestSupport.eventually { view.label.text == "0:02" })
         #expect(stopped.label.text == "0:01")
         #expect(view.frame.size == box.size)
     }

@@ -34,7 +34,7 @@ enum ApprovalPageTestsHelpers {
             openedAt = nowMs ?? ((wire["createdAtMs"] as? NSNumber)?.int64Value ?? 0) + 1_000
             self.openText = openText
             machine = try Rules(now: .init(steady: steady, real: openedAt), transfers: [])
-            _ = try machine.know(.init(languages: languages, device: .iphone, check: ownerCheck.inWords, computers: ["studio": computer], fonsos: fonsos,
+            _ = try machine.know(.init(languages: languages, device: .iphone, check: .sign, computers: ["studio": computer], fonsos: fonsos,
                                        projects: projects))
             view = ApprovalPageView(actions: .init(tell: { [weak self] in self?.tell($0) }), now: { [weak self, instant = now] in self?.now ?? instant }, directory: directory,
                                     ownerCheck: ownerCheck, factsExpanded: factsExpanded)

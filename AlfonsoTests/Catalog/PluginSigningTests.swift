@@ -11,7 +11,7 @@ import UIKit
 struct PluginSigningTests {
     private typealias P = PluginSamples
     private typealias Row = PluginComputer.Row
-    private static let press = "Allow with Face ID"
+    private static let press = "Allow, then verify it’s you"
     private static let notes = Row(package: P.notes, title: "Notes")
     private static let mail = Row(package: P.mail, title: "Mail")
 

@@ -7,7 +7,8 @@ struct FlowsAgentChoice: Identifiable, Equatable {
     let computerID: String?
 }
 
-/// Every flow on the paired computers, filtered at the existing model.
+/// The automations on the paired computers: what needs the person, then what runs, in one row for each kind. The shared rules say what
+/// stands where (``AutomationRowMaker``), and this page draws it.
 final class FlowsPage: MenuScrollPage {
     override var reusesTextMeasurements: Bool { true }
     private enum Placeholder: Equatable {
@@ -26,14 +27,14 @@ final class FlowsPage: MenuScrollPage {
     private var sceneState: UIScene.ActivationState
     private var shown = false
     private var templateRead: Task<Void, Never>?
-    private var selectedTab: FlowBrowserTab = .flows
-    private var queries: [FlowBrowserTab: String] = [:]
-    private var filter: FlowListFilter = .all
-    private lazy var controls = FlowBrowserControls(onTab: { [weak self] in self?.selectTab($0) }, onQuery: { [weak self] in
-        guard let self, queries[selectedTab] != $0 else { return }
-        queries[selectedTab] = $0
+    private weak var templatesPage: AutomationTemplatesPage?
+    private var query = ""
+    private let places = AutomationPlaces()
+    private lazy var controls = FlowBrowserControls { [weak self] in
+        guard let self, query != $0 else { return }
+        query = $0
         refresh()
-    })
+    }
 
     init(model: FlowsModel, agents: [FlowsAgentChoice] = [], sceneState: UIScene.ActivationState = .foregroundActive,
           agentName: @escaping (String) -> String? = { AgentCreatureDirectory.shared.entry(agentID: $0)?.name },
@@ -61,7 +62,6 @@ final class FlowsPage: MenuScrollPage {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        scroll.rowGap = 10
         scroll.keyboardDismissMode = .interactive
         NotificationCenter.default.addObserver(self, selector: #selector(keyboardFrameChanged(_:)),
             name: UIResponder.keyboardWillChangeFrameNotification, object: nil)
@@ -100,6 +100,7 @@ final class FlowsPage: MenuScrollPage {
         model.setSceneActive(state == .foregroundActive)
         if state == .foregroundActive {
             refreshCatalog()
+            templatesPage?.read()
         } else {
             templateRead?.cancel()
             templateRead = nil
@@ -119,103 +120,99 @@ final class FlowsPage: MenuScrollPage {
         return .reading
     }
 
-    private struct RenderState: Equatable {
-        let served: [String: FlowsModel.Served]
-        let unfiltered: [String: FlowOverview]
-        let answered: Set<String>
-        let watched: Set<String>
-        let catalog: [String: FlowCatalog.Entry]
-        let reviews: [String: AutomationReview]
-        let held: [String: [String: AutomationReview.Held]]
-        let modelFilter: FlowsModel.Filter
-        let listFilter: FlowListFilter
-        let tab: FlowBrowserTab
+    /// Everything that the page shows. A new minute draws nothing while it changes none of the words.
+    private struct Shown: Equatable {
+        var placeholder: Placeholder?
+        var unreadReasons: [String: Trouble.Causes] = [:]
+        var reviews: [AutomationReview] = []
+        var notes: [FlowPresentation.ListNote] = []
+        var cards: [AutomationCard] = []
+        /// Why there are no rows.
+        var empty: String?
+        var below: [String] = []
+        var filter: FlowsModel.Filter
+        var filterTitle: String
+        var workspaces: [FlowsModel.WorkspaceChoice]
         let query: String
-        let minute: Double
-        let zone: String?
+        var pictures: [ObjectIdentifier?] = []
     }
 
-    private var query: String { queries[selectedTab, default: ""] }
+    private var prepared: Shown?
 
     override func renderToken() -> MenuRenderToken {
-        MenuRenderToken(RenderState(served: model.served, unfiltered: model.unfilteredOverviews,
-            answered: model.answeredComputers, watched: model.watched, catalog: catalog.entries, reviews: model.reviews.open, held: model.reviews.held,
-            modelFilter: model.filter,
-            listFilter: filter, tab: selectedTab, query: query, minute: floor(now.timeIntervalSince1970 / 60), zone: zoneID()))
+        let shown = prepare()
+        prepared = shown
+        return MenuRenderToken(shown)
+    }
+
+    private func prepare() -> Shown {
+        var shown = Shown(filter: model.filter, filterTitle: filterTitle, workspaces: model.workspaces, query: query)
+        shown.placeholder = placeholder
+        guard shown.placeholder == nil else {
+            shown.unreadReasons = model.served.compactMapValues(\.causes)
+            return shown
+        }
+        // The cards stand there under every filter: until the choice is made, none of that computer's automations runs.
+        shown.reviews = model.computers.compactMap { model.reviews.open[$0.id] }
+        shown.notes = notesAbove
+        let rows = browser.locatedFlows(unfiltered: false), search = PermissionSearch(query)
+        let maker = browser.rows(rows, now: now, places: places)
+        if search.isEmpty {
+            let removed = model.filter == .none && model.unfilteredOverviews.values.contains { ($0.removedCount ?? 0) > 0 }
+            let main = maker.main(removed: removed, links: true)
+            shown.cards = main.cards
+            if main.isEmpty, !removed, model.unreadable.isEmpty { shown.empty = emptyText }
+        } else {
+            shown.cards = maker.foundCards(query)
+            if shown.cards.isEmpty { shown.empty = String(localized: .Flows.flowsNoMatch(query: query)) }
+        }
+        shown.below = model.unreadable.map { FlowPresentation.unreadable($0.count, computerName: $0.computer.name) }
+        if model.membershipUnavailable {
+            let scope = model.computersInScope
+            shown.below.append(Self.membershipNote(computerName: scope.count == 1 ? scope.first?.name : nil))
+        }
+        shown.pictures = browser.pictures(of: shown.cards)
+        return shown
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let layout = FlowBrowserLayout(width: width, category: category)
-        let height = controls.configure(layout: layout, tab: selectedTab, query: query, filterTitle: filterTitle, menu: filterMenu())
+        let shown = prepared ?? prepare(), layout = FlowBrowserLayout(width: width, category: category)
+        let height = controls.configure(layout: layout, query: query, filterTitle: shown.filterTitle,
+                                        isFiltered: shown.filter != .none, menu: filterMenu())
         let tools = MenuBox(size: CGSize(width: width, height: height)) { [controls] in controls }
             .retainingView(for: "flow-browser-controls")
-        if selectedTab == .templates, !model.answeredComputers.isEmpty || !catalog.index(computers: model.computers).listed.isEmpty {
-            return [tools] + templates(layout)
+        if let placeholder = shown.placeholder { return [tools, placeholderBox(placeholder, width: width).inset(top: 118)] }
+        var boxes = [tools, .empty(20)]
+        for review in shown.reviews { boxes += [reviewCard(review, layout: layout), .empty(20)] }
+        let causes = CauseText(now: now)
+        for note in shown.notes {
+            boxes += [layout.note(note.text).speaking(note.text, reason: note.reason, text: causes).inset(x: 4, width: width), .empty(12)]
         }
-        if let placeholder { return [tools, placeholderBox(placeholder, width: width).inset(top: 108)] }
-        if selectedTab == .templates { return [tools] + templates(layout) }
-        return [tools] + flows(layout)
+        // A heading comes next. So close to it, the last note would look like its first line.
+        if !shown.notes.isEmpty { boxes.append(.empty(8)) }
+        if let empty = shown.empty {
+            boxes += [MenuBox.text(empty, layout.bodyFont, PaperPalette.inkSoft, width: width - 8).inset(x: 4, width: width), .empty(20)]
+        }
+        boxes += AutomationRowLayout(layout: layout, search: PermissionSearch(query), causes: browser.words(now: now).causes, avatar: avatar) {
+            [weak self] in self?.open($0)
+        }.boxes(shown.cards)
+        return boxes + shown.below.flatMap { [layout.note($0).inset(x: 4, width: width), .empty(12)] }
     }
 
-    private func flows(_ layout: FlowBrowserLayout) -> [MenuBox] {
-        var rows: [MenuBox] = []
+    /// How old the list is, and which computers it lacks.
+    private var notesAbove: [FlowPresentation.ListNote] {
+        var notes: [FlowPresentation.ListNote] = []
         if let checked = model.served.values.compactMap({ $0.overview?.asOfMs }).max(), checked > 0 {
             // An open watch would have said what changed since its last frame.
             let isCurrent = model.computersInScope.contains { model.watched.contains($0.id) && model.served[$0.id]?.overview != nil }
             let date = isCurrent ? now : Date(timeIntervalSince1970: Double(checked) / 1_000)
-            rows.append(layout.note(CheckedTime.checked(date, now: now)).inset(bottom: 3))
+            if now.timeIntervalSince(date) >= CheckedTime.saysItsAge { notes.append(.init(text: CheckedTime.checked(date, now: now))) }
         }
-        // They stand there under every filter: until the choice is made, none of that computer's automations runs.
-        rows += model.computers.compactMap { model.reviews.open[$0.id] }.map { reviewCard($0, layout: layout) }
-        let search = PermissionSearch(query)
-        let lookup = browser.lookup(now: now)
-        let groups = browser.groups(lookup: lookup)
-        let narrowed = !search.isEmpty || filter != .all || model.filter != .none
-        var hasResults = false
-        for group in groups {
-            let located = group.copies.filter { filter.includes($0.flow) && lookup.matches($0, group: group, search: search) }
-            guard !located.isEmpty else { continue }
-            hasResults = true
-            if group.id.order == 2, let copy = located.first {
-                rows.append(copyCard(copy, style: .standalone, layout: layout, lookup: lookup, search: search))
-            } else if narrowed {
-                let heading = layout.heading(group.title, search: search)
-                let label = filter == .failed ? layout.note(String(localized: .Flows.flowsFailedOf(count: String(located.count), all: String(group.copies.count)))) : nil
-                rows.append(MenuBox.column([heading, label].compactMap { $0 }, gap: 4).inset(top: 10))
-                rows += located.map { copyCard($0, style: .search, layout: layout, lookup: lookup, search: search) }
-            } else {
-                rows.append(layout.group(group, personaName: personaName, showComputer: model.computers.count > 1) {
-                    [weak self] in self?.openGroup(group)
-                })
+        return notes + model.computersInScope.compactMap { computer in
+            model.served[computer.id].flatMap {
+                FlowPresentation.gap($0, computerName: computer.name, showComputer: model.computers.count > 1, now: now)
             }
         }
-        if !hasResults {
-            if !search.isEmpty { rows.append(layout.note(String(localized: .Flows.flowsNoMatch(query: query)))) }
-            else if groups.isEmpty, model.unreadable.isEmpty { rows.append(layout.note(emptyText)) }
-        }
-        rows += model.unreadable.map { layout.note(FlowPresentation.unreadable($0.count, computerName: $0.computer.name)) }
-        if model.membershipUnavailable {
-            let scope = model.computersInScope
-            rows.append(layout.note(Self.membershipNote(computerName: scope.count == 1 ? scope.first?.name : nil)))
-        }
-        for computer in model.computersInScope {
-            guard let served = model.served[computer.id] else { continue }
-            if let gap = FlowPresentation.gap(served, computerName: computer.name, showComputer: model.computers.count > 1, now: now) {
-                rows.append(layout.note(gap.text).speaking(gap.text, reason: gap.reason, text: CauseText(now: now)))
-            }
-        }
-        if !narrowed {
-            let counts = model.unfilteredOverviews.compactMapValues(\.removedCount)
-            let total = counts.values.reduce(0, +)
-            if total > 0 {
-                let title = String(localized: .Flows.flowsRemoved(total: String(total)))
-                let arrow = MenuBox.icon("chevron.right", size: 12, weight: .semibold)
-                let label = MenuBox.text(title, layout.titleFont, PaperPalette.ink, width: layout.width - 44)
-                let content = MenuBox.line([label, arrow], gap: 8).inset(x: 14, top: 11, bottom: 11, width: layout.width)
-                rows.append(content.card(FlowBrowserLayout.panel).action(title) { [weak self] in self?.openRemoved(counts) })
-            }
-        }
-        return rows
     }
 
     private func reviewCard(_ review: AutomationReview, layout: FlowBrowserLayout) -> MenuBox {
@@ -233,67 +230,30 @@ final class FlowsPage: MenuScrollPage {
         } notListed: { reviews.notListed($0, of: $1, on: computer) })
     }
 
-    private func templates(_ layout: FlowBrowserLayout) -> [MenuBox] {
-        let search = PermissionSearch(query)
-        let index = catalog.index(computers: model.computers)
-        var rows = index.listed.compactMap { item -> MenuBox? in
-            let makers = FlowPresentation.makers(item.template.madeBy, personaName: personaName)
-            let fields = [item.title, item.id, item.template.purpose ?? "", makers]
-            guard search.matches(fields.joined(separator: " ")) else { return nil }
-            return layout.template(item, makers: makers, showComputer: model.computers.count > 1, search: search) {
-                [weak self] in self?.openTemplate(item)
-            }
+    private var filterTitle: String {
+        switch model.filter {
+        case .none: String(localized: .Flows.flowEveryFonso)
+        case let .agent(id, _): agentName(id) ?? id
+        case let .workspace(id): name(ofWorkspace: model.workspaces.first { $0.id == id })
         }
-        func names(_ entry: FlowCatalog.Entry?) -> [String] { catalog.names(entry, computers: model.computers, answered: model.answeredComputers) }
-        if rows.isEmpty {
-            let answered = catalog.entries.values.contains { if case .available = $0 { return true }; return false }
-            if !names(nil).isEmpty { return [placeholderBox(.reading, width: layout.width).inset(top: 108)] }
-            if answered { rows.append(layout.note(search.isEmpty ? String(localized: .Flows.flowsNoTemplates) : String(localized: .Flows.flowsNoTemplateMatch(query: query)))) }
-        }
-        rows += names(.unavailable).map { layout.note(String(localized: .Flows.flowNoteNoTemplates(computer: $0))) }
-        let unread = names(.failed)
-        rows += unread.map { layout.note(String(localized: .Flows.flowsTemplatesUnread(computer: $0))) }
-        if !unread.isEmpty { rows.append(tryAgain(layout.width) { [weak self] in
-            // Another computer may keep the reading open for long.
-            self?.templateRead?.cancel()
-            self?.templateRead = nil
-            self?.refreshCatalog()
-        }) }
-        return rows
     }
 
-    private var filterTitle: String {
-        let alfonso: String? = switch model.filter {
-        case .none: nil
-        case let .agent(id, _): agentName(id) ?? id
-        case let .workspace(id): model.workspaces.first { $0.id == id }?.name ?? String(localized: .Flows.flowAWorkspace)
-        }
-        if filter == .all { return alfonso ?? String(localized: .Flows.flowsAll) }
-        return [filter.title, alfonso].compactMap { $0 }.joined(separator: " · ")
+    private func name(ofWorkspace choice: FlowsModel.WorkspaceChoice?) -> String {
+        FlowPresentation.displayText(choice?.name) ?? String(localized: .Flows.flowAWorkspace)
     }
 
     private func filterMenu() -> UIMenu {
-        let states = FlowListFilter.allCases.map { choice in
-            UIAction(title: choice.title, state: choice == filter ? .on : .off) { [weak self] _ in
-                self?.selectState(choice)
-            }
-        }
         func option(_ title: String, _ choice: FlowsModel.Filter) -> UIAction {
             UIAction(title: title, state: model.filter == choice ? .on : .off) { [weak self] _ in
                 self?.model.setFilter(choice)
                 self?.refresh()
             }
         }
-        let alfonsos = [option(String(localized: .Flows.flowEveryFonso), .none)] + agents.map {
+        let fonsos = [option(String(localized: .Flows.flowEveryFonso), .none)] + agents.map {
             option($0.name, .agent(id: $0.id, computerID: $0.computerID))
         }
-        return UIMenu(children: [UIMenu(options: .displayInline, children: states), UIMenu(options: .displayInline, children: alfonsos)])
-    }
-
-    func selectState(_ state: FlowListFilter) {
-        guard state != filter else { return }
-        filter = state
-        refresh()
+        let workspaces = model.workspaces.map { option(name(ofWorkspace: $0), .workspace(id: $0.id)) }
+        return UIMenu(children: [fonsos, workspaces].filter { !$0.isEmpty }.map { UIMenu(options: .displayInline, children: $0) })
     }
 
     /// Why no computer's list could be read, or nothing if none of them has said it.
@@ -319,7 +279,7 @@ final class FlowsPage: MenuScrollPage {
         let reasons = placeholder == .failed ? unreadReasons(width: width) : []
         let content: [MenuBox] = switch placeholder {
         case .reading:
-            [.spinner(), .text(String(localized: selectedTab == .templates ? .Flows.flowsReadingTemplates : .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
+            [.spinner(), .text(String(localized: .Flows.flowsReading), FlowRow.meta, PaperPalette.inkSoft, width: width)]
         case .unavailable(let message):
             [.workflowIcon(),
              .text(message, PaperText.font(15), PaperPalette.inkSoft, width: width, alignment: .center)]
@@ -338,30 +298,14 @@ final class FlowsPage: MenuScrollPage {
 
     private var browser: FlowBrowserData {
         FlowBrowserData(model: model, catalog: catalog, zoneID: zoneID, agentName: agentName,
-                        personaName: personaName, avatar: avatar, configurationTarget: configurationTarget, openPlace: openPlace)
+                        personaName: personaName, avatar: avatar, configurationTarget: configurationTarget, openPlace: openPlace,
+                        isActive: { [weak self] in self?.sceneState == .foregroundActive })
     }
 
     /// Opens the place of a button beside a reason. Without it there are no such buttons.
     var openPlace: ((TroublePlace) -> Void)?
 
     var configurationTarget: ((String, String) -> (ConfigurationClient, ConfigurationModel.Agent)?)?
-
-    private func copyCard(_ copy: LocatedFlow, style: FlowBrowserLayout.CopyStyle, layout: FlowBrowserLayout,
-                          lookup: FlowLookup, search: PermissionSearch) -> MenuBox {
-        layout.copy(copy, lookup: lookup, personaName: personaName, style: style, now: now,
-                    showComputer: model.computers.count > 1, search: search, avatar: avatar) { [weak self] in
-            guard let self else { return }
-            browser.open(copy, from: self)
-        }
-    }
-
-    private func selectTab(_ tab: FlowBrowserTab) {
-        guard selectedTab != tab else { return }
-        selectedTab = tab
-        if tab == .templates { refreshCatalog() }
-        scroll.setContentOffset(.zero, animated: false)
-        refresh()
-    }
 
     private func refreshCatalog() {
         guard shown, sceneState == .foregroundActive, templateRead == nil else { return }
@@ -371,17 +315,19 @@ final class FlowsPage: MenuScrollPage {
         }
     }
 
-    private func openGroup(_ group: FlowDisplayGroup) {
-        openFlowPage(FlowGroupPage(group: group, browser: browser, clock: clock))
-    }
-
-    private func openTemplate(_ item: FlowCatalogIndex.Listed) {
-        openFlowPage(FlowTemplatePage(item: item, browser: browser, clock: clock))
-    }
-
-    private func openRemoved(_ counts: [String: Int]) {
-        let model = RemovedFlowsModel(computers: model.computers, counts: counts, older: model.older)
-        openFlowPage(RemovedFlowsPage(model: model, browser: browser, clock: clock))
+    private func open(_ target: AutomationRow.Target) {
+        switch target {
+        case .removed:
+            let counts = model.unfilteredOverviews.compactMapValues(\.removedCount)
+            openFlowPage(RemovedFlowsPage(model: RemovedFlowsModel(computers: model.computers, counts: counts, older: model.older),
+                                          browser: browser, clock: clock))
+        case .paused: openFlowPage(PausedAutomationsPage(browser: browser, clock: clock))
+        case .templates:
+            let page = AutomationTemplatesPage(browser: browser, clock: clock)
+            templatesPage = page
+            openFlowPage(page)
+        case .kind, .automation, .template: browser.open(target, from: self)
+        }
     }
 
     nonisolated static func membershipNote(computerName: String?) -> String {
@@ -390,7 +336,7 @@ final class FlowsPage: MenuScrollPage {
 
     private var emptyText: String {
         switch model.filter {
-        case .none: model.showRemoved ? String(localized: .Flows.flowsNoneHere) : String(localized: .Flows.flowsNone)
+        case .none: String(localized: model.showRemoved ? .Flows.flowsNoneHere : .Flows.flowsNoneYet)
         case .workspace: String(localized: .Flows.flowsNoneReachWorkspace)
         case .agent: String(localized: .Flows.flowsNoneReach)
         }

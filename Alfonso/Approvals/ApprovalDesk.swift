@@ -310,7 +310,7 @@ final class ApprovalDesk {
             for id in [names.machineIDs[key], vaultIDs[key]].compactMap({ $0 }) { computers[id] = name }
         }
         return Rules.App(languages: Bundle.main.preferredLocalizations, device: UIDevice.current.userInterfaceIdiom == .pad ? .ipad : .iphone,
-                         check: DeviceOwnerCheck.current().inWords, computers: computers, fonsos: names.fonsos, projects: names.projects,
+                         check: .sign, computers: computers, fonsos: names.fonsos, projects: names.projects,
                          workspaces: names.workspaces, providers: ProviderNames.byID, saved: names.saved)
     }
 
@@ -350,15 +350,4 @@ struct ServedCard: Equatable, Sendable {
     /// Each reading carries the time at which it was served, so two readings of one unchanged card always differ. Whether a card has changed is
     /// said by what is read from it.
     static func == (_: Self, _: Self) -> Bool { true }
-}
-
-extension DeviceOwnerCheck {
-    /// Its name in the sentences of the shared rules.
-    var inWords: ApprovalMachine.App.Check {
-        switch self {
-        case .faceID: .faceID
-        case .touchID: .touchID
-        case .passcode: .screenLock
-        }
-    }
 }

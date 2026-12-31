@@ -1,146 +1,20 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "cancel": {
-      "comment": "Button that closes the form or the list of places without hiring anybody.",
+    "hire_another_look": {
+      "comment": "A button beside the new Fonso's creature: draws another one.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cancel"
+            "value": "Another look"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vazgeç"
-          }
-        }
-      }
-    },
-    "conn_on_computer": {
-      "comment": "The computer on which the new Fonso will work. Stands on a line of its own under the title and above the folders. computer: the computer’s name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "On %(computer)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(computer)@ bilgisayarında"
-          }
-        }
-      }
-    },
-    "hire_a_fonso_title": {
-      "comment": "Title of the form for a new Fonso, and of the list of places where one can be hired; a command.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hire a Fonso"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonso işe al"
-          }
-        }
-      }
-    },
-    "hire_also_on": {
-      "comment": "Line under a place where a Fonso can be hired: the same project or workspace is on this computer, too. name: the computer’s name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also on %(name)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ bilgisayarında da var"
-          }
-        }
-      }
-    },
-    "hire_also_on_unreachable": {
-      "comment": "Line under a place where a Fonso can be hired: the same project or workspace is on this computer, too, which can’t be reached right now. name: the computer’s name, such as Studio.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Also on %(name)@ (away)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%(name)@ bilgisayarında da var (ulaşılamıyor)"
-          }
-        }
-      }
-    },
-    "hire_avatar": {
-      "comment": "Label above the drawn picture of the new Fonso.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avatar"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Avatar"
-          }
-        }
-      }
-    },
-    "hire_avatar_another": {
-      "comment": "Button beside the drawn picture of the new Fonso that draws a different one.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Another"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başkasını çiz"
-          }
-        }
-      }
-    },
-    "hire_avatar_wild": {
-      "comment": "The kind of the drawn picture: a creature made at random. The word stands beside it.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wild"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yabani"
+            "value": "Başka görünüm"
           }
         }
       }
@@ -199,6 +73,24 @@
         }
       }
     },
+    "hire_choose": {
+      "comment": "In place of a project or workspace that isn't picked yet. A tap opens the list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seç…"
+          }
+        }
+      }
+    },
     "hire_closing_fine": {
       "comment": "Line under the steps while a hire is under way. “This” is the page.",
       "extractionState": "manual",
@@ -213,6 +105,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bu sayfayı kapatsanız da işe alım sürer."
+          }
+        }
+      }
+    },
+    "hire_computer": {
+      "comment": "A row of the form: the computer on which the new Fonso runs.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilgisayar"
           }
         }
       }
@@ -267,24 +177,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(name)@ oluşturuldu, ama henüz sohbeti yok."
-          }
-        }
-      }
-    },
-    "hire_folders_label": {
-      "comment": "Label above the computer and the folders in which the new Fonso will work.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Works in"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çalışacağı yer"
           }
         }
       }
@@ -357,6 +249,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sorumluluk alanı"
+          }
+        }
+      }
+    },
+    "hire_kind": {
+      "comment": "A row of the form, and the title of the list it opens: which kind of Fonso it is.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tür"
           }
         }
       }
@@ -451,6 +361,24 @@
         }
       }
     },
+    "hire_new_fonso": {
+      "comment": "The title of the form that makes a new Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni Fonso"
+          }
+        }
+      }
+    },
     "hire_not_offered": {
       "comment": "Why a hire didn’t happen: the computer doesn’t let this phone hire. computer: the computer’s name, such as Studio.",
       "extractionState": "manual",
@@ -469,38 +397,20 @@
         }
       }
     },
-    "hire_on_workspace": {
-      "comment": "Line under the title of the form that hires a workspace head: where the new Fonso will work. name: the workspace’s name.",
+    "hire_own_folder": {
+      "comment": "Below the place of a new Fonso whose project has no folder. %(computer)@ is the computer's name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "On the %(name)@ workspace"
+            "value": "It gets a private folder of its own on %(computer)@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ çalışma alanında"
-          }
-        }
-      }
-    },
-    "hire_persona": {
-      "comment": "Label above the chosen persona, the set of behaviour and settings for the new Fonso, and title of the list to choose from.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Persona"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Persona"
+            "value": "%(computer)@ üzerinde kendine ait özel bir klasörü olur."
           }
         }
       }
@@ -523,56 +433,92 @@
         }
       }
     },
-    "hire_place_project": {
-      "comment": "A place where a new Fonso can be hired: into a project, under the Fonso that heads it. project: the project’s name; name: the name of that Fonso, such as MC.",
+    "hire_places_asking": {
+      "comment": "Below the places where a new Fonso can work, while computers are still being asked. computers is one name or a list of names.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Into %(project)@ · reports to %(name)@"
+            "value": "Asking %(computers)@…"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(project)@ projesine · bağlı olduğu Fonso: %(name)@"
+            "value": "%(computers)@ yanıtı bekleniyor…"
           }
         }
       }
     },
-    "hire_place_project_folders": {
-      "comment": "Note under the folders in the form. “It” is the new Fonso; workers are helpers that a Fonso starts. name: the Fonso that heads the project, such as MC.",
+    "hire_places_none": {
+      "comment": "In place of the list, when no computer has a project or workspace for a new Fonso.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The project’s folders. It changes code through workers, as %(name)@ does."
+            "value": "There's no project yet that a new Fonso can work in."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Projenin klasörleri. %(name)@ gibi yeni Fonso da kod değişikliklerini yardımcı ajanlarla yapar."
+            "value": "Yeni bir Fonso'nun çalışabileceği bir proje henüz yok."
           }
         }
       }
     },
-    "hire_place_workspace": {
-      "comment": "A place where a new Fonso can be hired: as the head of a workspace, which is a group of projects. name: the workspace’s name.",
+    "hire_places_not_offered": {
+      "comment": "Below the places where a new Fonso can work, when a computer doesn't let this phone hire.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "A workspace head for the %(name)@ workspace"
+            "value": "You can't hire a Fonso on %(computer)@ from this phone. CortexKit may need an update there."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ çalışma alanına sorumlu Fonso"
+            "value": "Bu telefondan %(computer)@ üzerinde Fonso işe alınamaz. Oradaki CortexKit'in güncellenmesi gerekebilir."
+          }
+        }
+      }
+    },
+    "hire_places_silent": {
+      "comment": "Below the places where a new Fonso can work, when a computer didn't answer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ didn't answer. Its projects are missing here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(computer)@ yanıt vermedi. Projeleri burada eksik."
+          }
+        }
+      }
+    },
+    "hire_project": {
+      "comment": "A row of the form, and the title of the list it opens: the project in which the new Fonso works.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Project"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Proje"
           }
         }
       }
@@ -613,24 +559,6 @@
         }
       }
     },
-    "hire_runner": {
-      "comment": "Label above the program that runs the new Fonso’s chats, such as OpenCode, and title of the list to choose from.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Runner"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Çalıştıran program"
-          }
-        }
-      }
-    },
     "hire_runs_on": {
       "comment": "Label above the program and the AI model that the new Fonso uses; not a computer.",
       "extractionState": "manual",
@@ -645,6 +573,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Çalıştıran program"
+          }
+        }
+      }
+    },
+    "hire_search": {
+      "comment": "In the empty search field of a list.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ara"
           }
         }
       }
@@ -753,6 +699,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Adsız bilgisayar"
+          }
+        }
+      }
+    },
+    "hire_what_in_charge": {
+      "comment": "Above the field in which the person says what the new Fonso does.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "What is it in charge of?"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neden sorumlu olacak?"
           }
         }
       }
@@ -1405,20 +1369,38 @@
         }
       }
     },
-    "hire_workspace_folders_note": {
-      "comment": "Note under the folder in the form that hires a workspace head. “It” is the new Fonso; project heads are the Fonsos in charge of a project; workers are helpers that a Fonso starts.",
+    "hire_works_in": {
+      "comment": "Below the place of a new Fonso. %(folders)@ is the project's folder, or a list of them.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The workspace's folder. It can start and read this workspace's project heads and message anyone here. It starts no workers."
+            "value": "It works in %(folders)@."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Çalışma alanının klasörü. Yeni Fonso bu çalışma alanındaki proje sorumlularını başlatabilir, yazdıklarını okuyabilir ve buradaki herkese mesaj gönderebilir. Yardımcı ajan başlatmaz."
+            "value": "Çalıştığı klasör: %(folders)@"
+          }
+        }
+      }
+    },
+    "hire_workspace": {
+      "comment": "A row of the form, and the title of the list it opens: a group of projects.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workspace"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çalışma alanı"
           }
         }
       }

@@ -183,8 +183,20 @@ enum HiringWire {
             var usable: Bool { root != nil && approval?.state == "approved" }
         }
         struct Project: Decodable, Sendable {
+            struct Root: Decodable, Sendable {
+                let root: String?
+                let approval: Workspace.Approval?
+            }
             let projectId: String
             let name: String?
+            let workspaceId: String?
+            /// It works in a folder that the computer makes for each of its Fonsos.
+            let rootless: Bool?
+            let roots: [String]?
+            let rootRecords: [Root]?
+
+            var folders: [String] { roots ?? [] }
+            var isApproved: Bool { rootless == true || rootRecords?.contains { $0.approval?.state == "approved" } == true }
         }
         let workspaces: [Workspace]
         let projects: [Project]

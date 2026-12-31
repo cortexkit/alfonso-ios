@@ -176,31 +176,38 @@ struct ListedArtifactPageTests {
 
     // MARK: The reader
 
-    /// A tapped row asks the computer about the artifact before anything
-    /// opens, as every row does. Only a row the tab marks as a page opens the
-    /// artifact on its page; one the computer doesn't confirm opens nothing.
-    @Test func aListedRowOpensOnItsPageOnlyOnceTheComputerConfirmsIt() async throws {
+    /// A tapped row asks the computer about the artifact before anything opens. One that the computer doesn't confirm opens nothing.
+    @Test func aRowOpensOnlyOnceTheComputerConfirmsIt() async throws {
         let id = "art_00000000000000a1"
         let computer = LinkComputer(artifacts: [
-            id: ArtifactSummary(id: id, title: "notes.html", kind: "file", mime: "text/html", byteCount: 10, url: nil),
+            id: ArtifactSummary(id: id, title: "notes.html", kind: "file", mime: "text/html", byteCount: 10, url: nil, isSealed: true),
         ])
         let scope = ChatLinkScope(client: computer, links: ChatLinks())
         var opened: [ChatDocument] = []
         scope.openDocument = { document, _ in opened.append(document) }
 
-        #expect(!(await scope.confirmAndOpen(.artifact(id: "art_00000000000000ff"), from: nil, asPage: true)))
+        #expect(!(await scope.confirmAndOpen(.artifact(id: "art_00000000000000ff"), from: nil)))
         #expect(opened.isEmpty)
 
-        #expect(await scope.confirmAndOpen(.artifact(id: id), from: nil, asPage: true))
+        #expect(await scope.confirmAndOpen(.artifact(id: id), from: nil))
         #expect(await computer.artifactCalls == ["art_00000000000000ff", id])
         guard case let .artifact(summary)? = opened.last else { Issue.record("nothing opened"); return }
-        #expect(summary.opensAsListedPage)
+        #expect(summary.opensAsPage)
         #expect(summary.ask == nil)
+    }
 
-        // Every other row opens as it always has.
-        #expect(await scope.confirmAndOpen(.artifact(id: id), from: nil))
-        guard case let .artifact(plain)? = opened.last else { Issue.record("nothing opened"); return }
-        #expect(!plain.opensAsListedPage)
+    /// Wherever its link stands, in a chat or in the Artifacts tab, an HTML file that nobody can change any more has a page.
+    @Test func whatTheComputerSaysOfAnArtifactDecidesWhetherItHasAPage() async throws {
+        for (kind, mime, isSealed, opensAsPage) in [
+            ("file", "text/html; charset=utf-8", true, true), ("file", "text/html", false, false), ("file", "image/png", true, false),
+            ("link", "text/html", true, false),
+        ] {
+            let reply = try JSONSerialization.data(withJSONObject: [
+                "artifactId": "art_00000000000000a1", "kind": kind, "mime": mime, "sealed": isSealed, "title": "Notes",
+            ])
+            let summary = try await ReviewTestClient([.data(reply)]).artifactSummary(id: "art_00000000000000a1")
+            #expect(summary.opensAsPage == opensAsPage, "\(kind), \(mime), sealed: \(isSealed)")
+        }
     }
 
     /// The reader reads the artifact's source first, through the checked
@@ -221,7 +228,7 @@ struct ListedArtifactPageTests {
         scope.computerName = "Studio"
         var summary = ArtifactSummary(id: "art_00000000000000a1", title: "notes.html", kind: "file",
                                       mime: "text/html", byteCount: data.count, url: nil)
-        summary.opensAsListedPage = true
+        summary.isSealed = true
         let reader = ChatDocumentReaderModel(document: .artifact(summary), scope: scope)
         await reader.load()
         let page = try #require(reader.page)

@@ -72,8 +72,8 @@ struct ConfigurationAbilityChangesTests {
             run.model.togglePick(try #require(fixture.items[1].picks[section.key]?.first), section: section, ability: row.ability)
         }
         #expect(run.model.draft.needsCheck == !turningOff)
-        let title = turningOff ? "Save" : "Verify it’s you to save"
-        let save = try #require(buttons(in: page).first { $0.configuration?.title == title })
+        let save = try #require(buttons(in: page).first { $0.configuration?.title == "Save" })
+        #expect(save.accessibilityLabel == (turningOff ? "Save" : "Save, then verify it’s you"))
         #expect((save.configuration?.image != nil) == !turningOff)
         try #require(run.model.canSave)
         await run.model.save()

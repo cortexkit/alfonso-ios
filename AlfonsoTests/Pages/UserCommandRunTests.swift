@@ -1,6 +1,7 @@
 import Foundation
 import SubcFed
 import Testing
+import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
@@ -341,8 +342,9 @@ struct UserCommandRunTests {
         #expect(reads.withLock { $0 } == 0)
     }
 
-@Test func theOwnerCheckComesBeforeAnythingIsSent() async throws {
-        let list = #"{"commands":[{"module":"example","command":{"id":"wipe","title":"Wipe cache","summary":"Deletes the cache.","subject":"session","args":[],"effects":["destroys"],"run":{}}}]}"#
+@Test(arguments: ["destroys", "widen"])
+func theOwnerCheckComesBeforeAnythingIsSent(_ effect: String) async throws {
+        let list = #"{"commands":[{"module":"example","command":{"id":"wipe","title":"Wipe cache","summary":"Deletes the cache.","subject":"session","args":[],"effects":["\#(effect)"],"run":{}}}]}"#
         let host = try CommandHost(
             list: Data(list.utf8), previews: [Data(UserCommandRunTestsHelpers.flushAvailable.utf8)], runs: [.reply(Self.scheduled)])
         let ids = RequestIDs()
@@ -352,7 +354,15 @@ struct UserCommandRunTests {
                 reads.withLock { $0 += 1 }
                 return false
             }, pick: "Wipe cache")
-        #expect(palette.picked?.confirmation == .holdThenBiometric)
+        let command = try #require(palette.picked)
+        #expect(command.confirmation == (effect == "destroys" ? .holdThenBiometric : .biometric))
+        let row = CommandComposerRow(frame: .zero)
+        row.configure(command: command, snapshot: try #require(palette.runSnapshot), running: false)
+        let run = try #require(row.subviews.compactMap { $0 as? UIButton }.first { $0.accessibilityIdentifier == "command-run" })
+        #expect(run.configuration?.title == "Run Wipe cache")
+        #expect(run.configuration?.image == UIImage(systemName: DeviceOwnerCheck.current().symbol))
+        #expect(run.accessibilityLabel == "Run Wipe cache, then verify it’s you")
+        #expect(run.accessibilityCustomActions?.first?.name == (effect == "destroys" ? run.accessibilityLabel : nil))
         #expect(reads.withLock { $0 } == 0)
         await palette.run(held: true)
         #expect(await host.runRequests.isEmpty)

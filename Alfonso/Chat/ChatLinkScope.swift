@@ -178,10 +178,7 @@ final class ChatLinkScope {
     }
 
     /// Opens a confirmed link's document, at the line the link names.
-    /// `asPage` opens a confirmed HTML artifact on its page
-    /// (`ArtifactSummary.opensAsListedPage`); the Artifacts tab sets it for a
-    /// sealed HTML file its list named.
-    func openDocument(for target: ChatLinkTarget, from source: UIView?, asPage: Bool = false) {
+    func openDocument(for target: ChatLinkTarget, from source: UIView?) {
         guard let key = CheckKey(target), case let .opens(document) = checks[key] else { return }
         if case let .file(_, line) = target, case let .file(path, _, size) = document {
             openDocument?(.file(path: path, line: line, size: size), source)
@@ -189,10 +186,6 @@ final class ChatLinkScope {
             // The artifact's check is shared by every way it opens; the
             // question it opens from here is this open's alone.
             summary.ask = ask
-            openDocument?(.artifact(summary), source)
-        } else if asPage, case .artifact = target, case var .artifact(summary) = document {
-            // Likewise, opening it on its page is this open's alone.
-            summary.opensAsListedPage = true
             openDocument?(.artifact(summary), source)
         } else {
             openDocument?(document, source)
@@ -235,9 +228,8 @@ final class ChatLinkScope {
     /// A tap means the reader wants it now, so an earlier "no" doesn't stop
     /// the check. Returns false when nothing opened: the computer didn't
     /// confirm it, or it describes nothing the phone can show, or `target` is
-    /// not a file or an artifact. `asPage` opens a confirmed HTML artifact on
-    /// its page (`openDocument(for:from:asPage:)`).
-    func confirmAndOpen(_ target: ChatLinkTarget, from source: UIView?, asPage: Bool = false) async -> Bool {
+    /// not a file or an artifact.
+    func confirmAndOpen(_ target: ChatLinkTarget, from source: UIView?) async -> Bool {
         guard let key = CheckKey(target) else { return false }
         if !opens(target) {
             checks[key] = .checking
@@ -251,7 +243,7 @@ final class ChatLinkScope {
             // What the person has tapped is a row with the artifact's title.
             links.openPage(page, words: artifactTitle(for: target) ?? "", source: source)
         } else {
-            openDocument(for: target, from: source, asPage: asPage)
+            openDocument(for: target, from: source)
         }
         return true
     }

@@ -122,7 +122,7 @@
         38
       ]
     ],
-    "label" : "Verify it’s you to approve",
+    "label" : "Approve, then verify it’s you",
     "readingOrder" : 6,
     "traits" : 257
   },

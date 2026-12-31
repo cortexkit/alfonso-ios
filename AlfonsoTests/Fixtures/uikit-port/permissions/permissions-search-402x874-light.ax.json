@@ -41,33 +41,15 @@
     ],
     "frame" : [
       [
-        20,
-        140
-      ],
-      [
-        362,
-        15.666666666666657
-      ]
-    ],
-    "label" : "Checked just now",
-    "readingOrder" : 2,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         61.99666666666667,
-        181.83166666666665
+        154.165
       ],
       [
         270.00333333333333,
-        19.670000000000016
+        19.669999999999987
       ]
     ],
-    "readingOrder" : 3,
+    "readingOrder" : 2,
     "traits" : 0,
     "value" : "calendar"
   },
@@ -78,7 +60,7 @@
     "frame" : [
       [
         345.5,
-        183.16666666666666
+        155.5
       ],
       [
         17,
@@ -86,6 +68,24 @@
       ]
     ],
     "label" : "Clear search",
+    "readingOrder" : 3,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        208
+      ],
+      [
+        362,
+        36
+      ]
+    ],
+    "label" : "Ada",
     "readingOrder" : 4,
     "traits" : 1
   },
@@ -96,16 +96,17 @@
     "frame" : [
       [
         20,
-        235.66666666666666
+        252
       ],
       [
         362,
-        35.99999999999997
+        63
       ]
     ],
-    "label" : "Ada",
+    "label" : "Read reminders",
     "readingOrder" : 5,
-    "traits" : 1
+    "traits" : 1,
+    "value" : "home-mac"
   },
   {
     "customActions" : [
@@ -114,14 +115,14 @@
     "frame" : [
       [
         20,
-        279.66666666666663
+        315
       ],
       [
         362,
-        63
+        63.666666666666686
       ]
     ],
-    "label" : "Read reminders",
+    "label" : "Read the shared calendar",
     "readingOrder" : 6,
     "traits" : 1,
     "value" : "home-mac"
@@ -133,14 +134,14 @@
     "frame" : [
       [
         20,
-        342.66666666666663
+        378.6666666666667
       ],
       [
         362,
-        63.666666666666686
+        63
       ]
     ],
-    "label" : "Read the shared calendar",
+    "label" : "Show the weather",
     "readingOrder" : 7,
     "traits" : 1,
     "value" : "home-mac"
@@ -152,14 +153,14 @@
     "frame" : [
       [
         20,
-        406.3333333333333
+        441.6666666666667
       ],
       [
         362,
-        63
+        62.666666666666686
       ]
     ],
-    "label" : "Show the weather",
+    "label" : "Write a note",
     "readingOrder" : 8,
     "traits" : 1,
     "value" : "home-mac"
@@ -171,15 +172,33 @@
     "frame" : [
       [
         20,
-        469.3333333333333
+        524.3333333333334
       ],
       [
         362,
-        62.666666666666686
+        36
       ]
     ],
-    "label" : "Write a note",
+    "label" : "Bram",
     "readingOrder" : 9,
+    "traits" : 1
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        568.3333333333334
+      ],
+      [
+        362,
+        63
+      ]
+    ],
+    "label" : "Read reminders",
+    "readingOrder" : 10,
     "traits" : 1,
     "value" : "home-mac"
   },
@@ -190,32 +209,14 @@
     "frame" : [
       [
         20,
-        552
+        631.3333333333335
       ],
       [
         362,
-        36
+        62.66666666666663
       ]
     ],
-    "label" : "Bram",
-    "readingOrder" : 10,
-    "traits" : 1
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        596
-      ],
-      [
-        362,
-        63
-      ]
-    ],
-    "label" : "Read reminders",
+    "label" : "Read the inbox",
     "readingOrder" : 11,
     "traits" : 1,
     "value" : "home-mac"
@@ -227,26 +228,7 @@
     "frame" : [
       [
         20,
-        659
-      ],
-      [
-        362,
-        62.66666666666663
-      ]
-    ],
-    "label" : "Read the inbox",
-    "readingOrder" : 12,
-    "traits" : 1,
-    "value" : "home-mac"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        741.6666666666666
+        714
       ],
       [
         362,
@@ -254,7 +236,7 @@
       ]
     ],
     "label" : "Cedar",
-    "readingOrder" : 13,
+    "readingOrder" : 12,
     "traits" : 1
   },
   {
@@ -264,7 +246,7 @@
     "frame" : [
       [
         20,
-        785.6666666666666
+        758
       ],
       [
         362,
@@ -272,7 +254,7 @@
       ]
     ],
     "label" : "Full file access",
-    "readingOrder" : 14,
+    "readingOrder" : 13,
     "traits" : 1,
     "value" : "Broad access, work-laptop"
   },
@@ -283,7 +265,7 @@
     "frame" : [
       [
         20,
-        867
+        839.3333333333334
       ],
       [
         362,
@@ -291,7 +273,7 @@
       ]
     ],
     "label" : "Create calendar events",
-    "readingOrder" : 15,
+    "readingOrder" : 14,
     "traits" : 1,
     "value" : "work-laptop, Until December 4 at 10:49"
   },
@@ -302,7 +284,7 @@
     "frame" : [
       [
         20,
-        949
+        921.3333333333334
       ],
       [
         362,
@@ -310,7 +292,7 @@
       ]
     ],
     "label" : "Read calendar events",
-    "readingOrder" : 16,
+    "readingOrder" : 15,
     "traits" : 1,
     "value" : "home-mac"
   },
@@ -321,14 +303,33 @@
     "frame" : [
       [
         20,
-        1012.6666666666666
+        985
       ],
       [
         362,
-        81.33333333333337
+        81.33333333333326
       ]
     ],
     "label" : "Read files",
+    "readingOrder" : 16,
+    "traits" : 1,
+    "value" : "One of Cedar’s workers, home-mac"
+  },
+  {
+    "customActions" : [
+
+    ],
+    "frame" : [
+      [
+        20,
+        1066.3333333333335
+      ],
+      [
+        362,
+        81.33333333333326
+      ]
+    ],
+    "label" : "Read notes",
     "readingOrder" : 17,
     "traits" : 1,
     "value" : "One of Cedar’s workers, home-mac"
@@ -340,26 +341,7 @@
     "frame" : [
       [
         20,
-        1094
-      ],
-      [
-        362,
-        81.33333333333326
-      ]
-    ],
-    "label" : "Read notes",
-    "readingOrder" : 18,
-    "traits" : 1,
-    "value" : "One of Cedar’s workers, home-mac"
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
-        20,
-        1175.3333333333333
+        1147.6666666666667
       ],
       [
         362,
@@ -367,7 +349,7 @@
       ]
     ],
     "label" : "Read reminders",
-    "readingOrder" : 19,
+    "readingOrder" : 18,
     "traits" : 1,
     "value" : "home-mac"
   },
@@ -378,7 +360,7 @@
     "frame" : [
       [
         20,
-        1238.3333333333333
+        1210.6666666666667
       ],
       [
         362,
@@ -386,7 +368,7 @@
       ]
     ],
     "label" : "Run the backup flow",
-    "readingOrder" : 20,
+    "readingOrder" : 19,
     "traits" : 1,
     "value" : "mac-studio"
   }

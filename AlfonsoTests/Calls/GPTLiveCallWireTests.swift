@@ -11,6 +11,7 @@ struct GPTLiveCallWireTests {
 
     enum Recording: String, CaseIterable, Sendable {
         case tokenOK = "token_ok"
+        case tokenLanguages = "token_languages_ok"
         case tokenRepeat = "token_repeat_same_offer"
         case changedOffer = "token_offer_changed"
         case invalidOffer = "token_offer_invalid"
@@ -41,13 +42,13 @@ struct GPTLiveCallWireTests {
         let frame = try string(exchange["frame"])
 
         switch recording {
-        case .tokenOK, .tokenRepeat, .changedOffer, .invalidOffer, .unsupportedProtocol:
+        case .tokenOK, .tokenLanguages, .tokenRepeat, .changedOffer, .invalidOffer, .unsupportedProtocol:
             #expect(method == Wire.TokenRequest.method)
             #expect(params["call_id"] == .string(callID))
             let offer = try string(params["offer_sdp"])
             let outgoing = try Wire.TokenRequest(agentID: string(params["agent_id"]), callID: callID,
                                                  decisionID: string(params["decision_id"]), offerSDP: offer)
-            let encoded = try encode(outgoing.params, method)
+            let encoded = try encode(RealtimeWire.saying(language: "tr-TR", in: outgoing.params, takesLanguage: recording == .tokenLanguages), method)
             let preservedOffer = try string(encoded["offer_sdp"]).utf8.elementsEqual(offer.utf8)
             #expect(preservedOffer)
             if recording == .unsupportedProtocol {
@@ -64,7 +65,7 @@ struct GPTLiveCallWireTests {
                 expectSame(encoded, params)
             }
             switch recording {
-            case .tokenOK, .tokenRepeat:
+            case .tokenOK, .tokenLanguages, .tokenRepeat:
                 #expect(frame == "response")
                 let reply = try Wire.Answer(decode(answer, method))
                 let answerSDP = try string(object(answer["result"])["answer_sdp"])

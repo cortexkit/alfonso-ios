@@ -37,21 +37,26 @@ final class FlowBrowserProbe: UIViewController {
             navigation.modalPresentationStyle = .fullScreen
             let names = FlowDateText(now: now, zoneID: FlowBrowserFixture.zone)
             let firstName = "Remind MO at \(names.namePart(FlowBrowserFixture.ms(now) + 3_600_000))"
+            let browser = FlowBrowserData(model: model, catalog: catalog, zoneID: { FlowBrowserFixture.zone }, agentName: { $0 }, personaName: { $0 },
+                                          avatar: { _ in nil })
+            let rows = browser.rows(browser.locatedFlows(unfiltered: false), now: now)
+            let reminders = rows.main(removed: true, links: true).cards.flatMap(\.rows).first { $0.target == .kind("remind-at", title: $0.title) }
+            let due = rows.kind("remind-at")?.cards.flatMap(\.rows).first { $0.title == firstName }
             var measurements = ["Fixture: \(client.activeCount) active flows; 41 Reminders; 369 removed"]
             measurements.append(try await measure("Flows", in: window,
-                label: "Reminders, Each wakes one Fonso once, at a time it chose., Template, 41") {
+                label: [reminders?.title, reminders?.small, reminders?.trailing].compactMap(\.self).joined(separator: ", ")) {
                     page.setBar("Flows")
                     present(navigation, animated: false)
                 })
             let group = try find("Reminders,", in: window)
             measurements.append(try await measure("Group", in: window,
-                label: "\(firstName), Check the gate on release-12., Waiting · Reaches MO") {
+                label: "\(firstName), \(due?.trailing ?? "")") {
                     group.sendActions(for: .touchUpInside)
                 })
             try find("Back", in: window).sendActions(for: .touchUpInside)
             let removedButton = try await revealRemoved(page, in: window)
             measurements.append(try await measure("Removed", in: window,
-                label: "Docs proposals for MO's project, Alfonso persona, Replaced by version 2., Removed · last run succeeded 30 min ago") {
+                label: "Docs proposals for MO's project, Docs proposals for one project, 30 min ago") {
                 removedButton.sendActions(for: .touchUpInside)
             })
             try measurements.joined(separator: "\n").write(to: file, atomically: true, encoding: .utf8)
@@ -86,11 +91,11 @@ final class FlowBrowserProbe: UIViewController {
                 let bottom = scroll.contentSize.height - scroll.bounds.height + scroll.adjustedContentInset.bottom
                 scroll.setContentOffset(CGPoint(x: 0, y: max(0, bottom)), animated: false)
                 scroll.layoutIfNeeded()
-                if let button = try? find("Removed · 369", in: window) { return button }
+                if let button = try? find("Removed", in: window) { return button }
             }
             try await Task.sleep(for: .milliseconds(20))
         }
-        return try find("Removed · 369", in: window)
+        return try find("Removed", in: window)
     }
 }
 #endif

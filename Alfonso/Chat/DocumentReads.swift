@@ -55,10 +55,11 @@ struct ArtifactSummary: Equatable, Sendable {
     /// the phone sets it from where the reader opened it, and only an
     /// attachment opened from a question takes notes.
     var ask: String? = nil
-    /// Whether the reader opens this artifact as a page from the Artifacts
-    /// list (`page.bundle {artifact}`): a sealed HTML file the list named. Not
-    /// part of `artifact.get`'s reply either; set only by the Artifacts tab.
-    var opensAsListedPage = false
+    /// Nobody can change its bytes any more.
+    var isSealed = false
+
+    /// Whether the reader opens it on its page (`page.bundle {artifact}`). One that is still being written, or that is no HTML file, has none.
+    var opensAsPage: Bool { isSealed && kind == "file" && PageViewModel.isHTML(mime: mime, title: title) }
 }
 
 /// One `artifact.read` page.
@@ -156,7 +157,8 @@ extension ManagementClient {
             kind: kind,
             mime: object["mime"] as? String ?? "",
             byteCount: (object["byteCount"] as? NSNumber)?.intValue,
-            url: (object["url"] as? String).flatMap(URL.init(string:)))
+            url: (object["url"] as? String).flatMap(URL.init(string:)),
+            isSealed: object["sealed"] as? Bool == true)
     }
 
     func artifactReadPage(id: String, offset: Int) async throws -> ArtifactPage {

@@ -71,7 +71,8 @@ enum FlowRow {
     }
 }
 
-/// The list summary stays visible while the flow's details are read.
+/// One automation: what it is, what holds it up, three facts and how its runs went. Its runs one by one and everything technical are
+/// pages of their own behind it (`FlowSheetPages.swift`). The list's row stays visible while the details are read.
 final class FlowSheet: MenuScrollPage {
     private struct RenderToken: Equatable {
         let summary: FlowSummary
@@ -86,6 +87,7 @@ final class FlowSheet: MenuScrollPage {
         let loadCauses: Trouble.Causes?
         let outcome: FlowUninstallOutcome?
         let manifestOpen: Bool
+        let purposeOpen: Bool
         let ages: [String]
         let zone: String?
         let minute: Double
@@ -112,6 +114,9 @@ final class FlowSheet: MenuScrollPage {
     private var uninstalling = false
     private var outcome: FlowUninstallOutcome?
     private var manifestOpen = false
+    private var purposeOpen = false
+    /// The page of runs or details that lies over this one.
+    private weak var part: FlowSheetPart?
     private var read: Task<Void, Never>?
     private var readAgain: Task<Void, Never>?
     private var lastRead: ContinuousClock.Instant?
@@ -159,14 +164,9 @@ final class FlowSheet: MenuScrollPage {
     }
 
     required init?(coder: NSCoder) { nil }
-    override var sides: CGFloat { 20 }
-    override var topPadding: CGFloat { 28 }
+    override var sides: CGFloat { 18 }
+    override var topPadding: CGFloat { 26 }
     override var bottomPadding: CGFloat { 40 }
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        scroll.rowGap = 24
-    }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
@@ -225,6 +225,7 @@ final class FlowSheet: MenuScrollPage {
     override func refresh() {
         followRow()
         super.refresh()
+        part?.refresh()
     }
 
     private func followRow() {
@@ -248,6 +249,7 @@ final class FlowSheet: MenuScrollPage {
     }
 
     private var dates: FlowDateText { FlowDateText(now: now, zoneID: zoneID()) }
+    private var words: AutomationWords { AutomationWords(now: now, zoneID: zoneID()) }
     /// The Fonso the audience names. The audience was worded from the flow the page opened with.
     private var audienceAgent: String? {
         audience == FlowPresentation.thisAgent ? nil : FlowPresentation.agentReached(flow)
@@ -255,43 +257,57 @@ final class FlowSheet: MenuScrollPage {
     private var displayName: String { FlowPresentation.name(summary, template: template, dates: dates) }
 
     override func renderToken() -> MenuRenderToken {
-        let times = (details?.runs.compactMap { $0.endedAtMs ?? $0.admittedAtMs } ?? [])
+        let times = [summary.lastRun?.atMs].compactMap(\.self) + (details?.runs.compactMap { $0.endedAtMs ?? $0.admittedAtMs } ?? [])
             + (details?.installs.compactMap { $0.decidedAtMs ?? $0.requestedAtMs } ?? [])
         // A creature can arrive after the page opened, so it counts as a change to redraw for.
         let named = [audienceAgent, summary.owner, summary.madeBy?.agentID] + (details?.installs.map(\.requestedBy) ?? [])
         return MenuRenderToken(RenderToken(summary: summary, details: details, buttons: shownButtons, underway: underway,
             switchNotice: controls?.notice, keyNotice: keyNotice, keyNeedsVisible: visibleKeyNeeds,
             keyBindingIsLive: keyRoute?.bindingIsLive == true, loadFailed: loadFailed,
-            loadCauses: loadCauses, outcome: outcome, manifestOpen: manifestOpen,
+            loadCauses: loadCauses, outcome: outcome, manifestOpen: manifestOpen, purposeOpen: purposeOpen,
             ages: times.map { FlowPresentation.age(of: $0, now: now) }, zone: zoneID(), minute: floor(now.timeIntervalSince1970 / 60),
             creatures: named.map { $0.flatMap(creature).map(ObjectIdentifier.init) }))
     }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
         let layout = FlowBrowserLayout(width: width, category: category)
-        var sections = [header(layout), facts(layout)]
-        if summary.waitingOn != "keys", let keys = keyRows(layout) { sections.append(keys) }
-        if let persona = summary.persona, let (client, target) = configurationTarget?(summary) {
-            let title = String(localized: .Flows.flowOpenSettings(name: target.name))
-            let link = MenuBox.text(title, layout.bodyFont, PaperPalette.info, width: width)
-            let padding = max(0, (44 - link.size.height) / 2)
-            sections.append(link.inset(top: padding, bottom: padding, width: width).action(title) { [weak self] in
-                self?.openConfiguration(client, target: target, persona: persona)
-            })
-        } else if let persona = summary.persona {
-            let module = ModuleNames.name(for: persona.module ?? "prefrontal")
-            sections.append(layout.note(String(localized: .Flows.flowKeptBy(module: module))))
+        var boxes = header(layout)
+        // What holds it up and the way out come before every fact.
+        let reasons = reasons(layout)
+        if !reasons.isEmpty { boxes += [.column(reasons, gap: 10, width: width), .empty(18)] }
+        boxes += [facts(layout), .empty(20)]
+        boxes += runs(layout)
+        if let buttons = buttons(layout) { boxes += [buttons, .empty(14)] }
+        if summary.persona?.off != true, let settings = settingsLink(layout) { boxes.append(settings) }
+        let title = String(localized: .Flows.flowDetails)
+        let arrow = MenuBox.icon("chevron.right", size: 10, weight: .semibold, color: PaperPalette.inkSoft)
+        let link = MenuBox.line([.text(title, layout.smallFont, PaperPalette.inkSoft, width: width - 24), arrow], gap: 5)
+        let padding = max(0, (44 - link.size.height) / 2)
+        boxes.append(link.inset(x: 4, top: padding, bottom: padding).action(title) { [weak self] in self?.open(.details) })
+        return boxes
+    }
+
+    /// The settings are where the person turns an automation of a persona off and on.
+    private func settingsLink(_ layout: FlowBrowserLayout) -> MenuBox? {
+        guard let persona = summary.persona, let (client, target) = configurationTarget?(summary) else { return nil }
+        let title = String(localized: .Flows.flowOpenSettings(name: target.name))
+        let link = MenuBox.text(title, layout.bodyFont, PaperPalette.info, width: layout.width - 8)
+        let padding = max(0, (44 - link.size.height) / 2)
+        return link.inset(x: 4, top: padding, bottom: padding, width: layout.width).action(title) { [weak self] in
+            self?.openConfiguration(client, target: target, persona: persona)
         }
-        if let changes = details?.changes { sections.append(authorText(String(localized: .Flows.flowHeadChanges), changes, width)) }
-        if let explanation = details?.explanation { sections.append(authorText(String(localized: .Flows.flowHeadExplanation), explanation, width)) }
-        sections.append(runs(width))
-        if let installs = details?.installs, !installs.isEmpty {
-            sections.append(.column([section(String(localized: .Flows.flowHeadInstalls), width),
-                FlowRow.card(installs.map { installRow($0, width) }, width: width, radius: 20, dividerInset: 0)], gap: 10))
+    }
+
+    private func open(_ kind: FlowSheetPart.Kind) {
+        guard presentedViewController == nil, view.window != nil else { return }
+        let page = FlowSheetPart(kind, clock: clock, token: { [weak self] in self?.renderToken() }) { [weak self] layout in
+            guard let self else { return [] }
+            return kind == .runs ? runPage(layout) : detailPage(layout)
         }
-        if let text = details?.manifestText { sections.append(manifest(text, width)) }
-        if let buttons = buttons(width) { sections.append(buttons) }
-        return sections
+        page.close = { [weak page] in page?.dismiss(animated: true) }
+        PaperSheetStyle.apply(to: page)
+        part = page
+        present(page, animated: true)
     }
 
     private func openConfiguration(_ client: ConfigurationClient, target: ConfigurationModel.Agent, persona: FlowPersona) {
@@ -303,79 +319,135 @@ final class FlowSheet: MenuScrollPage {
                                from: self, initialTab: .flows, flowZoneID: zoneID)
     }
 
-    private func header(_ layout: FlowBrowserLayout) -> MenuBox {
-        let width = layout.width
-        let value = summary
-        let font = layout.font(22, .title2, weight: .semibold, rounded: true)
-        let title = MenuBox.text(displayName, font, PaperPalette.ink, width: width - (showsClose ? 48 : 0))
+    private func header(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        let width = layout.width, value = summary
+        let font = layout.font(21, .title2, weight: .bold)
+        let title = MenuBox.text(displayName, font, PaperPalette.ink, width: width - 4 - (showsClose ? 56 : 0), header: true)
         let tone = if value.persona?.off == true { PaperPalette.inkFaint }
             else if FlowPresentation.isWaiting(value) { PaperPalette.amber }
+            else if value.state == FlowState.enabled, value.lastRun?.outcome == "failed" { PaperPalette.brick }
             else { FlowPresentation.tone(value.state).color }
         let state = AgentNameLine.write(agentName: agentName) { names in
-            FlowPresentation.cardStatus(value, audience: names.mark(audience, as: audienceAgent), agentName: names.name)
+            FlowPresentation.stateAndRun(value, audience: names.mark(audience, as: audienceAgent), agentName: names.name, now: now)
         }
-        let status = MenuBox.line([.dot(6, color: tone), layout.meta(state, width: width - 13, creature: creature)], gap: 7)
-        let idFont = UIFont.monospacedSystemFont(ofSize: layout.metaFont.pointSize, weight: .regular)
-        let identifier = MenuBox.text(value.flowId, idFont, PaperPalette.inkSoft, width: width, selectable: true)
-        let headline: MenuBox
+        // Beside the round button where the name has one line only.
+        let room = width - 8 - (showsClose && title.size.height < 34 ? 52 : 0)
+        let status = MenuBox.line([.dot(8, color: tone), layout.meta(state, font: layout.font(14, .subheadline), width: room - 15, creature: creature)], gap: 7)
+        var pieces = [(title, CGPoint(x: 4, y: 0))]
+        var height = title.size.height
         if showsClose {
-            let close = MenuBox.icon("xmark", size: 12, weight: .semibold, color: PaperPalette.inkSoft)
-                .inset(top: 15, bottom: 15, width: 44, centered: true).action(String(localized: .Flows.verifyClose)) { [weak self] in
-                    self?.dismiss(animated: true)
-                }
-            headline = .positioned([(title, .zero), (close, CGPoint(x: width - 44, y: 0))],
-                                    width: width, height: max(title.size.height, close.size.height))
-        } else {
-            headline = title
+            let side: CGFloat = 44
+            let close = MenuBox.icon("xmark", size: 14, weight: .semibold, color: PaperPalette.ink)
+            let round = MenuBox.positioned([(close, CGPoint(x: (side - close.size.width) / 2, y: (side - close.size.height) / 2))], width: side, height: side)
+                .card(.warm(radius: side / 2)).action(String(localized: .Flows.verifyClose)) { [weak self] in self?.dismiss(animated: true) }
+            pieces.append((round, CGPoint(x: width - side + 2, y: -6)))
+            height = max(height, side - 6)
         }
-        var items = [headline, identifier, status]
-        if value.waitingOn == "keys", let keys = keyRows(layout) { items.append(keys) }
-        if let hold = value.installHold {
-            items.append(.text(FlowPresentation.holdDetail(hold, computerName: computerName), FlowRow.meta, PaperPalette.inkSoft, width: width))
+        // The state goes right below the name, also where the round button is taller than one line of it.
+        pieces.append((status, CGPoint(x: 4, y: title.size.height + 5)))
+        var boxes = [MenuBox.positioned(pieces, width: width, height: max(height, title.size.height + 5 + status.size.height)), .empty(14)]
+        if let purpose = FlowRow.trimmed(FlowPresentation.purposeBelowTitle(value)) {
+            boxes += [layout.folded(purpose, isOpen: purposeOpen) { [weak self] in
+                self?.purposeOpen = true
+                self?.refresh()
+            }, .empty(16)]
         }
+        return boxes
+    }
+
+    /// What holds it up, each with its button.
+    private func reasons(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        let value = summary, inner = layout.width - 8
+        func line(_ text: String, _ color: UIColor = PaperPalette.inkSoft) -> MenuBox {
+            .text(text, layout.smallFont, color, width: inner)
+        }
+        var items: [MenuBox] = []
+        if let hold = value.installHold { items.append(line(FlowPresentation.holdDetail(hold, computerName: computerName))) }
         if let held = controls?.held() {
-            items.append(.text([held.label, held.reason].compactMap(\.self).joined(separator: "\n"), FlowRow.meta,
-                               PaperPalette.inkSoft, width: width))
+            items.append(line([held.label, held.reason].compactMap(\.self).joined(separator: "\n")))
         } else if let ended = value.endedBecause(on: computerName) {
-            items.append(.text(ended, FlowRow.meta, PaperPalette.inkSoft, width: width))
+            items.append(line(ended))
         } else if let trouble = value.trouble(on: computerName) {
-            items.append(reason(trouble, PaperPalette.inkSoft, width: width, category: layout.category))
+            items.append(reason(trouble, PaperPalette.inkSoft, width: inner, category: layout.category))
         } else if let moved = AgentNameLine.writeIfAny(agentName: agentName, { names in
             FlowPresentation.movedDetail(value, computerName: computerName, agentName: names.name)
-        }) { items.append(layout.meta(moved, width: width, creature: creature)) }
-        if let purpose = FlowRow.trimmed(FlowPresentation.purposeBelowTitle(value)) {
-            items.append(.text(purpose, layout.bodyFont, PaperPalette.inkSoft, width: width).inset(top: 2))
+        }) { items.append(layout.meta(moved, font: layout.smallFont, width: inner, creature: creature)) }
+        if !isRemoved, let update = FlowPresentation.updateNotice(value, namesVersion: false) {
+            items.append(line(update.text, update.tone == .warning ? PaperPalette.warning : PaperPalette.brick))
         }
-        return .column(items, gap: 8)
+        items = items.map { $0.inset(x: 4, width: layout.width) }
+        if let keys = keyRows(layout) { items.append(keys) }
+        if value.persona?.off == true, let settings = settingsLink(layout) { items.append(settings) }
+        return items
     }
 
     private func facts(_ layout: FlowBrowserLayout) -> MenuBox {
+        let summary = summary
+        // What an automation of a Fonso does is wake it. For several, the word is wider.
+        let reaches: LocalizedStringResource = FlowPresentation.agentReached(flow) == nil ? .Flows.flowReaches : .Flows.flowWakes
+        var facts = [(String(localized: reaches), [AgentNameLine(name: audience, agentID: audienceAgent)])]
+        if let trigger = FlowPresentation.scheduleText(summary, dates: dates) {
+            facts.append((String(localized: .Flows.flowWhen), [AgentNameLine(trigger)]))
+        }
+        if let maker = AgentNameLine.writeIfAny(agentName: named, { names in
+            FlowPresentation.setUpBy(summary, personaName: personaName, agentName: names.name)
+        }) { facts.append((String(localized: .Flows.flowSetUpBy), [maker])) }
+        if let computerName, showsComputer { facts.append((String(localized: .Flows.flowComputer), [AgentNameLine(computerName)])) }
+        return layout.facts(facts, creature: creature)
+    }
+
+    private func named(_ agentID: String) -> String? {
+        agentID == summary.owner ? ownerName ?? agentName(agentID) : agentName(agentID)
+    }
+
+    /// The version, where it came from and what became of its updates.
+    private func detailFacts(_ layout: FlowBrowserLayout) -> MenuBox? {
         var facts: [(String, [AgentNameLine])] = []
-        let (summary, ownerName, agentName) = (summary, ownerName, agentName)
-        let named: (String) -> String? = { $0 == summary.owner ? ownerName ?? agentName($0) : agentName($0) }
         if let origin = AgentNameLine.writeIfAny(agentName: named, { names in
             FlowPresentation.cameFrom(summary, template: template, personaName: personaName, agentName: names.name,
                                       installs: details?.installs ?? [], dates: dates)
         }) { facts.append((String(localized: .Flows.flowCameFrom), [origin])) }
-        facts.append((String(localized: .Flows.flowReaches), [AgentNameLine(name: audience, agentID: audienceAgent)]))
-        if let trigger = FlowPresentation.scheduleText(summary, dates: dates) {
-            facts.append((summary.when?.singleTime != nil ? String(localized: .Flows.flowFires) : String(localized: .Flows.flowRunsOn), [AgentNameLine(trigger)]))
-        }
         if let stop = FlowPresentation.stopText(summary) { facts.append((String(localized: .Flows.flowStops), [AgentNameLine(stop)])) }
-        if let computerName, showsComputer { facts.append((String(localized: .Flows.flowComputer), [AgentNameLine(computerName)])) }
         if isRemoved {
             if let version = summary.version { facts.append((String(localized: .Flows.flowVersionLabel), [AgentNameLine("\(version)")])) }
-            return layout.facts(facts, creature: creature)
+            return facts.isEmpty ? nil : layout.facts(facts, creature: creature)
         }
-        return layout.facts(facts, currentVersion: FlowPresentation.currentVersion(summary),
-                            update: FlowPresentation.updateNotice(summary), creature: creature)
+        let version = FlowPresentation.currentVersion(summary), update = FlowPresentation.updateNotice(summary)
+        guard !facts.isEmpty || version != nil || update != nil else { return nil }
+        return layout.facts(facts, currentVersion: version, update: update, creature: creature)
     }
 
-    private func authorText(_ title: String, _ text: String, _ width: CGFloat) -> MenuBox {
+    /// Everything that only somebody asks for who looks after the automation itself.
+    private func detailPage(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        let width = layout.width
+        var sections = [detailFacts(layout), layout.identifier(summary.flowId)].compactMap(\.self)
+        // Where the settings open, they say it themselves.
+        if let persona = summary.persona, configurationTarget?(summary) == nil {
+            let module = ModuleNames.name(for: persona.module ?? "prefrontal")
+            sections.append(layout.note(String(localized: .Flows.flowKeptBy(module: module))).inset(x: 4, width: width))
+        }
+        if let changes = details?.changes { sections.append(authorText(String(localized: .Flows.flowHeadChanges), changes, layout)) }
+        if let explanation = details?.explanation { sections.append(authorText(String(localized: .Flows.flowHeadExplanation), explanation, layout)) }
+        if let installs = details?.installs, !installs.isEmpty {
+            sections.append(.column([section(String(localized: .Flows.flowHeadInstalls), layout),
+                FlowRow.card(installs.map { installRow($0, width) }, width: width, radius: 18, dividerInset: 0)], gap: 10))
+        }
+        if let text = details?.manifestText { sections.append(manifest(text, layout)) }
+        if details == nil { sections.append(contentsOf: unread(layout)) }
+        return sections.flatMap { [$0, MenuBox.empty(20)] }
+    }
+
+    private func runPage(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        guard let runs = details?.runs, !runs.isEmpty else { return [] }
+        return [FlowRow.card(runs.map { runRow($0, layout.width) }, width: layout.width, radius: 18, dividerInset: 0)]
+    }
+
+    private func authorText(_ title: String, _ text: String, _ layout: FlowBrowserLayout) -> MenuBox {
+        let width = layout.width
         // Author-provided text is literal, including punctuation that looks like markup.
         let body = MenuBox.text(text, PaperText.font(15), PaperPalette.ink, width: width - 28, selectable: true)
             .inset(x: 14, top: 14, bottom: 14, width: width).card(.warm(radius: 18))
-        return .column([section(title, width), body], gap: 8)
+        return .column([section(title, layout), body], gap: 8)
     }
 }
 
@@ -455,28 +527,48 @@ private extension FlowSheet {
         load()
     }
 
-    func section(_ title: String, _ width: CGFloat) -> MenuBox {
-        MenuBox.section(title, width: width - 4).inset(x: 2)
+    func section(_ title: String, _ layout: FlowBrowserLayout) -> MenuBox {
+        MenuBox.section(title, width: layout.width - 8, category: layout.category, scales: true, header: true).inset(x: 4)
     }
 
-    func note(_ text: String, _ width: CGFloat) -> MenuBox {
-        .text(text, PaperText.font(14), PaperPalette.inkSoft, width: width - 4).inset(x: 2)
-    }
-
-    func runs(_ width: CGFloat) -> MenuBox {
-        var rows = [section(String(localized: .Flows.flowHeadRuns), width)]
-        if let details {
-            rows.append(details.runs.isEmpty ? note(String(localized: .Flows.flowNoRuns), width) :
-                FlowRow.card(details.runs.map { runRow($0, width) }, width: width, radius: 20, dividerInset: 0))
-        } else if loadFailed {
-            let retry = MenuBox.text(String(localized: .Flows.tryAgain), PaperText.font(15, weight: .semibold, design: .rounded), PaperPalette.ink, width: width)
-                .action(String(localized: .Flows.tryAgain)) { [weak self] in self?.load() }
-            let why = Trouble(automations: loadCauses, on: computerName).map { reason($0, PaperPalette.inkSoft, width: width - 4).inset(x: 2) }
-            rows.append(.column([why ?? note(String(localized: .Flows.flowDetailsUnread), width), retry], gap: 8))
-        } else {
-            rows.append(MenuBox.line([.spinner(), .text(String(localized: .Flows.flowDetailsReading), FlowRow.meta, PaperPalette.inkSoft, width: width - 30)], gap: 8).inset(x: 2))
+    /// How the runs went, in a few words. The runs themselves are a page behind it.
+    func runs(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        var boxes = [layout.section(String(localized: .Flows.flowRunsHead))]
+        guard let runs = details?.runs else { return boxes + unread(layout) + [.empty(20)] }
+        guard !runs.isEmpty else {
+            return boxes + [.text(String(localized: .Flows.flowNeverRan), layout.bodyFont, PaperPalette.inkSoft, width: layout.width - 8)
+                .inset(x: 4, width: layout.width), .empty(20)]
         }
-        return .column(rows, gap: 10)
+        let failed = runs.filter { $0.outcome == "failed" || $0.outcome == "needs_reconcile" }
+        var rows: [MenuBox]
+        if runs.count == 1 {
+            let outcome = runs[0].outcome.map(FlowPresentation.runOutcomeLabel) ?? String(localized: .Flows.flowRunRunning)
+            rows = [layout.fact(String(localized: .Flows.flowRunsLastOne), [AgentNameLine(outcome)])]
+        } else {
+            rows = [layout.fact(String(localized: .Flows.flowRunsLast(count: SentenceValues().count(runs.count))), [AgentNameLine(
+                failed.isEmpty ? String(localized: .Flows.flowRunsFine) : String(localized: .Flows.flowGroupFailed(count: failed.count)))])]
+        }
+        // The newest one comes first.
+        if let last = failed.first, let time = last.endedAtMs ?? last.admittedAtMs {
+            rows.append(layout.fact(String(localized: .Flows.flowLastFailure), [AgentNameLine(words.moment(time))]))
+        }
+        rows.append(layout.link(String(localized: .Flows.flowAllRuns)) { [weak self] in self?.open(.runs) })
+        boxes += [layout.card(rows), .empty(20)]
+        return boxes
+    }
+
+    /// In place of what the details would say, while they are read and when they couldn't be.
+    func unread(_ layout: FlowBrowserLayout) -> [MenuBox] {
+        let width = layout.width
+        guard loadFailed else {
+            let text = MenuBox.text(String(localized: .Flows.flowDetailsReading), layout.smallFont, PaperPalette.inkSoft, width: width - 40)
+            return [MenuBox.line([.spinner(category: layout.category), text], gap: 8).inset(x: 4)]
+        }
+        let retry = MenuBox.text(String(localized: .Flows.tryAgain), layout.font(15, .subheadline, weight: .semibold, rounded: true), PaperPalette.ink, width: width)
+            .action(String(localized: .Flows.tryAgain)) { [weak self] in self?.load() }
+        let why = Trouble(automations: loadCauses, on: computerName).map { reason($0, PaperPalette.inkSoft, width: width - 8, category: layout.category) }
+            ?? .text(String(localized: .Flows.flowDetailsUnread), layout.smallFont, PaperPalette.inkSoft, width: width - 8)
+        return [.column([why.inset(x: 4), retry.inset(x: 4)], gap: 8)]
     }
 
     func runRow(_ run: FlowRun, _ width: CGFloat) -> MenuBox {
@@ -492,7 +584,8 @@ private extension FlowSheet {
         let left = MenuBox.text(label, PaperText.font(15, weight: .semibold, design: .rounded), tint, width: visibleWidth)
         var pieces = [heading(left, age: age, width: visibleWidth)]
         var copy = [label, age].compactMap { $0 }
-        if let trigger = FlowRow.trimmed(run.trigger) {
+        // The page says when it runs, so only an event is news.
+        if let trigger = FlowRow.trimmed(run.trigger), !["schedule", "manual"].contains(trigger) {
             pieces.append(.text(trigger, PaperText.font(12, design: .monospaced), PaperPalette.inkSoft, width: visibleWidth, lines: 1))
             copy.append(trigger)
         }
@@ -543,9 +636,8 @@ private extension FlowSheet {
             (ageBox, CGPoint(x: width - ageBox.size.width, y: (height - ageBox.size.height) / 2))], width: width, height: height)
     }
 
-    func manifest(_ text: String, _ width: CGFloat) -> MenuBox {
-        let inside = width - 32
-        let layout = FlowBrowserLayout(width: width, category: traitCollection.preferredContentSizeCategory)
+    func manifest(_ text: String, _ layout: FlowBrowserLayout) -> MenuBox {
+        let width = layout.width, inside = width - 32
         let title = MenuBox.text(String(localized: .Flows.flowManifest), layout.font(15, .headline, weight: .semibold, rounded: true), PaperPalette.ink, width: inside - 28)
         let icon = MenuBox.icon(manifestOpen ? "chevron.down" : "chevron.right", size: 12, weight: .semibold)
         let line = MenuBox.line([title, icon], gap: 8)
@@ -574,46 +666,49 @@ private extension FlowSheet {
         return .column(rows, gap: 0).inset(x: 16, top: 8, bottom: 8, width: width).card(.warm(radius: 20))
     }
 
-    /// Each button with its line. While one of them is under way, none can be tapped.
-    func buttons(_ width: CGFloat) -> MenuBox? {
-        let shown = shownButtons
-        var rows = shown.map { action in
-            let button = button(action, width)
-            guard let note = action.note else { return button }
-            // VoiceOver reads the line with its button, so it is no element of its own.
-            let line = MenuBox.text(note, PaperText.font(13), PaperPalette.inkSoft, width: width - 4)
-            let silent = MenuBox(size: line.size) {
-                let view = line.make()
-                view.isAccessibilityElement = false
-                return view
-            }
-            return .column([button, silent.inset(x: 2, bottom: 6)], gap: 8)
+    /// Pause or Resume and Remove side by side, with what the first one does below them. While one of them is under way, none can be
+    /// tapped.
+    func buttons(_ layout: FlowBrowserLayout) -> MenuBox? {
+        let shown = shownButtons, width = layout.width, gap: CGFloat = 10
+        let half = (width - gap) / 2
+        let isRow = shown.count == 2 && !layout.category.isAccessibilityCategory && shown.allSatisfy { action in
+            [action.title, action.underwayTitle].allSatisfy { PaperText.size($0, font: buttonFont(layout), width: width, wraps: false).width <= half - 56 }
         }
+        var rows: [MenuBox] = isRow ? [.line(shown.map { button($0, layout, width: half) }, gap: gap)] : shown.map { button($0, layout, width: width) }
+        // VoiceOver reads the line with its button, so it is no element of its own.
+        for note in shown.compactMap(\.note) {
+            let line = MenuBox.text(note, layout.smallFont, PaperPalette.inkSoft, width: width - 8).inset(x: 4, width: width)
+            rows.append(MenuBox(size: line.size) {
+                let view = line.make()
+                view.accessibilityElementsHidden = true
+                return view
+            })
+        }
+        func line(_ text: String, _ color: UIColor) -> MenuBox { .text(text, layout.font(14, .subheadline), color, width: width - 8) }
         if let notice = controls?.notice {
             let place = controls.flatMap { notice.place(on: $0.key.computerID) }
             // A wait for the person is no failure.
             let color = place == nil ? PaperPalette.brick : PaperPalette.inkSoft
-            let text = notice.trouble(on: computerName).map { reason($0, color, width: width - 4, place: place) }
-                ?? MenuBox.text(notice.message(computerName: computerName), PaperText.font(14), PaperPalette.brick, width: width - 4)
-            // It is about Pause or Resume, which stand first.
-            rows.insert(text.inset(x: 2, bottom: 6), at: shown.first.map { $0 == .uninstall ? 0 : 1 } ?? 0)
+            rows.append((notice.trouble(on: computerName).map { reason($0, color, width: width - 8, category: layout.category, place: place) }
+                ?? line(notice.message(computerName: computerName), PaperPalette.brick)).inset(x: 4))
         }
         if let outcome {
-            let text = outcome.trouble(on: computerName).map { reason($0, PaperPalette.brick, width: width - 4) }
-                ?? MenuBox.text(outcome.message(computerName: computerName), PaperText.font(14),
-                    outcome.changedTheList ? PaperPalette.inkSoft : PaperPalette.brick, width: width - 4)
-            rows.append(text.inset(x: 2))
+            rows.append((outcome.trouble(on: computerName).map { reason($0, PaperPalette.brick, width: width - 8, category: layout.category) }
+                ?? line(outcome.message(computerName: computerName), outcome.changedTheList ? PaperPalette.inkSoft : PaperPalette.brick)).inset(x: 4))
         }
-        return rows.isEmpty ? nil : .column(rows, gap: 10)
+        return rows.isEmpty ? nil : .column(rows, gap: gap)
     }
 
-    func button(_ action: FlowAction, _ width: CGFloat) -> MenuBox {
+    private func buttonFont(_ layout: FlowBrowserLayout) -> UIFont { layout.font(16, .callout, weight: .semibold) }
+
+    func button(_ action: FlowAction, _ layout: FlowBrowserLayout, width: CGFloat) -> MenuBox {
         let isUnderway = underway == action
         let title = isUnderway ? action.underwayTitle : action.title
-        let label = MenuBox.text(title, PaperText.font(16, weight: .semibold, design: .rounded),
-                                 action == .uninstall ? PaperPalette.brick : PaperPalette.ink, width: width - 44)
+        let label = MenuBox.text(title, buttonFont(layout), action == .uninstall ? PaperPalette.brick : PaperPalette.ink, width: width - 44)
         let content = isUnderway ? MenuBox.line([.spinner(), label], gap: 8) : label
-        let button = content.inset(top: 13, bottom: 13, width: width, centered: true).card(.warm(radius: 16))
+        let padding = max(13, (48 - content.size.height) / 2)
+        let button = content.inset(top: padding, bottom: padding, width: width, centered: true)
+            .card(.init(radius: 24, fill: PaperPalette.card, border: .hairline, shadow: nil))
             .action(title, enabled: underway == nil) { [weak self] in
                 if action == .uninstall { self?.confirmUninstall() } else { self?.change(action) }
             }

@@ -87,15 +87,19 @@ final class DeleteHistorySheet: MenuScrollPage {
         case let .question(question):
             isModalInPresentation = false
             let words = says(question.button)
-            result.append(deleteButton(words, width: width, font: buttonFont, category: category) { [driver] in
-                driver.tell(.confirm(id: question.id))
-            }.inset(top: 20))
+            let symbol = DeviceOwnerCheck.current().symbol
+            let style = PaperButton.Style(kind: .stop)
+            let height = max(44, PaperButton.height(for: words.text, width: width, category: category, style: style, symbol: symbol))
+            let confirm = MenuBox(size: CGSize(width: width, height: height)) { [driver] in
+                PaperButton(words.text, symbol: symbol, style: style) { driver.tell(.confirm(id: question.id)) }
+            }.speaking(words.language)
+            result.append(confirm.inset(top: 20))
             result.append(MenuBox.capsule(String(localized: .Permissions.cancel), font: buttonFont, width: width, fullWidth: true) { [weak self] in
                 self?.dismiss(animated: true)
             }.inset(top: 10))
         case let .working(status):
             isModalInPresentation = true
-            result.append(deleteButton(says(status.title), width: width, font: buttonFont, category: category, perform: nil).inset(top: 20))
+            result.append(workingButton(says(status.title), width: width, font: buttonFont, category: category).inset(top: 20))
             if let text = status.text {
                 let words = says(text)
                 result.append(MenuBox.text(words.text, body, PaperPalette.inkSoft, width: width).speaking(words.language).inset(top: 10))
@@ -104,19 +108,12 @@ final class DeleteHistorySheet: MenuScrollPage {
         return result
     }
 
-    private func deleteButton(_ label: PermissionText, width: CGFloat, font: UIFont, category: UIContentSizeCategory,
-                              perform: (() -> Void)?) -> MenuBox {
+    private func workingButton(_ label: PermissionText, width: CGFloat, font: UIFont, category: UIContentSizeCategory) -> MenuBox {
         let ink = PaperPalette.onAmber
-        let words: MenuBox
-        if perform != nil {
-            words = .text(label.text, font, ink, width: width - 36, alignment: .center)
-        } else {
-            let spinner = MenuBox.spinner(ink, category: category)
-            words = .line([spinner, .text(label.text, font, ink, width: width - 36 - spinner.size.width - 8)], gap: 8)
-        }
+        let spinner = MenuBox.spinner(ink, category: category)
+        let words = MenuBox.line([spinner, .text(label.text, font, ink, width: width - 36 - spinner.size.width - 8)], gap: 8)
         let content = words.inset(top: 14, bottom: 14, width: width, centered: true)
         let button = content.card(.init(radius: content.size.height / 2, fill: PaperPalette.brick, border: .init(width: 0, color: .clear), shadow: nil))
-        let box = perform.map { button.action(label.text, perform: $0) } ?? button.combined(label.text)
-        return box.speaking(label.language)
+        return button.combined(label.text).speaking(label.language)
     }
 }

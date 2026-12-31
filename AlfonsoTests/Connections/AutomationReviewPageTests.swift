@@ -126,13 +126,15 @@ struct AutomationReviewPageTests {
         #expect(await WatchTestSupport.eventually { host.texts().contains("Choice recorded: Switch back on.") })
     }
 
-    @Test func theCardStandsThereUnderEveryFilterAndGoesWithItsReview() async throws {
+    @Test func theCardStandsThereUnderASearchAndGoesWithItsReview() async throws {
         let reviews = AutomationReviews()
         reviews.show(Self.review(), on: "studio")
         let page = FlowsPage(model: await model(reviews), sceneState: .foregroundInactive)
         let host = try ConnectionsPageHost(page)
         defer { host.close() }
-        page.selectState(.failed)
+        let field = try #require((all(page.view) as [UITextField]).first)
+        field.text = "nothing has this name"
+        field.sendActions(for: .editingChanged)
         #expect(host.texts().contains("studio was brought back"))
         reviews.show(nil, on: "studio")
         #expect(!host.texts().contains("studio was brought back"))

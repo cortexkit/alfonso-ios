@@ -62,6 +62,8 @@ enum Check {
     TouchId,
     #[default]
     ScreenLock,
+    /// The button wears the sign of the check, so its words don't name it.
+    Sign,
 }
 
 #[derive(Default, Deserialize)]
@@ -84,6 +86,7 @@ impl App {
                 Check::FaceId => package_words::CheckBy::FaceId,
                 Check::TouchId => package_words::CheckBy::TouchId,
                 Check::ScreenLock => package_words::CheckBy::ScreenLock,
+                Check::Sign => package_words::CheckBy::Icon,
             },
             computer: &|_| None,
             fonso: &|_| None,

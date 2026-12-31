@@ -60,6 +60,8 @@ struct DeviceApprovalRegisteredDevice: Equatable, Sendable {
     let x25519Hex: String
     let ed25519Hex: String
     let name: String
+    /// A device can only be online with the credential that the account gives it after its approval.
+    var isOnline = false
 }
 
 /// The cards the device-approval screens read: pending enrollments, removals
@@ -85,8 +87,12 @@ final class DeviceApprovalModel {
     /// which tells the cards whose target is this phone.
     var ownDeviceID: String?
     /// The devices the signed registry listed at the last refresh. Read only
-    /// to name a predecessor; it never makes or changes a card.
-    var registeredDevices: [DeviceApprovalRegisteredDevice] = []
+    /// to name a predecessor and to say that an approved device has joined.
+    var registeredDevices: [DeviceApprovalRegisteredDevice] = [] {
+        didSet { seenOnline.formUnion(registeredDevices.lazy.filter(\.isOnline).map { $0.x25519Hex + $0.ed25519Hex }) }
+    }
+    /// Those that have been online since this app started, by both of their keys.
+    private var seenOnline: Set<String> = []
     /// How each resolved operation ended, keyed like `resolvedVersions`.
     private(set) var endings: [String: DeviceApprovalEnding] = [:]
     /// How the operation a notice announced ended, keyed by notice id. A
@@ -255,6 +261,13 @@ final class DeviceApprovalModel {
                     roster: .rendezvous, ed25519Hex: device.ed25519Hex, x25519Hex: device.x25519Hex))?.hex
                 == predecessor.approvalFingerprint.rawValue
         }?.name
+    }
+
+    /// Whether this very device, with both of its keys, has been there. The account lists a device from its approval on, before the device
+    /// has heard of it.
+    func hasBeenOnline(_ target: DeviceApprovalTarget) -> Bool {
+        guard let x25519 = target.x25519PublicKey?.rawValue else { return false }
+        return seenOnline.contains(x25519 + target.ed25519PublicKey.rawValue)
     }
 
     // MARK: Push

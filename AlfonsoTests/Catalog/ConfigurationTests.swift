@@ -412,7 +412,7 @@ typealias S = ConfigurationSamples
         try await waitForChoices(model, id: ability.ability)
         let section = try #require(model.abilityEdits[ability.ability]?.choices.sections.first)
         model.togglePick(try #require(section.options.first?.id), section: section, ability: ability.ability)
-        #expect(model.draft.saveTitle() == "Verify it’s you to save")
+        #expect(model.draft.saveTitle() == "Save")
         await model.save()
         #expect(await host.writes == [.agentConfigure, .pluginAccessGrant, .abilityAccessGrant])
         #expect(model.draft.count == 1)
@@ -915,7 +915,7 @@ private func expectFirstFlowRequest(_ host: ConfigurationTestHost, expected: [St
         let added = try #require(model.abilityEdits[item.ability]?.choices.sections.first)
         let option = try #require(added.options.last)
         model.togglePick(option.id, section: added, ability: item.ability)
-        #expect(model.draft.saveTitle() == "Verify it’s you to save")
+        #expect(model.draft.saveTitle() == "Save")
         model.togglePick(option.id, section: added, ability: item.ability)
         #expect(model.draft.saveTitle() == "Save")
     }

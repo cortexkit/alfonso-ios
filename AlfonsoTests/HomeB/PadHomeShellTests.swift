@@ -275,14 +275,15 @@ struct PadHomeShellTests {
         #expect(pad.railItems.first { $0.agentID == "c" }?.waitingCount == 2)
     }
 
-    @Test func gridCountsAsksSeparatelyFromApprovalBadgesAndSearchesByName() {
+    /// Clover waits with an approval, which isn't in the list of questions.
+    @Test func whoeverHasABadgeNeedsYouAndTheSearchGoesByName() {
         let content = gridContent()
         #expect(content.agents(.all).map(\.agentID) == ["b", "a", "c"])
-        #expect(content.agents(.needsYou).map(\.agentID) == ["b", "a"])
+        #expect(content.agents(.needsYou).map(\.agentID) == ["b", "a", "c"])
         #expect(content.agents(.working).map(\.agentID) == ["a"])
         #expect(content.agents(.idle).map(\.agentID) == ["b", "c"])
         #expect(content.agents(.all, query: "  aSTeR ").map(\.agentID) == ["a"])
-        #expect(content.agents(.needsYou, query: "Clover").isEmpty)
+        #expect(content.agents(.needsYou, query: "Clover").map(\.agentID) == ["c"])
     }
 
     @Test func asksFoldBelowOneThousandPointsAndOnlyFollowMatchingAgentsWhenFolded() {

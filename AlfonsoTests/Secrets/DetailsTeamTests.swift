@@ -115,14 +115,15 @@ struct DetailsTeamTests {
             try #require(teamButton(label, in: page.view)).sendActions(for: .touchUpInside)
             try #require(await WatchTestSupport.eventually { page.presentedViewController?.viewIfLoaded?.window != nil })
             let form = try #require(page.presentedViewController as? HiringForm)
-            #expect(teamTexts(in: form.view).contains("\(form.place.subtitle)\nOn Studio"))
-            switch form.place.kind {
+            let place = try #require(form.seat?.place)
+            #expect(teamTexts(in: form.view).contains(place.name) && teamTexts(in: form.view).contains("Studio"))
+            switch place.kind {
             case .project(let id, let head):
-                #expect(name == "hiree" && id == "project-reef" && head.id == "agent_00000005")
-                #expect(form.place.name == "Reef")
+                #expect(name == "hiree" && id == "project-reef" && head?.id == "agent_00000005")
+                #expect(place.name == "Reef")
             case .workspace(let id, _):
                 #expect(name == "parent" && id == "workspace-ocean")
-                #expect(form.place.name == "Ocean Lab")
+                #expect(place.name == "Ocean Lab")
                 #expect(teamButton("Reports to", in: form.view)?.accessibilityValue == "parent")
             }
             await withCheckedContinuation { done in page.dismiss(animated: false) { done.resume() } }
@@ -180,7 +181,7 @@ struct DetailsTeamTests {
 }
 
 extension StoredFedSettingsTests {
-    @Test @MainActor static func menuOpensTheSelectedWorkspaceOfferWithoutWaitingForFacts() async throws {
+    @Test @MainActor static func menuOpensTheFormWithoutWaitingForFacts() async throws {
         let desk = try DetailsHiringComputer(id: "menu-desk", readsFacts: true)
         let studio = try DetailsHiringComputer(id: "menu-studio", readsFacts: true)
         UserDefaults.standard.set(["menu-desk": "desk-machine", "menu-studio": "studio-machine"],
@@ -210,42 +211,49 @@ extension StoredFedSettingsTests {
             return deskWaiting && studioWaiting
         })
         try #require(await WatchTestSupport.eventually { menu.presentedViewController?.viewIfLoaded?.window != nil })
-        let places = try #require(menu.presentedViewController as? HiringPlacesSheet)
-        func offers() -> [UIButton] {
-            teamViews(in: places.view).compactMap { $0 as? UIButton }
-                .filter { $0.accessibilityLabel == "A workspace head for the Ocean Lab workspace" }
+        let form = try #require(menu.presentedViewController as? HiringForm)
+        func value(_ row: String) -> String? {
+            form.view.layoutIfNeeded()
+            return teamViews(in: form.view).compactMap { $0 as? UIButton }.first { $0.accessibilityLabel == row }?.accessibilityValue
         }
-        func openStudio(expectedModelReads: Int) async throws {
-            try #require(offers().first).sendActions(for: .touchUpInside)
-            try #require(await WatchTestSupport.eventually { places.presentedViewController?.viewIfLoaded?.window != nil })
-            let form = try #require(places.presentedViewController as? HiringForm)
-            #expect(teamTexts(in: form.view).contains("On the Ocean Lab workspace\nOn Studio"))
-            try #require(await WatchTestSupport.eventually { await studio.modelReads == expectedModelReads })
-            await withCheckedContinuation { done in places.dismiss(animated: false) { done.resume() } }
+        func pick(_ title: String, from row: String) async throws {
+            try #require(teamViews(in: form.view).compactMap { $0 as? UIButton }.first { $0.accessibilityLabel == row }).sendActions(for: .touchUpInside)
+            try #require(await WatchTestSupport.eventually { form.presentedViewController?.viewIfLoaded?.window != nil })
+            let list = try #require(form.presentedViewController)
+            func rows() -> [UIButton] {
+                list.view.layoutIfNeeded()
+                return teamViews(in: list.view).compactMap { $0 as? UIButton }
+            }
+            // A computer's name can still be on its way when the list opens.
+            _ = await WatchTestSupport.eventually { rows().contains { $0.accessibilityLabel == title } }
+            try #require(rows().first { $0.accessibilityLabel == title }, "\(title) isn't among \(rows().map(\.accessibilityLabel))").sendActions(for: .touchUpInside)
+            try #require(await WatchTestSupport.eventually { form.presentedViewController == nil })
         }
-        #expect(offers().map { $0.accessibilityValue } == ["On Studio", "On Unnamed computer"])
-        try await openStudio(expectedModelReads: 1)
+        try #require(await WatchTestSupport.eventually { await desk.modelReads == 1 }, "the first computer that answers says which models there are")
+        // On a slow machine the other one can have answered before it, and was asked then.
+        let studioReads = await studio.modelReads
+        try await pick("Ocean Lab", from: "Workspace")
+        try await pick("Head of Ocean Lab", from: "Workspace")
+        // Both computers can take it. The one with a name comes first, as the other's isn't known yet.
+        #expect(value("Computer") == "Studio")
+        try #require(await WatchTestSupport.eventually { await studio.modelReads == studioReads + 1 })
         await desk.finishFacts(try workspaceFacts([
             ["machine": "desk-machine", "name": "Desk"], ["machine": "annex-machine", "name": "Annex"],
         ]))
-        try #require(await WatchTestSupport.eventually {
-            offers().map { $0.accessibilityValue } == ["On Studio, Also on Annex", "On Desk, Also on Annex"]
-        })
+        try #require(await WatchTestSupport.eventually { form.view.layoutIfNeeded(); return value("Computer") == "Studio" })
         #expect(await studio.hasPendingFacts)
-        try await openStudio(expectedModelReads: 2)
-        #expect(await desk.modelReads == 0)
+        try await pick("Desk", from: "Computer")
+        #expect(value("Computer") == "Desk")
+        try #require(await WatchTestSupport.eventually { await desk.modelReads == 2 })
         await withCheckedContinuation { done in menu.dismiss(animated: false) { done.resume() } }
-
         await studio.finishFacts(try workspaceFacts([["machine": "elsewhere-machine", "name": "Elsewhere"]]))
         await WatchTestSupport.settle()
-        places.view.layoutIfNeeded()
-        #expect(offers().map { $0.accessibilityValue } == ["On Studio, Also on Annex", "On Desk, Also on Annex"])
 
         home.openHire(.workspace(workspaceID: "workspace-ocean", computerID: "menu-desk", reportsTo: nil), from: menu)
         try #require(await WatchTestSupport.eventually { menu.presentedViewController?.viewIfLoaded?.window != nil })
         let direct = try #require(menu.presentedViewController as? HiringForm)
-        #expect(teamTexts(in: direct.view).contains("On the Ocean Lab workspace\nOn Desk"))
-        try #require(await WatchTestSupport.eventually { await desk.modelReads == 1 })
+        #expect(teamTexts(in: direct.view).contains("Ocean Lab") && teamTexts(in: direct.view).contains("Desk"))
+        try #require(await WatchTestSupport.eventually { await desk.modelReads == 3 })
         #expect(await desk.factReads == 1)
         #expect(await studio.factReads == 1)
         await withCheckedContinuation { done in menu.dismiss(animated: false) { done.resume() } }

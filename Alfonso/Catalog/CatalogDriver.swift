@@ -398,7 +398,7 @@ final class CatalogDriver {
         lifetime = RevocableLease()
         toldComputers = said
         let app = Rules.App(languages: languages, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone,
-                            check: DeviceOwnerCheck.current().inWords)
+                            check: .sign)
         do throws(Refusal) {
             // Before the first unlock nothing can be read, so this driver is only made for the screen.
             let now = now, begun = try Rules(start: .init(now: now, computers: toldComputers, records: requests?.found() ?? [], app: app))

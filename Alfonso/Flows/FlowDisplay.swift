@@ -43,12 +43,17 @@ final class FlowDateText {
         return text(date, template: sameYear ? "dMMM" : "dMMMyyyy")
     }
 
-    func scheduledTime(_ spelling: String) -> String? {
+    /// The moment that a schedule names, as the computer writes it.
+    static func date(_ spelling: String) -> Date? {
         let iso = ISO8601DateFormatter()
         iso.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
         let fractional = iso.date(from: spelling)
         iso.formatOptions = [.withInternetDateTime]
-        guard let date = fractional ?? iso.date(from: spelling) else { return nil }
+        return fractional ?? iso.date(from: spelling)
+    }
+
+    func scheduledTime(_ spelling: String) -> String? {
+        guard let date = Self.date(spelling) else { return nil }
         // Away from home the phone's clock shows another hour, so the time names its zone.
         let time = text(date, template: "jmm") + zoneName(calendar.timeZone, as: calendar.timeZone.identifier)
         if calendar.isDate(date, inSameDayAs: now) { return String(localized: .Flows.flowDueToday(time: time)) }
@@ -215,10 +220,6 @@ extension FlowPresentation {
         return String(localized: .Flows.templatePersona(persona: joined))
     }
 
-    static func isFailed(_ flow: FlowSummary) -> Bool {
-        flow.state == FlowState.needsReconcile || (flow.lastRun?.outcome == "failed" && flow.state != FlowState.disabled)
-    }
-
     static func isWaiting(_ flow: FlowSummary) -> Bool {
         flow.state == FlowState.enabled && flow.lastRun == nil && flow.when?.singleTime != nil
     }
@@ -287,27 +288,33 @@ extension FlowPresentation {
         return String(localized: .Flows.flowPaused)
     }
 
-    static func cardRun(_ run: FlowLastRun, now: Date) -> String {
-        let seconds = max(0, now.timeIntervalSince1970 - Double(run.atMs) / 1_000)
-        let age: String
-        if seconds < 60 { age = String(localized: .Flows.ageJustNow) }
-        else if seconds < 3_600 { age = String(localized: .Flows.ageMinAgo(minutes: Int(seconds / 60))) }
-        else if seconds < 86_400 { age = String(localized: .Flows.ageHAgo(hours: Int(seconds / 3_600))) }
-        else {
-            age = String(localized: .Flows.ageDaysAgo(n: Int(seconds / 86_400)))
-        }
-        return String(localized: .Flows.flowRan(outcome: outcomeInLine(run.outcome), age: age))
+    /// How long ago something was: "just now", "2 min ago", "3 h ago", "2 days ago".
+    static func ago(_ epochMs: Int64, now: Date) -> String {
+        let seconds = max(0, now.timeIntervalSince1970 - Double(epochMs) / 1_000)
+        if seconds < 60 { return String(localized: .Flows.ageJustNow) }
+        if seconds < 3_600 { return String(localized: .Flows.ageMinAgo(minutes: Int(seconds / 60))) }
+        if seconds < 86_400 { return String(localized: .Flows.ageHAgo(hours: Int(seconds / 3_600))) }
+        return String(localized: .Flows.ageDaysAgo(n: Int(seconds / 86_400)))
     }
 
-    /// An outcome in the middle of a line. One that this build doesn't know is the computer's own word.
-    private static func outcomeInLine(_ outcome: String) -> String {
-        switch outcome {
-        case "succeeded": String(localized: .Flows.flowRanSucceeded)
-        case "failed": String(localized: .Flows.flowRanFailed)
-        case "cancelled": String(localized: .Flows.flowRanCancelled)
-        case "needs_reconcile": String(localized: .Flows.flowRanReconcile)
-        case "pending": String(localized: .Flows.flowRanPending)
-        default: humanized(outcome).lowercased()
+    /// The state at the top of an automation's page, with how long ago it ran last: "Running · last run 2 min ago".
+    static func stateAndRun(_ flow: FlowSummary, audience: String, agentName: (String) -> String?, now: Date) -> String {
+        let state = cardStatus(flow, audience: audience, agentName: agentName)
+        guard let run = flow.lastRun else { return state }
+        let age = ago(run.atMs, now: now)
+        // "Last run failed" says already what the age belongs to.
+        let saysRun = flow.state != FlowState.removed && flow.state != FlowState.disabled && flow.persona?.off != true && run.outcome == "failed"
+        return "\(state) · \(saysRun ? age : String(localized: .Flows.flowLastRan(age: age)))"
+    }
+
+    /// Who made it. Nil when the computer doesn't say so of a copy of a template: its owner is whose copy it is, not who made it.
+    static func setUpBy(_ flow: FlowSummary, personaName: (String) -> String, agentName: (String) -> String?) -> String? {
+        if let persona = flow.persona, isKeptByPersona(flow) { return personaLabel(personaTitle(persona, fallback: personaName)) }
+        switch flow.madeBy?.kind {
+        case "agent": return flow.madeBy?.agentID.flatMap(agentName) ?? String(localized: .Flows.aFonsoFirst)
+        case "operator": return String(localized: .Flows.flowYou)
+        case "module": return flow.madeBy?.module.map { ModuleNames.name(for: $0) }
+        default: return flow.template == nil ? flow.owner.flatMap(agentName) : nil
         }
     }
 

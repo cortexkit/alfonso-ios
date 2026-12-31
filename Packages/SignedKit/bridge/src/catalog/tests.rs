@@ -704,7 +704,9 @@ fn a_letter_in_the_search_names_rows_that_the_app_has() {
     let before = story.rows(json!(all));
 
     // A Fonso's new name stands in one row. Only that one is another row now.
-    story.send(json!({"names": {"fonsos": [{"id": "ag_juniper", "name": "Maple"}], "projects": []}}));
+    story.send(
+        json!({"names": {"fonsos": [{"id": "ag_juniper", "name": "Maple"}], "projects": []}}),
+    );
     let after = numbers(&mut story, "");
     let changed: Vec<_> = (0..all.len()).filter(|at| all[*at] != after[*at]).collect();
     assert_eq!(changed.len(), 1);

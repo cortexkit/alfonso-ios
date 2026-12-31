@@ -320,7 +320,7 @@ struct DeviceApprovalCardPresentationTests {
         #expect(check.lead == "Type the code shown on \u{201C}Office computer\u{201D}.")
         #expect(check.warning == "Only approve if you asked to add this device. If you didn't, cancel the request. "
             + "If you cancel, this device can ask again only after 24 hours.")
-        #expect(check.confirmTitle == "Verify it’s you to approve")
+        #expect(check.confirmTitle == "Approve")
         #expect(!check.isDestructive)
         #expect(check.otherCancelsRequest)
 
@@ -711,9 +711,36 @@ struct DeviceApprovalScreenModelTests {
                     model.replaceMerges([])
                     #expect(DeviceApprovalScreenModel.shownCount(in: model) == keyCount)
                     #expect(screen.shownCount == keyCount + 1, "An already-mounted screen keeps its finished card")
+                    #expect(screen.waitingCount == keyCount, "It waits for nobody")
+                    screen.forgetFinished()
+                    #expect(screen.shownCount == keyCount)
                 }
             }
         }
+    }
+
+    /// The card said for hours that the computer is being added, although it had joined within a minute.
+    @Test func anApprovedComputersCardSaysWhenItHasJoined() throws {
+        let model = DeviceApprovalModel()
+        let screen = DeviceApprovalScreenModel(center: DeviceApprovalHarness.center(
+            service: FakeDeviceApprovalService(), signer: try SoftwareDeviceApprovalSigner.vectors(), model: model))
+        let subject = try S.enrollment()
+        guard case let .enrollment(card) = subject else { Issue.record("no enrollment"); return }
+        screen.finished = [.init(subject: subject, resolution: .decidedHere(.approve))]
+        #expect(screen.presentation(for: subject, now: S.now).resolved
+            == "You approved it. This computer is being added. That can take some minutes.")
+        #expect(screen.waitsForAJoin)
+
+        let target = card.view.target, x25519 = try #require(target.x25519PublicKey?.rawValue)
+        // Another device with one of its keys isn't it, and the account lists it before it has heard of its approval.
+        model.registeredDevices = [.init(x25519Hex: x25519, ed25519Hex: String(repeating: "0", count: 64), name: "Den", isOnline: true),
+                                   .init(x25519Hex: x25519, ed25519Hex: target.ed25519PublicKey.rawValue, name: "Den")]
+        #expect(screen.waitsForAJoin)
+        model.registeredDevices[1].isOnline = true
+        // It has joined, also when it's switched off again.
+        model.registeredDevices[1].isOnline = false
+        #expect(screen.presentation(for: subject, now: S.now).resolved == "You approved it. It has joined your account.")
+        #expect(!screen.waitsForAJoin)
     }
 
     @Test func aResolvedNoticeIsRememberedForTheCardAndItsPush() throws {

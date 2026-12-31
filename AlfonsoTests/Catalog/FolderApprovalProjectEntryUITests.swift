@@ -166,7 +166,7 @@ struct FolderApprovalProjectEntryUITests {
             ])])
 
             peer.watch.send(.notice(try prompt.notice()))
-            let ownerTitle = "Verify it’s you to approve"
+            let ownerTitle = "Approve, then verify it’s you"
             try await readTestProgress {
                 guard let sheet = root.presentedViewController as? OperatorPresenceSheet, sheet.transitionCoordinator == nil else { return false }
                 return find(ownerTitle, on: sheet)?.isEnabled == true

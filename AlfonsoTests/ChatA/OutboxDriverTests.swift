@@ -112,6 +112,21 @@ struct OutboxDriverTests {
         #expect(rig.studio.asked(enqueue).count == 1)
     }
 
+    /// A picture takes longer than six seconds over a slow connection, and there's nothing for the person to do about it.
+    @Test func aMessageHasNoMarkWhileItsPictureIsOnTheWay() async throws {
+        let rig = SendingRig(), photo = SendingRig.photo(), letter = SendingRig.letter("The sea", files: [photo.file])
+        rig.studio.holdsBack()
+        rig.studio.comes()
+        try #require(await rig.driver.send(letter, from: .init(files: [photo.new])) == .done(id: letter.id))
+        try #require(await rig.eventually { rig.studio.isHoldingBack && rig.clock.isWaitedFor })
+        rig.clock.turn(by: 6_000)
+        try #require(await rig.eventually {
+            if case .waiting(what: .files, _, _)? = rig.driver.message(letter.id)?.state { true } else { false }
+        })
+        #expect(rig.driver.message(letter.id)?.trouble() == nil)
+        rig.studio.letGo()
+    }
+
     /// The words are in the field or in the message, on the disk, too: never in both and never in neither.
     @Test func wordsAndFilesGoFromTheFieldToTheMessageAndBack() async throws {
         let rig = SendingRig(), place = WrittenStore.Place(computer: "studio", place: .chat, id: "ses_1"), photo = SendingRig.photo()

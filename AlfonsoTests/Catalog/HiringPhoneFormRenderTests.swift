@@ -18,13 +18,6 @@ struct HiringPhoneFormRenderTests {
         try stage.capture("02-menu", in: output)
         let project = stage.project
         let workspace = try await stage.workspace()
-        let places = HiringPlacesSheet(entries: [project,
-            HiringPlace(kind: .project(id: "prefrontal", head: .init(id: "ale", name: "ALE")), name: "prefrontal", folders: []),
-            workspace, HiringPlace(kind: .workspace(id: "side", heads: []), name: "Side projects", folders: [], enabled: false),
-        ].map { place in .init(place: place, computerName: "Studio") { _, _ in } })
-        await stage.present(places, from: menu)
-        try stage.capture("03-places", in: output)
-        await stage.dismiss(menu)
 
         let projectForm = stage.form(place: project, filled: true)
         let backing = stage.projectBackdrop()
@@ -32,14 +25,15 @@ struct HiringPhoneFormRenderTests {
         await stage.present(projectForm, from: backing)
         try await stage.waitForChoices(projectForm)
         try stage.capture("04-form", in: output)
-        #expect(projectForm.scrollToEnd())
+        // Its end is in sight already where it all fits.
+        projectForm.scrollToEnd()
         try stage.capture("04-form-scrolled", in: output)
         await stage.dismiss(backing)
 
         let personaForm = stage.form(place: project, filled: true)
         await stage.present(personaForm, from: backing)
         try await stage.waitForChoices(personaForm)
-        try stage.press("Alfonso", in: personaForm.view)
+        try stage.press("Kind", in: personaForm.view)
         try await stage.waitForPresentation(from: personaForm)
         try stage.capture("06-persona", in: output)
         await stage.dismiss(backing)
@@ -48,14 +42,14 @@ struct HiringPhoneFormRenderTests {
         let workspaceForm = stage.form(place: workspace, filled: true)
         await stage.present(workspaceForm, from: menu)
         try await stage.waitForChoices(workspaceForm)
-        try stage.press("Alfonso", in: workspaceForm.view)
+        try stage.press("Kind", in: workspaceForm.view)
         try await stage.waitForPresentation(from: workspaceForm)
         let personas = try #require(workspaceForm.presentedViewController)
         try stage.press("Engineer", in: personas.view)
         for _ in 0..<40 where workspaceForm.presentedViewController != nil { try await Task.sleep(for: .milliseconds(50)) }
         try #require(workspaceForm.presentedViewController == nil)
         try stage.capture("07-form-workspace-head", in: output)
-        #expect(workspaceForm.scrollToEnd())
+        workspaceForm.scrollToEnd()
         try stage.capture("07-form-workspace-head-scrolled", in: output)
         try stage.press("Reports to", in: workspaceForm.view)
         try await stage.waitForPresentation(from: workspaceForm)
@@ -106,11 +100,12 @@ struct HiringPhoneFormRenderTests {
                               proposal: .init(askID: "ask-persona-sample", decision: decision),
                               focusesPurpose: false, refreshFleet: {})
         stage.show(form)
-        try #require(await WatchTestSupport.eventually { stage.control("Alfonso", in: form.view) != nil })
-        let row = try #require(stage.control("Alfonso", in: form.view))
+        try #require(await WatchTestSupport.eventually { stage.control("Kind", in: form.view) != nil })
+        let row = try #require(stage.control("Kind", in: form.view))
+        #expect(row.accessibilityValue == "Alfonso")
         #expect(row.accessibilityValue?.contains("Built in") != true)
         #expect(!stage.texts(in: form.view).contains("The standard partner. Built in."))
-        try stage.press("Alfonso", in: form.view)
+        try stage.press("Kind", in: form.view)
         try #require(await WatchTestSupport.eventually {
             form.presentedViewController?.viewIfLoaded?.window != nil && form.transitionCoordinator == nil
         })
@@ -192,52 +187,6 @@ struct HiringPhoneFormRenderTests {
         #expect(keys.count == 2 && Set(keys).count == 2)
         #expect(await client.choiceReads == 2, "the list of models is read again after a model wasn't offered")
         await stage.dismiss(form)
-    }
-
-    @Test func placeLabelsStayInTheRowAtAccessibilitySizes() async throws {
-        let stage = try HiringRenderStage()
-        defer { stage.close() }
-        let menu = stage.menu()
-        stage.show(menu)
-        let workspace = HiringPlace(kind: .workspace(id: "setup", heads: []), name: "Side projects", folders: [], enabled: false)
-        let places = HiringPlacesSheet(entries: [
-            .init(place: stage.project, computerName: "Studio", otherLocations: ["Also on Atlas (away)"]) { _, _ in },
-            .init(place: workspace, computerName: "Atlas") { _, _ in Issue.record("An unapproved workspace cannot open.") },
-        ])
-        await stage.present(places, from: menu)
-        let output = try TestRenders.folder("place-labels")
-        if let output { try stage.capture("picker", in: output, scale: 1) }
-        let normal = try #require(stage.control(stage.project.title, in: places.view))
-        let normalHeight = normal.bounds.height
-        places.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraExtraLarge
-        places.redraw()
-        places.view.layoutIfNeeded()
-        let row = try #require(stage.control(stage.project.title, in: places.view))
-        #expect(row.bounds.height > normalHeight)
-        #expect(row.isAccessibilityElement && row.accessibilityTraits.contains(.button))
-        #expect(row.accessibilityValue == "On Studio, Also on Atlas (away)")
-        #expect(stage.control("Also on Atlas (away)", in: places.view) == nil)
-        let disabled = try #require(stage.control(workspace.title, in: places.view))
-        #expect(!disabled.isEnabled && disabled.accessibilityValue == "On Atlas, \(HiringWords.folderSetup)")
-        await stage.dismiss(menu)
-
-        let form = stage.form(place: stage.project, filled: true)
-        await stage.present(form, from: menu)
-        try await stage.waitForChoices(form)
-        if let output {
-            try stage.capture("form", in: output, scale: 1)
-            #expect(form.scrollToEnd())
-            try stage.capture("form-works-in", in: output, scale: 1)
-        }
-        form.traitOverrides.preferredContentSizeCategory = .accessibilityExtraExtraExtraLarge
-        form.redraw()
-        form.view.layoutIfNeeded()
-        #expect(form.scrollToEnd())
-        let texts = stage.texts(in: form.view)
-        #expect(texts.contains("\(stage.project.subtitle)\nOn Studio"))
-        #expect(texts.filter { $0 == "On Studio" }.count == 1)
-        #expect(texts.contains("~/Work/Projects/CortexKit/magic-context"))
-        await stage.dismiss(menu)
     }
 
     @Test(.enabled(if: ProcessInfo.processInfo.environment["ALFONSO_SOFTWARE_KEYBOARD_TESTS"] == "1"))

@@ -13,18 +13,21 @@ crate-type = ["staticlib", "rlib"]
 approval-standing = { workspace = true }
 approval-words = { workspace = true }
 automation-review = { workspace = true }
+automations-page = { workspace = true }
 base64 = "0.22"
 card-words = { workspace = true }
 cause-words = { workspace = true }
 chat-files = { workspace = true }
 chat-outbox = { workspace = true }
 chat-own = { workspace = true }
+chrono = { workspace = true }
 computer-devices = { workspace = true }
 devices-page = { workspace = true }
 key-edit = { workspace = true }
 link-words = { workspace = true }
 speech-hints = { workspace = true }
 model-change = { workspace = true }
+new-fonso = { workspace = true }
 outbox-words = { workspace = true }
 package-words = { workspace = true }
 permission-words = { workspace = true }

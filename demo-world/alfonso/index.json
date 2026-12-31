@@ -264,6 +264,8 @@
     "artifact.list_for_user agent_ffca0b9bd42e42ae": "boards/artifacts.json",
     "artifact.list_for_user agent_6d0a32b8803350d7": "boards/no-artifacts.json",
     "artifact.list_for_user": "boards/artifacts.json",
+    "route.head_choices": "fonsos/models.json",
+    "display.model_names": "fonsos/model-names.json",
     "board.versions": "boards/versions/open-puts-open.json",
     "review.list": "boards/reviews.json"
    },

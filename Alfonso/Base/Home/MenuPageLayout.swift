@@ -222,7 +222,7 @@ public struct MenuBox {
         }
     }
 
-    package func action(_ label: String, value: String? = nil, enabled: Bool = true,
+    package func action(_ label: String, value: String? = nil, enabled: Bool = true, selected: Bool = false,
                 menu: UIMenu? = nil, perform: @escaping () -> Void = {}) -> Self {
         Self(size: size) {
             let iconAndText = make()
@@ -233,6 +233,7 @@ public struct MenuBox {
             button.accessibilityLabel = label
             button.accessibilityValue = value
             button.isEnabled = enabled
+            if selected { button.accessibilityTraits.insert(.selected) }
             button.alpha = enabled ? 1 : 0.35
             button.addAction(UIAction { _ in perform() }, for: .touchUpInside)
             if let menu {

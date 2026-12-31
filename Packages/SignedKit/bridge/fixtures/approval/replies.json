@@ -1330,6 +1330,38 @@
                       ]
                     }
                   ],
+                  "abilities": [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Change"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Read"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Send"
+                          }
+                        }
+                      ]
+                    }
+                  ],
                   "methods": null,
                   "destination": null,
                   "signs_in": null
@@ -1742,7 +1774,8 @@
                 }
               }
             ]
-          }
+          },
+          "notes": []
         },
         "programs": null,
         "folder_choice": null,
@@ -2580,7 +2613,8 @@
                 }
               }
             ]
-          }
+          },
+          "notes": []
         },
         "programs": null,
         "folder_choice": null,
@@ -3095,6 +3129,38 @@
                     ]
                   },
                   "effects": [
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Change"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Read"
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "language": "en",
+                      "pieces": [
+                        {
+                          "words": {
+                            "text": "Send"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "abilities": [
                     {
                       "language": "en",
                       "pieces": [

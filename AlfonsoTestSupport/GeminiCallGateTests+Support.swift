@@ -13,6 +13,8 @@ struct GeminiGateFixture: Sendable {
         /// Only what a GPT-Live call uses, only what ends one, and all but
         /// the end.
         case gptLiveOnly, gptLiveEndOnly, gptLiveWithoutEnd
+        /// Everything, and a token request takes the voice's language.
+        case takingLanguage
 
         var operations: [[String: any Sendable]] {
             let token: [String: any Sendable] = ["name": "realtime.token", "kind": "query"]
@@ -193,7 +195,8 @@ actor GeminiGatePeer: FedSessionByteTransport {
     func publish(generation: UInt64, catalog: GeminiGateFixture.Catalog) async throws {
         let frame = FedFrame(type: "catalog", fields: ["generation": .integer(generation)], body:
             try JSONSerialization.data(withJSONObject: ["modules": [
-                ["module_id": "colliculus", "management": ["operations": catalog.operations]],
+                ["module_id": "colliculus", "management": ["operations": catalog.operations],
+                 "provides": catalog == .takingLanguage ? ["realtime-languages/v1"] : []],
             ]]))
         try await enqueue(frame)
     }

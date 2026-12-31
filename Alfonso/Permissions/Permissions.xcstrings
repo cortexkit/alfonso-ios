@@ -799,38 +799,20 @@
         }
       }
     },
-    "perm_sign_button_turn_on": {
-      "comment": "Button that turns on the plugins on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID.",
+    "perm_sign_button_allow": {
+      "comment": "Button that allows the plugins on the sheet once the phone checks who is using it. The icon shows the check, so the button text says only what it does.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Allow with %(check)@"
+            "value": "Allow"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(check)@ ile izin ver"
-          }
-        }
-      }
-    },
-    "perm_sign_button_turn_on__passcode": {
-      "comment": "Button that turns on the plugins on the sheet. The phone then checks with Face ID, Touch ID or its passcode that it’s the person. check: Face ID or Touch ID. Use this form when the phone asks for its passcode instead.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allow with your passcode"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telefon parolanızla izin ver"
+            "value": "İzin ver"
           }
         }
       }

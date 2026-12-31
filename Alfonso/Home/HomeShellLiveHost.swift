@@ -502,7 +502,6 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// Saved names for sharing and hiring; also the display fallback for fixtures without paired keys.
     private let computerNames: [String]
     private var pairedDisplayNames: ComputerDisplayNames
-    private var openingHiringPlaces = false
     private var lastHiringFacts: [Int: HiringWire.ProjectComputers] = [:]
     /// The computers whose agent list couldn't be read in the latest poll, as
     /// indexes into `computers`.
@@ -846,13 +845,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         let menu = MenuDrawerViewController(
             current: controller?.section ?? .alfonsos,
             account: pages.account ? accountEmails?.email ?? AccountEmailStore().email : nil, pages: pages.menu)
-        Task { [weak self, weak menu] in
-            guard let self, pages.account else { return }
-            let connections = await hiringConnections()
-            guard !connections.isEmpty else { return }
-            menu?.offerHiring { [weak self, weak menu] in
+        // Always there: which computers can hire takes a while to find out, and the page says it.
+        if pages.account {
+            menu.offerHiring { [weak self, weak menu] in
                 guard let menu else { return }
-                self?.openHiringPlaces(from: menu)
+                self?.openHiringForm(from: menu)
             }
         }
         // Opened with the stored email; the account service's answer, when
@@ -878,22 +875,6 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         return menu
     }
 
-    private func hiringConnections() async -> [(Int, HiringConnection)] {
-        await withTaskGroup(of: (Int, HiringConnection?).self) { group in
-            for (index, client) in computers.enumerated() {
-                group.addTask {
-                    let connection = HiringConnection(client: client)
-                    return (index, await connection.offers() ? connection : nil)
-                }
-            }
-            var matches: [(Int, HiringConnection)] = []
-            for await (index, connection) in group {
-                if let connection { matches.append((index, connection)) }
-            }
-            return matches.sorted { $0.0 < $1.0 }
-        }
-    }
-
     /// Shows one of the menu's pages at home, for a page that is pushed over it.
     func showBehindPushedPage(_ section: HomeSection) {
         controller?.show(section)
@@ -901,9 +882,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         drawers?.dismiss(afterChange: true)
     }
 
-    private func hiringPlaces(on connection: HiringConnection) async -> [HiringPlace] {
-        async let fleet = connection.fleet()
+    /// Nil when the computer didn't answer.
+    private func hiringPlaces(on connection: HiringConnection) async -> [HiringPlace]? {
+        async let members = connection.fleet()
         async let inventory = connection.inventory()
+        guard let fleet = await members else { return nil }
         var people: [String: HiringPerson] = [:]
         var projects: [String: String] = [:]
         for row in latestRows {
@@ -915,53 +898,38 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         return await HiringPlace.assemble(fleet: fleet, inventory: inventory, people: people, projectNames: projects)
     }
 
-    private func openHiringPlaces(from presenter: UIViewController) {
-        guard !openingHiringPlaces, presenter.presentedViewController == nil else { return }
-        openingHiringPlaces = true
-        Task { [weak self, weak presenter] in
-            guard let self else { return }
-            defer { openingHiringPlaces = false }
-            let connections = await hiringConnections()
-            let reads = connections.map { index, connection in
-                Task { (index, await hiringPlaces(on: connection)) }
-            }
-            var places: [HiringPlaceList.Offer] = []
-            for read in reads {
-                let (index, available) = await read.value
-                places += available.map { HiringPlaceList.Offer(place: $0, computer: index) }
-            }
-            guard let presenter, presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil,
-                  !connections.isEmpty else { return }
-            let listed = HiringPlaceList.listed(places, holders: holders) { index in
-                Self.computerName(index, names: computerNames) ?? String(localized: .Home.hireUnnamedComputer)
-            }
-            let entries: [HiringPlacesSheet.Entry] = listed.map { offer in
-                let connection = HiringConnection(client: computers[offer.computer])
-                let name = Self.computerName(offer.computer, names: computerNames) ?? String(localized: .Home.hireUnnamedComputer)
-                return .init(place: offer.place, computerName: name) { [weak self] sheet, name in
-                    self?.presentHire(offer.place, computerName: name, on: connection, from: sheet)
-                }
-            }
-            let sheet = HiringPlacesSheet(entries: entries)
-            presenter.present(sheet, animated: true)
-            var replies: [Int: HiringWire.ProjectComputers] = [:]
-            sheet.readLocations(on: connections.filter { !unreachableComputers.contains($0.0) }) { [weak self] sheet, index, reply in
-                guard let self else { return }
-                lastHiringFacts[index] = reply
-                replies[index] = reply
-                let locations = hiringLocations(replies)
-                sheet.updateLocations { row in
-                    let offer = listed[row]
-                    return (locations.name(of: offer.computer, at: offer.place), locations.otherLines(for: offer, listed: listed))
-                }
+    /// Opens the form at once. The places come into it as the computers answer.
+    private func openHiringForm(from presenter: UIViewController) {
+        guard presenter.presentedViewController == nil else { return }
+        let name: (Int) -> String = { [weak self] index in
+            self.flatMap { Self.computerName(index, names: $0.computerNames) } ?? HiringWords.unnamedComputer
+        }
+        let offer: (HiringPlacesReading) -> HiringOffer? = { [weak self] reading in
+            guard let self else { return nil }
+            lastHiringFacts.merge(reading.facts) { $1 }
+            let locations = hiringLocations(reading.facts)
+            let first = reading.offers.first.map { (name($0.computer), reading.connections[$0.computer]) }
+            return .init(choices: .init(reading.offers, holders: holders, computerName: name), notes: reading.notes(name: name), first: first) { offer in
+                .init(place: offer.place, computerName: reading.facts.isEmpty ? name(offer.computer) : locations.name(of: offer.computer, at: offer.place),
+                      connection: reading.connections[offer.computer])
             }
         }
+        weak var shown: HiringForm?
+        let reading = HiringPlacesReading(connections: computers.map(HiringConnection.init),
+                                          places: { [weak self] in await self?.hiringPlaces(on: $0) },
+                                          onChange: { reading in offer(reading).map { shown?.show($0) } })
+        guard let start = offer(reading) else { return }
+        let form = HiringForm(offer: start, knownNames: latestRows.compactMap { $0.agent.displayName }) { [weak self] in
+            Task { _ = await self?.pollOnce() }
+        }
+        form.reading = reading
+        shown = form
+        presenter.present(form, animated: true)
     }
 
     private func hiringLocations(_ replies: [Int: HiringWire.ProjectComputers]) -> HiringPlaceList.Locations {
         let paired = computers.indices.map { index in
-            HiringPlaceList.Paired(id: computers[index].computerID, name: Self.computerName(index, names: computerNames),
-                                   isAway: unreachableComputers.contains(index))
+            HiringPlaceList.Paired(id: computers[index].computerID, name: Self.computerName(index, names: computerNames))
         }
         return .init(paired: paired, machineIDs: ComputerMachineIDs.load(), replies: replies)
     }
@@ -971,7 +939,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
               let computerID = computers[index].computerID else { return }
         let connection = HiringConnection(client: computers[index])
         guard await connection.offers() else { return }
-        let places = await hiringPlaces(on: connection)
+        let places = await hiringPlaces(on: connection) ?? []
         guard holders[agentID] == index else { return }
 
         let openFromPage: (HiringRoute) -> Void = { [weak self, weak page, toasts] route in
@@ -985,7 +953,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         page.projectLastRow = { [weak self, weak page] headID in
             guard self?.holders[agentID] == index, let projectID = page?.teamProjectID,
                   places.contains(where: { place in
-                      guard case .project(let id, let head) = place.kind else { return false }
+                      guard case .project(let id, let head?) = place.kind else { return false }
                       return id == projectID && head.id == headID && place.enabled
                   }) else { return nil }
             return .init(title: String(localized: .Home.menuHire)) { openFromPage(.project(projectID: projectID, computerID: computerID)) }
@@ -1045,9 +1013,10 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 show(HiringWords.formUnavailable)
                 return
             }
+            guard let available else { show(HiringWords.formUnavailable); return }
             guard let place = available.first(where: { place in
                 switch place.kind {
-                case .project(let id, _): id == placement.projectID && placement.role == nil && placement.hire == true
+                case .project(let id, _): id == placement.projectID && placement.role == nil && placement.hire == true && place.head != nil
                 case .workspace(let id, _): id == placement.workspaceID && placement.role == "workspace_head"
                 }
             }) else {

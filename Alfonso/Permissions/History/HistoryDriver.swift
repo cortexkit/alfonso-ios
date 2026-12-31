@@ -38,12 +38,7 @@ final class HistoryDriver {
          sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
          languages: [String] = Bundle.main.preferredLocalizations) {
         (self.computers, self.hands, self.now, self.sleep) = (computers, hands, now, sleep)
-        let check: PermissionRules.Check = switch DeviceOwnerCheck.current() {
-        case .faceID: .faceID
-        case .touchID: .touchID
-        case .passcode: .screenLock
-        }
-        start = .init(languages: languages, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone, check: check)
+        start = .init(languages: languages, device: UIDevice.current.userInterfaceIdiom == .pad ? .iPad : .iPhone, check: .sign)
         begin()
     }
 
