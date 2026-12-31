@@ -409,6 +409,11 @@ def catalog_entries(catalog):
             if any(places(variant["stringUnit"]["value"]) for variant in variants.values()):
                 raise ValueError(f"{key}: the forms of an unprinted count cannot have places")
             parameters = {**places(english["stringUnit"]["value"]), name: "lld"}
+            # Xcode numbers the places of such a sentence as they stand in it, in every language by itself. In another order the values swap.
+            order = list(parameters)[:-1]
+            for language, entry in item["localizations"].items():
+                if "substitutions" in entry and list(places(entry["stringUnit"]["value"])) != order:
+                    raise ValueError(f"{key}: in {language} the values have to stay in the order of the English")
         else:
             parameters = typed_places(values)
         entries[key] = (values, parameters)

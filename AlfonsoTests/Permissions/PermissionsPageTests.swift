@@ -140,6 +140,53 @@ struct PermissionsPageTests {
         #expect(input.driver.holder(Self.alder)?.rows.contains { $0.key == row.key } == false)
     }
 
+    @Test func aRecordedOrganizerRuleShowsItsScopeAndTheComputersRevocationMessage() async throws {
+        typealias Samples = AbilityChangesRecordings
+        let list = try Samples.sample("a standing rule", in: "permissions")
+        let listReply = try #require(list["reply"] as? [String: Any])
+        let grants = try #require(listReply["grants"] as? [[String: Any]])
+        let grant = try #require(grants.first)
+        let subject = try #require(grant["subject_label"] as? String)
+        let scope = try #require(grant["scope_label"] as? String)
+        // The recording is the module's answer. The phone reads it inside the computer's whole list.
+        guard case let .answer(body) = try PretendPermissions.list(grants, module: "cerebellum") else {
+            Issue.record("The organizer list was not wrapped as an answer")
+            return
+        }
+        let input = await PermissionsDesignFixture.recorded(body, now: Self.now)
+        let holder = Rules.HolderKey.fonso(id: "settings-agent")
+        input.driver.know([Rules.Fonso(id: "settings-agent", name: "Ada")])
+        let row = try #require(input.driver.holder(holder)?.rows.first)
+        #expect(heading(row, in: input) == subject)
+        let page = screen(input, route: .holder(holder))
+        let host = try ConnectionsPageHost(page)
+        defer { host.close() }
+        let title = try #require(host.descendants(page.view).compactMap { $0 as? UILabel }.first { $0.text == subject })
+        #expect(host.texts().contains { $0.contains(scope) })
+        #expect(host.texts().contains { $0.contains("Studio") })
+
+        let removal = try Samples.sample("a removal turns all changes off", in: "permissions")
+        let reply = try #require(removal["reply"] as? [String: Any])
+        let message = try #require(reply["message"] as? String)
+        let request = try #require(removal["request"] as? [String: Any])
+        let params = try #require(request["params"] as? [String: Any])
+        let expected = try Samples.json(["module": "cerebellum", "id": #require(params["id"] as? String)])
+        let empty = try PretendPermissions.list([], module: "cerebellum", version: "after-revoke")
+        let answer = try Samples.json(reply)
+        input.hands.change { $0.end = .answer(body: answer); $0.lists["studio"] = empty }
+
+        try press("Revoke", beside: title, host: host)
+        let question = try await question(on: page, in: input)
+        let choice = try #require(question.choices.first)
+        try host.tap(label: words(choice.button, in: input))
+        try await readTestProgress { page.presentedViewController == nil && host.texts().contains(message) }
+        let calls = input.hands.said.calls
+        #expect(calls.count == 1)
+        let actual = try #require(calls.first?.params)
+        #expect(try Samples.json(JSONSerialization.jsonObject(with: Data(actual.utf8))) == expected)
+        #expect(input.driver.holder(holder)?.rows.contains { $0.key == row.key } != true)
+    }
+
     @Test func aSharedPermissionCanBeRevokedOnlyOnTheChosenComputer() async throws {
         let body = try PretendPermissions.recorded("permissions-fleet-v1/served-list-applied.json", "reply")
         var list = try #require(JSONSerialization.jsonObject(with: body) as? [String: Any])

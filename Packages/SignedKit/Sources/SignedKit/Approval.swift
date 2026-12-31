@@ -774,6 +774,8 @@ extension ApprovalMachine {
 
     public enum Outcome: Decodable, ApprovalPayload {
         case done
+        /// The one who asked can still report it. The rules end this by the clock.
+        case awaited
         case notDone(reason: String?)
         case notKnown
         case other(word: String)
@@ -894,6 +896,8 @@ extension ApprovalMachine {
         case noCheck(why: NoCheck)
         case notOffered
         case phoneNotAccepted
+        /// The computer refused a yes from this phone. A no still counts.
+        case yesNotAccepted
         case notAnswered
         case notSent
         case signed(line: SignedLine)

@@ -107,7 +107,7 @@ struct ApprovalRoundTests {
         store.apply(page: ElicitationListPage(records: [reopened], unreadable: []))
         #expect(store.record(id: initial.id)?.round == 1)
         #expect(store.pending == [reopened])
-        #expect(store.localState(id: initial.id) == .none)
+        #expect(!store.isLocallySettled(initial.id))
         #expect(store.canAnswer(reopened))
         #expect(!store.canAnswer(initial))
         await client.enqueue("consent.get", try RoundSamples.reply("phone-get"))

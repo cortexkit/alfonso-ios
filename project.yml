@@ -19,6 +19,13 @@ settings:
     SWIFT_PACKAGE_NAME: alfonso
 # Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
 samplePins:
+  mc-user-commands-samples-v13:
+    repository: magic-context
+    commit: 4c1f0ee5176df0b63f3a8c889096056d40858eb5
+    tag: ck-mc-v1.0.0-alpha9
+    tagObject: d847c9de58ff48ce7e704f02122253172ff65bac
+    directory: crates/mc-module/testdata/mc-user-commands-samples-v13
+    fixtures: mc-user-commands-samples-v13
   media-v1:
     repository: commons
     commit: 03e3f5e54977516e3d319f61fa3cd7fa357fce6e
@@ -68,13 +75,6 @@ samplePins:
     tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
     directory: test-vectors/approval-key-standing-v1
     fixtures: approval-key-standing-v1
-  mc-user-commands-samples-v12:
-    repository: magic-context
-    commit: 61f7fa628f05b11b920c67026f484502122fe498
-    tag: ck-mc-v1.0.0-alpha7
-    tagObject: 5ecf787e8791464255b443a6fdd653f276a65c92
-    directory: crates/mc-module/testdata/mc-user-commands-samples-v12
-    fixtures: mc-user-commands-samples-v12
   mc-app-read-search-messages-lost-v1:
     repository: magic-context
     commit: 61f7fa628f05b11b920c67026f484502122fe498

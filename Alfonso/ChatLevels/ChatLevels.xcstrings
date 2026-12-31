@@ -204,7 +204,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(address)@ adresine %(number)@ %#@count@"
+            "value": "%(number)@ yeni %#@count@ %(address)@"
           },
           "substitutions": {
             "count": {
@@ -215,13 +215,13 @@
                   "one": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "yeni e-posta"
+                      "value": "e-posta:"
                     }
                   },
                   "other": {
                     "stringUnit": {
                       "state": "translated",
-                      "value": "yeni e-posta"
+                      "value": "e-posta:"
                     }
                   }
                 }
@@ -2904,7 +2904,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Diğer Fonso’lara mesajlar"
+            "value": "Diğer Fonsolara mesajlar"
           }
         }
       }

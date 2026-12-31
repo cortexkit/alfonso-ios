@@ -273,9 +273,7 @@ struct ElicitationAnsweringTests {
         store.apply(page: ElicitationListPage(records: [], unreadable: []))
 
         #expect(store.isSettledElsewhere(record.id))
-        let settled = try ElicitationRecord(wire: ConsentFixture.record(state: "answered", answeredChoice: "deny"))
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: store.localState(id: record.id))
-            == "Answered on another device: Don't allow")
+        #expect(!store.isLocallySettled(record.id))
     }
 }
 
@@ -314,29 +312,6 @@ struct ElicitationPresentationTests {
         }
         #expect(shown(isSealed: true) == ["Type a one-use password", "It opens only for this command."])
         #expect(shown(isSealed: false) == ["It opens only for this command."])
-    }
-
-    @Test func unrecognizedExecutionKeepsReading() throws {
-        let unrecognized = try record(ConsentFixture.record(
-            state: "answered", answeredChoice: "transfer:chrome", execution: "future_outcome"))
-        // Still re-read, since the record may move on to an outcome this build knows.
-        #expect(ElicitationCardPresentation.awaitsExecution(unrecognized))
-
-        let done = try record(ConsentFixture.record(
-            state: "answered", answeredChoice: "transfer:chrome", execution: "executed"))
-        #expect(!ElicitationCardPresentation.awaitsExecution(done))
-
-        let unreported = try record(ConsentFixture.record(
-            state: "answered", answeredChoice: "transfer:chrome", execution: nil))
-        #expect(ElicitationCardPresentation.awaitsExecution(unreported))
-    }
-
-    @Test func settledStatesAreWorded() throws {
-        #expect(ElicitationCardPresentation.outcomeLine(
-            try record(ConsentFixture.record(state: "expired")), local: .none) == "Expired without an answer")
-        #expect(ElicitationCardPresentation.outcomeLine(
-            try record(ConsentFixture.record(state: "withdrawn")), local: .none) == "Withdrawn before you answered")
-        #expect(ElicitationCardPresentation.outcomeLine(try record(ConsentFixture.record()), local: .none) == nil)
     }
 
     @Test func countdownsRoundUpAndDisappearWhenPassed() {
@@ -517,7 +492,7 @@ struct ReplacedCardTests {
         // The older card's open page reads how it ended, as for any other.
         await client.setGet(ConsentFixture.data(Self.card("el_1", state: K.stateWithdrawn)))
         let ended = try #require(await store.loadRecord(id: older.id))
-        #expect(ElicitationCardPresentation.outcomeLine(ended, local: store.localState(id: older.id)) == "Withdrawn before you answered")
+        #expect(ended.state == K.stateWithdrawn && !store.isLocallySettled(older.id))
         #expect(Set(store.pending.map(\.id)) == [newer, elsewhere])
     }
 

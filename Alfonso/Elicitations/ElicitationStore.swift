@@ -2,21 +2,6 @@ import Foundation
 import Observation
 import SignedKit
 
-/// What this device knows about its own part in a consent request's end.
-enum ElicitationLocalState: Equatable, Sendable {
-    /// This device has not answered it.
-    case none
-    /// An answer has left this device and its reply has not come back yet.
-    case settling
-    /// This device's choice is the recorded one.
-    case answeredHere
-    /// This device answered and learned the record had already settled some
-    /// other way; the recorded outcome is what the card shows.
-    case alreadySettled
-    /// This device answered and the provider no longer had the record.
-    case gone
-}
-
 /// Keeps the fleet's consent lists and records, and answers cards with their own pages.
 /// Ordinary approvals are answered by the shared rules through ApprovalDesk.
 /// The Projects tab's poll and the home screen's poll call `refresh()`; this
@@ -58,8 +43,8 @@ final class ElicitationStore {
     /// leave the pending list and report it as answered on another device.
     /// Membership starts before the wire call and ends with it.
     private var settlingIDs = Set<String>()
-    /// How each answer from this device ended.
-    private var localOutcomes: [String: ElicitationLocalState] = [:]
+    /// The requests that this device has answered, or found gone when it wanted to.
+    private var endedHere = Set<String>()
     /// The page each list returned on its last successful read. A later read
     /// that fails leaves it in place, so that list's cards stay listed.
     private var computerPages: [Int: ElicitationListPage] = [:]
@@ -775,7 +760,7 @@ final class ElicitationStore {
             invalidateCardInput(key)
             pending.removeAll { $0.id == key }
             if records[key]?.isPending == true {
-                localOutcomes[key] = .gone
+                endedHere.insert(key)
             }
             if let held = records[key] { return .found(held) }
             return .gone(computer: expected)
@@ -904,16 +889,10 @@ final class ElicitationStore {
         return ElicitationRecord.key(id, computer: computer)
     }
 
-    /// Where this device stands on one record.
-    func localState(id: String) -> ElicitationLocalState {
-        if answerIsInFlight(id) { return .settling }
-        return localOutcomes[id] ?? .none
-    }
-
     /// Whether this device answered, or is answering, the record. Such a settle
     /// is never reported back to the reader as news from elsewhere.
     func isLocallySettled(_ id: String) -> Bool {
-        answerIsInFlight(id) || localOutcomes[id] != nil
+        answerIsInFlight(id) || endedHere.contains(id)
     }
 
     private func answerIsInFlight(_ id: String) -> Bool {
@@ -973,14 +952,14 @@ final class ElicitationStore {
         switch outcome {
         case var .settled(settled):
             settled.computer = record.computer
-            localOutcomes[id] = .answeredHere
+            endedHere.insert(id)
             store(settled)
         case var .conflict(settled):
             settled.computer = record.computer
-            localOutcomes[id] = .alreadySettled
+            endedHere.insert(id)
             store(settled)
         case .notFound:
-            localOutcomes[id] = .gone
+            endedHere.insert(id)
         case .roundChanged, .statementReused, .cardRefused:
             return
         }
@@ -1121,7 +1100,7 @@ final class ElicitationStore {
     /// the round whose approval the computer could not verify.
     private func clearOlderRound(of record: ElicitationRecord) {
         let id = record.id
-        localOutcomes[id] = nil
+        endedHere.remove(id)
         settlingIDs.remove(id)
         settledElsewhereIDs.remove(id)
     }

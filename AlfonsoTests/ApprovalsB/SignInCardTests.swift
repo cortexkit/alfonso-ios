@@ -397,7 +397,7 @@ struct SignInCardTests {
         for value in others {
             wire["withdrawnReason"] = value
             let card = try ElicitationRecord(wire: wire)
-            #expect(ElicitationCardPresentation.outcomeLine(card, local: .none) == "Withdrawn before you answered", "\(value)")
+            #expect(card.state == ElicitationWireKeys.stateWithdrawn && card.withdrawnReason != ElicitationWireKeys.withdrawnReasonAccessAdded, "\(value)")
         }
     }
 

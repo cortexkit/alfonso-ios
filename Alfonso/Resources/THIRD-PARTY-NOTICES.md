@@ -4497,7 +4497,7 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 <a id="license-text-107"></a>
 
@@ -6023,7 +6023,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -6055,7 +6055,7 @@ SOFTWARE.
 
 ### MIT
 
-- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -6063,7 +6063,7 @@ SOFTWARE.
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -6071,7 +6071,7 @@ SOFTWARE.
 
 ### MIT
 
-- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -6662,7 +6662,7 @@ LICENSE\_CC0
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14116,7 +14116,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14124,7 +14124,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14132,7 +14132,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14140,7 +14140,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14407,7 +14407,7 @@ LICENSE.txt
 
 ### MIT
 
-- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14491,7 +14491,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### MIT
 
-- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14565,7 +14565,7 @@ have been licensed under extremely permissive terms.
 
 ### MIT
 
-- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14842,7 +14842,7 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 LICENSE-MPL-2.0
 
@@ -14850,7 +14850,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [model-change](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [model-change](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14858,7 +14858,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14866,7 +14866,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [package-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [package-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14874,7 +14874,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14882,7 +14882,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14890,7 +14890,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14898,7 +14898,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14906,7 +14906,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14914,7 +14914,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14922,7 +14922,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14930,7 +14930,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14938,7 +14938,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14946,7 +14946,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14954,7 +14954,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14962,7 +14962,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -14970,7 +14970,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15010,7 +15010,7 @@ SOFTWARE.
 
 ### MIT
 
-- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15018,7 +15018,7 @@ SOFTWARE.
 
 ### MIT
 
-- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15026,7 +15026,7 @@ SOFTWARE.
 
 ### MIT
 
-- [review-news](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [review-news](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15374,7 +15374,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15382,7 +15382,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15390,7 +15390,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15416,7 +15416,7 @@ option.
 
 ### MIT
 
-- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15424,7 +15424,7 @@ option.
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 
@@ -15432,7 +15432,7 @@ option.
 
 ### MIT
 
-- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.51.0
+- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.52.0
 
 ../../LICENSE
 

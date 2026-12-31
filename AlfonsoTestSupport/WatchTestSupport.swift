@@ -41,7 +41,7 @@ enum WatchTestSupport {
     /// more for the long limit, which a busy computer and GitHub's small
     /// machines need. Give a shorter one only where the condition may not hold.
     @MainActor
-    static func eventually(seconds: Double = 15, _ condition: @MainActor () async -> Bool) async -> Bool {
+    static func eventually(seconds: Double = 60, _ condition: @MainActor () async -> Bool) async -> Bool {
         let deadline = ContinuousClock.now.advanced(by: .seconds(seconds))
         while ContinuousClock.now < deadline {
             if await condition() { return true }

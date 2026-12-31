@@ -170,8 +170,8 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
             loadedKey = record.id
             problem = nil
             refreshContent()
-            if approvalPage != nil || Self.isFinal(record) { return nil }
-            return .seconds(record.isPending ? 5 : 3)
+            // The shared rules read for their page themselves. The recovery passkey's page has nothing new to show once it was answered.
+            return approvalPage == nil && record.isPending ? .seconds(5) : nil
         case let .gone(computer):
             problem = .gone(computerName: RecordOpenProblem.name(computer, in: computerNames))
         case let .unreachable(computer):
@@ -413,10 +413,6 @@ final class ElicitationScreen: UIViewController, GuardedPageDismissal {
         case let .fonso(fonso), let .worker(fonso, _): directory.entry(agentID: fonso.id)
         case .quickSession, .program, .notNamed, nil: nil
         }
-    }
-
-    static func isFinal(_ record: ElicitationRecord) -> Bool {
-        !record.isPending && !ElicitationCardPresentation.awaitsExecution(record)
     }
 
     private final class CloseTarget { weak var screen: ElicitationScreen? }

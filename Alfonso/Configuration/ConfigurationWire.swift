@@ -52,7 +52,8 @@ enum ConfigurationWire {
            let code = object["outcome"] as? String, object["result"] == nil {
             // This revoke has already turned access off. Keep the receipt intact for both the live and recorded reply.
             if method == FedOperation.abilityAccessRevoke.rawValue, code == "save_unconfirmed" { return data }
-            throw ManagementCallError(message: "Browser and Computer Use refused.", code: code,
+            let message = code == "save_unconfirmed" ? ServiceNotice.read(object["message"]) ?? "" : "Browser and Computer Use refused."
+            throw ManagementCallError(message: message, code: code,
                                       detail: ManagementCallError.decodeDetail(object["detail"]))
         }
         return try decode(data, method)
@@ -623,6 +624,7 @@ enum ConfigurationWire {
         let unavailable: String?
         var withdrawal: String? = nil
         var message: ServiceNotice? = nil
+        var changes: Bool? = nil
 
         var revocation: AbilityRevocation? {
             guard state == AccessState.none.rawValue else { return nil }
@@ -646,7 +648,10 @@ enum ConfigurationWire {
             grantBatchLimit = limit.flatMap { $0 > 0 ? $0 : nil }
         }
     }
-    struct Access: Decodable, Sendable { let state: String }
+    struct Access: Decodable, Sendable {
+        let state: String
+        var changes: Bool? = nil
+    }
 
     enum AbilityRevocation: Decodable, Equatable, Sendable {
         case confirmed
@@ -675,16 +680,22 @@ enum ConfigurationWire {
         private struct Item: Decodable, Equatable {
             let ability: String
             let state: String
+            let changes: Bool?
             var refusal: Refusal?
             struct Refusal: Decodable, Equatable {}
         }
 
         private let items: [Item]
 
-        static func confirm(_ body: Data, granted abilities: [String]) throws {
+        static func confirm(_ body: Data, granted grants: [ConfigurationClient.AbilityGrant]) throws -> [Access] {
             guard let reply = try? JSONDecoder().decode(Self.self, from: body),
-                  reply.items == abilities.map({ Item(ability: $0, state: AccessState.granted.rawValue) })
+                  reply.items.count == grants.count,
+                  zip(reply.items, grants).allSatisfy({ item, grant in
+                      item.ability == grant.id && item.state == AccessState.granted.rawValue && item.refusal == nil
+                          && (grant.changes == nil || item.changes != nil)
+                  })
             else { throw MalformedReply() }
+            return reply.items.map { Access(state: $0.state, changes: $0.changes) }
         }
 
         /// How many of the requested abilities fit into one save, when the computer refused because the text of

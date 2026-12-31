@@ -265,7 +265,7 @@ struct ConsentPresenceTests {
         for (sample, label) in [("phone_approved", "Approve"), ("decline", "Decline")] {
             let reply = try CardPicksSamples.result(sample, version: version)
             let settled = try ElicitationRecord(wire: #require(reply["elicitation"]))
-            #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: \(label)")
+            #expect(settled.answeredOption?.label == label)
         }
         let legacy = try ElicitationRecord(wire: ConsentFixture.record())
         #expect(!legacy.requirePresence)
@@ -302,7 +302,7 @@ struct ConsentPresenceTests {
                               ("withdraw-answered", "Let it use my backups")] {
             let data = try result("\(name)-phone-answer-reply", method: "consent.answer")
             let settled = try #require(ElicitationReplyParser.answerOutcome(data: data).record)
-            #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: \(label)")
+            #expect(settled.answeredOption?.label == label)
         }
     }
 

@@ -118,7 +118,7 @@ struct ConfigurationAbilityPicksTests {
         let reply = try Self.choices("messages/choices.earlier-grant")
         let section = try #require(reply.sections.first)
         let earlier = try Self.grant("messages/grant.earlier-offer")
-        guard case let .turnOn(_, picks) = earlier else { Issue.record("Expected a grant"); return }
+        guard case let .turnOn(_, picks, _, _) = earlier else { Issue.record("Expected a grant"); return }
         let id = try #require(picks[section.key]?.first)
         var edit = ConfigurationAbilityEdit(choices: reply, picks: try #require(reply.picks), newGrant: true)
         edit.pick(id, in: section.key)
@@ -140,12 +140,12 @@ struct ConfigurationAbilityPicksTests {
         let section = try #require(choices.sections.first)
         let all = try #require(section.options.first)
         let peopleGrant = try Self.grant("messages/grant.people")
-        guard case let .turnOn(_, picks) = peopleGrant else { Issue.record("Expected a grant"); return }
+        guard case let .turnOn(_, picks, _, _) = peopleGrant else { Issue.record("Expected a grant"); return }
         let people = try #require(picks[section.key])
         var edit = ConfigurationAbilityEdit(choices: choices, picks: [:], newGrant: true)
 
         for person in people { edit.pick(person, in: section.key) }
-        guard case let .turnOn(_, picked) = edit.change else { Issue.record("Expected a change"); return }
+        guard case let .turnOn(_, picked, _, _) = edit.change else { Issue.record("Expected a change"); return }
         #expect(picked.keys.sorted() == picks.keys.sorted() && Set(picked[section.key] ?? []) == Set(people))
         edit.pick(all.id, in: section.key)
         #expect(edit.picks[section.key] == [all.id])
@@ -157,7 +157,7 @@ struct ConfigurationAbilityPicksTests {
 
     @Test func aConflictingReplyCannotBecomeAGrant() throws {
         let conflict = try Self.grant("messages/exclusive_conflict")
-        guard case let .turnOn(_, conflictingPicks) = conflict else { Issue.record("Expected a grant"); return }
+        guard case let .turnOn(_, conflictingPicks, _, _) = conflict else { Issue.record("Expected a grant"); return }
         let reply = try Self.choices("messages/choices") { $0["picks"] = conflictingPicks }
         let edit = ConfigurationAbilityEdit(choices: reply, picks: try #require(reply.picks))
         #expect(edit.incomplete != nil)

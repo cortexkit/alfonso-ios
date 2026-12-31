@@ -111,7 +111,7 @@ impl Say for Line {
             can_try_again,
             doubt,
         } = told;
-        let command = &command.map(|text| Titled {
+        let command = &command.as_deref().map(|text| Titled {
             title: command_title,
             text: text.to_owned(),
         });

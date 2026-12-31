@@ -135,10 +135,10 @@ extension UserCommandWireTests {
         }
     }
 
-    /// The next version of Magic Context leaves out facts that are 0 and has a new one. The card draws what comes, without a gap.
-    @MainActor @Test func everyFlushPreviewOfTheNextVersionStandsOnTheCardAsItCame() throws {
+    /// Magic Context leaves out facts that are 0. The card draws what comes, without a gap.
+    @MainActor @Test func everyFlushPreviewStandsOnTheCardAsItCame() throws {
         let command = try #require(UserCommandList.decode(PhoneCommandSamples.reply("14-list-opencode2", method: .commandsList)).first)
-        let folder = TestFolders.fixtures.appendingPathComponent("mc-user-commands-samples-v12")
+        let folder = TestFolders.fixtures.appendingPathComponent("mc-user-commands-samples-v13")
         let files = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
             .filter { $0.lastPathComponent.hasPrefix("flush-preview-") }
         let previews = try files.map { (name: $0.lastPathComponent, preview: try UserCommandPreview.decode(Data(contentsOf: $0))) }

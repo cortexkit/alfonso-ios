@@ -25,6 +25,7 @@ enum ConfigurationWords {
     static func busy(_ computer: String) -> String { String(localized: .Configuration.makeupBusy(computer: computer)) }
     static let flowUnconfirmed = String(localized: .Configuration.makeupSetUpLater)
     static let abilityWithdrawalUnconfirmed = String(localized: .Configuration.makeupMayFinish)
+    static let abilityChangesStayedOff = String(localized: .Configuration.makeupChangesStayedOff)
     /// A refused check covers every ability in the request, so it is said once and names none of them.
     static let checkIncomplete = String(localized: .Configuration.makeupNotVerified)
 
@@ -141,6 +142,21 @@ enum ConfigurationWords {
 
     static func abilities(_ name: String?) -> String {
         String(localized: .Configuration.makeupAbilitiesHint(name: name))
+    }
+
+    static func abilityReach(_ ability: ConfigurationWire.Ability) -> String {
+        String(localized: (ability.changes ?? ability.acts) ? .Configuration.makeupCanAct : .Configuration.makeupCanRead)
+    }
+
+    static func abilityChangesHint(kind: String?, fonso: String?) -> String {
+        let name = fonso ?? String(localized: .Configuration.makeupChangesFonso)
+        let words: LocalizedStringResource = switch kind {
+        case "calendar": .Configuration.makeupChangesCalendars(name: name)
+        case "group": .Configuration.makeupChangesGroups(name: name)
+        case "list": .Configuration.makeupChangesLists(name: name)
+        default: .Configuration.makeupChangesOther(name: name)
+        }
+        return String(localized: words)
     }
 
     static func automaticFlows(_ name: String?) -> String { String(localized: .Configuration.makeupAutomaticHint(name: name)) }

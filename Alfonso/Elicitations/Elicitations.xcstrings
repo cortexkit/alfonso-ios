@@ -1,24 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "access_added": {
-      "comment": "How a request for a sign-in ended: the access that it asked for has been added in another way.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Access added"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erişim eklendi"
-          }
-        }
-      }
-    },
     "act_allow": {
       "comment": "Button on a page that asks for a permission: says yes to what the page describes.",
       "extractionState": "manual",
@@ -163,24 +145,6 @@
         }
       }
     },
-    "approval_expired_unanswered": {
-      "comment": "How a request ended: nobody answered in time.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expired without an answer"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cevaplanmadan süresi doldu"
-          }
-        }
-      }
-    },
     "approval_expires_in": {
       "comment": "How long a request can still be answered. time: a short span, such as 3 min or 1 h 5 min.",
       "extractionState": "manual",
@@ -253,24 +217,6 @@
         }
       }
     },
-    "approval_sending": {
-      "comment": "State of a request while the person’s answer is on its way to the computer.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sending your answer…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cevabınız gönderiliyor…"
-          }
-        }
-      }
-    },
     "approval_unverified": {
       "comment": "Line on a request that is open again: the computer couldn’t check the signature of the approval before.",
       "extractionState": "manual",
@@ -285,24 +231,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Son onay doğrulanamadı. Hiçbir şey değiştirilmedi."
-          }
-        }
-      }
-    },
-    "approval_withdrawn": {
-      "comment": "How a request ended: whoever asked took it back.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Withdrawn before you answered"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siz cevaplamadan geri çekildi"
           }
         }
       }
@@ -393,78 +321,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gönderebilir"
-          }
-        }
-      }
-    },
-    "choice_already": {
-      "comment": "How a request ended: it had an answer before this phone’s answer arrived. choice: the words on the button that was chosen, or “a choice this app cannot name”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Already answered: %(choice)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zaten cevaplanmış: %(choice)@"
-          }
-        }
-      }
-    },
-    "choice_elsewhere": {
-      "comment": "How a request ended: answered on another device of the person. choice: the words on the button that was chosen, or “a choice this app cannot name”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Answered on another device: %(choice)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Başka bir cihazda cevaplandı: %(choice)@"
-          }
-        }
-      }
-    },
-    "choice_here": {
-      "comment": "How a request ended: answered on this phone. choice: the words on the button that was chosen, or “a choice this app cannot name”.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "You chose: %(choice)@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seçiminiz: %(choice)@"
-          }
-        }
-      }
-    },
-    "choice_unnamed": {
-      "comment": "Stands after a colon, as in “You chose: …”, when the request doesn’t say which button was chosen.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "a choice this app cannot name"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "bu uygulamanın adını veremediği bir seçenek"
           }
         }
       }
@@ -1795,60 +1651,6 @@
         }
       }
     },
-    "outcome_done": {
-      "comment": "What became of something that the person approved: it was carried out.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Done"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yapıldı"
-          }
-        }
-      }
-    },
-    "outcome_not_done": {
-      "comment": "What became of something that the person approved: it was never carried out, and won’t be.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved, but it didn't run."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onaylandı, ama yapılmadı."
-          }
-        }
-      }
-    },
-    "outcome_unknown": {
-      "comment": "What became of something that the person approved: nobody can say whether it was carried out.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Approved; the result is unknown"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onaylandı, sonucu bilinmiyor"
-          }
-        }
-      }
-    },
     "perm_count": {
       "comment": "Above a list of permissions, sometimes with a middle dot and an end date behind it. count: how many there are.",
       "extractionState": "manual",
@@ -2390,7 +2192,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dosyayı %(computer)@ yeniden istemeli."
+            "value": "%(computer)@ bilgisayarının dosyayı yeniden istemesi gerekir."
           }
         }
       }
@@ -2761,24 +2563,6 @@
         }
       }
     },
-    "request_closed": {
-      "comment": "How a request ended when the app doesn’t know the reason.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Closed"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapandı"
-          }
-        }
-      }
-    },
     "request_expires_in": {
       "comment": "How long a request for a permission can still be answered, as opposed to how long the permission itself lasts. time: a short span, such as 3 min.",
       "extractionState": "manual",
@@ -2793,24 +2577,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "İsteğin süresi %(time)@ sonra doluyor"
-          }
-        }
-      }
-    },
-    "request_unavailable": {
-      "comment": "State of a request, or a line on it: the computer doesn’t have it any more.",
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "This request is unavailable."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bu istek bulunamıyor."
           }
         }
       }

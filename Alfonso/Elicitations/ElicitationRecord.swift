@@ -149,9 +149,6 @@ enum ElicitationWireKeys {
     static let answeredChoiceID = "answeredChoiceId"
     static let answeredAtMs = "answeredAtMs"
     static let execution = "execution"
-    /// Why an approved action didn't run, on Cingulate's cards: an open set of
-    /// codes sent with `approved_not_executed`.
-    static let executionReason = "executionReason"
     /// Why the requester took back an unanswered card, when it said.
     static let withdrawnReason = "withdrawnReason"
     /// The person signed in again on the computer, so the permission the card
@@ -431,10 +428,6 @@ struct ElicitationRecord: Equatable, Identifiable, Sendable {
     let answeredChoiceID: String?
     let answeredAtMs: Int64?
     let execution: String?
-    /// Why an approved action didn't run, when the requester said
-    /// (`executionReason`, with `approved_not_executed`). Kept as text: the set
-    /// of codes is open.
-    let executionReason: String?
     /// Why the requester took the card back (`withdrawnReason`). Kept as text,
     /// so a reason this build doesn't know reads like none.
     var withdrawnReason: String? = nil
@@ -925,7 +918,6 @@ extension ElicitationRecord {
         answeredChoiceID = Wire.string(object, K.answeredChoiceID)
         answeredAtMs = Wire.int64(object, K.answeredAtMs)
         execution = Wire.string(object, K.execution)
-        executionReason = Wire.string(object, K.executionReason)
         withdrawnReason = Wire.string(object, K.withdrawnReason)
         let detailKeys = ["signatureList", "secretUseAnswer", "configPlan", "fieldTexts", "fieldDirections", "vaultAccess", K.flowInstall]
         let details = detailKeys.reduce(into: [String: Any]()) { $0[$1] = object[$1] }

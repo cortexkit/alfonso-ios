@@ -292,6 +292,13 @@ final class ConfigurationModel {
                 if expandedAbility == id { closeChoices() }
                 changedChoices.remove(id)
             }
+            for ability in abilityList {
+                let id = ability.ability
+                if let change = draft.abilities[id], change.on, let edit = abilityEdits[id],
+                   ability.changes != nil || change.changes != nil {
+                    recordAbilityDraft(edit, of: ability, changes: change.changes)
+                }
+            }
             for ability in abilityList where ability.state == "granted" { readGrantedChoices(ability, client, agent) }
         }
         if let templateList {
@@ -617,15 +624,34 @@ final class ConfigurationModel {
         take(edit, of: ability)
     }
 
-    private func take(_ edit: ConfigurationAbilityEdit, of ability: Wire.Ability) {
+    func switchAbilityChanges(_ id: String) {
+        guard takesEdits, !unreachable, targetIsCurrent(), abilityAvailable, let edit = abilityEdits[id],
+              let ability = abilities?.first(where: { $0.ability == id }), ability.unavailable == nil,
+              let changes = abilityChanges(ability) else { return }
+        take(edit, of: ability, changes: !changes)
+    }
+
+    private func take(_ edit: ConfigurationAbilityEdit, of ability: Wire.Ability, changes: Bool? = nil) {
         let id = ability.ability
         abilityEdits[id] = edit
-        let saved = savedPicks[id] ?? edit.choices.picks ?? [:]
-        let original = ConfigurationAbilityEdit(choices: edit.choices, picks: saved).change
-        draft.abilities[id] = ability.state == "granted" && edit.change == original ? nil : edit.change
+        recordAbilityDraft(edit, of: ability, changes: changes ?? draft.abilities[id]?.changes)
         abilityErrors[id] = nil
         status = nil
         onChange?()
+    }
+
+    private func recordAbilityDraft(_ edit: ConfigurationAbilityEdit, of ability: Wire.Ability, changes requested: Bool?) {
+        let id = ability.ability
+        let saved = savedPicks[id] ?? edit.choices.picks
+        let original = ConfigurationAbilityEdit(choices: edit.choices, picks: saved ?? [:]).change
+        let changes = ability.changes.flatMap { requested == $0 ? nil : requested }
+        let granted = ability.state == "granted"
+        guard !granted || edit.change != original || changes != nil else { draft.abilities[id] = nil; return }
+        guard case let .turnOn(digest, picks, _, _) = edit.change else { return }
+        let givesNothing = granted && ability.changes != nil && changes != true && saved.map { old in
+            picks.allSatisfy { key, values in Set(values).isSubset(of: Set(old[key, default: []])) }
+        } == true
+        draft.abilities[id] = .turnOn(reachDigest: digest, picks: picks, changes: changes, needsCheck: !givesNothing)
     }
 
     /// The problem with what the person has typed for an ability. It stands at the field, not in the ability's row.
@@ -637,6 +663,11 @@ final class ConfigurationModel {
 
     func abilityOn(_ ability: Wire.Ability) -> Bool {
         draft.abilities[ability.ability]?.on ?? (startingAbility == ability.ability || ability.state == "granted")
+    }
+
+    func abilityChanges(_ ability: Wire.Ability) -> Bool? {
+        guard abilityOn(ability) else { return nil }
+        return ability.changes.map { draft.abilities[ability.ability]?.changes ?? $0 }
     }
 
     func abilityWithdrawalLine(_ ability: Wire.Ability) -> String? {
@@ -762,7 +793,7 @@ final class ConfigurationModel {
         var seen = Set<String>()
         let grants = abilityGrantBatchLimit == nil ? [] : (abilities ?? []).compactMap { row -> Client.AbilityGrant? in
             guard seen.insert(row.ability).inserted else { return nil }
-            return .init(id: row.ability, change: plan.abilities[row.ability])
+            return .init(id: row.ability, change: plan.abilities[row.ability], listedChanges: row.changes)
         }
         var sentBatch = false
         for id in plan.abilities.keys.sorted() {
@@ -1215,31 +1246,28 @@ final class ConfigurationModel {
     }
 
     private func saveAbility(_ id: String, change: Client.AbilityChange, _ client: Client, _ agent: Agent) async -> Bool {
-        guard case let .turnOn(digest, picks) = change else { return await saveAbilityRevocation(id, client, agent) }
         let row = abilities?.first { $0.ability == id }
-        let wasOn = row?.state == "granted"
-        func accept() { acceptAbility(id, change: change) }
-        func refuse(_ error: Error) async {
-            await refuseAbility(id, change: change, row: row, error: error, client, agent)
+        guard let grant = Client.AbilityGrant(id: id, change: change, listedChanges: row?.changes) else {
+            return await saveAbilityRevocation(id, client, agent)
         }
         do {
-            let result = try await client.grantAbility(id, digest: digest, picks: picks, agentID: agent.id)
+            let result = try await client.grantAbility(grant, agentID: agent.id)
             guard targetIsCurrent() else { return false }
             guard result.state == "granted" else { status = ConfigurationWords.notSaved; return false }
-            accept()
+            acceptAbilityGrant(grant, result: result)
             return true
         } catch {
             guard targetIsCurrent() else { return false }
-            guard let tracked = error as? ManagementTrackedCallError, let effect = tracked.lostReplyEffect else {
-                await refuse(Self.underlying(error))
+            let cause = Self.underlying(error)
+            if cause.managementCode == "save_unconfirmed" { return await recheckUnconfirmedAbilities([grant], cause, client, agent) }
+            let effect = (error as? ManagementTrackedCallError)?.lostReplyEffect
+            guard effect != nil || cause is Wire.AbilityGrantBatch.MalformedReply else {
+                await refuseAbility(id, change: change, row: row, error: cause, client, agent)
                 return false
             }
-            return await reconcile(effect, operation: .abilityAccessGrant, client: client, sent: { $0.abilities[id] = nil }, verify: {
-                guard let row = try? await client.ability(id, agentID: agent.id) else { return nil }
-                if row.state != "granted" { return false }
-                guard wasOn else { return true }
-                return await self.abilityHasPicks(id, picks: picks, client, agent)
-            }, accept: accept, refuse: refuse)
+            return await reconcile(sent: { $0.abilities[id] = nil }) { [weak self] in
+                await self?.checkAbilityGrants(effect, [grant], rows: row.map { [$0] } ?? [], batch: false, client, agent)
+            }
         }
     }
 
@@ -1294,7 +1322,7 @@ final class ConfigurationModel {
         }
     }
 
-    private func acceptAbility(_ id: String, change: Client.AbilityChange, revocation: Wire.AbilityRevocation? = nil) {
+    private func acceptAbility(_ id: String, change: Client.AbilityChange, changes: Bool? = nil, revocation: Wire.AbilityRevocation? = nil) {
         abilityMutationVersion += 1
         draft.abilities[id] = nil
         changedChoices.remove(id)
@@ -1303,6 +1331,7 @@ final class ConfigurationModel {
             guard item.ability == id else { return item }
             var updated = item
             updated.state = change.on ? "granted" : "none"
+            if item.changes != nil { updated.changes = change.on ? changes : false }
             if case .unconfirmed(let notice)? = revocation {
                 updated.withdrawal = "unconfirmed"
                 updated.message = notice
@@ -1312,21 +1341,29 @@ final class ConfigurationModel {
             }
             return updated
         }
-        if case let .turnOn(_, picks) = change { savedPicks[id] = picks }
+        if case let .turnOn(_, picks, _, _) = change { savedPicks[id] = picks }
         else { savedPicks[id] = nil }
+    }
+
+    private func acceptAbilityGrant(_ grant: Client.AbilityGrant, result: Wire.Access) {
+        acceptAbility(grant.id, change: grant.change, changes: result.changes)
+        if grant.changes == true, result.changes == false { abilityErrors[grant.id] = ConfigurationWords.abilityChangesStayedOff }
     }
 
     /// Puts a refusal on one ability's row. `row` is the ability as listed when the request was sent.
     private func refuseAbility(_ id: String, change: Client.AbilityChange, row: Wire.Ability?, error: Error,
                                _ client: Client, _ agent: Agent) async {
+        if error.managementCode == "ability_changes_required" { status = ConfigurationWords.notSaved; return }
         if error.managementCode == "ability_changed" {
             let latest = try? await client.choices(id, agentID: agent.id)
             guard targetIsCurrent() else { return }
             if let latest {
                 let edit = ConfigurationAbilityEdit(choices: latest, picks: change.on ? abilityEdits[id]?.typed ?? [:] : [:])
                 abilityEdits[id] = edit
-                draft.abilities[id] = change.on ? edit.change : .turnOff
-                if change.on { expandedAbility = id }
+                if change.on, case let .turnOn(digest, picks, _, _) = edit.change {
+                    draft.abilities[id] = .turnOn(reachDigest: digest, picks: picks, changes: change.changes)
+                    expandedAbility = id
+                } else { draft.abilities[id] = .turnOff }
             }
         }
         if let problem = ConfigurationWords.addressRefusal(error, computer: agent.computer, others: agent.others) {
@@ -1354,14 +1391,15 @@ final class ConfigurationModel {
     private func saveAbilityBatch(_ grants: [Client.AbilityGrant], _ client: Client, _ agent: Agent) async -> Bool {
         let rows = abilities ?? []
         do {
-            try await client.grantAbilities(grants, agentID: agent.id)
+            let results = try await client.grantAbilities(grants, agentID: agent.id)
             guard targetIsCurrent() else { return false }
-            acceptAbilityBatch(grants)
+            acceptAbilityGrants(grants, results)
             return true
         } catch {
             guard targetIsCurrent() else { return false }
             let effect = (error as? ManagementTrackedCallError)?.lostReplyEffect
             let underlying = Self.underlying(error)
+            if underlying.managementCode == "save_unconfirmed" { return await recheckUnconfirmedAbilities(grants, underlying, client, agent) }
             let unreadable = underlying is Wire.AbilityGrantBatch.MalformedReply
                 || (underlying as? ManagementCallError)?.malformedReply == true
             // An unreadable answer still leaves the save unknown when there is no record of it to read back.
@@ -1370,13 +1408,13 @@ final class ConfigurationModel {
                 return false
             }
             return await reconcile(sent: { draft in for grant in grants { draft.abilities[grant.id] = nil } }) { [weak self] in
-                await self?.checkAbilityBatch(effect, grants, rows: rows, client, agent)
+                await self?.checkAbilityGrants(effect, grants, rows: rows, batch: true, client, agent)
             }
         }
     }
 
-    private func acceptAbilityBatch(_ grants: [Client.AbilityGrant]) {
-        for grant in grants { acceptAbility(grant.id, change: grant.change) }
+    private func acceptAbilityGrants(_ grants: [Client.AbilityGrant], _ results: [Wire.Access]) {
+        for (grant, result) in zip(grants, results) { acceptAbilityGrant(grant, result: result) }
     }
 
     /// Nothing in a refused request was saved. The page says so once, and only abilities the refusal names get
@@ -1406,10 +1444,10 @@ final class ConfigurationModel {
         expandedAbility = first
     }
 
-    /// Settles a request whose answer was lost or unreadable, without sending it again: the transport's record
-    /// first, then the list. Nil while the request may still be on its way.
-    private func checkAbilityBatch(_ effect: String?, _ grants: [Client.AbilityGrant], rows: [Wire.Ability],
-                                   _ client: Client, _ agent: Agent) async -> Bool? {
+    /// Reads back an uncertain grant without sending it again. A transport receipt can name a different
+    /// changes value than the request, so read the whole receipt, not just whether it arrived.
+    private func checkAbilityGrants(_ effect: String?, _ grants: [Client.AbilityGrant], rows: [Wire.Ability], batch: Bool,
+                                    _ client: Client, _ agent: Agent) async -> Bool? {
         guard targetIsCurrent() else { return false }
         var finished = true
         if let effect {
@@ -1417,12 +1455,21 @@ final class ConfigurationModel {
             guard targetIsCurrent() else { return false }
             switch outcome {
             case .reply(let body):
-                if (try? Wire.AbilityGrantBatch.confirm(body, granted: grants.map(\.id))) != nil {
-                    acceptAbilityBatch(grants)
+                if batch, let results = try? Wire.AbilityGrantBatch.confirm(body, granted: grants) {
+                    acceptAbilityGrants(grants, results)
+                    return true
+                }
+                if !batch, let grant = grants.first, let result: Wire.Access = try? Client.decode(body),
+                   result.state == "granted", grant.changes == nil || result.changes != nil {
+                    acceptAbilityGrant(grant, result: result)
                     return true
                 }
             case .refused(let error):
-                await refuseAbilityBatch(grants, rows: rows, error: error, client, agent)
+                if error.managementCode == "save_unconfirmed" { return await readUnconfirmedAbilities(grants, error, client, agent) }
+                if batch { await refuseAbilityBatch(grants, rows: rows, error: error, client, agent) }
+                else if let grant = grants.first {
+                    await refuseAbility(grant.id, change: grant.change, row: rows.first, error: error, client, agent)
+                }
                 return false
             case .notSent:
                 status = ConfigurationWords.notSaved
@@ -1431,11 +1478,11 @@ final class ConfigurationModel {
             case .unknown: finished = false
             }
         }
-        let landed = await abilityBatchLanded(grants, rows: rows, client, agent)
+        let settled = await readAbilityGrants(grants, rows: rows, client, agent)
         guard targetIsCurrent() else { return false }
-        guard let saved = landed else { return nil }
-        if saved {
-            acceptAbilityBatch(grants)
+        guard let settled else { return nil }
+        if !settled.isEmpty {
+            acceptAbilityGrants(grants, settled)
             return true
         }
         guard finished else { return nil }
@@ -1443,19 +1490,51 @@ final class ConfigurationModel {
         return false
     }
 
-    /// Whether the computer now shows every requested grant, or nil when it can't be read.
-    private func abilityBatchLanded(_ grants: [Client.AbilityGrant], rows: [Wire.Ability],
-                                    _ client: Client, _ agent: Agent) async -> Bool? {
+    /// The new settings only confirm the save if every grant matches. An empty array means the list disagrees;
+    /// nil means what is saved can't be read.
+    private func readAbilityGrants(_ grants: [Client.AbilityGrant], rows: [Wire.Ability],
+                                   _ client: Client, _ agent: Agent) async -> [Wire.Access]? {
         guard let fresh = try? await client.abilities(agent.id) else { return nil }
-        func granted(_ id: String, in list: [Wire.Ability]) -> Bool {
-            list.first { $0.ability == id }?.state == Wire.AccessState.granted.rawValue
+        var results: [Wire.Access] = []
+        for grant in grants {
+            guard let row = fresh.first(where: { $0.ability == grant.id }), row.state == "granted",
+                  grant.changes == nil || row.changes == grant.changes else { return [] }
+            results.append(.init(state: row.state, changes: row.changes))
         }
-        guard grants.allSatisfy({ granted($0.id, in: fresh) }) else { return false }
-        for grant in grants where granted(grant.id, in: rows) {
+        for grant in grants where rows.contains(where: { $0.ability == grant.id && $0.state == "granted" }) {
             guard let matches = await abilityHasPicks(grant.id, picks: grant.picks, client, agent) else { return nil }
-            if !matches { return false }
+            if !matches { return [] }
         }
-        return true
+        return results
+    }
+
+    private func recheckUnconfirmedAbilities(_ grants: [Client.AbilityGrant], _ error: Error, _ client: Client, _ agent: Agent) async -> Bool {
+        await reconcile(sent: { draft in for grant in grants { draft.abilities[grant.id] = nil } }) { [weak self] in
+            await self?.readUnconfirmedAbilities(grants, error, client, agent)
+        }
+    }
+
+    private func readUnconfirmedAbilities(_ grants: [Client.AbilityGrant], _ error: Error, _ client: Client, _ agent: Agent) async -> Bool? {
+        guard targetIsCurrent() else { return false }
+        status = ServiceNotice.read(error.managementMessage)
+        guard let fresh = try? await client.abilityList(agent.id) else { return nil }
+        guard targetIsCurrent() else { return false }
+        abilityMutationVersion += 1
+        abilityGrantBatchLimit = fresh.grantBatchLimit
+        abilities = fresh.abilities
+        for grant in grants {
+            let id = grant.id
+            draft.abilities[id] = nil
+            savedPicks[id] = nil
+            abilityEdits[id] = nil
+            changedChoices.remove(id)
+            abilityErrors[id] = nil
+            if let row = fresh.abilities.first(where: { $0.ability == id && $0.state == "granted" }) {
+                readGrantedChoices(row, client, agent)
+            }
+        }
+        // The list settles what to show, but does not confirm the save.
+        return false
     }
 
     static func pluginTitle(_ id: String) -> String { id.split(separator: "/").last.map(String.init) ?? id }

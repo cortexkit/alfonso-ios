@@ -10,7 +10,7 @@ struct ConfigurationDraft {
     var pluginRows: [String: Wire.Plugin] = [:]
     var abilities: [String: ConfigurationClient.AbilityChange] = [:]
     var count: Int { items.count + plugins.count + abilities.count }
-    var needsCheck: Bool { abilities.values.contains(where: \.on) }
+    var needsCheck: Bool { abilities.values.contains(where: \.needsCheck) }
     var hasSkillEdits: Bool { items.keys.contains { $0.kind == .skill } }
     func saveTitle() -> String { needsCheck ? VerificationWords.save : String(localized: .Configuration.makeupSave) }
 

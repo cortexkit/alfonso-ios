@@ -490,7 +490,7 @@ struct ApprovalCardFreshnessTests: AsyncPredicateTestWaits {
         #expect(!check.allowsWrite())
         #expect(store.pending == [shown])
         #expect(!store.isSettledElsewhere(shown.id))
-        #expect(store.localState(id: shown.id) == .none)
+        #expect(!store.isLocallySettled(shown.id))
 
         await computer.queueGet(.bytes(Self.card()))
         #expect(await store.loadRecord(id: shown.id) == shown)

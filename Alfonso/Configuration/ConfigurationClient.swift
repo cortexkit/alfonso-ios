@@ -130,10 +130,20 @@ struct ConfigurationClient: Sendable {
 
     enum AbilityChange: Equatable, Sendable {
         case turnOff
-        case turnOn(reachDigest: String, picks: [String: [String]])
+        case turnOn(reachDigest: String, picks: [String: [String]], changes: Bool? = nil, needsCheck: Bool = true)
 
         var on: Bool {
             if case .turnOn = self { return true }
+            return false
+        }
+
+        var changes: Bool? {
+            if case let .turnOn(_, _, changes, _) = self { return changes }
+            return nil
+        }
+
+        var needsCheck: Bool {
+            if case let .turnOn(_, _, _, needsCheck) = self { return needsCheck }
             return false
         }
     }
@@ -142,31 +152,41 @@ struct ConfigurationClient: Sendable {
         let id: String
         let reachDigest: String
         let picks: [String: [String]]
+        let changes: Bool?
+        let change: AbilityChange
 
         var params: [String: any Sendable] {
-            ["ability": id, "reach_digest": reachDigest, "picks": picks]
+            var params: [String: any Sendable] = ["ability": id, "reach_digest": reachDigest, "picks": picks]
+            if let changes { params["changes"] = changes }
+            return params
         }
 
-        var change: AbilityChange { .turnOn(reachDigest: reachDigest, picks: picks) }
-
-        init?(id: String, change: AbilityChange?) {
-            guard case let .turnOn(digest, picks)? = change else { return nil }
+        init?(id: String, change: AbilityChange?, listedChanges: Bool?) {
+            guard let change, case let .turnOn(digest, picks, requestedChanges, _) = change else { return nil }
             self.id = id
             reachDigest = digest
             self.picks = picks
+            changes = listedChanges.map { requestedChanges ?? $0 }
+            self.change = change
         }
     }
 
     /// Turns on every ability in one request, or none of them. Returning means all of them were granted.
-    func grantAbilities(_ grants: [AbilityGrant], agentID: String) async throws {
+    func grantAbilities(_ grants: [AbilityGrant], agentID: String) async throws -> [ConfigurationWire.Access] {
         let reply = try await management.callTracked(method: FedOperation.abilityAccessGrant.rawValue,
                                                      params: ["agent_id": agentID, "items": grants.map(\.params)])
-        try Self.reading(reply) { try ConfigurationWire.AbilityGrantBatch.confirm($0, granted: grants.map(\.id)) }
+        return try Self.reading(reply) { try ConfigurationWire.AbilityGrantBatch.confirm($0, granted: grants) }
     }
 
-    func grantAbility(_ id: String, digest: String, picks: [String: [String]], agentID: String) async throws -> ConfigurationWire.Access {
-        try await write(FedOperation.abilityAccessGrant.rawValue,
-                        ["agent_id": agentID, "ability": id, "reach_digest": digest, "picks": picks])
+    func grantAbility(_ grant: AbilityGrant, agentID: String) async throws -> ConfigurationWire.Access {
+        var params = grant.params
+        params["agent_id"] = agentID
+        let reply = try await management.callTracked(method: FedOperation.abilityAccessGrant.rawValue, params: params)
+        return try Self.reading(reply) { body in
+            let access: ConfigurationWire.Access = try Self.decode(body)
+            if grant.changes != nil && access.changes == nil { throw ConfigurationWire.AbilityGrantBatch.MalformedReply() }
+            return access
+        }
     }
 
     func revokeAbility(_ id: String, agentID: String) async throws -> ConfigurationWire.AbilityRevocation {

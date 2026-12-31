@@ -333,7 +333,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -395,7 +395,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -457,7 +457,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -995,6 +995,22 @@
           "as_written": "Allow up to $5.00 extra for this run?"
         },
         "head": [
+          {
+            "ours": [
+              [
+                {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
           {
             "ours": [
               [
@@ -1664,7 +1680,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -1726,7 +1742,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -1788,7 +1804,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2009,7 +2025,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2071,7 +2087,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2133,7 +2149,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2354,7 +2370,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2416,7 +2432,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2478,7 +2494,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "It isn’t known who asked · For a Fonso"
+                            "text": "Spending Tracker · For a Fonso"
                           }
                         }
                       ]
@@ -2585,6 +2601,22 @@
           "as_written": "Allow up to $5.00 extra for this run?"
         },
         "head": [
+          {
+            "ours": [
+              [
+                {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "Spending Tracker"
+                      }
+                    }
+                  ]
+                }
+              ]
+            ]
+          },
           {
             "ours": [
               [

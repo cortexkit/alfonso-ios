@@ -552,7 +552,7 @@ struct FlowDecisionPhoneVectorTests {
         await client.enqueue(.consentGet, envelope(card))
         let read = try #require(try await client.elicitation(id: "el_3"))
         #expect(!read.isPending)
-        #expect(ElicitationCardPresentation.outcomeLine(read, local: .none) == "Expired without an answer")
+        #expect(read.state == ElicitationWireKeys.stateExpired && read.answeredOption == nil)
     }
 }
 
@@ -1407,7 +1407,7 @@ struct EscalatedPermissionCardTests {
         let response = try FedManagementClient.decodeReply(body: samples.bytes("phone-settled-reply"), method: "consent.answer")
         let settled = try #require(ElicitationReplyParser.answerOutcome(data: response).record)
         #expect(settled.elicitationID == worker.elicitationID)
-        #expect(ElicitationCardPresentation.outcomeLine(settled, local: .none) == "Answered on another device: Until this worker ends, allow reading /tmp/file")
+        #expect(settled.answeredOption?.label == "Until this worker ends, allow reading /tmp/file")
     }
 
     /// A store holding the pending escalated card, read from the list sample.
@@ -1476,7 +1476,6 @@ struct EscalatedPermissionCardTests {
             let card = try #require(try await client.elicitation(id: id))
             #expect(card.state == ElicitationWireKeys.stateWithdrawn)
             #expect(card.answeredOption == nil)
-            #expect(ElicitationCardPresentation.outcomeLine(card, local: .none) == "Withdrawn before you answered")
         }
     }
 
@@ -1666,8 +1665,7 @@ struct SettledCardReadTests {
 
     /// An answered card stays readable after prefrontal has acknowledged the answer.
     /// It keeps the chosen option and both options' labels, so the card can say
-    /// what was chosen. Until the agent reports whether the approved action
-    /// ran (`execution`), the card screen keeps re-reading the card.
+    /// what was chosen.
     @Test func anAnsweredCardStaysReadableWithTheChoiceMade() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentGet, try SettledCardCorpus.reply("answered-after-ack-pending-execution-phone-get"))
@@ -1676,20 +1674,17 @@ struct SettledCardReadTests {
         #expect(card.state == ElicitationWireKeys.stateAnswered)
         #expect(card.answeredOption?.label == "Approve")
         #expect(card.options.map(\.label) == ["Approve", "Decline"])
-        #expect(ElicitationCardPresentation.outcomeLine(card, local: .answeredHere) == "You chose: Approve")
-        #expect(ElicitationCardPresentation.awaitsExecution(card))
-        #expect(!ElicitationScreen.isFinal(card), "the card stopped reading before the agent reported anything")
     }
 
-    @Test func theCardStopsReadingOnceTheOutcomeIsReported() async throws {
+    @Test func whatBecameOfAnAllowedRequestIsRead() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentGet, try SettledCardCorpus.reply("answered-after-ack-executed-phone-get"))
         await client.enqueue(.consentGet, try SettledCardCorpus.reply("answered-after-ack-not-run-phone-get"))
         let done = try #require(try await client.elicitation(id: "el_1"))
         let notRun = try #require(try await client.elicitation(id: "el_1"))
 
-        #expect(ElicitationScreen.isFinal(done))
-        #expect(ElicitationScreen.isFinal(notRun))
+        #expect(done.execution == ElicitationWireKeys.executionExecuted)
+        #expect(notRun.execution == ElicitationWireKeys.executionApprovedNotExecuted)
     }
 
     /// Expired and withdrawn cards stay readable too, with no choice claimed.
@@ -1701,11 +1696,9 @@ struct SettledCardReadTests {
         let withdrawn = try #require(try await client.elicitation(id: "el_1"))
 
         #expect(expired.answeredOption == nil)
-        #expect(ElicitationCardPresentation.outcomeLine(expired, local: .none) == "Expired without an answer")
+        #expect(expired.state == ElicitationWireKeys.stateExpired)
         #expect(withdrawn.answeredOption == nil)
-        #expect(ElicitationCardPresentation.outcomeLine(withdrawn, local: .none) == "Withdrawn before you answered")
-        #expect(ElicitationScreen.isFinal(expired))
-        #expect(ElicitationScreen.isFinal(withdrawn))
+        #expect(withdrawn.state == ElicitationWireKeys.stateWithdrawn)
     }
 
     /// Cingulate deletes a closed card 24 hours after it closed, and from then
@@ -1826,30 +1819,6 @@ struct NoDeadlineCardTests {
         #expect(page.records.map(\.elicitationID) == ["el_1", "el_2", "el_3"])
         #expect(page.records.map(\.expiresAtMs) == [nil, 11_010, nil])
     }
-
-    @Test func aStatedReasonSaysWhyAnApprovalDidntRun() async throws {
-        let client = PhoneConsentClient()
-        await client.enqueue(.consentGet, .bytes(try NoExpiryCorpus.bytes("execution-reason-phone-get-reply")))
-        let card = try #require(try await client.elicitation(id: "el_1"))
-
-        #expect(card.executionReason == "session_ended")
-        #expect(ElicitationScreen.isFinal(card))
-    }
-
-    @Test func missingAndUnknownExecutionReasonsStayTerminalWithoutClaimingDone() throws {
-        let data = try FedManagementClient.decodeReply(
-            body: NoExpiryCorpus.bytes("execution-reason-phone-get-reply"),
-            method: FedOperation.consentGet.rawValue)
-        let original = try #require(JSONSerialization.jsonObject(with: data) as? [String: Any])
-        for reason in [nil, "future_reason"] as [String?] {
-            var wire = original
-            wire["executionReason"] = reason
-            let card = try ElicitationRecord(wire: wire)
-            #expect(card.executionReason == reason)
-            #expect(!ElicitationCardPresentation.awaitsExecution(card))
-        }
-    }
-
 }
 
 /// Samples of one answered approval card whose requester never reported what
@@ -1888,14 +1857,13 @@ struct SessionEndedBackstopTests {
         #expect(listed.count == 5)
     }
 
-    @Test func aCardCingulateMarkedSaysTheSessionEnded() async throws {
+    @Test func aCardCingulateMarkedReadsAsNotRun() async throws {
         let client = PhoneConsentClient()
         await client.enqueue(.consentGet, .bytes(try SessionEndedCorpus.bytes("phone-get-reply")))
         let card = try #require(try await client.elicitation(id: "el_1"))
 
         #expect(card.answeredOption?.label == "Allow once")
-        #expect(card.executionReason == "session_ended")
-        #expect(ElicitationScreen.isFinal(card))
+        #expect(card.execution == ElicitationWireKeys.executionApprovedNotExecuted)
     }
 }
 

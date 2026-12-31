@@ -160,6 +160,47 @@ struct ChatListTests {
         if name == "antigravity" { #expect(words > 0) }
     }
 
+    /// The first words of an answer can come before the computer has stored the message they answer. The answer shows right
+    /// below its question from the first word, and no word is taken back when both get their places.
+    @Test func anAnswerThatBeginsBeforeItsQuestionIsStoredShowsBelowIt() throws {
+        let file = TestFolders.fixtures.appendingPathComponent("chat-list-answer-first-v1-pretag/answer-first.json")
+        let recording = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: [Any]])
+        let level = try #require(ChatLevelsTable.load()?.levels.last)
+        let player = try Player()
+        var time = 0.0
+        var pace = withUnsafeMutablePointer(to: &time) { time in
+            nonisolated(unsafe) let time = time
+            return ChatListPace(now: { time.pointee }) { ChatListRows.grows($0, at: level.values) }
+        }
+        func play(_ step: String) throws {
+            for notice in try #require(recording[step], "\(step)") {
+                try player.take(JSONSerialization.data(withJSONObject: notice))
+                pace.receive(player.chat.entries)
+            }
+        }
+        func shown() -> [String] { pace.visible.from(0).map(\.name) }
+        try play("opened")
+        pace.showAll()
+        try play("written")
+        for (step, words, names) in [
+            ("answerBegins", "The ", ["m1", "m2#k0", "m3", "c-refused", "c-1", "m6#k0"]),
+            ("answerGrows", "The last ", ["m1", "m2#k0", "m3", "c-refused", "c-1", "m6#k0"]),
+            ("questionStored", "The last ", ["m1", "m2#k0", "m3", "m4#k0", "c-1", "m6#k0", "c-refused"]),
+            ("answerStored", "The last one.", ["m1", "m2#k0", "m3", "m4#k0", "c-1", "m6#k0", "c-refused"]),
+        ] {
+            let before = pace.frontEntry?.name == "m6#k0" ? pace.frontEntry?.words ?? "" : ""
+            try play(step)
+            #expect(shown() == names, "\(step)")
+            #expect(pace.frontEntry?.words.hasPrefix(before) == true, "\(step) took words back")
+            time += 2
+            pace.step()
+            // The last word waits while more letters may follow.
+            #expect(pace.frontEntry?.name == "m6#k0" && pace.frontEntry?.words == words, "\(step)")
+        }
+        let question = try #require(player.chat.entries.first { $0.name == "c-1" })
+        #expect(question.state == .settled && question.unplaced == nil)
+    }
+
     /// A chat that is left at any moment stands there again at once, and goes
     /// on from there.
     @Test(arguments: recordings)

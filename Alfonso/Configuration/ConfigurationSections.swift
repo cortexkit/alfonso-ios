@@ -211,7 +211,7 @@ extension ConfigurationPage {
         let toggleEnabled = enabled && model.recheckingAbility != id && (item.unavailable == nil || on)
         let edit = model.abilityEdits[id]
         let publisher = id.split(separator: "/").first.map(String.init)
-        var lines = [[publisher, String(localized: .Configuration.makeupAbilityVersion(version: item.version)), item.acts ? String(localized: .Configuration.makeupCanAct) : String(localized: .Configuration.makeupCanRead)]
+        var lines = [[publisher, String(localized: .Configuration.makeupAbilityVersion(version: item.version)), W.abilityReach(item)]
             .compactMap { $0 }.joined(separator: " · ")]
         if !known { lines.append(W.plain(item.state)) }
         if item.state == "granted", on, let picks = model.savedPicks[id], let edit {
@@ -231,6 +231,12 @@ extension ConfigurationPage {
         var rows = [V.row(item.title, lines: lines, state: state, checked: known ? on : nil, disabled: !toggleEnabled, muted: true,
                           toggle: toggleEnabled ? { [weak model] in model?.switchAbility(item) } : nil,
                           open: enabled && item.unavailable == nil && on && item.state == "granted" ? { [weak model] in model?.openChoices(item) } : nil)]
+        if let changes = model.abilityChanges(item) {
+            rows.append(ConfigurationAbilityChangesRow(checked: changes, kind: edit?.choices.sections.first?.key,
+                fonso: fonsoName, enabled: enabled && item.unavailable == nil && edit != nil) { [weak model] in
+                    model?.switchAbilityChanges(id)
+                })
+        }
         if withdrawal != nil {
             rows.append(V.button(String(localized: .Configuration.makeupCheckAgain), primary: false, enabled: enabled && model.recheckingAbility == nil) { [weak model] in
                 Task { await model?.recheckAbility(id) }

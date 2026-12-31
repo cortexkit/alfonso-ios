@@ -373,7 +373,7 @@ struct UserFacingCopyTests {
             return try Self.copyLiterals(in: file).map(\.text)
         }
         #expect(try literals(in: "ElicitationCardPresentation.swift")
-            .contains("This request is unavailable."))
+            .contains("Expired"))
         #expect(try literals(in: "ConnectionWording.swift")
             .contains("%(computer)@ is still starting up."))
     }

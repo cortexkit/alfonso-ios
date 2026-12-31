@@ -211,6 +211,11 @@ class WordsTests(unittest.TestCase):
         self.write_catalog(source, reason=self.hidden_reason())
         self.assertEqual(self.check(base), "")
         self.assertEqual(words.catalog_entries(self.table)["reason"][1], {"computer": "@", "check": "@", "count": "lld"})
+        turkish = self.hidden_reason()
+        turkish["localizations"]["tr"] = {**turkish["localizations"]["en"], **words.unit("%(check)@: %(computer)@ %#@count@.")}
+        self.write_catalog(source, reason=turkish)
+        with self.assertRaisesRegex(ValueError, "in tr the values have to stay in the order"):
+            self.check(base)
         self.write_catalog(source, reason=self.hidden_reason(argNum=1))
         with self.assertRaisesRegex(ValueError, "after any named text places"):
             self.check(base)

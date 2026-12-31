@@ -91,7 +91,7 @@ fn page(page: &phone::Page, app: &words::App<'_>) -> Value {
 fn fonso(who: &phone::Who) -> Option<&str> {
     match who {
         phone::Who::Fonso(one) | phone::Who::Worker { of: one, .. } => Some(one.id.as_str()),
-        phone::Who::Other(_) | phone::Who::NotNamed => None,
+        phone::Who::Other(_) | phone::Who::Part(_) | phone::Who::NotNamed => None,
     }
 }
 

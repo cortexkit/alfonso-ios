@@ -290,7 +290,7 @@
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bu adrese gelen e-postalar Mail’e düştüğünde Fonso’ya iletilir."
+            "value": "Bu adrese gelen e-postalar Mail’e düştüğünde Fonsoya iletilir."
           }
         }
       }
@@ -813,6 +813,132 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "makeup_changes_calendars": {
+      "comment": "Below the changes checkbox for calendars. Name is the name of the Fonso, who asks permission before making a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the calendars you picked. %(name)@ asks first, unless you allowed that kind of change before."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçtiğiniz takvimlerde. Bu tür bir değişikliğe daha önce izin vermediyseniz %(name)@ önce size sorar."
+          }
+        }
+      }
+    },
+    "makeup_changes_fonso": {
+      "comment": "Used in place of the Fonso’s name when explaining who asks before changing something, if the name is not known.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Fonso"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu Fonso"
+          }
+        }
+      }
+    },
+    "makeup_changes_groups": {
+      "comment": "Below the changes checkbox for groups of contacts. Name is the name of the Fonso, who asks permission before making a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the groups you picked. %(name)@ asks first, unless you allowed that kind of change before."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçtiğiniz gruplarda. Bu tür bir değişikliğe daha önce izin vermediyseniz %(name)@ önce size sorar."
+          }
+        }
+      }
+    },
+    "makeup_changes_lists": {
+      "comment": "Below the changes checkbox for lists of reminders. Name is the name of the Fonso, who asks permission before making a change.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in the lists you picked. %(name)@ asks first, unless you allowed that kind of change before."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yalnızca seçtiğiniz listelerde. Bu tür bir değişikliğe daha önce izin vermediyseniz %(name)@ önce size sorar."
+          }
+        }
+      }
+    },
+    "makeup_changes_other": {
+      "comment": "Below the changes checkbox when the app cannot name which kind of items was picked. Name is the name of the Fonso.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(name)@ asks first, unless you allowed that kind of change before."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu tür bir değişikliğe daha önce izin vermediyseniz %(name)@ önce size sorar."
+          }
+        }
+      }
+    },
+    "makeup_changes_stayed_off": {
+      "comment": "The computer saved permission to read, but could not save permission to make changes. Shown below the ability’s name.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading is on. Changes couldn’t be turned on. Try again."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Okuma açık. Değişiklik yapma açılamadı. Yeniden deneyin."
+          }
+        }
+      }
+    },
+    "makeup_changes_tick": {
+      "comment": "Label of a checkbox under an ability. It means the Fonso can change items using this ability, not just read them.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It can make changes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Değişiklik yapabilir"
           }
         }
       }

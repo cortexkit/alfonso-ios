@@ -137,7 +137,7 @@ struct GrantPageRouteTests {
                 return store.pending.map(\.id) == [first.id]
             }
             #expect(store.desk.open == store.deskRequest(for: second))
-            #expect(store.records[first.id] == updatedFirst && store.localState(id: first.id) == .none)
+            #expect(store.records[first.id] == updatedFirst && !store.isLocallySettled(first.id))
             #expect(store.pending.map(\.id) == [first.id])
             #expect(await firstClient.calls(.consentAnswer).isEmpty)
             let writes = await secondClient.calls(.consentAnswer)

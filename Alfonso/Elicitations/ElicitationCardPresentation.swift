@@ -2,63 +2,6 @@ import Foundation
 
 /// The words still used by the approval lists and dedicated card pages.
 enum ElicitationCardPresentation {
-    /// How the request ended, or nil while it is still open and untouched.
-    static func outcomeLine(_ record: ElicitationRecord, local: ElicitationLocalState) -> String? {
-        typealias K = ElicitationWireKeys
-        switch local {
-        case .settling:
-            // The provider may already show the record answered while the reply
-            // is on its way; that is this device's own answer, not news.
-            return String(localized: .Elicitations.approvalSending)
-        case .gone:
-            return String(localized: .Elicitations.requestUnavailable)
-        case .none, .answeredHere, .alreadySettled:
-            break
-        }
-        switch record.state {
-        case K.statePending:
-            return nil
-        case K.stateAnswered:
-            let label = record.answeredOption.map(record.shownLabel) ?? String(localized: .Elicitations.choiceUnnamed)
-            switch local {
-            case .answeredHere:
-                return String(localized: .Elicitations.choiceHere(choice: label))
-            case .alreadySettled: return String(localized: .Elicitations.choiceAlready(choice: label))
-            default: return String(localized: .Elicitations.choiceElsewhere(choice: label))
-            }
-        case K.stateExpired:
-            return String(localized: .Elicitations.approvalExpiredUnanswered)
-        case K.stateWithdrawn:
-            return record.withdrawnReason == K.withdrawnReasonAccessAdded
-                ? String(localized: .Elicitations.accessAdded) : String(localized: .Elicitations.approvalWithdrawn)
-        default:
-            return String(localized: .Elicitations.requestClosed)
-        }
-    }
-
-    private static let knownExecutionLines: [String: String] = [
-        ElicitationWireKeys.executionExecuted: String(localized: .Elicitations.outcomeDone),
-        ElicitationWireKeys.executionApprovedNotExecuted: String(localized: .Elicitations.outcomeNotDone),
-        ElicitationWireKeys.executionOutcomeUnknown: String(localized: .Elicitations.outcomeUnknown),
-    ]
-
-    /// Whether the card should keep re-reading after it was answered: until the
-    /// agent reports a terminal outcome this build can name. An unrecognized
-    /// outcome keeps it re-reading, since it may move on to a known outcome.
-    static func awaitsExecution(_ record: ElicitationRecord) -> Bool {
-        // Cingulate's secret_use contract defines no execution report to wait
-        // for: the outcome is the vault's grant, which the card shows from the
-        // vault's own reply.
-        // A permission decision is final here. Each computer applies it
-        // separately; only Permissions can say where it took effect.
-        guard !record.isSecretUse, !record.isVaultAccess, !record.isGrantCard,
-              record.state == ElicitationWireKeys.stateAnswered,
-              record.answeredOption?.effect.isDecline != true
-        else { return false }
-        guard let execution = record.execution else { return true }
-        return knownExecutionLines[execution] == nil
-    }
-
     /// "Expires in 3 min", or "Expired" once the deadline has passed.
     static func expiryLine(expiresAtMs: Int64?, nowMs: Int64, showsSeconds: Bool = true) -> String? {
         guard let expiresAtMs else { return nil }

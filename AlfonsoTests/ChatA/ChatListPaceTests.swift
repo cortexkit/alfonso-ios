@@ -222,6 +222,38 @@ struct ChatListPaceTests {
         #expect(pace.visible.from(0) == (try chat.entries()))
     }
 
+    /// The first words of an answer can come before the computer has stored the message they answer. Both stand among the
+    /// waiting ones then, below a message that is held back, and get their places in the chat together.
+    @Test func anAnswerShowsBelowAMessageThatHasNoPlaceYet() throws {
+        let clock = Clock()
+        var pace = Self.pace(clock)
+        var chat = Chat()
+        chat.add("passage")
+        chat.things[0].words = "Good morning."
+        pace.receive(try chat.entries())
+        pace.showAll()
+        let (held, asked, answer, queued) = (1, 2, 3, 4)
+        for (kind, state, place) in [("person", "waiting", "~01"), ("person", nil, "~02"), ("passage", "writing", "~02.00000"),
+                                     ("person", "waiting", "~03")] {
+            chat.add(kind, state: state)
+            chat.things[chat.things.count - 1].place = place
+        }
+        chat.things[answer].words = "The second one, "
+        let ids = chat.things.map(\.id)
+        pace.receive(try chat.entries())
+        clock.time += 2
+        pace.step()
+        #expect(pace.visible.from(0).map(\.name) == ids, "the answer shows, right below its question")
+        #expect(pace.frontEntry?.words == "The second one, ")
+
+        chat.things[asked].place = "0002.00"
+        chat.things[answer].place = "0003.00"
+        chat.things.sort { $0.place < $1.place }
+        pace.receive(try chat.entries())
+        #expect(pace.visible.from(0).map(\.name) == [ids[0], ids[asked], ids[answer], ids[held], ids[queued]])
+        #expect(pace.frontEntry?.words == "The second one, ", "and no word is taken back")
+    }
+
     /// At another level an entry is drawn in full that was one short line. It
     /// was there already, so it doesn't come word by word.
     @Test func anotherLevelTakesNoWordsAway() throws {

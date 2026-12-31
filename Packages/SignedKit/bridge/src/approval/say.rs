@@ -192,6 +192,7 @@ enums! {
     }
     Outcome {
         Self::Done => "done" (),
+        Self::Awaited => "awaited" (),
         Self::NotDone(reason) => "not_done" (reason),
         Self::NotKnown => "not_known" (),
         Self::Other(word) => "other" (word),
@@ -228,6 +229,7 @@ enums! {
         Self::NoCheck(why) => "no_check" (why),
         Self::NotOffered => "not_offered" (),
         Self::PhoneNotAccepted => "phone_not_accepted" (),
+        Self::YesNotAccepted => "yes_not_accepted" (),
         Self::NotAnswered => "not_answered" (),
         Self::NotSent => "not_sent" (),
         Self::Signed(line) => "signed" (line),

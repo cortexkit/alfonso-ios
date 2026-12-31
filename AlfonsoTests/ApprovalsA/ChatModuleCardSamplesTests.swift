@@ -90,7 +90,7 @@ struct ChatModuleCardSamplesTests {
             phone.tell(.answered(number: answer, end: await adapter.answer(call, mayLeave: { true })))
             if reply.contains("without-check") {
                 // This call already carried a successful check, so the refusal is about the phone rather than the person.
-                guard case .phoneNotAccepted? = phone.page?.line else { Issue.record("The refusal did not explain why it rejected the checked phone"); return }
+                guard case .yesNotAccepted? = phone.page?.line else { Issue.record("The refusal did not explain why it rejected the checked phone"); return }
                 guard case .open? = phone.page?.state else { Issue.record("The refusal closed the approval"); return }
             }
         }
@@ -136,7 +136,7 @@ struct ChatModuleCardSamplesTests {
         read["answeredAtMs"] = try #require(ended["answered_at_ms"])
         await computer.serve(card: try Samples.bytes(["result": read]))
         let withdrawn = try #require(await store.loadRecord(id: card.id))
-        #expect(ElicitationCardPresentation.outcomeLine(withdrawn, local: store.localState(id: card.id)) == "Withdrawn before you answered")
+        #expect(withdrawn.state == ElicitationWireKeys.stateWithdrawn && !store.isLocallySettled(card.id))
         #expect(store.pending.isEmpty && !store.canAnswer(card))
     }
 }
