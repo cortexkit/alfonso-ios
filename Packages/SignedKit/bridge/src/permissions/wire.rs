@@ -65,6 +65,10 @@ pub(super) enum Event {
         end: ReadEnd,
         now: Clocks,
     },
+    /// By the steady clock, at the moment that a turn has named.
+    Wake {
+        steady: i64,
+    },
     Press {
         row: String,
     },
@@ -140,12 +144,26 @@ pub(super) struct Clocks {
 #[serde(deny_unknown_fields, rename_all = "snake_case")]
 pub(super) enum Question {
     /// By the steady clock, as the ends of the readings.
-    Page { steady: i64 },
-    Holder { key: Holder, now: i64 },
-    Search { text: String, now: i64 },
-    Asking { cannot_sign: Option<Blocked> },
-    ToKeep { computer: String },
-    ServiceRules { computer: String },
+    Page {
+        steady: i64,
+    },
+    Holder {
+        key: Holder,
+        now: i64,
+    },
+    Search {
+        text: String,
+        now: i64,
+    },
+    Asking {
+        cannot_sign: Option<Blocked>,
+    },
+    ToKeep {
+        computer: String,
+    },
+    ServiceRules {
+        computer: String,
+    },
 }
 
 #[derive(Deserialize)]

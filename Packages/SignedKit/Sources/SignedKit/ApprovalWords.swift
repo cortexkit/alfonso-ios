@@ -152,6 +152,8 @@ public enum ApprovalWords {
 
     /// Raw text of the request, as it was filed.
     public struct LeftOut: Decodable, Equatable, ApprovalPayload {
+        /// Stands above the others whenever one of them is there.
+        public let heading: SharedSentence?
         public let command: String?
         public let paths: [String]
         /// The pattern of a lasting yes.

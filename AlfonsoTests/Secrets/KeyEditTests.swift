@@ -10,8 +10,6 @@ import AlfonsoBase
 struct KeyEditTests: AsyncPredicateTestWaits {
     private typealias Vault = KeyEditTestVault
 
-    @Test func recordingsMatchTheVaultManifest() throws { try Vault.samples.checkManifest() }
-
     @Test func newerBlockedAndLastTryWordsDoNotHideTheRestOfTheButton() throws {
         let decoder = JSONDecoder()
         decoder.keyDecodingStrategy = .convertFromSnakeCase

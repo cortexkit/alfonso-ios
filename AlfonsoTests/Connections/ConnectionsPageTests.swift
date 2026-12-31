@@ -603,17 +603,6 @@ struct ConnectionsPageTests {
         #expect(await client.writes.isEmpty)
     }
 
-    /// The test below fails now and then on a slow machine.
-    private static func sayWhatTheHistoryWaitsFor(_ model: ConnectionsModel, _ client: ConnectionsFixtureClient) async {
-        let reads = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }.map { "\($0.params)" }
-        let history = model.history
-        Issue.record("""
-            \(history.entries.count) entries, loading \(history.isLoading), problem \(String(describing: history.problem)), \
-            next \(String(describing: history.nextCursor)), accepted \(String(describing: model.presentation.map(model.accepts))), \
-            details \(model.detailState), selected \(model.selectedKey != nil), begun \(history.hasReadPage), reads \(reads)
-            """)
-    }
-
     /// A history that is opened while the list of connections is read again comes after it.
     @Test func aHistoryOpenedDuringARefreshIsReadAfterwards() async throws {
         let client = ConnectionsFixtureClient()
@@ -680,12 +669,7 @@ struct ConnectionsPageTests {
             }
         }
         await firstReply.release()
-        do {
-            try await readTestProgress("the first full history page did not load") { model.history.entries.count == 50 }
-        } catch {
-            await Self.sayWhatTheHistoryWaitsFor(model, client)
-            throw error
-        }
+        try await readTestProgress("the first full history page did not load") { model.history.entries.count == 50 }
         full.refresh()
         // A slow computer lays the page out once more after the first scroll, so the end moves.
         try await readTestProgress("scrolling to the end did not reach the failed next-page read") {
@@ -695,12 +679,7 @@ struct ConnectionsPageTests {
         }
         #expect(host.texts().contains("Couldn't load more entries."))
         try host.tap("connection-history-retry")
-        do {
-            try await readTestProgress("retrying did not load the last page") { model.history.finished && model.history.entries.count == 51 }
-        } catch {
-            await Self.sayWhatTheHistoryWaitsFor(model, client)
-            throw error
-        }
+        try await readTestProgress("retrying did not load the last page") { model.history.finished && model.history.entries.count == 51 }
         #expect(host.texts().contains("Some entries couldn't be read."))
         try host.tap("connection-history-50")
         #expect(selectedEntry?.id == 51)

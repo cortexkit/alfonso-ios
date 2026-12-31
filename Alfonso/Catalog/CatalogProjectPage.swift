@@ -59,7 +59,7 @@ final class CatalogProjectPage: MenuScrollPage {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         // The confirmation may cover this page. Only leaving the route ends it.
-        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
+        guard isLeavingParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
         if let coordinator = transitionCoordinator, coordinator.isInteractive {
             // A cancelled swipe returns to the same page, without reading again.
             coordinator.notifyWhenInteractionChanges { [weak self] transition in

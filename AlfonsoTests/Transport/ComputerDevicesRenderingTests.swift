@@ -6,6 +6,31 @@ import UIKit
 
 @MainActor @Suite(.serialized)
 struct ComputerDevicesRenderingTests {
+    @Test func nothingMovesWhenTheComputerSaysHowItIsConnected() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let model = ComputersModel(), answer = ConnectionLatch()
+        model.update([.init(key: "home", name: "Studio", state: .answering, agentCount: 1)])
+        let page = ComputerScreen(computerKey: "home", model: model, attention: AttentionModel(), readSnapshot: {
+            await answer.wait()
+            return .init(isReady: true, connectedVia: .lanDirect)
+        }, canRemove: { true }, appAttestSupported: false)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = page
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil }
+        func top(_ start: String) -> CGFloat? {
+            window.layoutIfNeeded()
+            func labels(_ view: UIView) -> [UILabel] { view.subviews.flatMap { [$0 as? UILabel].compactMap(\.self) + labels($0) } }
+            return labels(window).first { $0.text?.hasPrefix(start) == true }.map { $0.convert($0.bounds, to: window).minY }
+        }
+
+        let before = try #require(top("When this is off"))
+        #expect(top("Local network") == nil)
+        await answer.release()
+        try #require(await WatchTestSupport.eventually { top("Local network") != nil })
+        #expect(top("When this is off") == before)
+    }
+
     @Test func rendersListOfflineCheckedQuestionAndOutcome() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let folder = try TestRenders.folder("computer-devices")

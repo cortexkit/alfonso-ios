@@ -514,6 +514,10 @@ final class AlfonChatViewController: UIViewController {
         delay: .seconds(10), onVisibilityChange: { [weak self] isVisible in
             if isVisible { self?.refreshScreen() } // and the list's own change redraws once it's back
         })
+    /// Shows that the chat is still being looked for. After a start of the app over a slow connection the first look takes a moment, and until it
+    /// has taken long, nothing says that the chat isn't available.
+    lazy var lookupLasts = ConversationFreshnessOverrun(
+        delay: .seconds(10), onVisibilityChange: { [weak self] _ in self?.refreshScreen() })
     static let freshnessIndicatorText = String(localized: .Projects.chatChecking)
     static let freshnessIndicatorAccessibilityID = "conversation-freshness-check"
     /// The collection reports only this discrete answer; its offsets and item
@@ -775,6 +779,7 @@ final class AlfonChatViewController: UIViewController {
         }
         refreshAvailability()
         Task { [weak self] in await self?.refreshThinkingConnection() }
+        if routeIsRetrying { lookupLasts.begin() }
         openList()
     }
 

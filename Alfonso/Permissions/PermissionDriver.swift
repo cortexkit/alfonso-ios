@@ -44,8 +44,12 @@ final class PermissionDriver {
     @ObservationIgnored private let delivery: VaultAnswers?
     @ObservationIgnored private let disk: KeptLists?
     @ObservationIgnored private let now: @Sendable () -> Date
-    /// How old a list is goes by this clock, which nobody can set.
-    @ObservationIgnored private let steady: @Sendable () -> Int64
+    /// How old a list is goes by the steady part of this clock, which nobody can set.
+    @ObservationIgnored private let clock: SendingClock
+    /// How many pages read the lists now, and when the rules want to go on reading a computer that has just started.
+    @ObservationIgnored private var pagesInFront = 0
+    @ObservationIgnored private var wakeAt: Int64?
+    @ObservationIgnored private var alarm: (at: Int64, task: Task<Void, Never>)?
     /// How long after one reading the next one begins. Tests shorten it.
     @ObservationIgnored private let readInterval: Duration
     @ObservationIgnored private var following: [Task<Void, Never>] = []
@@ -53,10 +57,10 @@ final class PermissionDriver {
 
     /// `delivery` brings signed records to their computer. Without it nothing can be signed.
     init(computers: [Computer], hands: any PermissionHands, delivery: VaultAnswers? = nil, disk: KeptLists? = nil,
-         now: @escaping @Sendable () -> Date = { Date() }, steady: @escaping @Sendable () -> Int64 = SendingClock().steady,
+         now: @escaping @Sendable () -> Date = { Date() }, clock: SendingClock = .init(),
          readInterval: Duration = .seconds(30)) {
         (self.computers, self.hands, self.delivery, self.disk, self.now) = (computers, hands, delivery, disk, now)
-        (self.steady, self.readInterval) = (steady, readInterval)
+        (self.clock, self.readInterval) = (clock, readInterval)
         begin()
         if let delivery {
             following = [Task { [weak self] in for await news in delivery.recordsNews() { self?.hear(news) } }]
@@ -77,11 +81,12 @@ final class PermissionDriver {
     isolated deinit {
         following.forEach { $0.cancel() }
         signing?.work.cancel()
+        alarm?.task.cancel()
     }
 
     // MARK: What is drawn
 
-    func page() -> Rules.Page? { ask { (rules) throws(Refusal) in try rules.page(steady: steady()) } }
+    func page() -> Rules.Page? { ask { (rules) throws(Refusal) in try rules.page(steady: clock.steady()) } }
     func holder(_ key: Rules.HolderKey) -> Rules.HolderPage? { ask { (rules) throws(Refusal) in try rules.holder(key, now: millis) } }
     func search(_ text: String) -> Rules.Search? { ask { (rules) throws(Refusal) in try rules.search(text, now: millis) } }
     /// The question, the sheet or what became of it. `cannotSign` as `blocked(for:)` has said it.
@@ -110,9 +115,29 @@ final class PermissionDriver {
 
     /// Reads each computer that isn't being read, now and every 30 seconds, until the calling task ends. For a page that is on the screen.
     func follow() async {
+        pagesInFront += 1
+        setAlarm()
+        defer {
+            pagesInFront -= 1
+            setAlarm()
+        }
         while !Task.isCancelled {
             read()
             try? await Task.sleep(for: readInterval)
+        }
+    }
+
+    /// A computer that has just started doesn't have all its parts yet, so it's read again sooner. Behind another page nothing is read.
+    private func setAlarm() {
+        let next = pagesInFront > 0 ? wakeAt : nil
+        guard next != alarm?.at else { return }
+        alarm?.task.cancel()
+        alarm = next.map { moment in
+            (moment, Task { [weak self, clock] in
+                guard (try? await clock.sleep(until: moment)) != nil, let self else { return }
+                alarm = nil
+                handle(.wake(steady: clock.steady()))
+            })
         }
     }
 
@@ -224,6 +249,8 @@ final class PermissionDriver {
     /// Does everything that a turn names, once.
     private func take(_ turn: Rules.Turn) {
         let start = starts, hands = hands
+        wakeAt = turn.wakeAt
+        setAlarm()
         for call in turn.asks {
             reading[call.computer, default: 0] += 1
             Task { [weak self] in
@@ -268,7 +295,7 @@ final class PermissionDriver {
     private func heard(_ start: Int, _ call: Rules.Call, _ end: Rules.ReadEnd) {
         guard start == starts else { return }
         reading[call.computer, default: 1] -= 1
-        handle(.heard(id: call.id, end: end, now: .init(steady: steady(), real: millis)))
+        handle(.heard(id: call.id, end: end, now: .init(steady: clock.steady(), real: millis)))
         if reading[call.computer] == 0, readAgain.remove(call.computer) != nil { read(only: call.computer) }
         guard case .answer = end else { return }
         // A computer says what it offers together with its first answer.

@@ -107,7 +107,7 @@ impl Live {
             })
             .collect();
         json!({"holder": holder(&page.holder, app.language), "rows": rows(&page.rows, around),
-            "notes": view::notes(&page.notes, app).say(), "said": said(&page.said, app.language),
+            "notes": view::holder_notes(&page, app).say(), "said": said(&page.said, app.language),
             "checked": checked(page.checked_at, around.now, app.language), "changes_at": page.changes_at,
             "confirm_all": confirm_all, "empty": view::empty_holder(&page, app.language).say()})
     }

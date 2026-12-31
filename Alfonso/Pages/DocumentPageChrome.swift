@@ -220,7 +220,7 @@ final class DocumentReaderPage: DocumentPageController {
     private var isLeaving: Bool {
         var controller: UIViewController? = self
         while let current = controller {
-            if current.isBeingDismissed || current.isMovingFromParent { return true }
+            if current.isBeingDismissed || current.isLeavingParent { return true }
             controller = current.parent
         }
         return view.window == nil && presentingViewController == nil

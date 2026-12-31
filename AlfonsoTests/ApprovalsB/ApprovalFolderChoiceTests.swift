@@ -93,10 +93,17 @@ struct ApprovalFolderChoiceTests {
     /// Whatever a yes allows and no sentence names stands on the page as it was filed.
     @Test func whatNoSentenceNamesStandsBelowTheQuestion() async throws {
         let phone = try phone("phone-with") { $0["facts"] = [[String: Any]](); var words = $0["words"] as? [String: Any]; words?["facts"] = [[String: Any]](); $0["words"] = words }
-        try await onScreen(phone) { _ in
+        try await onScreen(phone) { window in
             #expect(phone.words?.leftOut.paths == ["/Users/alice/Work/orchard/plans/2027/may/week-two-inventory-archive/inventory.txt"])
             let drawn = all(ApprovalLiteralText.self, in: phone.view).compactMap(\.accessibilityLabel)
             #expect(drawn.contains("/Users/alice/Work/orchard/plans/2027/may/week-two-inventory-archive/inventory.txt"), "\(drawn)")
+            // The question names the file without its folders, so the path isn't something further.
+            #expect(phone.words?.leftOut.heading.map { ApprovalText(now: phone.now).plain($0) } == "This request covers")
+            let labels = all(UILabel.self, in: phone.view).compactMap { $0.accessibilityLabel ?? $0.text }
+            #expect(labels.contains("THIS REQUEST COVERS"), "\(labels)")
+            if let folder = try TestRenders.folder("approval-folders") {
+                try UIKitComparison.ReviewArtifacts(folder: folder).writeReferencePNG(UIKitComparison.capture(window).png, named: "left-out-en-large")
+            }
         }
         #expect(try self.phone().words?.leftOut.paths == [], "the question and the folder name the file")
     }

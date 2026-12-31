@@ -35,6 +35,35 @@ struct PermissionDriverTests {
         #expect(hands.said.reads.count == 4)
     }
 
+    /// It answers before all its parts are there. While a page shows the lists, the computer is read again after five seconds, and behind another
+    /// page it isn't.
+    @Test func aComputerThatHasJustStartedIsReadAgainSoonWhileAPageIsInFront() async throws {
+        let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: TestFolders.fixtures
+            .appendingPathComponent("permissions-catalog-state-v1/cases.json"))) as? [String: Any])
+        let steps = try #require((cases["cases"] as? [String: Any])?["no-module-local-desktop"] as? [[String: Any]])
+        let hands = PretendPermissions(["studio": .answer(body: try JSONSerialization.data(withJSONObject: #require(steps.first?["reply"])))])
+        let moment = LockedValue(Int64(0)), waits = LockedValue([Int64]())
+        let clock = SendingClock(steady: { moment.withLock { $0 } }, wait: { left in
+            waits.withLock { $0.append(left) }
+            let end = moment.withLock { $0 } + left
+            while moment.withLock({ $0 }) < end { try await Task.sleep(for: .milliseconds(5)) }
+        })
+        let driver = PermissionDriver(computers: [.init(id: "studio", name: "studio")], hands: hands, now: { Self.now }, clock: clock)
+        await driver.readForTest()
+        #expect(driver.page()?.empty.map { CauseText().string($0) } == "studio is still starting, so some of its permissions may be missing here.")
+        #expect(waits.withLock { $0 }.isEmpty)
+
+        let page = Task { await driver.follow() }
+        try #require(await eventually { hands.said.reads.count == 2 && !waits.withLock { $0 }.isEmpty })
+        moment.withLock { $0 += 5_000 }
+        try #require(await eventually { hands.said.reads.count == 3 })
+        page.cancel()
+        await page.value
+        moment.withLock { $0 += 60_000 }
+        try await Task.sleep(for: .milliseconds(50))
+        #expect(hands.said.reads.count == 3)
+    }
+
     @Test func aRevokeLeavesOnceAndIsProvenByTheNextList() async throws {
         var list = try #require(JSONSerialization.jsonObject(with: recorded()) as? [String: Any])
         let hands = PretendPermissions(["studio": .answer(body: try recorded())])

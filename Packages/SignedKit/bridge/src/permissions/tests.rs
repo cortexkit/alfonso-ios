@@ -359,6 +359,31 @@ fn confirm_press_emits_prepare_once_and_a_late_end_after_dismiss_is_inert() {
     assert_eq!(core.page(), after_dismiss);
 }
 
+/// A computer answers before all its parts are there. The page says so once, and the turn names the moment for the next reading.
+#[test]
+fn a_computer_that_is_still_starting_names_its_next_reading() {
+    let (mut core, _) = Core::new();
+    let steps =
+        &sample("permissions-catalog-state-v1/cases.json")["cases"]["no-module-local-desktop"];
+    core.handle(computers(&[STUDIO]));
+    let heard = core.list(STUDIO, &steps[0]["reply"]);
+    let at = heard["wake_at"]
+        .as_i64()
+        .expect("the next reading has a moment");
+    let holder = core.holder(json!({"fonso": {"id": "agent-cedar"}}));
+    assert!(!holder["empty"].is_null());
+    assert_eq!(holder["notes"], json!([]));
+    let woken = core.handle(json!({"wake": {"steady": at}}));
+    assert_eq!(woken["asks"][0]["computer"], STUDIO);
+    let all = steps
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|one| one["catalog"]["catalog_complete"] == true)
+        .unwrap();
+    assert!(core.heard(&woken, &all["reply"])["wake_at"].is_null());
+}
+
 fn lift_story() -> Value {
     let (mut core, _) = Core::new();
     core.handle(computers(&[STUDIO, "laptop"]));
@@ -482,8 +507,10 @@ fn a_computers_reason_stands_beside_what_it_refused() {
 
     // A detail that can't be read explains nothing, and the refusal counts all the same.
     let read = core.read("laptop");
-    core.handle(json!({"heard": {"id": read["asks"][0]["id"], "now": {"steady": STEADY, "real": NOW},
-        "end": {"refused": {"code": "store_error", "detail": STANDARD.encode("{")}}}}));
+    core.handle(
+        json!({"heard": {"id": read["asks"][0]["id"], "now": {"steady": STEADY, "real": NOW},
+        "end": {"refused": {"code": "store_error", "detail": STANDARD.encode("{")}}}}),
+    );
     assert_eq!(core.page()["notes"][0]["reasons"], json!([]));
 }
 
@@ -540,8 +567,10 @@ fn a_changed_date_makes_no_list_old() {
         let (mut core, _) = Core::new();
         core.handle(computers(&[STUDIO]));
         let read = core.read(STUDIO);
-        core.handle(json!({"heard": {"id": read["asks"][0]["id"], "end": answer(&permission_list()),
-            "now": {"steady": STEADY, "real": real}}}));
+        core.handle(
+            json!({"heard": {"id": read["asks"][0]["id"], "end": answer(&permission_list()),
+            "now": {"steady": STEADY, "real": real}}}),
+        );
         core.ask(json!({"page": {"steady": STEADY + later}}))["checked"].take()
     };
     let now = checked(NOW, 0);

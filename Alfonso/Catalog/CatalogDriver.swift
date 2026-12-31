@@ -24,7 +24,7 @@ final class CatalogDriver {
         var machine: String?
         /// Nil while the app has no connection for it yet. It's still a paired computer, whose installations under way aren't forgotten.
         let client: (any CatalogConnection)?
-        /// The pairing over which a key may be saved there. Nil in a test.
+        /// The pairing over which a key may be saved there. Nil in a test, and while no account is known.
         var lease: PairedLease?
         /// Whether something may still be changed there. It's asked on any thread, right before a change leaves.
         var isLive: @Sendable () -> Bool = { true }

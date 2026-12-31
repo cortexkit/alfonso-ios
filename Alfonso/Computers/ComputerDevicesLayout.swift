@@ -70,16 +70,20 @@ struct ComputerDevicesLayout {
         MenuBox.text(formatter.string(sentence), font, color, width: width, bodyLeading: bodyLeading).speaking(sentence.language)
     }
 
+    private static let icons = ["desktopcomputer", "iphone", "questionmark.circle"]
+
     private func row(icon: String?, button: MenuBox?, why: SharedSentence?, words: (CGFloat) -> MenuBox) -> MenuBox {
         let image = icon.map { MenuBox.icon($0, size: title.pointSize, color: PaperPalette.inkSoft) }
-        let leading = image.map { $0.size.width + 10 } ?? 0
+        // The icons differ in width, and the names stand below each other.
+        let column = image == nil ? 0 : Self.icons.map { MenuBox.icon($0, size: title.pointSize).size.width }.max() ?? 0
+        let leading = image == nil ? 0 : column + 10
         let stacked = category.isAccessibilityCategory
         let trailing = stacked ? 0 : (button.map { $0.size.width + 10 } ?? 0)
         let textWidth = max(1, inner - leading - trailing)
         let label = words(textWidth)
         let contentHeight = max(label.size.height, image?.size.height ?? 0, stacked ? 0 : button?.size.height ?? 0)
         var pieces = [(label, CGPoint(x: leading, y: (contentHeight - label.size.height) / 2))]
-        if let image { pieces.append((image, CGPoint(x: 0, y: (contentHeight - image.size.height) / 2))) }
+        if let image { pieces.append((image, CGPoint(x: (column - image.size.width) / 2, y: (contentHeight - image.size.height) / 2))) }
         var height = contentHeight
         if let button {
             let top = stacked ? contentHeight + 6 : (contentHeight - button.size.height) / 2

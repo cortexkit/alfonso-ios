@@ -79,7 +79,7 @@ struct ExperimentsActivationTests {
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let saved: [String: Any] = ["chat.sendEffect.isOn": true, "chat.sendEffect.colour": "clearGlass",
-                                    "chat.sendEffect.landingTime": 1.4]
+                                    "chat.sendEffect.oneLineTime": 1.4]
         defaults.setPersistentDomain(saved, forName: suite)
 
         var sandboxReads = 0
@@ -133,7 +133,7 @@ struct ExperimentsActivationTests {
     private func expectSafeDefaults(_ send: SendEffectSettings) {
         #expect(send.storedIsOn)
         #expect(!send.isOn && !send.runs)
-        #expect(send.colour == .ours && send.landingTime == 0.5)
+        #expect(send.colour == .ours && send.landingTime == SendEffectSettings.defaultLandingTime)
     }
 
     @Test func bothSettingsDestinationsRequireEligibilityAndTheReveal() async throws {

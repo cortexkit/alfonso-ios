@@ -84,6 +84,7 @@ impl Live {
                     work.keep.push(computer);
                 }
             }
+            Event::Wake { steady } => work.asks = self.rules.wake(steady),
             Event::Press { row } => work.asks = self.rules.press(&row.as_str().into()),
             Event::PressConfirm { row, computer } => {
                 work.asks = self
@@ -244,6 +245,6 @@ impl Live {
         }));
         let keep: Vec<_> = work.keep.iter().map(|one| one.as_str()).collect();
         json!({"asks": asks, "calls": calls, "prepare": prepare, "sign": sign, "signing": signing,
-            "publish": publish, "seen": seen, "keep": keep, "unexpected": work.unexpected})
+            "publish": publish, "seen": seen, "keep": keep, "unexpected": work.unexpected, "wake_at": self.rules.next_wake()})
     }
 }

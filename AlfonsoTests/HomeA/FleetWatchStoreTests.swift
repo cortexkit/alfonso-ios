@@ -434,9 +434,12 @@ struct FleetWatchStoreTests {
         #expect(await eventually { await computer.identityOpens.count == 1 })
         await WatchTestSupport.settle()
         #expect(await computer.identityOpens.count == 1)
-        _ = try await store.fetch()
-        #expect(await eventually { await computer.identityOpens.count == 2 },
-                "the computer answered a read and the watch stayed closed")
+        // As in the app, where the list is read again and again without a watch: on a slow machine the first answer can
+        // come before the watch has begun to wait for one.
+        #expect(await eventually {
+            _ = try? await store.fetch()
+            return await computer.identityOpens.count == 2
+        }, "the computer answered a read and the watch stayed closed")
         task.cancel()
         await task.value
     }

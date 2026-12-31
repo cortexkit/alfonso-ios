@@ -539,7 +539,7 @@ private final class PhoneSignInStepController: PhoneSignInPage {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        guard isMovingFromParent else { return }
+        guard isLeavingParent else { return }
         if let transitionCoordinator, transitionCoordinator.isInteractive {
             transitionCoordinator.notifyWhenInteractionChanges { [weak self] context in
                 if !context.isCancelled { self?.reportPop() }

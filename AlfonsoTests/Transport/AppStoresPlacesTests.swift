@@ -150,7 +150,7 @@ struct InstalledNamesTests {
             effect.isOn = true
             effect.colour = .ours
             effect.landingTime = 1
-        } == ["chat.sendEffect.isOn", "chat.sendEffect.colour", "chat.sendEffect.landingTime"])
+        } == ["chat.sendEffect.isOn", "chat.sendEffect.colour", "chat.sendEffect.oneLineTime"])
         #expect(try await keys { ThinkingLatencyStore(defaults: $0).record(1, connection: "a") }
             == ["chat.thinking.receipt-latencies.v1"])
         #expect(try await keys { _ = SavedResetRequests(defaults: $0).requestID(for: "a") }

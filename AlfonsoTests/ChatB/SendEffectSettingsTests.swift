@@ -7,7 +7,7 @@ import UIKit
 @Suite("send effect settings", .serialized)
 @MainActor
 struct SendEffectSettingsTests {
-@Test func theEffectIsOffWithOurGreyAndHalfASecondUntilChosen() throws {
+@Test func theEffectIsOffWithOurGreyAndFourTenthsUntilChosen() throws {
         let suite = "send-effect-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -15,7 +15,7 @@ struct SendEffectSettingsTests {
         #expect(!settings.isOn)
         #expect(!settings.runs)
         #expect(settings.colour == .ours)
-        #expect(settings.landingTime == 0.5)
+        #expect(settings.landingTime == 0.4)
 
         var changes = 0
         let observer = NotificationCenter.default.addObserver(
@@ -31,12 +31,12 @@ struct SendEffectSettingsTests {
         #expect(reread.runs == !UIAccessibility.isReduceMotionEnabled)
     }
 
-@Test func landingTimeStoresRoundedTenthsBetweenHalfASecondAndTwoSeconds() throws {
+@Test func landingTimeStoresRoundedTenthsBetweenAFifthOfASecondAndTwoSeconds() throws {
         let suite = "send-effect-\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
         let settings = SendEffectSettings(defaults: defaults)
-        let samples: [(TimeInterval, TimeInterval)] = [(0.01, 0.5), (0.44, 0.5), (0.46, 0.5),
+        let samples: [(TimeInterval, TimeInterval)] = [(0.01, 0.2), (0.44, 0.4), (0.46, 0.5),
                                                         (1.14, 1.1), (1.15, 1.2), (1.96, 2), (2.9, 2)]
         for (chosen, expected) in samples {
             settings.landingTime = chosen
@@ -44,10 +44,10 @@ struct SendEffectSettingsTests {
         }
     }
 
-@Test func eachExtraWrappedLineAddsATenthUpToTwoSeconds() {
+@Test func theSecondAndTheThirdLineAddATenthEach() {
         let samples: [(Int, TimeInterval, TimeInterval)] = [
-            (0, 0.5, 0.5), (1, 0.5, 0.5), (3, 0.5, 0.7), (15, 0.5, 1.9),
-            (16, 0.5, 2), (30, 0.5, 2), (3, 0.8, 1.0), (3, 1.9, 2),
+            (0, 0.4, 0.4), (1, 0.4, 0.4), (2, 0.4, 0.5), (3, 0.4, 0.6),
+            (4, 0.4, 0.6), (30, 0.4, 0.6), (3, 0.8, 1.0),
         ]
         for (lines, oneLineTime, expected) in samples {
             let actual = SendEffectSettings.landingTime(forLineCount: lines, oneLineTime: oneLineTime)

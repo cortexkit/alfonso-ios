@@ -81,6 +81,12 @@
           }
         ]
       }
+    },
+    {
+      "component": "CodeBlock",
+      "props": {
+        "codeString": "display.rs  rust         3 syms      40 lines\nnotes.txt   text         0 syms       1 lines\n"
+      }
     }
   ]
 }

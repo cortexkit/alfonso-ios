@@ -1481,6 +1481,7 @@ struct SessionRouteScreenTests {
             outbox: OutboxDriver.scratch(), copies: copies, isForeground: { true }, sessionRoute: nil, routeLookupPending: true,
             pacesWords: false)
         defer { chat.invalidateSessionRoute() }
+        chat.lookupLasts = ConversationFreshnessOverrun(delay: .milliseconds(20), onVisibilityChange: { [weak chat] _ in chat?.refreshScreen() })
         first.window.rootViewController = chat
         first.window.layoutIfNeeded()
         #expect(await ChatScreenSupport.eventually { Self.rows(chat) == stored })

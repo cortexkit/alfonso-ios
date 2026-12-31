@@ -81,11 +81,11 @@
         198.66666666666666
       ],
       [
-        249.33333333333337,
+        230.33333333333337,
         43
       ]
     ],
-    "label" : "That computer isn’t paired with this iPhone. · Laptop: Also allowed, as far as the other computers know",
+    "label" : "Laptop: Also allowed, as far as the other computers know · That computer isn’t paired with this iPhone. Revoke it there.",
     "readingOrder" : 4,
     "traits" : 64
   },

@@ -11,7 +11,7 @@ enum KeptSettings {
         "avatar.robotsOnAgentPages": "Whether Fonsos move on their pages is the person's taste.",
         "chat.sendEffect.isOn": "How a sent message moves is the person's taste.",
         "chat.sendEffect.colour": "How a sent message moves is the person's taste.",
-        "chat.sendEffect.landingTime": "How a sent message moves is the person's taste.",
+        "chat.sendEffect.oneLineTime": "How a sent message moves is the person's taste.",
         "chatLevels.workNotesInPlace": "That changed chat levels have once taken over a new default. It holds nothing else.",
         "chatLevels.workerTranscriptDetail": "How much worker chats show. It holds a level, not whose chats they were.",
         "attention.tab": "The bell's open tab is one of a few fixed words.",

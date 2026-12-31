@@ -2133,12 +2133,12 @@ struct ToolPageTests {
         let sample = try OpenFileSample("grep-three-files")
         let (body, taps) = try openFileBlock(sample, .matches)
         let buttons = descendants(UIButton.self, in: body)
-        #expect(buttons.map(\.accessibilityLabel) == [
-            "Open alder.txt, field-notes, 1 line", "Open birch.txt, field-notes, 1 line", "Open cypress.txt, field-notes, 1 line"
-        ])
+        // In the order of the reply.
+        let names = ["cypress.txt", "alder.txt", "birch.txt"]
+        #expect(buttons.map(\.accessibilityLabel) == names.map { "Open \($0), field-notes, 1 line" })
         #expect(descendants(UILabel.self, in: body).filter { $0.text == "Open" }.count == 3)
         for button in buttons { button.sendActions(for: .primaryActionTriggered) }
-        let paths = ["alder.txt", "birch.txt", "cypress.txt"].map { "/sample/marsh-survey/field-notes/" + $0 }
+        let paths = names.map { "/sample/marsh-survey/field-notes/" + $0 }
         #expect(taps.files.map(\.path) == paths)
         #expect(taps.files.map(\.line) == [1, 1, 1])
 

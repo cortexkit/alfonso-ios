@@ -533,7 +533,7 @@ open class MenuScrollPage: UIViewController, Sendable {
         // A page under another one, or under a sheet, stays and may be drawn.
         var page: UIViewController? = self
         while let current = page, !isGoing {
-            isGoing = current.isMovingFromParent || current.isBeingDismissed
+            isGoing = current.isLeavingParent || current.isBeingDismissed
             page = current.parent
         }
     }

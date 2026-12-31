@@ -1,8 +1,8 @@
 {
   "local_packages": {
-    "Packages/SignedKit": "5e36e99f9a67ea60681fbc2bc1b66b4280f9bfedc2c775db537d5313723d0abd"
+    "Packages/SignedKit": "e2b20d133eb42cfd93585c0cec78e3b5cc56b88cd802e00cf256ff7ba657a2d5"
   },
-  "notices": "aa01cfb0f943d208697d6a20a460af0b60c9875990109055509c59c7f4b78a35",
+  "notices": "e6389cb7dc4f5721aaae7d7b6967330be218681c084c9cf0e4c73988f67ec6c0",
   "notices_program": "be2db88f2601ba590d79ad54589f8aa60b988c3e",
   "packages": {
     "app-check": "b7c71458b70284cc0f5a87103f66f0b1d98b1873",

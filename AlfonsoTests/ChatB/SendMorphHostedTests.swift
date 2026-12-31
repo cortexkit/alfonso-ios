@@ -441,8 +441,8 @@ extension InstantSendTests {
                 let largest = try #require(steps.max())
                 let frame = try #require(steps.firstIndex(of: largest))
                 // Messages' older bubble peaks at 28 px per 30 fps frame on a 3× screen.
-                // At 60 fps that is about 4.7 pt per frame; allow 1.3 pt for sampling.
-                #expect(largest <= 6, "Older row moved \(largest) pt on display step \(frame)→\(frame + 1)")
+                // At 60 fps that is about 4.7 pt per frame, and as much more as our rows are faster; allow 1.3 pt for sampling.
+                #expect(largest <= 4.7 * 0.78 / SendMorph.transcriptSlideDuration + 1.3, "Older row moved \(largest) pt on display step \(frame)→\(frame + 1)")
             }
             try #require(await eventually { rig.studio.asked(InstantSendTests.enqueue).count == 1 })
             rig.studio.letGo()
@@ -681,8 +681,8 @@ extension InstantSendTests {
             switch minimumLines {
             case 1: (text, duration) = ("A one-line message", 0.5)
             case 3: (text, duration) = ("Something causing the keyboard to dismiss and come back randomly on ask screeen", 0.7)
-            case 4: (text, duration) = (String(repeating: "**Hello** ", count: 18), 0.8)
-            default: (text, duration) = (String(repeating: "Wrap this sentence across the sent bubble. ", count: 18), 2)
+            case 4: (text, duration) = (String(repeating: "**Hello** ", count: 18), 0.7)
+            default: (text, duration) = (String(repeating: "Wrap this sentence across the sent bubble. ", count: 18), 0.7)
             }
             type(text, into: screen)
             let fieldLineCount = try #require(SendMorph.lines(of: screen.field)?.starts.count)
@@ -703,7 +703,7 @@ extension InstantSendTests {
                 let row = try #require(bubble(in: screen))
                 let lineCount = try #require(row.sendMorphLines()?.starts.count)
                 if minimumLines == 16 {
-                    #expect(lineCount > 16, "the message must reach the cap")
+                    #expect(lineCount > 16, "the message must be far longer than three lines")
                 } else {
                     #expect(lineCount == minimumLines)
                 }

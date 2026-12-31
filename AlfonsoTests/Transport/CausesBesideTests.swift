@@ -299,7 +299,7 @@ struct CausesBesideTests {
             titles.append(page.notes.map { PermissionSays(now: now)($0.title).text })
         }
         // The person never reads the id of a service that this app has no name for.
-        #expect(titles == .init(repeating: ["Couldn’t read what Unnamed service allows on Studio."], count: 2))
+        #expect(titles == .init(repeating: ["Couldn’t read what Unnamed service allows on Studio, so it may be missing here."], count: 2))
     }
 
     /// What the app does after a refusal of Approvals depends on its code alone.

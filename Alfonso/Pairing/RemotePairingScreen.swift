@@ -92,12 +92,12 @@ final class RemotePairingScreen: MenuScrollPage {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         model.leave()
-        if navigationController == nil || isMovingFromParent { retire() }
+        if navigationController == nil || isLeavingParent { retire() }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        guard isMovingFromParent else { return }
+        guard isLeavingParent else { return }
         if let coordinator = transitionCoordinator, coordinator.isInteractive {
             coordinator.notifyWhenInteractionChanges { [weak self] transition in
                 if !transition.isCancelled { self?.retire() }

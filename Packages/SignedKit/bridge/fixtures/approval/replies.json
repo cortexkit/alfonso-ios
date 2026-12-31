@@ -246,6 +246,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -650,6 +651,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -1145,6 +1147,7 @@
         },
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -1655,6 +1658,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -2020,6 +2024,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -2491,6 +2496,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -2937,6 +2943,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null
@@ -3518,6 +3525,7 @@
         "line": null,
         "question": null,
         "left_out": {
+          "heading": null,
           "command": null,
           "paths": [],
           "pattern": null

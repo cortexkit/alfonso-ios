@@ -73,6 +73,12 @@
           }
         ]
       }
+    },
+    {
+      "component": "CodeBlock",
+      "props": {
+        "codeString": "src/display.rs:3 [exact]\n      fn retire() {}\n\nFound 1 result(s).\ntrigram: ready\nsemantic: unavailable: disabled\nSearch status: partial/incomplete."
+      }
     }
   ]
 }

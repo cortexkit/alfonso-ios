@@ -19,6 +19,20 @@ settings:
     SWIFT_PACKAGE_NAME: alfonso
 # Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
 samplePins:
+  secret-edit-v1:
+    repository: claustrum
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
+    directory: crates/credentials-module/tests/fixtures/secret-edit-v1
+    fixtures: secret-edit-v1
+  permissions-catalog-state-v1:
+    repository: cingulate
+    commit: 0f6c03e98028ca1981cf8eadbda14f17289b0246
+    tag: v0.98.0
+    tagObject: 0f6c03e98028ca1981cf8eadbda14f17289b0246
+    directory: test-vectors/permissions-catalog-state-v1
+    fixtures: permissions-catalog-state-v1
   basal-flow-install-cards-v1.16:
     repository: basal
     commit: 7747ddf7ad17917db6052df8b5cbdd1b50f32425
@@ -63,9 +77,9 @@ samplePins:
     fixtures: not-confirmed-here-v1
   secret-copies-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-copies-v1
     fixtures: secret-copies-v1
   vault-recovery-transfer-served-v1:
@@ -84,9 +98,9 @@ samplePins:
     fixtures: computer-page-v1
   shown-grants-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/shown-grants-v1
     fixtures: shown-grants-v1
   usage-steps-context-v1:
@@ -360,23 +374,23 @@ samplePins:
     fixtures: catalog-consumer-replaces-v1.1
   key-deposit-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/vectors/key-deposit-v1
     fixtures: key-deposit-v1
   connect-flow-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1
     fixtures: connect-flow-v1
   connect-flow-v1.4:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.4
     fixtures: connect-flow-v1.4
   project-kinds-v1.1:
@@ -1092,9 +1106,9 @@ samplePins:
     fixtures: secret-hour-v1
   secret-card-day-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-card-day-v1
     fixtures: secret-card-day-v1
   secret-sign-in-v1:
@@ -1106,16 +1120,16 @@ samplePins:
     fixtures: secret-sign-in-v1
   secret-delete-elsewhere-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-delete-elsewhere-v1
     fixtures: secret-delete-elsewhere-v1
   push-secret-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/push-secret-v1
     fixtures: push-secret-v1
   mc-app-read-summarizer-spend-limit-v1:
@@ -1133,9 +1147,9 @@ samplePins:
     fixtures: mc-app-read-waiting-v1
   secret-rule-port-vault-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-rule-port-v1
     fixtures: secret-rule-port-vault-v1
   option-grant-v1:
@@ -1441,16 +1455,16 @@ samplePins:
     fixtures: local-secret-cards-served-v1
   secret-basic-auth-vectors-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors/secret-basic-auth-vectors-v1
     fixtures: secret-basic-auth-vectors-v1
   secret-local-use-vectors-v1.2:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors/secret-local-use-vectors-v1.2
     fixtures: secret-local-use-vectors-v1.2
   sealed-text-v1.1:
@@ -1915,100 +1929,100 @@ samplePins:
     fixtures: phone-reader-switch-v1
   vault-app-approval-vectors-v2.1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/vectors/vault-app-approval-vectors-v2.1
     fixtures: vault-app-approval-vectors-v2.1
   vault-access-approval-vectors-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/vectors/vault-access-approval-vectors-v1
     fixtures: vault-access-approval-vectors-v1
   connect-flow-v2:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v2
     fixtures: connect-flow-v2
   connect-flow-v2.1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v2.1
     fixtures: connect-flow-v2.2
   connect-ref-bound-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-ref-bound-v1
     fixtures: connect-ref-bound-v1
   login-connect-label-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/login-connect-label-v1
     fixtures: login-connect-label-v1
   secret-list-other-computers-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-list-other-computers-v1
     fixtures: secret-list-other-computers-v1
   manage-phone-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/manage-phone-v1
     fixtures: manage-phone-v1
   manage-resolve-after-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/manage-resolve-after-v1
     fixtures: manage-resolve-after-v1
   connect-flow-v1.7:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.7
     fixtures: connect-flow-v1.7
   connect-flow-v1.8:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.8
     fixtures: connect-flow-v1.8
   secret-key-unusable-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/vectors/secret-key-unusable-v1
     fixtures: secret-key-unusable-v1
   flow-approval-grant-replies-v1.1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/flow-approval-grant-replies-v1.1
     fixtures: flow-approval-grant-replies-v1.1
   phone-fleet-connect-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/phone-fleet-connect-v1
     fixtures: phone-fleet-connect-v1
   vault-access-cards-served-v1:
@@ -2142,79 +2156,79 @@ samplePins:
     fixtures: tool-permission-v1
   phone-fleet-mixed-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/phone-fleet-mixed-v1
     fixtures: phone-fleet-mixed-v1
   phone-synced-change-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/phone-synced-change-v1
     fixtures: phone-synced-change-v1
   manage-this-computer-only-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/manage-this-computer-only-v1
     fixtures: manage-this-computer-only-v1
   secret-fleet-readers-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1
     fixtures: secret-fleet-readers-v1
   secret-fleet-readers-v1.1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1.1
     fixtures: secret-fleet-readers-v1.1
   charge-allowance-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/charge-allowance-v1
     fixtures: charge-allowance-v1
   secrets-page-fleet-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/secrets-page-fleet-v1
     fixtures: secrets-page-fleet-v1
   multi-host:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors/multi-host
     fixtures: secret-multi-host-vectors-v1
   recovery-passkey-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors/recovery-passkey-v1
     fixtures: recovery-passkey-v1
   recovery-key-v1:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors/recovery-key-v1
     fixtures: recovery-key-v1
   recovery-passkey-phone-v2:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-module/tests/fixtures/recovery-passkey-phone-v2
     fixtures: recovery-passkey-phone-v2
   phone-reader-host-notes-v1:
@@ -3400,9 +3414,9 @@ samplePins:
     fixtures: review-snapshots-v1
   vectors:
     repository: claustrum
-    commit: e28173f0e66f0676d6fcbf922ed7b7684e6af8eb
-    tag: v0.10.0
-    tagObject: 90ee9b444cf996512ee5c078778fe73a5892afe8
+    commit: 5e2a6d333ab23c898a4cebaeeaef0649063cea42
+    tag: v0.11.0
+    tagObject: 773eb18f6a6be814260ebe53925506b6ab8fbee8
     directory: crates/credentials-core/tests/vectors
     file: secret-worker-agent-v1.json
     fixtures: secret-worker-agent-v1

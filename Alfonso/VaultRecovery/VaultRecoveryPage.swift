@@ -18,7 +18,7 @@ final class VaultRecoveryPage: SettingsMenuSurfacePage, UIDocumentPickerDelegate
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true {
+        if isLeavingParent || isBeingDismissed || navigationController?.isBeingDismissed == true {
             opening?.cancel()
         }
     }

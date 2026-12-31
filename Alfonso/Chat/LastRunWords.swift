@@ -271,7 +271,7 @@ extension TranscriptLastRun {
     }
 
     private var spendLimitWords: SpendLimitWords {
-        SpendLimitWords(scope: spendLimit?.scope, period: spendLimit?.period, limitNanos: spendLimit?.limitNanos,
+        SpendLimitWords(scope: spendLimit?.scope, signIn: SpendLimitWords.signInName(spendLimit?.id), period: spendLimit?.period, limitNanos: spendLimit?.limitNanos,
                         spentNanos: spendLimit?.spentNanos, resetsAtMs: spendLimit?.resetsAtMs, reason: spendLimit?.reason,
                         cardOpen: spendLimit?.cardId != nil)
     }

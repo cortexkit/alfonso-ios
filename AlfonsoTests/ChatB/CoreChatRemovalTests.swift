@@ -150,9 +150,18 @@ extension CoreChatRemovalTests {
         let screen = AlfonChatViewController(agentLabel: "A", session: binding.session,
             client: binding.reader(over: client), harness: "broca", levelWiring: .fixture(), store: .scratch(), outbox: .scratch(),
             isForeground: { false }, sessionRoute: nil, routeLookupPending: !binding.confirmedThisLaunch)
+        let hasTakenLong = ConnectionLatch()
+        screen.lookupLasts = ConversationFreshnessOverrun(delay: .seconds(10), sleep: { _ in await hasTakenLong.wait() },
+                                                          onVisibilityChange: { [weak screen] _ in screen?.refreshScreen() })
         screen.loadViewIfNeeded()
         screen.view.frame = CGRect(x: 0, y: 0, width: 402, height: 874)
         screen.view.layoutIfNeeded()
+        if state != "unavailable" {
+            await WatchTestSupport.settle()
+            #expect(screen.readState == .opening)
+            #expect(!descendants(screen.view).contains { ($0 as? UILabel)?.text == "Conversation unavailable" }, "a first look says nothing of trouble")
+        }
+        await hasTakenLong.release()
         let body = state == "unavailable" ? "This chat can't be read from the phone." : "Looking for this chat. Retrying…"
         #expect(await WatchTestSupport.eventually {
             descendants(screen.view).compactMap { ($0 as? UILabel)?.text }.contains(body)

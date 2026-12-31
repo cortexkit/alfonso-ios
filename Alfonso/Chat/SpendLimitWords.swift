@@ -53,6 +53,8 @@ struct SpendLimitWords: Equatable, Sendable {
     /// `alfonso`, `project`, `sign_in` or `overall`; a later scope still names
     /// the amount.
     var scope: String? = nil
+    /// What the person calls the sign-in that a limit of the scope `sign_in` is for (`signInName`).
+    var signIn: String? = nil
     /// `day` or `month`; a later period leaves the amount out.
     var period: String? = nil
     /// The limit and this period's spend, in billionths of a US dollar.
@@ -122,8 +124,32 @@ struct SpendLimitWords: Equatable, Sendable {
     private func limit(locale: Locale, saysPaused: Bool) -> LocalizedStringResource {
         guard let limitNanos, let period = limitPeriod else { return saysPaused ? .Chat.pausedReached : .Chat.limitReached }
         let amount = Self.dollars(limitNanos, locale: locale)
+        if scope == "sign_in", let signIn { return named(signIn, amount: amount, period: period, saysPaused: saysPaused) }
         return hasRoom ? tooSmall(amount, period: period, saysPaused: saysPaused)
             : reached(amount, period: period, saysPaused: saysPaused)
+    }
+
+    /// A person can have two keys of the same provider, and only the name says which limit it is.
+    private func named(_ name: String, amount: String, period: Period, saysPaused: Bool) -> LocalizedStringResource {
+        switch (hasRoom, period, saysPaused) {
+        case (false, .day, true): .Chat.pausedNamedSignInDay(name: name, amount: amount)
+        case (false, .day, false): .Chat.limitNamedSignInDay(name: name, amount: amount)
+        case (false, .month, true): .Chat.pausedNamedSignInMonth(name: name, amount: amount)
+        case (false, .month, false): .Chat.limitNamedSignInMonth(name: name, amount: amount)
+        case (true, .day, true): .Chat.pausedRoomNamedSignInDay(amount: amount, name: name)
+        case (true, .day, false): .Chat.limitRoomNamedSignInDay(amount: amount, name: name)
+        case (true, .month, true): .Chat.pausedRoomNamedSignInMonth(amount: amount, name: name)
+        case (true, .month, false): .Chat.limitRoomNamedSignInMonth(amount: amount, name: name)
+        }
+    }
+
+    /// What the person calls a saved key, which is the last part of its id, as the vault's list has it. Nil for every other sign-in.
+    static func signInName(_ id: String?) -> String? {
+        guard let id else { return nil }
+        let parts = id.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
+        guard parts.count == 3, parts[0] == "apikey" else { return nil }
+        let name = parts[2].trimmingCharacters(in: .whitespacesAndNewlines)
+        return name.isEmpty ? nil : name
     }
 
     /// A limit that is reached, by whose it is.

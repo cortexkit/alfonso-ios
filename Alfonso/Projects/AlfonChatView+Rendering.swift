@@ -194,6 +194,7 @@ extension AlfonChatViewController {
         // Rows that this device holds stand also when the chat can't be read.
         // Without a word about it they'd read as a Fonso that never replied.
         if !readsHaveMoved, routeIsRetrying {
+            guard lookupLasts.isVisible else { return hideUnreadableBanner() }
             showUnreadableBanner(SessionRoutePending().localizedDescription)
         } else if !readsHaveMoved, routeIsUnavailable {
             showUnreadableBanner(Self.unavailableChatBody)

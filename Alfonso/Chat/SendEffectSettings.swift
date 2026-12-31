@@ -23,14 +23,15 @@ final class SendEffectSettings {
 
     static var shared: SendEffectSettings { AppStores.current.sendEffect }
     static let didChange = Notification.Name("SendEffectSettingsDidChange")
-    static let defaultLandingTime: TimeInterval = 0.5
-    static let landingTimeRange: ClosedRange<TimeInterval> = 0.5...2.0
+    static let defaultLandingTime: TimeInterval = 0.4
+    static let landingTimeRange: ClosedRange<TimeInterval> = 0.2...2.0
     static let landingTimeStep: TimeInterval = 0.1
 
     private enum Key {
         static let isOn = "chat.sendEffect.isOn"
         static let colour = "chat.sendEffect.colour"
-        static let landingTime = "chat.sendEffect.landingTime"
+        /// Not `chat.sendEffect.landingTime`: what is kept there was chosen while half a second was the fastest.
+        static let landingTime = "chat.sendEffect.oneLineTime"
     }
 
     private let defaults: UserDefaults
@@ -75,9 +76,9 @@ final class SendEffectSettings {
         return (clamped * 10).rounded() / 10
     }
 
+    /// The second and the third line add a tenth each. A longer message takes no longer than one of three lines.
     static func landingTime(forLineCount lineCount: Int, oneLineTime: TimeInterval) -> TimeInterval {
-        let extraLines = max(1, lineCount) - 1
-        return min(landingTimeRange.upperBound, oneLineTime + Double(extraLines) * landingTimeStep)
+        oneLineTime + Double(min(max(1, lineCount), 3) - 1) * 0.1
     }
 
     /// Whether a send runs the effect now: switched on, and Reduce Motion off.

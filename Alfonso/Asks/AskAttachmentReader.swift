@@ -404,7 +404,7 @@ final class AskAttachmentReaderController: UIViewController {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         // Covering sheets belong to the reader; only removal ends its fetches.
-        guard isBeingDismissed || isMovingFromParent || view.window == nil && presentingViewController == nil else { return }
+        guard isBeingDismissed || isLeavingParent || view.window == nil && presentingViewController == nil else { return }
         active = false
         prefetch?.cancel()
         videoLoad?.cancel()

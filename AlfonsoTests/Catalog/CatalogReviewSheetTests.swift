@@ -132,14 +132,16 @@ import UIKit
             #expect(scroll.contentSize.height > scroll.bounds.height)
             #expect(try !yes(driver, in: page).isEnabled)
             #expect(driver.sheet?.rows?.wasRead == false)
-            let bottom = max(0, scroll.contentSize.height - scroll.bounds.height)
-            for offset in stride(from: CGFloat(0), through: bottom, by: max(1, scroll.bounds.height / 3)) {
-                scroll.setContentOffset(.init(x: 0, y: offset), animated: false)
-                window.layoutIfNeeded()
-                if driver.sheet?.rows?.wasRead == true { break }
+            // On a slow machine the page can still be on its way in, or grow once more. Whoever reads goes on scrolling then.
+            try await readTestProgress("The end of the permissions was not noticed") {
+                let bottom = max(0, scroll.contentSize.height - scroll.bounds.height)
+                for offset in stride(from: CGFloat(0), through: bottom, by: max(1, scroll.bounds.height / 3)) where driver.sheet?.rows?.wasRead == false {
+                    scroll.setContentOffset(.init(x: 0, y: offset), animated: false)
+                    window.layoutIfNeeded()
+                }
+                if driver.sheet?.rows?.wasRead == false { scrollToBottom(scroll, in: window) }
+                return driver.sheet?.rows?.wasRead == true
             }
-            if driver.sheet?.rows?.wasRead == false { scrollToBottom(scroll, in: window) }
-            try await readTestProgress("The end of the permissions was not noticed") { driver.sheet?.rows?.wasRead == true }
             // A button that only just came under the finger waits a moment.
             hands.clock.turn(by: max(0, try #require(driver.sheet).yesReadyAt - driver.clockNow))
             try await readTestProgress("The permission end did not wake up Yes") {

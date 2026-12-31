@@ -472,7 +472,7 @@ extension AlfonChatViewController {
 
     /// What stands in place of a chat without rows.
     var readState: ChatReadState {
-        if routeIsRetrying { return .failed(SessionRoutePending().localizedDescription) }
+        if routeIsRetrying { return lookupLasts.isVisible ? .failed(SessionRoutePending().localizedDescription) : .opening }
         if routeIsUnavailable { return .failed(Self.unavailableChatBody) }
         if let problem = readProblem { return .failed(problem) }
         return list.hasAnswered && !list.drawing.awaitsOlder ? .empty : .opening

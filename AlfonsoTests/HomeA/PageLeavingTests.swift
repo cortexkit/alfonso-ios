@@ -44,6 +44,22 @@ struct PageLeavingTests {
         }
     }
 
+    /// On a slow device UIKit sometimes says that a page moves away while another page only covers it.
+    @Test func aPageThatIsOnlyCoveredHasNotLeftAlsoWhenUIKitSaysItMoves() async throws {
+        try await withPage { _, navigation, page in
+            page.alwaysMoves = true
+            navigation.pushViewController(UIViewController(), animated: true)
+            try await readTestProgress { page.left.count == 1 }
+            #expect(page.left == [false])
+
+            navigation.popViewController(animated: true)
+            try await readTestProgress { navigation.topViewController === page && navigation.transitionCoordinator == nil }
+            navigation.popViewController(animated: true)
+            try await readTestProgress { page.left.count == 2 }
+            #expect(page.left == [false, true])
+        }
+    }
+
     private func withPage(run: (UIWindow, UINavigationController, LeavingPage) async throws -> Void) async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         try await AppearanceProbe.withWindow(in: scene, style: .light, category: .large, make: {
@@ -71,6 +87,16 @@ private final class LeavingContent {
 
 private final class LeavingPage: MenuScrollPage {
     let content = LeavingContent()
+    var alwaysMoves = false
+    /// Whether the page had left, each time that it disappeared.
+    private(set) var left: [Bool] = []
+
+    override var isMovingFromParent: Bool { alwaysMoves || super.isMovingFromParent }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        left.append(hasLeftNavigation)
+    }
 
     var words: [String] { scroll.subviews.compactMap { ($0 as? UILabel)?.text } }
 

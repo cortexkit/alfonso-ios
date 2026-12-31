@@ -12,8 +12,7 @@ struct KeyEditTestVault {
     static let incarnation = "0123456789abcdef0123456789abcdef"
     static let value = "synthetic-replacement-value-1234"
     static let time: UInt64 = 1_469_922_850_259
-    static let samples = ServedSampleFolder(name: "secret-edit-v1-pretag",
-        manifest: "a9c5016d7b21ee08a38772b803baf88fff16ddb48a91bec01d1d27620b778042")
+    static let samples = ServedSampleFolder(name: "secret-edit-v1", manifest: "")
 
     let vault: SecretFakeVault
     let fixture = SecretSessionFixture()

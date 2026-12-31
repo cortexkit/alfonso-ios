@@ -124,7 +124,7 @@ final class KeyPage: UIViewController, UIDocumentPickerDelegate {
 
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
-        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
+        guard isLeavingParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
         if let coordinator = transitionCoordinator, coordinator.isInteractive {
             // A cancelled swipe returns to the same form, not a closed save.
             coordinator.notifyWhenInteractionChanges { [weak self] transition in

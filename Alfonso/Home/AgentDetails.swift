@@ -160,6 +160,8 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
     struct SpendLimit: Decodable, Equatable, Sendable {
         var cardId: String? = nil
         var scope: String? = nil
+        /// The Fonso, project or sign-in that the limit is for.
+        var id: String? = nil
         var period: String? = nil
         var limitNanos: Int64? = nil
         var spentNanos: Int64? = nil
@@ -173,14 +175,15 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
             case cardId = "card_id", limit
         }
         private enum LimitKeys: String, CodingKey {
-            case scope, period, reason, limitNanos = "limit_nanos", spentNanos = "spent_nanos", resetsAtMs = "resets_at_ms"
+            case scope, id, period, reason, limitNanos = "limit_nanos", spentNanos = "spent_nanos", resetsAtMs = "resets_at_ms"
         }
 
-        init(cardId: String? = nil, scope: String? = nil, period: String? = nil, limitNanos: Int64? = nil,
+        init(cardId: String? = nil, scope: String? = nil, id: String? = nil, period: String? = nil, limitNanos: Int64? = nil,
              spentNanos: Int64? = nil, resetsAtMs: Int64? = nil, reason: String? = nil) {
             self.reason = reason
             self.cardId = cardId
             self.scope = scope
+            self.id = id
             self.period = period
             self.limitNanos = limitNanos
             self.spentNanos = spentNanos
@@ -193,6 +196,7 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
             let limit = try? values?.nestedContainer(keyedBy: LimitKeys.self, forKey: .limit)
             reason = try? limit?.decodeIfPresent(String.self, forKey: .reason)
             scope = try? limit?.decodeIfPresent(String.self, forKey: .scope)
+            id = try? limit?.decodeIfPresent(String.self, forKey: .id)
             period = try? limit?.decodeIfPresent(String.self, forKey: .period)
             limitNanos = try? limit?.decodeIfPresent(Int64.self, forKey: .limitNanos)
             spentNanos = try? limit?.decodeIfPresent(Int64.self, forKey: .spentNanos)
@@ -200,7 +204,7 @@ struct AgentWorkEntry: Decodable, Equatable, Sendable, Identifiable {
         }
 
         var words: SpendLimitWords {
-            SpendLimitWords(scope: scope, period: period, limitNanos: limitNanos, spentNanos: spentNanos,
+            SpendLimitWords(scope: scope, signIn: SpendLimitWords.signInName(id), period: period, limitNanos: limitNanos, spentNanos: spentNanos,
                             resetsAtMs: resetsAtMs, reason: reason, cardOpen: cardId != nil)
         }
     }

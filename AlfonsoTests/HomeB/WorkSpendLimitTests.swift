@@ -35,6 +35,16 @@ struct WorkSpendLimitTests {
         #expect(AgentHistoryPresentation.status(of: other) == "Running")
     }
 
+    /// A person can have two keys of the same provider, so the reason names the one whose limit it is.
+    @Test func theReasonNamesTheKeyWhoseLimitIsReached() throws {
+        let page = try #require(String(bytes: Self.result("spend-limit-no-card"), encoding: .utf8))
+        let named = page.replacingOccurrences(of: #""scope":"project""#, with: #""scope":"sign_in""#)
+            .replacingOccurrences(of: #""id":"example-project""#, with: #""id":"apikey:example-provider:Second key""#)
+        let entry = try #require(JSONDecoder().decode(AgentDetailsPage.self, from: Data(named.utf8)).work.first { $0.id == "wi_bg_broca" })
+        #expect(AgentHistoryPresentation.pausedReason(entry, locale: Self.locale)
+            == "The next step could cost more than the $0.20 daily spending limit of the sign-in “Second key” has left. $0.19 is spent or held back today.")
+    }
+
     /// The card a person opens from the list says Paused and why, not Running.
     @Test func theWorkCardShowsThePauseAndItsLimit() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

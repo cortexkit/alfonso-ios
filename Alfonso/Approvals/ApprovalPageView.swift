@@ -493,8 +493,9 @@ final class ApprovalPageView: UIScrollView {
         let command = leftOut.command.map { $0.components(separatedBy: "\n").map(VisibleCodes.display).joined(separator: "\n") }
         let lines = [command].compactMap { $0 } + (leftOut.paths + [leftOut.pattern].compactMap { $0 }).map(VisibleCodes.display)
         guard !lines.isEmpty else { return nil }
-        return Block(id: "left-out", says: lines) { [unowned self] in
-            ApprovalUI.block(nil, lines.map { ApprovalLiteralText(exact: $0, font: valueFont, ink: Palette.ink) }, gap: 6)
+        let heading = leftOut.heading.map(plain)
+        return Block(id: "left-out", says: [heading].compactMap { $0 } + lines) { [unowned self] in
+            ApprovalUI.block(heading, lines.map { ApprovalLiteralText(exact: $0, font: valueFont, ink: Palette.ink) }, gap: 6)
         }
     }
 

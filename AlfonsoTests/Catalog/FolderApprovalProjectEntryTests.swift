@@ -61,7 +61,7 @@ struct FolderApprovalProjectEntryTests {
             guard await visit.client.reads == 1, let page = visit.projectModel.folderApprovals?.page else { return false }
             return page.nothing || page.notes.contains {
                 let words = CauseText().string($0)
-                return words == "Couldn’t read the folders." || words.contains("can’t be shown here")
+                return words.hasPrefix("Couldn’t read the folders on ") || words.contains("can’t be shown here")
             }
         }
         let visible = words(on: page)

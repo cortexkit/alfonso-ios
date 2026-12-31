@@ -8,7 +8,7 @@ const MEMBER: &str = "fed-computer:9a2db2e23f1504cd056606553ac049c5";
 const INCARNATION: &str = "0123456789abcdef0123456789abcdef";
 
 fn recording(name: &str) -> Value {
-    sample(&format!("secret-edit-v1-pretag/{name}.json"))
+    sample(&format!("secret-edit-v1/{name}.json"))
 }
 
 fn start(name: &str, host: &str) -> Core<RulesKeyEdit> {

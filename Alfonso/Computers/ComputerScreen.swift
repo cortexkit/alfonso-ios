@@ -11,6 +11,8 @@ final class ComputerScreen: MenuScrollPage {
         let line: String
         let holdsFonsos: Bool
         let connection: String?
+        /// The computer answers, and over which connection is still being asked.
+        let awaitsConnection: Bool
         let hasNewIdentity: Bool
         let alertsOn: Bool
         let canRemove: Bool
@@ -37,6 +39,7 @@ final class ComputerScreen: MenuScrollPage {
     private let currentPairing: () -> PushPairingLifetime?
     private let pairAgain: () -> Void
     private var snapshot: ComputerConnectionSnapshot
+    private var snapshotIsRead: Bool
     private var snapshotTask: Task<Void, Never>?
     private let operations: PhoneOperationsVisit?
     private let openOperations: (PhoneOperationsRoute) -> Void
@@ -129,6 +132,7 @@ final class ComputerScreen: MenuScrollPage {
         self.attention = attention
         self.snapshot = snapshot
         self.readSnapshot = readSnapshot
+        snapshotIsRead = readSnapshot == nil
         savedRemovalAvailable = canRemove
         removeFromPairings = remove
         self.currentPairing = currentPairing
@@ -175,17 +179,22 @@ final class ComputerScreen: MenuScrollPage {
         devices?.appear(self)
         standings?.front(standingPage, computer: computerKey, page: .computer)
         loadFingerprintIfNeeded()
+        followConnection()
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         updateDeviceQuestion()
+    }
+
+    private func followConnection() {
         guard let readSnapshot, snapshotTask == nil else { return }
         snapshotTask = Task { [weak self] in
             while !Task.isCancelled {
                 let current = await readSnapshot()
                 guard !Task.isCancelled else { break }
                 self?.snapshot = current
+                self?.snapshotIsRead = true
                 self?.refresh()
                 do { try await Task.sleep(for: .seconds(2)) } catch { break }
             }
@@ -206,7 +215,11 @@ final class ComputerScreen: MenuScrollPage {
         fingerprintTask = nil
         snapshotTask?.cancel()
         snapshotTask = nil
-        if readSnapshot != nil { snapshot = .disconnected }
+        // It may be another connection at the next visit. Until it's read again, only its line is kept free.
+        if readSnapshot != nil {
+            snapshot = .disconnected
+            snapshotIsRead = false
+        }
     }
 
     private var copy: Copy {
@@ -214,6 +227,7 @@ final class ComputerScreen: MenuScrollPage {
         return Copy(name: status?.name, title: status?.title ?? String(localized: .Computers.theComputerFirst), state: status?.state,
             line: status?.line(alertsOff: false, now: now) ?? String(localized: .Computers.foldersChecking),
             holdsFonsos: (status?.agentCount ?? 0) > 0, connection: ComputerConnectionPresentation.line(snapshot),
+            awaitsConnection: !snapshotIsRead && status?.state == .answering,
             hasNewIdentity: hasNewIdentity(),
             alertsOn: !attention.muted.contains(computerKey), canRemove: savedRemovalAvailable(),
             canRemoveFromAccount: openRemoval != nil && canRemoveFromAccount(),
@@ -249,7 +263,12 @@ final class ComputerScreen: MenuScrollPage {
             MenuBox.column(boxes, gap: 12).inset(x: 16, top: 16, bottom: 16, width: width).card(style)
         }
         var status = [MenuBox.text(copy.line, headline, PaperPalette.ink, width: inside)]
-        if let connection = copy.connection { status.append(text(connection)) }
+        if let connection = copy.connection {
+            status.append(text(connection))
+        } else if copy.awaitsConnection {
+            // Its line is kept free, so nothing below it moves when the answer comes.
+            status.append(MenuBox(size: text(String(localized: .Settings.viaLocalNetwork)).size) { UIView() })
+        }
         // Pairing again takes the computer's identity anew, without removing it first.
         if copy.hasNewIdentity, copy.state != .unpaired {
             status.append(.text(String(localized: .Computers.identityChanged(computer: copy.name)),
@@ -280,7 +299,7 @@ final class ComputerScreen: MenuScrollPage {
         let alerts = alertToggle(isOn: copy.alertsOn, font: headline, width: inside)
         let explanation = text(String(localized: .Computers.computerAlertsText(name: copy.name)))
         let statusCard = card(status)
-        let statusBlock = status.count == 1 ? statusCard.combined(copy.line) : statusCard
+        let statusBlock = status.count == (copy.awaitsConnection ? 2 : 1) ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
         if let asks = copy.askAgain, let words = try? ApprovalStanding.onItsPage(asks, words: .onThisDevice(computer: copy.name ?? "")) {
             result.append(Self.approvalStandingCard(asks, words: words, width: width, category: category) { [weak self] in

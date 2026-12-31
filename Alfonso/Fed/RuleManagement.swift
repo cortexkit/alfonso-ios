@@ -14,9 +14,12 @@ enum RuleManagement {
         return try? CingulateListReply.sendableJSON(json) as? [String: any Sendable]
     }
 
-    static func read(_ client: any ManagementClient, method: String, params: String) async -> PermissionRules.ReadEnd {
+    /// `notOffered` is for a computer that is there and doesn't offer this call to this phone, or not at all.
+    static func read(_ client: any ManagementClient, method: String, params: String,
+                     notOffered: PermissionRules.ReadEnd = .noAnswer) async -> PermissionRules.ReadEnd {
         guard let fields = object(params) else { return .noAnswer }
         do { return .answer(body: try await client.call(method: method, params: fields)) } catch {
+            if case .catalogTargetUnavailable? = error.unwrappingUndispatched.managementFedFailure { return notOffered }
             return error.managementCode.map { .refused(code: $0, detail: reason(of: error)) } ?? .noAnswer
         }
     }

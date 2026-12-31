@@ -9,7 +9,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -20,7 +21,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [
@@ -28,7 +30,7 @@
           "id": 1,
           "computer": "studio",
           "operation": "permissions.list_all",
-          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"]}"
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\",\"permissions-catalog-state\"]}"
         }
       ],
       "calls": [],
@@ -38,7 +40,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -51,7 +54,8 @@
       "keep": [
         "studio"
       ],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [
@@ -59,7 +63,7 @@
           "id": 2,
           "computer": "studio",
           "operation": "permissions.list_all",
-          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"865a2c989d4a4fbf53828bb6388e40fb6ea16069664d944af46dcb1186d8bc4a\"}"
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\",\"permissions-catalog-state\"],\"since_version\":\"865a2c989d4a4fbf53828bb6388e40fb6ea16069664d944af46dcb1186d8bc4a\"}"
         }
       ],
       "calls": [],
@@ -69,7 +73,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -80,7 +85,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -98,7 +104,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [
@@ -106,7 +113,7 @@
           "id": 5,
           "computer": "studio",
           "operation": "permissions.list_all",
-          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"]}"
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\",\"permissions-catalog-state\"]}"
         }
       ],
       "calls": [],
@@ -116,7 +123,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -129,7 +137,8 @@
       "keep": [
         "studio"
       ],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [
@@ -137,7 +146,7 @@
           "id": 2,
           "computer": "studio",
           "operation": "permissions.list_all",
-          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\",\"permissions-catalog-state\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
         }
       ],
       "calls": [],
@@ -147,7 +156,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -162,7 +172,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -173,7 +184,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -187,7 +199,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -198,7 +211,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [],
@@ -217,7 +231,8 @@
       },
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     },
     {
       "asks": [
@@ -225,7 +240,7 @@
           "id": 6,
           "computer": "studio",
           "operation": "permissions.list_all",
-          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
+          "params": "{\"clientFeatures\":[\"email-scope\",\"email-scope-replies\",\"last-read-permissions\",\"incomplete-permissions\",\"permissions-sign\",\"permissions-went-back\",\"permissions-catalog-state\"],\"since_version\":\"c6bee7a2b996bd73574deec5c1b20aa78fe752c6ca5f33c563163ddc92149ca5\"}"
         }
       ],
       "calls": [],
@@ -235,7 +250,8 @@
       "publish": null,
       "seen": null,
       "keep": [],
-      "unexpected": []
+      "unexpected": [],
+      "wake_at": null
     }
   ],
   "pages": [
@@ -1201,7 +1217,7 @@
           "pieces": [
             {
               "words": {
-                "text": "a Fonso"
+                "text": "Unknown Fonso"
               }
             }
           ]
@@ -2236,7 +2252,7 @@
   ],
   "kept": [
     {
-      "bytes": "eyJmb3JtYXQiOjMsInJlYWRlciI6NiwiZmVhdHVyZXMiOlsiZW1haWwtc2NvcGUiLCJlbWFpbC1zY29wZS1yZXBsaWVzIiwibGFzdC1yZWFkLXBlcm1pc3Npb25zIiwiaW5jb21wbGV0ZS1wZXJtaXNzaW9ucyIsInBlcm1pc3Npb25zLXNpZ24iLCJwZXJtaXNzaW9ucy13ZW50LWJhY2siXSwiY2hlY2tlZF9hdCI6MTA2MDAwMCwidmVyc2lvbiI6Ijg2NWEyYzk4OWQ0YTRmYmY1MzgyOGJiNjM4OGU0MGZiNmVhMTYwNjk2NjRkOTQ0YWY0NmRjYjExODZkOGJjNGEiLCJtb2R1bGVzIjpbeyJpZCI6ImNlcmViZWxsdW0iLCJzdGFuZGluZyI6Ikxpc3RlZCIsInJvd3MiOlt7ImlkIjoiZ3J0XzAxIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6IlRleHRFZGl0Iiwic2VudGVuY2UiOiJ0aGUgYXBwIFRleHRFZGl0Iiwia2luZCI6Ik9yZGluYXJ5IiwiZWZmZWN0IjoiYSIsImJyb2FkIjpmYWxzZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOjI4MDAwMDAsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzAyIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6Ildob2xlIGNvbXB1dGVyIiwic2VudGVuY2UiOiJ0aGUgd2hvbGUgY29tcHV0ZXIsIGluY2x1ZGluZyB5b3VyIG1vdXNlIGFuZCBrZXlib2FyZCIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6dHJ1ZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOm51bGwsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzAzIiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6ImdpdGh1Yi5jb20iLCJzZW50ZW5jZSI6InRoZSBzaXRlIGdpdGh1Yi5jb20gaW4gdGhlIGFnZW50IGJyb3dzZXIiLCJraW5kIjoiT3JkaW5hcnkiLCJlZmZlY3QiOiJhIiwiYnJvYWQiOmZhbHNlLCJtZXRob2RzIjpbXSwiZXhwaXJlc19hdCI6bnVsbCwiZW5kc193aXRoX2hvbGRlciI6ZmFsc2UsInJlbW92YWxfbm90ZSI6bnVsbH0sImxhYmVsIjpudWxsLCJzaGFyZWQiOm51bGwsInBlbmRpbmciOm51bGwsImtlcHQiOm51bGwsInN0b3AiOm51bGwsIndhaXRpbmciOm51bGwsIm5lZWRzX2FfbGlmdCI6ZmFsc2V9LHsiaWQiOiJncnRfMDQiLCJ0ZXh0Ijp7ImhvbGRlciI6eyJGb25zbyI6ImFnZW50LWFsZiJ9LCJoZWxkX2J5IjpudWxsLCJzdWJqZWN0IjoiQWxsIHNpdGVzIiwic2VudGVuY2UiOiJldmVyeSBzaXRlIGluIHRoZSBhZ2VudCBicm93c2VyIiwia2luZCI6Ik9yZGluYXJ5IiwiZWZmZWN0IjoiYSIsImJyb2FkIjp0cnVlLCJtZXRob2RzIjpbXSwiZXhwaXJlc19hdCI6MjgwMDAwMCwiZW5kc193aXRoX2hvbGRlciI6ZmFsc2UsInJlbW92YWxfbm90ZSI6bnVsbH0sImxhYmVsIjpudWxsLCJzaGFyZWQiOm51bGwsInBlbmRpbmciOm51bGwsImtlcHQiOm51bGwsInN0b3AiOm51bGwsIndhaXRpbmciOm51bGwsIm5lZWRzX2FfbGlmdCI6ZmFsc2V9LHsiaWQiOiJncnRfMDUiLCJ0ZXh0Ijp7ImhvbGRlciI6eyJXb3JrZXIiOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6IlByZXZpZXciLCJzZW50ZW5jZSI6InRoZSBhcHAgUHJldmlldyIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6ZmFsc2UsIm1ldGhvZHMiOltdLCJleHBpcmVzX2F0IjoyODAwMDAwLCJlbmRzX3dpdGhfaG9sZGVyIjpmYWxzZSwicmVtb3ZhbF9ub3RlIjpudWxsfSwibGFiZWwiOm51bGwsInNoYXJlZCI6bnVsbCwicGVuZGluZyI6bnVsbCwia2VwdCI6bnVsbCwic3RvcCI6bnVsbCwid2FpdGluZyI6bnVsbCwibmVlZHNfYV9saWZ0IjpmYWxzZX1dLCJjYXJyaWVkIjpbXSwidW5yZWFkYWJsZSI6MCwiaW5jb21wbGV0ZSI6ZmFsc2UsIm5vdF9rZXB0IjowfV0sImhhc19yZWFzb25zIjp0cnVlfQ=="
+      "bytes": "eyJmb3JtYXQiOjMsInJlYWRlciI6NiwiZmVhdHVyZXMiOlsiZW1haWwtc2NvcGUiLCJlbWFpbC1zY29wZS1yZXBsaWVzIiwibGFzdC1yZWFkLXBlcm1pc3Npb25zIiwiaW5jb21wbGV0ZS1wZXJtaXNzaW9ucyIsInBlcm1pc3Npb25zLXNpZ24iLCJwZXJtaXNzaW9ucy13ZW50LWJhY2siLCJwZXJtaXNzaW9ucy1jYXRhbG9nLXN0YXRlIl0sImNoZWNrZWRfYXQiOjEwNjAwMDAsInZlcnNpb24iOiI4NjVhMmM5ODlkNGE0ZmJmNTM4MjhiYjYzODhlNDBmYjZlYTE2MDY5NjY0ZDk0NGFmNDZkY2IxMTg2ZDhiYzRhIiwibW9kdWxlcyI6W3siaWQiOiJjZXJlYmVsbHVtIiwic3RhbmRpbmciOiJMaXN0ZWQiLCJyb3dzIjpbeyJpZCI6ImdydF8wMSIsInRleHQiOnsiaG9sZGVyIjp7IkZvbnNvIjoiYWdlbnQtYWxmIn0sImhlbGRfYnkiOm51bGwsInN1YmplY3QiOiJUZXh0RWRpdCIsInNlbnRlbmNlIjoidGhlIGFwcCBUZXh0RWRpdCIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6ZmFsc2UsIm1ldGhvZHMiOltdLCJleHBpcmVzX2F0IjoyODAwMDAwLCJlbmRzX3dpdGhfaG9sZGVyIjpmYWxzZSwicmVtb3ZhbF9ub3RlIjpudWxsfSwibGFiZWwiOm51bGwsInNoYXJlZCI6bnVsbCwicGVuZGluZyI6bnVsbCwia2VwdCI6bnVsbCwic3RvcCI6bnVsbCwid2FpdGluZyI6bnVsbCwibmVlZHNfYV9saWZ0IjpmYWxzZX0seyJpZCI6ImdydF8wMiIsInRleHQiOnsiaG9sZGVyIjp7IkZvbnNvIjoiYWdlbnQtYWxmIn0sImhlbGRfYnkiOm51bGwsInN1YmplY3QiOiJXaG9sZSBjb21wdXRlciIsInNlbnRlbmNlIjoidGhlIHdob2xlIGNvbXB1dGVyLCBpbmNsdWRpbmcgeW91ciBtb3VzZSBhbmQga2V5Ym9hcmQiLCJraW5kIjoiT3JkaW5hcnkiLCJlZmZlY3QiOiJhIiwiYnJvYWQiOnRydWUsIm1ldGhvZHMiOltdLCJleHBpcmVzX2F0IjpudWxsLCJlbmRzX3dpdGhfaG9sZGVyIjpmYWxzZSwicmVtb3ZhbF9ub3RlIjpudWxsfSwibGFiZWwiOm51bGwsInNoYXJlZCI6bnVsbCwicGVuZGluZyI6bnVsbCwia2VwdCI6bnVsbCwic3RvcCI6bnVsbCwid2FpdGluZyI6bnVsbCwibmVlZHNfYV9saWZ0IjpmYWxzZX0seyJpZCI6ImdydF8wMyIsInRleHQiOnsiaG9sZGVyIjp7IkZvbnNvIjoiYWdlbnQtYWxmIn0sImhlbGRfYnkiOm51bGwsInN1YmplY3QiOiJnaXRodWIuY29tIiwic2VudGVuY2UiOiJ0aGUgc2l0ZSBnaXRodWIuY29tIGluIHRoZSBhZ2VudCBicm93c2VyIiwia2luZCI6Ik9yZGluYXJ5IiwiZWZmZWN0IjoiYSIsImJyb2FkIjpmYWxzZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOm51bGwsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzA0IiwidGV4dCI6eyJob2xkZXIiOnsiRm9uc28iOiJhZ2VudC1hbGYifSwiaGVsZF9ieSI6bnVsbCwic3ViamVjdCI6IkFsbCBzaXRlcyIsInNlbnRlbmNlIjoiZXZlcnkgc2l0ZSBpbiB0aGUgYWdlbnQgYnJvd3NlciIsImtpbmQiOiJPcmRpbmFyeSIsImVmZmVjdCI6ImEiLCJicm9hZCI6dHJ1ZSwibWV0aG9kcyI6W10sImV4cGlyZXNfYXQiOjI4MDAwMDAsImVuZHNfd2l0aF9ob2xkZXIiOmZhbHNlLCJyZW1vdmFsX25vdGUiOm51bGx9LCJsYWJlbCI6bnVsbCwic2hhcmVkIjpudWxsLCJwZW5kaW5nIjpudWxsLCJrZXB0IjpudWxsLCJzdG9wIjpudWxsLCJ3YWl0aW5nIjpudWxsLCJuZWVkc19hX2xpZnQiOmZhbHNlfSx7ImlkIjoiZ3J0XzA1IiwidGV4dCI6eyJob2xkZXIiOnsiV29ya2VyIjoiYWdlbnQtYWxmIn0sImhlbGRfYnkiOm51bGwsInN1YmplY3QiOiJQcmV2aWV3Iiwic2VudGVuY2UiOiJ0aGUgYXBwIFByZXZpZXciLCJraW5kIjoiT3JkaW5hcnkiLCJlZmZlY3QiOiJhIiwiYnJvYWQiOmZhbHNlLCJtZXRob2RzIjpbXSwiZXhwaXJlc19hdCI6MjgwMDAwMCwiZW5kc193aXRoX2hvbGRlciI6ZmFsc2UsInJlbW92YWxfbm90ZSI6bnVsbH0sImxhYmVsIjpudWxsLCJzaGFyZWQiOm51bGwsInBlbmRpbmciOm51bGwsImtlcHQiOm51bGwsInN0b3AiOm51bGwsIndhaXRpbmciOm51bGwsIm5lZWRzX2FfbGlmdCI6ZmFsc2V9XSwiY2FycmllZCI6W10sInVucmVhZGFibGUiOjAsImluY29tcGxldGUiOmZhbHNlLCJub3Rfa2VwdCI6MH1dLCJoYXNfcmVhc29ucyI6dHJ1ZX0="
     }
   ],
   "service_rules": [

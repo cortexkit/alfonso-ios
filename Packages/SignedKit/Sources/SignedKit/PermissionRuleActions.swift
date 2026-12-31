@@ -12,6 +12,8 @@ extension PermissionRules {
         public let seen: Seen?
         public let keep: [String]
         public let unexpected: [Unexpected]
+        /// When a page that is in front has to send `wake`, by the steady clock. Nil while no computer is still starting.
+        public let wakeAt: Int64?
     }
 
     public struct Call: Decodable, Equatable, ApprovalPayload {

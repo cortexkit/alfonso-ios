@@ -133,7 +133,7 @@ structs! {
     PermissionWords { computers, replaces }
     TextWords { label, status }
     ProgramWords { title, project, programs, worktrees, note }
-    LeftOut { command, paths, pattern }
+    LeftOut { heading, command, paths, pattern }
     FolderWords { title, parts, covers, button, option }
     FolderPart { name, folder, option, is_chosen, is_on_path }
     OptionWords { title, hint, pale, then_a_tap, waits, permission, in_folder_choice }

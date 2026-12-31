@@ -68,7 +68,10 @@ struct AppCatalogHands: CatalogHands {
 
     func read(_ ask: CatalogRules.Ask, at computer: any CatalogConnection) async -> CatalogRules.ReadEnd {
         guard ask.service == .entorhinal else { return .noAnswer }
-        func read() async -> CatalogRules.ReadEnd { await RuleManagement.read(computer, method: ask.operation.wireName, params: ask.params) }
+        // Otherwise a computer that Home shows as connected would stand here as one that doesn't answer.
+        func read() async -> CatalogRules.ReadEnd {
+            await RuleManagement.read(computer, method: ask.operation.wireName, params: ask.params, notOffered: .refused(code: "not_exposed"))
+        }
         // The lists are read by themselves, so they let go first what the person waits for.
         return ask.operation == .installed ? await ManagementReadPriority.withBackground { await read() } : await read()
     }

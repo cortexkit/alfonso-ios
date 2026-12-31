@@ -117,7 +117,7 @@ struct HistoryDriverTests: AsyncPredicateTestWaits {
         let question = try await askDelete(driver)
         driver.tell(.confirm(id: question.id))
         let result = try await deletionEnded(driver)
-        #expect(result == "Not deleted. Verifying it’s you didn’t complete.")
+        #expect(result == "The history on Studio wasn’t deleted. Verifying it’s you didn’t complete.")
         #expect(await computer.deletions.isEmpty)
         #expect(HistoryFixture.titles(driver) == ["Request 0"])
     }

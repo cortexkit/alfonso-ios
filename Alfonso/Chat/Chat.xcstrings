@@ -3417,6 +3417,42 @@
         }
       }
     },
+    "limit_named_sign_in_day": {
+      "comment": "Below work that is stopped at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in “%(name)@” reached its %(amount)@ daily spending limit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” oturumu, %(amount)@ tutarındaki günlük harcama sınırına ulaştı."
+          }
+        }
+      }
+    },
+    "limit_named_sign_in_month": {
+      "comment": "Below work that is stopped at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The sign-in “%(name)@” reached its %(amount)@ monthly spending limit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%(name)@” oturumu, %(amount)@ tutarındaki aylık harcama sınırına ulaştı."
+          }
+        }
+      }
+    },
     "limit_other_day": {
       "comment": "On the card of a worker whose work is paused at a spending limit, an amount of money that the person set.  amount: such as $5.00.",
       "extractionState": "manual",
@@ -3671,6 +3707,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Fonsonun sonraki adımının maliyeti, %(amount)@ tutarındaki aylık harcama sınırından kalan tutarı aşabilir."
+          }
+        }
+      }
+    },
+    "limit_room_named_sign_in_day": {
+      "comment": "Below work that is stopped at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next step could cost more than the %(amount)@ daily spending limit of the sign-in “%(name)@” has left."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki adımın maliyeti, “%(name)@” oturumunun %(amount)@ tutarındaki günlük harcama sınırından kalan tutarı aşabilir."
+          }
+        }
+      }
+    },
+    "limit_room_named_sign_in_month": {
+      "comment": "Below work that is stopped at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The next step could cost more than the %(amount)@ monthly spending limit of the sign-in “%(name)@” has left."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki adımın maliyeti, “%(name)@” oturumunun %(amount)@ tutarındaki aylık harcama sınırından kalan tutarı aşabilir."
           }
         }
       }
@@ -4629,6 +4701,42 @@
         }
       }
     },
+    "paused_named_sign_in_day": {
+      "comment": "Below work that is paused at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the sign-in “%(name)@” reached its %(amount)@ daily spending limit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: “%(name)@” oturumu, %(amount)@ tutarındaki günlük harcama sınırına ulaştı."
+          }
+        }
+      }
+    },
+    "paused_named_sign_in_month": {
+      "comment": "Below work that is paused at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the sign-in “%(name)@” reached its %(amount)@ monthly spending limit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: “%(name)@” oturumu, %(amount)@ tutarındaki aylık harcama sınırına ulaştı."
+          }
+        }
+      }
+    },
     "paused_other_day": {
       "comment": "Below work that is paused at a spending limit, an amount of money that the person set.  amount: such as $5.00.",
       "extractionState": "manual",
@@ -4787,6 +4895,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Duraklatıldı: Fonsonun sonraki adımının maliyeti, %(amount)@ tutarındaki aylık harcama sınırından kalan tutarı aşabilir."
+          }
+        }
+      }
+    },
+    "paused_room_named_sign_in_day": {
+      "comment": "Below work that is paused at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the next step could cost more than the %(amount)@ daily spending limit of the sign-in “%(name)@” has left."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: sonraki adımın maliyeti, “%(name)@” oturumunun %(amount)@ tutarındaki günlük harcama sınırından kalan tutarı aşabilir."
+          }
+        }
+      }
+    },
+    "paused_room_named_sign_in_month": {
+      "comment": "Below work that is paused at a spending limit, an amount of money that the person set. The sign-in gives access to the company of the AI model. name: what the person calls it, such as Second key. amount: such as $5.00.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: the next step could cost more than the %(amount)@ monthly spending limit of the sign-in “%(name)@” has left."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duraklatıldı: sonraki adımın maliyeti, “%(name)@” oturumunun %(amount)@ tutarındaki aylık harcama sınırından kalan tutarı aşabilir."
           }
         }
       }

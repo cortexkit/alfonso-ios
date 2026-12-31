@@ -682,6 +682,17 @@ extension RunEndingPresentationTests {
                           spentNanos: 1_500_000_000, resetsAtMs: resets)),
              "Paused: the next step could cost more than the $2.00 daily spending limit of the Fonso's sign-in has left. "
                 + "$1.50 is spent or held back today. \(withRoom)"),
+            // Of two keys of one provider, the name says which limit it is. The rest of the id never shows.
+            (paused(.init(scope: "sign_in", id: "apikey:example-provider:Second key", period: "day", limitNanos: 1_000_000_000,
+                          spentNanos: 1_000_000_000, resetsAtMs: resets)),
+             "Paused: the sign-in “Second key” reached its $1.00 daily spending limit. \(goesOn)"),
+            (paused(.init(scope: "sign_in", id: "apikey:example-provider:Second key", period: "month", limitNanos: 2_000_000_000,
+                          spentNanos: 1_500_000_000, resetsAtMs: resets)),
+             "Paused: the next step could cost more than the $2.00 monthly spending limit of the sign-in “Second key” has left. "
+                + "$1.50 is spent or held back this month. \(withRoom)"),
+            (paused(.init(scope: "sign_in", id: "apikey:example-provider", period: "day", limitNanos: 1_000_000_000,
+                          spentNanos: 1_000_000_000, resetsAtMs: resets)),
+             "Paused: the Fonso's sign-in reached its $1.00 daily spending limit. \(goesOn)"),
             (paused(.init(scope: "overall", period: "month", limitNanos: 50_000_000_000, resetsAtMs: resets)),
              "Paused: your $50.00 monthly spending limit is reached. \(goesOn)"),
             // A scope added later still names the amount; a period added later doesn't.

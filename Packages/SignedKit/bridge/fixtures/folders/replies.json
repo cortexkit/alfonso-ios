@@ -2176,7 +2176,19 @@
               "pieces": [
                 {
                   "words": {
-                    "text": "Can’t verify this folder."
+                    "text": "Can’t verify this folder, so it isn’t known whether it’s approved on "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Studio · 12ab",
+                    "of": "computer",
+                    "id": "studio"
+                  }
+                },
+                {
+                  "words": {
+                    "text": "."
                   }
                 }
               ]

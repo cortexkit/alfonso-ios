@@ -148,6 +148,7 @@ extension PermissionRules {
         case restore(computer: String, bytes: Data)
         case read(computers: [String])
         case heard(id: UInt64, end: ReadEnd, now: Clocks)
+        case wake(steady: Int64)
         case press(row: String)
         case pressConfirm(row: String, computer: String)
         case pressConfirmAll(holder: HolderKey, computer: String)

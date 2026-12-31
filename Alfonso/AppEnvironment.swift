@@ -817,12 +817,14 @@ final class AppEnvironment {
         return (PairedComputerList.load().filter(\.isComplete) + others).map { computer in
             let key = computer.id, name = names.label(for: key) ?? computer.name
             guard let entry = computerClients.first(where: { $0.computer.id == key }), let client = entry.client as? any CatalogConnection,
-                  let lease = leases.lease(accountID: accountID, computerKey: key), lease.client === entry.client else {
+                  !deletionGate.isDeleted, (entry.client as? FedManagementClient)?.pairingLifetime.isCurrent != false else {
                 return .init(id: key, name: name, machine: machines[key], client: nil, isLive: { false })
             }
+            // What is installed there can be read without a lease. Only a change needs one.
             let pairing = (entry.client as? FedManagementClient)?.pairingLifetime
+            let lease = leases.lease(accountID: accountID, computerKey: key).flatMap { $0.client === entry.client ? $0 : nil }
             return .init(id: key, name: name, machine: machines[key], client: client, lease: lease,
-                         isLive: { lease.isLive && pairing?.isCurrent != false })
+                         isLive: { lease?.isLive == true && pairing?.isCurrent != false })
         }
     }
 

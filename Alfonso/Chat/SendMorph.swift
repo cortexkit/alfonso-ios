@@ -53,11 +53,12 @@ enum SendMorph {
         dark ? 0.3 : 0.15
     }
 
-    /// Messages' older rows start moving the frame after the finger lifts, are
-    /// within a point of rest after 0.6 seconds, and settle by about 0.8 seconds.
-    /// This slide keeps that timing regardless of how fast the bubble lands.
+    /// The older rows start moving the frame after the finger lifts, and are
+    /// within a point of rest after three quarters of this time. The curve is
+    /// that of Messages, whose rows take 0.78 seconds; ours are faster, as the
+    /// bubble is. It stays the same however fast the bubble lands.
     @MainActor
-    static let transcriptSlideDuration: TimeInterval = 0.78
+    static let transcriptSlideDuration: TimeInterval = 0.5
     static var transcriptSlideTiming: CAMediaTimingFunction {
         CAMediaTimingFunction(controlPoints: 0.31, 0.86, 0.30, 0.99)
     }

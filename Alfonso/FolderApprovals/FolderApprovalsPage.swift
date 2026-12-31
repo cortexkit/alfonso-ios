@@ -39,7 +39,7 @@ final class FolderApprovalsPage: MenuScrollPage {
     override func viewWillDisappear(_ animated: Bool) {
         super.viewWillDisappear(animated)
         // The confirmation can cover this page. Only leaving the route ends the visit.
-        guard isMovingFromParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
+        guard isLeavingParent || isBeingDismissed || navigationController?.isBeingDismissed == true else { return }
         if let coordinator = transitionCoordinator, coordinator.isInteractive {
             coordinator.notifyWhenInteractionChanges { [weak self] transition in
                 if !transition.isCancelled { self?.closeVisit() }

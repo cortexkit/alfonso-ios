@@ -114,7 +114,7 @@ final class PermissionsScreen: MenuScrollPage, UIScrollViewDelegate {
         appeared = false
         follow()
         // What only a reader of the page had to know goes with it.
-        if route == .holders, isMovingFromParent || navigationController == nil {
+        if route == .holders, isLeavingParent || navigationController == nil {
             driver.tell(.closeOverTheRules)
             if part == .history { history?.close() }
         }
