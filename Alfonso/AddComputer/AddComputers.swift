@@ -44,6 +44,9 @@ final class AddComputers {
     /// Shows the page of one that the person wanted to take back, because that still needs their check. It can be called while the app isn't
     /// in front.
     @ObservationIgnored var bringBack: (AddComputerDriver) -> Void = { _ in }
+    /// Opens the page that removes a computer from the account. False when something else stands there or the app isn't in front.
+    @ObservationIgnored var openRemoval: (RemoveComputerTarget) -> Bool = { _ in false }
+    @ObservationIgnored private var toRemove: RemoveComputerTarget?
     /// Once each time that the app comes to the front: a page that the person has closed again must not keep coming back.
     @ObservationIgnored private var hasBroughtBack = false
     @ObservationIgnored private let account: () -> String?
@@ -96,6 +99,7 @@ final class AddComputers {
         for record in store.load() where record.isWantedBack && record.text == nil && record.account == self.account() && !isRunning(record.request) {
             await page(for: Self.notice(record))?.goesOn(with: .notMe)
         }
+        for added in notices?.all ?? [] where added.isWantedBack && !isRunning(added.id) { await page(for: added)?.goesOn(with: .notMe) }
     }
 
     func wentAway() { timesAway += 1 }
@@ -104,8 +108,11 @@ final class AddComputers {
     func cameToFront() async {
         hasBroughtBack = false
         await resume()
+        offerRemoval()
         if let waiting = running.first(where: { !$0.driver.hasPage && $0.driver.waitsForThePerson }) { bring(waiting.driver) }
     }
+
+    private func offerRemoval() { if let toRemove, openRemoval(toRemove) { self.toRemove = nil } }
 
     private func bring(_ driver: AddComputerDriver) {
         guard !hasBroughtBack else { return }
@@ -136,9 +143,9 @@ final class AddComputers {
 
     private func lookAfterThem() async {
         nextLook?.cancel()
-        let open = unfinished()
-        guard !open.isEmpty else { return }
-        let states = open.contains { $0.approval != nil } ? await following.states() : nil
+        let open = unfinished(), hasNotices = notices?.all.isEmpty == false
+        let states = hasNotices || open.contains { $0.approval != nil } ? await following.states() : nil
+        if let states { notices?.correct(by: states) }
         for record in open {
             let (what, isMember) = await afterwards(record, states)
             // Meanwhile the phone can have left the account, or the same computer was paired anew.
@@ -253,6 +260,10 @@ final class AddComputers {
         driver.onEnd = { [weak self, weak driver] in self?.running.removeAll { $0.driver === driver } }
         driver.onPersonNeeded = { [weak self, weak driver] in if let driver { self?.bring(driver) } }
         driver.onToFollow = { [weak self] in Task { await self?.followUp() } }
+        driver.onToRemove = { [weak self] in
+            self?.toRemove = $0
+            self?.offerRemoval()
+        }
         return driver
     }
 
@@ -334,6 +345,7 @@ extension AddComputerSession {
             },
             takeOut: { [weak environment] in await environment?.letGo(of: $0) ?? false },
             putAway: { stores.addedComputers.putAway($0) },
+            setWanted: { stores.addedComputers.setWanted($0, $1) },
             reasons: (String(localized: .Pairing.addComputerReason), String(localized: .Pairing.takeComputerBackReason)))
         return AddComputerSession(calls: AddComputerAccount(client: client, scope: scope), store: AddComputerStore(folder: stores.places.addingComputers),
                                   parts: parts, record: record, notice: notice)

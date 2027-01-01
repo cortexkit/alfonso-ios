@@ -13,6 +13,8 @@ struct AddedComputer: Codable, Hashable, Sendable, Identifiable {
     let name: String
     /// What the device calls itself on which somebody said yes. It can be empty.
     let allowedOn: String
+    /// The person wants to take it back, and nobody has said yet what came of that.
+    var isWantedBack = false
 
     init(_ add: DeviceAddView) {
         id = add.requestID.rawValue
@@ -44,8 +46,13 @@ struct AddedComputerInbox: Sendable {
         let isCancelled = notice.add.state == "cancelled", isOver = isCancelled || notice.add.state == "expired"
         let request = notice.add.requestID.rawValue
         try change { kept in
+            let isWantedBack = kept.contains { $0.id == request && $0.isWantedBack }
             kept.removeAll { $0.id == request }
-            if !isOver, notice.add.approverDeviceID.rawValue != ownDevice { kept.insert(AddedComputer(notice.add), at: 0) }
+            if !isOver, notice.add.approverDeviceID.rawValue != ownDevice {
+                var new = AddedComputer(notice.add)
+                new.isWantedBack = isWantedBack
+                kept.insert(new, at: 0)
+            }
         }
         Task { @MainActor in
             changed()
@@ -56,6 +63,12 @@ struct AddedComputerInbox: Sendable {
     func load() -> [AddedComputer] { Self.custody.withLock { (try? Self.read(file)) ?? [] } }
 
     func remove(where isOver: (AddedComputer) -> Bool) { try? change { $0.removeAll(where: isOver) } }
+
+    func setWanted(_ isWanted: Bool, _ request: String) {
+        try? change { kept in
+            if let place = kept.firstIndex(where: { $0.id == request }) { kept[place].isWantedBack = isWanted }
+        }
+    }
 
     func forget() { Self.custody.withLock { try? FileManager.default.removeItem(at: file) } }
 
@@ -95,6 +108,19 @@ final class AddedComputers {
     func reload() {
         let now = account(), kept = inbox.load().filter { $0.account == now }
         if kept != all { all = kept }
+    }
+
+    /// `states`: how each request stands in the account's own list. No notice comes when nobody presses “Continue” for a day, or when the device
+    /// that allowed it leaves the account. A notice whose request isn't in the list
+    /// stays, because the list only has those of the last week.
+    func correct(by states: [String: String]) {
+        inbox.remove { ["cancelled", "expired"].contains(states[$0.id]) }
+        reload()
+    }
+
+    func setWanted(_ isWanted: Bool, _ id: AddedComputer.ID) {
+        inbox.setWanted(isWanted, id)
+        reload()
     }
 
     /// The person has seen it, or the computer is gone.

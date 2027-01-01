@@ -125,12 +125,19 @@ import UIKit
             scrollToBottom(scroll, in: window)
             #expect(driver.sheet?.rows?.wasRead == false)
             #expect(driver.sheet?.canSayYes == false)
-            #expect(try !yes(driver, in: page).isEnabled)
+            // The button's words can change a moment before the page draws them.
+            try await readTestProgress("Yes can be pressed too early") {
+                guard let sheet = driver.sheet, let yes = sheet.yes else { return false }
+                return UI.mountedControl(yesLabel(yes, in: sheet), in: page)?.isEnabled == false
+            }
 
             tabs.buttons[0].sendActions(for: .touchUpInside)
             window.layoutIfNeeded()
             #expect(scroll.contentSize.height > scroll.bounds.height)
-            #expect(try !yes(driver, in: page).isEnabled)
+            try await readTestProgress("Yes can be pressed too early on the first tab") {
+                guard let sheet = driver.sheet, let yes = sheet.yes else { return false }
+                return UI.mountedControl(yesLabel(yes, in: sheet), in: page)?.isEnabled == false
+            }
             #expect(driver.sheet?.rows?.wasRead == false)
             // On a slow machine the page can still be on its way in, or grow once more. Whoever reads goes on scrolling then.
             try await readTestProgress("The end of the permissions was not noticed") {

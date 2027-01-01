@@ -191,6 +191,9 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
 
     var home: HomeShellContainerViewController? { homeHost?.container }
 
+    /// The page that removes a computer from the account.
+    func openRemoval(of computer: RemoveComputerTarget) { onRemoveComputer?(computer, {}) }
+
     func startHome() {
         guard !started else { return }
         startTapObservation()

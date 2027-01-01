@@ -33,7 +33,6 @@ extension ApprovalPageView {
             var lines: [[Line]] = words.effects.isEmpty ? [] : [words.effects.map { .text(plain($0)) }]
             lines += zip(effect.modules, words.modules).map { module, said in
                 [.strong(plain(said.first))] + said.second.map { .text(plain($0)) } + module.held.map { .exact($0) }
-                    + (module.explanation.isEmpty ? [] : [.small(own(module.explanation))])
             }
             lines += zip(effect.programs, words.rollback).map { program, said in
                 [.strong(plain(said.title)), .small(own(program.input)), change(said.approvedThen, said.onDiskNow)]

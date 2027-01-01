@@ -28,8 +28,8 @@ import SignedKit
     func wasRead()
     /// Nothing of it goes on, because this phone has left the account.
     func stop()
-    /// The new computer's key.
-    func computer(of request: String) -> String?
+    /// The new computer.
+    func computer(of request: String) -> RemoveComputerTarget?
     /// Known from the person's yes on, or from the notice about a computer that another device added.
     var request: String? { get }
     /// Something has to be signed, and nobody stands before the phone who could confirm it.
@@ -83,6 +83,8 @@ enum AddComputerNews: Equatable {
     /// Something has to be signed, and its page is closed.
     @ObservationIgnored var onPersonNeeded: () -> Void = {}
     @ObservationIgnored var onToFollow: () -> Void = {}
+    /// The computer has joined meanwhile, so only the account can remove it now, and no page stands open that could lead there.
+    @ObservationIgnored var onToRemove: (RemoveComputerTarget) -> Void = { _ in }
     @ObservationIgnored private let rules: AddPage
     @ObservationIgnored private let hands: any AddComputerHands
     @ObservationIgnored private let time: Time
@@ -114,7 +116,7 @@ enum AddComputerNews: Equatable {
 
     func typed(_ text: String) -> AddPage.Typed? { rules.typed(text) }
 
-    func computer(of request: String) -> String? { hands.computer(of: request) }
+    func computer(of request: String) -> RemoveComputerTarget? { hands.computer(of: request) }
 
     var request: String? { hands.request }
 
@@ -229,7 +231,8 @@ enum AddComputerNews: Equatable {
         case .openComputers: onExit(.openComputers)
         case .signIn: onExit(.signIn)
         case let .openComputer(request): onExit(.openComputer(request: request))
-        case let .openRemoval(request): onExit(.openRemoval(request: request))
+        case let .openRemoval(request):
+            if !hasPage, let computer = hands.computer(of: request) { onToRemove(computer) } else { onExit(.openRemoval(request: request)) }
         }
     }
 

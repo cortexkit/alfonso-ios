@@ -47,15 +47,15 @@ final class AddComputerService: AddComputerCalls {
     /// The requests that the phone has declined at the service.
     var declined: [String] { state.withLock { $0.declined } }
     /// Called before each answer, so that something can happen while the phone waits for it.
-    private let before = Synchronization.Mutex<@Sendable (String) async -> Void>({ _ in })
-    func beforeEachAnswer(_ happens: @escaping @Sendable (String) async -> Void) { before.withLock { $0 = happens } }
+    private let before = Synchronization.Mutex<(@Sendable (String) async -> Void)?>(nil)
+    func beforeEachAnswer(_ happens: (@Sendable (String) async -> Void)?) { before.withLock { $0 = happens } }
 
     func serviceNow() -> Int64 { Self.now }
 
     func send<Value>(_ call: DeviceAddCall<Value>) async -> AddComputerAnswer<Value> {
         await Task.yield()
         let name = Self.name(call.path, call.body)
-        await before.withLock { $0 }(name)
+        if let before = before.withLock({ $0 }) { await before(name) }
         let reply = state.withLock { state -> Reply in
             state.asked.append(name)
             if name == "decline", let id = call.path.firstMatch(of: /[0-9A-Z]{26}/) { state.declined.append(String(id.output)) }
@@ -215,6 +215,8 @@ final class LooksAtThePerson: ContextualApprovalSigner, @unchecked Sendable {
     /// Who got the signed word from the phone itself, and whether the account had been given the yes by then.
     private(set) var toldDirectly: [(computer: String, statements: String, isApproved: Bool)] = []
     private(set) var takenIn: [String] = [], takenInIDs: [String] = [], takenOut: [String] = [], putAway: [String] = []
+    /// The notices in the bell, where a test has them.
+    var notices: AddedComputers?
     /// The enrollments in the account's signed list. Nil when it can't be read.
     var enrolled: [String]? = []
     var isInFront = true, timesAway = 0
@@ -271,6 +273,7 @@ final class LooksAtThePerson: ContextualApprovalSigner, @unchecked Sendable {
                 takenOut.append($0)
                 return true
             }, putAway: { [unowned self] in putAway.append($0) },
+            setWanted: { [unowned self] in notices?.setWanted($0, $1) },
             reasons: ("Add the new computer", "Take it out again"), pause: { _ in await Task.yield() })
         return AddComputerSession(calls: service, store: store, tries: AddComputerTries(settings: settings), parts: parts, record: record, notice: notice)
     }

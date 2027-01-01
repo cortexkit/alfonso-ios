@@ -490,7 +490,6 @@ extension SignedCard {
         public let waitsForStart: Bool
         public let waitsForDaemon: Bool
         public let held: [String]
-        public let explanation: String
     }
 
     public struct RollbackProgram: Decodable, Sendable, Equatable {

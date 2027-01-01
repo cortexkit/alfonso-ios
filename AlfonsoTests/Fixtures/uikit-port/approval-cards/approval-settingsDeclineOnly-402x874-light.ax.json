@@ -103,7 +103,7 @@
         17.99999999999997
       ]
     ],
-    "label" : "Expires in 10 min",
+    "label" : "Expires in 9 min",
     "readingOrder" : 5,
     "traits" : 576
   },
@@ -653,15 +653,15 @@
     ],
     "frame" : [
       [
-        32,
-        1329.6666666666667
+        22,
+        1361.6666666666667
       ],
       [
-        251.66666666666663,
-        14.333333333333258
+        351.6666666666667,
+        54
       ]
     ],
-    "label" : "Restart the module to apply its new settings.",
+    "label" : "A value in this request is hidden, and this iPhone can’t tell whether it changes. So it can’t be allowed here.",
     "readingOrder" : 36,
     "traits" : 64
   },
@@ -671,26 +671,8 @@
     ],
     "frame" : [
       [
-        22,
-        1380
-      ],
-      [
-        351.6666666666667,
-        54
-      ]
-    ],
-    "label" : "A value in this request is hidden, and this iPhone can’t tell whether it changes. So it can’t be allowed here.",
-    "readingOrder" : 37,
-    "traits" : 64
-  },
-  {
-    "customActions" : [
-
-    ],
-    "frame" : [
-      [
         18,
-        1444
+        1425.6666666666667
       ],
       [
         366,
@@ -698,7 +680,7 @@
       ]
     ],
     "label" : "Don’t use the new settings",
-    "readingOrder" : 38,
+    "readingOrder" : 37,
     "traits" : 1
   }
 ]

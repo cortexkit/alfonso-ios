@@ -54,6 +54,8 @@ extension AddExchange: AddComputerExchanging {}
         var takeOut: @MainActor (_ computer: String) async -> Bool
         /// The bell doesn't have to show this notice any more.
         var putAway: @MainActor (_ notice: AddedComputer.ID) -> Void
+        /// Whether the person wants to take back what stands in a notice. It has to outlast the app.
+        var setWanted: @MainActor (_ isWanted: Bool, _ request: String) -> Void
         var country: @MainActor (_ code: String) -> String? = { Locale.current.localizedString(forRegionCode: $0) }
         /// What iOS shows under Face ID or the passcode, for adding a computer and for taking that back.
         var reasons: (add: String, takeBack: String)
@@ -355,6 +357,9 @@ extension AddExchange: AddComputerExchanging {}
 
     func approve(request: String) async -> AddPage.Approved {
         guard let one = attempt(request), let body = one.record?.approval, let id = try? DeviceAdds.request(request) else { return .notSent }
+        // The person's other computers fetch the signed statements as soon as the account tells them of the approval, so those have to lie there
+        // by then. Without an answer about them the approval still goes, because the phone tells the connected ones itself.
+        if let handing = one.handing { _ = await ShareSender.within(.seconds(5), handing) }
         switch await calls.send(DeviceAdds.approval(request: id, body: body)) {
         case let .done(add):
             switch add.state {
@@ -397,10 +402,12 @@ extension AddExchange: AddComputerExchanging {}
     }
 
     func handOut(request: String) async -> AddPage.Came {
-        guard let record = attempt(request)?.record, let id = try? DeviceAdds.request(request) else { return .noAnswer }
+        guard let one = attempt(request), let record = one.record, let id = try? DeviceAdds.request(request) else { return .noAnswer }
         // There's none when no other computer is to hear of it.
         guard let statements = record.statements else { return .through }
-        return came(await calls.send(DeviceAdds.leave(statements: statements, request: id)))
+        let handing = Task<_, any Error> { [calls] in await calls.send(DeviceAdds.leave(statements: statements, request: id)) }
+        one.handing = handing
+        return came((try? await handing.value) ?? .unknown)
     }
 
     // MARK: Back
@@ -413,15 +420,22 @@ extension AddExchange: AddComputerExchanging {}
         let taken = await takenBack(request, one)
         if taken == .stopped {
             one.isTakingBack = false
-            store.edit(request) { $0.isWantedBack = false }
+            setWanted(false, request)
         }
         if taken == .joined { hasJoined(request) }
         return taken
     }
 
     private func hasJoined(_ request: String) {
-        store.edit(request) { $0.isWantedBack = false }
+        setWanted(false, request)
         onNews(.hasToBeFollowed)
+    }
+
+    /// A computer that this phone added has a record. While its addition still goes on, the text of the rules in there remembers the press
+    /// already. One that another device added has a notice.
+    private func setWanted(_ isWanted: Bool, _ request: String) {
+        store.edit(request) { if $0.text == nil { $0.isWantedBack = isWanted } }
+        parts.setWanted(isWanted, request)
     }
 
     private func takenBack(_ request: String, _ one: AddComputerAttempt) async -> AddPage.TakenBack {
@@ -486,9 +500,8 @@ extension AddExchange: AddComputerExchanging {}
 
     /// The rules ask it once the person wants to take back what stands in a notice.
     func standing(request: String) async -> AddPage.Standing {
-        // One that this phone added and that is settled has nothing else that remembers the press. If the app ends before the service has
-        // answered, the next start goes on with it.
-        store.edit(request) { if $0.text == nil { $0.isWantedBack = true } }
+        // Nothing else remembers the press. If the app ends before the service has answered, the next start goes on with it.
+        setWanted(true, request)
         switch await calls.send(DeviceAdds.list()) {
         case let .done(adds):
             let state = adds.first { $0.requestID.rawValue == request }?.state
@@ -554,7 +567,7 @@ extension AddExchange: AddComputerExchanging {}
         let one = attempt(request)
         one?.telling.forEach { $0.cancel() }
         if notice?.id == request { parts.putAway(request) }
-        guard let computer = computer(of: request), await parts.takeOut(computer) else { return }
+        guard let computer = computer(of: request), await parts.takeOut(computer.id) else { return }
         one?.record?.isTakenIn = false
         // The own record of a computer that its page or the bell has taken back.
         if notice?.id == request { store.remove(request) }
@@ -577,7 +590,7 @@ extension AddExchange: AddComputerExchanging {}
     func wasRead() {
         guard let notice else { return }
         parts.putAway(notice.id)
-        store.edit(notice.id) { $0.isWantedBack = false }
+        setWanted(false, notice.id)
     }
 
     func stop() {
@@ -585,7 +598,10 @@ extension AddExchange: AddComputerExchanging {}
         attempts.forEach { $0.stop() }
     }
 
-    func computer(of request: String) -> String? { attempt(request)?.record?.computer ?? (notice?.id == request ? notice?.device : nil) }
+    func computer(of request: String) -> RemoveComputerTarget? {
+        if let record = attempt(request)?.record { return .init(id: record.computer, name: record.name) }
+        return notice.flatMap { $0.id == request ? .init(id: $0.device, name: $0.name) : nil }
+    }
 
     var request: String? { newest.record?.request ?? notice?.id }
 

@@ -27,7 +27,7 @@ extension AppEnvironment {
                 return addComputers.isOpen(computer) ? _ = toasts.show(String(localized: .DeviceApproval.removalChanged)) : hasJoined()
             }
             var joined = false
-            AddComputerOpening(environment: self, openComputer: { _ in joined = true }, olderScanner: { _ in }).present(driver, over: page) { [weak self] in
+            AddComputerOpening(environment: self, openRemoval: { _ in joined = true }, olderScanner: { _ in }).present(driver, over: page) { [weak self] in
                 guard PairedComputerList.load().contains(where: { $0.id == computer }) else { return close() }
                 guard joined, let self else { return }
                 Task {
@@ -45,6 +45,9 @@ extension AppEnvironment {
     let environment: AppEnvironment
     var openComputers: () -> Void = {}
     var openComputer: (_ key: String) -> Void = { _ in }
+    /// Opens the page that removes a computer from the account, also one that this phone isn't paired with. Nil where that computer's own page
+    /// leads there.
+    var openRemoval: ((RemoveComputerTarget) -> Void)?
     var signIn: () -> Void = {}
     /// The scanner for a pairing code. It gets the text if the camera has read such a code already.
     let olderScanner: (_ scanned: String?) -> Void
@@ -73,9 +76,12 @@ extension AppEnvironment {
             case .close, .openSettings: leave()
             case .openComputers: leave(then: openComputers)
             case .signIn: leave(then: signIn)
-            case let .openComputer(request), let .openRemoval(request):
+            case let .openComputer(request):
                 let computer = driver.computer(of: request)
-                leave { computer.map(openComputer) ?? openComputers() }
+                leave { computer.map { openComputer($0.id) } ?? openComputers() }
+            case let .openRemoval(request):
+                let computer = driver.computer(of: request)
+                leave { computer.map { openRemoval?($0) ?? openComputer($0.id) } ?? openComputers() }
             case let .olderCode(text): leave { olderScanner(text) }
             }
         }

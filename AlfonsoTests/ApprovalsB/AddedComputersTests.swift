@@ -53,6 +53,9 @@ struct AddedComputersTests {
         // The same computer again, and then it's taken back.
         try inbox.accept(Self.notice(state: "waiting"), ownDevice: Self.ownDevice)
         #expect(inbox.load().count == 1)
+        inbox.setWanted(true, try #require(inbox.load().first).id)
+        try inbox.accept(Self.notice(state: "ready"), ownDevice: Self.ownDevice)
+        #expect(inbox.load().map(\.isWantedBack) == [true], "a repeated notice doesn't take the person's press away")
         try inbox.accept(Self.notice(state: "cancelled"), ownDevice: Self.ownDevice)
         #expect(inbox.load().isEmpty)
         // What was allowed on this phone is no news here.

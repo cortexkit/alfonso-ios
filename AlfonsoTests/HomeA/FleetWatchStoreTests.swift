@@ -47,8 +47,9 @@ private actor DirectoryComputer: ManagementClient {
         queued[operation.rawValue, default: []].append(watch)
     }
 
-    /// Refuses the next watch opened, whatever its operation, with `reason`.
-    func refuseNextWatch(with reason: String) { refusals.append(reason) }
+    /// Refuses the next watch for the identity list with `reason`. The one for the locations opens beside it at any time, and would
+    /// otherwise take the refusal now and then.
+    func refuseNextIdentityWatch(with reason: String) { refusals.append(reason) }
 
     func serve(identity: Data? = nil, locations: Result<Data, ManagementCallError>) {
         if let identity { identityReply = identity }
@@ -91,13 +92,11 @@ private actor DirectoryComputer: ManagementClient {
     }
 
     func watch(method: String, params: [String: any Sendable]) async throws -> any ManagementWatch {
-        // The status watch never takes a refusal meant for the
-        // directory's watches, which open beside it.
         if method == FedOperation.fleetStatusWatch.rawValue {
             return try takeQueued(method)
         }
         watchOpens.append(WatchOpen(method: method, token: params["token"] as? String, keys: params.keys.sorted()))
-        if !refusals.isEmpty { throw ManagementWatchEnd(reason: refusals.removeFirst()) }
+        if method == FedOperation.agentFleetIdentityWatch.rawValue, !refusals.isEmpty { throw ManagementWatchEnd(reason: refusals.removeFirst()) }
         return try takeQueued(method)
     }
 
@@ -427,7 +426,7 @@ struct FleetWatchStoreTests {
     /// computer answers a read again, without waiting for a section change.
     @Test func aWatchWithoutASessionOpensWhenTheComputerAnswersAgain() async throws {
         let computer = DirectoryComputer(["a1": "Ada"])
-        await computer.refuseNextWatch(with: ManagementWatchEnd.sessionLost)
+        await computer.refuseNextIdentityWatch(with: ManagementWatchEnd.sessionLost)
         await computer.queue(ScriptedWatch(), for: .agentFleetIdentityWatch)
         let store = AgentFleetStore(clients: [computer], noticeReadGap: .zero)
         let task = Task { await store.runWatches() }
@@ -457,7 +456,7 @@ struct FleetWatchStoreTests {
         #expect(await eventually { await computer.identityOpens.count == 1 })
         // The newer run's first open finds no session, so it waits for the
         // computer to answer a read.
-        await computer.refuseNextWatch(with: ManagementWatchEnd.sessionLost)
+        await computer.refuseNextIdentityWatch(with: ManagementWatchEnd.sessionLost)
         await computer.queue(ScriptedWatch(), for: .agentFleetIdentityWatch)
         let newer = Task { await store.runWatches() }
         #expect(await eventually { await computer.identityOpens.count == 2 })

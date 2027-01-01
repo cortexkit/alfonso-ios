@@ -20,9 +20,8 @@ import Testing
         try #require(await WatchTestSupport.eventually { driver.title == "“Juniper studio” is added" && rig.service.asked.contains("statement") })
         #expect(rig.look.looks == 1)
         let after = Array(rig.service.asked.dropFirst(4))
-        // The phone asks for the receipt while its yes is still on the way.
-        #expect(Set(after.prefix(2)) == ["messages/3", "read/3"])
-        #expect(Array(after.dropFirst(2)) == ["statement", "approve"], "the others’ text lies at the service before the approval counts")
+        // The phone asks for the receipt while its yes is still on the way, and this service gives it at once. So only the end has a fixed place.
+        #expect(Set(after) == ["messages/3", "read/3", "statement", "approve"] && after.count == 4 && after.last == "approve", "\(after)")
         let said = try #require(rig.exchange.decisions.last)
         #expect(said.computers.count == 1 && said.near && said.replaces == nil && said.nowMs == Service.now)
         await driver.settleOwn()
@@ -37,6 +36,19 @@ import Testing
         #expect(rig.exits == [.close] && !isGone)
         driver.hear(.closed)
         #expect(isGone)
+    }
+
+    /// The other computers fetch the statements when the account tells them of the approval. Two requests that leave together can change places.
+    @Test func theApprovalWaitsForTheStatements() async throws {
+        let rig = AddComputerRig(), driver = try await rig.asked(), gate = Gate()
+        rig.service.beforeEachAnswer { if $0 == "statement" { await gate.pass() } }
+        driver.press(driver.page.main)
+        try #require(await WatchTestSupport.eventually { await gate.waiting == 1 })
+        await WatchTestSupport.settle()
+        #expect(!rig.service.asked.contains("approve"))
+        await gate.open()
+        try #require(await WatchTestSupport.eventually { driver.title == "“Juniper studio” is added" })
+        #expect(rig.service.asked.suffix(2) == ["statement", "approve"])
     }
 
     /// The connected computers hear it from the phone, too, and say how they take it.
@@ -278,7 +290,7 @@ import Testing
         try #require(await WatchTestSupport.eventually { await gate.waiting == 1 })
         let givenUp = Task { await session.decline(request: nil) }
         await WatchTestSupport.settle()
-        rig.service.beforeEachAnswer { _ in }
+        rig.service.beforeEachAnswer(nil)
         #expect(await session.takeUp(digits: "4712") == .taken(request: next, endsIn: 600_000))
         // The rules ask again, because nobody has answered them yet.
         let again = Task { await session.decline(request: nil) }
@@ -329,7 +341,7 @@ import Testing
         card.press(card.page.main)
         try #require(await WatchTestSupport.eventually { card.waitsForThePerson })
         #expect(rig.look.looks == looks && !rig.service.asked.contains("cancel"))
-        rig.service.beforeEachAnswer { _ in }
+        rig.service.beforeEachAnswer(nil)
         card.opens()
         try #require(await WatchTestSupport.eventually { card.title == "“Test Mac” was removed" })
         #expect(rig.look.looks == looks + 1 && !card.waitsForThePerson)

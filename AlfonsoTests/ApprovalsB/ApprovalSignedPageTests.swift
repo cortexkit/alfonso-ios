@@ -348,6 +348,7 @@ private func drawn(_ phone: ApprovalSignedPageTestsHelpers.Phone) -> String {
             for shown in [name == "service-settings" ? "Ask before restarting or stopping modules" : "Lines"] + (name == "project-file" ? [".cortexkit/a.jsonc"] : []) {
                 #expect(text.contains(shown), "\(name): \(shown) isn't in \(text)")
             }
+            #expect(!text.contains("generation"), "the service's own note on a change is for developers")
         }
         let recorded = try #require((root["answers"] as? [[String: Any]])?.compactMap { ($0["answer"] as? [String: Any])?["params"] as? [String: Any] }
             .first { $0["choiceId"] as? String == "approve" })

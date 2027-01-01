@@ -113,7 +113,10 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         let opening = AddComputerOpening(environment: environment, openComputers: { [weak self] in
             self?.model.isPresented = false
             self?.router?.open(.computers)
-        }, openComputer: { [weak self] in self?.model.onOpenComputer?($0) }, olderScanner: { _ in })
+        }, openComputer: { [weak self] in self?.model.onOpenComputer?($0) }, openRemoval: { [weak self] in
+            self?.model.isPresented = false
+            self?.router?.openRemoval(of: $0)
+        }, olderScanner: { _ in })
         Task { [weak self, environment] in
             await environment.addComputers.press(button, on: card, openComputers: opening.openComputers) { driver in
                 guard let self, self.viewIfLoaded?.window != nil, self.presentedViewController == nil else { return false }

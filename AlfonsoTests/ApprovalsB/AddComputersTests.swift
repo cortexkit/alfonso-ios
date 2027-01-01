@@ -173,6 +173,62 @@ import UIKit
         #expect(later.look.looks == 1)
     }
 
+    private func notices(_ rig: AddComputerRig, _ added: [AddedComputer]) throws -> AddedComputers {
+        try JSONEncoder().encode(added).write(to: Self.file(rig))
+        return AddedComputers(file: Self.file(rig), account: { Service.account })
+    }
+
+    /// Beside the folder of the additions, which has nothing else in it.
+    private static func file(_ rig: AddComputerRig) -> URL {
+        rig.folder.deletingLastPathComponent().appending(path: rig.folder.lastPathComponent + ".notices", directoryHint: .notDirectory)
+    }
+
+    private static let notice = AddedComputer(id: Service.request, account: Service.account, device: newKey, name: "Test Mac", allowedOn: "Juniper’s iPad")
+
+    /// The press is kept until somebody has said what came of it. If the computer has joined meanwhile, only the account can remove it.
+    @Test func thePressOnANoticeSurvivesARestart() async throws {
+        let rig = AddComputerRig(), notices = try notices(rig, [Self.notice])
+        rig.notices = notices
+        rig.service.isNeverReached(with: "list")
+        let first = additions(rig, notices: notices), card = try #require(first.cards.first)
+        await first.press(try #require(card.buttons.first), on: card, openComputers: {}) {
+            $0.opens()
+            return true
+        }
+        try #require(await WatchTestSupport.eventually { notices.all.first?.isWantedBack == true })
+        #expect(rig.look.looks == 0)
+
+        let later = AddComputerRig(sharing: rig)
+        let kept = AddedComputers(file: Self.file(rig), account: { Service.account })
+        later.notices = kept
+        later.service.setAddState("joined")
+        let next = additions(later, notices: kept)
+        var offered: [String] = [], isFree = false
+        next.openRemoval = {
+            if isFree { offered.append($0.id) }
+            return isFree
+        }
+        await next.resume()
+        try #require(await WatchTestSupport.eventually { later.service.asked.contains("list") && kept.all.first?.isWantedBack == false })
+        await WatchTestSupport.settle()
+        #expect(offered.isEmpty && later.look.looks == 0)
+        isFree = true
+        await next.cameToFront()
+        #expect(offered == [Self.newKey])
+        await next.cameToFront()
+        #expect(offered.count == 1)
+    }
+
+    /// The account sends no notice when nobody has pressed “Continue” for a day, so its list has to say it.
+    @Test func aNoticeGoesWhenItsRequestIsOver() async throws {
+        for (state, stays) in [("ready", true), ("joined", true), (nil, true), ("expired", false), ("cancelled", false)] as [(String?, Bool)] {
+            let rig = AddComputerRig(), account = Account(), notices = try notices(rig, [Self.notice]), additions = additions(rig, account, notices: notices)
+            account.states = state.map { [Service.request: $0] } ?? [:]
+            await additions.followUp()
+            #expect(!additions.cards.isEmpty == stays && account.takenOut.isEmpty, "\(state ?? "not listed")")
+        }
+    }
+
     /// A button can be pressed after its page has changed.
     @Test func aPressOnAnOldCardOnlyOpensThePage() async throws {
         let rig = AddComputerRig(), additions = additions(rig)

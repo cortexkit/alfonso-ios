@@ -160,7 +160,13 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
                 guard let self, sceneState == .foregroundActive, presentedViewController == nil else { return }
                 AddComputerOpening(environment: environment, openComputers: { [weak self] in self?.router.open(.computers) },
                                    openComputer: { [weak self] in self?.router.open(.computer(.computer(computerKey: $0))) },
+                                   openRemoval: { [weak self] in self?.offerComputerRemoval($0, didRemove: {}) },
                                    olderScanner: { _ in }).present(driver, over: self)
+            }
+            environment.addComputers.openRemoval = { [weak self] in
+                guard let self, sceneState == .foregroundActive, presentedViewController == nil else { return false }
+                offerComputerRemoval($0, didRemove: {})
+                return true
             }
         }
         NotificationCenter.default.addObserver(self, selector: #selector(accountWasDeleted),
