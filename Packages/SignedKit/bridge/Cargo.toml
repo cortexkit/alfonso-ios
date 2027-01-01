@@ -11,6 +11,7 @@ crate-type = ["staticlib", "rlib"]
 
 [dependencies]
 add-computer-page = { workspace = true }
+all-computers = { workspace = true }
 approval-standing = { workspace = true }
 approval-words = { workspace = true }
 automation-review = { workspace = true }

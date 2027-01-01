@@ -77,7 +77,7 @@ struct SettingsTests {
         #expect(".confirmationDialog(\"Remove\")".range(of: forbidden, options: .regularExpression) != nil)
         for path in ["Alfonso/Settings/SettingsPage.swift", "Alfonso/Computers/ComputerScreen.swift"] {
             let text = try source(path)
-            #expect(text.contains("MenuScrollPage") || text.contains("class SettingsPage: SettingsPermissionsReaderPage"),
+            #expect(["MenuScrollPage", ": ComputerVersionPage", "class SettingsPage: SettingsPermissionsReaderPage"].contains(where: text.contains),
                     "the scan did not read the page at \(path)")
             #expect(text.range(of: forbidden, options: .regularExpression) == nil, "stock control in \(path)")
             #expect(!text.contains("design: .serif"))

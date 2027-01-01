@@ -1,25 +1,35 @@
+import SignedKit
 import UIKit
 
 /// The paired-computer list shares Home's title row and opens typed routes.
-final class ComputersController: MenuScrollPage {
+final class ComputersController: ComputerVersionPage {
     private struct Card: Equatable {
         let status: ComputerStatus
         let detail: String
+        let brief: AllComputers.Line?
+    }
+
+    private struct Drawing: Equatable {
+        let cards: [Card]
+        let updates: AllComputers.UpdatesRow?
     }
 
     private let model: ComputersModel
     private let attention: AttentionModel
     private let open: (ComputerRoute) -> Void
+    private let openUpdates: () -> Void
     /// Nil where no computer can be paired.
     private let addComputer: (() -> Void)?
 
     init(model: ComputersModel, attention: AttentionModel, open: @escaping (ComputerRoute) -> Void = { _ in },
-         addComputer: (() -> Void)? = {}, clock: MenuPageClock = MenuPageClock()) {
+         addComputer: (() -> Void)? = {}, versions: ComputerVersions? = nil, openUpdates: @escaping () -> Void = {},
+         clock: MenuPageClock = MenuPageClock()) {
         self.model = model
         self.attention = attention
         self.open = open
+        self.openUpdates = openUpdates
         self.addComputer = addComputer
-        super.init(clock: clock, cadence: .periodic(60))
+        super.init(versions: versions, clock: clock)
     }
 
     required init?(coder: NSCoder) { nil }
@@ -32,17 +42,27 @@ final class ComputersController: MenuScrollPage {
         scroll.rowGap = 10
     }
 
-    private var cards: [Card] {
+    private var drawing: Drawing {
         let muted = attention.muted
-        return model.computers.map { Card(status: $0, detail: $0.line(alertsOff: muted.contains($0.key), now: now)) }
+        let pages = versions?.pages
+        return .init(cards: model.computers.map {
+            Card(status: $0, detail: $0.line(alertsOff: muted.contains($0.key), now: now), brief: pages?.computers[$0.key]?.brief)
+        }, updates: pages?.row)
     }
 
-    override func renderToken() -> MenuRenderToken { MenuRenderToken(cards) }
+    override func renderToken() -> MenuRenderToken { MenuRenderToken(drawing) }
 
     override func render(width: CGFloat, category: UIContentSizeCategory) -> [MenuBox] {
-        let cards = cards
-        let heading = MenuBox.section(String(localized: .Computers.pairedHeading(count: cards.count)), width: width)
-        let list = [heading] + cards.map { box($0, width: width) }
+        let drawing = drawing, layout = ComputerVersionLayout(width: width, category: category, words: .init(now: now))
+        let heading = MenuBox.section(String(localized: .Computers.pairedHeading(count: drawing.cards.count)), width: width)
+        let updates = drawing.updates.map {
+            layout.disclosure(layout.words.string($0.title), below: $0.below, language: $0.title.language, open: openUpdates)
+        }
+        let list = (updates.map { [$0] } ?? []) + [heading] + drawing.cards.map { card in
+            layout.computerCard(card.status, detail: card.detail, brief: card.brief, reserveBrief: versions != nil) { [weak self] in
+                self?.open(.computer(computerKey: card.status.key))
+            }
+        }
         guard let addComputer else { return list }
         let label = String(localized: .Computers.addComputer)
         let icon = MenuBox.icon("plus", size: 16, weight: .semibold, color: PaperPalette.ink)
@@ -53,24 +73,4 @@ final class ComputersController: MenuScrollPage {
         return list + [add]
     }
 
-    private func box(_ card: Card, width: CGFloat) -> MenuBox {
-        let status = card.status
-        let dot: MenuBox = switch status.state {
-        case .checking: .dot(9, color: PaperPalette.inkFaint, ring: 1.5)
-        case .answering, .comingBack: .dot(9, color: PaperPalette.inkFaint)
-        case .notAnswering, .unconfirmed, .unpaired: .dot(9, color: PaperPalette.amber)
-        }
-        let arrow = MenuBox.icon("chevron.right", size: 13, weight: .semibold)
-        let textWidth = width - 32 - 9 - 36 - arrow.size.width
-        let title = MenuBox.text(status.title, PaperText.font(16, weight: .semibold, design: .rounded), PaperPalette.ink, width: textWidth)
-        let detail = MenuBox.text(card.detail, PaperText.font(12, weight: .medium, design: .rounded, monoDigits: true),
-                                  PaperPalette.inkSoft, width: textWidth)
-        let copy = MenuBox.column([title, detail], gap: 4)
-        let body = MenuBox.positioned([(dot, CGPoint(x: 16, y: 22)), (copy, CGPoint(x: 37, y: 16)),
-                                      (arrow, CGPoint(x: width - 16 - arrow.size.width, y: 20))],
-                                      width: width, height: copy.size.height + 32)
-        return body.card(.warm(radius: 18)).action("\(status.title), \(card.detail)") { [weak self] in
-            self?.open(.computer(computerKey: status.key))
-        }
-    }
 }

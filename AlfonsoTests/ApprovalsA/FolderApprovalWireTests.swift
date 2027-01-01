@@ -10,11 +10,11 @@ private enum FolderApprovalSampleError: Error { case malformedRecord }
 
 struct FolderApprovalWireTests {
     @Test func confirmedProducerExportMatchesItsManifestAndInventory() throws {
-        let folder = FolderApprovalSamples.v17
+        let folder = FolderApprovalSamples.v18
         let manifest = try Data(contentsOf: folder.appendingPathComponent("SHA256SUMS"))
-        #expect(FolderApprovalSamples.sha256(manifest) == "d5b1c6fc7ae0e7a2fff08b1b240d97ea673bba5f4ac8f93b9a9c6e4c5f793c85")
+        #expect(FolderApprovalSamples.sha256(manifest) == "67f722ef8939f505952c06b1c4ecd5986208c1bcb9b7cc163fe8071a38f375f6")
         let lines = String(decoding: manifest, as: UTF8.self).split(separator: "\n")
-        #expect(lines.count == 23)
+        #expect(lines.count == 25)
         var listed: Set<String> = []
         for line in lines {
             let parts = line.split(separator: " ")
@@ -26,7 +26,7 @@ struct FolderApprovalWireTests {
             #expect(FolderApprovalSamples.sha256(bytes) == digest, "\(name)")
         }
         let actual = Set(try FileManager.default.contentsOfDirectory(atPath: folder.path))
-        #expect(actual == FolderApprovalSamples.expectedV17Files)
+        #expect(actual == FolderApprovalSamples.expectedV18Files)
         #expect(listed.union(["README.md", "SHA256SUMS"]) == actual)
         #expect(FolderApprovalSamples.sha256(try Data(
             contentsOf: folder.appendingPathComponent("approve-confirmed.json")
@@ -56,7 +56,7 @@ struct FolderApprovalWireTests {
     }
 
     @Test func recordedApprovalRepliesAndRefusalsUseTheProductionTransport() throws {
-        let records = try FolderApprovalSamples.records("projects-place-v1.17", "approve-confirmed")
+        let records = try FolderApprovalSamples.records("projects-place-v1.18", "approve-confirmed")
             .filter { $0.method == FedOperation.projectApproveRootConfirmed.rawValue
                 || $0.method == FedOperation.workspaceApproveRootConfirmed.rawValue }
         #expect(records.count == 16)
@@ -78,7 +78,7 @@ struct FolderApprovalWireTests {
     @Test(arguments: ["root-checked-match-phone", "workspace-checked-expected-root-match-phone",
                       "workspace-checked-expected-root-mismatch-phone"])
     func confirmedWriteVectorsHaveExactIdentityFreeParameters(_ name: String) async throws {
-        let record = try FolderApprovalSamples.record("projects-place-v1.17", "approve-confirmed", named: name)
+        let record = try FolderApprovalSamples.record("projects-place-v1.18", "approve-confirmed", named: name)
         let client = PretendFolders(Data())
         _ = await RuleManagement.change(client, method: record.method, params: String(decoding: record.params, as: UTF8.self), dispatchAllowed: { true })
         let request = try #require(await client.frames.first)
@@ -154,13 +154,13 @@ struct FolderApprovalSampleRecord {
 enum FolderApprovalSamples {
     static let fixtures = TestFolders.fixtures
     static let v13 = fixtures.appendingPathComponent("projects-place-v1.13")
-    static let v17 = fixtures.appendingPathComponent("projects-place-v1.17")
-    static let expectedV17Files: Set<String> = [
+    static let v18 = fixtures.appendingPathComponent("projects-place-v1.18")
+    static let expectedV18Files: Set<String> = [
         "README.md", "SHA256SUMS", "alfonso-writes.json", "approve-confirmed.json",
         "avatar-version-refusal.json", "catalog-defaults.json", "create-workspace.json",
         "domain-writes.json", "field-notes.json", "folder-writes.json", "get-pack-unknown-project.json", "list.json",
         "pack-request-keys.json", "paired-approval-prompts.json", "paired-folder-approval.json",
-        "plain-folder-approval.json", "project-writes.json", "register-project-id-prefix.json",
+        "phone-assignment.json", "phone-creation.json", "plain-folder-approval.json", "project-writes.json", "register-project-id-prefix.json",
         "rootless-default-pack.json", "rootless-explicit-id.json", "rootless-projects.json",
         "rootless-sharing-unavailable.json", "rootless-sharing.json", "shared-folder-removal.json", "shared-repositories.json",
     ]

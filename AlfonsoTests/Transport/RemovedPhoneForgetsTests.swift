@@ -62,6 +62,7 @@ struct RemovedPhoneForgetsTests {
         "mailLists": (\.mailLists, .goes),
         "siteIcons": (\.siteIcons, .goes),
         "permissions": (\.permissions, .goes),
+        "computerReadings": (\.computerReadings, .goes),
     ]
 
     private static let phoneFiles: Set<String> = ["Alfonso/chat-levels.json", "Alfonso/local-network-warmed"]

@@ -29,6 +29,7 @@ final class HomeShellLiveController {
     private let permissionsFleet: PermissionsFleetContext
     private let userProfile: UserProfileStore?
     private let pushComputer: (ComputerRoute) -> Void
+    private let pushComputerUpdates: () -> Void
     private let openAddComputer: () -> Void
     private let agentMessageLink: PendingLink<AgentMessageRoute>?
     private let agentCallLink: PendingLink<String>?
@@ -64,6 +65,7 @@ final class HomeShellLiveController {
         permissionsFleet: PermissionsFleetContext,
         userProfile: UserProfileStore? = nil,
         pushComputer: @escaping (ComputerRoute) -> Void,
+        pushComputerUpdates: @escaping () -> Void = {},
         openAddComputer: @escaping () -> Void,
         agentMessageLink: PendingLink<AgentMessageRoute>?,
         agentCallLink: PendingLink<String>?,
@@ -89,6 +91,7 @@ final class HomeShellLiveController {
         self.permissionsFleet = permissionsFleet
         self.userProfile = userProfile
         self.pushComputer = pushComputer
+        self.pushComputerUpdates = pushComputerUpdates
         self.openAddComputer = openAddComputer
         self.agentMessageLink = agentMessageLink
         self.agentCallLink = agentCallLink
@@ -188,7 +191,9 @@ final class HomeShellLiveController {
                     switch section {
                     case .computers:
                         return ComputersController(model: computersList, attention: attentionList, open: pushComputer,
-                                                   addComputer: environment.pages.account ? openAddComputer : nil)
+                                                   addComputer: environment.pages.account ? openAddComputer : nil,
+                                                   versions: environment.computerVersions(for: computersList),
+                                                   openUpdates: pushComputerUpdates)
                     case .flows:
                         if let userProfile, !userProfile.hasRead { userProfile.refresh() }
                         let page = FlowsPage(model: environment.flows, agents: coordinator.flowAgentChoices(), sceneState: sceneState,

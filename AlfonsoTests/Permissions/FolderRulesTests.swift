@@ -110,7 +110,7 @@ struct FolderRulesTests {
     }
 
     private func recordedReply(_ file: String, named name: String) throws -> [String: Any] {
-        let url = TestFolders.fixtures.appendingPathComponent("projects-place-v1.17/\(file).json")
+        let url = TestFolders.fixtures.appendingPathComponent("projects-place-v1.18/\(file).json")
         let cases = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [[String: Any]])
         let recorded = try #require(cases.first { $0["case"] as? String == name })
         return try #require(recorded["reply"] as? [String: Any])

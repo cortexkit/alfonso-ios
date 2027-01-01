@@ -57,6 +57,7 @@ enum InstalledPlaces {
         "catalog plugin faces": "CatalogPluginFaces.json",
         "site icons": "SiteIcons",
         "permissions": "Permissions",
+        "computer readings": "Alfonso/ComputerReadings",
     ]
 
     /// Below the App Group's folder.

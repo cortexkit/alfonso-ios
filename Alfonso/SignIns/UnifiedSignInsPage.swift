@@ -96,7 +96,10 @@ final class UnifiedSignInsPage: MenuScrollPage, UIScrollViewDelegate {
     private func reload() {
         updateProgramWatches()
         readTask?.cancel()
-        readTask = Task { [model] in await model.reload() }
+        readTask = Task { [model] in
+            await model.reload()
+            await model.follow()
+        }
     }
 
     /// One watch for each computer whose sign-ins are listed. The page of one sign-in has no lines about programs.

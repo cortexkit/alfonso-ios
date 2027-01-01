@@ -311,7 +311,7 @@ private struct ProjectFolderPrompt {
     let facts = ConfigConsentComputerFacts(computer: String(repeating: "a", count: 64),
         deviceFingerprint: "75877bb41d393b5fb8455ce60ecd8dda", pairingID: "0f1e2d3c-4b5a-6978-8796-a5b4c3d2e1f0:1")
     /// One line, in the form Agents and Projects writes (see the recorded prompts
-    /// in Fixtures/projects-place-v1.17/paired-approval-prompts.json). The
+    /// in Fixtures/projects-place-v1.18/paired-approval-prompts.json). The
     /// daemon refuses a summary that contains a line feed.
     let summary = "Approve for project \"Field Notes\": \"/work/Field Notes\"; on ‹Studio›, asked from ‹iPhone›"
 

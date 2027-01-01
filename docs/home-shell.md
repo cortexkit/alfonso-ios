@@ -89,6 +89,14 @@ A start keeps its request key until the computer has accepted or refused it, als
 
 While the move is under way, a card shows its five steps (`ComputerMoveCard`), read every two seconds while the page is in front. A page opened later, or while a move begun on another device runs, finds it in the computer's list. **Stop the move** stands there only while the Fonso directory still places the Fonso on the computer it leaves; once it names the other one, the card says that it's too late. If neither is confirmed, it says neither. Only the computer itself can retry a stop that is stuck. The words are those of the desktop app (`ComputerMoveWords`), with the computer's name where it says "this computer". Tests: `ComputerMoveWireTests`, `ComputerMoveModelTests` and `ComputerMovePageTests`.
 
+### Computer versions and updates
+
+In **Computers**, each paired computer's card can show a short line about attention or updates without changing height. Open a computer, then **CortexKit**, to see the versions of its parts. **Updates** above the paired list opens the shared view of what's new. Both destinations stay in the Computers stack when Home is rebuilt for the same account.
+
+`ComputerVersions` asks each connected computer that offers `callosum.computer_read` when a version page opens, on pull to refresh, and once a minute while a page is in front. Reads don't overlap for one computer, and a reply counts only for the account, pairing and connection that sent it. A known Callosum operation distinguishes older computers from those that give the phone no access. `SignedKit.AllComputers` decides what to show, its order and its words.
+
+Each computer's last readable answer is kept unchanged, at most 1 MiB, in a protected cache that isn't in backups. A computer that's off is shown with that answer and with the time at which it gave it. Unpairing and leaving the account erase the copies. Opening release notes asks the computer that `SignedKit.AllComputers` selects, trying its next choice after a refusal. The notes stay in that page's memory, belong to the update they describe, and show Markdown with no active links or images.
+
 ### Mail for a Fonso
 
 Details → Setup shows Mail in the Persona and Made of card when the shared `MailPage` rules say it is available. The list, address picker and receiving rule are separate pages; taking away an address opens a sheet. The rules supply the words and use a completed Back gesture, not a cancelled one, to decide where to go.
@@ -186,6 +194,10 @@ While a scroll view follows a finger or decelerates, as the strip does under a s
 The strip is Liquid Glass in two shapes iOS draws itself: a capsule band, and a round lens at its centre that stands out of the band at the top and the bottom. A `UIGlassContainerEffect` merges the two into one surface. Glass draws its rim, its bending of the page behind it and its shadow along the edge of its own shape, so the outline is built from those shapes rather than cut from a larger pane with a mask, which would keep only the pane's blurred inside. The glass is drawn at 85% opacity, so the page shows faintly through. The avatars are clipped to the glass's outline and fade out at each end of the band, finishing 14 points from the end, before its rounded end can cut through a creature or a badge (`edgeFadeStops`).
 
 `DockMagnifier` (`Alfonso/Home/DockMagnifier.swift`) is pure arithmetic. `scale` is a raised-cosine lens around the focus point that reaches 0.6 of a slot, so only a creature near the lens centre grows, and the creatures beside the lens keep their resting size. `displacement` adds up that growth across the strip, computed in closed form rather than item by item, so neighbours slide apart smoothly instead of jumping when an item crosses a slot boundary. A badge keeps its resting size under the lens, and its place beside its creature follows that creature's zoom alone (`badgeOffset`): every badge sits at the same height, where the band holds it everywhere, and moves out sideways as its creature grows.
+
+### Changes on the open list of sign-ins
+
+The list of **Sign-ins & keys** is read when it opens and when the person pulls it down. While it stays open, `UnifiedSignInsModel.follow` also keeps Service Connections' `connections.watch` open on each computer, with the `digest` of the services the list shows. A notice with another digest makes the phone read that computer's list again in the background, at most every five seconds: a sign-in that somebody finishes on the computer then shows as connected by itself. The rows stay and can be used until the new answer is here, and a read that fails changes nothing. Service Connections gives this watch to phones from 0.1.29. Where a computer's catalog doesn't offer it, or the watch has ended, the phone tries again once a minute.
 
 ### Programs a sign-in needs
 

@@ -86,7 +86,7 @@ package struct AppPlaces: Sendable {
          vaultAnswers, catalogRequests, removedComputerKeyLists, recoveryKeys, roomActions.deletingLastPathComponent(),
          reviewDrafts.deletingLastPathComponent(), reviewReads,
          thumbnails, boards, rooms, transcriptVideos, formerSentPhotos, avatarGenomes, catalogLogos, catalogPluginFaces,
-         siteIcons, permissions, catalogLists]
+         siteIcons, permissions, catalogLists, computerReadings]
     }
 
     // MARK: Caches
@@ -101,6 +101,7 @@ package struct AppPlaces: Sendable {
     package var catalogLogos: URL { caches.appending(path: "CatalogLogos", directoryHint: .isDirectory) }
     package var catalogLists: URL { caches.appending(path: "Catalog", directoryHint: .isDirectory) }
     package var mailLists: URL { caches.appending(path: "Alfonso/Mail", directoryHint: .isDirectory) }
+    package var computerReadings: URL { caches.appending(path: "Alfonso/ComputerReadings", directoryHint: .isDirectory) }
     package var catalogPluginFaces: URL { caches.appending(path: "CatalogPluginFaces.json") }
     package var siteIcons: URL { caches.appending(path: "SiteIcons", directoryHint: .isDirectory) }
     package var permissions: URL { caches.appending(path: "Permissions", directoryHint: .isDirectory) }

@@ -56,6 +56,7 @@ extension AppStores {
         permissions.clear()
         catalogLists.clear()
         mailLists.clear()
+        computerReadings.clear()
         avatarGenomes.clear()
         await catalogLogos.clear()
         catalogPluginFaces.clear()

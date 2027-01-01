@@ -2,7 +2,7 @@ import SignedKit
 import UIKit
 
 /// One paired computer's status, alert preferences and removal action.
-final class ComputerScreen: MenuScrollPage {
+final class ComputerScreen: ComputerVersionPage {
     private struct Copy: Equatable {
         /// Nil for a computer without a name.
         let name: String?
@@ -11,6 +11,7 @@ final class ComputerScreen: MenuScrollPage {
         let line: String
         let holdsFonsos: Bool
         let connection: String?
+        let version: AllComputers.CortexKitRow?
         /// The computer answers, and over which connection is still being asked.
         let awaitsConnection: Bool
         let hasNewIdentity: Bool
@@ -44,6 +45,7 @@ final class ComputerScreen: MenuScrollPage {
     private let operations: PhoneOperationsVisit?
     private let openOperations: (PhoneOperationsRoute) -> Void
     private let openFolders: ((FolderApprovalsRoute) -> Void)?
+    private let openComputerParts: () -> Void
     private let proof: OwnProofVisit?
     private let appAttestSupported: Bool
     private let loadPhoneFingerprint: () async -> String?
@@ -76,7 +78,8 @@ final class ComputerScreen: MenuScrollPage {
 
     convenience init(computerKey: String, model: ComputersModel, attention: AttentionModel,
                      environment: AppEnvironment, navigator: ScreenNavigator, pairAgain: @escaping () -> Void,
-                     openPlace: @escaping (TroublePlace) -> Void = { _ in }, openRemoval: OpenComputerRemoval? = nil) {
+                     openPlace: @escaping (TroublePlace) -> Void = { _ in }, openRemoval: OpenComputerRemoval? = nil,
+                     openComputerParts: @escaping () -> Void = {}) {
         let source = environment.computerClients.first { $0.computer.id == computerKey }
         let name = environment.computerDisplayNames.label(for: computerKey)
             ?? model.computers.first { $0.key == computerKey }?.name
@@ -92,6 +95,7 @@ final class ComputerScreen: MenuScrollPage {
                   operations: operations, openOperations: { navigator.open(.phoneOperations($0)) },
                   openFolders: pages.account ? { navigator.open(.folderApprovals($0)) } : nil,
                   proof: pages.account ? OwnProofVisit(computerName: name ?? String(localized: .Computers.theComputerFirst), client: source?.client) : nil,
+                  versions: environment.computerVersions(for: model), openComputerParts: openComputerParts,
                   appAttestSupported: pages.account && AppleAppAttestService().isSupported,
                   makeQRPairing: { [environment] in
                       guard pages.account, let client = environment.computerClients.first?.client else { return nil }
@@ -120,6 +124,7 @@ final class ComputerScreen: MenuScrollPage {
          close: @escaping () -> Void = {}, clock: MenuPageClock = MenuPageClock(),
          operations: PhoneOperationsVisit? = nil, openOperations: @escaping (PhoneOperationsRoute) -> Void = { _ in },
          openFolders: ((FolderApprovalsRoute) -> Void)? = nil, proof: OwnProofVisit? = nil,
+         versions: ComputerVersions? = nil, openComputerParts: @escaping () -> Void = {},
          appAttestSupported: Bool = AppleAppAttestService().isSupported,
          phoneFingerprint: String? = nil,
          loadPhoneFingerprint: @escaping () async -> String? = { await QRPairingModel.phoneFingerprint() },
@@ -143,6 +148,7 @@ final class ComputerScreen: MenuScrollPage {
         self.operations = operations
         self.openOperations = openOperations
         self.openFolders = openFolders
+        self.openComputerParts = openComputerParts
         self.proof = proof
         self.appAttestSupported = appAttestSupported
         self.phoneFingerprint = phoneFingerprint
@@ -159,7 +165,7 @@ final class ComputerScreen: MenuScrollPage {
         self.devices = devices
         self.standings = standings
         self.removalMessage = removalMessage
-        super.init(clock: clock, cadence: .periodic(60))
+        super.init(versions: versions, clock: clock)
         self.close = close
     }
 
@@ -231,6 +237,7 @@ final class ComputerScreen: MenuScrollPage {
         return Copy(name: status?.name, title: status?.title ?? String(localized: .Computers.theComputerFirst), state: status?.state,
             line: status?.line(alertsOff: false, now: now) ?? String(localized: .Computers.foldersChecking),
             holdsFonsos: (status?.agentCount ?? 0) > 0, connection: ComputerConnectionPresentation.line(snapshot),
+            version: versions?.pages?.computers[computerKey]?.cortexkit,
             awaitsConnection: !snapshotIsRead && status?.state == .answering,
             hasNewIdentity: hasNewIdentity(),
             alertsOn: !attention.muted.contains(computerKey), canRemove: savedRemovalAvailable(),
@@ -306,6 +313,11 @@ final class ComputerScreen: MenuScrollPage {
         let statusCard = card(status)
         let statusBlock = status.count == (copy.awaitsConnection ? 2 : 1) ? statusCard.combined(copy.line) : statusCard
         var result = [statusBlock]
+        if let one = copy.version {
+            let layout = ComputerVersionLayout(width: width, category: category, words: .init(now: now))
+            result.append(layout.disclosure(one.title, below: one.below?.says, tone: one.below?.tone,
+                                            version: one.version, open: openComputerParts))
+        }
         if let asks = copy.askAgain, let words = try? ApprovalStanding.onItsPage(asks, words: .onThisDevice(computer: copy.name ?? "")) {
             result.append(Self.approvalStandingCard(asks, words: words, width: width, category: category) { [weak self] in
                 guard let self, !leftPage else { return }

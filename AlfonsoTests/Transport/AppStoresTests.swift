@@ -41,7 +41,7 @@ struct AppStoresTests {
             "transcript videos": places.transcriptVideos, "former sent photos": places.formerSentPhotos,
             "avatar genomes": places.avatarGenomes, "catalog logos": places.catalogLogos,
             "catalog plugin faces": places.catalogPluginFaces, "site icons": places.siteIcons,
-            "permissions": places.permissions,
+            "permissions": places.permissions, "computer readings": places.computerReadings,
         ]
         #expect(caches.mapValues { below("/caches", $0) } == InstalledPlaces.caches)
     }

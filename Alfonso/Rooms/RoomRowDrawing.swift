@@ -416,9 +416,9 @@ private final class RoomRowBuilder {
         for (index, block) in blocks.enumerated() {
             switch block {
             case .paragraph(let text):
-                phrases.append(attributed(text, style: style.prose, mentions: mentions))
+                phrases.append(attributed(text, style: style.prose, mentions: mentions, allowsLinks: style.allowsLinks))
             case .heading(let level, let text):
-                phrases.append(attributed(text, style: style.prose.heading(level), mentions: mentions))
+                phrases.append(attributed(text, style: style.prose.heading(level), mentions: mentions, allowsLinks: style.allowsLinks))
             default:
                 flush()
                 let original = originals.indices.contains(index) ? originals[index] : nil
@@ -430,16 +430,17 @@ private final class RoomRowBuilder {
         return drawn
     }
 
-    private func attributed(_ text: String, style: ProseStyle, mentions: MentionDisplaySnapshot) -> NSAttributedString {
+    private func attributed(_ text: String, style: ProseStyle, mentions: MentionDisplaySnapshot, allowsLinks: Bool) -> NSAttributedString {
+        // The inline parser draws link labels and image descriptions as words, without creating an attachment or action.
         MarkdownAttributedText.inline(text, font: style.font, lineSpacing: style.lineSpacing,
-            keepingLinks: true, mentions: mentions, color: style.color,
-            linkColor: style.linkColor, underlineLinks: true, preservingBaseFont: true, deferMentionImages: true)
+            keepingLinks: allowsLinks, mentions: allowsLinks ? mentions : .init(), color: style.color,
+            linkColor: style.linkColor, underlineLinks: allowsLinks, preservingBaseFont: true, deferMentionImages: true)
     }
 
     private func markdown(_ block: MarkdownBlock, measuring original: MarkdownBlock?, mentions: MentionDisplaySnapshot,
                            width: CGFloat, style: MarkdownProseStyle) -> Draw {
         func inline(_ text: String, _ proseStyle: ProseStyle? = nil, width: CGFloat) -> Draw {
-            prose(attributed(text, style: proseStyle ?? style.prose, mentions: mentions),
+            prose(attributed(text, style: proseStyle ?? style.prose, mentions: mentions, allowsLinks: style.allowsLinks),
                   width: width, style: style)
         }
         switch block {
@@ -495,8 +496,8 @@ private final class RoomRowBuilder {
                 ? UIFont.systemFont(ofSize: style.prose.font.pointSize, weight: .semibold) : style.prose.font.proseWeight(.semibold)
             let cells = columns.enumerated().map { column, columnWidth -> Draw in
                 let source = row.indices.contains(column) ? row[column] : ""
-                let text = MarkdownAttributedText.inline(source, font: font, lineSpacing: 0, keepingLinks: true,
-                     color: style.prose.color, underlineLinks: true, preservingBaseFont: true)
+                let text = MarkdownAttributedText.inline(source, font: font, lineSpacing: 0, keepingLinks: style.allowsLinks,
+                     color: style.prose.color, underlineLinks: style.allowsLinks, preservingBaseFont: true)
                  let view = prose(text, width: columnWidth, style: style)
                 let offset: CGFloat = switch alignment.indices.contains(column) ? alignment[column] : .unspecified {
                 case .center: (columnWidth - view.width) / 2

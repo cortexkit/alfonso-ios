@@ -353,7 +353,7 @@ struct HiringFormTests {
     /// takes a project's first Fonso without `hire`, which is for a further one.
     @Test func aProjectThatNobodyLeadsCanGetItsFirstFonso() throws {
         func inventory(_ file: String) throws -> HiringWire.Inventory {
-            let rows = try #require(JSONSerialization.jsonObject(with: hiringData("projects-place-v1.17", file)) as? [[String: Any]])
+            let rows = try #require(JSONSerialization.jsonObject(with: hiringData("projects-place-v1.18", file)) as? [[String: Any]])
             let row = try #require(rows.last { ($0["request"] as? [String: Any])?["method"] as? String == "enumerate" })
             return try JSONDecoder().decode(HiringWire.Inventory.self, from: hiringResult(#require(row["reply"]), method: .userScopeInventory))
         }

@@ -190,6 +190,45 @@ final class UnifiedSignInsModel: Hashable {
         }
     }
 
+    /// Reads a computer's list again when its connected services have changed, for as long as the calling task runs. It follows a `reload`.
+    /// What is listed stays and can be used until the new answer is here.
+    func follow(retry: Duration = .seconds(60), gap: Duration = .seconds(5)) async {
+        let batch = readID
+        await withTaskGroup(of: Void.self) { group in
+            for source in scope.sources {
+                group.addTask { await self.follow(source, batch: batch, retry: retry, gap: gap) }
+            }
+        }
+    }
+
+    private func follow(_ source: Source, batch: UUID, retry: Duration, gap: Duration) async {
+        let key = source.computer.key
+        // An answer without one is from a Service Connections that doesn't tell about changes, or there is none.
+        while !Task.isCancelled, readID == batch, let held = answers[key]?.services.value?.digest {
+            let opened = ContinuousClock.now
+            if let watch = try? await source.client.watch(method: FedOperation.connectionsWatch.rawValue, params: ["digest": held]) {
+                for await event in watch.events {
+                    guard case let .notice(body) = event, !Task.isCancelled, readID == batch else { break }
+                    let news = (try? JSONDecoder().decode(Changed.self, from: body))?.digest
+                    guard news != answers[key]?.services.value?.digest else { continue }
+                    let answer = await ManagementReadPriority.withBackground { await Self.read(source.client) }
+                    guard !Task.isCancelled, readID == batch, isCurrent else { break }
+                    // The person didn't ask for this read. If half of the answer is missing, the rows from before stay.
+                    if answer.signIns.value != nil, answer.services.value != nil {
+                        answers[key] = answer
+                        publish(scope)
+                    }
+                    try? await Task.sleep(for: gap)
+                }
+                await watch.cancel()
+            }
+            // Tried again at once, a computer that refuses or has gone would be asked without end.
+            if ContinuousClock.now - opened < retry { try? await Task.sleep(for: retry) }
+        }
+    }
+
+    private struct Changed: Decodable { let digest: String }
+
     func entryID(_ entry: SignInsProjection.Entry) -> EntryID? {
         guard let loadedScope else { return nil }
         let rows = Set(entry.sources.map(Self.rowIdentity))

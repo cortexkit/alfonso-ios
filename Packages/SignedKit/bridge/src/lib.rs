@@ -60,6 +60,7 @@ use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
 mod add_exchange;
 mod add_page;
+mod all_computers;
 mod answers;
 mod approval;
 mod approval_standing;
@@ -97,6 +98,7 @@ mod worker;
 
 pub use add_exchange::RulesAddExchange;
 pub use add_page::RulesAddPage;
+pub use all_computers::RulesAllComputers;
 pub use answers::RulesAnswers;
 pub use approval::RulesApproval;
 pub use automation_review::RulesAutomationReview;

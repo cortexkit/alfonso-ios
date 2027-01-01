@@ -1,0 +1,2660 @@
+{
+  "row": {
+    "title": {
+      "language": "en",
+      "pieces": [
+        {
+          "words": {
+            "text": "Updates"
+          }
+        }
+      ]
+    },
+    "below": {
+      "language": "en",
+      "pieces": [
+        {
+          "words": {
+            "text": "For "
+          }
+        },
+        {
+          "name": {
+            "text": "Birch",
+            "of": "computer",
+            "id": "birch"
+          }
+        },
+        {
+          "words": {
+            "text": ", "
+          }
+        },
+        {
+          "name": {
+            "text": "Oak server",
+            "of": "computer",
+            "id": "oak-server"
+          }
+        },
+        {
+          "words": {
+            "text": " and "
+          }
+        },
+        {
+          "name": {
+            "text": "Willow",
+            "of": "computer",
+            "id": "willow"
+          }
+        }
+      ]
+    }
+  },
+  "computers": {
+    "willow": {
+      "brief": null,
+      "cortexkit": {
+        "title": "CortexKit",
+        "version": "0.25.73",
+        "below": {
+          "tone": "older",
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "count": {
+                  "count": 9
+                }
+              },
+              {
+                "words": {
+                  "text": " older than on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Birch",
+                  "of": "computer",
+                  "id": "birch"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "parts": {
+        "title": "CortexKit",
+        "on": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "on "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            }
+          ]
+        },
+        "line": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Off, as of "
+              }
+            },
+            {
+              "time": {
+                "at": 1798737600000,
+                "form": "moment"
+              }
+            }
+          ]
+        },
+        "groups": [
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Older than on another computer"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "core",
+                "name": "CortexKit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.25.73",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.25.79",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "prefrontal",
+                "name": "Agent Coordination",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.18",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.21",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "aft",
+                "name": "Agent Foundational Toolkit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.86.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.88.0",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "striatum",
+                "name": "AI Model Routing",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.10",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.11",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "callosum",
+                "name": "Connected Devices",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.18",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.20",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "claustrum",
+                "name": "Credential Vault",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.13.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.14.0",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "magic-context",
+                "name": "Magic Context",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "1.0.0-alpha.9",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "1.0.0",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "broca",
+                "name": "Model Runner",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.4.304",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.4.305",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "plexus",
+                "name": "Service Connections",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.5",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.6",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              }
+            ]
+          },
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Other parts"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "basal",
+                "name": "Automations",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.7",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": []
+              },
+              {
+                "id": "engram",
+                "name": "Backup and Restore",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.8",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": []
+              },
+              {
+                "id": "cerebellum",
+                "name": "Browser and Computer Use",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.4.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": []
+              },
+              {
+                "id": "mcp-stdio-adapter",
+                "name": "MCP Gateway",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "With "
+                      }
+                    },
+                    {
+                      "name": {
+                        "text": "Service Connections",
+                        "of": "module",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "oak-server": {
+      "brief": {
+        "tone": "updates",
+        "says": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 4
+              }
+            },
+            {
+              "words": {
+                "text": " updates"
+              }
+            }
+          ]
+        }
+      },
+      "cortexkit": {
+        "title": "CortexKit",
+        "version": "0.25.76",
+        "below": {
+          "tone": "older",
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "count": {
+                  "count": 5
+                }
+              },
+              {
+                "words": {
+                  "text": " older than on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Birch",
+                  "of": "computer",
+                  "id": "birch"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "parts": {
+        "title": "CortexKit",
+        "on": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "on "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            }
+          ]
+        },
+        "line": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Healthy"
+              }
+            }
+          ]
+        },
+        "groups": [
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Older than on another computer"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "core",
+                "name": "CortexKit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.25.76",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.25.79",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": []
+              },
+              {
+                "id": "prefrontal",
+                "name": "Agent Coordination",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.20",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.21",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "aft",
+                "name": "Agent Foundational Toolkit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.87.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.88.0",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "magic-context",
+                "name": "Magic Context",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "1.0.0-alpha.12",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "1.0.0",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "plexus",
+                "name": "Service Connections",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.5",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": true,
+                "needs_attention": false,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "name": {
+                          "text": "Birch",
+                          "of": "computer",
+                          "id": "birch"
+                        }
+                      },
+                      {
+                        "words": {
+                          "text": " has "
+                        }
+                      },
+                      {
+                        "name": {
+                          "text": "0.1.6",
+                          "of": "address",
+                          "id": null
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": [
+                  "Running normally"
+                ]
+              }
+            ]
+          },
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Other parts"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "striatum",
+                "name": "AI Model Routing",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.11",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "basal",
+                "name": "Automations",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.7",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "engram",
+                "name": "Backup and Restore",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.8",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "callosum",
+                "name": "Connected Devices",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.20",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "claustrum",
+                "name": "Credential Vault",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.14.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "mcp-stdio-adapter",
+                "name": "MCP Gateway",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "With "
+                      }
+                    },
+                    {
+                      "name": {
+                        "text": "Service Connections",
+                        "of": "module",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "broca",
+                "name": "Model Runner",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.4.305",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "birch": {
+      "brief": {
+        "tone": "attention",
+        "says": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 1
+              }
+            },
+            {
+              "words": {
+                "text": " needs attention"
+              }
+            }
+          ]
+        }
+      },
+      "cortexkit": {
+        "title": "CortexKit",
+        "version": "0.25.79",
+        "below": {
+          "tone": "attention",
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "count": {
+                  "count": 1
+                }
+              },
+              {
+                "words": {
+                  "text": " part needs attention"
+                }
+              }
+            ]
+          }
+        }
+      },
+      "parts": {
+        "title": "CortexKit",
+        "on": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "on "
+              }
+            },
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            }
+          ]
+        },
+        "line": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 1
+              }
+            },
+            {
+              "words": {
+                "text": " needs attention"
+              }
+            }
+          ]
+        },
+        "groups": [
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Needs attention"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "engram",
+                "name": "Backup and Restore",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.8",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": true,
+                "lines": [
+                  {
+                    "language": "en",
+                    "pieces": [
+                      {
+                        "words": {
+                          "text": "It isn’t running."
+                        }
+                      }
+                    ]
+                  }
+                ],
+                "quotes": [
+                  "The backup disk can’t be reached."
+                ]
+              }
+            ]
+          },
+          {
+            "heading": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Other parts"
+                  }
+                }
+              ]
+            },
+            "rows": [
+              {
+                "id": "core",
+                "name": "CortexKit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.25.79",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": []
+              },
+              {
+                "id": "prefrontal",
+                "name": "Agent Coordination",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.21",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "aft",
+                "name": "Agent Foundational Toolkit",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.88.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "striatum",
+                "name": "AI Model Routing",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.11",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "basal",
+                "name": "Automations",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.7",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "cerebellum",
+                "name": "Browser and Computer Use",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.4.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "callosum",
+                "name": "Connected Devices",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.20",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "claustrum",
+                "name": "Credential Vault",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.14.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "magic-context",
+                "name": "Magic Context",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "1.0.0",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "mcp-stdio-adapter",
+                "name": "MCP Gateway",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "With "
+                      }
+                    },
+                    {
+                      "name": {
+                        "text": "Service Connections",
+                        "of": "module",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "broca",
+                "name": "Model Runner",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.4.305",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              },
+              {
+                "id": "plexus",
+                "name": "Service Connections",
+                "version": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "name": {
+                        "text": "0.1.6",
+                        "of": "address",
+                        "id": null
+                      }
+                    }
+                  ]
+                },
+                "is_strong": false,
+                "needs_attention": false,
+                "lines": [],
+                "quotes": [
+                  "Running normally"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "updates": {
+    "title": {
+      "language": "en",
+      "pieces": [
+        {
+          "words": {
+            "text": "Updates"
+          }
+        }
+      ]
+    },
+    "computers_heading": {
+      "language": "en",
+      "pieces": [
+        {
+          "words": {
+            "text": "Your computers"
+          }
+        }
+      ]
+    },
+    "news_heading": {
+      "language": "en",
+      "pieces": [
+        {
+          "words": {
+            "text": "What’s new"
+          }
+        }
+      ]
+    },
+    "computers": [
+      {
+        "id": "willow",
+        "name": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            }
+          ]
+        },
+        "says": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Off. "
+              }
+            },
+            {
+              "count": {
+                "count": 9
+              }
+            },
+            {
+              "words": {
+                "text": " updates when it’s on"
+              }
+            }
+          ]
+        },
+        "quote": null
+      },
+      {
+        "id": "oak-server",
+        "name": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            }
+          ]
+        },
+        "says": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 4
+              }
+            },
+            {
+              "words": {
+                "text": " updates"
+              }
+            }
+          ]
+        },
+        "quote": null
+      },
+      {
+        "id": "birch",
+        "name": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            }
+          ]
+        },
+        "says": {
+          "language": "en",
+          "pieces": [
+            {
+              "count": {
+                "count": 2
+              }
+            },
+            {
+              "words": {
+                "text": " updates"
+              }
+            }
+          ]
+        },
+        "quote": null
+      }
+    ],
+    "parts": [
+      {
+        "id": "core",
+        "name": "CortexKit",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.25.73",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.25.80",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.25.79",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.25.76",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.25.73",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": "oak-server",
+        "notes": {
+          "versions": [
+            {
+              "version": "0.25.80",
+              "published_at_ms": 1798552800000,
+              "text": "### New\n\n- One",
+              "is_cut": false
+            },
+            {
+              "version": "0.25.79",
+              "published_at_ms": null,
+              "text": "Old.",
+              "is_cut": true
+            }
+          ],
+          "older": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Older notes aren’t available."
+                }
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "alfonso-desktop",
+        "name": "Alfonso",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.5.99",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.5.101",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.5.101",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.5.99",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": null,
+        "notes": null
+      },
+      {
+        "id": "prefrontal",
+        "name": "Agent Coordination",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.1.18",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.22",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.21",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.20",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.18",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": "oak-server",
+        "notes": null
+      },
+      {
+        "id": "aft",
+        "name": "Agent Foundational Toolkit",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.86.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.88.0",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.88.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.87.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.86.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": "oak-server",
+        "notes": null
+      },
+      {
+        "id": "striatum",
+        "name": "AI Model Routing",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.1.10",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.11",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.11",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.11",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.10",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": null,
+        "notes": null
+      },
+      {
+        "id": "callosum",
+        "name": "Connected Devices",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.1.18",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.20",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.20",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.20",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.1.18",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": null,
+        "notes": null
+      },
+      {
+        "id": "claustrum",
+        "name": "Credential Vault",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.13.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.14.0",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.14.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.14.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.13.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": null,
+        "notes": null
+      },
+      {
+        "id": "magic-context",
+        "name": "Magic Context",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "1.0.0-alpha.9",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "1.0.0",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "1.0.0",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "1.0.0-alpha.12",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "1.0.0-alpha.9",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": "oak-server",
+        "notes": null
+      },
+      {
+        "id": "broca",
+        "name": "Model Runner",
+        "versions": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "0.4.304",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": " → "
+              }
+            },
+            {
+              "name": {
+                "text": "0.4.305",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "others": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Birch",
+                "of": "computer",
+                "id": "birch"
+              }
+            },
+            {
+              "words": {
+                "text": " has "
+              }
+            },
+            {
+              "name": {
+                "text": "0.4.305",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Oak server",
+                "of": "computer",
+                "id": "oak-server"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.4.305",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": ", "
+              }
+            },
+            {
+              "name": {
+                "text": "Willow",
+                "of": "computer",
+                "id": "willow"
+              }
+            },
+            {
+              "words": {
+                "text": " "
+              }
+            },
+            {
+              "name": {
+                "text": "0.4.304",
+                "of": "address",
+                "id": null
+              }
+            },
+            {
+              "words": {
+                "text": "."
+              }
+            }
+          ]
+        },
+        "comes_with": null,
+        "ask_notes": null,
+        "notes": null
+      }
+    ]
+  }
+}

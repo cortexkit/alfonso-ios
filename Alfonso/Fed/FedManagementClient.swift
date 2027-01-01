@@ -2252,6 +2252,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         askingAccount = false
         guard asked == goodbyes else { askAccountAboutGoodbye(); return }
         guard isMember, EndedPairings.confirm(computer.id, defaults: settings) else { return }
+        link.stores.computerReadings.remove(computer.id, account: RemotePairingScope.accountID(account: account))
         for observer in reachabilityObservers.values { observer.yield() }
     }
 

@@ -64,6 +64,7 @@ struct AppStoresPlacesTests {
             "avatar genomes": AvatarGenomeDiskStore.standard.directory,
             "site icons": try hiddenURL("directory", of: SiteIconStore.shared),
             "permissions": try hiddenURL("folder", of: AppStores.current.permissions),
+            "computer readings": try hiddenURL("folder", of: AppStores.current.computerReadings),
         ]
         // The other four aren't made in a hosted test, or are only read once.
         let readFromSource = ["transcript videos", "former sent photos", "catalog logos", "catalog plugin faces"]

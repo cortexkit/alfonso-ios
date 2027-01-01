@@ -6,6 +6,8 @@ extension ConnectionsWire {
         let hasUnreadableRows: Bool
         let search: [SearchLink]
         let hasUnreadableSearchRows: Bool
+        /// Names this state of the list, for `connections.watch`. Older versions don't send it.
+        let digest: String?
 
         private struct Row: Decodable {
             let connection: Connection?
@@ -25,7 +27,7 @@ extension ConnectionsWire {
             }
         }
 
-        private enum Keys: String, CodingKey { case connections, search }
+        private enum Keys: String, CodingKey { case connections, search, digest }
 
         init(from decoder: Decoder) throws {
             let fields = try decoder.container(keyedBy: Keys.self)
@@ -35,6 +37,7 @@ extension ConnectionsWire {
             let searchRows = try? fields.decode(ConnectionRows<SearchLink>.self, forKey: .search)
             search = searchRows?.values ?? []
             hasUnreadableSearchRows = fields.contains(.search) && (searchRows?.hasUnreadableRows ?? true)
+            digest = try? fields.decode(String.self, forKey: .digest)
         }
     }
 

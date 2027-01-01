@@ -104,6 +104,12 @@ void rules_mail_page_handle(RulesMailPage *rules, const uint8_t *request, size_t
 void rules_mail_page_free(RulesMailPage *rules);
 void rules_mail_page_help(const uint8_t *request, size_t len, SignedKitReply *reply);
 
+// The phone's computer and updates pages. The handle keeps parsed answers and notes; calls must not overlap.
+typedef struct RulesAllComputers RulesAllComputers;
+RulesAllComputers *rules_all_computers_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_all_computers_handle(RulesAllComputers *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_all_computers_free(RulesAllComputers *rules);
+
 // What stands where on the page of automations. The module `automations` has the forms.
 typedef struct RulesAutomations RulesAutomations;
 RulesAutomations *rules_automations_new(const uint8_t *request, size_t len, SignedKitReply *reply);

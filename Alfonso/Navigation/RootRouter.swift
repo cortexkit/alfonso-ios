@@ -21,6 +21,8 @@ enum RootRoute: Hashable {
     case peerThread(PeerThreadRoute)
     case voiceCall(VoiceCallRoute)
     case computer(ComputerRoute)
+    case computerParts(computerKey: String)
+    case computerUpdates
     case folderApprovals(FolderApprovalsRoute)
     case phoneOperations(PhoneOperationsRoute)
     case phoneOperationModule(PhoneOperationModuleRoute)
@@ -220,7 +222,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 // This page reads from one client. Rebuild it on the new Home
                 // and wait for it to confirm which computer runs this Alfonso.
                 if sameAccount { routes.append((route, nil)) }
-            case .folderApprovals:
+            case .folderApprovals, .computerParts, .computerUpdates:
                 if sameAccount { routes.append((route, nil)) }
             default: routes.append((route, nil))
             }
@@ -270,6 +272,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             permissionsFleet: permissionsFleet,
             userProfile: userProfile,
             pushComputer: { [weak self] in self?.open(.computer($0)) },
+            pushComputerUpdates: { [weak self] in self?.open(.computerUpdates) },
             openAddComputer: onAddComputer,
             agentMessageLink: links.agentMessage,
             agentCallLink: pendingAgentCall,
@@ -716,8 +719,19 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     model: computersList,
                     attention: attentionList,
                     environment: environment, navigator: navigator, pairAgain: onAddComputer,
-                    openPlace: { [weak self] in self?.open($0) }, openRemoval: onRemoveComputer)
+                    openPlace: { [weak self] in self?.open($0) }, openRemoval: onRemoveComputer,
+                    openComputerParts: { [weak self, weak navigation] in
+                        guard let navigation else { return }
+                        self?.open(.computerParts(computerKey: computerKey), in: navigation)
+                    })
             }
+        case .computerParts(let key):
+            guard environment.computerClients.contains(where: { $0.computer.id == key }),
+                  let versions = environment.computerVersions(for: computersList) else { return nil }
+            controller = ComputerVersionPartsPage(computerKey: key, versions: versions, close: navigator.close)
+        case .computerUpdates:
+            guard let versions = environment.computerVersions(for: computersList) else { return nil }
+            controller = ComputerUpdatesPage(versions: versions, close: navigator.close)
         case .lookAndFeel:
             controller = LookAndFeelPage(onBack: navigator.close)
         case .appPermissions:

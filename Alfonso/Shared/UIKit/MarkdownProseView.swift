@@ -5,9 +5,14 @@ import UIKit
 struct MarkdownProseStyle {
     let prose: ProseStyle
     let isRoom: Bool
+    var allowsLinks = true
+    var language: String?
 
     static var room: Self { .init(prose: RoomStyle.prose, isRoom: true) }
     static func page(_ prose: ProseStyle = ProseStyle()) -> Self { .init(prose: prose, isRoom: false) }
+    static func releaseNotes(_ prose: ProseStyle) -> Self {
+        .init(prose: prose, isRoom: false, allowsLinks: false, language: "en")
+    }
 }
 
 final class MarkdownProseView: UIView {
@@ -69,11 +74,15 @@ final class MarkdownProseView: UIView {
         subviews.forEach { $0.removeFromSuperview() }
         var y: CGFloat = 0
         for drawing in drawings(width: bounds.width) {
-            addSubview(RoomRowView.make(drawing.at(0, y), traits: traitCollection, makeProse: {
+            let block = RoomRowView.make(drawing.at(0, y), traits: traitCollection, makeProse: {
                 let prose = SelectableMarkdownTextView()
-                prose.linkScope = self.linkScope
+                if self.style.allowsLinks { prose.linkScope = self.linkScope }
+                else { prose.dataDetectorTypes = [] }
+                if let language = self.style.language { prose.accessibilityLanguage = language }
                 return prose
-            }, perform: { _ in }))
+            }, perform: { _ in })
+            if let language = style.language { block.accessibilityLanguage = language }
+            addSubview(block)
             y += drawing.height + Self.blockSpacing
         }
     }

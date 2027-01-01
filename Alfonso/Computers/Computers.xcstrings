@@ -1,6 +1,30 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "close_release_notes": {
+      "comment": "VoiceOver hint for an update row that is showing its release notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Close release notes" } },
+        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notlarını kapat" } }
+      }
+    },
+    "open_release_notes": {
+      "comment": "VoiceOver hint for an update row that can show its release notes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open release notes" } },
+        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notlarını aç" } }
+      }
+    },
+    "reading_release_notes": {
+      "comment": "VoiceOver hint while release notes are being read for an update row.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Reading release notes" } },
+        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notları okunuyor" } }
+      }
+    },
     "absent_account_away": {
       "comment": "On the page of one computer, below “Not answering”: the app asks the account service for the computer's address on the internet, and got no answer. computer: the computer's name, such as Studio.",
       "extractionState": "manual",

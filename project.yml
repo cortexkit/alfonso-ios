@@ -495,12 +495,18 @@ samplePins:
     tagObject: ce49223867c47ae8d011d5b470c1f55a15ecbde4
     directory: test-vectors/projects-place-v1
     fixtures: projects-place-v1.13
-  projects-place-v1.17:
+  projects-place-v1.18:
     repository: entorhinal
-    commit: 37b5cf5eec11409dd77b7dfd49665b6ada4b8244
-    tagObject: c353afb758cc6991fcd7fb1bee62bd3e54ab3647
+    commit: 02539d4159233cde8595cca63c31c4671ab5ab09
+    tagObject: 21520eca63708d6101511a35b8956c32d19c843a
     directory: test-vectors/projects-place-v1
-    fixtures: projects-place-v1.17
+    fixtures: projects-place-v1.18
+  phone-questions-v1:
+    repository: entorhinal
+    commit: 02539d4159233cde8595cca63c31c4671ab5ab09
+    tagObject: bf17c27ba238f35a42a49a0dba5bba76158c4021
+    directory: test-vectors/phone-questions-v1
+    fixtures: phone-questions-v1
   worker-roles-v1:
     repository: prefrontal-archive
     commit: 2f2eaf2d8798fdabb4fc05e766d0ba1ac0dde224

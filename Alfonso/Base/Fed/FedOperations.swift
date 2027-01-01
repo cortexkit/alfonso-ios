@@ -82,6 +82,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case restoreWatch = "callosum.restore_watch"
     case restoreTodoSet = "callosum.restore_todo_set"
     case computerPageRead = "callosum.computer_page_read"
+    case computerRead = "callosum.computer_read"
+    case computerNotes = "callosum.computer_notes"
     case computerPageWatch = "callosum.computer_page_watch"
     case phoneRename = "callosum.phone_rename"
     case phoneUnpair = "callosum.phone_unpair"
@@ -453,6 +455,8 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case headReaderList = "head_reader.list"
 
     case connectionsOverview = "connections.overview"
+    /// Takes the `digest` of an overview that was read, and sends the new one each time it changes.
+    case connectionsWatch = "connections.watch"
     case policiesList = "policies.list"
     case auditList = "audit.list"
     case policiesSet = "policies.set"
@@ -513,7 +517,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
         case .noticeList, .askListPendingForUser, .askGet, .askAttachmentContent,
              .consentListPending, .consentGet, .consentPreviewOpen, .consentPickedGrants, .consentHistory, .consentKeyStatus, .approvalKeyStanding, .tapKeyStatus, .permissionsListAll, .permissionsPrepare,
              .ownDeclaredOperationsRead, .ownProofRead, .restoreRead, .presenceRequestStatus, .computerApprovalReady,
-             .computerPageRead,
+             .computerPageRead, .computerRead, .computerNotes,
              .sessionMedia, .sessionTranscriptPage, .sessionChatRead, .sessionDetails,
              .commandsList, .commandsPreview, .sessionToolDetail,
              .sessionRequestContext, .sessionViewRead,
@@ -541,7 +545,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .ownDeclaredOperationsWatch, .restoreWatch, .presenceWatch, .contextWatch,
              .computerPageWatch,
              .sessionChatWatch,
-             .fleetStatusWatch, .agentFleetIdentityWatch, .agentWhereWatch, .usageWatch, .usageStepsSubscribe,
+             .fleetStatusWatch, .agentFleetIdentityWatch, .agentWhereWatch, .usageWatch, .connectionsWatch, .usageStepsSubscribe,
              .spendLimitsSubscribe,
              .agentSwitchStatusWatch, .agentConfigurationWatch, .awaitedApprovalsWatch,
              .catalogInstalledWatch, .flowOverviewWatch,

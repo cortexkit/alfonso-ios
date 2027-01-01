@@ -139,6 +139,23 @@ final class AppEnvironment {
     @ObservationIgnored private var mailsAccount: RevocableLease?
     @ObservationIgnored private var mailMachineObservation = UUID()
 
+    @ObservationIgnored private var computerVersionsInstance: ComputerVersions?
+    @ObservationIgnored private var computerVersionsAccount: RevocableLease?
+
+    func computerVersions(for model: ComputersModel) -> ComputerVersions? {
+        guard !deletionGate.isDeleted, !computerClients.isEmpty else { return nil }
+        let leases = pairingLeases
+        guard let id = leases.accountID, leases.account.isLive else { return nil }
+        if let one = computerVersionsInstance, computerVersionsAccount === leases.account { return one }
+        stopComputerVersions()
+        guard let one = try? ComputerVersions(accountID: id, account: leases.account, disk: stores.computerReadings) else { return nil }
+        (computerVersionsInstance, computerVersionsAccount) = (one, leases.account)
+        stores.storesElsewhere.add(one)
+        one.followStatus(model)
+        syncComputerVersions(leases)
+        return one
+    }
+
     var mails: Mails? {
         guard !deletionGate.isDeleted else { return nil }
         let leases = pairingLeases
@@ -783,6 +800,9 @@ final class AppEnvironment {
         let accountID = pairingAccount()
         let sources = !deletionGate.isDeleted && accountID == connectionsAccountID ? computerClients : []
         let paired = Set(PairedComputerList.load().map(\.id))
+        if !accountID.isEmpty, accountID == connectionsAccountID, !deletionGate.isDeleted {
+            stores.computerReadings.retain(only: paired.subtracting(EndedPairings.computers(stores.settings)), account: accountID)
+        }
         bindApprovalStandings(sources.filter { paired.contains($0.computer.id) }, account: accountID)
         revokeObsoleteLeases(accountID: accountID, computers: sources)
         connections.updateComputers(sources.map {
@@ -832,6 +852,7 @@ final class AppEnvironment {
         syncFolderComputers(pairingLeasesInstance)
         syncCatalogComputers(pairingLeasesInstance)
         syncMailComputers(pairingLeasesInstance)
+        syncComputerVersions(pairingLeasesInstance)
         if previous !== pairingLeasesInstance.account || leasedAccountObservation == nil {
             observeLeasedAccount(pairingLeasesInstance)
         }
@@ -872,6 +893,28 @@ final class AppEnvironment {
         mailMachineObservation = UUID()
         mailsInstance?.stop()
         (mailsInstance, mailsAccount) = (nil, nil)
+    }
+
+    private func syncComputerVersions(_ leases: PairingLeases) {
+        guard let id = leases.accountID else { stopComputerVersions(); return }
+        if computerVersionsAccount !== leases.account { stopComputerVersions() }
+        guard let one = computerVersionsInstance else { return }
+        let names = computerDisplayNames
+        let ended = EndedPairings.computers(stores.settings)
+        let saved = PairedComputerList.load().filter { $0.isComplete && !ended.contains($0.id) }
+        one.know(saved.map { computer in
+            let key = computer.id
+            let lease = leases.lease(accountID: id, computerKey: key)
+            let fed = lease?.client as? FedManagementClient
+            // The main computer only matters for the order in which several are updated, and the phone updates none yet.
+            return .init(key: key, name: names.label(for: key) ?? computer.name, main: false, client: fed,
+                         isLive: { lease?.isLive == true && fed?.pairingLifetime.isCurrent == true })
+        })
+    }
+
+    private func stopComputerVersions() {
+        computerVersionsInstance?.forgetAccount()
+        (computerVersionsInstance, computerVersionsAccount) = (nil, nil)
     }
 
     private func catalogComputers(_ leases: PairingLeases) -> [CatalogDriver.Computer] {
@@ -954,6 +997,8 @@ final class AppEnvironment {
         PairedComputerList.save(saved)
         link?.pairingPins.replace(with: saved)
         pairingBatches.pinsDidChange()
+        if !account.isEmpty { stores.computerReadings.retain(only: keys, account: account) }
+        if let pairingLeasesInstance { syncComputerVersions(pairingLeasesInstance) }
     }
 
     @discardableResult
@@ -1107,6 +1152,8 @@ final class AppEnvironment {
     func quiesceDeletedAccount() async {
         guard deletionGate.isDeleted else { return }
         stopMail()
+        stopComputerVersions()
+        stores.computerReadings.clear()
         bindApprovalStandings([], account: "")
         revokeObsoleteLeases(accountID: nil, computers: [])
         if let quiescingDeletedAccount { await quiescingDeletedAccount.value; return }

@@ -69,6 +69,8 @@ extension FedManagementClient {
         FedOperation.restoreTodoSet.rawValue: "callosum",
         FedOperation.computerPageRead.rawValue: "callosum",
         FedOperation.computerPageWatch.rawValue: "callosum",
+        FedOperation.computerRead.rawValue: "callosum",
+        FedOperation.computerNotes.rawValue: "callosum",
         FedOperation.phoneRename.rawValue: "callosum",
         FedOperation.phoneUnpair.rawValue: "callosum",
         FedOperation.phoneIntroduce.rawValue: "callosum",
@@ -209,6 +211,7 @@ extension FedManagementClient {
     /// `producer_ref`), and the phone decodes them as its published samples
     /// spell them.
     static let verbatimReplyOperations = Set<String>([
+        FedOperation.computerRead.rawValue, FedOperation.computerNotes.rawValue,
         // The library all of CortexKit's apps share reads these itself.
         FedOperation.sessionChatWatch.rawValue,
         FedOperation.sessionChatRead.rawValue,
@@ -408,6 +411,7 @@ extension FedManagementClient {
     /// identity fields would both get the call refused and name the wrong
     /// session.
     static let identityFreeOperations = Set<String>([
+        FedOperation.computerRead.rawValue, FedOperation.computerNotes.rawValue,
         FedOperation.askKeepForLater.rawValue, FedOperation.askReopen.rawValue,
         // The paired route identifies the person whose profile is being read or edited.
         FedOperation.userGet.rawValue,

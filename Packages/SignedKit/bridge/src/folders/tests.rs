@@ -36,7 +36,7 @@ fn heard(core: &mut Core<RulesFolders>, read: &Value, body: &Value) -> Value {
 }
 
 fn recorded(file: &str, name: &str) -> Value {
-    sample(&format!("projects-place-v1.17/{file}.json"))
+    sample(&format!("projects-place-v1.18/{file}.json"))
         .as_array_mut()
         .unwrap()
         .iter_mut()

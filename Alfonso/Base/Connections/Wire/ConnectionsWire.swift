@@ -4,6 +4,7 @@ package enum ConnectionsWire {
     package static let moduleID = "plexus"
     package static let operationNames: Set<String> = [
         FedOperation.connectionsOverview.rawValue,
+        FedOperation.connectionsWatch.rawValue,
         FedOperation.policiesList.rawValue,
         FedOperation.auditList.rawValue,
         FedOperation.policiesSet.rawValue,
