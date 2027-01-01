@@ -398,7 +398,7 @@ struct WildCreatureTests {
     }
 
     @Test func aNewFonsosCreatureHasTheLibrarysNewestWildVersion() throws {
-        let avatar = HiringForm.wildAvatar(seed: "new")
+        let avatar = HiringLookSheet.creature(seed: "new", type: wildAvatarType)
         let wild = try #require(avatarTypes().first { $0.wire == avatar.type })
         #expect(avatar.version == Int(wild.currentVersion) && avatar.version == 6)
     }

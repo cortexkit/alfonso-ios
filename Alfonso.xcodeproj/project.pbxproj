@@ -1505,6 +1505,7 @@
 		82E084C5831D32285F395D6E /* PlanPricesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F156BF3AA91BE12606B17E5 /* PlanPricesTests.swift */; };
 		82E0A4FED23CCC76E651A44D /* SummarizerProgressTests+Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18E2D15D50505D132ACF6959 /* SummarizerProgressTests+Support.swift */; };
 		82E15AEF3D36A41515EE7369 /* ShellOutputModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6AE87FED396EA1CF0DDE36F5 /* ShellOutputModel.swift */; };
+		82EA14CD78C45A8EEE0E3936 /* HiringLookSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5991E4473CED65DDB3AA3A29 /* HiringLookSheet.swift */; };
 		82EA16A68403DB0D655FCC3E /* Shells.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 993478E5202FC1F0708A80A3 /* Shells.xcstrings */; };
 		82F3F965974F869B97451DA6 /* AddComputerSigning.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51478C62AD73033E322FAD9 /* AddComputerSigning.swift */; };
 		82F4693BFB9B2791C8707B6B /* AgentDetailsPageTests+Support.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7ADE4B1141649E0E60042A50 /* AgentDetailsPageTests+Support.swift */; };
@@ -4683,6 +4684,7 @@
 		597033D6D740C2B9A6638609 /* DockMagnifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DockMagnifier.swift; sourceTree = "<group>"; };
 		5983D78A74D201D06D62027B /* AddComputerSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddComputerSession.swift; sourceTree = "<group>"; };
 		59889C3C16395430D887374E /* AlfonsoParts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlfonsoParts.swift; sourceTree = "<group>"; };
+		5991E4473CED65DDB3AA3A29 /* HiringLookSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HiringLookSheet.swift; sourceTree = "<group>"; };
 		59A2688B641979D00F46E596 /* AppVersionHelloTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppVersionHelloTests.swift; sourceTree = "<group>"; };
 		59C27F7220472D35918AA250 /* ComputerMovePageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComputerMovePageTests.swift; sourceTree = "<group>"; };
 		59D1924F9A8661AAECEADA76 /* AccountDeletionRequestReply.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountDeletionRequestReply.swift; sourceTree = "<group>"; };
@@ -10728,6 +10730,7 @@
 				256B8BA3454B9B762FAC1E41 /* HiringChoices.swift */,
 				125A89262F7A09F30E681E3F /* HiringFlow.swift */,
 				4186EE33D864CB710F079C26 /* HiringForm.swift */,
+				5991E4473CED65DDB3AA3A29 /* HiringLookSheet.swift */,
 				141F4BA51BF64487E91DE926 /* HiringPickerSheet.swift */,
 				7D2522149A57624D51A8FEFD /* HiringPlaceList.swift */,
 				56F4464F1AE8469308CB3892 /* HiringPlacesReading.swift */,
@@ -13059,6 +13062,7 @@
 				84F8F952AABEB86CD5E8D26E /* HiringChoices.swift in Sources */,
 				1B3C7FFC3A49CCD79DDC168C /* HiringFlow.swift in Sources */,
 				1CB3912B8D49C5B128D1C273 /* HiringForm.swift in Sources */,
+				82EA14CD78C45A8EEE0E3936 /* HiringLookSheet.swift in Sources */,
 				71960355EDF081171C845738 /* HiringPickerSheet.swift in Sources */,
 				C55CD7B553938E866F7AA30F /* HiringPlaceList.swift in Sources */,
 				41B01CB573CDB4910BEFB0E3 /* HiringPlacesReading.swift in Sources */,

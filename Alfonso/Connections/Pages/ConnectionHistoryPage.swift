@@ -3,6 +3,8 @@ import UIKit
 final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
     let presentation: ConnectionPresentation
     private let openEntry: (ConnectionPresentation, ConnectionWire.AuditEntry) -> Void
+    /// How many entries the page was last drawn with. Its height says nothing about later ones.
+    private var drawnEntries = 0
 
     init(model: ConnectionsModel, presentation: ConnectionPresentation,
          openEntry: @escaping (ConnectionPresentation, ConnectionWire.AuditEntry) -> Void,
@@ -45,7 +47,7 @@ final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
     private func loadNextIfNearEnd() {
         guard view.window != nil, scroll.bounds.height > 0, scroll.contentSize.height > 0,
               model.history.hasReadPage, model.history.nextCursor != nil, model.history.problem == nil,
-              !model.history.isLoading, !model.history.finished,
+              !model.history.isLoading, !model.history.finished, drawnEntries == model.history.entries.count,
               scroll.contentOffset.y + scroll.bounds.height >= scroll.contentSize.height - 60 else { return }
         model.loadMoreHistory(presentation)
     }
@@ -56,6 +58,7 @@ final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
             return unavailableHistory(layout, in: presentation, retryID: "connection-history-retry")
         }
         let history = model.history
+        drawnEntries = history.entries.count
         if history.nextCursor != nil, history.problem == nil, !history.isLoading {
             // A short page may not fill the viewport enough to generate a scroll event.
             Task { @MainActor [weak self] in self?.loadNextIfNearEnd() }

@@ -73,6 +73,24 @@
         }
       }
     },
+    "hire_change_look": {
+      "comment": "For VoiceOver: the new Fonso's creature, whose tap opens the page with all types.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change the look"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünümü değiştir"
+          }
+        }
+      }
+    },
     "hire_choose": {
       "comment": "In place of a project or workspace that isn't picked yet. A tap opens the list.",
       "extractionState": "manual",
@@ -267,6 +285,168 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tür"
+          }
+        }
+      }
+    },
+    "hire_look": {
+      "comment": "The title of the page on which the type of a new Fonso's creature is picked.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Look"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Görünüm"
+          }
+        }
+      }
+    },
+    "hire_look_drawn_heads": {
+      "comment": "A type of creature: heads drawn with a pen.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drawn heads"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Çizim kafalar"
+          }
+        }
+      }
+    },
+    "hire_look_folded_paper": {
+      "comment": "A type of creature: animals folded from paper.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folded paper"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katlanmış kâğıt"
+          }
+        }
+      }
+    },
+    "hire_look_knitted_toys": {
+      "comment": "A type of creature: toys made of wool.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knitted toys"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Örgü oyuncaklar"
+          }
+        }
+      }
+    },
+    "hire_look_pixel_critters": {
+      "comment": "A type of creature: small animals made of pixels.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pixel critters"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Piksel yaratıklar"
+          }
+        }
+      }
+    },
+    "hire_look_small_robots": {
+      "comment": "A type of creature.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Small robots"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Küçük robotlar"
+          }
+        }
+      }
+    },
+    "hire_look_sprouts": {
+      "comment": "A type of creature: soft, plant-like beings.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sprouts"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filizler"
+          }
+        }
+      }
+    },
+    "hire_look_wild": {
+      "comment": "A type of creature: wild, free shapes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wild"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yabani"
+          }
+        }
+      }
+    },
+    "hire_look_wild_plus": {
+      "comment": "A type of creature: richer than Wild.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wild++"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yabani++"
           }
         }
       }

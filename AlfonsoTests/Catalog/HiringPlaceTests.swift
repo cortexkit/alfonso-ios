@@ -1,3 +1,4 @@
+import AvatarKit
 import SubcFed
 import Testing
 import UIKit
@@ -215,6 +216,37 @@ struct HiringPlaceTests {
         #expect(!base.texts(in: form.view).contains("Asking Studio…"))
     }
 
+    /// The tiles show one creature in every type, so picking a type changes nothing else about it.
+    @Test func theTypeOfTheCreatureIsPickedFromItsPicture() async throws {
+        let stage = try await Self.stage(Self.places)
+        defer { stage.base.close() }
+        let first = stage.form.draftAvatar
+        #expect(first.type == "creature.wild")
+        try stage.base.press("Change the look", in: stage.form.view)
+        try await stage.base.waitForPresentation(from: stage.form)
+        let sheet = try #require(stage.form.presentedViewController as? HiringLookSheet)
+        sheet.view.layoutIfNeeded()
+        for type in avatarTypes() {
+            let tile = try #require(stage.base.control(HiringLookSheet.name(ofType: type.wire), in: sheet.view), "\(type.wire)")
+            #expect(tile.accessibilityTraits.contains(.selected) == (type.wire == first.type))
+        }
+
+        try stage.base.press("Knitted toys", in: sheet.view)
+        let knitted = stage.form.draftAvatar
+        #expect(knitted.type == "creature.knitted-toys" && knitted.genome == first.genome)
+        #expect(knitted.version == avatarTypes().first { $0.wire == knitted.type }.map { Int($0.currentVersion) })
+        #expect(await WatchTestSupport.eventually { stage.form.avatarImage != nil })
+        #expect(stage.value("Change the look") == "Knitted toys")
+
+        sheet.view.layoutIfNeeded()
+        try stage.base.press("Another look", in: sheet.view)
+        #expect(stage.form.draftAvatar.type == knitted.type && stage.form.draftAvatar.genome != knitted.genome)
+        await stage.base.dismiss(sheet)
+        let last = stage.form.draftAvatar
+        try stage.base.press("Another look", in: stage.form.view)
+        #expect(stage.form.draftAvatar.type == last.type && stage.form.draftAvatar.genome != last.genome)
+    }
+
     @Test(.enabled(if: TestRenders.isEnabled), arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge], [UIUserInterfaceStyle.light, .dark])
     func pictures(_ size: UIContentSizeCategory, _ style: UIUserInterfaceStyle) async throws {
         let output = try #require(try TestRenders.folder("new-fonso"))
@@ -247,7 +279,12 @@ struct HiringPlaceTests {
         let workspaces = try await stage.open("Workspace")
         try await take("5-workspaces")
         try await stage.pick("Home", in: workspaces)
-        _ = try await stage.open("Model")
+        let models = try await stage.open("Model")
         try await take("6-models")
+        await stage.base.dismiss(models)
+        try stage.base.press("Change the look", in: stage.form.view)
+        try await stage.base.waitForPresentation(from: stage.form)
+        try await take("7-look")
+        #expect(UIKitComparison.truncations(in: stage.base.window).isEmpty)
     }
 }

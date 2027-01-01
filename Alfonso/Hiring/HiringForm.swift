@@ -1,6 +1,5 @@
 import AvatarKit
 import UIKit
-import AvatarStage
 import SignedKit
 import SubcChatAskSupport
 
@@ -77,7 +76,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     private var models: [HeadModelChoice] = []
     private var model: HiringWire.Model?
     private var reportsTo: String?
-    private var draftAvatar: ResolvedAgentAvatar
+    private(set) var draftAvatar: ResolvedAgentAvatar
     private(set) var avatarImage: UIImage?
 
     /// A form for one place.
@@ -107,7 +106,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         persona = proposal?.decision.rawPersona ?? .string(HiringWire.StandardPersona.olderID)
         harness = proposal?.decision.harness ?? HarnessMoveWords.Harness.modelRunner.rawValue
         model = proposal?.decision.model.map { .init(provider: $0.provider, model: $0.model) }
-        draftAvatar = Self.wildAvatar(seed: avatarSeed)
+        draftAvatar = HiringLookSheet.creature(seed: avatarSeed, type: wildAvatarType)
         suggestion = seat.map { Self.suggestedName(for: $0.place, knownNames: knownNames) } ?? ""
         super.init(title: Self.title(isWorkspaceHead: seat?.place.isWorkspace == true), closes: true)
         PaperSheetStyle.apply(to: self)
@@ -337,23 +336,11 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         return ""
     }
 
-    /// A new creature, drawn and saved at the version the library gives new
-    /// avatars.
-    static func wildAvatar(seed: String) -> ResolvedAgentAvatar {
-        let kind = AvatarStageCast.Kind.wildV4
-        let specimen = AvatarStageCast.Seed(id: seed, kind: kind).creature()
-        let genome = Data(specimen.genome).map { String(format: "%02x", $0) }.joined()
-        let version = avatarTypes().first { $0.wire == kind.type }?.currentVersion ?? kind.version
-        return ResolvedAgentAvatar(agentId: seed, fingerprint: seed, genome: genome,
-                                  type: kind.type, version: Int(version))
-    }
-
     private func prepareAvatar() {
-        let request = AvatarRenderer.Request(avatar: draftAvatar, size: CGSize(width: 96, height: 96), scale: 3)
-        let fingerprint = draftAvatar.fingerprint
+        let avatar = draftAvatar, request = HiringLookSheet.picture(of: avatar, side: Self.creatureSide)
         Task { [weak self] in
             await AvatarRenderer.shared.prepare([request])
-            guard let self, draftAvatar.fingerprint == fingerprint else { return }
+            guard let self, draftAvatar == avatar else { return }
             avatarImage = AvatarRenderer.shared.cachedImage(request)
             redraw()
         }
@@ -368,8 +355,19 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     func attemptedGuardedDismissal() { unsaved.close() }
 
     private func anotherAvatar() {
+        take(HiringLookSheet.creature(seed: UUID().uuidString, type: draftAvatar.type))
+    }
+
+    private func pickLook() {
+        guard !sending else { return }
+        view.endEditing(true)
+        present(HiringLookSheet(avatar: draftAvatar) { [weak self] in self?.take($0) }, animated: true)
+    }
+
+    private func take(_ avatar: ResolvedAgentAvatar) {
+        guard !sending else { return }
         hasChosen = true
-        draftAvatar = Self.wildAvatar(seed: UUID().uuidString)
+        draftAvatar = avatar
         avatarImage = nil
         redraw()
         prepareAvatar()
@@ -693,6 +691,19 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         return String(localized: .Hiring.hireWorksIn(folders: folders.joined(separator: ", ")))
     }
 
+    private static let creatureSide: CGFloat = 64
+
+    /// The pencil says that a tap opens the page with the other types.
+    private func creature(_ layout: HiringLayout) -> MenuBox {
+        let side = Self.creatureSide, badge: CGFloat = 24
+        let pencil = MenuBox.icon("pencil", size: 11, weight: .bold, color: PaperPalette.paper)
+        let mark = MenuBox.positioned([(pencil, CGPoint(x: (badge - pencil.size.width) / 2, y: (badge - pencil.size.height) / 2))], width: badge, height: badge)
+            .card(.init(radius: badge / 2, fill: PaperPalette.ink, border: .init(width: 2, color: PaperPalette.card)))
+        return MenuBox.positioned([(layout.creature(avatarImage, side: side), .zero), (mark, CGPoint(x: side - badge + 2, y: side - badge))],
+                                  width: side + 2, height: side)
+            .action(String(localized: .Hiring.hireChangeLook), value: HiringLookSheet.name(ofType: draftAvatar.type)) { [weak self] in self?.pickLook() }
+    }
+
     override func boxes(_ layout: HiringLayout) -> (content: MenuBox, footer: MenuBox) {
         func editor(_ input: UITextView, slot: UIView, width: CGFloat, style: UIFont.TextStyle = .subheadline, strong: Bool = false) -> MenuBox {
             let font = PaperText.font(style, category: layout.category, weight: strong ? .semibold : .regular)
@@ -707,7 +718,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         }
         let another = layout.words(String(localized: .Hiring.hireAnotherLook), width: layout.inside / 3, weight: .semibold, color: PaperPalette.info)
             .action(String(localized: .Hiring.hireAnotherLook)) { [weak self] in self?.anotherAvatar() }
-        let looks = layout.row(leading: layout.creature(avatarImage, side: 50), trailing: layout.category.isAccessibilityCategory ? nil : another) { width in
+        let looks = layout.row(leading: creature(layout), trailing: layout.category.isAccessibilityCategory ? nil : another) { width in
             .column([layout.note(String(localized: .Hiring.hireName), width: width),
                      editor(nameEditor, slot: nameSlot, width: width, style: .headline, strong: true)]
                 + (layout.category.isAccessibilityCategory ? [another] : []), gap: 2)

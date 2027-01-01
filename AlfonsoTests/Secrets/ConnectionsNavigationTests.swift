@@ -57,6 +57,41 @@ import UIKit
         #expect(await client.writes.isEmpty)
     }
 
+    /// Until the new rows are drawn, the page still has the size of the short one before them, and any place in it looks like the end.
+    @Test func theNextPageOfTheHistoryIsReadOnlyAtTheEndOfTheDrawnOne() async throws {
+        let client = ConnectionsFixtureClient()
+        await client.respond(.connectorsList, .body(ConnectionsFixture.data(["rows": []])))
+        var noKey: [String: Any] = ConnectionsFixture.row(id: "local-mcp", name: "Local files")
+        noKey["credential"] = NSNull()
+        await client.respond(.connectionsOverview, .body(ConnectionsFixture.data(["connections": [noKey]])))
+        let (environment, router) = makeRouter([client.source])
+        let host = try ConnectionsPageHost(router.navigation)
+        defer { router.stop(); host.close() }
+        let model = environment.connections
+        UIView.performWithoutAnimation { router.open(.signIns(.overview())) }
+        try await readTestProgress { host.view(label: "Local files") != nil }
+        try host.tap(label: "Local files")
+        try await readTestProgress { model.recent.hasReadPage }
+        try host.tap("connection-see-all")
+        try await readTestProgress { model.history.hasReadPage }
+        let page = try #require(router.navigation.topViewController as? ConnectionHistoryPage)
+        try await settle(router.navigation)
+
+        let fifty = try JSONDecoder().decode(ConnectionWire.AuditPage.self, from: audit(1...50, cursor: 50))
+        var history = ConnectionHistory()
+        history.apply(.loaded(fifty), requested: nil)
+        model.history = history
+        page.scrollViewDidScroll(page.scroll)
+        #expect(!model.history.isLoading)
+
+        try await readTestProgress { page.view.layoutIfNeeded(); return page.scroll.contentSize.height > page.scroll.bounds.height }
+        #expect(!model.history.isLoading)
+        page.scroll.setContentOffset(CGPoint(x: 0, y: page.scroll.contentSize.height - page.scroll.bounds.height), animated: false)
+        try await readTestProgress { model.history.finished }
+        let cursors = await client.calls.filter { $0.method == FedOperation.auditList.rawValue }.compactMap { $0.params["cursor"] as? UInt64 }
+        #expect(cursors == [50])
+    }
+
     @Test func aRetainedBindingRejectsRowPairingAndAccountReplacement() async throws {
         let client = ConnectionsFixtureClient()
         let other = ConnectionsFixtureClient("studio")
@@ -598,7 +633,7 @@ import UIKit
             let scene = host.window.windowScene.map { "\($0.activationState.rawValue)" } ?? "none"
             return """
                 the history wasn't read: selected \(model.selectedKey.map { "\($0)" } ?? "nothing"), details \(model.detailState), \
-                loading \(model.history.isLoading), problem \(model.history.problem.map { "\($0)" } ?? "none"), \
+                \(model.history.entries.count) entries, loading \(model.history.isLoading), problem \(model.history.problem.map { "\($0)" } ?? "none"), \
                 current visit \(model.presentation.map(model.isCurrentVisit) ?? false), accepted \(model.presentation.map(model.accepts) ?? false), \
                 open \(model.showsHistory), the page's visit current \(model.isCurrentVisit(history.presentation)), \
                 \(audits) audit reads before, scene \(scene), on top \(navigation.topViewController === history), \
