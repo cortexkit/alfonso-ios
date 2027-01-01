@@ -16,6 +16,8 @@ final class QRPairingController: UIViewController {
     private var fixtureCapture: ((Bool) -> Void)?
     #endif
     private var camera: CameraAccess
+    /// A code that the person has scanned or copied already. The page starts with it and needs the camera only for another one.
+    var given: String?
     private var cameraMissing = false
     private var phoneFingerprint: String?
     private var scanner: QRCodeScannerController?
@@ -84,15 +86,22 @@ final class QRPairingController: UIViewController {
             let fingerprint = await QRPairingModel.phoneFingerprint()
             guard let self, !Task.isCancelled else { return }
             phoneFingerprint = fingerprint
-            if camera == .notAsked { camera = await CameraAccess.request() }
-            guard !Task.isCancelled else { return }
-            view.setNeedsLayout()
+            await askForCamera()
         }
+    }
+
+    private func askForCamera() async {
+        if camera == .notAsked, given == nil, model.step == .scanning { camera = await CameraAccess.request() }
+        if !Task.isCancelled { view.setNeedsLayout() }
     }
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         updateSceneActivity()
+        if let code = given {
+            given = nil
+            model.startScan(code)
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -123,7 +132,7 @@ final class QRPairingController: UIViewController {
     }
 
     private func updateCapture() {
-        scanner?.setRunning(visible && sceneActive && model.step == .scanning)
+        scanner?.setRunning(visible && sceneActive && model.step == .scanning && given == nil)
     }
 
     override func viewDidLayoutSubviews() {
@@ -216,6 +225,7 @@ final class QRPairingController: UIViewController {
 
     private func currentRoute() -> Route {
         _ = model.scanToken
+        guard given == nil else { return .ceremony(.checking) }
         return model.step == .scanning ? .scanner(camera, missing: cameraMissing) : .ceremony(model.step)
     }
 
@@ -359,7 +369,10 @@ private extension QRPairingController {
             .text(copy, menu.scaled(MenuFurnitureLayout.rounded(20, .semibold), .title3), PaperPalette.ink, width: menu.width)
         }
         func scanAgain(_ kind: PaperButton.Kind = .primary, _ title: String = String(localized: .Pairing.scanAgain)) -> MenuBox {
-            menu.button(title, kind) { [weak model] in model?.scanAgain() }.inset(top: kind == .primary ? 10 : 0)
+            menu.button(title, kind) { [weak self] in
+                self?.model.scanAgain()
+                Task { await self?.askForCamera() }
+            }.inset(top: kind == .primary ? 10 : 0)
         }
         switch step {
         case .scanning, .cancelled:

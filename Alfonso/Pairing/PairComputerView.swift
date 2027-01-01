@@ -286,13 +286,14 @@ final class PairComputerController: PairingPaperPage {
         #else
         let scanner = QRPairingController(model: livePairing())
         #endif
-        presentPairingScanner(scanner) { if let scanned { scanner.model.startScan(scanned) } }
+        scanner.given = scanned
+        presentPairingScanner(scanner)
     }
 
-    func presentPairingScanner(_ scanner: QRPairingController, completion: (() -> Void)? = nil) {
+    func presentPairingScanner(_ scanner: QRPairingController) {
         pairingScanner = scanner
         scanner.modalPresentationStyle = .fullScreen
-        present(scanner, animated: true, completion: completion)
+        present(scanner, animated: true)
     }
 
     private static func save(_ computer: PairedComputer, environment: AppEnvironment, flow: PairingFlowModel) async {

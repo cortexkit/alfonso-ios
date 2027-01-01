@@ -1,5 +1,4 @@
 import SignedKit
-import SubcFed
 import UIKit
 
 extension AppEnvironment {
@@ -43,8 +42,9 @@ extension AppEnvironment {
 /// Opens the page for a new computer's code over the page that offers it.
 @MainActor struct AddComputerOpening {
     let environment: AppEnvironment
-    var openComputers: () -> Void = {}
-    var openComputer: (_ key: String) -> Void = { _ in }
+    /// Without these two, the app opens its page of the computers, or the computer's own page.
+    var openComputers: (() -> Void)?
+    var openComputer: ((_ key: String) -> Void)?
     /// Opens the page that removes a computer from the account, also one that this phone isn't paired with. Nil where that computer's own page
     /// leads there.
     var openRemoval: ((RemoveComputerTarget) -> Void)?
@@ -63,6 +63,7 @@ extension AppEnvironment {
 
     func present(_ driver: AddComputerDriver, over presenter: UIViewController, ended: @escaping () -> Void = {}) {
         driver.opens()
+        let openComputers = openComputers ?? environment.addComputers.openComputers, openComputer = openComputer ?? environment.addComputers.openComputer
         weak var page: AddComputerPage?
         func leave(then: @escaping () -> Void = {}) {
             let after = {
@@ -71,7 +72,7 @@ extension AppEnvironment {
             }
             if let page { page.dismiss(animated: true, completion: after) } else { after() }
         }
-        let made = AddComputerPage(driver: driver, isOlderCode: { (try? FedPairingQR.parse($0, now: Date())) != nil }) { exit in
+        let made = AddComputerPage(driver: driver) { exit in
             switch exit {
             case .close, .openSettings: leave()
             case .openComputers: leave(then: openComputers)

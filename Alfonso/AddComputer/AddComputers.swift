@@ -44,6 +44,10 @@ final class AddComputers {
     /// Shows the page of one that the person wanted to take back, because that still needs their check. It can be called while the app isn't
     /// in front.
     @ObservationIgnored var bringBack: (AddComputerDriver) -> Void = { _ in }
+    /// The app's own ways to its computers, for a page that has none itself. The first computer's page opens over the pairing pages, and those are
+    /// gone by the time that the person wants to see the computer.
+    @ObservationIgnored var openComputers: () -> Void = {}
+    @ObservationIgnored var openComputer: (_ key: String) -> Void = { _ in }
     /// Opens the page that removes a computer from the account. False when something else stands there or the app isn't in front.
     @ObservationIgnored var openRemoval: (RemoveComputerTarget) -> Bool = { _ in false }
     @ObservationIgnored private var toRemove: RemoveComputerTarget?

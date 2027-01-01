@@ -132,14 +132,17 @@ final class CatalogURLStub: URLProtocol, @unchecked Sendable {
         let headers: [String: String]
         let body: Data
         let gate: CatalogReplyGate?
+        /// Whether the session goes where a redirect points, as it does unless its delegate says no.
+        let isFollowed: Bool
 
         init(url: String, status: Int = 200, headers: [String: String] = [:], body: Data,
-             gate: CatalogReplyGate? = nil) {
+             gate: CatalogReplyGate? = nil, isFollowed: Bool = false) {
             self.url = url
             self.status = status
             self.headers = headers
             self.body = body
             self.gate = gate
+            self.isFollowed = isFollowed
         }
     }
 
@@ -224,7 +227,9 @@ final class CatalogURLStub: URLProtocol, @unchecked Sendable {
             client?.urlProtocol(self, wasRedirectedTo: URLRequest(url: url), redirectResponse: response)
             // If the delegate refuses the redirect, URLSession still needs
             // the response from the original protocol to finish its task.
-            reply(status: next.status, headers: next.headers, body: next.body)
+            // After a redirect that it follows, a second end of the same task
+            // can come before any response, and Foundation crashes on that.
+            if !next.isFollowed { reply(status: next.status, headers: next.headers, body: next.body) }
             return
         }
         if let gate = next.gate {

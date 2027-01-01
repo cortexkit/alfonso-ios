@@ -1057,9 +1057,10 @@ def chats():
         cases = [{"kind": "edit" if tool == "edit" else "read", "now": now, "verb": verb, "what": {"field": "title"},
                   "when": {"field": "action", "is": [step]}}
                  for step, (its, now, verb, *_) in STEPS.items() if its == tool]
-        if tool == "read":
-            for case in cases:
-                case.update(one="page", many="pages", same="title")
+        # How a folded list counts these steps: "Read 1 page", "Put 1 list on the page".
+        for case in cases:
+            one, many = ("list on the page", "lists on the page") if case["when"]["is"] == ["puts"] else ("page", "pages")
+            case.update(one=one, many=many, same="title")
         views[view_pin(tool)] = {"provider": "demo", "reads": [], "templateRevision": 1, "summary": cases,
                                  "recordSchema": {"name": f"demo.{tool}", "revision": 1,
                                                   "fields": {"action": "code", "title": "label"}}}

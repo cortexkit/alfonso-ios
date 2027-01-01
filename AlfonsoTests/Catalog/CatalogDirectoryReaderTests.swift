@@ -125,7 +125,7 @@ struct CatalogDirectoryReaderTests {
             let source = CatalogURLStub.browseURL(cursor: nil)
             let target = "https://catalog.cortexkit.io/v1/connectors/snapshot"
             CatalogURLStub.install([
-                .init(url: source, status: 302, headers: ["Location": target], body: Data()),
+                .init(url: source, status: 302, headers: ["Location": target], body: Data(), isFollowed: true),
                 .init(url: target, body: Data("followed".utf8)),
             ])
             let session = URLSession(configuration: CatalogURLStub.configuration())

@@ -6,7 +6,7 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
     private let model: ConnectionsModel
     private let draftID: UUID
     private let input = UITextField()
-    private let keyboardEdge = UIView()
+    private let keyboardEdge = KeyboardEdge()
     private var switchMessage: String?
     private var submitted: ConnectionRuleDraft?
     private var preparation: Task<Void, Never>?
@@ -43,19 +43,11 @@ final class ConnectionRuleSheet: MenuScrollPage, GuardedPageDismissal {
         input.clearButtonMode = .whileEditing
         input.addAction(UIAction { [weak self] _ in self?.inputChanged() }, for: .editingChanged)
         input.addAction(UIAction { [weak self] _ in self?.input.resignFirstResponder() }, for: .editingDidEndOnExit)
-        keyboardEdge.isHidden = true
-        keyboardEdge.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keyboardEdge)
-        NSLayoutConstraint.activate([
-            keyboardEdge.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            keyboardEdge.topAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            keyboardEdge.widthAnchor.constraint(equalToConstant: 0),
-            keyboardEdge.heightAnchor.constraint(equalToConstant: 0),
-        ])
+        keyboardEdge.follow(in: view)
     }
 
     override func scrollFrame(in content: CGRect) -> CGRect {
-        let edge = keyboardEdge.frame.minY
+        let edge = keyboardEdge.top
         let bottom = edge > content.minY ? min(content.maxY, edge) : content.maxY
         let width = min(content.width, 600)
         return CGRect(x: content.midX - width / 2, y: content.minY, width: width, height: bottom - content.minY)

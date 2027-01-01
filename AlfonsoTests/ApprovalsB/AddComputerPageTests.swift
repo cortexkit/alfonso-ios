@@ -51,6 +51,57 @@ import UIKit
         try look(at: "6-no-passcode", locked, noPasscode)
     }
 
+    /// Somebody who has copied a pairing code puts it into the only field there is.
+    @Test func aPastedPairingCodeGoesToItsOwnScanner() throws {
+        // This one ran out long ago. Only the scanner says so.
+        let code = QRSample.text()
+        let driver = try AddComputerRig().driver()
+        var exits: [AddComputerDriver.Exit] = []
+        let page = AddComputerPage(driver: driver, makesCamera: false) { exits.append($0) }
+        page.loadViewIfNeeded()
+        if driver.page.field != .digits { driver.press(driver.page.main) }
+        page.refresh()
+        let digits = try #require(Self.field(in: page.view))
+        for (text, leaves) in [("4711", false), ("ckpair:1/", false), (String(code.prefix(60)), false), (" \(code)\n", true)] {
+            digits.text = text
+            digits.sendActions(for: .editingChanged)
+            #expect(exits == (leaves ? [.olderCode(code)] : []))
+        }
+    }
+
+    private static func field(in view: UIView) -> UITextField? { view as? UITextField ?? view.subviews.lazy.compactMap(field).first }
+
+    /// The keyboard comes with the page, before anything else changes on it.
+    @Test func theButtonsStandAboveTheKeyboardFromTheStart() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let rig = AddComputerRig(), driver = try rig.driver(), page = AddComputerPage(driver: driver, makesCamera: false) { _ in }
+        if driver.page.field != .digits { driver.press(driver.page.main) }
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = page
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        window.layoutIfNeeded()
+        let digits = try #require(Self.field(in: page.view))
+        // A test machine may have a hardware keyboard, and then iOS shows only an input view of the field's own.
+        digits.resignFirstResponder()
+        digits.inputView = UIInputView(frame: CGRect(x: 0, y: 0, width: 0, height: 300), inputViewStyle: .keyboard)
+        try #require(digits.becomeFirstResponder())
+        try #require(await WatchTestSupport.eventually { page.view.keyboardLayoutGuide.layoutFrame.height >= 300 })
+        let top = page.view.convert(page.view.keyboardLayoutGuide.layoutFrame, to: nil).minY
+        try #require(await WatchTestSupport.eventually {
+            let buttons = UIKitComparison.accessibility(in: window).filter { ["Continue", "Cancel"].contains($0.label) }.compactMap(\.frame)
+            return buttons.count == 2 && buttons.allSatisfy { $0.maxY <= top }
+        })
+        // Another test's page would stand above this keyboard as long as it's on its way down.
+        var isGone = false
+        let gone = NotificationCenter.default.addObserver(forName: UIResponder.keyboardDidHideNotification, object: nil, queue: .main) { _ in
+            MainActor.assumeIsolated { isGone = true }
+        }
+        defer { NotificationCenter.default.removeObserver(gone) }
+        digits.resignFirstResponder()
+        try #require(await WatchTestSupport.eventually { isGone })
+    }
+
     /// The person's finger is on its way to a button when the words change.
     @Test func nothingMovesFromTheQuestionToTheEnd() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)

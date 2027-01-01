@@ -10,7 +10,7 @@ class HiringSheet: UIViewController {
     /// pinned buttons, so a line isn't cut off there and more to read shows.
     let topFade = PaperScrollFade(edge: .top, color: PaperPalette.paper)
     let bottomFade = PaperScrollFade(edge: .bottom, color: PaperPalette.paper)
-    private let keyboardEdge = UIView()
+    private let keyboardEdge = KeyboardEdge()
     private var headingNote: UIView?
     private var pinnedHeader: UIView?
     private var content: UIView?
@@ -82,14 +82,7 @@ class HiringSheet: UIViewController {
         view.addSubview(topFade)
         view.addSubview(bottomFade)
         view.addSubview(titleBar)
-        keyboardEdge.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keyboardEdge)
-        NSLayoutConstraint.activate([
-            keyboardEdge.topAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            keyboardEdge.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            keyboardEdge.widthAnchor.constraint(equalToConstant: 0),
-            keyboardEdge.heightAnchor.constraint(equalToConstant: 0),
-        ])
+        keyboardEdge.follow(in: view)
         registerForTraitChanges([UITraitPreferredContentSizeCategory.self]) { (sheet: HiringSheet, _) in
             sheet.redraw()
         }

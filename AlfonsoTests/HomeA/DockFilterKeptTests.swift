@@ -228,6 +228,11 @@ struct DockFilterKeptTests {
         }))
         #expect(state.message == message)
         #expect(state.detail == detail)
+        let view = HomeEmptyView { _ in }
+        view.state = state
+        let read = (view.accessibilityElements as? [UIView] ?? []).compactMap { ($0 as? UILabel)?.text ?? ($0 as? UIButton)?.configuration?.title }
+        let button = state.action.map { $0 == .showAll ? "Show all Fonsos" : "Open Computers" }
+        #expect(read == [message, detail, button].compactMap { $0 }, "VoiceOver reads only what is there to see")
     }
 
     private let phoneSize = CGSize(width: 390, height: 844)

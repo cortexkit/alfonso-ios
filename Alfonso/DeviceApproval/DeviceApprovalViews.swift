@@ -456,7 +456,7 @@ final class DeviceApprovalCodeCheckSheet: UIViewController {
     private let close: (() -> Void)?
     private let isCurrent: () -> Bool
     private let scroll = UIScrollView()
-    private let keyboardEdge = UIView()
+    private let keyboardEdge = KeyboardEdge()
     private let fieldCard = PaperSurface(style: .init(radius: 18, fill: PaperPalette.card,
         border: .init(width: 0.75, color: PaperPalette.amberLine), shadow: .warm))
     let codeField = UITextField()
@@ -524,15 +524,7 @@ final class DeviceApprovalCodeCheckSheet: UIViewController {
         mismatch.font = DeviceApprovalDrawing.body
         mismatch.textColor = PaperPalette.brick
         mismatch.numberOfLines = 0
-        keyboardEdge.isUserInteractionEnabled = false
-        keyboardEdge.accessibilityElementsHidden = true
-        keyboardEdge.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keyboardEdge)
-        NSLayoutConstraint.activate([
-            keyboardEdge.topAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            keyboardEdge.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            keyboardEdge.widthAnchor.constraint(equalToConstant: 0), keyboardEdge.heightAnchor.constraint(equalToConstant: 0),
-        ])
+        keyboardEdge.follow(in: view)
         updateEntry()
         observeRequest()
     }

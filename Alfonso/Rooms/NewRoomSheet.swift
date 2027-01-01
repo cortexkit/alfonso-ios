@@ -28,6 +28,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
     private let form = UIView()
     private let titleCaption = PaperSectionHeader(String(localized: .Rooms.newRoomCaptionTitle))
     private let titleInput = UITextView()
+    private let keyboardEdge = KeyboardEdge()
     private let titleHint = UILabel()
     private let titleCard = PaperSurface(style: .warm(radius: 18))
     private let titleCount = UILabel()
@@ -80,6 +81,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         header.addSubview(heading)
         header.addSubview(close)
         view.addSubview(picker.view)
+        keyboardEdge.follow(in: view)
         [computerCaption, computerStrip, titleCaption, titleCard, titleFailure, titleCount, joinCaption, joinHint,
          inviteCaption, inviteCount].forEach(form.addSubview)
         [titleInput, titleHint].forEach(titleCard.content.addSubview)
@@ -142,7 +144,7 @@ final class NewRoomSheet: UIViewController, UITextViewDelegate, GuardedPageDismi
         updateButtons(choices: choices, pending: pending, running: running, waiting: waiting)
         guard let action else { return }
         let actionHeight = action.measuredSize(width: width, category: category).height
-        let bottom = min(safe.maxY, view.keyboardLayoutGuide.layoutFrame.minY)
+        let bottom = min(safe.maxY, keyboardEdge.top)
         action.frame = CGRect(x: safe.minX + 20, y: bottom - 14 - actionHeight, width: width, height: actionHeight)
         progress.center = CGPoint(x: action.frame.midX - 57, y: action.frame.midY)
         if running { progress.startAnimating() } else { progress.stopAnimating() }

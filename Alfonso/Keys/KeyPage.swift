@@ -35,7 +35,7 @@ final class KeyPage: UIViewController, UIDocumentPickerDelegate {
     private let readFile: @Sendable (URL) async -> String?
     private let fields: KeyFields?
     private let scroll = UIScrollView()
-    private let keyboardEdge = UIView()
+    private let keyboardEdge = KeyboardEdge()
     private let privacyCover = UIView()
     private weak var scene: UIScene?
     private weak var saveButton: UIControl?
@@ -86,14 +86,7 @@ final class KeyPage: UIViewController, UIDocumentPickerDelegate {
         scroll.contentInsetAdjustmentBehavior = .never
         scroll.keyboardDismissMode = .interactive
         view.addSubview(scroll)
-        keyboardEdge.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keyboardEdge)
-        NSLayoutConstraint.activate([
-            keyboardEdge.topAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            keyboardEdge.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            keyboardEdge.widthAnchor.constraint(equalToConstant: 0),
-            keyboardEdge.heightAnchor.constraint(equalToConstant: 0),
-        ])
+        keyboardEdge.follow(in: view)
         privacyCover.backgroundColor = PaperPalette.paper
         privacyCover.isHidden = true
         privacyCover.isAccessibilityElement = false

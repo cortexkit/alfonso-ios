@@ -340,6 +340,7 @@ final class ReviewNotesBar: UIView {
 class ReviewFormSheetController: ReviewSheetController {
     let form = UIScrollView()
     let fields = UIView()
+    private let keyboardEdge = KeyboardEdge()
     var spacing: CGFloat = 16
     var padding: CGFloat = 20
     override var readingView: UIView { form }
@@ -359,6 +360,7 @@ class ReviewFormSheetController: ReviewSheetController {
         form.keyboardDismissMode = .interactive
         view.addSubview(form)
         form.addSubview(fields)
+        keyboardEdge.follow(in: view)
     }
 
     func setFields(_ items: [ReviewRow]) {
@@ -370,8 +372,7 @@ class ReviewFormSheetController: ReviewSheetController {
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         form.frame = rows.frame
-        let keyboard = view.keyboardLayoutGuide.layoutFrame
-        form.contentInset.bottom = max(view.safeAreaInsets.bottom, view.bounds.maxY - keyboard.minY)
+        form.contentInset.bottom = max(view.safeAreaInsets.bottom, view.bounds.maxY - keyboardEdge.top)
         form.verticalScrollIndicatorInsets.bottom = form.contentInset.bottom
         let key = LayoutKey(width: max(1, form.bounds.width - 2 * padding), category: view.traitCollection.preferredContentSizeCategory)
         if layoutKey != key {

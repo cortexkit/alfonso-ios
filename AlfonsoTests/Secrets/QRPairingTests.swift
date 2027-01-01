@@ -977,6 +977,24 @@ struct QRPairingProveRenderTests: AsyncPredicateTestWaits {
         #expect(await eventually { if case .prove = model.step { return true }; return false })
     }
 
+    /// Somebody who has copied the code, or has scanned it on another page, isn't asked for the camera.
+    @Test func aCodeThatIsGivenNeedsNoCamera() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive })
+        let model = makeModel(.granted)
+        var capture: [Bool] = []
+        let scanner = QRPairingController(model: model, fixtureCamera: .allowed, fixtureCapture: { capture.append($0) })
+        scanner.given = QRSample.text()
+        let window = UIWindow(windowScene: scene)
+        let previousKey = scene.keyWindow
+        window.rootViewController = scanner
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true; window.rootViewController = nil; previousKey?.makeKey() }
+        #expect(await eventually { if case .prove = model.step { return true }; return false })
+        #expect(!capture.contains(true))
+        #expect(scanner.given == nil)
+    }
+
     @Test func cameraStopsOnDeactivationAndRestartsOnlyWhileScanning() async throws {
         let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
             .first { $0.activationState == .foregroundActive })

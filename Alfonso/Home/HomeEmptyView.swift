@@ -141,7 +141,6 @@ final class HomeEmptyView: UIView {
             detailLabel.widthAnchor.constraint(equalTo: column.widthAnchor),
             actionButton.widthAnchor.constraint(lessThanOrEqualTo: column.widthAnchor),
         ])
-        accessibilityElements = [messageLabel, detailLabel, actionButton]
         showState()
     }
 
@@ -153,6 +152,8 @@ final class HomeEmptyView: UIView {
         detailLabel.text = state.detail
         detailLabel.isHidden = state.detail == nil
         actionButton.isHidden = state.action == nil
+        // VoiceOver reads what stands in this list, hidden or not.
+        accessibilityElements = [messageLabel, detailLabel, actionButton].filter { !$0.isHidden }
         if let column = messageLabel.superview as? UIStackView {
             column.setCustomSpacing(detailLabel.isHidden ? 16 : 6, after: messageLabel)
         }

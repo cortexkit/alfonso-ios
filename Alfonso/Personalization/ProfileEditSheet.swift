@@ -16,6 +16,7 @@ final class ProfileEditSheet: UIViewController, UITextFieldDelegate, GuardedPage
     private let closeButton = UIButton(type: .system)
     private let headerLine = UIView()
     private let input = UITextField()
+    private let keyboardEdge = KeyboardEdge()
     private let fieldSurface = ProfileStyle.surface(radius: 14)
     private let choiceSurface = ProfileStyle.surface(radius: 18)
     private let saveButton = UIButton(type: .system)
@@ -45,6 +46,7 @@ final class ProfileEditSheet: UIViewController, UITextFieldDelegate, GuardedPage
         scroll.contentInsetAdjustmentBehavior = .never
         scroll.keyboardDismissMode = .interactive
         view.addSubview(scroll)
+        keyboardEdge.follow(in: view)
         [closeButton, headingLabel, headerLine, errorLabel, saveButton].forEach(scroll.addSubview)
 
         closeButton.accessibilityLabel = String(localized: .Personalization.verifyClose)
@@ -194,8 +196,7 @@ final class ProfileEditSheet: UIViewController, UITextFieldDelegate, GuardedPage
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
         let safe = view.safeAreaLayoutGuide.layoutFrame
-        let keyboardY = view.keyboardLayoutGuide.layoutFrame.minY
-        scroll.setFrameKeepingBounce(CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: max(0, min(safe.maxY, keyboardY) - safe.minY)))
+        scroll.setFrameKeepingBounce(CGRect(x: safe.minX, y: safe.minY, width: safe.width, height: max(0, min(safe.maxY, keyboardEdge.top) - safe.minY)))
         let width = scroll.bounds.width
         guard width > 40 else { return }
         let category = traitCollection.preferredContentSizeCategory

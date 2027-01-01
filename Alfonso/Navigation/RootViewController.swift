@@ -155,12 +155,12 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         showSpinner()
         observeProtectedData()
         if environment.pages.account {
+            environment.addComputers.openComputers = { [weak self] in self?.router.open(.computers) }
+            environment.addComputers.openComputer = { [weak self] in self?.router.open(.computer(.computer(computerKey: $0))) }
             environment.addComputers.bringBack = { [weak self] driver in
                 // Over anything else the bell has it.
                 guard let self, sceneState == .foregroundActive, presentedViewController == nil else { return }
-                AddComputerOpening(environment: environment, openComputers: { [weak self] in self?.router.open(.computers) },
-                                   openComputer: { [weak self] in self?.router.open(.computer(.computer(computerKey: $0))) },
-                                   openRemoval: { [weak self] in self?.offerComputerRemoval($0, didRemove: {}) },
+                AddComputerOpening(environment: environment, openRemoval: { [weak self] in self?.offerComputerRemoval($0, didRemove: {}) },
                                    olderScanner: { _ in }).present(driver, over: self)
             }
             environment.addComputers.openRemoval = { [weak self] in

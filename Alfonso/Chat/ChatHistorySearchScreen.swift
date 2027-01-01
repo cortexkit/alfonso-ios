@@ -68,7 +68,7 @@ final class ChatSearchResults: ChatSidePage {
     private let now: () -> Date
     private let initialQuery: String
     private var header: ChatSearchHeader?
-    private let keyboardEdge = UIView()
+    private let keyboardEdge = KeyboardEdge()
     private var content: Content?
     private var debounce: Task<Void, Never>?
     var close: (() -> Void)?
@@ -95,15 +95,7 @@ final class ChatSearchResults: ChatSidePage {
         bottomPadding = 20
         list.gap = 12
         list.keyboardDismissMode = .onDrag
-        keyboardEdge.isHidden = true
-        keyboardEdge.translatesAutoresizingMaskIntoConstraints = false
-        view.addSubview(keyboardEdge)
-        NSLayoutConstraint.activate([
-            keyboardEdge.topAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor),
-            keyboardEdge.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            keyboardEdge.widthAnchor.constraint(equalToConstant: 0),
-            keyboardEdge.heightAnchor.constraint(equalToConstant: 0),
-        ])
+        keyboardEdge.follow(in: view)
         refresh()
     }
 

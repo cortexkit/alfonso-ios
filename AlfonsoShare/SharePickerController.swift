@@ -20,6 +20,7 @@ final class SharePickerController: UIViewController {
     private var completion: Task<Void, Never>?
     private var isOnScreen = false
     private let sendButton = ShareSendControl()
+    private let keyboardEdge = KeyboardEdge()
     private let cancelButton = ShareCancelControl()
     private lazy var cancelItem = UIBarButtonItem(customView: cancelButton)
 
@@ -59,6 +60,7 @@ final class SharePickerController: UIViewController {
         form.frame = view.bounds
         form.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.addSubview(form)
+        keyboardEdge.follow(in: view)
         cancelButton.addAction(UIAction { [weak self] _ in self?.onCancel() }, for: .touchUpInside)
         sendButton.addAction(UIAction { [weak self] _ in self?.sendOrDone() }, for: .touchUpInside)
         navigationItem.rightBarButtonItem = UIBarButtonItem(customView: sendButton)
@@ -82,8 +84,7 @@ final class SharePickerController: UIViewController {
 
     override func viewDidLayoutSubviews() {
         super.viewDidLayoutSubviews()
-        let keyboard = view.keyboardLayoutGuide.layoutFrame.minY
-        form.setKeyboardInset(max(0, view.bounds.height - view.safeAreaInsets.bottom - keyboard))
+        form.setKeyboardInset(max(0, view.bounds.height - view.safeAreaInsets.bottom - keyboardEdge.top))
     }
 
     private func observe() {

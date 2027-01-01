@@ -4023,6 +4023,7 @@ targets:
       - path: Alfonso/Base/Shared/UIKit/PaperPalette.swift
       - path: Alfonso/Base/Shared/UIKit/PaperSurface.swift
       - path: Alfonso/Base/Shared/UIKit/PaperText.swift
+      - path: Alfonso/Base/Shared/UIKit/KeyboardEdge.swift
       - path: Alfonso/Base/Shared/UIKit/CreatureImageView.swift
       - path: Alfonso/Base/Push/NotificationPicture.swift
       - path: Alfonso/Base/Fed/HexEncoding.swift

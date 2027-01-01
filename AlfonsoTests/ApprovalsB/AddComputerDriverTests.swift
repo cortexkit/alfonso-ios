@@ -152,10 +152,9 @@ import Testing
         rig.service.asksFor(device: device, key: key)
         let driver = try await rig.asked()
         driver.press(driver.page.main)
-        try #require(await WatchTestSupport.eventually { rig.exchange.decisions.count == 1 && driver.page.main?.works != false })
+        try #require(await WatchTestSupport.eventually { rig.exchange.saidNo }, "the new computer hears that nothing comes of it")
         await WatchTestSupport.settle()
         #expect(rig.look.looks == 0)
-        #expect(rig.exchange.saidNo, "the new computer hears that nothing comes of it")
         #expect(!rig.service.asked.contains("approve") && !rig.service.asked.contains("statement") && rig.takenIn.isEmpty)
     }
 

@@ -284,6 +284,28 @@ import UIKit
         #expect(rig.takenOut == [Self.newKey] && rig.look.looks == 2 && rig.store.load().isEmpty)
     }
 
+    /// The first computer is added over the pairing pages. Those know no way to it and are gone once it's there.
+    @Test func thePageOfTheFirstComputerLeadsToItThroughTheApp() async throws {
+        let scene = try #require(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let rig = AddComputerRig(), window = UIWindow(windowScene: scene), under = UIViewController()
+        let environment = AppEnvironment(managementClient: FixtureManagementClient(), transportDescription: "Fixture",
+            enrollmentService: FixtureEnrollmentService(), localNetworkWarmer: FixtureLocalNetworkPermissionWarmer(),
+            pairingStateStore: InMemoryPairingStateStore())
+        var opened: [String] = []
+        environment.addComputers.openComputer = { opened.append($0) }
+        window.rootViewController = under
+        window.makeKeyAndVisible()
+        defer { window.isHidden = true }
+        let driver = try await rig.asked(rig.driver())
+        AddComputerOpening(environment: environment, olderScanner: { _ in }).present(driver, over: under)
+        driver.press(driver.page.main)
+        try #require(await WatchTestSupport.eventually { driver.title == "“Juniper studio” is added" })
+        await driver.settleOwn()
+        driver.press(driver.page.second)
+        try #require(await WatchTestSupport.eventually { !opened.isEmpty })
+        #expect(opened == [Self.newKey] && under.presentedViewController == nil)
+    }
+
     /// Taking back needs the person's check, and that may only come up where somebody has the page in front of them.
     @Test func aRemovalWaitsForThePersonAndIsNeverForgotten() async throws {
         let rig = AddComputerRig(), additions = additions(rig)

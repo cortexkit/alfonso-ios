@@ -77,7 +77,8 @@ final class AddComputerSheet: UINavigationController, UINavigationControllerDele
         let scanner = QRPairingController(model: model)
         #endif
         scanner.modalPresentationStyle = .fullScreen
-        present(scanner, animated: true) { if let scanned { model.startScan(scanned) } }
+        scanner.given = scanned
+        present(scanner, animated: true)
     }
 
     private func open(_ route: AddComputerRoute) {

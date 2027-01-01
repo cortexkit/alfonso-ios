@@ -725,6 +725,17 @@ struct DemoWorldChatTests {
         }
     }
 
+    /// Without these words, the line over folded steps names the tool: "Called webfetch".
+    @Test func everyStepCanBeCountedInWords() throws {
+        let chat = try FollowedChat(session: StudioWorld.fonso("Cedar").session)
+        let body = try #require(JSONSerialization.jsonObject(with: chat.call(.displayViews)) as? [String: [String: [String: Any]]])
+        let views = try #require(body["views"]).values.filter { $0["provider"] as? String == "demo" }
+        #expect(views.count == 4)
+        for step in views.flatMap({ $0["summary"] as? [[String: Any]] ?? [] }) {
+            #expect(step["one"] is String && step["many"] is String, "\(step["verb"] ?? "")")
+        }
+    }
+
     // MARK: Answered means gone
 
     /// The question and the card can still be opened by themselves, and a

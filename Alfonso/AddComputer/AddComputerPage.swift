@@ -1,4 +1,5 @@
 import SignedKit
+import SubcFed
 import UIKit
 
 /// The page on which a person adds a new computer by its code. The shared rules say what stands here (`AddPage.Page`); this only draws it,
@@ -13,6 +14,7 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
     private let topFade = PaperScrollFade(edge: .top, color: PaperPalette.paper)
     private let bottomFade = PaperScrollFade(edge: .bottom, color: PaperPalette.paper)
     private let digits = UITextField()
+    private let keyboardEdge = KeyboardEdge()
     private var camera: QRCodeScannerController?
     private var drawn: (page: AddPage.Page, size: UIContentSizeCategory, minute: Int)?
     private var hasClosed = false
@@ -21,10 +23,9 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
     private var steady: (card: AddComputerSteadyPart?, second: AddComputerSteadyPart?, cardHeight: CGFloat, secondHeight: CGFloat) = (nil, nil, 0, 0)
     /// For tests, which have no camera.
     private let makesCamera: Bool
-    private let isOlderCode: (String) -> Bool
 
-    init(driver: AddComputerDriver, makesCamera: Bool = true, isOlderCode: @escaping (String) -> Bool = { _ in false }, onExit: @escaping (AddComputerDriver.Exit) -> Void) {
-        (self.driver, self.makesCamera, self.isOlderCode, self.onExit) = (driver, makesCamera, isOlderCode, onExit)
+    init(driver: AddComputerDriver, makesCamera: Bool = true, onExit: @escaping (AddComputerDriver.Exit) -> Void) {
+        (self.driver, self.makesCamera, self.onExit) = (driver, makesCamera, onExit)
         super.init(nibName: nil, bundle: nil)
         modalPresentationStyle = .pageSheet
         sheetPresentationController?.prefersGrabberVisible = true
@@ -42,6 +43,7 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
         scroll.keyboardDismissMode = .interactive
         scroll.addSubview(column)
         for part in [paper, scroll, topFade, bottomFade, buttons] { view.addSubview(part) }
+        keyboardEdge.follow(in: view)
         digits.delegate = self
         digits.keyboardType = .numberPad
         digits.textContentType = .none
@@ -125,10 +127,14 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
     }
 
     private func scanned(_ text: String) {
-        guard isOlderCode(text) else { return driver.hear(.scanned(text: text)) }
+        if text.hasPrefix("ckpair:") { goToTheOlderScanner(text) } else { driver.hear(.scanned(text: text)) }
+    }
+
+    /// A code for pairing this phone with a computer isn't for this page. Its own scanner also says what's wrong with it.
+    private func goToTheOlderScanner(_ code: String) {
         // Nothing has begun yet, so closing this page says no to nobody.
         driver.hear(.closed)
-        leave(.olderCode(text))
+        leave(.olderCode(code))
     }
 
     private func endCamera() {
@@ -143,7 +149,11 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
     // MARK: The digits
 
     @objc private func typed() {
-        guard let text = digits.text, let says = driver.typed(text) else { return }
+        guard let text = digits.text else { return }
+        let code = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        // Only a whole one, because a keyboard can also bring it letter by letter. One that has run out counts, too.
+        if (try? FedPairingQR.parse(code, now: .distantPast)) != nil { return goToTheOlderScanner(code) }
+        guard let says = driver.typed(text) else { return }
         if says.inGroups != text { digits.text = says.inGroups }
         drawButtons()
     }
@@ -289,8 +299,7 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
         paper.frame = view.bounds
         let safe = view.safeAreaLayoutGuide.layoutFrame, side: CGFloat = 18
         let width = max(1, min(safe.width - 2 * side, 560)), x = safe.midX - width / 2
-        let keyboard = view.keyboardLayoutGuide.layoutFrame
-        let bottom = min(safe.maxY, keyboard.height > 0 ? keyboard.minY : safe.maxY) - 16
+        let bottom = min(safe.maxY, keyboardEdge.top) - 16
         let height = buttons.sizeThatFits(CGSize(width: width, height: .greatestFiniteMagnitude)).height
         // Large letters can need the whole page. The buttons then scroll with the rest.
         let isTall = height > (bottom - safe.minY) / 2
@@ -303,6 +312,8 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
         buttons.frame = CGRect(x: isTall ? 0 : x, y: isTall ? content + 18 : bottom - height, width: width, height: height)
         scroll.contentSize = CGSize(width: width, height: content + (isTall ? 18 + height : 0))
         if driver.page.heading != nil {
+            // Both have their height only once the columns have placed them.
+            for part in [column, buttons] { part.layoutIfNeeded() }
             steady.cardHeight = max(steady.cardHeight, steady.card?.frame.height ?? 0)
             steady.secondHeight = max(steady.secondHeight, steady.second?.frame.height ?? 0)
         }
