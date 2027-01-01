@@ -622,6 +622,20 @@ struct ConnectionsPageTests {
         #expect(model.history.entries.map(\.id) == [1])
     }
 
+    /// UIKit's word about a page that it's still bringing in isn't the last one.
+    @Test func aHistoryThatIsToldItHasLeftWhileItComesInIsReadAllTheSame() async throws {
+        let client = ConnectionsFixtureClient()
+        await client.respond(.auditList, .body(Self.auditPage(entries: [Self.audit(1)], cursor: nil)))
+        let model = try await ConnectionsFixture.open(client)
+        defer { model.close() }
+        try await readTestProgress { model.presentation != nil && model.recent.hasReadPage }
+        let page = ConnectionHistoryPage(model: model, presentation: try #require(model.presentation), openEntry: { _, _ in }, close: {})
+        page.beginAppearanceTransition(true, animated: false)
+        page.leave()
+        page.endAppearanceTransition()
+        try await readTestProgress { model.history.entries.map(\.id) == [1] }
+    }
+
     @Test func historyPagesByFiftyAndOnlyShowsTypedFields() async throws {
         let client = ConnectionsFixtureClient()
         let recent = Self.auditPage(entries: (1...6).map { Self.audit($0) }, cursor: 9)

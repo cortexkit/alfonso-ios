@@ -53,7 +53,6 @@ import UIKit
 
     /// Somebody who has copied a pairing code puts it into the only field there is.
     @Test func aPastedPairingCodeGoesToItsOwnScanner() throws {
-        // This one ran out long ago. Only the scanner says so.
         let code = QRSample.text()
         let driver = try AddComputerRig().driver()
         var exits: [AddComputerDriver.Exit] = []
@@ -62,11 +61,16 @@ import UIKit
         if driver.page.field != .digits { driver.press(driver.page.main) }
         page.refresh()
         let digits = try #require(Self.field(in: page.view))
-        for (text, leaves) in [("4711", false), ("ckpair:1/", false), (String(code.prefix(60)), false), (" \(code)\n", true)] {
+        let pasted = " \(code)\n"
+        for (text, goesOn) in [("4711", false), (pasted, true)] {
             digits.text = text
             digits.sendActions(for: .editingChanged)
-            #expect(exits == (leaves ? [.olderCode(code)] : []))
+            #expect(driver.typed(text)?.canContinue == goesOn)
         }
+        // The field has one line, so it keeps a space for the line break.
+        #expect(digits.text?.trimmingCharacters(in: .whitespacesAndNewlines) == code && exits.isEmpty)
+        driver.hear(.typed(text: pasted))
+        #expect(exits == [.olderCode(code)])
     }
 
     private static func field(in view: UIView) -> UITextField? { view as? UITextField ?? view.subviews.lazy.compactMap(field).first }

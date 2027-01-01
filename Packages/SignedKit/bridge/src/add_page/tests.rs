@@ -228,6 +228,38 @@ fn typing_shows_groups_and_ten_wrong_codes_in_an_hour_are_too_many() {
 }
 
 #[test]
+fn the_code_of_a_computer_that_has_alfonso_already_leads_to_the_apps_own_pairing() {
+    let (code, read) = ("ckpair:1/AYw8f8cV", " ckpair:1/AYw8f8cV\n");
+    let goes_on = json!({"pair_instead": {"code": code}});
+    let mut story = Story::new(json!({"fresh": {}}));
+    let orders = story.event(json!({"scanned": {"text": read}}));
+    assert_eq!(orders, std::slice::from_ref(&goes_on));
+
+    let mut story = Story::new(json!({"fresh": {}}));
+    story.press("main");
+    let question = serde_json::from_value(json!({"typed": {"text": read}})).unwrap();
+    let says = json!({"can_continue": true, "in_groups": read});
+    assert_eq!(story.live.ask(question), says);
+    let orders = story.event(json!({"typed": {"text": read}}));
+    assert_eq!(orders, [goes_on]);
+
+    let before = &info(json!({"before": {"languages": ["en"]}}))["ok"];
+    assert_eq!(text(&before["button"]), "Scan or type its code");
+    let names: Vec<_> = before["names"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .map(text)
+        .collect();
+    assert_eq!(names, ["Computers", "Add a phone"]);
+    let sentence = text(&before["text"]);
+    assert!(
+        names.iter().all(|name| sentence.contains(name)),
+        "{sentence}"
+    );
+}
+
+#[test]
 fn a_computer_that_was_taken_in_is_looked_after_until_it_has_joined() {
     let what = |standing: Value, ago: u64| {
         let says = info(json!({"afterwards": {"standing": standing, "taken_in_ms_ago": ago}}));

@@ -544,6 +544,39 @@ struct SecretNativeScreenTests {
         #expect(afterMemoryWarning.height == cold.height)
     }
 
+    /// Nobody has allowed this phone to Studio's vault yet, so no computer offers the question where secrets are.
+    @Test func aVaultThatWaitsForAWordIsNeverCalledEmpty() async throws {
+        let pair = SecretHomePair()
+        await pair.studio.withhold(.secretHome)
+        await pair.home.setOffered(false)
+        await pair.studio.always(.ownProofRead, .body(String(decoding: try OwnProofTestsHelpers.sampleReplyData("iphone_vault_held"), as: UTF8.self)))
+        let model = pair.page()
+        let page = SecretsScreen(model: model, observesScene: false)
+        let (window, previous) = try makeWindow()
+        defer { window.isHidden = true; window.rootViewController = nil; previous?.makeKey() }
+        window.rootViewController = page
+        window.makeKeyAndVisible()
+        var phases: [SecretsHomeModel.Phase] = []
+        try #require(await ChatScreenSupport.eventually {
+            phases.append(model.home.phase)
+            if case .vaultHeld = model.home.phase { return true }
+            return false
+        })
+        #expect(!phases.contains(.noVault), "the page said for a moment that no computer keeps secrets")
+        guard case let .vaultHeld(holds, _) = model.home.phase else { return }
+        #expect(holds == [RemotePairingVaultHold(computer: "studio")])
+        try await settle(window)
+        let words = WindowAccessibilityTree.elements(in: window).compactMap(\.accessibilityLabel)
+        #expect(words.contains { $0.contains("On studio, open Computers and allow vault use") }, "\(words)")
+        #expect(!words.contains(SecretHome.noVaultLine))
+        // Somebody allows it there.
+        await pair.studio.withhold(.secretHome, false)
+        await pair.studioClaimsHome()
+        await pair.studio.always(.secretList, .body(SecretsHomeModelTestsHelpers.listWithOneGrant))
+        await model.reload()
+        #expect(model.home.home?.computerKey == pair.studioKey)
+    }
+
     @Test func anotherReaderFindingTheVaultStartsOneReadOnTheVisiblePage() async throws {
         let pair = SecretHomePair()
         await pair.studio.setOffered(false)

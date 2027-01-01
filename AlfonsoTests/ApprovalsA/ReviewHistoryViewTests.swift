@@ -199,7 +199,7 @@ struct ReviewHistoryViewTests {
         strip.apply(history)
         strip.start()
         defer { strip.stop(); gate.tick() }
-        for _ in 0..<100 where gate.intervals.isEmpty { await Task.yield() }
+        _ = await WatchTestSupport.eventually { !gate.intervals.isEmpty }
         try #require(gate.intervals == [.seconds(43)])
         let before = try #require(earlierTitle())
         let configurations = strip.configurations
@@ -211,7 +211,7 @@ struct ReviewHistoryViewTests {
         #expect(earlierTitle() == before)
         gate.now = midnight
         gate.tick()
-        for _ in 0..<100 where gate.intervals.count < 2 { await Task.yield() }
+        _ = await WatchTestSupport.eventually { gate.intervals.count >= 2 }
         #expect(gate.intervals == [.seconds(43), .seconds(60)])
         #expect(strip.minuteDraws == 1)
         #expect(strip.configurations == configurations + 1)

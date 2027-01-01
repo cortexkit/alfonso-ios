@@ -191,7 +191,7 @@ struct RootRouterTests: AsyncPredicateTestWaits {
                     let send = try RemoveComputerSamples.row("phone (off): decide").reply.came
                     let visit = try RemoveComputerVisit(target: .init(id: device.id, name: device.name), languages: ["en"],
                         work: .init(request: { operation, _ in operation == .ask ? ask : send },
-                            sign: { _, _ in .body(body: "signed bytes") }, removed: { _ in await removeLocal(); return [] }))
+                            check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in .body(body: "signed bytes") }, removed: { _ in await removeLocal(); return [] }))
                     let question = RemoveComputerSheet(visit: visit, canOpenKeys: { !environment.computerClients.isEmpty })
                     sheet = question
                     root.presentComputerRemoval(question)

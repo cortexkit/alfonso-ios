@@ -19,6 +19,10 @@ final class SecretsHomeModel {
         case found(SecretHome.Home, unasked: [SecretHome.Dropout] = [])
         /// No paired computer keeps agent secrets.
         case noVault
+        /// No paired computer shows a vault, and these keep theirs from this
+        /// phone until somebody there allows it. `phone` is the fingerprint
+        /// by which they know it.
+        case vaultHeld([RemotePairingVaultHold], phone: String?)
         /// The computers disagree about where the secrets are.
         case disagreement([SecretHome.Line])
         /// Some computer couldn't be asked and no home is known, so nothing
@@ -191,9 +195,17 @@ final class SecretsHomeModel {
         let (resolution, reading) = await SecretHomeProbe.resolve(
             computers, remembered: previous, deadline: deadline, headStart: headStart
         ) { resolution, reading in
+            // Whether that's the whole answer is asked below.
+            if case .noVault = resolution { return }
             await publish(resolution, reading)
         }
+        guard case .noVault = resolution else { return publish(resolution, reading) }
+        let held = await RemotePairingVaultHold.computers(among: computers)
+        let phone = held.isEmpty ? nil : await SecretVaultSession.thisPhoneFingerprint()
         publish(resolution, reading)
+        if !held.isEmpty, case .noVault = phase {
+            phase = .vaultHeld(held.map { .init(computer: $0.name ?? HiringWords.unnamedComputer) }, phone: phone)
+        }
     }
 
     private func apply(

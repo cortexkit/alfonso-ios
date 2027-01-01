@@ -253,6 +253,8 @@ enum Info {
     WaitUntil { begun: Vec<i64>, now: i64 },
     /// Below a new computer in the list, until somebody has pressed “Continue” on it.
     PressThere { languages: Vec<String> },
+    /// The page that leads to this one: how a computer shows its code, and the button.
+    Before { languages: Vec<String> },
     /// What to do with a computer that was taken in and that hasn't joined the account yet.
     Afterwards {
         standing: wire::StandingSays,
@@ -273,6 +275,11 @@ pub unsafe extern "C" fn rules_add_page_info(request: *const u8, len: usize, rep
             Info::WaitUntil { begun, now } => json!({"until": tries::wait_until(&begun, now)}),
             Info::PressThere { languages } => {
                 words::press_continue_there(Language::choose(&languages)).say()
+            }
+            Info::Before { languages } => {
+                let before = words::before(Language::choose(&languages));
+                let names: Vec<_> = before.names.iter().map(Say::say).collect();
+                json!({"text": before.text.say(), "names": names, "button": before.button.say()})
             }
             Info::Afterwards {
                 standing,

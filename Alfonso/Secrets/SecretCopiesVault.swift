@@ -42,7 +42,10 @@ enum SecretCopiesVault {
             return computer.key == removing ? .stop : .home(computer)
         case .incomplete:
             return .retry
-        case .noVault, .disagreement:
+        case .noVault:
+            // Somebody may allow it while the page is open.
+            return await RemotePairingVaultHold.computers(among: computers).contains { $0.key != removing } ? .retry : .stop
+        case .disagreement:
             return .stop
         }
     }
@@ -53,8 +56,10 @@ enum SecretCopiesVault {
         case stop
     }
 
+    /// `register` gives the vault this phone's keys. It names what a computer had only to a phone whose keys it holds for its pairing, and
+    /// this may be the first page that needs them.
     @MainActor static func ask(_ operation: SecretCopiesRead, arguments: String, on home: SecretHomeComputer,
-                               allowed: () -> Bool) async -> Answer {
+                               register: (any ManagementClient) async -> SecretPhoneReadiness, allowed: () -> Bool) async -> Answer {
         guard allowed() else { return .stop }
         // An older vault must not get either request. A failed catalog read is not proof of absence.
         let operations: [SecretCopiesRead] = operation == .check ? [.check, .names] : [.names]
@@ -63,7 +68,16 @@ enum SecretCopiesVault {
             guard offered, allowed(), !Task.isCancelled else { return .stop }
         }
         do {
-            let answer = try await home.client.secretCopies(operation, arguments: arguments)
+            var answer = try await home.client.secretCopies(operation, arguments: arguments)
+            if SecretRefusal(reply: answer)?.known == .phoneNotRegistered {
+                switch await register(home.client) {
+                case .ready: break
+                case .notRegistered(.transport): return .retry
+                case .notRegistered, .keyConflict, .cannotHoldKeys: return .stop
+                }
+                guard allowed(), !Task.isCancelled else { return .stop }
+                answer = try await home.client.secretCopies(operation, arguments: arguments)
+            }
             return RemovalRules.copiesAgain(answer) ? .retry : .result(answer)
         } catch {
             if case .transport = error { return .retry }

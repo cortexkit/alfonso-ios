@@ -95,6 +95,24 @@ struct HiringPlaceTests {
         .init(place: workspace("home", "Home"), computer: 0), .init(place: workspace("bakery", "Bakery", takesHead: false), computer: 0),
     ]
 
+    /// The first computer can answer while the page still slides in. The page then asks it for its models at once, and needs a creature all the same.
+    @Test func theCreatureIsThereAlsoWhenAComputerAnswersWhileThePageSlidesIn() async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let connection = HiringConnection(client: Box(.init(workspace: false)))
+        func offer(_ places: [HiringPlaceList.Offer], first: HiringConnection?) -> HiringOffer {
+            .init(choices: .init(places), first: first.map { ("Studio", $0) }) { .init(place: $0.place, computerName: "Studio", connection: connection) }
+        }
+        let form = HiringForm(offer: offer([], first: nil), knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        backing.present(form, animated: true)
+        try #require(await WatchTestSupport.eventually { form.viewIfLoaded?.window != nil })
+        try #require(form.isBeingPresented, "the computer has to answer before the page stands")
+        form.show(offer([.init(place: Self.workspace("home", "Home"), computer: 0)], first: connection))
+        #expect(await WatchTestSupport.eventually { form.avatarImage != nil })
+    }
+
     @Test func theProjectBringsItsWorkspaceAndAnotherWorkspaceTakesTheProjectBack() async throws {
         let stage = try await Self.stage(Self.places)
         defer { stage.base.close() }

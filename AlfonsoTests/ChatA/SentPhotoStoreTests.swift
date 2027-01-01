@@ -329,9 +329,8 @@ struct SentPhotoLibraryTests {
         let viewer = try #require(TranscriptImageViewerViewController(selection:
             TranscriptImageSelection(source: source, sourceView: { nil })))
         viewer.loadViewIfNeeded()
-        for _ in 0..<20 where viewer.previewNotice.isHidden { await Task.yield() }
+        try #require(await WatchTestSupport.eventually { !viewer.previewNotice.isHidden })
         #expect(viewer.imageView.image != nil)
-        #expect(!viewer.previewNotice.isHidden)
         #expect(viewer.previewNotice.text == "Showing a preview. The full photo isn't available.")
     }
 }

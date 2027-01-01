@@ -103,6 +103,16 @@ struct PairingPaperMenu {
     }
 }
 
+extension PairingPaperMenu {
+    /// How a computer shows its code, with what stands on its screen in bold. Without such names it's the text with the command.
+    func instructions(_ copy: String, names: [String]) -> MenuBox {
+        guard !names.isEmpty else { return command(copy) }
+        let bold = metaFont.fontDescriptor.withSymbolicTraits(.traitBold).map { UIFont(descriptor: $0, size: 0) } ?? metaFont
+        return pairingAttributedText(copy, highlighted: names, font: metaFont, monoFont: bold,
+                                     color: PaperPalette.inkSoft, highlightColor: PaperPalette.ink, width: inner)
+    }
+}
+
 /// The command that shows a computer's pairing code.
 enum PairingCommand {
     static let text = "ck callosum pair --qr"

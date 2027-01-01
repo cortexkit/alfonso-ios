@@ -7,6 +7,14 @@ extension AppEnvironment {
         pages.account && AppStores.current.accountRemovalOffers.canAddComputers(in: AccountClient().removalScope)
     }
 
+    /// What a page says that leads to a new computer's code, for an account that can take one in that way. `names` stand on the other
+    /// computer's screen.
+    var newComputerWords: (button: String, text: String, names: [String])? {
+        guard addsComputersByCode, let before = AddPage.before(languages: Bundle.main.preferredLocalizations) else { return nil }
+        let text = CauseText()
+        return (text.string(before.button), text.string(before.text), before.names.map(text.string))
+    }
+
     /// Whether the computer has an open connection.
     func answersNow(_ computer: String) -> Bool {
         client(of: computer)?.reachabilitySnapshot.state == .ready

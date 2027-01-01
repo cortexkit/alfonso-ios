@@ -276,7 +276,9 @@ actor SecretFakeVault: ManagementClient {
     }
 
     func setOffered(_ value: Bool) { offered = value }
-    func withhold(_ method: FedOperation) { withheld.insert(method.rawValue) }
+    func withhold(_ method: FedOperation, _ isWithheld: Bool = true) {
+        if isWithheld { withheld.insert(method.rawValue) } else { withheld.remove(method.rawValue) }
+    }
     func provide(_ capabilities: Set<String>) { provided = capabilities }
     func advertise(_ operations: [FedOperation]) { catalogued.formUnion(operations.map(\.rawValue)) }
 

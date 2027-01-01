@@ -23,6 +23,7 @@ enums! {
         Self::Keys { title, text, names, open } => "keys" (title, text, names, open),
     }
     Do {
+        Self::MakeKey { number } => "make_key" (number),
         Self::Ask { number, body } => "ask" (number, body),
         Self::Sign { number, challenge } => "sign" (number, challenge),
         Self::Send { number, body } => "send" (number, body),

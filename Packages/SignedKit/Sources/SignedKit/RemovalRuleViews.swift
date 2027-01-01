@@ -3,12 +3,15 @@ import Foundation
 extension RemovalRules {
     public struct Start: Encodable, ApprovalPayload {
         let device: String
+        let hasKey: Bool
         let now: Int64
         let words: Words
         let fingerprint: String?
 
-        public init(device: String, now: Int64, words: Words, fingerprint: String? = nil) {
+        /// `hasKey`: whether the phone has its approval key. Without one the question stands there at once, and the press makes it first.
+        public init(device: String, hasKey: Bool = true, now: Int64, words: Words, fingerprint: String? = nil) {
             self.device = device
+            self.hasKey = hasKey
             self.now = now
             self.words = words
             self.fingerprint = fingerprint
@@ -20,21 +23,35 @@ extension RemovalRules {
         let name: String
         let fonsos: [String]
         let loses: Bool
+        let notMine: NotMine?
 
-        public init(languages: [String], name: String, fonsos: [String], loses: Bool) {
+        /// The person has pressed “That wasn’t me: remove it” on the notice about this computer. `by`: the device on which somebody said yes.
+        public struct NotMine: Encodable, Equatable, Sendable {
+            public let by: String?
+            public init(by: String?) { self.by = by }
+        }
+
+        public init(languages: [String], name: String, fonsos: [String], loses: Bool, notMine: NotMine? = nil) {
             self.languages = languages
             self.name = name
             self.fonsos = fonsos
             self.loses = loses
+            self.notMine = notMine
         }
     }
 
     public enum Event: Encodable, ApprovalPayload {
         case press(now: Int64)
+        case keyMade(number: UInt64, keyed: Keyed, now: Int64)
         case signed(number: UInt64, signed: Signed, now: Int64)
         case came(number: UInt64, came: Came, now: Int64)
         case copiesChecked(result: Data)
         case copiesNamed(result: Data, kept: String?)
+    }
+
+    /// What became of the approval key. `noKey`: this phone can't have one that the account knows.
+    public enum Keyed: Encodable, Equatable, ApprovalPayload {
+        case made, stopped, unreached, noPasscode, noKey, tooMany, refused
     }
 
     public enum Signed: Encodable, Equatable, ApprovalPayload {
@@ -81,6 +98,7 @@ extension RemovalRules {
     }
 
     public enum Step: Decodable, Equatable, ApprovalPayload {
+        case makeKey(number: UInt64)
         case ask(number: UInt64, body: String)
         case sign(number: UInt64, challenge: String)
         case send(number: UInt64, body: String)

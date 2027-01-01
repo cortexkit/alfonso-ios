@@ -125,7 +125,7 @@ struct AppleAccountCheckTests {
         }
         model.check(anchor: UIWindow(frame: .zero))
         let pending = model.pendingCheck
-        for _ in 0..<1_000 where held.continuation == nil { await Task.yield() }
+        _ = await WatchTestSupport.eventually { held.continuation != nil }
         let continuation = try #require(held.continuation)
         #expect(model.state == .checking)
         center.post(name: UIApplication.didEnterBackgroundNotification, object: nil)

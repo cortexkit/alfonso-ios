@@ -44,8 +44,9 @@ final class AccountRemovalOffers {
         header?.split(separator: ",").contains { $0.trimmingCharacters(in: .whitespaces) == "add-computer" } ?? false
     }
 
-    func offered(in scope: Scope?, hasApprovalKey: Bool, isDemo: Bool) -> Bool {
-        guard let scope, self.scope == scope, hasApprovalKey, !isDemo else { return false }
+    /// `canApprove`: false only when the account has another key for this phone. One without a key makes it with the first removal.
+    func offered(in scope: Scope?, canApprove: Bool, isDemo: Bool) -> Bool {
+        guard let scope, self.scope == scope, canApprove, !isDemo else { return false }
         return !kinds.isEmpty
     }
 }

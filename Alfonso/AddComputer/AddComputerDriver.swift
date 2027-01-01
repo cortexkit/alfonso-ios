@@ -62,7 +62,7 @@ enum AddComputerNews: Equatable {
     enum Exit: Equatable {
         case close, openSettings, openComputers, signIn
         case openComputer(request: String), openRemoval(request: String)
-        /// The camera read a pairing code of the kind that computers had before. It has a page of its own.
+        /// A pairing code of the kind that computers had before. It has a page of its own.
         case olderCode(String)
     }
 
@@ -230,6 +230,7 @@ enum AddComputerNews: Equatable {
         case .openSettings: onExit(.openSettings)
         case .openComputers: onExit(.openComputers)
         case .signIn: onExit(.signIn)
+        case let .pairInstead(code): onExit(.olderCode(code))
         case let .openComputer(request): onExit(.openComputer(request: request))
         case let .openRemoval(request):
             if !hasPage, let computer = hands.computer(of: request) { onToRemove(computer) } else { onExit(.openRemoval(request: request)) }

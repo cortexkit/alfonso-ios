@@ -1,6 +1,6 @@
 {
   "available": true,
-  "effect": "Runs the task \"Classify memories\" for this project now; it counts as the task's scheduled run.",
+  "effect": "Runs the task \"Rate how important memories are\" for this project now; it counts as the task's scheduled run.",
   "facts": [
     {
       "label": "Failures in a row",

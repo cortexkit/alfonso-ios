@@ -210,7 +210,7 @@ struct ShellRedrawPacerTests {
         model.receive([.chunk(ShellOutputChunk(stream: "stdout", offset: 4, endOffset: 6, text: "c\n"))])
         // Not drawn yet: the next draw is at a quarter second.
         #expect(model.drawCount == 1 && model.shown.lines.count == 1)
-        for _ in 0..<20 where model.drawCount == 1 { await Task.yield() }
+        _ = await WatchTestSupport.eventually { model.drawCount != 1 }
         #expect(model.drawCount == 2)
         #expect(model.shown.lines.map(\.text) == ["a", "b", "c"])
     }
@@ -339,7 +339,7 @@ struct ShellOutputModelTests {
     @Test func neitherAnsweringSaysLiveOutputIsntAvailableYet() async {
         let model = ShellOutputModel(taskID: "t", client: ShellsStubClient(), sleep: { _ in })
         let follow = Task { await model.follow() }
-        for _ in 0..<200 where !model.liveUnavailable { await Task.yield() }
+        _ = await WatchTestSupport.eventually { model.liveUnavailable }
         follow.cancel()
         await follow.value
         #expect(model.liveUnavailable)

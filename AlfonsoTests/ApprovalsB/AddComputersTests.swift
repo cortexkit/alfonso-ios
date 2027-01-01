@@ -207,9 +207,9 @@ import UIKit
         later.notices = kept
         later.service.setAddState("joined")
         let next = additions(later, notices: kept)
-        var offered: [String] = [], isFree = false
+        var offered: [RemoveComputerTarget] = [], isFree = false
         next.openRemoval = {
-            if isFree { offered.append($0.id) }
+            if isFree { offered.append($0) }
             return isFree
         }
         await next.resume()
@@ -218,7 +218,12 @@ import UIKit
         #expect(offered.isEmpty && later.look.looks == 0)
         isFree = true
         await next.cameToFront()
-        #expect(offered == [Self.newKey])
+        #expect(offered.map(\.id) == [Self.newKey])
+        // The page doesn't speak of a computer that somebody has lost.
+        #expect(offered.first?.notMine == .init(by: "Juniper’s iPad"))
+        let visit = try RemovalRules(start: .init(device: Self.newKey, now: 0, words: .init(languages: ["en"], name: "Test Mac", fonsos: [], loses: false,
+                                                                                         notMine: offered.first?.notMine)))
+        #expect(visit.firstTurn.page.text?.plain == "It was added to your account, allowed on Juniper’s iPad.")
         await next.cameToFront()
         #expect(offered.count == 1)
     }

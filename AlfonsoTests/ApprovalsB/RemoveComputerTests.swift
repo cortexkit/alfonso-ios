@@ -49,7 +49,9 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                 signedOut.installedDeviceBearer = { nil }
                 #expect(!hasButton(live, signedOut))
                 live.deviceApprovals.model.actionKey = .setupNeeded
-                #expect(!hasButton(live, client))
+                #expect(hasButton(live, client), "a phone that never approved anything makes its key with the removal")
+                let offers = client.removalOfferStores.accountRemovalOffers
+                #expect(!offers.offered(in: client.removalScope, canApprove: false, isDemo: false), "the account has another key for it")
                 live.deviceApprovals.model.actionKey = .ready(phoneKeyID: Samples.keyID)
                 var missing = row.reply
                 missing.headers.removeValue(forKey: "ck-account-features")
@@ -130,7 +132,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
             transcript: Data(try #require(challenge["transcript"]).utf8), publicKeyHex: run.signer.publicKeyHex)
     }
 
-    @Test(arguments: ["phone: another phone not allowed", "phone: current phone refused", "phone: no registered action key",
+    @Test(arguments: ["phone: another phone not allowed", "phone: current phone refused",
                       "phone: target already gone", "phone: eleventh hour challenge", "device feature off"])
     func recordedRefusalsNeverSignOrUnpair(_ name: String) async throws {
         let row = try Samples.row(name)
@@ -171,6 +173,71 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
         let checked = try RemovalChallenge(json: Data(own.utf8))
         #expect(checked.actor.deviceID == checked.target.deviceID)
         #expect(await run.center.signRemoval(own, target: Samples.actor, name: Samples.name, account: Samples.account) == .refused)
+        #expect(run.log.prompts.isEmpty)
+    }
+
+    /// Somebody's computer is stolen in the first week, and their phone has never approved anything.
+    @Test func aPhoneWithoutAKeyMakesItAndSignsInOneCheck() async throws {
+        let challenge = try Samples.row("phone (off): challenge").reply, receipt = try Samples.row("phone (off): decide").reply
+        var checks: [DeviceApprovalCheck] = [], keyed: [RemovalRules.Keyed] = [.stopped, .made, .made], signed: [DeviceApprovalCheck?] = []
+        var signatures: [RemovalRules.Signed] = [.stopped, .body(body: "the proof")], asked = 0
+        let visit = try RemoveComputerVisit(target: .init(id: Samples.laptop, name: Samples.name), languages: ["en"], work: .init(hasKey: false,
+            request: { kind, _ in
+                guard kind == .ask else { return receipt.came }
+                asked += 1
+                return challenge.came
+            }, check: { _ in
+                checks.append(.once(reason: "test"))
+                return checks.last
+            }, makeKey: { _, again in
+                #expect(!again)
+                return keyed.removeFirst()
+            }, sign: { _, _, check in
+                signed.append(check)
+                return signatures.removeFirst()
+            }, removed: { _ in [] }))
+        visit.start()
+        #expect(asked == 0 && visit.turn.page.button?.works == true)
+        visit.press()
+        try #require(await eventually { keyed.count == 2 && !visit.isBusy })
+        #expect(asked == 0 && visit.turn.page.button?.works == true)
+        visit.press()
+        try #require(await eventually { signed.count == 1 && !visit.isBusy })
+        #expect(asked == 1 && checks.count == 2 && signed[0] === checks[1])
+        // The check was for that press. The next one asks the person anew.
+        visit.press()
+        try #require(await eventually { signed.count == 2 && !visit.isBusy })
+        #expect(signed[1] == nil && checks.count == 2)
+        #expect(visit.turn.removed != nil, "the account's receipt counts")
+        visit.close()
+    }
+
+    /// The phone has its key, and the account has lost it.
+    @Test func aKeyThatTheAccountDoesNotKnowIsRegisteredWithTheNextPress() async throws {
+        let challenge = try Samples.row("phone (off): challenge").reply.came, receipt = try Samples.row("phone (off): decide").reply.came
+        var answers = [try Samples.row("phone: no registered action key").reply.came, challenge]
+        var again: [Bool] = [], signed = 0
+        let visit = try RemoveComputerVisit(target: .init(id: Samples.laptop, name: Samples.name), languages: ["en"], work: .init(
+            request: { kind, _ in kind == .ask ? answers.removeFirst() : receipt }, check: { _ in .once(reason: "test") }, makeKey: { _, renews in
+                again.append(renews)
+                return .made
+            }, sign: { _, _, _ in
+                signed += 1
+                return .body(body: "the proof")
+            }, removed: { _ in [] }))
+        visit.start()
+        try #require(await eventually { answers.count == 1 && !visit.isBusy })
+        #expect(again.isEmpty && visit.turn.page.button?.works == true)
+        visit.press()
+        try #require(await eventually { signed == 1 && !visit.isBusy })
+        #expect(again == [true] && answers.isEmpty)
+        #expect(visit.turn.removed != nil, "one press removes the computer, and the account's receipt counts")
+        visit.close()
+    }
+
+    @Test func aKeyThatThePhoneHasByNowIsTheOne() async throws {
+        let run = try Run(ask: Samples.row("phone (off): challenge"))
+        #expect(await run.center.keyForRemoval(check: .once(reason: "test")) == .made)
         #expect(run.log.prompts.isEmpty)
     }
 
@@ -224,7 +291,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
         let freshAnswer = Hold<RemovalRules.Came>()
         func question(_ answer: Hold<RemovalRules.Came>) throws -> RemoveComputerVisit {
             try RemoveComputerVisit(target: .init(id: Samples.laptop, name: Samples.name),
-                work: .init(request: { _, _ in await answer.wait() }, sign: { _, _ in
+                work: .init(request: { _, _ in await answer.wait() }, check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in
                 Issue.record("a closed question was signed"); return .refused
             }, removed: { _ in Issue.record("a closed question changed local pairings"); return [] }))
         }
@@ -263,7 +330,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                     return asks == 1 ? reply : await renewed.wait()
                 case .send: return await sending.wait()
                 }
-            }, sign: { _, _ in await checking.wait() }, removed: { _ in [] }))
+            }, check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in await checking.wait() }, removed: { _ in [] }))
         let sheet = RemoveComputerSheet(visit: visit)
         visit.start()
         try #require(await eventually { visit.turn.page.button?.works == true })
@@ -293,7 +360,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                 guard operation == .ask else { Issue.record("a late signature reached the service"); return .lost }
                 asks += 1
                 return ask
-            }, sign: { _, _ in prompts += 1; return await late.wait() }, removed: { _ in [] }))
+            }, check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in prompts += 1; return await late.wait() }, removed: { _ in [] }))
         visit.start()
         try #require(await eventually { visit.turn.page.button?.works == true })
         visit.press()
@@ -322,7 +389,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                     sends += 1
                     if late { clock = 86_400_000; return .lost }
                     return mismatched.came
-                }, sign: { _, _ in .body(body: "signed bytes") }, removed: { _ in
+                }, check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in .body(body: "signed bytes") }, removed: { _ in
                     Issue.record("a removal without a matching confirmation changed local pairings"); return []
                 }))
             visit.start()
@@ -369,7 +436,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                       row(serving, "Office", "linux", serves: true), row(Samples.actor, "Phone", "ios")]
         let visit = try RemoveComputerVisit(target: .init(id: Samples.laptop, name: Samples.name),
             work: .init(now: { 0 }, request: { operation, _ in operation == .ask ? ask : send },
-                        sign: { _, _ in .body(body: "signed bytes") }, removed: { _ in listed }))
+                        check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in .body(body: "signed bytes") }, removed: { _ in listed }))
         visit.start()
         try #require(await eventually { visit.turn.page.button?.works == true })
         visit.press()
@@ -439,7 +506,7 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
                         if operation == .send { return state == "unknown" ? .lost : send }
                         if state == "fetching" { return await fetching.wait() }
                         return state == "refused" ? refusal : ask
-                    }, sign: { _, _ in .body(body: "signed bytes") }, removed: { _ in
+                    }, check: { _ in nil }, makeKey: { _, _ in .unreached }, sign: { _, _, _ in .body(body: "signed bytes") }, removed: { _ in
                         [.init(x25519PubkeyHex: Samples.app, ed25519PubkeyHex: "", name: "Study", platform: "macos",
                                candidates: [], lastSeenMs: String(Int64(Date().timeIntervalSince1970 * 1000) - 259_200_000),
                                online: false, reenrolledAfterTombstone: false)]
@@ -517,7 +584,8 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
             let state = State()
             visit = try RemoveComputerVisit(target: .init(id: device ?? ask.target(), name: Samples.name), languages: ["en"],
                 work: .init(now: { state.now }, request: { await client.removeOther($0, body: $1, scope: scope) },
-                    sign: { await center.signRemoval($0, target: $1.id, name: $1.name, account: scope.account) },
+                    check: { _ in nil }, makeKey: { await center.keyForRemoval(check: $0, again: $1) },
+                    sign: { await center.signRemoval($0, target: $1.id, name: $1.name, account: scope.account, check: $2) },
                     removed: { state.cleaned.append($0.id); return [] }))
             self.host = host
             self.client = client

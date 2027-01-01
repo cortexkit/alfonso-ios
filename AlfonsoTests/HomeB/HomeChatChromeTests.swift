@@ -1059,7 +1059,7 @@ struct HomeChatFreshnessTitleTests {
                 }
 
                 chat.freshness.checkingRead = true
-                for _ in 0..<100 where capsule.accessibilityValue == nil { await Task.yield() }
+                _ = await WatchTestSupport.eventually { capsule.accessibilityValue != nil }
                 window.layoutIfNeeded()
                 let text = AlfonChatViewController.freshnessIndicatorText
                 #expect(capsule.accessibilityValue == text)
@@ -1096,7 +1096,7 @@ struct HomeChatFreshnessTitleTests {
                 _ = shell.openChat("broca")
                 #expect(capsule.accessibilityValue == text, "The mounted chat's read is still outstanding")
                 chat.freshness.checkingRead = false
-                for _ in 0..<100 where capsule.accessibilityValue != nil { await Task.yield() }
+                _ = await WatchTestSupport.eventually { capsule.accessibilityValue == nil }
                 #expect(capsule.accessibilityValue == nil)
                 window.layoutIfNeeded()
                 #expect(capsule.bounds.size == initial)

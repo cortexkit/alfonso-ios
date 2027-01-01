@@ -600,6 +600,7 @@ import UIKit
                 the history wasn't read: selected \(model.selectedKey.map { "\($0)" } ?? "nothing"), details \(model.detailState), \
                 loading \(model.history.isLoading), problem \(model.history.problem.map { "\($0)" } ?? "none"), \
                 current visit \(model.presentation.map(model.isCurrentVisit) ?? false), accepted \(model.presentation.map(model.accepts) ?? false), \
+                open \(model.showsHistory), the page's visit current \(model.isCurrentVisit(history.presentation)), \
                 \(audits) audit reads before, scene \(scene), on top \(navigation.topViewController === history), \
                 on screen \(history.viewIfLoaded?.window != nil), page's parent \(page.parent != nil)
                 """

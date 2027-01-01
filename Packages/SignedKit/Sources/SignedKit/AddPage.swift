@@ -64,6 +64,17 @@ public final class AddPage {
     /// Stands below a new computer in the list, until somebody has pressed “Continue” on it.
     public static func pressContinueThere(languages: [String]) -> SharedSentence? { try? info(.pressThere(languages: languages)) }
 
+    /// The page that leads to the one for a new computer.
+    public struct Before: Decodable, Sendable {
+        /// How a computer shows its code.
+        public let text: SharedSentence
+        /// What stands on the other computer's screen of it.
+        public let names: [SharedSentence]
+        public let button: SharedSentence
+    }
+
+    public static func before(languages: [String]) -> Before? { try? info(.before(languages: languages)) }
+
     public enum Afterwards: String, Decodable, Sendable {
         /// Ask again with the next reading of the account's list.
         case keepLooking = "keep_looking"
@@ -81,7 +92,7 @@ public final class AddPage {
     }
 
     private enum Info: Encodable {
-        case waitUntil(begun: [Int64], now: Int64), pressThere(languages: [String]), afterwards(standing: Standing, takenInMsAgo: UInt64)
+        case waitUntil(begun: [Int64], now: Int64), pressThere(languages: [String]), before(languages: [String]), afterwards(standing: Standing, takenInMsAgo: UInt64)
     }
 
     private static func info<Says: Decodable>(_ question: Info) throws(Refusal) -> Says {
@@ -206,6 +217,8 @@ public final class AddPage {
         case close, openSettings, openComputers, signIn
         case openComputer(request: String)
         case openRemoval(request: String)
+        /// Go on with the app's own pairing: this is the code of a computer that has Alfonso already, whole and as it was read.
+        case pairInstead(code: String)
     }
 
     // MARK: What happened

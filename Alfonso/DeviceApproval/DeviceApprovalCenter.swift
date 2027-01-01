@@ -162,8 +162,25 @@ final class DeviceApprovalCenter {
         return device.rawValue == installed.deviceID && key.rawValue == stored.phoneKeyID
     }
 
-    /// Checks the removal challenge before the signer can show a system prompt.
-    func signRemoval(_ json: String, target: String, name: String, account: String) async -> RemovalRules.Signed {
+    /// Makes this phone's key for the removal of a computer, or finds the one that it has by now. `again`: the account doesn't know that
+    /// one, so it's registered once more.
+    func keyForRemoval(check: DeviceApprovalCheck, again: Bool = false) async -> RemovalRules.Keyed {
+        if again, var stored = try? keys.load(), stored.phoneKeyID != nil {
+            stored.phoneKeyID = nil
+            try? keys.save(stored)
+        }
+        return switch await setUpApprovals(check: check) {
+        case .ready: .made
+        case .notSigned: .stopped
+        case .outcomeUnknown, .failed: .unreached
+        case .refused(.retryLater): .tooMany
+        case .refused(.notAuthenticated): .refused
+        case .successorRequired, .contextMismatch, .keyUnavailable, .refused: .noKey
+        }
+    }
+
+    /// Checks the removal challenge before the signer can show a system prompt. `check` is the one that has just made the key.
+    func signRemoval(_ json: String, target: String, name: String, account: String, check: DeviceApprovalCheck? = nil) async -> RemovalRules.Signed {
         guard let installed = try? await identity(), installed.account == account,
               let challenge = try? RemovalChallenge(json: Data(json.utf8)),
               challenge.account.rawValue == installed.account,
@@ -175,8 +192,11 @@ final class DeviceApprovalCenter {
               let phoneKeyID = stored.phoneKeyID else { return .noKey }
         guard challenge.actor.keyID.rawValue == phoneKeyID else { return .refused }
         do {
-            let request = try await signer.sign(.removal(challenge), actionKeyData: stored.keyData,
-                                                reason: DeviceApprovalPromptReason.removeComputer(name))
+            let request = if let check {
+                try await signer.sign(.removal(challenge), actionKeyData: stored.keyData, check: check)
+            } else {
+                try await signer.sign(.removal(challenge), actionKeyData: stored.keyData, reason: DeviceApprovalPromptReason.removeComputer(name))
+            }
             guard let body = String(data: request.body, encoding: .utf8) else { return .refused }
             return .body(body: body)
         } catch {

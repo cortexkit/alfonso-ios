@@ -174,6 +174,10 @@ struct ChatFold: Sendable {
     private var newestFinishedIndex: Int?
     private var provisionalCount = 0
     private var queued: [Row] = []
+    /// The last of the steps that stood as one shut line at the chat's end when
+    /// the Fonso began to work. While it works, they stay under that line, and
+    /// what it does now stands below. Set before each append.
+    var shutThrough: String?
     /// What the newest call since the person's last message does, whatever the
     /// level shows of it.
     private var lastDoing: String?
@@ -312,6 +316,7 @@ extension ChatFold {
                 beginStretch(at: item.id)
                 openStretch?.appendEntry(row)
                 openStretch?.summary.record(item, tally: tally)
+                if item.id == shutThrough { openStretch?.shut() }
             } else {
                 finishStretch()
                 if openBlock == nil { openBlock = Block(id: "a:\(item.id)", entries: []) }
@@ -323,6 +328,7 @@ extension ChatFold {
                 beginStretch(at: item.id)
                 openStretch?.parts.append(.item(row))
                 openStretch?.summary.record(item, tally: tally)
+                if item.id == shutThrough { openStretch?.shut() }
             } else {
                 finishTail()
                 rows.append(.item(row))
@@ -369,6 +375,14 @@ extension ChatFold {
             return
         }
         demotePreviousStretch()
+        if live, values.stretches == "collapsed", chosen[tail.id] == nil, let shut = tail.shutPart {
+            rows.append(.stretch(Stretch(id: tail.id, how: .line, newest: true, summary: shut.summary, parts: shut.parts)))
+            let later = tail.partsBelow(shut)
+            if !later.isEmpty {
+                rows.append(.stretch(Stretch(id: "below:\(tail.id)", how: .full, newest: true, summary: summary, parts: later)))
+            }
+            return
+        }
         if finished { newestFinishedIndex = rows.count }
         rows.append(.stretch(Stretch(id: tail.id, how: how(for: tail.id, newest: true, live: live),
                                      newest: true, summary: summary, parts: tail.parts)))
@@ -387,10 +401,43 @@ extension ChatFold {
         return (values.stretches == "older" && newest) || (values.stretches == "collapsed" && live) ? .open : .line
     }
 
+    /// The steps under the line that ends the chat, as long as that line is shut by the settings and not by the person.
+    var stepsUnderTheLastLine: [String] {
+        guard values.stretches == "collapsed", let tail = openStretch, chosen[tail.id] == nil,
+              !tail.summary.result.phrases.isEmpty else { return [] }
+        return tail.parts.flatMap { part in
+            switch part {
+            case .block(let block): block.entries.map(\.id)
+            case .item(let row): [row.id]
+            }
+        }
+    }
+
     private struct StretchBuilder: Sendable {
+        /// The first steps of a stretch, and the line for only them.
+        struct Shut: Sendable {
+            let parts: [Part]
+            let summary: Summary
+        }
+
         let id: String
         var parts: [Part] = []
         var summary = SummaryBuilder()
+        private(set) var shutPart: Shut?
+
+        /// Everything so far stays under the shut line.
+        mutating func shut() { shutPart = Shut(parts: parts, summary: summary.result) }
+
+        /// What came after that. A block that goes on is cut where the line ends.
+        func partsBelow(_ shut: Shut) -> [Part] {
+            var below = Array(parts.dropFirst(shut.parts.count))
+            if case .block(let before) = shut.parts.last, case .block(let block) = parts[shut.parts.count - 1],
+               block.entries.count > before.entries.count {
+                let entries = Array(block.entries.dropFirst(before.entries.count))
+                below.insert(.block(Block(id: "s:\(entries[0].id)", entries: entries)), at: 0)
+            }
+            return below
+        }
 
         mutating func appendEntry(_ row: ItemRow) {
             if case .block = parts.last, case .block(var block) = parts.removeLast() {

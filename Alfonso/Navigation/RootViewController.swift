@@ -563,10 +563,16 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         Task { [weak self] in
             let stores = client.removalOfferStores
             var removedFromList: Set<String> = []
-            let work = RemoveComputerVisit.Work(request: { await client.removeOther($0, body: $1, scope: scope) },
-                sign: { challenge, target in
+            let approvals = environment.deviceApprovals
+            let work = RemoveComputerVisit.Work(hasKey: approvals.hasActionKey,
+                request: { await client.removeOther($0, body: $1, scope: scope) },
+                check: { DeviceOwnerCheck.passcodeIsSet() ? .once(reason: DeviceApprovalPromptReason.removeComputer($0.name)) : nil },
+                makeKey: { check, again in
                     guard client.removalScope == scope else { return .refused }
-                    return await environment.deviceApprovals.signRemoval(challenge, target: target.id, name: target.name, account: scope.account)
+                    return await approvals.keyForRemoval(check: check, again: again)
+                }, sign: { challenge, target, check in
+                    guard client.removalScope == scope else { return .refused }
+                    return await approvals.signRemoval(challenge, target: target.id, name: target.name, account: scope.account, check: check)
                 }, removed: { entry in
                     guard client.removalScope == scope else { return [] }
                     if entry.id == target.id { didRemove() }
@@ -600,7 +606,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
                 let vault = stores.removedComputerKeyLists.map { lists in
                     RemoveComputerVisit.VaultWork(lists: lists, findHome: { removing in
                         await SecretCopiesVault.findHome(in: computers, main: computers.first?.key, removing: removing)
-                    }, isCurrent: { client.removalScope == scope }, isPaired: { key in
+                    }, register: { await ElicitationStore.deviceSecretSession($0).prepare() }, isCurrent: { client.removalScope == scope }, isPaired: { key in
                         PairedComputerList.load().contains { $0.id == key }
                     })
                 }

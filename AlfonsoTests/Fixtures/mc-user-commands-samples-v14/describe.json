@@ -668,15 +668,15 @@
           "label": "Task",
           "options": [
             {
-              "label": "Classify memories",
+              "label": "Rate how important memories are",
               "value": "classify-memories"
             },
             {
-              "label": "Shorten memory cues",
+              "label": "Write notes for the picture of memories",
               "value": "compress-cues"
             },
             {
-              "label": "Tidy memories",
+              "label": "Tidy up memories",
               "value": "curate"
             },
             {
@@ -684,11 +684,11 @@
               "value": "keeper"
             },
             {
-              "label": "Maintain project documents",
+              "label": "Suggest changes to project documents",
               "value": "maintain-docs"
             },
             {
-              "label": "Map memories to files",
+              "label": "Link memories to files",
               "value": "map-memories"
             },
             {
@@ -696,15 +696,15 @@
               "value": "reflect-events"
             },
             {
-              "label": "Refresh primers",
+              "label": "Update answers to repeated questions",
               "value": "refresh-primers"
             },
             {
-              "label": "Check recent memories",
+              "label": "Check new and changed memories",
               "value": "verify"
             },
             {
-              "label": "Check all memories",
+              "label": "Check all memories against the project",
               "value": "verify-broad"
             }
           ]
@@ -810,5 +810,5 @@
       "title": "Delete notes"
     }
   ],
-  "digest": "55327c4accfc2a152004bc8e1a235481aafc8185b035f882ca53cf3ba5b13b23"
+  "digest": "0ab2705acac6e68620c2346cea5c95aeb81dd6caa221904d6f4d40301fe43b95"
 }

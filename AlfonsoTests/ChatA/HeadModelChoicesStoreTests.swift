@@ -66,7 +66,7 @@ import Testing
         #expect(await client.trackedPicks == 1, "a cached capability still uses the tracked mutation")
         let fresh = try choicesBody("with-tiers")
         await client.release(FedOperation.routeHeadChoices.rawValue, .success(fresh))
-        for _ in 0..<100 where model.choices == original { await Task.yield() }
+        _ = await WatchTestSupport.eventually { model.choices != original }
         #expect(model.choices == (try HeadModelSamples.choices("with-tiers").models))
         await client.release(FedOperation.agentDetails.rawValue, .success(try HeadModelWireTestsHelpers.detailsBody("details-runner-head", tier: "standard")))
         await opening.value

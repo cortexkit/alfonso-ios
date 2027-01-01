@@ -1,5 +1,4 @@
 import SignedKit
-import SubcFed
 import UIKit
 
 /// The page on which a person adds a new computer by its code. The shared rules say what stands here (`AddPage.Page`); this only draws it,
@@ -118,23 +117,12 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
         }
         if let camera { return camera.view }
         let new = QRCodeScannerController()
-        new.onCode = { [weak self] in self?.scanned($0) }
+        new.onCode = { [weak self] in self?.driver.hear(.scanned(text: $0)) }
         new.onUnavailable = { [weak self] in self?.driver.hear(.cameraForbidden) }
         addChild(new)
         camera = new
         new.didMove(toParent: self)
         return new.view
-    }
-
-    private func scanned(_ text: String) {
-        if text.hasPrefix("ckpair:") { goToTheOlderScanner(text) } else { driver.hear(.scanned(text: text)) }
-    }
-
-    /// A code for pairing this phone with a computer isn't for this page. Its own scanner also says what's wrong with it.
-    private func goToTheOlderScanner(_ code: String) {
-        // Nothing has begun yet, so closing this page says no to nobody.
-        driver.hear(.closed)
-        leave(.olderCode(code))
     }
 
     private func endCamera() {
@@ -149,11 +137,7 @@ final class AddComputerPage: UIViewController, UITextFieldDelegate {
     // MARK: The digits
 
     @objc private func typed() {
-        guard let text = digits.text else { return }
-        let code = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        // Only a whole one, because a keyboard can also bring it letter by letter. One that has run out counts, too.
-        if (try? FedPairingQR.parse(code, now: .distantPast)) != nil { return goToTheOlderScanner(code) }
-        guard let says = driver.typed(text) else { return }
+        guard let text = digits.text, let says = driver.typed(text) else { return }
         if says.inGroups != text { digits.text = says.inGroups }
         drawButtons()
     }

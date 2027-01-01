@@ -36,6 +36,13 @@ struct ChatListFold: Sendable {
     private var answeredForGood: Set<String> = []
     /// The Fonso worked at some time since this chat was first drawn.
     private var hasWorked = false
+    /// The steps under the line that ends the chat, while it stands shut and
+    /// the Fonso is known not to work.
+    private var underTheLine: [String] = []
+    /// The same steps, once the Fonso goes on below that line. Opening it then
+    /// would push away what the person looks at.
+    private var shut: [String] = []
+    private var shutAt: ChatLevelsTable.Values?
 
     /// Folds what is shown. The entries from `changedFrom` on are different
     /// from the last time; nil when none is. A level, a word list or a choice
@@ -43,6 +50,9 @@ struct ChatListFold: Sendable {
     mutating func update(_ shown: ChatListShown, changedFrom: Int?, chat: ChatListState?,
                          input: ChatFoldApplier.Inputs) -> Output {
         let before = drawn
+        if input.live, !hasWorked { (shut, shutAt) = (underTheLine, input.values) }
+        // At another level that line never stood there.
+        if !shut.isEmpty, shutAt != input.values { shut = [] }
         hasWorked = hasWorked || input.live
         guard let values = input.values, let table = input.table else {
             // What a level shows of the work isn't known without its table, but
@@ -52,8 +62,12 @@ struct ChatListFold: Sendable {
         }
         if shown.whole < stableEntries || (changedFrom.map { $0 < stableEntries } ?? false)
             || stable?.wordsStillHold(under: input.wording) == false { restart() }
+        let end = endOfTheLine(in: shown)
+        // Steps that are folded for good can't be cut any more.
+        if let end, stableNative[end] != nil, stable?.shutThrough != end { restart() }
         var stable = stable ?? ChatFold(values: values, table: table, chosen: input.chosen, wording: input.wording)
         stable.wording = input.wording
+        stable.shutThrough = end
         extend(&stable, with: shown)
         self.stable = stable
 
@@ -72,6 +86,7 @@ struct ChatListFold: Sendable {
         }
         if let stopped { loose.insert(ChatListRows.outcome(.stoppedPart), at: stopped + 1) }
         fold.append(loose.map(\.item), live: input.live, hasWorked: hasWorked, running: input.running)
+        underTheLine = chat?.activity != nil && !hasWorked ? fold.stepsUnderTheLastLine : []
         let native = ChatFoldApplier.NativeEntries(
             stable: stableNative, tail: Dictionary(uniqueKeysWithValues: loose.map { ($0.item.id, $0.entry) }))
         var same = ends[settledRows]
@@ -105,15 +120,26 @@ struct ChatListFold: Sendable {
         return Output(rows: drawn, changedFrom: same)
     }
 
-    /// A fold that begins again, for another level or other names. It still
-    /// knows which rows were drawn and that the Fonso has worked.
+    /// A fold that begins again, for another level or other words for the calls. It still
+    /// knows which rows were drawn, that the Fonso has worked, and which steps
+    /// were under a shut line then.
     func anew() -> Self {
         var fold = Self()
         (fold.drawn, fold.hasWorked) = (drawn, hasWorked)
+        (fold.underTheLine, fold.shut, fold.shutAt) = (underTheLine, shut, shutAt)
         return fold
     }
 
     private mutating func restart() { self = anew() }
+
+    /// The last of the steps that stay under the shut line. One that was
+    /// replaced is gone, and then the one before it is the last.
+    private func endOfTheLine(in shown: ChatListShown) -> String? {
+        guard let last = shut.last else { return nil }
+        if stableNative[last] != nil { return last }
+        let loose = shown.from(stableEntries)
+        return shut.last { step in stableNative[step] != nil || loose.contains { $0.id == step } }
+    }
 
     /// Folds in the older ones of the loose entries for good, once there are
     /// too many. One that is still under way stays loose.

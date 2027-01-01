@@ -5,8 +5,22 @@ struct RemotePairingVaultHold: Equatable, Sendable {
 
     init?(refusal: SecretRefusal, computer: PairedComputer?) {
         guard refusal.code == "fed_not_exposed", let computer, computer.confirmedOn != nil else { return nil }
-        let name = computer.name
+        self.init(computer: computer.name)
+    }
+
+    init(computer name: String) {
         text = String(localized: .Secrets.hereConfirm(computer: name, again: name))
+    }
+
+    /// Asks each computer whether it keeps its vault from this phone until somebody there allows it. Such a computer doesn't offer
+    /// `secret.home`, so without this question it would look like one that has no vault.
+    static func computers(among computers: [SecretHomeComputer]) async -> [SecretHomeComputer] {
+        await withTaskGroup(of: Int?.self) { group in
+            for (index, computer) in computers.enumerated() {
+                group.addTask { await OwnProofReader.read(client: computer.client)?.vaultHeld == true ? index : nil }
+            }
+            return await group.reduce(into: []) { found, index in if let index { found.append(index) } }.sorted().map { computers[$0] }
+        }
     }
 
     static func command(fingerprint: String) -> String {

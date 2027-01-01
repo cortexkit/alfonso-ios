@@ -2,13 +2,17 @@ import Foundation
 
 /// What `callosum.own_proof_read` answers: `state` as sent and, from a Callosum
 /// that reports session proof, whether this session's signature was proven.
+/// `vaultHeld`: the phone was added on another computer, and nobody has allowed
+/// it to this computer's vault yet. It can stand beside every state.
 package struct OwnProofAnswer: Equatable, Sendable {
     package let state: String
     package let sessionProven: Bool?
+    package let vaultHeld: Bool
 
-    package init(state: String, sessionProven: Bool? = nil) {
+    package init(state: String, sessionProven: Bool? = nil, vaultHeld: Bool = false) {
         self.state = state
         self.sessionProven = sessionProven
+        self.vaultHeld = vaultHeld
     }
 
     /// Only `none` and `accepted` tell this phone something it acts on. `waiting`,
@@ -48,6 +52,8 @@ extension OwnProofAnswer: Decodable {
         case state
         case sessionProven = "session_proven"
         case camelSessionProven = "sessionProven"
+        case vaultHeld = "vault_held"
+        case camelVaultHeld = "vaultHeld"
     }
 
     package init(from decoder: any Decoder) throws {
@@ -61,5 +67,7 @@ extension OwnProofAnswer: Decodable {
         } else {
             sessionProven = try container.decodeIfPresent(Bool.self, forKey: .camelSessionProven)
         }
+        vaultHeld = try container.decodeIfPresent(Bool.self, forKey: .vaultHeld)
+            ?? container.decodeIfPresent(Bool.self, forKey: .camelVaultHeld) ?? false
     }
 }

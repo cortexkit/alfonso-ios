@@ -143,6 +143,71 @@ struct ChatListTests {
         #expect(try calls(in: rows(chat, live: true)) == 0, "the answer stands for the work above it")
     }
 
+    /// Somebody reads a chat while nobody works in it, and its last steps stand there as one line. When the Fonso goes on, that line stays as
+    /// it is, and the new steps stand below. The line takes them in once the work is over.
+    @Test(arguments: [3, 90])
+    func whatFoldedAtRestStaysFoldedWhenTheFonsoGoesOn(_ steps: Int) throws {
+        let table = try #require(ChatLevelsTable.load()), level = try #require(table.levels.first { $0.id == "activity" })
+        var input = Self.input(level, in: table), fold = ChatListFold()
+        func rows(_ samples: [ChatListSample], live: Bool, from changed: Int = 0) throws -> [AlfonChatEntry] {
+            input.live = live
+            let entries = try samples.map { try #require(ChatListEntry($0.raw)) }
+            let state = ChatListState(["content": ["activity": ["state": live ? "busy" : "idle"]]])
+            return fold.update(ChatListShown(entries), changedFrom: changed, chat: state, input: input).rows.filter {
+                if case .fold(let line) = $0 { line.style != .now } else { true }
+            }
+        }
+        func calls(in rows: [AlfonChatEntry]) -> Int { ChatTranscriptFixture.calls(in: rows).count }
+        func read(_ message: Int) -> ChatListSample { .call("read", message: message, input: ["path": "\(message).txt"]) }
+        var chat: [ChatListSample] = [.person("Look after the notices.", message: 1)] + (2...steps + 1).map(read)
+        let atRest = try rows(chat, live: false)
+        #expect(calls(in: atRest) == 0)
+        let working = try rows(chat, live: true)
+        #expect(working == atRest, "nothing moves when it begins to work")
+
+        // A turn that ends without a word, then the next one. Steps that are long gone by then are folded for good.
+        for new in 1...60 {
+            chat.append(read(steps + 1 + new))
+            let now = try rows(chat, live: new % 3 != 0, from: chat.count - 1)
+            #expect(Array(now.prefix(atRest.count)) == atRest, "the line still counts \(steps) steps")
+            #expect(calls(in: now) == new, "the new ones stand below it")
+        }
+
+        // An older page comes in above. The same steps stay under the line.
+        let older: [ChatListSample] = [.person("Good morning.", message: -1), .passage("Good morning!", message: 0)]
+        let grown = try rows(older + chat, live: true)
+        #expect(calls(in: grown) == 60)
+
+        chat.append(.passage("All of them are done.", message: steps + 90))
+        let done = try rows(older + chat, live: true)
+        #expect(calls(in: done) == 0, "the answer stands for all of the work above it")
+    }
+
+    /// The person's own choice counts for the whole stretch.
+    @Test func pressingTheShutLineOpensTheStepsBelowItToo() throws {
+        let table = try #require(ChatLevelsTable.load()), level = try #require(table.levels.first { $0.id == "activity" })
+        var input = Self.input(level, in: table), fold = ChatListFold()
+        func rows(_ samples: [ChatListSample], live: Bool) throws -> [AlfonChatEntry] {
+            input.live = live
+            let entries = try samples.map { try #require(ChatListEntry($0.raw)) }
+            let state = ChatListState(["content": ["activity": ["state": live ? "busy" : "idle"]]])
+            return fold.update(ChatListShown(entries), changedFrom: 0, chat: state, input: input).rows
+        }
+        func read(_ message: Int) -> ChatListSample { .call("read", message: message, input: ["path": "\(message).txt"]) }
+        let chat: [ChatListSample] = [.person("Look after the notices.", message: 1), read(2), read(3)]
+        let line = try #require(rows(chat, live: false).compactMap { row -> String? in
+            if case .fold(let line) = row, line.style == .stretch { line.id } else { nil }
+        }.first)
+        #expect(try ChatTranscriptFixture.calls(in: rows(chat + [read(4)], live: true)).count == 1)
+
+        input.chosen = [line: true]
+        fold = fold.anew()
+        #expect(try ChatTranscriptFixture.calls(in: rows(chat + [read(4)], live: true)).count == 3)
+        input.chosen = [line: false]
+        fold = fold.anew()
+        #expect(try ChatTranscriptFixture.calls(in: rows(chat + [read(4)], live: true)).isEmpty)
+    }
+
     /// While words come one by one, the row they stand in is the only one that
     /// changes.
     @Test(arguments: recordings)

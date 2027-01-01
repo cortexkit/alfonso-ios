@@ -1,7 +1,7 @@
 import UIKit
 
 final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
-    private let presentation: ConnectionPresentation
+    let presentation: ConnectionPresentation
     private let openEntry: (ConnectionPresentation, ConnectionWire.AuditEntry) -> Void
 
     init(model: ConnectionsModel, presentation: ConnectionPresentation,
@@ -23,6 +23,12 @@ final class ConnectionHistoryPage: ConnectionsPaperPage, UIScrollViewDelegate {
     override func viewWillAppear(_ animated: Bool) {
         model.showHistory(presentation)
         super.viewWillAppear(animated)
+    }
+
+    /// While a page is still coming in, UIKit can tell it on a slow device that it has left, and that closes the history.
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        model.showHistory(presentation)
     }
 
     override func viewDidLayoutSubviews() {

@@ -54,13 +54,13 @@ samplePins:
     tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
     directory: test-vectors/flows-phone-v1-kind-summary-pretag
     fixtures: flows-phone-v1-kind-summary-pretag
-  mc-user-commands-samples-v13:
+  mc-user-commands-samples-v14:
     repository: magic-context
-    commit: 4c1f0ee5176df0b63f3a8c889096056d40858eb5
-    tag: ck-mc-v1.0.0-alpha9
-    tagObject: d847c9de58ff48ce7e704f02122253172ff65bac
-    directory: crates/mc-module/testdata/mc-user-commands-samples-v13
-    fixtures: mc-user-commands-samples-v13
+    commit: 962cc44def03389c0b72a52ee501d68f40aaad2b
+    tag: ck-mc-v1.0.0-beta.1
+    tagObject: 0ee835a56aa708920d156317f1b9195c749db6b9
+    directory: crates/mc-module/testdata/mc-user-commands-samples-v14
+    fixtures: mc-user-commands-samples-v14
   media-v1:
     repository: commons
     commit: 03e3f5e54977516e3d319f61fa3cd7fa357fce6e
@@ -70,16 +70,16 @@ samplePins:
     fixtures: media-v1
   damaged-store-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/damaged-store-v1
     fixtures: damaged-store-v1
   secret-edit-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-edit-v1
     fixtures: secret-edit-v1
   permissions-catalog-state-v1:
@@ -105,16 +105,16 @@ samplePins:
     fixtures: folder-choice-v1
   approval-key-standing-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/approval-key-standing-v1
     fixtures: approval-key-standing-v1
   mc-app-read-search-messages-lost-v1:
     repository: magic-context
-    commit: 61f7fa628f05b11b920c67026f484502122fe498
-    tag: ck-mc-v1.0.0-alpha7
-    tagObject: 5ecf787e8791464255b443a6fdd653f276a65c92
+    commit: 962cc44def03389c0b72a52ee501d68f40aaad2b
+    tag: ck-mc-v1.0.0-beta.1
+    tagObject: 0ee835a56aa708920d156317f1b9195c749db6b9
     directory: crates/mc-module/testdata/mc-app-read-search-messages-lost-v1
     fixtures: mc-app-read-search-messages-lost-v1
   not-confirmed-here-v1:
@@ -126,9 +126,9 @@ samplePins:
     fixtures: not-confirmed-here-v1
   secret-copies-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-copies-v1
     fixtures: secret-copies-v1
   vault-recovery-transfer-served-v1:
@@ -140,16 +140,16 @@ samplePins:
     fixtures: vault-recovery-transfer-served-v1
   computer-page-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/computer-page-v1
     fixtures: computer-page-v1
   shown-grants-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/shown-grants-v1
     fixtures: shown-grants-v1
   usage-steps-context-v1:
@@ -308,9 +308,9 @@ samplePins:
     fixtures: catalog-causes-v1
   permission-words-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/permission-words-v1
     fixtures: permission-words-v1
   flow-decision-phone-v1.6-pretag:
@@ -423,23 +423,23 @@ samplePins:
     fixtures: catalog-consumer-replaces-v1.1
   key-deposit-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/vectors/key-deposit-v1
     fixtures: key-deposit-v1
   connect-flow-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1
     fixtures: connect-flow-v1
   connect-flow-v1.4:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.4
     fixtures: connect-flow-v1.4
   project-kinds-v1.1:
@@ -521,30 +521,30 @@ samplePins:
     fixtures: awaited-work-approvals-v1.1
   email-send-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/email-send-v1
     fixtures: email-send-v1
   plugin-access-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/plugin-access-v1
     fixtures: plugin-access-v1
   plugin-review-v2:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/plugin-review-v2
     fixtures: plugin-review-v2
   plugin-review-v3.2:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/plugin-review-v3.2
     fixtures: plugin-review-v3.2
   ability-access-v1:
@@ -1155,9 +1155,9 @@ samplePins:
     fixtures: secret-hour-v1
   secret-card-day-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-card-day-v1
     fixtures: secret-card-day-v1
   secret-sign-in-v1:
@@ -1169,16 +1169,16 @@ samplePins:
     fixtures: secret-sign-in-v1
   secret-delete-elsewhere-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-delete-elsewhere-v1
     fixtures: secret-delete-elsewhere-v1
   push-secret-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/push-secret-v1
     fixtures: push-secret-v1
   mc-app-read-summarizer-spend-limit-v1:
@@ -1189,16 +1189,16 @@ samplePins:
     fixtures: mc-app-read-summarizer-spend-limit-v1
   mc-app-read-waiting-v1:
     repository: magic-context
-    commit: 61f7fa628f05b11b920c67026f484502122fe498
-    tag: ck-mc-v1.0.0-alpha7
-    tagObject: 5ecf787e8791464255b443a6fdd653f276a65c92
+    commit: 962cc44def03389c0b72a52ee501d68f40aaad2b
+    tag: ck-mc-v1.0.0-beta.1
+    tagObject: 0ee835a56aa708920d156317f1b9195c749db6b9
     directory: crates/mc-module/testdata/mc-app-read-waiting-v1
     fixtures: mc-app-read-waiting-v1
   secret-rule-port-vault-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-rule-port-v1
     fixtures: secret-rule-port-vault-v1
   option-grant-v1:
@@ -1504,16 +1504,16 @@ samplePins:
     fixtures: local-secret-cards-served-v1
   secret-basic-auth-vectors-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors/secret-basic-auth-vectors-v1
     fixtures: secret-basic-auth-vectors-v1
   secret-local-use-vectors-v1.2:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors/secret-local-use-vectors-v1.2
     fixtures: secret-local-use-vectors-v1.2
   sealed-text-v1.1:
@@ -1601,114 +1601,114 @@ samplePins:
     fixtures: usage-cache-causes-v1
   config-consent-v3:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/config-consent-v3
     fixtures: config-consent-v3
   config-consent-v5:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/config-consent-v5
     fixtures: config-consent-v5
   config-consent-v6.1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/config-consent-v6.1
     fixtures: config-consent-v6.1
   presence-words-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-words-v1
     fixtures: presence-words-v1
   device-access-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/device-access-v1
     fixtures: device-access-v1
   device-access-v1.1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/device-access-v1.1
     fixtures: device-access-v1.1
   tap-key-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/tap-key-v1
     fixtures: tap-key-vectors-v1.0
   app-version-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/app-version-v1
     fixtures: app-version-v1
   android-proof-v1.1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/android-proof-v1.1
     fixtures: android-proof-vectors-v1.1
   remote-pairing-batch-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/remote-pairing-batch-v1
     fixtures: remote-pairing-batch-v1
   presence-vectors-v1.0:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-v1
     fixtures: callosum-presence-v1
   presence-any-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-any-v1
     fixtures: callosum-presence-any-v1
   presence-any-v1.1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-any-v1.1
     fixtures: callosum-presence-any-v1.1
   presence-review-vectors-v1.0:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-review-vectors-v1.0
     fixtures: presence-review-vectors-v1.0
   presence-marks-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-marks-v1
     fixtures: presence-marks-v1
   config-consent-v2:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/config-consent-v2
     fixtures: config-consent-v2
   config-plan-v1:
@@ -1978,100 +1978,100 @@ samplePins:
     fixtures: phone-reader-switch-v1
   vault-app-approval-vectors-v2.1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/vectors/vault-app-approval-vectors-v2.1
     fixtures: vault-app-approval-vectors-v2.1
   vault-access-approval-vectors-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/vectors/vault-access-approval-vectors-v1
     fixtures: vault-access-approval-vectors-v1
   connect-flow-v2:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v2
     fixtures: connect-flow-v2
   connect-flow-v2.1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v2.1
     fixtures: connect-flow-v2.2
   connect-ref-bound-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-ref-bound-v1
     fixtures: connect-ref-bound-v1
   login-connect-label-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/login-connect-label-v1
     fixtures: login-connect-label-v1
   secret-list-other-computers-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-list-other-computers-v1
     fixtures: secret-list-other-computers-v1
   manage-phone-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/manage-phone-v1
     fixtures: manage-phone-v1
   manage-resolve-after-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/manage-resolve-after-v1
     fixtures: manage-resolve-after-v1
   connect-flow-v1.7:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.7
     fixtures: connect-flow-v1.7
   connect-flow-v1.8:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/connect-flow-v1.8
     fixtures: connect-flow-v1.8
   secret-key-unusable-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/vectors/secret-key-unusable-v1
     fixtures: secret-key-unusable-v1
   flow-approval-grant-replies-v1.1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/flow-approval-grant-replies-v1.1
     fixtures: flow-approval-grant-replies-v1.1
   phone-fleet-connect-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/phone-fleet-connect-v1
     fixtures: phone-fleet-connect-v1
   vault-access-cards-served-v1:
@@ -2205,79 +2205,79 @@ samplePins:
     fixtures: tool-permission-v1
   phone-fleet-mixed-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/phone-fleet-mixed-v1
     fixtures: phone-fleet-mixed-v1
   phone-synced-change-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/phone-synced-change-v1
     fixtures: phone-synced-change-v1
   manage-this-computer-only-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/manage-this-computer-only-v1
     fixtures: manage-this-computer-only-v1
   secret-fleet-readers-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1
     fixtures: secret-fleet-readers-v1
   secret-fleet-readers-v1.1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secret-fleet-readers-v1.1
     fixtures: secret-fleet-readers-v1.1
   charge-allowance-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/charge-allowance-v1
     fixtures: charge-allowance-v1
   secrets-page-fleet-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/secrets-page-fleet-v1
     fixtures: secrets-page-fleet-v1
   multi-host:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors/multi-host
     fixtures: secret-multi-host-vectors-v1
   recovery-passkey-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors/recovery-passkey-v1
     fixtures: recovery-passkey-v1
   recovery-key-v1:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors/recovery-key-v1
     fixtures: recovery-key-v1
   recovery-passkey-phone-v2:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-module/tests/fixtures/recovery-passkey-phone-v2
     fixtures: recovery-passkey-phone-v2
   phone-reader-host-notes-v1:
@@ -2341,72 +2341,72 @@ samplePins:
     fixtures: permissions-email-scope-v1
   permissions-module-search-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/permissions-v1
     fixtures: PlexusModuleSearch
   connections-app-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/connections-app-v1
     fixtures: connections-app-v1
   connections-missing-scopes-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/connections-missing-scopes-v1
     fixtures: connections-missing-scopes-v1
   plugin-more-access-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/plugin-more-access-v1
     fixtures: plugin-more-access-v1
   person-action-rules-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/person-action-rules-v1
     fixtures: person-action-rules-v1
   rules-prepare-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/rules-prepare-v1
     fixtures: rules-prepare-v1
   reasons-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/reasons-v1
     fixtures: reasons-v1.3
   connections-local-mcp-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/connections-local-mcp-v1
     fixtures: connections-local-mcp-v1
   keep-permissions-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/keep-permissions-v1
     fixtures: keep-permissions-v1
   shared-permissions-writing-v1:
     repository: plexus
-    commit: 7ef22befbfe035d9d80acca011d12903792410f9
-    tag: v0.1.23
-    tagObject: 950b8afb35b6392339bc6463f350546a878a50fa
+    commit: 7ec71494b5f43d4ae09727d48cded3d41fe56fe5
+    tag: v0.1.27
+    tagObject: 6219a56a6fa5519e26ae410553c9cfc4f6ea7b86
     directory: crates/plexus-module/tests/fixtures/shared-permissions-writing-v1
     fixtures: shared-permissions-writing-v1
   room-verified-words-vectors-v1.1:
@@ -2677,36 +2677,37 @@ samplePins:
     fixtures: phone-reader-files-v1
   mc-app-read-samples-v42:
     repository: magic-context
-    commit: 61f7fa628f05b11b920c67026f484502122fe498
-    tag: ck-mc-v1.0.0-alpha7
-    tagObject: 5ecf787e8791464255b443a6fdd653f276a65c92
+    commit: 962cc44def03389c0b72a52ee501d68f40aaad2b
+    tag: ck-mc-v1.0.0-beta.1
+    tagObject: 0ee835a56aa708920d156317f1b9195c749db6b9
     directory: crates/mc-module/testdata/mc-app-read-samples-v42
     fixtures: mc-app-read-samples-v42
   mc-user-commands-samples-v8:
     repository: magic-context
-    commit: 61f7fa628f05b11b920c67026f484502122fe498
-    tag: ck-mc-v1.0.0-alpha7
-    tagObject: 5ecf787e8791464255b443a6fdd653f276a65c92
+    commit: 962cc44def03389c0b72a52ee501d68f40aaad2b
+    tag: ck-mc-v1.0.0-beta.1
+    tagObject: 0ee835a56aa708920d156317f1b9195c749db6b9
     directory: crates/mc-module/testdata/mc-user-commands-samples-v8
     fixtures: mc-user-commands-samples-v8
   share-v2:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/share-v2
     fixtures: share-v2-vectors-v1.1
   presence-result-v1:
     repository: callosum
-    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
-    tag: v0.1.18
-    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
+    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/presence-result-v1
     fixtures: presence-result-v1
-  computer-approval-vectors-v1.0:
+  computer-approval-v1:
     repository: callosum
     commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tagObject: 2645a54c45681f0360223af285ded7d0b6354e35
+    tag: v0.1.19
+    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
     directory: test-vectors/computer-approval-v1
     fixtures: computer-approval-v1
   catalog-option-grants-v1:
@@ -3472,9 +3473,9 @@ samplePins:
     fixtures: review-snapshots-v1
   vectors:
     repository: claustrum
-    commit: 5a58b05caf711712316e0dec9fd313a268944ef6
-    tag: v0.12.0
-    tagObject: ac1fc4cee801ba71e22d31f360467d00e42acea7
+    commit: 69967f02be0be6db5e3c0057d73a9864a5701f7a
+    tag: v0.14.0
+    tagObject: c5cd3d77f8b0c93b5735cfc37a961a314b4f8f33
     directory: crates/credentials-core/tests/vectors
     file: secret-worker-agent-v1.json
     fixtures: secret-worker-agent-v1

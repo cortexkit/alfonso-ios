@@ -1,6 +1,6 @@
 //! C interface to the shared rules for one open removal question.
 
-use remove_computer::{Copies, KeyList, Say as Context, copies_again, offer, offered};
+use remove_computer::{Copies, KeyList, Say as Context, Why, copies_again, offer, offered};
 use sentences::Language;
 use serde_json::{Value, json};
 
@@ -37,6 +37,7 @@ impl Live {
             Event::Press { now } => {
                 rules.press(now);
             }
+            Event::KeyMade { number, keyed, now } => rules.key_made(number, keyed.into(), now),
             Event::Signed {
                 number,
                 signed,
@@ -79,6 +80,12 @@ impl Live {
             name: &words.name,
             fonsos: &fonsos,
             loses: words.loses,
+            why: words
+                .not_mine
+                .as_ref()
+                .map_or(Why::Gone, |it| Why::NotMine {
+                    by: it.by.as_deref(),
+                }),
             keys: self.list.as_ref(),
         };
         let check = removed

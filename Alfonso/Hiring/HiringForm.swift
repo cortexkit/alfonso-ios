@@ -78,7 +78,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     private var model: HiringWire.Model?
     private var reportsTo: String?
     private var draftAvatar: ResolvedAgentAvatar
-    private var avatarImage: UIImage?
+    private(set) var avatarImage: UIImage?
 
     /// A form for one place.
     convenience init(place: HiringPlace, computerName: String, connection: HiringConnection, knownNames: [String], reportsTo: String? = nil,
@@ -221,6 +221,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         nameHint.isAccessibilityElement = false
         bodyView.addSubview(nameHint)
         makeVoice()
+        prepareAvatar()
     }
 
     override func viewDidAppear(_ animated: Bool) {
@@ -232,7 +233,6 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         }
         programWatch?.start(in: view.window?.windowScene)
         guard !didRequestChoices else { return }
-        prepareAvatar()
         requestChoices()
     }
 

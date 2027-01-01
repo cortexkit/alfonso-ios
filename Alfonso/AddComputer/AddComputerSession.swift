@@ -597,7 +597,8 @@ extension AddExchange: AddComputerExchanging {}
 
     func computer(of request: String) -> RemoveComputerTarget? {
         if let record = attempt(request)?.record { return .init(id: record.computer, name: record.name) }
-        return notice.flatMap { $0.id == request ? .init(id: $0.device, name: $0.name) : nil }
+        guard let notice, notice.id == request else { return nil }
+        return .init(id: notice.device, name: notice.name, notMine: .init(by: notice.allowedOn.isEmpty ? nil : notice.allowedOn))
     }
 
     var request: String? { newest.record?.request ?? notice?.id }

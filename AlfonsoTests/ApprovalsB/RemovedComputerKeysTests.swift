@@ -15,6 +15,8 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
 
     /// The person's computer has just restarted, and its vault isn't unlocked yet.
     private static let locked = #"{"error":{"code":"vault_locked","class":"transient"}}"#
+    /// The vault has no keys of this phone for the pairing.
+    private static let unknownPhone = #"{"error":{"code":"phone_not_registered","class":"permanent"}}"#
 
     @Test(arguments: ["names", "more", "empty", "check_unknown", "not_paired", "no_list", "unknown"])
     func recordedAnswersEitherNameKeysOrKeepTheWarning(_ fixture: String) async throws {
@@ -25,11 +27,14 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
             await rig.home.always(.secretCopies, .body(try Self.recorded(checkRefusal ? "names" : fixture)))
             let visit = try rig.visit()
             visit.start()
-            try #require(await eventually { await rig.home.calls(.secretCopiesCheck).count == 1 })
+            // A vault that doesn't know the list yet can learn it while the page is open.
+            let asksAgain = ["no_list", "unknown"].contains(fixture)
+            try #require(await eventually { await rig.home.calls(.secretCopiesCheck).count >= (asksAgain ? 2 : 1) })
             try await remove(visit)
             try #require(await eventually { !visit.isReadingKeyList })
             let checks = await rig.home.calls(.secretCopiesCheck)
-            #expect(checks.map(\.params) == [["fingerprint": "19bd195f8fa9ecb95fdaa8ddd5c96f91"]])
+            #expect(asksAgain || checks.count == 1)
+            #expect(checks.allSatisfy { $0.params == ["fingerprint": "19bd195f8fa9ecb95fdaa8ddd5c96f91"] })
             let names = await rig.home.calls(.secretCopies)
             #expect(names.map(\.params) == (checkRefusal ? [] : [["check_id": Self.checkID]]))
             let card = try keyCard(visit)
@@ -94,6 +99,38 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
                 #expect(!operation.isMutation && operation.schedulesAsRead)
                 #expect(FedManagementClient.moduleSource(for: operation.rawValue).moduleID == SecretModule.moduleID)
             }
+        }
+    }
+
+    /// The vault answers only phones whose keys it holds, and a phone hands them in only once it needs them.
+    @Test func aPhoneThatTheVaultDoesNotKnowHandsInItsKeysAndAsksOnceMore() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try await Rig(folder: folder)
+            rig.readiness = [.notRegistered(.transport("lost", mayHaveRun: true)), .ready]
+            await rig.home.script(.secretCopiesCheck, .body(Self.unknownPhone), .body(Self.unknownPhone), .body(try Self.recorded("taken")))
+            let visit = try rig.visit()
+            visit.start()
+            try #require(await eventually { !visit.isReadingKeyList })
+            #expect(rig.registered == [Self.homeKey, Self.homeKey] && rig.retries == 1)
+            #expect(await rig.home.calls(.secretCopiesCheck).count == 3)
+            try await remove(visit)
+            try #require(await eventually { visit.hasKeptKeyList && !visit.isReadingKeyList })
+            #expect(rig.registered.count == 2)
+            #expect(await rig.other.calls.map(\.method) == [FedOperation.secretHome.rawValue])
+        }
+    }
+
+    @Test func aPhoneWhoseKeysTheVaultRefusesGetsNoListAndNobodyIsAskedAgain() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try await Rig(folder: folder)
+            rig.readiness = [.notRegistered(.refused(SecretRefusal(code: "phone_not_attested")))]
+            await rig.home.always(.secretCopiesCheck, .body(Self.unknownPhone))
+            let visit = try rig.visit()
+            visit.start()
+            try #require(await eventually { !visit.isReadingKeyList })
+            try await remove(visit)
+            #expect(rig.registered.count == 1 && rig.retries == 0)
+            #expect(try keyCard(visit).names == nil && !visit.hasKeptKeyList)
         }
     }
 
@@ -310,6 +347,9 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
         let other: SecretFakeVault
         let computers: [SecretHomeComputer]
         var retries = 0
+        /// The computers that got the phone's keys, and what came of it, in this order. After that it always works.
+        var registered: [String?] = []
+        var readiness: [SecretPhoneReadiness] = []
 
         init(folder: URL, homeKey: String = RemovedComputerKeysTests.homeKey) async throws {
             stores = AppStores(temporaryFolder: folder)
@@ -329,9 +369,13 @@ struct RemovedComputerKeysTests: AsyncPredicateTestWaits {
             let send = try RemoveComputerSamples.row("phone (off): decide").reply.came
             return try RemoveComputerVisit(target: .init(id: id, name: RemoveComputerSamples.name), languages: languages,
                 work: .init(now: { 0 }, request: { kind, _ in kind == .ask ? ask : send },
-                            sign: { _, _ in .body(body: "signed") }, removed: { _ in [] }),
+                            check: { _ in nil }, makeKey: { _, _ in .made }, sign: { _, _, _ in .body(body: "signed") }, removed: { _ in [] }),
                 vault: .init(lists: store, findHome: { [computers] removing in
                     await SecretCopiesVault.findHome(in: computers, main: computers.first?.key, removing: removing)
+                }, register: { [weak self] client in
+                    self?.registered.append(client.computerID)
+                    guard let self, !readiness.isEmpty else { return .ready }
+                    return readiness.removeFirst()
                 }, isCurrent: { true }, isPaired: { _ in true }, retryPause: { [weak self] in
                     self?.retries += 1
                     try await Task.sleep(for: .milliseconds(10))

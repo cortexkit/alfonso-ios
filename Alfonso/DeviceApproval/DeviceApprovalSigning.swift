@@ -33,6 +33,17 @@ protocol DeviceApprovalSigning: Sendable {
     func signWithDeviceKey(_ decision: DeviceApprovalDecision, reason: String) async throws -> DeviceApprovalDecisionRequest
 }
 
+extension DeviceApprovalCheck {
+    /// One question to the person, for the signatures that belong to one press. `reason` is a sentence of the app.
+    static func once(reason: String) -> DeviceApprovalCheck {
+        let context = LAContext()
+        context.localizedReason = reason
+        // A finger from a moment ago was for something else.
+        context.touchIDAuthenticationAllowableReuseDuration = 0
+        return DeviceApprovalCheck(context: context)
+    }
+}
+
 /// Signs with the Secure Enclave action key and the Keychain companion key.
 struct SecureEnclaveDeviceApprovalSigner: DeviceApprovalSigning {
     func createActionKey() throws -> DeviceApprovalActionKey {

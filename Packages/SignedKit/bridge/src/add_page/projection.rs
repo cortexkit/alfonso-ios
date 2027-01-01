@@ -131,5 +131,6 @@ pub(super) fn order(order: Do) -> Value {
         Do::OpenComputer { request } => json!({"open_computer": {"request": request}}),
         Do::OpenRemoval { request } => json!({"open_removal": {"request": request}}),
         Do::SignIn => json!({"sign_in": {}}),
+        Do::PairInstead(code) => json!({"pair_instead": {"code": *code.into_pairing()}}),
     }
 }

@@ -671,6 +671,7 @@ extension ConnectionsModel {
     }
 
     #if DEBUG
+    var showsHistory: Bool { isHistoryOpen }
     var toolReadInProgress: Task<Void, Never>? { detailTasks[.tools] }
     var policyReadInProgress: Task<Void, Never>? { detailTasks[.policies] }
     var sandboxReadInProgress: Task<Void, Never>? { sandbox?.readInProgress }

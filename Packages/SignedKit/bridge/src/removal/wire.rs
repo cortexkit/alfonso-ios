@@ -1,7 +1,8 @@
 use std::collections::BTreeMap;
 
 use remove_computer::{
-    Came as Outcome, Listed as Row, Offer as Sentence, Removal, Reply, Signed as Signature,
+    Came as Outcome, Keyed as Made, Listed as Row, Lock, Offer as Sentence, Refusal, Removal, Reply,
+    Signed as Signature,
 };
 use serde::{Deserialize, Deserializer, de::Error};
 
@@ -19,17 +20,25 @@ impl<'de> Deserialize<'de> for Start {
         #[serde(deny_unknown_fields)]
         struct Input {
             device: String,
+            /// Whether the phone has its approval key.
+            has_key: bool,
             now: i64,
             words: Words,
             fingerprint: Option<String>,
         }
         let Input {
             device,
+            has_key,
             now,
             words,
             fingerprint,
         } = Input::deserialize(decoder)?;
-        let rules = Removal::new(&device, now).ok_or_else(|| D::Error::custom("invalid device"))?;
+        let begin = if has_key {
+            Removal::new
+        } else {
+            Removal::without_key
+        };
+        let rules = begin(&device, now).ok_or_else(|| D::Error::custom("invalid device"))?;
         Ok(Self {
             rules,
             words,
@@ -45,12 +54,26 @@ pub(super) struct Words {
     pub name: String,
     pub fonsos: Vec<String>,
     pub loses: bool,
+    /// The person has pressed “That wasn’t me: remove it” on the notice about this computer.
+    pub not_mine: Option<NotMine>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(super) struct NotMine {
+    /// The name of the device on which somebody said yes.
+    pub by: Option<String>,
 }
 
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "snake_case")]
 pub(super) enum Event {
     Press {
+        now: i64,
+    },
+    KeyMade {
+        number: u64,
+        keyed: Keyed,
         now: i64,
     },
     Signed {
@@ -78,6 +101,32 @@ pub(super) struct Kept {
     pub list: String,
     pub row: Option<usize>,
     pub languages: Vec<String>,
+}
+
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields, rename_all = "snake_case")]
+pub(super) enum Keyed {
+    Made {},
+    Stopped {},
+    Unreached {},
+    NoPasscode {},
+    NoKey {},
+    TooMany {},
+    Refused {},
+}
+
+impl From<Keyed> for Made {
+    fn from(value: Keyed) -> Self {
+        match value {
+            Keyed::Made {} => Self::Made,
+            Keyed::Stopped {} => Self::Stopped,
+            Keyed::Unreached {} => Self::Unreached,
+            Keyed::NoPasscode {} => Self::NoLock(Lock::Passcode),
+            Keyed::NoKey {} => Self::Refused(Refusal::NoKey),
+            Keyed::TooMany {} => Self::Refused(Refusal::TooMany),
+            Keyed::Refused {} => Self::Refused(Refusal::Other),
+        }
+    }
 }
 
 #[derive(Deserialize)]

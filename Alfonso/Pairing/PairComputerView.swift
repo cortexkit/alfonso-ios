@@ -77,6 +77,8 @@ final class PairComputerController: PairingPaperPage {
         let failed: Bool
         let unfinished: String?
         let deletion: AccountDeletionPresentation?
+        /// The button and the text below it.
+        let scanWords: [String], namesInThem: [String]
     }
 
     private let environment: AppEnvironment
@@ -182,12 +184,14 @@ final class PairComputerController: PairingPaperPage {
         let paired = PairedComputerList.load()
         #endif
         let computers = list.accountComputers?.offered(paired: paired, phoneKeyHex: list.phoneKeyHex) ?? []
+        let words = environment.newComputerWords ?? (String(localized: .Pairing.pairScanRow), PairingCommand.instructions, [])
         return State(computers: computers,
               canConfirm: computers.first.map { list.accountComputers?.hasConfirmer(for: $0, phoneKeyHex: list.phoneKeyHex) == true } ?? false,
               offersRemoval: removeComputer != nil && canRemove(),
               failed: list.accountComputers?.readState == .failed,
               unfinished: list.remotePairing.flatMap { $0.hasUnfinished ? $0.unfinishedText : nil },
-              deletion: environment.accountDeletion?.presentation)
+              deletion: environment.accountDeletion?.presentation,
+              scanWords: [words.button, words.text], namesInThem: words.names)
     }
 
     override func renderToken() -> MenuRenderToken { MenuRenderToken(state) }
@@ -206,7 +210,7 @@ final class PairComputerController: PairingPaperPage {
                 Task { await environment.accountDeletion?.cancel() }
             }, menu.meta(String(localized: .Pairing.pairAfterDeletion)).inset(x: PairingPaperMenu.inset, width: width)]
         }
-        let scan = String(localized: .Pairing.pairScanRow)
+        let scan = state.scanWords[0]
         let qr = MenuBox.icon("qrcode.viewfinder", size: 20, color: PaperPalette.ink)
         let arrow = menu.chevron()
         let label = menu.body(scan, width: menu.inner - qr.size.width - arrow.size.width - 2 * PairingPaperMenu.iconGap)
@@ -218,7 +222,7 @@ final class PairComputerController: PairingPaperPage {
         }
         let scanRow = menu.row(menu.trailing(.line([qr, label], gap: PairingPaperMenu.iconGap), arrow))
             .action(scan) { [weak self] in self?.open(.scan) }
-        boxes += [menu.card([scanRow]), menu.command(PairingCommand.instructions)
+        boxes += [menu.card([scanRow]), menu.instructions(state.scanWords[1], names: state.namesInThem)
             .inset(x: PairingPaperMenu.inset, width: width)]
         if !state.computers.isEmpty || state.failed {
             var rows = state.computers.map { computer -> MenuBox in

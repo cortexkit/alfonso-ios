@@ -151,7 +151,7 @@ struct BellReferenceTests {
             #expect(UIKitComparison.accessibility(in: window).compactMap(\.label) == before)
             now = start.addingTimeInterval(60)
             tick.continuation.yield()
-            for _ in 0..<100 where sleeps.count < 2 { await Task.yield() }
+            _ = await WatchTestSupport.eventually { sleeps.count >= 2 }
             let after = UIKitComparison.accessibility(in: window).compactMap(\.label)
             #expect(after.contains(age(at: now)))
             #expect(after != before)

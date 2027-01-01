@@ -394,6 +394,11 @@ final class SecretsScreen: MenuScrollPage {
             return [placeholder([.spinner(category: category), label(String(localized: .Secrets.secretsFinding), font: .meta)])]
         case .noVault:
             return [placeholder([symbol("key.slash"), label(SecretHome.noVaultLine)])]
+        case let .vaultHeld(holds, phone):
+            return [placeholder([symbol("key.slash")] + holds.map {
+                RemotePairingVaultHoldNotice.box($0, fingerprint: phone, width: wide - 28, category: category)
+                    .inset(x: 14, top: 14, bottom: 14, width: wide).card(.warm(radius: 16))
+            } + [tryAgain()])]
         case let .disagreement(lines):
             return [report(SecretHome.disagreementHeading, lines, retries: false)]
         case let .incomplete(lines):

@@ -107,7 +107,13 @@ actor WorkerComputer: ManagementCatalogSource, GrantBatchSessionSnapshot {
 
     /// How many calls wait for `release`.
     var holding: Int { held.count }
-    func release(_ answer: Answer) { held.removeFirst().resume(returning: answer) }
+    /// Answers the call that has waited longest, or the next one if it isn't here yet: a button can say what it does before its call leaves.
+    func release(_ answer: Answer) async {
+        let end = ContinuousClock.now + .seconds(60)
+        while held.isEmpty, ContinuousClock.now < end { try? await Task.sleep(for: .milliseconds(5)) }
+        guard !held.isEmpty else { Issue.record("no call came to be answered"); return }
+        held.removeFirst().resume(returning: answer)
+    }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         switch FedOperation(rawValue: method) {

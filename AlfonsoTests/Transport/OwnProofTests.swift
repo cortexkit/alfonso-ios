@@ -41,7 +41,7 @@ struct OwnProofTests {
         let expectedIDs: Set<String> = [
             "no_proof", "waiting", "accepted", "accepted_session_without_proof", "withdrawn",
             "refused_unlocked", "refused_not_hardware", "refused_revoked", "refused_other_app",
-            "refused_invalid", "refused_list_too_old", "iphone",
+            "refused_invalid", "refused_list_too_old", "iphone", "iphone_vault_held",
         ]
         #expect(Set(cases.compactMap { $0["id"] as? String }) == expectedIDs)
         #expect(cases.count == expectedIDs.count)
@@ -64,12 +64,13 @@ struct OwnProofTests {
             let answer = try OwnProofReader.decode(body)
             #expect(answer.state as String? == replyObject["state"] as? String)
             #expect(answer.sessionProven == replyObject["session_proven"] as? Bool)
+            #expect(answer.vaultHeld == (id == "iphone_vault_held"), "\(id)")
 
             let expectedReading: OwnProofAnswer.Reading
             switch id {
             case "no_proof": expectedReading = .noProof
             case "accepted": expectedReading = .accepted(sessionProven: true)
-            case "accepted_session_without_proof", "iphone": expectedReading = .accepted(sessionProven: false)
+            case "accepted_session_without_proof", "iphone", "iphone_vault_held": expectedReading = .accepted(sessionProven: false)
             default: expectedReading = .unknown
             }
             #expect(answer.reading == expectedReading, "\(id)")
@@ -95,6 +96,7 @@ struct OwnProofTests {
             Data(#"{"state":123,"session_proven":true}"#.utf8),
             Data(#"{"session_proven":true}"#.utf8),
             Data(#"{"state":"accepted","session_proven":"yes"}"#.utf8),
+            Data(#"{"state":"accepted","vault_held":"yes"}"#.utf8),
             Data(#"["accepted"]"#.utf8),
         ]
         for body in unreadable {

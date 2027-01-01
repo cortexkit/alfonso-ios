@@ -5,6 +5,8 @@ import SubcFed
 struct RemoveComputerTarget {
     let id: String
     let name: String
+    /// Set when somebody else had added it, as the notice says.
+    var notMine: RemovalRules.Words.NotMine?
 }
 
 typealias OpenComputerRemoval = (RemoveComputerTarget, @escaping () -> Void) -> Void
@@ -19,14 +21,21 @@ final class RemoveComputerVisit {
 
     struct Work {
         var now: () -> Int64 = { Int64(clock_gettime_nsec_np(CLOCK_MONOTONIC) / 1_000_000) }
+        /// Whether the phone has its approval key. It gets one with the first device that it approves.
+        var hasKey = true
         var request: (AccountClient.OtherRemovalRequest, String) async -> RemovalRules.Came
-        var sign: (String, RemoveComputerTarget) async -> RemovalRules.Signed
+        /// Begins the one check of the person in which a phone without a key makes it and then signs.
+        var check: (RemoveComputerTarget) -> DeviceApprovalCheck?
+        /// `again`: the phone believed that the account knows its key, and the account has just said that it knows none.
+        var makeKey: (_ check: DeviceApprovalCheck, _ again: Bool) async -> RemovalRules.Keyed
+        var sign: (String, RemoveComputerTarget, DeviceApprovalCheck?) async -> RemovalRules.Signed
         var removed: (RemoveComputerTarget) async -> [RdvRegistryRow]
     }
 
     struct VaultWork {
         let lists: RemovedComputerKeyLists
         let findHome: (String) async -> SecretCopiesVault.Lookup
+        let register: (any ManagementClient) async -> SecretPhoneReadiness
         let isCurrent: () -> Bool
         let isPaired: (String) -> Bool
         var retryPause: () async throws -> Void = { try await Task.sleep(for: .seconds(5)) }
@@ -42,6 +51,9 @@ final class RemoveComputerVisit {
     private var checkTask: Task<Void, Never>?
     private var namesTask: Task<Void, Never>?
     private var copiesHome: SecretHomeComputer?
+    /// The check that made the key. It ends as soon as the page waits for the person again.
+    private var check: DeviceApprovalCheck?
+    private var believesInItsKey: Bool
     private var closed = false
     private(set) var hasKeptKeyList = false
     private(set) var turn: RemovalRules.Turn
@@ -58,11 +70,12 @@ final class RemoveComputerVisit {
     init(target: RemoveComputerTarget, nameForPage: String? = nil, fonsos: [String] = [], losses: [String] = [],
          languages: [String] = Bundle.main.preferredLocalizations, work: Work, vault: VaultWork? = nil) throws {
         let fingerprint = vault == nil ? nil : SecretVaultSession.pairingFingerprint(publicKeyHex: target.id)
-        let opened = try RemovalRules(start: .init(device: target.id, now: work.now(),
-            words: .init(languages: languages, name: nameForPage ?? target.name, fonsos: fonsos, loses: !losses.isEmpty),
+        let opened = try RemovalRules(start: .init(device: target.id, hasKey: work.hasKey, now: work.now(),
+            words: .init(languages: languages, name: nameForPage ?? target.name, fonsos: fonsos, loses: !losses.isEmpty, notMine: target.notMine),
             fingerprint: fingerprint))
         rules = opened
         turn = opened.firstTurn
+        believesInItsKey = work.hasKey
         self.target = target
         self.losses = losses
         self.nameForPage = nameForPage ?? target.name
@@ -85,6 +98,7 @@ final class RemoveComputerVisit {
     func close() -> Bool {
         guard !isBusy else { return false }
         closed = true
+        endCheck()
         task?.cancel()
         task = nil
         if turn.removed == nil { checkTask?.cancel() }
@@ -126,16 +140,29 @@ final class RemoveComputerVisit {
         changed()
     }
 
+    private func endCheck() {
+        check?.end()
+        check = nil
+    }
+
     private func run(_ step: RemovalRules.Step?) {
-        guard let step, task == nil, rules != nil else { return }
-        task = Task { [weak self, work, target, nameForPage] in
+        guard let step else { return endCheck() }
+        guard task == nil, rules != nil else { return }
+        let named = RemoveComputerTarget(id: target.id, name: nameForPage)
+        if case .makeKey = step { check = work.check(named) }
+        let (check, again) = (check, believesInItsKey)
+        task = Task { [weak self, work] in
             let event: RemovalRules.Event
             switch step {
+            case let .makeKey(number):
+                let keyed = if let check { await work.makeKey(check, again) } else { RemovalRules.Keyed.noPasscode }
+                if keyed == .made { self?.believesInItsKey = true }
+                event = .keyMade(number: number, keyed: keyed, now: work.now())
             case let .ask(number, body):
                 let reply = await work.request(.ask, body)
                 event = .came(number: number, came: reply, now: work.now())
             case let .sign(number, challenge):
-                let sign = await work.sign(challenge, .init(id: target.id, name: nameForPage))
+                let sign = await work.sign(challenge, named, check)
                 event = .signed(number: number, signed: sign, now: work.now())
             case let .send(number, body):
                 let reply = await work.request(.send, body)
@@ -162,7 +189,7 @@ final class RemoveComputerVisit {
                     }
                 }
                 if let home = copiesHome {
-                    let answer = await SecretCopiesVault.ask(.check, arguments: arguments, on: home) {
+                    let answer = await SecretCopiesVault.ask(.check, arguments: arguments, on: home, register: vault.register) {
                         mayStartCheck && vault.isCurrent() && home.key != target.id && vault.isPaired(home.key)
                     }
                     switch answer {
@@ -190,7 +217,7 @@ final class RemoveComputerVisit {
         namesTask = Task { [self] in
             defer { namesTask = nil; releaseRulesIfFinished() }
             while vault.isCurrent(), !Task.isCancelled, work.now() < end {
-                let answer = await SecretCopiesVault.ask(.names, arguments: arguments, on: home) {
+                let answer = await SecretCopiesVault.ask(.names, arguments: arguments, on: home, register: vault.register) {
                     vault.isCurrent() && home.key != target.id && vault.isPaired(home.key)
                 }
                 switch answer {
@@ -226,9 +253,8 @@ final class RemoveComputerVisit {
 enum RemoveComputerOffer {
     static func allowed(in environment: AppEnvironment, client: AccountClient = AccountClient()) -> Bool {
         guard environment.pages.account, let scope = client.removalScope else { return false }
-        let ready: Bool
-        if case .ready = environment.deviceApprovals.model.actionKey { ready = true } else { ready = false }
-        return client.removalOfferStores.accountRemovalOffers.offered(in: scope, hasApprovalKey: ready, isDemo: false)
+        return client.removalOfferStores.accountRemovalOffers.offered(
+            in: scope, canApprove: !environment.deviceApprovals.accountHoldsAnotherKey, isDemo: false)
     }
 
     static func word(_ offer: RemovalRules.Offer, languages: [String] = Bundle.main.preferredLocalizations) -> PermissionText? {

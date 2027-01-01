@@ -111,7 +111,7 @@ final class AddComputerSheet: UINavigationController, UINavigationControllerDele
 
 private final class AddComputerSheetPage: UITableViewController {
     private enum Row: Equatable {
-        case scan
+        case scan(title: String)
         case account(AccountComputer)
         case failure
         case receipt(String)
@@ -256,7 +256,9 @@ private final class AddComputerSheetPage: UITableViewController {
         let canPair = !environment.computerClients.isEmpty
         #endif
         guard canPair else { return sections }
-        sections.append(Section(rows: [.scan], footnote: PairingCommand.instructions))
+        let words = environment.newComputerWords
+        sections.append(Section(rows: [.scan(title: words?.button ?? String(localized: .Computers.scanRow))],
+                                footnote: words?.text ?? PairingCommand.instructions))
         if let accountComputers = list.accountComputers {
             let ended = EndedPairings.computers()
             let paired = environment.computerClients.map(\.computer).filter { !ended.contains($0.id) }
@@ -280,8 +282,7 @@ private final class AddComputerSheetPage: UITableViewController {
         let caption = PaperText.font(.footnote, category: category)
         let height: CGFloat
         switch row {
-        case .scan:
-            let title = String(localized: .Computers.scanRow)
+        case let .scan(title):
             let symbol = "\u{2003}\u{2003}"
             let copy = legacyTrustText((category.isAccessibilityCategory ? symbol : "") + title,
                                        font: body, color: .label, width: width)
@@ -358,8 +359,8 @@ private final class AddComputerSheetPage: UITableViewController {
         let row = sections[indexPath.section].rows[indexPath.row]
         var config = UIListContentConfiguration.cell()
         switch row {
-        case .scan:
-            config.text = String(localized: .Computers.scanRow)
+        case let .scan(title):
+            config.text = title
             config.image = UIImage(systemName: "qrcode.viewfinder")
             config.textProperties.color = .tintColor
             config.imageProperties.tintColor = .tintColor
