@@ -673,9 +673,9 @@ def fonsos():
         FLEET_WATCH: watch,
     })
 
-    # Steps can neither add to a chat nor make a fact, so Cedar's work follows from the first look at the Fonsos, which each app
-    # takes when it opens.
-    change("fleet.status", fleet_file, nth=1, then=[
+    # Steps can neither add to a chat nor make a fact, so Cedar's work follows from the first reading of the Fonsos' names, which
+    # each app needs when it opens. Their state can come from a watch alone, without a call.
+    change("agent.fleet_identity", "fonsos/names.json", nth=1, then=[
         {"after": CEDAR_TRIES, "makes": ["cedar tries"], "adds": {"cedar": [step_done("cedar", "puts", START - 2 * MINUTE)]},
          "tells": [chat_watch("cedar"), FLEET_WATCH]},
         {"after": CEDAR_DONE, "ends": ["cedar tries"], "makes": ["cedar done"],
@@ -1388,7 +1388,7 @@ def the_menu():
     # The computer itself, and the phone that looks at it.
     studio = hashlib.sha256(bytes.fromhex(KEY)).hexdigest()[:32]
     devices = {
-        "computer": {"fingerprint": studio}, "phone": "@phone", "main": {"fingerprint": studio, "name": COMPUTER_NAME},
+        "computer": {"fingerprint": studio, "name": COMPUTER_NAME}, "phone": "@phone", "main": {"fingerprint": studio, "name": COMPUTER_NAME},
         "devices": [{"class": "phone", "fingerprint": "@phone", "name": "Pocket phone",
                      "pairing_id": "00000000-0000-4000-8000-000000000022:0", "connected": True, "can": {"unpair": "self"}}],
         "missing_links": [], "served_at_ms": "@now"}

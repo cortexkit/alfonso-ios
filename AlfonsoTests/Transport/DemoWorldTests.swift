@@ -472,8 +472,8 @@ private final class FollowedChat {
         self.session = session
         play = DemoPlay(world: try StudioWorld.world(), computer: StudioWorld.computer)
         follower = try ChatListFollower()
-        // The app reads the Fonsos before it shows a chat.
-        try call(.fleetStatus)
+        // The app reads the Fonsos' names before it shows a chat.
+        try call(.agentFleetIdentity)
         try handle(.shows(view, between: nil))
         try handle(.watch(true))
     }

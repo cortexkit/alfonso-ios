@@ -40,7 +40,7 @@ import Testing
 
     /// The other computers fetch the statements when the account tells them of the approval. Two requests that leave together can change places.
     @Test func theApprovalWaitsForTheStatements() async throws {
-        let rig = AddComputerRig(), driver = try await rig.asked(), gate = Gate()
+        let rig = AddComputerRig(), driver = try await rig.asked(), gate = AddComputerGate()
         rig.service.beforeEachAnswer { if $0 == "statement" { await gate.pass() } }
         driver.press(driver.page.main)
         try #require(await WatchTestSupport.eventually { await gate.waiting == 1 })
@@ -171,6 +171,8 @@ import Testing
         again.hear(.woke)
         try #require(await WatchTestSupport.eventually { rig.service.bodies("approve").count == 2 && rig.service.asked.contains("statement") })
         #expect(Set(rig.service.bodies("approve")) == Set(sent))
+        // The computer is taken in once the answer is back, which is later than the request that has just been seen.
+        try #require(await WatchTestSupport.eventually { !rig.takenIn.isEmpty })
         await again.settleOwn()
         #expect(rig.takenIn == ["Juniper studio"])
         #expect(rig.takenInIDs == [String(repeating: "7", count: 32)], "its alerts are known before its first connection")
@@ -283,7 +285,7 @@ import Testing
 
     /// The service can answer a look-up after the person has typed the next code. What the phone gives up then is the first one.
     @Test func aCodeThatWasGivenUpDoesntEndTheNextOne() async throws {
-        let rig = AddComputerRig(), session = rig.session(), next = "01ARZ3NDEKTSV4RRFFQ69G5FB9", gate = Gate()
+        let rig = AddComputerRig(), session = rig.session(), next = "01ARZ3NDEKTSV4RRFFQ69G5FB9", gate = AddComputerGate()
         rig.service.answer("take", with: Service.taken(next), Service.taken(Service.request))
         rig.service.beforeEachAnswer { if $0 == "take" { await gate.pass() } }
         let first = Task { await session.takeUp(digits: "4711") }
@@ -302,7 +304,7 @@ import Testing
 
     /// Two checks for two questions can overlap, because a computer can go while the first stands there.
     @Test func theCheckForAnOlderQuestionDoesntHideTheNext() async throws {
-        let rig = AddComputerRig(), gates = [Gate(), Gate()]
+        let rig = AddComputerRig(), gates = [AddComputerGate(), AddComputerGate()]
         rig.peers.append(AddComputerPeer(id: String(repeating: "7", count: 64), name: "Attic",
                                          statement: .init(machineID: String(repeating: "6", count: 32), pairingID: "pair:3")))
         let driver = try await rig.asked()
@@ -363,17 +365,5 @@ import Testing
         card.press(card.page.main)
         try #require(await WatchTestSupport.eventually { card.page.note != nil })
         #expect(card.page.note?.plain == "This phone can’t reach CortexKit.")
-    }
-}
-
-/// Holds whoever passes until it's opened.
-private actor Gate {
-    private var isOpen = false, held: [CheckedContinuation<Void, Never>] = []
-    var waiting: Int { held.count }
-    func pass() async { if !isOpen { await withCheckedContinuation { held.append($0) } } }
-    func open() {
-        isOpen = true
-        held.forEach { $0.resume() }
-        held = []
     }
 }

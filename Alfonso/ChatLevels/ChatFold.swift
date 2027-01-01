@@ -212,7 +212,10 @@ extension ChatFold {
     /// `running` is the call that runs or ran last, also one that isn't among
     /// the items. The line that ends the chat keeps it while the Fonso thinks or
     /// writes: a turn is mostly thinking, so that line would seldom name a step.
-    mutating func append(_ items: [Item], live: Bool, running: Call? = nil) {
+    /// `hasWorked`: the Fonso worked since the chat was first drawn. The steps
+    /// at the chat's end that were open then stay open, also when the turn ends
+    /// without a word. They fold when something follows that stands for itself.
+    mutating func append(_ items: [Item], live: Bool, hasWorked: Bool = false, running: Call? = nil) {
         // Only the tail is provisional. The previous newest finished stretch
         // may also have to change how it stands when a newer one gets work.
         rows.removeLast(provisionalCount)
@@ -220,7 +223,7 @@ extension ChatFold {
         let finishedAfter = rows.count
 
         if let block = openBlock { rows.append(.block(block)) }
-        appendStretch(live: live, finished: false)
+        appendStretch(live: live || hasWorked, finished: false)
         rows.append(contentsOf: queued)
         if live {
             if values.hidesStretches {

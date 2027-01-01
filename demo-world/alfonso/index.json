@@ -411,8 +411,8 @@
  "changes": [
   {
    "computer": "studio",
-   "call": "fleet.status",
-   "reply": "fonsos/fleet/open-puts-open-unread.json",
+   "call": "agent.fleet_identity",
+   "reply": "fonsos/names.json",
    "nth": 1,
    "then": [
     {

@@ -28,10 +28,14 @@ import UIKit
         }
     }
 
-    private func additions(_ rig: AddComputerRig, _ account: Account = Account(), notices: AddedComputers? = nil) -> AddComputers {
+    private func additions(_ rig: AddComputerRig, _ account: Account = Account(), notices: AddedComputers? = nil,
+                           whileOpening: @escaping () async -> Void = {}) -> AddComputers {
         AddComputers(store: rig.store, account: { Service.account }, notices: notices,
                      following: .init(states: { await account.read() }, isMember: { _ in account.joined }, takeOut: { account.takeOut($0) }),
-                     time: rig.time, languages: ["en"], session: { rig.session($0, $1) })
+                     time: rig.time, languages: ["en"], session: {
+                         await whileOpening()
+                         return rig.session($0, $1)
+                     })
     }
 
     /// Adds the computer and closes the page. In the same network nothing is left to do then.
@@ -380,18 +384,44 @@ import UIKit
         #expect(texts.contains("A computer was added") && texts.contains("That wasn’t me: remove it") && texts.contains("Remove"), "\(texts)")
     }
 
+    /// Leaving can fall into anything that the page waits for. A request that's on its way may still arrive, but no other one goes out.
     @Test func leavingTheAccountStopsEverything() async throws {
-        let rig = AddComputerRig(), additions = additions(rig)
+        let rig = AddComputerRig(), additions = additions(rig), gate = AddComputerGate()
         rig.service.isNeverReached(with: "read/3")
+        rig.service.beforeEachAnswer { if $0 == "read/3" { await gate.pass() } }
         let driver = try #require(await additions.begin(camera: false))
         try await rig.asked(driver)
         driver.press(driver.page.main)
-        try #require(await WatchTestSupport.eventually { rig.service.asked.contains("read/3") })
+        try #require(await WatchTestSupport.eventually { await gate.waiting == 1 && rig.service.asked.contains("messages/3") })
         additions.forget()
+        await gate.open()
+        try #require(await WatchTestSupport.eventually { rig.service.asked.contains("read/3") })
         await WatchTestSupport.settle()
-        let asked = rig.service.asked.count
-        await WatchTestSupport.settle()
-        #expect(rig.service.asked.count == asked && additions.running.isEmpty && rig.store.load().isEmpty)
+        #expect(rig.service.asked.filter { $0 == "read/3" }.count == 1)
+        #expect(additions.running.isEmpty && rig.store.load().isEmpty)
         #expect(!rig.service.asked.contains("approve"))
+    }
+
+    @Test func nothingIsWrittenAfterLeavingTheAccount() async throws {
+        let rig = AddComputerRig(), additions = additions(rig), gate = AddComputerGate()
+        rig.whileTakingIn = { await gate.pass() }
+        let driver = try #require(await additions.begin(camera: false))
+        try await rig.asked(driver)
+        driver.press(driver.page.main)
+        try #require(await WatchTestSupport.eventually { await gate.waiting == 1 })
+        #expect(rig.store.load().count == 1)
+        additions.forget()
+        await gate.open()
+        await driver.settleOwn()
+        #expect(rig.store.load().isEmpty)
+    }
+
+    @Test func aPageThatIsJustOpeningDoesntOutliveTheAccount() async throws {
+        let gate = AddComputerGate(), additions = additions(AddComputerRig(), whileOpening: { await gate.pass() })
+        let opening = Task { await additions.begin(camera: false) }
+        try #require(await WatchTestSupport.eventually { await gate.waiting == 1 })
+        additions.forget()
+        await gate.open()
+        #expect(await opening.value == nil && additions.running.isEmpty)
     }
 }

@@ -61,6 +61,8 @@ final class AddComputers {
     @ObservationIgnored private var nextLook: Task<Void, Never>?
     /// Something may have changed since the running look began.
     @ObservationIgnored private var hasToLook = false
+    /// How many accounts this phone has left. A page that was being opened in one of them doesn't appear any more.
+    @ObservationIgnored private var accountsLeft = 0
     /// How often the app has gone into the background.
     @ObservationIgnored private(set) var timesAway = 0
     @ObservationIgnored private var pages: [AddedComputer: AddPage.Page] = [:]
@@ -76,23 +78,30 @@ final class AddComputers {
 
     /// A new page, or nil if nothing can be added now.
     func begin(camera: Bool = UIImagePickerController.isSourceTypeAvailable(.camera)) async -> AddComputerDriver? {
-        guard let hands = await session(nil, nil) else { return nil }
+        guard let hands = await hands(nil, nil) else { return nil }
         return keep(.fresh, hands, camera: camera)
+    }
+
+    private func hands(_ record: AddComputerRecord?, _ notice: AddedComputer?) async -> (any AddComputerHands)? {
+        let before = accountsLeft, hands = await session(record, notice)
+        return accountsLeft == before ? hands : nil
     }
 
     /// Goes on with what a restart interrupted. It can be called at any time: before the phone's first unlock the files can't be opened yet.
     func resume() async {
-        guard !isResuming, let account = account() else { return }
+        guard !isResuming, account() != nil else { return }
         isResuming = true
         defer { isResuming = false }
         for record in store.load() {
+            // The phone can leave the account while one of them is being opened.
+            guard let account = account() else { return }
             // One of an earlier account can't be brought to its end any more.
             guard record.account == account else {
                 store.remove(record.request)
                 continue
             }
             guard let text = record.text, !isRunning(record.request) else { continue }
-            guard let hands = await session(record, nil), !isRunning(record.request) else { continue }
+            guard let hands = await hands(record, nil), !isRunning(record.request) else { continue }
             keep(.kept(text: text), hands)?.hear(.woke)
         }
         await followUp()
@@ -247,7 +256,7 @@ final class AddComputers {
     }
 
     private func page(for added: AddedComputer) async -> AddComputerDriver? {
-        guard let hands = await session(nil, added), !isRunning(added.id) else { return running.first { $0.driver.request == added.id }?.driver }
+        guard let hands = await hands(nil, added), !isRunning(added.id) else { return running.first { $0.driver.request == added.id }?.driver }
         return keep(Self.what(added), hands, hasPage: false)
     }
 
@@ -283,6 +292,7 @@ final class AddComputers {
     }
 
     func forget() {
+        accountsLeft += 1
         nextLook?.cancel()
         running.forEach { $0.driver.stop() }
         running = []

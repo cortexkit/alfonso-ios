@@ -50,7 +50,7 @@ The parts:
 - **The rules** (`add-computer-page` in alfonso-rules, through `AddPage` in SignedKit) say what the page shows and what to do next. `AddComputerDriver` draws nothing and decides nothing: it carries out each order and hands the answer back with the order's number.
 - **The exchange** (the `cortexkit-add-computer` crate, through `AddExchange`) makes the sealed messages between the phone and the new computer. The account service carries them and can't read them. The code's secret goes from the camera or the field into it and is kept nowhere.
 - `AddComputerSession` puts them together with the account's calls (`DeviceAdds` in the connection library), this phone's keys and its other computers. Everything that belongs to one code is an `AddComputerAttempt`: one page can take up several, and an answer for an earlier one can still come.
-- `AddComputers` keeps an addition going when its page is closed. `AddComputerStore` writes it down before the yes leaves the phone (`AppPlaces.addingComputers`).
+- `AddComputers` keeps an addition going when its page is closed. `AddComputerStore` writes it down before the yes leaves the phone (`AppPlaces.addingComputers`). When the phone leaves the account, `AddComputers.forget()` stops every page: nothing is asked or written afterwards, also by a page that waits for an answer, and one that is just opening doesn't appear.
 
 What has to stay true:
 

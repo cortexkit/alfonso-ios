@@ -34,6 +34,8 @@ struct ChatListFold: Sendable {
     /// among the entries folded for good.
     private var answered: Set<String> = []
     private var answeredForGood: Set<String> = []
+    /// The Fonso worked at some time since this chat was first drawn.
+    private var hasWorked = false
 
     /// Folds what is shown. The entries from `changedFrom` on are different
     /// from the last time; nil when none is. A level, a word list or a choice
@@ -41,6 +43,7 @@ struct ChatListFold: Sendable {
     mutating func update(_ shown: ChatListShown, changedFrom: Int?, chat: ChatListState?,
                          input: ChatFoldApplier.Inputs) -> Output {
         let before = drawn
+        hasWorked = hasWorked || input.live
         guard let values = input.values, let table = input.table else {
             // What a level shows of the work isn't known without its table, but
             // a message shows at every level.
@@ -68,7 +71,7 @@ struct ChatListFold: Sendable {
             loose.insert(ChatListRows.outcome(run), at: loose.count - notTaken)
         }
         if let stopped { loose.insert(ChatListRows.outcome(.stoppedPart), at: stopped + 1) }
-        fold.append(loose.map(\.item), live: input.live, running: input.running)
+        fold.append(loose.map(\.item), live: input.live, hasWorked: hasWorked, running: input.running)
         let native = ChatFoldApplier.NativeEntries(
             stable: stableNative, tail: Dictionary(uniqueKeysWithValues: loose.map { ($0.item.id, $0.entry) }))
         var same = ends[settledRows]
@@ -103,10 +106,10 @@ struct ChatListFold: Sendable {
     }
 
     /// A fold that begins again, for another level or other names. It still
-    /// knows which rows were drawn.
+    /// knows which rows were drawn and that the Fonso has worked.
     func anew() -> Self {
         var fold = Self()
-        fold.drawn = drawn
+        (fold.drawn, fold.hasWorked) = (drawn, hasWorked)
         return fold
     }
 

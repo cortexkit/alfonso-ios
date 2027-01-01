@@ -111,6 +111,38 @@ struct ChatListTests {
         }
     }
 
+    /// A Fonso that works through notices ends most turns without a word and is woken again a moment later. Folding its list of steps in
+    /// between would exchange the whole screen each time.
+    @Test func aTurnThatEndsWithoutAWordMovesNothing() throws {
+        let table = try #require(ChatLevelsTable.load()), level = try #require(table.levels.first { $0.id == "activity" })
+        var input = Self.input(level, in: table), fold = ChatListFold()
+        func rows(_ samples: [ChatListSample], live: Bool) throws -> [AlfonChatEntry] {
+            input.live = live
+            let entries = try samples.map { try #require(ChatListEntry($0.raw)) }
+            // The line at the end says "Working" or keeps its room.
+            return fold.update(ChatListShown(entries), changedFrom: 0, chat: nil, input: input).rows.filter {
+                if case .fold(let line) = $0 { line.style != .now } else { true }
+            }
+        }
+        func calls(in rows: [AlfonChatEntry]) -> Int { ChatTranscriptFixture.calls(in: rows).count }
+        var chat: [ChatListSample] = [.person("Look after the notices.", message: 1)]
+            + (2...4).map { .call("read", message: $0, input: ["path": "\($0).txt"]) }
+        let atRest = try rows(chat, live: false)
+        #expect(calls(in: atRest) == 0, "a chat that opens while nobody works is folded")
+
+        let working = try rows(chat, live: true)
+        #expect(calls(in: working) == 3)
+        #expect(try rows(chat, live: false) == working)
+
+        chat.append(.call("read", message: 5, input: ["path": "5.txt"]))
+        let next = try rows(chat, live: true).map(\.id)
+        #expect(working.map(\.id).allSatisfy(next.contains))
+        #expect(try calls(in: rows(chat, live: false)) == 4)
+
+        chat.append(.passage("All of them are done.", message: 6))
+        #expect(try calls(in: rows(chat, live: true)) == 0, "the answer stands for the work above it")
+    }
+
     /// While words come one by one, the row they stand in is the only one that
     /// changes.
     @Test(arguments: recordings)

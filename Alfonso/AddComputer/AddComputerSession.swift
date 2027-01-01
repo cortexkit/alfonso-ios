@@ -62,7 +62,7 @@ extension AddExchange: AddComputerExchanging {}
         var pause: @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0, clock: .continuous) }
     }
 
-    private let calls: any AddComputerCalls
+    private let calls: AddComputerCallsUntilStopped
     private let store: AddComputerStore
     private let tries: AddComputerTries
     private let parts: Parts
@@ -79,7 +79,7 @@ extension AddExchange: AddComputerExchanging {}
 
     init(calls: any AddComputerCalls, store: AddComputerStore, tries: AddComputerTries = AddComputerTries(), parts: Parts, record: AddComputerRecord? = nil,
          notice: AddedComputer? = nil) {
-        (self.calls, self.store, self.tries, self.parts, self.notice) = (calls, store, tries, parts, notice)
+        (self.calls, self.store, self.tries, self.parts, self.notice) = (AddComputerCallsUntilStopped(calls), store, tries, parts, notice)
         attempts = [AddComputerAttempt(record: record)]
     }
 
@@ -318,7 +318,7 @@ extension AddExchange: AddComputerExchanging {}
     }
 
     private func save(_ new: AddComputerRecord, _ one: AddComputerAttempt) -> Bool {
-        guard (try? store.save(new)) != nil else { return false }
+        guard !isStopped, (try? store.save(new)) != nil else { return false }
         one.record = new
         return true
     }
@@ -593,8 +593,10 @@ extension AddExchange: AddComputerExchanging {}
         setWanted(false, notice.id)
     }
 
+    /// The phone leaves the account. Whatever still waits for an answer neither asks nor writes anything afterwards.
     func stop() {
         isStopped = true
+        calls.stop()
         attempts.forEach { $0.stop() }
     }
 

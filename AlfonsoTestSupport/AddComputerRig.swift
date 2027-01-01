@@ -215,6 +215,8 @@ final class LooksAtThePerson: ContextualApprovalSigner, @unchecked Sendable {
     /// Who got the signed word from the phone itself, and whether the account had been given the yes by then.
     private(set) var toldDirectly: [(computer: String, statements: String, isApproved: Bool)] = []
     private(set) var takenIn: [String] = [], takenInIDs: [String] = [], takenOut: [String] = [], putAway: [String] = []
+    /// The computer stands in the phone's list, and the page doesn't know it yet.
+    var whileTakingIn: () async -> Void = {}
     /// The notices in the bell, where a test has them.
     var notices: AddedComputers?
     /// The enrollments in the account's signed list. Nil when it can't be read.
@@ -268,6 +270,7 @@ final class LooksAtThePerson: ContextualApprovalSigner, @unchecked Sendable {
             takeIn: { [unowned self] computer, machineID in
                 takenIn.append(computer.name)
                 takenInIDs.append(machineID)
+                await whileTakingIn()
                 return true
             }, takeOut: { [unowned self] in
                 takenOut.append($0)
@@ -333,4 +336,16 @@ private struct MemoryAttestKeys: PhoneAppAttestKeyStoring {
     func load(computerKey: Data) throws -> String? { nil }
     func save(_ keyID: String, computerKey: Data) throws {}
     func delete(computerKey: Data) throws {}
+}
+
+/// Holds whoever passes until it's opened.
+actor AddComputerGate {
+    private var isOpen = false, held: [CheckedContinuation<Void, Never>] = []
+    var waiting: Int { held.count }
+    func pass() async { if !isOpen { await withCheckedContinuation { held.append($0) } } }
+    func open() {
+        isOpen = true
+        held.forEach { $0.resume() }
+        held = []
+    }
 }

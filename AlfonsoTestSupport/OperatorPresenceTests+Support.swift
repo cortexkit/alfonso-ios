@@ -205,11 +205,15 @@ final class PresenceTestClock: Sendable {
     private let monotonic = Synchronization.Mutex(ContinuousClock.now)
     /// Sleepers parked before they read the clock, while `holdSleepers()` is on.
     private let parked = Synchronization.Mutex<[CheckedContinuation<Void, Never>]?>(nil)
+    private let sleeping = Synchronization.Mutex<[Date]>([])
 
     init(now: Date) { date = .init(now) }
     func now() -> Date { date.withLock { $0 } }
     func set(_ now: Date) { date.withLock { $0 = now } }
     func count(_ time: Duration) { monotonic.withLock { $0 += time } }
+
+    /// Whether somebody has begun to sleep until this moment.
+    func hasSleeper(until date: Date) -> Bool { sleeping.withLock { $0.contains(date) } }
 
     /// Makes every later sleeper wait before it reads the clock, as one that
     /// starts late on a busy machine does.
@@ -245,6 +249,7 @@ final class PresenceTestClock: Sendable {
             while self.now() < wake { try await Task.sleep(for: .milliseconds(5)) }
         }, sleepUntil: { date in
             await self.waitIfHeld()
+            self.sleeping.withLock { $0.append(date) }
             while self.now() < date { try await Task.sleep(for: .milliseconds(5)) }
         })
     }

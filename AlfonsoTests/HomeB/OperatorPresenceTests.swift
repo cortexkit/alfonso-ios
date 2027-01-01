@@ -1338,6 +1338,8 @@ struct OperatorPresenceTests {
         watch.send(.notice(try Fixture.request()))
         try #require(await WatchTestSupport.eventually { service.current?.setup == .ready })
         let first = try #require(service.current)
+        // Only the sleeper after this one is to start late.
+        try #require(await WatchTestSupport.eventually { clock.hasSleeper(until: deadline) })
         clock.holdSleepers()
         clock.set(deadline)
         try #require(await WatchTestSupport.eventually { first.pastDeadline })

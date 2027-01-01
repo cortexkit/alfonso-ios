@@ -22,6 +22,20 @@ protocol AddComputerCalls: Sendable {
     func serviceNow() -> Int64
 }
 
+/// Passes each call on until the page is stopped. After that none goes out, also not from a task that was waiting to ask again.
+final class AddComputerCallsUntilStopped: AddComputerCalls {
+    private let calls: any AddComputerCalls
+    private let isStopped = Synchronization.Mutex(false)
+
+    init(_ calls: any AddComputerCalls) { self.calls = calls }
+
+    func stop() { isStopped.withLock { $0 = true } }
+    func serviceNow() -> Int64 { calls.serviceNow() }
+    func send<Value>(_ call: DeviceAddCall<Value>) async -> AddComputerAnswer<Value> {
+        isStopped.withLock { $0 } ? .notSent : await calls.send(call)
+    }
+}
+
 /// Asks for the account that the page was opened in.
 final class AddComputerAccount: AddComputerCalls {
     private let client: AccountClient
