@@ -255,8 +255,11 @@ struct OperatorManagementGateTests {
     @Test func aMarkedCallPassesTheLastCheckBeforeItsFrameIsWritten() throws {
         let source = try String(contentsOf: TestFolders.repository
             .appendingPathComponent("Alfonso/Fed/FedManagementClient.swift"), encoding: .utf8)
-        #expect(source.contains("let preSendCheck: (@Sendable () -> Bool)? = operation.confirm\n"
-            + "            ? { @Sendable [authorization] in authorization?.allowsWrite() == true } : nil"))
+        // A change of Mail has a check of its own. It carries no approval, so a marked operation is refused before it comes to that.
+        #expect(source.contains("        } else {\n"
+            + "            preSendCheck = operation.confirm ? { @Sendable [authorization] in authorization?.allowsWrite() == true } : nil\n"))
+        #expect(source.contains("params: fields, target: target(for: method, module: module),\n"
+            + "                                      authorization: nil, mailSession: session)"))
         #expect(source.contains("target: target, method: method, params: params, preSendCheck: preSendCheck)"))
         #expect(source.contains("body = try await FollowedChange.run(allowed: preSendCheck) { allowed in\n"
             + "                    try await client.callManagement(target: target, method: method, params: params, preSendCheck: allowed)"))

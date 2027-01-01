@@ -76,6 +76,33 @@ struct HiringPlaceTests {
         func call(method: String, params: [String: any Sendable]) async throws -> Data { try await inner.call(method: method, params: params) }
     }
 
+    private actor RegistrationComputer: ManagementClient {
+        let releaseRegistration = ConnectionLatch()
+        private let form = HiringRenderComputer(workspace: false)
+        private let losesHire: Bool
+        private(set) var registrations: [String] = []
+        private(set) var hires: [String] = []
+
+        init(losesHire: Bool = false) { self.losesHire = losesHire }
+
+        func isOperationAvailable(_ method: String) async -> Bool { await form.isOperationAvailable(method) }
+        func call(method: String, params: [String: any Sendable]) async throws -> Data {
+            switch FedOperation(rawValue: method) {
+            case .projectRegister:
+                registrations.append(params["name"] as? String ?? "")
+                await releaseRegistration.wait()
+                return Data(#"{"projectId":"pj-made","name":"Juniper","workspaceId":"home"}"#.utf8)
+            case .agentHire:
+                let placement = params["placement"] as? [String: any Sendable]
+                #expect(placement?["hire"] == nil)
+                hires.append(placement?["project_id"] as? String ?? "")
+                if losesHire { throw URLError(.networkConnectionLost) }
+                return Data(#"{"state":"refused","code":"caller_not_admitted"}"#.utf8)
+            default: return try await form.call(method: method, params: params)
+            }
+        }
+    }
+
     private static func stage(_ offers: [HiringPlaceList.Offer], notes: [String] = []) async throws -> Stage {
         let base = try HiringRenderStage()
         let form = HiringForm(offer: offer(offers, notes: notes, computers: [.init(workspace: false), .init(workspace: false)]), knownNames: ["Maple-2"],
@@ -112,6 +139,151 @@ struct HiringPlaceTests {
         try #require(form.isBeingPresented, "the computer has to answer before the page stands")
         form.show(offer([.init(place: Self.workspace("home", "Home"), computer: 0)], first: connection))
         #expect(await WatchTestSupport.eventually { form.avatarImage != nil })
+    }
+
+    @Test(arguments: [false, true], [false, true])
+    func theOnlyWorkspaceIsNotPickedWhileAnotherComputerIsStillAsked(aSecondArrives: Bool, personPicked: Bool) async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let studio = HiringConnection(client: Box(.init(workspace: false)))
+        let home = HiringPlaceList.Offer(place: Self.workspace("home", "Home"), computer: 0)
+        let attic = HiringPlaceList.Offer(place: Self.workspace("attic", "Attic"), computer: 1)
+        func offer(reading: Bool, places: [HiringPlaceList.Offer]) -> HiringOffer {
+            .init(choices: .init(places), first: ("Studio", studio), canMakePlaces: true, isReadingPlaces: reading,
+                  registrationComputers: { _, _ in [] }) { .init(place: $0.place, computerName: "Studio", connection: studio) }
+        }
+        let form = HiringForm(offer: offer(reading: true, places: [home]), knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        let stage = Stage(base: base, form: form)
+        #expect(stage.value("Project") == "No project")
+        #expect(stage.value("Workspace") == "Pick a workspace")
+        #expect(base.control(VerificationWords.after("Hire"), in: form.view)?.isEnabled == false)
+        let first = try #require(base.control("Workspace", in: form.view))
+        let frame = first.convert(first.bounds, to: form.bodyView)
+        if personPicked { try await stage.pick("Home", in: stage.open("Workspace")) }
+        form.show(offer(reading: false, places: aSecondArrives ? [home, attic] : [home]))
+        form.view.layoutIfNeeded()
+        #expect(stage.value("Workspace") == (aSecondArrives && !personPicked ? "Pick a workspace" : "Home"))
+        let last = try #require(base.control("Workspace", in: form.view))
+        #expect(last.convert(last.bounds, to: form.bodyView) == frame)
+    }
+
+    @Test func aNewWorkspaceHasNoProjectOrWorkspaceHeadOfItsOwn() async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let studio = HiringConnection(client: Box(.init(workspace: false)))
+        let offered = HiringOffer(choices: .init(Self.places, holders: ["maple": 0]), first: ("Studio", studio), canMakePlaces: true,
+                                  registrationComputers: { _, _ in [0] }) {
+            .init(place: $0.place, computerName: "Studio", connection: studio, computer: $0.computer)
+        }
+        let form = HiringForm(offer: offered, knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        let stage = Stage(base: base, form: form)
+        try await stage.pick("Community garden", in: stage.open("Project"))
+        try await stage.pick("Create workspace “Sunroom”", in: stage.open("Workspace", typing: "Sunroom"))
+        #expect(stage.value("Workspace") == "Sunroom (new)" && stage.value("Project") == "No project")
+        let spaces = try await stage.open("Workspace")
+        #expect(stage.rows(spaces).allSatisfy { !$0.hasPrefix("Head of") })
+        try await stage.pick("Home", in: spaces)
+        try await stage.pick("Create project “Travel”", in: stage.open("Project", typing: "Travel"))
+        #expect(stage.value("Workspace") == "Home" && stage.value("Project") == "Travel (new)")
+    }
+
+    /// Somebody may have been hired then, and a form with other choices would hire a second Fonso.
+    @Test func afterALostHireClosingTheStepsClosesTheForm() async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let computer = RegistrationComputer(losesHire: true)
+        await computer.releaseRegistration.release()
+        let (form, backing) = try await pressHire(on: computer, base: base)
+        let steps = try #require(form.presentedViewController as? HiringProgressSheet)
+        try #require(await WatchTestSupport.eventually {
+            steps.view.layoutIfNeeded()
+            return base.control("Try again", in: steps.view) != nil
+        })
+        #expect(base.control("Back", in: steps.view) == nil)
+        try base.press("Close", in: steps.view)
+        try #require(await WatchTestSupport.eventually { backing.presentedViewController == nil })
+        #expect(await computer.hires == ["pj-made"])
+    }
+
+    /// A form with only a name in it, with its button pressed.
+    private func pressHire(on computer: RegistrationComputer, base: HiringRenderStage) async throws -> (form: HiringForm, backing: UIViewController) {
+        let connection = HiringConnection(client: computer)
+        let places = [HiringPlaceList.Offer(place: Self.workspace("home", "Home"), computer: 0)]
+        let offer = HiringOffer(choices: .init(places), first: ("Studio", connection), firstComputer: 0, canMakePlaces: true,
+                                registrationComputers: { _, _ in [0] }) {
+            .init(place: $0.place, computerName: "Studio", connection: connection, computer: $0.computer)
+        }
+        let form = HiringForm(offer: offer, knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        form.nameEditor.text = "Juniper"
+        let title = VerificationWords.after("Hire Juniper")
+        try #require(await WatchTestSupport.eventually {
+            form.redraw()
+            form.view.layoutIfNeeded()
+            return base.control(title, in: form.view)?.isEnabled == true
+        })
+        try base.press(title, in: form.view)
+        try await base.waitForPresentation(from: form)
+        return (form, backing)
+    }
+
+    @Test(arguments: [false, true])
+    func aFormNeverShowsAMadeProjectAsNew(closeBeforeAnswer: Bool) async throws {
+        let base = try HiringRenderStage()
+        defer { base.close() }
+        let computer = RegistrationComputer()
+        let connection = HiringConnection(client: computer)
+        let places = [HiringPlaceList.Offer(place: Self.workspace("home", "Home"), computer: 0)]
+        let offer = HiringOffer(choices: .init(places), first: ("Studio", connection), firstComputer: 0, canMakePlaces: true,
+                                registrationComputers: { _, _ in [0] }) {
+            .init(place: $0.place, computerName: "Studio", connection: connection, computer: $0.computer)
+        }
+        let form = HiringForm(offer: offer, knownNames: [], refreshFleet: {})
+        let backing = base.projectBackdrop()
+        base.show(backing)
+        await base.present(form, from: backing)
+        let stage = Stage(base: base, form: form)
+        #expect(stage.value("Project") == "No project")
+        form.nameEditor.text = "Juniper"
+        let verifiedHire = VerificationWords.after("Hire Juniper")
+        try #require(await WatchTestSupport.eventually {
+            form.redraw()
+            form.view.layoutIfNeeded()
+            return base.control(verifiedHire, in: form.view)?.isEnabled == true
+        })
+        try base.press(verifiedHire, in: form.view)
+        try await base.waitForPresentation(from: form)
+        let steps = try #require(form.presentedViewController as? HiringProgressSheet)
+        try #require(await WatchTestSupport.eventually { await computer.registrations == ["Juniper"] })
+        if closeBeforeAnswer {
+            try base.press("Close", in: steps.view)
+        }
+        await computer.releaseRegistration.release()
+        if !closeBeforeAnswer {
+            try #require(await WatchTestSupport.eventually {
+                steps.view.layoutIfNeeded()
+                return base.control("Back", in: steps.view) != nil
+            })
+            #expect(base.texts(in: steps.view).contains { $0.contains("nobody has been hired yet") })
+            try base.press("Back", in: steps.view)
+        }
+        try #require(await WatchTestSupport.eventually {
+            form.view.layoutIfNeeded()
+            return form.presentedViewController == nil && stage.value("Project") == "Juniper"
+        })
+        form.show(offer)
+        form.view.layoutIfNeeded()
+        #expect(stage.value("Project") == "Juniper" && stage.value("Workspace") == "Home")
+        #expect(await computer.registrations == ["Juniper"])
+        #expect(await computer.hires == (closeBeforeAnswer ? [] : ["pj-made"]))
     }
 
     @Test func theProjectBringsItsWorkspaceAndAnotherWorkspaceTakesTheProjectBack() async throws {

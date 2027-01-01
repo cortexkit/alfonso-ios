@@ -57,6 +57,30 @@ struct PresenceWordsTests {
         #expect(request.question(on: "Laptop", languages: ["tr"]) == PermissionText("Turn off Settings protection?", language: "en"))
     }
 
+    private struct Question: Decodable { let summary: String, words: Words; struct Words: Codable { let module: String, code: String, values: [String: String] } }
+
+    /// What Fonsos and Projects asks a phone. In another language it's said only if its English sentence is exactly what the computer sent,
+    /// so this holds for the long names, too, that the computer cut.
+    @Test(arguments: ["tr", "de", "es", "fr", "zh-Hans"])
+    func everyQuestionAboutProjectsAndMailIsSaidInThePersonsLanguage(_ language: String) throws {
+        let file = TestFolders.fixtures.appendingPathComponent("phone-questions-v1/questions.json")
+        let questions = try JSONDecoder().decode([Question].self, from: Data(contentsOf: file))
+        for question in questions {
+            var notice = try #require(JSONSerialization.jsonObject(with: PresenceWireFixture.request(summary: question.summary)) as? [String: Any])
+            notice["words"] = try JSONSerialization.jsonObject(with: JSONEncoder().encode(question.words))
+            guard case .request(let request) = try OperatorPresenceNotice.decode(JSONSerialization.data(withJSONObject: notice)) else {
+                Issue.record("Expected a request"); return
+            }
+            #expect(request.kind == .init(module: "entorhinal", code: question.words.code))
+            let said = request.question(on: question.words.values["computer"] ?? "Study", languages: [language])
+            #expect(said.language == language && said.text != question.summary, "\(question.words.code): \(said.text)")
+        }
+        // The phone makes no workspace alone and lifts no limit. Should one of these be asked while it makes something else, a press begins the check.
+        let own = MailWire.questions.union(HiringWire.Register.questions)
+        #expect(Set(questions.map(\.words.code)).subtracting(own) == ["ask_create_workspace", "ask_mail_lift_limit"])
+        #expect(own.isSubset(of: questions.map(\.words.code)))
+    }
+
     @Test func onlyAComputerThatListsThePhrasesIsAskedForThem() {
         func asked(_ features: Set<String>) -> [String: Bool] { OperatorPresenceSubscription.openingParameters(peerAdvertisedFeatures: features) }
         #expect(asked(["presence-words-v1"]) == ["any_device": true, "words": true])

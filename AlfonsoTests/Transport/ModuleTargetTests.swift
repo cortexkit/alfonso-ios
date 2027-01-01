@@ -18,15 +18,15 @@ struct ModuleTargetTests {
 /// Every management call must use the shared routing function so module overrides
 /// cannot be bypassed by one call path.
 struct ModuleTargetCallSiteTests {
-    /// The call, the tracked call, the upload call, the watch, the
-    /// availability check and the request an operator authorization is bound
+    /// The call, the tracked call, the upload call, the watch, a change of Mail,
+    /// the availability check and the request an operator authorization is bound
     /// to each take their module from the one routing function, passing on a
     /// module a caller names.
     @Test func theCallPathsUseTargetRouting() throws {
         let source = try clientSource()
         let addressed = source.components(separatedBy: "target(for: method, module: module)").count - 1
-        #expect(addressed == 6,
-                "expected call(), callTracked(), uploadCall(), watch(), isOperationAvailable() and operatorRequest() to use target(for:module:)")
+        #expect(addressed == 7,
+                "expected call(), callTracked(), uploadCall(), watch(), callMailReview(), isOperationAvailable() and operatorRequest() to use target(for:module:)")
         let routesThroughSelector = source.contains("FedManagementTarget(moduleID: Self.moduleSource(for: method, module: module,")
         #expect(routesThroughSelector, "the target must forward the explicit module to the shared selector")
     }

@@ -569,11 +569,11 @@ import UIKit
         let computer = PairedComputer(peerPublicKeyHex: Self.keyHex, name: "Test VM", confirmedOn: "home-mac")
         let refusal = SecretRefusal(code: "fed_not_exposed")
         let hold = try #require(RemotePairingVaultHold(refusal: refusal, computer: computer))
-        #expect(hold.text == "Confirm this phone on Test VM first. Until then, its secrets can't be used from this phone. On Test VM, open Computers and allow vault use for this phone, or run the command below.")
+        #expect(hold.text == Self.vaultHoldCopy)
         #expect(RemotePairingVaultHold(refusal: refusal, computer: nil) == nil)
         #expect(RemotePairingVaultHold(refusal: refusal, computer: .init(peerPublicKeyHex: Self.keyHex, name: "Test VM")) == nil)
         #expect(RemotePairingVaultHold(refusal: SecretRefusal(code: "another_code"), computer: computer) == nil)
-        #expect(RemotePairingVaultHold.command(fingerprint: Self.fingerprint) == "ck callosum vault-hold clear ec2525531d1d24d613cdc1432f7e39fa")
+        #expect(hold.command(fingerprint: Self.fingerprint) == "ck callosum vault-hold clear ec2525531d1d24d613cdc1432f7e39fa")
         #expect(RemotePairingScreen.spokenCode("482 913") == "4 8 2, 9 1 3")
     }
 
@@ -600,7 +600,7 @@ import UIKit
         let destination = TextCopyDestination(pasteboard: clipboard)
         for command in [
             try #require(RemotePairingInstructions.remoteCommand(computerKey: Self.keyHex, phone: Self.fingerprint)),
-            RemotePairingVaultHold.command(fingerprint: Self.fingerprint),
+            try #require(RemotePairingVaultHold(computer: "Studio").command(fingerprint: Self.fingerprint)),
         ] {
             PairingCommandText(command: command, copyDestination: destination).copyCommand()
             #expect(clipboard.string == command)
@@ -653,7 +653,7 @@ import UIKit
         #expect(model.pending == nil)
         #expect(model.apiKey.isEmpty)
         #expect(model.vaultHold?.text == (remoteVault ? Self.vaultHoldCopy : nil))
-        #expect(line.text.contains("Confirm this phone") == remoteVault)
+        #expect(line.text.contains("Confirm this iPhone") == remoteVault)
         #expect(await vault.calls(.secretDeposit).count == 1)
     }
 
@@ -662,7 +662,7 @@ import UIKit
          PairedComputer(peerPublicKeyHex: keyHex, name: "Test VM", confirmedOn: remoteVault ? "home-mac" : nil)]
     }
 
-    private static let vaultHoldCopy = "Confirm this phone on Test VM first. Until then, its secrets can't be used from this phone. On Test VM, open Computers and allow vault use for this phone, or run the command below."
+    private static let vaultHoldCopy = "Confirm this iPhone on Test VM first. Until then, its secrets can’t be used from this iPhone. On Test VM, open Computers and allow vault use for this iPhone, or run the command below."
 
     @Test func renderPhoneScreens() async throws {
         let environment = ProcessInfo.processInfo.environment

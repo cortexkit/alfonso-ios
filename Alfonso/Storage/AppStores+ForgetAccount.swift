@@ -55,6 +55,7 @@ extension AppStores {
         await rooms.clear()
         permissions.clear()
         catalogLists.clear()
+        mailLists.clear()
         avatarGenomes.clear()
         await catalogLogos.clear()
         catalogPluginFaces.clear()
@@ -102,7 +103,7 @@ extension AppStores {
 
         guard let group = places.group() else { return }
         await connectionLog.forgetAll()
-        PushFailureHistory(fileURL: group.appendingPathComponent("push-failures.json")).forgetAll()
+        try PushFailureHistory(fileURL: group.appendingPathComponent("push-failures.json")).forgetAll()
         try PushReplayMarks(fileURL: group.appendingPathComponent("push-replay-marks.json")).forgetAll()
         try Self.delete([group.appendingPathComponent("NotificationPictures", isDirectory: true)])
         guard let share = ShareFolder.folder(in: group) else { return }

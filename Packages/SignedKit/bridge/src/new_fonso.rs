@@ -6,6 +6,7 @@ use new_fonso::{
     Abilities, Head, Lead, List, Lists, Pick, Project, SectionKind, Space, Step, Workspace, above,
     rows,
 };
+use new_fonso::{Problem, Spot, making, own_project};
 use sentences::Language;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -217,9 +218,142 @@ pub unsafe extern "C" fn rules_new_fonso_rows(request: *const u8, len: usize, re
     unsafe { reply.write(Reply::new(says.to_string())) };
 }
 
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct WordsAsked {
+    languages: Vec<String>,
+    words: Words,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case", deny_unknown_fields)]
+enum Words {
+    Making {
+        with_workspace: bool,
+    },
+    OwnProject {
+        name: String,
+    },
+    Problem {
+        #[serde(with = "PlaceProblem")]
+        problem: Problem,
+        name: String,
+    },
+    NewProject {
+        name: String,
+    },
+    NewWorkspace {
+        name: String,
+    },
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "snake_case", remote = "Problem")]
+enum PlaceProblem {
+    ProjectTaken,
+    WorkspaceTaken,
+    NoProjectTaken,
+    TooLong,
+    WorkspaceGone,
+    Characters,
+    MaybeMade,
+    NotMade,
+    MadeNotHired,
+}
+
+fn words(request: &[u8]) -> Value {
+    let Ok(asked) = serde_json::from_slice::<WordsAsked>(request) else {
+        return json!({"refused": {"bad_request": {"part": "new_fonso_words"}}});
+    };
+    let language = Language::choose(&asked.languages);
+    let sentence = match asked.words {
+        Words::Making { with_workspace } => making(with_workspace, language).say(),
+        Words::OwnProject { name } => own_project(&name, language).say(),
+        Words::Problem { problem, name } => problem.says(&name, language).say(),
+        Words::NewProject { name } => Spot::NewProject { name, folder: None }
+            .crumb(language)
+            .say(),
+        Words::NewWorkspace { name } => Space::New { name }.crumb(language).say(),
+    };
+    json!({"ok": sentence})
+}
+
+/// A sentence for making a place, a problem making it, or a name marked as new.
+///
+/// `request` is `{languages, words}`. `words` is `{"making": {with_workspace}}`, `{"own_project": {name}}`, `{"problem": {problem, name}}`,
+/// `{"new_project": {name}}`, or `{"new_workspace": {name}}`. Problem names are the crate's variants in snake case.
+///
+/// # Safety
+/// `request` is NULL or points to `len` readable bytes for the call, and `reply` points to writable memory for a [`Reply`].
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn rules_new_fonso_words(request: *const u8, len: usize, reply: *mut Reply) {
+    // SAFETY: the caller promises the bytes.
+    let request = unsafe { input(request, len) };
+    let says = catch_unwind(AssertUnwindSafe(|| words(request)))
+        .unwrap_or_else(|_| json!({"refused": {"panicked": {}}}));
+    // SAFETY: the caller promises the output pointer.
+    unsafe { reply.write(Reply::new(says.to_string())) };
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn words_for_making_and_naming_new_places_come_across() {
+        let sentence = |asked| {
+            words(
+                json!({"languages": ["en"], "words": asked})
+                    .to_string()
+                    .as_bytes(),
+            )["ok"]
+                .to_string()
+        };
+        assert!(
+            sentence(json!({"making": {"with_workspace": false}})).contains("Making the project")
+        );
+        assert!(
+            sentence(json!({"making": {"with_workspace": true}}))
+                .contains("Making the workspace and the project")
+        );
+        for (name, expected) in [("Mira", "Mira gets a project"), (" ", "It gets a project")] {
+            let own = sentence(json!({"own_project": {"name": name}}));
+            assert!(
+                own.contains("a project of its own") && (name != "Mira" || own.contains("Mira")),
+                "{expected}: {own}"
+            );
+        }
+        for kind in ["new_project", "new_workspace"] {
+            let marked = sentence(json!({(kind): {"name": "Garden"}}));
+            assert!(
+                marked.contains("Garden") && marked.contains("(new)"),
+                "{marked}"
+            );
+        }
+    }
+
+    #[test]
+    fn each_place_problem_comes_across() {
+        for (problem, expected) in [
+            ("project_taken", "already a project called"),
+            ("workspace_taken", "already a workspace called"),
+            ("no_project_taken", "Give the Fonso another name"),
+            ("characters", "characters that can’t be used"),
+            ("maybe_made", "whether the project was made"),
+            ("not_made", "Nothing was made"),
+            ("made_not_hired", "nobody has been hired yet"),
+        ] {
+            let asked = json!({"languages": ["en"], "words": {"problem": {"problem": problem, "name": "Garden"}}});
+            let answer = words(asked.to_string().as_bytes());
+            assert!(answer["ok"].to_string().contains(expected), "{answer}");
+        }
+        let unknown =
+            br#"{"languages":["en"],"words":{"problem":{"problem":"unknown","name":"Garden"}}}"#;
+        assert_eq!(
+            words(unknown)["refused"]["bad_request"]["part"],
+            "new_fonso_words"
+        );
+    }
 
     fn asked(step: &Value, typed: &str, can_make: bool) -> Value {
         let reply = read(

@@ -59,6 +59,7 @@ struct RemovedPhoneForgetsTests {
         "catalogLogos": (\.catalogLogos, .goes),
         "catalogLists": (\.catalogLists, .goes),
         "catalogPluginFaces": (\.catalogPluginFaces, .goes),
+        "mailLists": (\.mailLists, .goes),
         "siteIcons": (\.siteIcons, .goes),
         "permissions": (\.permissions, .goes),
     ]
@@ -115,7 +116,8 @@ struct RemovedPhoneForgetsTests {
 
             #expect(try files(below: stores.places.support) == Self.phoneFiles)
             #expect(try files(below: stores.places.caches) == [])
-            #expect(try files(below: #require(stores.places.group())).allSatisfy { $0.hasSuffix(".lock") })
+            let left = try files(below: #require(stores.places.group())).filter { !$0.hasSuffix(".lock") }
+            #expect(left.isEmpty, "\(left.sorted())")
         }
     }
 

@@ -81,6 +81,7 @@ void rules_review_news(const uint8_t *request, size_t len, SignedKitReply *reply
 
 // The rows of the lists in which a person picks where a new Fonso works.
 void rules_new_fonso_rows(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_new_fonso_words(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // The phone's side of the exchange with a new computer that shows a code. The module `add_exchange` has the steps.
 typedef struct RulesAddExchange RulesAddExchange;
@@ -96,6 +97,12 @@ void rules_add_page_handle(RulesAddPage *rules, const uint8_t *request, size_t l
 void rules_add_page_ask(RulesAddPage *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_add_page_free(RulesAddPage *rules);
 void rules_add_page_info(const uint8_t *request, size_t len, SignedKitReply *reply);
+
+typedef struct RulesMailPage RulesMailPage;
+RulesMailPage *rules_mail_page_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_mail_page_handle(RulesMailPage *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_mail_page_free(RulesMailPage *rules);
+void rules_mail_page_help(const uint8_t *request, size_t len, SignedKitReply *reply);
 
 // What stands where on the page of automations. The module `automations` has the forms.
 typedef struct RulesAutomations RulesAutomations;

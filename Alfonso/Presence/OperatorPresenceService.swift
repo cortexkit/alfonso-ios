@@ -63,6 +63,10 @@ final class OperatorPresencePrompt {
     /// Set once a sheet has shown this prompt. A tap never moves another
     /// request in front of it after that.
     @ObservationIgnored var wasPresented = false
+    /// Face ID begins once the sheet stands, because the person has just pressed for this on the page that sent the change.
+    @ObservationIgnored fileprivate(set) var startsByItself = false
+    /// Whether its sheet has come in completely.
+    @ObservationIgnored fileprivate var stands = false
     private(set) var computerName: String
 
     var canSign: Bool {
@@ -221,6 +225,7 @@ final class OperatorPresenceService {
     private let toast: (String) -> Void
     private let machineIDs: () -> [String: String]
     private let standingOwner: (String) -> ApprovalStandingOwner?
+    private let changes: CheckedChanges
     @ObservationIgnored private var computers: [Computer] = []
     @ObservationIgnored private var runs: [String: WatchRun] = [:]
     @ObservationIgnored private var retired: [String: WatchRun] = [:]
@@ -272,12 +277,14 @@ final class OperatorPresenceService {
     init(approvals: Approvals, timing: Timing = Timing(), closedDefaults: UserDefaults? = nil,
          machineIDs: @escaping () -> [String: String] = { ComputerMachineIDs.load() },
          standingOwner: @escaping (String) -> ApprovalStandingOwner? = { _ in nil },
+         changes: CheckedChanges = .shared,
          toast: @escaping (String) -> Void) {
         self.approvals = approvals
         self.timing = timing
         self.closedDefaults = closedDefaults
         self.machineIDs = machineIDs
         self.standingOwner = standingOwner
+        self.changes = changes
         self.toast = toast
         tapSettlement = ConfirmationTapSettlement(timing: timing, toast: toast)
         ConfirmationWithdrawals.shared.register(self)
@@ -493,6 +500,7 @@ final class OperatorPresenceService {
         case .request(let request):
             let now = timing.moment
             if request.isShared, request.facts.computer != computer.id { return }
+            let isNew = !known.has(request: request.id, computer: computer.id)
             guard let deadline = known.tighten(request.deadline, request: request.id, computer: computer.id, at: now)
             else { return }
             if let previous = find(request.id, computer: computer) {
@@ -512,6 +520,12 @@ final class OperatorPresenceService {
             if refusedSignatures[identity] != nil {
                 prompt.signatureRefused = true
                 prompt.refusal = .badStatement
+            }
+            // A question to this phone alone comes from a call of this phone: CortexKit sends every other one to all of the person's devices.
+            // One that has come before is older than this change.
+            // A change matches only one question, even if that one has to wait behind another.
+            if isNew, !request.isShared, changes.take(computer: computer.id, session: session, kind: request.kind) {
+                prompt.startsByItself = queue.isEmpty && !prompt.signatureRefused
             }
             queue.append(prompt)
             if let tap = tapSettlement.tap, tap.matches(request, from: computer.id) {
@@ -779,7 +793,21 @@ final class OperatorPresenceService {
             guard !Task.isCancelled, prompt.computer.liveSession() == prompt.session else { return }
             prompt.setup = registration?.session == prompt.session ? .ready : .missing
             registrationTask = nil
+            startIfReady(prompt)
         }
+    }
+
+    /// The sheet of this question has come in, so the person can see what Face ID is for.
+    func stands(_ prompt: OperatorPresencePrompt) {
+        prompt.stands = true
+        startIfReady(prompt)
+    }
+
+    /// Once at most: if the check is cancelled or fails, the sheet waits for a press like any other.
+    private func startIfReady(_ prompt: OperatorPresencePrompt) {
+        guard prompt.startsByItself, prompt.stands, prompt.setup == .ready, current === prompt else { return }
+        prompt.startsByItself = false
+        perform(.approve, on: prompt)
     }
 
     func perform(_ action: Action, on prompt: OperatorPresencePrompt) {

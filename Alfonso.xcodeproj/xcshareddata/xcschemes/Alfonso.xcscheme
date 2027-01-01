@@ -155,6 +155,20 @@
             buildForAnalyzing = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F2019CAC39E5580017134D41"
+               BuildableName = "AlfonsoMailTests.xctest"
+               BlueprintName = "AlfonsoMailTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </BuildActionEntry>
+         <BuildActionEntry
+            buildForTesting = "YES"
+            buildForRunning = "NO"
+            buildForProfiling = "NO"
+            buildForArchiving = "NO"
+            buildForAnalyzing = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
                BlueprintIdentifier = "38E7AB2F8E8D1AB5077BAC30"
                BuildableName = "AlfonsoPagesTests.xctest"
                BlueprintName = "AlfonsoPagesTests"
@@ -359,6 +373,17 @@
                BlueprintIdentifier = "A0FB1B497B29DC6250669C92"
                BuildableName = "AlfonsoHomeBTests.xctest"
                BlueprintName = "AlfonsoHomeBTests"
+               ReferencedContainer = "container:Alfonso.xcodeproj">
+            </BuildableReference>
+         </TestableReference>
+         <TestableReference
+            skipped = "NO"
+            parallelizable = "NO">
+            <BuildableReference
+               BuildableIdentifier = "primary"
+               BlueprintIdentifier = "F2019CAC39E5580017134D41"
+               BuildableName = "AlfonsoMailTests.xctest"
+               BlueprintName = "AlfonsoMailTests"
                ReferencedContainer = "container:Alfonso.xcodeproj">
             </BuildableReference>
          </TestableReference>

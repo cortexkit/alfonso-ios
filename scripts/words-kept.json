@@ -3817,11 +3817,6 @@
       "reason": "Programmer diagnostic of a reply that couldn’t be read; the pages show their own sentence for the code."
     },
     {
-      "file": "Alfonso/Secrets/RemotePairingVaultHold.swift",
-      "literal": "\"ck callosum vault-hold clear \\(fingerprint)\"",
-      "reason": "A command for the computer’s terminal, not words."
-    },
-    {
       "file": "Alfonso/Secrets/SecretStyle.swift",
       "literal": "\"Fields are built by the form.\"",
       "reason": "Programmer diagnostic for an unavailable initializer."

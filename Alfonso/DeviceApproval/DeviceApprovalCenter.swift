@@ -905,7 +905,7 @@ extension DeviceApprovalCenter {
             identity: { try await installedIdentity(in: stores) },
             confirmsRemoval: { await stores.tokenRenewal.confirmsRemoval(askedHere: true) },
             leaveAccount: { await stores.tokenRenewal.phoneWasRemoved() },
-            knowsAddedComputers: { stores.accountRemovalOffers.canAddComputers(in: AccountClient().removalScope) },
+            knowsAddedComputers: { stores.accountRemovalOffers.knowsAdding(in: AccountClient().removalScope) },
             forgetTapKey: { try? stores.configConsentKeys.tapKeys?.forget() },
             connectControl: { try await openControlSocket(link: await link()) })
     }

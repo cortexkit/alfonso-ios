@@ -163,8 +163,9 @@ final class OperatorPresencePresentation {
         }
         self.sheet = sheet
         transitioning = true
-        presenter.present(sheet, animated: true) { [weak self] in
+        presenter.present(sheet, animated: true) { [weak self, weak current] in
             self?.transitioning = false
+            if let current, self?.service.current === current { self?.service.stands(current) }
             self?.refresh()
         }
     }

@@ -58,6 +58,17 @@ public final class ApprovalStanding {
         try info(.onItsPage(failed: ask.failed, canPress: ask.canPress, isUnderWay: ask.isUnderWay, words: words))
     }
 
+    /// What stands where a computer's sign-ins would be while it keeps its vault from this phone. `fingerprint` is the phone's own.
+    public static func vault(fingerprint: String, words: Words) throws(Refusal) -> VaultWords {
+        try info(.vault(fingerprint: fingerprint, words: words))
+    }
+
+    public struct VaultWords: Decodable, Equatable, ApprovalPayload {
+        public let text: SharedSentence
+        /// To be typed on that computer. It's the same in every language.
+        public let command: String
+    }
+
     private static func info<T: Decodable>(_ query: Info) throws(Refusal) -> T {
         let request = try Bridge.encode(query)
         let (_, result): (Void, Result<T, Refusal>) = Bridge.call { reply in
@@ -70,6 +81,7 @@ public final class ApprovalStanding {
     private enum Info: Encodable {
         case verify(standing: Standing, words: Words)
         case onItsPage(failed: Failed?, canPress: Bool, isUnderWay: Bool, words: Words)
+        case vault(fingerprint: String, words: Words)
     }
     private struct Turn: Decodable { let actions: [Action]; let view: View }
 }

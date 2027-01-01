@@ -361,7 +361,7 @@ final class ApprovalPageView: UIScrollView {
         // The filed title and prompt can be the same even if their phrases differ.
         let filedTitle = what?.title, filedPrompt = what?.prompt
         let title = filedTitle?.text == filedPrompt?.text ? nil : filedTitle.map(draw)
-        let prompt = filedPrompt.map(draw), target = what?.target.map { draw($0.label) }
+        let prompt = filedPrompt.map(draw), target = what?.target.flatMap { $0.isNamed ? nil : draw($0.label) }
         let warnings = (what?.warnings.map(draw) ?? []) + (words.signed?.askerNote.map { [Drawn(plain($0))] } ?? [])
         let isOpen = page.state.isOpen, isStructured = what?.isStructured == true
         let ends = isOpen ? [words.continueUntil.map { ($0, "pause.circle.fill") }, words.end.map { ($0, "clock") }].compactMap { $0 } : []

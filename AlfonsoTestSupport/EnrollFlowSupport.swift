@@ -149,6 +149,7 @@ final class EnrollFlowStub: URLProtocol, @unchecked Sendable {
     nonisolated(unsafe) private static var scripts: [String: [EnrollFlowSamples.Case]] = [:]
     nonisolated(unsafe) private static var sentByHost: [String: [Sent]] = [:]
     nonisolated(unsafe) private static var unscriptedByHost: [String: [String]] = [:]
+    nonisolated(unsafe) private static var featuresByHost: [String: [String?]] = [:]
     nonisolated(unsafe) private static var holdPathByHost: [String: String] = [:]
     nonisolated(unsafe) private static var heldReplyByHost: [String: () -> Void] = [:]
     nonisolated(unsafe) private static var failureByHost: [String: (path: String, code: URLError.Code)] = [:]
@@ -166,6 +167,8 @@ final class EnrollFlowStub: URLProtocol, @unchecked Sendable {
     }
 
     static func sent(_ host: String) -> [Sent] { lock.withLock { sentByHost[host] ?? [] } }
+    /// What each request said that the app can do.
+    static func deviceFeatures(_ host: String) -> [String?] { lock.withLock { featuresByHost[host] ?? [] } }
     static func unscripted(_ host: String) -> [String] { lock.withLock { unscriptedByHost[host] ?? [] } }
     static func remaining(_ host: String) -> Int { lock.withLock { scripts[host]?.count ?? 0 } }
 
@@ -191,6 +194,7 @@ final class EnrollFlowStub: URLProtocol, @unchecked Sendable {
                         stepUp: request.value(forHTTPHeaderField: "CK-Step-Up"), body: Self.body(of: request),
                         accept: request.value(forHTTPHeaderField: "Accept"))
         let failure: URLError.Code? = Self.lock.withLock {
+            Self.featuresByHost[host, default: []].append(request.value(forHTTPHeaderField: "CK-Device-Features"))
             guard let failure = Self.failureByHost[host], failure.path == path else { return nil }
             Self.failureByHost.removeValue(forKey: host)
             Self.sentByHost[host, default: []].append(sent)

@@ -9,15 +9,20 @@ struct HiringSeat {
     let place: HiringPlace
     let computerName: String
     let connection: HiringConnection
+    var computer: Int? = nil
 }
 
 /// The places that a form offers, and who is still being asked.
 @MainActor
 struct HiringOffer {
-    let choices: HiringChoices
+    var choices: HiringChoices
     var notes: [String] = []
     /// The computer that answers for the form until a place is picked. Nil until the first one has answered.
     let first: (name: String, connection: HiringConnection)?
+    var firstComputer: Int? = nil
+    var canMakePlaces = false
+    var isReadingPlaces = false
+    var registrationComputers: (HiringChoices.WorkspacePick?, Int?) -> [Int] = { _, _ in [] }
     let seat: (HiringPlaceList.Offer) -> HiringSeat
 }
 
@@ -29,7 +34,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     /// Goes on as long as the form is there.
     var reading: HiringPlacesReading?
     private var spot: HiringChoices.Spot?
-    private var workspaceID: String?
+    private var workspace: HiringChoices.WorkspacePick?
     /// The computer that the person picked, for a place that several have.
     private var pickedComputer: Int?
     private let knownNames: [String]
@@ -52,7 +57,11 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     private var previewRead: Task<Void, Never>?
     private var personaRead: Task<Void, Never>?
     private var configurationPreview: ConfigurationWire.Snapshot?
-    private var lastRequest: HiringWire.Request?
+    /// What this form has sent, without what the computer has clearly refused. The same choices go out again under the same key.
+    private var requests: [HiringWire.Request] = []
+    private var registrationKeys = HiringRegistrationKeys()
+    private var madePlaces: [HiringPlaceList.Offer] = []
+    private var placeProblem: HiringWire.Register.Problem?
     /// The words it opened with, and whether the person has chosen anything since.
     private var openedWith: (purpose: String, name: String) = ("", "")
     private var hasChosen = false
@@ -113,6 +122,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         purposeEditor.text = proposal?.decision.purpose ?? ""
         nameEditor.text = proposal?.decision.name ?? suggestion
         openedWith = (purposeEditor.text, nameEditor.text)
+        settlePlace()
         connectionID = connection.map { ObjectIdentifier($0.client as AnyObject) }
     }
 
@@ -129,20 +139,28 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     /// Another computer has answered, or said more. What the person picked stays.
     func show(_ offer: HiringOffer) {
+        var offer = offer
+        for place in madePlaces { offer.choices.record(place) }
         self.offer = offer
-        settle()
+        if !sending { settle() }
     }
 
     func pick(_ spot: HiringChoices.Spot) {
-        guard spot != self.spot else { return }
+        guard !sending, spot != self.spot else { return }
+        let before = workspace
         hasChosen = true
         self.spot = spot
-        pickedComputer = nil
         reportsTo = nil
         switch spot {
-        case .project(let id): workspaceID = offer?.choices.project(id)?.workspaceID
-        case .head(let id): workspaceID = id
+        case .project(let id):
+            workspace = offer?.choices.project(id)?.workspaceID.map(HiringChoices.WorkspacePick.there) ?? .unassigned
+            pickedComputer = nil
+        case .head(let id):
+            workspace = .there(id)
+            pickedComputer = nil
+        case .new: break
         }
+        clearProblem(project: true, workspace: workspace != before)
         settle()
         suggestName()
         redraw(heading: Self.title(isWorkspaceHead: place?.isWorkspace == true))
@@ -155,22 +173,48 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         suggestion = next
     }
 
-    func pick(workspace id: String?) {
+    func pick(workspace next: HiringChoices.WorkspacePick) {
+        guard !sending else { return }
         hasChosen = true
-        workspaceID = id
         // A project belongs to one workspace, so the picked one goes with the old workspace.
-        if case .project(let project)? = spot, offer?.choices.project(project)?.workspaceID == id { return redraw() }
-        spot = nil
+        if case .project? = spot, workspace == next { return redraw() }
+        let before = workspace
+        let previousSpot = spot
+        workspace = next
+        switch spot {
+        case .new: break // A name that is only a draft can move to another workspace.
+        default: spot = offer?.canMakePlaces == true ? .new(.likeTheFonso) : nil
+        }
+        clearProblem(project: spot != previousSpot, workspace: workspace != before)
+        reportsTo = nil
         settle()
         suggestName()
         redraw(heading: Self.title(isWorkspaceHead: false))
     }
 
-    private func settle() {
+    private var placeSeats: [HiringPlaceList.Offer] {
+        guard let offer else { return [] }
+        if case .new(let draft)? = spot {
+            let place = HiringPlace(kind: .new, name: draft.name(fonso: trimmedName), folders: [], workspaceID: workspace?.id)
+            let preferred = pickedComputer ?? seat?.computer ?? offer.firstComputer
+            return offer.registrationComputers(workspace, preferred).map { .init(place: place, computer: $0) }
+        }
+        return offer.choices.seats(for: spot)
+    }
+
+    private func settlePlace() {
         guard let offer else { return }
-        let seats = offer.choices.seats(for: spot)
+        if offer.canMakePlaces && spot == nil { spot = .new(.likeTheFonso) }
+        if case .new? = spot {
+            workspace = offer.choices.initialWorkspace(keeping: workspace, isReading: offer.isReadingPlaces)
+        }
+        let seats = placeSeats
         let picked = seats.first { $0.computer == pickedComputer } ?? seats.first(where: \.place.enabled) ?? seats.first
         seat = picked.map(offer.seat)
+    }
+
+    private func settle() {
+        settlePlace()
         let id = connection.map { ObjectIdentifier($0.client as AnyObject) }
         if id != connectionID {
             connectionID = id
@@ -309,7 +353,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         switch place?.kind {
         case .workspace(_, let heads)?: heads.first { $0.id == reportsTo }
         case .project(_, let head)?: head
-        case nil: nil
+        case .new?, nil: nil
         }
     }
 
@@ -464,10 +508,16 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         nameHint.font = nameEditor.font
     }
 
-    func textViewDidChange(_ textView: UITextView) { redraw() }
+    func textViewDidChange(_ textView: UITextView) {
+        if textView === nameEditor, spot == .new(.likeTheFonso), placeProblem?.name != trimmedName {
+            clearProblem(project: true)
+        }
+        redraw()
+    }
     func textViewDidBeginEditing(_ textView: UITextView) { reveal(textView) }
 
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
+        guard !sending else { return false }
         if textView === nameEditor, text == "\n" { textView.resignFirstResponder(); return false }
         guard let range = Range(range, in: textView.text) else { return false }
         let next = textView.text.replacingCharacters(in: range, with: text).trimmingCharacters(in: .whitespacesAndNewlines)
@@ -480,6 +530,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     // MARK: Lists to pick from
 
     private func open(_ sheet: HiringPickerSheet) {
+        guard !sending else { return }
         view.endEditing(true)
         guard presentedViewController == nil else { return }
         picker = sheet
@@ -496,18 +547,24 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     }
 
     private func places(_ step: NewFonsoPlaces.Step, typed: String) -> NewFonsoPlaces.List? {
-        guard let choices = offer?.choices else { return nil }
+        guard let offer else { return nil }
+        let choices = offer.choices
         var workspaces = choices.workspaces.map { NewFonsoPlaces.Workspace(id: $0.id, name: $0.name, projects: $0.projects, knownBy: $0.knownBy) }
         let alone = choices.projects.count { $0.workspaceID == nil }
         if alone > 0 { workspaces.append(.init(id: nil, name: "", projects: alone)) }
         return NewFonsoPlaces.list(.init(languages: Bundle.main.preferredLocalizations, workspaces: workspaces, projects: choices.projects.map {
             .init(id: $0.id, name: $0.name, workspace: $0.workspaceID, head: $0.head.map { .by($0.name) } ?? .nobody)
-        }, workspaceHead: choices.workspace(workspaceID)?.takesHead == true, canMakeProject: false, canMakeWorkspace: false, step: step, typed: typed))
+        }, workspaceHead: choices.workspace(workspace?.id)?.takesHead == true,
+           canMakeProject: offer.canMakePlaces, canMakeWorkspace: offer.canMakePlaces, step: step, typed: typed))
     }
 
     private var chosen: NewFonsoPlaces.Space? {
-        if let workspace = offer?.choices.workspace(workspaceID) { return .listed(id: workspace.id, name: workspace.name) }
-        return shownProject == nil ? nil : .unassigned
+        switch workspace {
+        case .there(let id): return offer?.choices.workspace(id).map { .listed(id: id, name: $0.name) }
+        case .named(let name): return .new(name: name)
+        case .unassigned: return .unassigned
+        case nil: return nil
+        }
     }
 
     private func pickProject() { open(String(localized: .Hiring.hireProject)) { .project(chosen: $0) } }
@@ -545,19 +602,29 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
             isSelected = spot == .project(id)
             act = { $0.pick(.project(id)); return true }
         case .space(.listed(let id, _)):
-            isSelected = workspaceID == id && place?.isWorkspace != true
-            act = { $0.pick(workspace: id); return true }
+            isSelected = workspace == .there(id) && place?.isWorkspace != true
+            act = { $0.pick(workspace: .there(id)); return true }
         case .space(.unassigned):
             symbol = "circle.slash"
-            act = { $0.pick(workspace: nil); return true }
+            isSelected = workspace == .unassigned
+            act = { $0.pick(workspace: .unassigned); return true }
+        case .space(.new(let name)):
+            isSelected = workspace == .named(name)
+            act = { $0.pick(workspace: .named(name)); return true }
+        case .newProject(let name):
+            isSelected = spot == .new(.named(name))
+            act = { $0.pick(.new(.named(name))); return true }
+        case .noProject:
+            symbol = "circle.slash"
+            isSelected = spot == .new(.likeTheFonso)
+            act = { $0.pick(.new(.likeTheFonso)); return true }
         case .workspaceHead:
             symbol = "person.crop.circle.badge.plus"
             isSelected = place?.isWorkspace == true
-            act = { form in form.workspaceID.map { form.pick(.head(workspace: $0)) }; return true }
+            act = { form in form.workspace?.id.map { form.pick(.head(workspace: $0)) }; return true }
         case .nameWorkspace, .nameProject:
             act = { $0.picker?.askForName(); return false }
-        // Not offered: this phone can't make a project or a workspace yet.
-        case .space(.new), .newProject, .noProject, .other: act = { _ in false }
+        case .other: act = { _ in false }
         }
         return .init(title: words.string(row.title), detail: row.detail.map { words.string($0) }, symbol: symbol, picture: picture,
                      isSelected: isSelected, isAction: row.lead == .new) { [weak self] in self.map(act) ?? true }
@@ -568,10 +635,11 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         // A computer can answer, or say its name, while the list is open.
         open(String(localized: .Hiring.hireComputer)) { [weak self] in
             guard let self, let offer else { return [] }
-            return offer.choices.seats(for: spot).filter(\.place.enabled).map { seat in
+            return placeSeats.filter(\.place.enabled).map { seat in
                 .init(title: offer.seat(seat).computerName, symbol: "desktopcomputer",
                       isSelected: self.seat?.connection.client as AnyObject === offer.seat(seat).connection.client as AnyObject) { [weak self] in
                     self?.hasChosen = true
+                    if self?.seat?.computer != seat.computer { self?.clearProblem() }
                     self?.pickedComputer = seat.computer
                     self?.settle()
                     return true
@@ -659,24 +727,67 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         return offer?.choices.project(id)
     }
 
+    private var isNewPlace: Bool {
+        if case .new? = spot { true } else { false }
+    }
+
+    private func clearProblem(project: Bool = false, workspace: Bool = false) {
+        switch placeProblem?.row {
+        case .project where project, .workspace where workspace, .place: placeProblem = nil
+        default: break
+        }
+    }
+
+    private func problemBelow(_ row: HiringWire.Register.Problem.Row, layout: HiringLayout, width: CGFloat) -> MenuBox? {
+        guard let placeProblem, placeProblem.row == row else { return nil }
+        return layout.note(HiringWords.placeProblem(placeProblem.kind, name: placeProblem.name), width: width, color: PaperPalette.brick)
+    }
+
+    private var projectTitle: String? {
+        switch spot {
+        case .new(.named(let name)):
+            NewFonsoPlaces.newProjectName(name, languages: HiringWords.languages).map(CauseText(now: .now).string) ?? name
+        case .new(.likeTheFonso): HiringWords.noProject
+        default: shownProject?.name
+        }
+    }
+
+    private var workspaceTitle: String? {
+        switch workspace {
+        case .there(let id): offer?.choices.workspace(id)?.name
+        case .named(let name):
+            NewFonsoPlaces.newWorkspaceName(name, languages: HiringWords.languages).map(CauseText(now: .now).string) ?? name
+        case .unassigned: offer?.canMakePlaces == true ? HiringWords.noWorkspace : nil
+        case nil: nil
+        }
+    }
+
     /// Where it works: its project, workspace and computer.
     private func placeRows(_ layout: HiringLayout) -> [MenuBox] {
-        func row(_ title: String, _ value: String?, picks: (() -> Void)?) -> MenuBox {
-            let shown = value ?? (picks == nil ? "—" : String(localized: .Hiring.hireChoose))
-            let box = layout.touchRow(layout.fact(title, shown, opens: picks != nil, color: value == nil && picks != nil ? PaperPalette.info : PaperPalette.ink))
-            return picks.map { box.action(title, value: shown, perform: $0) } ?? box.combined("\(title), \(shown)")
+        func row(_ title: String, _ value: String?, hint: String? = nil, problem: HiringWire.Register.Problem.Row? = nil,
+                 picks: (() -> Void)?) -> MenuBox {
+            let shown = value ?? (picks == nil ? "—" : hint ?? String(localized: .Hiring.hireChoose))
+            let box = layout.touchRow(layout.fact(title, shown, opens: picks != nil,
+                                                color: value == nil && picks != nil ? PaperPalette.info : PaperPalette.ink,
+                                                fixedValue: offer != nil))
+            let control = picks.map { box.action(title, value: shown, perform: $0) } ?? box.combined("\(title), \(shown)")
+            guard let problem, let line = problemBelow(problem, layout: layout, width: layout.inside) else { return control }
+            return .column([control, line.inset(bottom: 8, width: layout.inside)], gap: 0, width: layout.inside)
         }
-        guard let offer else {
+        guard offer != nil else {
             let name = place?.name
             return (place?.isWorkspace == true ? [row(String(localized: .Hiring.hireWorkspace), name, picks: nil)]
                     : [row(String(localized: .Hiring.hireProject), name, picks: nil)])
                 + [row(String(localized: .Hiring.hireComputer), computerName, picks: nil)]
         }
-        let workspace = offer.choices.workspace(workspaceID)?.name
-        let seats = offer.choices.seats(for: spot).filter(\.place.enabled)
-        var rows = [row(String(localized: .Hiring.hireWorkspace), workspace, picks: { [weak self] in self?.pickWorkspace() })]
+        let seats = placeSeats.filter(\.place.enabled)
+        var rows = [row(String(localized: .Hiring.hireWorkspace), workspaceTitle,
+                        hint: offer?.canMakePlaces == true ? HiringWords.pickWorkspace : nil,
+                        problem: .workspace,
+                        picks: { [weak self] in self?.pickWorkspace() })]
         if place?.isWorkspace != true {
-            rows.insert(row(String(localized: .Hiring.hireProject), shownProject?.name, picks: { [weak self] in self?.pickProject() }), at: 0)
+            rows.insert(row(String(localized: .Hiring.hireProject), projectTitle, problem: .project,
+                            picks: { [weak self] in self?.pickProject() }), at: 0)
         }
         rows.append(row(String(localized: .Hiring.hireComputer), seat?.computerName, picks: seats.count > 1 ? { [weak self] in self?.pickComputer() } : nil))
         return rows
@@ -685,6 +796,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     /// Below the place: its folders, or why it can't be taken.
     private var placeNote: String? {
         guard let place else { return offer?.notes.isEmpty == false ? offer?.notes.joined(separator: "\n") : nil }
+        if spot == .new(.likeTheFonso), let words = HiringWords.ownProject(of: trimmedName) { return words }
         guard place.enabled else { return place.isWorkspace ? HiringWords.folderSetup : String(localized: .Hiring.hireWhyFolderNotApproved) }
         let folders = proposal?.decision.startFolder.map { [$0] } ?? place.folders
         if folders.isEmpty { return String(localized: .Hiring.hireOwnFolder(computer: computerName)) }
@@ -737,10 +849,12 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         settings.append(setting(String(localized: .Hiring.hireReportsToLabel), reports, picture: supervisor.map { layout.creature($0.image, side: 24) },
                                 opens: place?.isWorkspace == true ? { [weak self] in self?.pickSupervisor() } : nil))
 
+        let placeNotes = [problemBelow(.place, layout: layout, width: layout.width - 8), placeNote.map { layout.note($0, width: layout.width - 8) }]
+            .compactMap { $0?.inset(x: 4) }
         var sections = [
             layout.group([looks]),
             MenuBox.column([layout.group(placeRows(layout), ruleStart: layout.cardInset, padded: false)]
-                + (placeNote.map { [layout.note($0, width: layout.width - 8).inset(x: 4)] } ?? []), gap: 8, width: layout.width),
+                + placeNotes, gap: 8, width: layout.width),
             layout.group([purpose]),
             layout.group(settings, ruleStart: layout.cardInset, padded: false),
         ]
@@ -754,7 +868,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
         }
         return (.column(sections, gap: 14, width: layout.width), layout.button(
             .init(title: trimmedName.isEmpty ? String(localized: .Hiring.hireButtonAlone) : String(localized: .Hiring.hireButton(name: trimmedName)),
-                  kind: .primary, enabled: canHire) { [weak self] in self?.hire() }))
+                  kind: .primary, enabled: canHire, symbol: isNewPlace ? DeviceOwnerCheck.current().symbol : nil) { [weak self] in self?.hire() }))
     }
 
     /// The program that runs its chats, when it isn't the usual one.
@@ -765,31 +879,94 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
     override func closePressed() { unsaved.close() }
 
     private func hire() {
-        guard canHire, let place, let connection, let model, let version = draftAvatar.version else { return }
-        var placement = proposal?.decision.placement.map(HiringWire.Placement.init) ?? place.placement(reportsTo: reportsTo)
+        guard canHire, presentedViewController == nil, let place, let connection, let model, let version = draftAvatar.version else { return }
+        var placement = proposal?.decision.placement.map(HiringWire.Placement.init) ?? (isNewPlace ? .init() : place.placement(reportsTo: reportsTo))
         if place.isWorkspace { placement.reportsTo = reportsTo }
         var request = HiringWire.Request(requestKey: UUID().uuidString.lowercased(), name: trimmedName,
             tag: proposal?.decision.tag ?? trimmedName, placement: placement, persona: persona, harness: harness,
             model: model, purpose: trimmedPurpose.isEmpty ? nil : trimmedPurpose,
             avatar: .init(type: draftAvatar.type, version: version, genome: draftAvatar.genome),
             configuration: proposal?.decision.rawConfiguration, proposal: proposal?.askID, startFolder: proposal?.decision.startFolder)
-        if let lastRequest, request.hasSameChoices(as: lastRequest) { request = lastRequest }
-        lastRequest = request
-        let progress = HiringProgress(request: request, send: { await connection.hire($0) }, refreshFleet: refreshFleet)
         let words = HiringWords.Context(name: request.name, harness: harnessTitle, model: modelTitle(model),
                                         head: supervisor?.name, computerName: computerName)
+        if case .new(let project)? = spot {
+            guard let computer = seat?.computer, let workspace = HiringWire.Register.Workspace(self.workspace) else { return }
+            let register = registrationKeys.request(computer: computer, project: project, fonso: request.name, workspace: workspace)
+            makePlace(register, then: request, on: connection, computer: computer, words: words)
+            return
+        }
+        request = remember(request)
+        let progress = HiringProgress(request: request, send: { await connection.hire($0) }, refreshFleet: refreshFleet)
         sending = true
         view.endEditing(true)
         redraw()
         let sheet = HiringProgressSheet(progress: progress, words: words, close: { [weak self] in
             self?.presentingViewController?.dismiss(animated: true)
         }, back: { [weak self, weak progress] in
-            if progress?.needsNewKey == true { self?.lastRequest = nil }
+            if let progress { self?.forget(progress) }
             self?.sending = false
             if case .refused(code: "model_not_offered", _, _)? = progress?.state { self?.refreshModels() } else { self?.redraw() }
         })
         sheet.isModalInPresentation = true
         present(sheet, animated: true)
         progress.attempt()
+    }
+
+    private func remember(_ request: HiringWire.Request) -> HiringWire.Request {
+        if let known = requests.first(where: request.hasSameChoices) { return known }
+        requests.append(request)
+        return request
+    }
+
+    private func forget(_ progress: HiringProgress) {
+        if progress.needsNewKey { requests.removeAll { $0.requestKey == progress.request.requestKey } }
+    }
+
+    private func makePlace(_ register: HiringWire.Register, then draft: HiringWire.Request, on connection: HiringConnection,
+                           computer: Int, words: HiringWords.Context) {
+        placeProblem = nil
+        let registration = HiringRegistration(request: register, send: { await connection.register($0, while: $1) }, didMake: { [weak self] made, gate in
+            guard let self else { return nil }
+            adopt(made, requested: register.workspace, computer: computer)
+            var request = draft
+            request.placement = .init(projectID: made.projectID)
+            return HiringProgress(request: remember(request), send: { await connection.hire($0, while: gate) }, refreshFleet: refreshFleet)
+        }, settled: { [weak self] reply, sheetOpen in
+            guard let self, !sheetOpen else { return }
+            if case .problem(let problem) = reply { placeProblem = problem }
+            sending = false
+            settle()
+        })
+        sending = true
+        view.endEditing(true)
+        redraw()
+        let sheet = HiringProgressSheet(registration: registration, words: words, close: { [weak self] in
+            self?.presentingViewController?.dismiss(animated: true)
+        }, back: { [weak self, weak registration] in
+            guard let self, let registration else { return }
+            if let hire = registration.hire { forget(hire) }
+            sending = registration.isMaking
+            if case .refused(code: "model_not_offered", _, _)? = registration.hire?.state { refreshModels() }
+            settle()
+        }, problem: { [weak self] in self?.placeProblem = $0 })
+        sheet.isModalInPresentation = true
+        present(sheet, animated: true)
+        registration.attempt()
+    }
+
+    private func adopt(_ made: HiringWire.Register.Made, requested: HiringWire.Register.Workspace, computer: Int) {
+        let project = HiringPlace(kind: .project(id: made.projectID, head: nil), name: made.name, folders: [], workspaceID: made.workspaceID)
+        let places = [HiringPlaceList.Offer(place: project, computer: computer)]
+        madePlaces += places
+        if case .named(let name) = requested {
+            let space = HiringPlace(kind: .workspace(id: made.workspaceID, heads: []), name: name, folders: [], enabled: false)
+            madePlaces.append(.init(place: space, computer: computer))
+        }
+        for place in madePlaces { offer?.choices.record(place) }
+        spot = .project(made.projectID)
+        workspace = .there(made.workspaceID)
+        pickedComputer = computer
+        settle()
+        refreshFleet()
     }
 }

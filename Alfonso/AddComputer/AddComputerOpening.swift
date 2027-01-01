@@ -4,7 +4,25 @@ import UIKit
 extension AppEnvironment {
     /// Whether this account can take in a computer with one code. Every other one scans a pairing code as before.
     var addsComputersByCode: Bool {
-        pages.account && AppStores.current.accountRemovalOffers.canAddComputers(in: AccountClient().removalScope)
+        pages.account && AppStores.current.accountRemovalOffers.canAddComputers(in: AccountClient().removalScope) == true
+    }
+
+    /// The same for a person who waits for the scanner, such as after the camera read a new computer's code. The account's computers are read
+    /// for it if no page has done that yet.
+    func findsOutWhetherItAddsByCode() async -> Bool {
+        let offers = AppStores.current.accountRemovalOffers
+        guard pages.account, let scope = AccountClient().removalScope else { return false }
+        if offers.canAddComputers(in: scope) == nil {
+            let link = linkForPairing()
+            let reading = Task { try await FedManagementClient.accountDevices(account: .load(), link: link) }
+            let limit = Task {
+                try await Task.sleep(for: .seconds(6))
+                reading.cancel()
+            }
+            if let devices = try? await reading.value { offers.read(devices, in: scope) }
+            limit.cancel()
+        }
+        return addsComputersByCode
     }
 
     /// What a page says that leads to a new computer's code, for an account that can take one in that way. `names` stand on the other
@@ -61,9 +79,8 @@ extension AppEnvironment {
     let olderScanner: (_ scanned: String?) -> Void
 
     func open(over presenter: UIViewController) {
-        guard environment.addsComputersByCode else { return olderScanner(nil) }
         Task {
-            guard let driver = await environment.addComputers.begin() else { return olderScanner(nil) }
+            guard await environment.findsOutWhetherItAddsByCode(), let driver = await environment.addComputers.begin() else { return olderScanner(nil) }
             guard presenter.viewIfLoaded?.window != nil, presenter.presentedViewController == nil else { return driver.hear(.closed) }
             present(driver, over: presenter)
         }

@@ -50,6 +50,29 @@ struct NotificationFailureHistoryTests {
         #expect(Set(history.entries().map(\.time.timeIntervalSince1970)) == Set((0..<24).map(Double.init)))
     }
 
+    /// The notification extension can hold the lock just then. A phone that leaves its account may not keep the file because of that.
+    @Test func forgettingWaitsForTheLockAndSaysWhenItNeverComes() async throws {
+        let history = history()
+        defer { try? FileManager.default.removeItem(at: history.fileURL.deletingLastPathComponent()) }
+        func lock() throws -> Int32 {
+            let descriptor = open(history.fileURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+            try #require(flock(descriptor, LOCK_EX | LOCK_NB) == 0)
+            return descriptor
+        }
+        history.append(.init(stage: PushExtensionStage.entered))
+        let brief = try lock()
+        DispatchQueue.global().asyncAfter(deadline: .now() + .milliseconds(300)) { close(brief) }
+        try history.forgetAll()
+        #expect(!FileManager.default.fileExists(atPath: history.fileURL.path))
+        try history.forgetAll()
+
+        history.append(.init(stage: PushExtensionStage.entered))
+        let held = try lock()
+        defer { close(held) }
+        #expect(throws: (any Error).self) { try history.forgetAll() }
+        #expect(FileManager.default.fileExists(atPath: history.fileURL.path))
+    }
+
     @Test func arbitraryLabelsAndNonEightByteKeysCannotReachStoredBytes() throws {
         let history = history()
         defer { try? FileManager.default.removeItem(at: history.fileURL.deletingLastPathComponent()) }

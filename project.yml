@@ -19,39 +19,74 @@ settings:
     SWIFT_PACKAGE_NAME: alfonso
 # Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
 samplePins:
+  chat-list-stopped-call-v3:
+    repository: occipital
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
+    directory: crates/occipital-app-reader/test-vectors/chat-list-stopped-call-v3
+    fixtures: chat-list-stopped-call-v3
+  chat-list-played-draft-7:
+    repository: occipital
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
+    directory: crates/occipital-app-reader/test-vectors/chat-list-played-draft-7
+    fixtures: chat-list-played-draft-7
+  basal-flow-install-cards-v1.17:
+    repository: basal
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    directory: test-vectors/basal-flow-install-cards-v1.17
+    fixtures: basal-flow-install-cards-v1.17
+  ability-changes-v1:
+    repository: cerebellum
+    commit: 74c49a1333ee5a74ebdc12ea1e0fd93fab49141d
+    tag: ability-changes-vectors-1
+    tagObject: 55c422e854ca39938f4979208a0c704b7cfdaca4
+    directory: crates/cerebellum/tests/vectors/ability-changes-v1
+    fixtures: ability-changes-v1
+  android-proof-v1.2:
+    repository: callosum
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
+    directory: test-vectors/android-proof-v1.2
+    fixtures: android-proof-v1.2
   chat-list-refused-files-v1:
     repository: occipital
-    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
-    tag: chat-list-refused-files-v1
-    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-refused-files-v1
     fixtures: chat-list-refused-files-v1
   chat-retry-unsent-v2:
     repository: occipital
-    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
-    tag: chat-retry-unsent-v2
-    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-retry-unsent-v2
     fixtures: chat-retry-unsent-v2
   chat-retry-before-acceptance-v1:
     repository: occipital
-    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
-    tag: chat-retry-before-acceptance-v1
-    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-retry-before-acceptance-v1
     fixtures: chat-retry-before-acceptance-v1
   chat-list-effort-unavailable-v1:
     repository: occipital
-    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
-    tag: chat-list-effort-unavailable-v1
-    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-effort-unavailable-v1
     fixtures: chat-list-effort-unavailable-v1
   flows-phone-v1-kind-summary-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1-kind-summary-pretag
     fixtures: flows-phone-v1-kind-summary-pretag
   mc-user-commands-samples-v14:
@@ -91,9 +126,9 @@ samplePins:
     fixtures: permissions-catalog-state-v1
   basal-flow-install-cards-v1.16:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/basal-flow-install-cards-v1.16
     fixtures: basal-flow-install-cards-v1.16
   folder-choice-v1:
@@ -105,9 +140,9 @@ samplePins:
     fixtures: folder-choice-v1
   approval-key-standing-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/approval-key-standing-v1
     fixtures: approval-key-standing-v1
   mc-app-read-search-messages-lost-v1:
@@ -119,9 +154,9 @@ samplePins:
     fixtures: mc-app-read-search-messages-lost-v1
   not-confirmed-here-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/not-confirmed-here-v1
     fixtures: not-confirmed-here-v1
   secret-copies-v1:
@@ -140,9 +175,9 @@ samplePins:
     fixtures: vault-recovery-transfer-served-v1
   computer-page-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/computer-page-v1
     fixtures: computer-page-v1
   shown-grants-v1:
@@ -154,16 +189,16 @@ samplePins:
     fixtures: shown-grants-v1
   usage-steps-context-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-steps-context-v1
     fixtures: usage-steps-context-v1
   paid-extras-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/paid-extras-v1
     fixtures: paid-extras-v1
   secret-program-input-v1:
@@ -182,9 +217,9 @@ samplePins:
     fixtures: history-given-v1
   budget-fleet-v1.6:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.6
     fixtures: budget-fleet-v1.6
   permissions-linked-rows-v1:
@@ -231,16 +266,16 @@ samplePins:
     fixtures: grant-hour-v1
   work-row-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/work-row-v1
     fixtures: work-row-v1
   prefrontal-permission-words-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/prefrontal-permission-words-v1
     fixtures: prefrontal-permission-words-v1
   spend-limit-v1.3:
@@ -252,16 +287,16 @@ samplePins:
     fixtures: spend-limit-v1.3
   chat-commands-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/chat-commands-v1
     fixtures: chat-commands-v1
   agent-details-v2:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/agent-details-v2
     fixtures: agent-details-v2
   config-plan-filed-v1:
@@ -287,16 +322,16 @@ samplePins:
     fixtures: local-speech-v1
   notice-words-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/notice-words-v1
     fixtures: notice-words-v1
   ask-recipient-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/ask-recipient-v1
     fixtures: ask-recipient-v1
   catalog-causes-v1:
@@ -315,23 +350,23 @@ samplePins:
     fixtures: permission-words-v1
   flow-decision-phone-v1.6-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flow-decision-phone-v1.6-pretag
     fixtures: flow-decision-phone-v1.6
   flows-causes-v1-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-causes-v1-pretag
     fixtures: flows-causes-v1
   flows-phone-v1-instance-titles-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1-instance-titles-pretag
     fixtures: flows-phone-v1-instance-titles
   automation-cards-v1:
@@ -343,9 +378,9 @@ samplePins:
     fixtures: automation-cards-v1
   harness-switch-targets-v2:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/harness-switch-targets-v2
     fixtures: harness-switch-targets-v2
   operator-review-v1-v1.0:
@@ -480,37 +515,37 @@ samplePins:
     fixtures: agent-configuration-v1
   agent-configuration-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/agent-configuration-v1
     fixtures: agent-configuration-v1.13
   operator-file-read-vectors-v1.1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/operator-file-read-v1
     fixtures: operator-file-read-v1.1
   reviews-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/reviews-v1
     fixtures: reviews-v1.7
   attachment-upload-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/attachment-upload-v1
     fixtures: attachment-upload-v1.1
   agent-configuration-skills-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/agent-configuration-skills-v1
     fixtures: agent-configuration-skills-v1
   awaited-work-approvals-v1.1:
@@ -549,9 +584,9 @@ samplePins:
     fixtures: plugin-review-v3.2
   ability-access-v1:
     repository: cerebellum
-    commit: 061b34e1b186f43dbb381106a8f792ab709fc4de
-    tag: v0.5.0
-    tagObject: 99dbe0e1c251299cd2b990bccaa18f57d34db658
+    commit: 74c49a1333ee5a74ebdc12ea1e0fd93fab49141d
+    tag: ability-access-vectors-10
+    tagObject: a47aeca31056d4f984ee956686244dbcacfff1d6
     directory: crates/cerebellum/tests/vectors/ability-access-v1
     fixtures: ability-access-v1
   mail-address-v1:
@@ -671,14 +706,16 @@ samplePins:
     fixtures: projects-place-v1
   phone-reader-request-context-v2:
     repository: occipital
-    commit: f528033d8b9ef9543191617395198b86e4027fb9
-    tagObject: f528033d8b9ef9543191617395198b86e4027fb9
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-request-context-v2
     fixtures: phone-reader-request-context-v2
   phone-reader-run-stopped-v1:
     repository: occipital
-    commit: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
-    tagObject: 9ba8a594a27aef2fc3af96c8127ed20ae5b83804
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-run-stopped-v1
     fixtures: phone-reader-run-stopped-v1
   phone-reader-wake-records-v1:
@@ -695,8 +732,9 @@ samplePins:
     fixtures: phone-reader-wake-ask-answer-v1
   phone-reader-view-halves-v1:
     repository: occipital
-    commit: dafc7e69480015a5ab7ea28538f5377891280821
-    tagObject: 519182f4f5a83dc06b0b977f89d8a8943b80fb50
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-view-halves-v1
     fixtures: phone-reader-view-halves-v1
   phone-reader-watch-continues-v2:
@@ -713,8 +751,9 @@ samplePins:
     fixtures: phone-reader-live-reattach-v2
   phone-reader-read-cause-v1:
     repository: occipital
-    commit: f764180fe48cdbf435dc0ec502103e50f9efb064
-    tagObject: f764180fe48cdbf435dc0ec502103e50f9efb064
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-read-cause-v1
     fixtures: phone-reader-read-cause-v1
   phone-reader-events-v2:
@@ -731,195 +770,226 @@ samplePins:
     fixtures: phone-reader-claim-retry-v3
   phone-reader-read-moved-v1:
     repository: occipital
-    commit: 0128855889ae50c481c703ec3f3f85c9dccb7c81
-    tagObject: a19d6fc58d20fd750a2cdd158ce4eaba0d5d5d0f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-read-moved-v1
     fixtures: phone-reader-read-moved-v1
   phone-reader-send-moved-v2:
     repository: occipital
-    commit: f680522ee7ba40f31dbd910dd07316b5903153f7
-    tagObject: f680522ee7ba40f31dbd910dd07316b5903153f7
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-moved-v2
     fixtures: phone-reader-send-moved-v2
   phone-reader-stop-held-v2:
     repository: occipital
-    commit: f680522ee7ba40f31dbd910dd07316b5903153f7
-    tagObject: f680522ee7ba40f31dbd910dd07316b5903153f7
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-stop-held-v2
     fixtures: phone-reader-stop-held-v2
   phone-reader-send-released-v1:
     repository: occipital
-    commit: cd2fc2dc7ca916b293cd6ad93cfe04177da7abbc
-    tagObject: cd2fc2dc7ca916b293cd6ad93cfe04177da7abbc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-released-v1
     fixtures: phone-reader-send-released-v1
   phone-reader-send-runner-moving-v2:
     repository: occipital
-    commit: e8c75ced65139560f3a4d11313de971b0439e1b5
-    tagObject: 8a9d14ac1b21feb11a413f7f4885339ca4d51cb4
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-runner-moving-v2
     fixtures: phone-reader-send-runner-moving-v2
   phone-reader-harness-not-installed-v1:
     repository: occipital
-    commit: 0c8e6496ceb7d0cddd31abfadee8542f77ec17c4
-    tagObject: 7b27844d66427fdd0b0b4d7dc403d0b30a60c503
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-harness-not-installed-v1
     fixtures: phone-reader-harness-not-installed-v1
-  call-view-v1:
+  calls:
     repository: occipital
-    tag: chat-list-model-change-v1
-    commit: 0c2ccf394c589263a8b397a3ce4fbec6cb65892c
-    tagObject: 0c2ccf394c589263a8b397a3ce4fbec6cb65892c
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-call-view/tests/calls
     fixtures: call-view-v1
   chat-list-draft-11:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-draft-11
     fixtures: chat-list-draft-11
   chat-list-queued-refusals-v1:
     repository: occipital
-    commit: bbdb2302f2a5489bd273d55af45284ed759a26de
-    tagObject: bbdb2302f2a5489bd273d55af45284ed759a26de
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-queued-refusals-v1
     fixtures: chat-list-queued-refusals-v1
   chat-list-key-refused-v1:
     repository: occipital
-    commit: 2a0de5e2aab56dbd99786d6c8c99959621eea677
-    tagObject: 2a0de5e2aab56dbd99786d6c8c99959621eea677
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-key-refused-v1
     fixtures: chat-list-key-refused-v1
   chat-list-changed-by-v1:
     repository: occipital
-    commit: 81e965d3de41157ce5d45a8b5f3afb91fde91771
-    tagObject: 81e965d3de41157ce5d45a8b5f3afb91fde91771
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-changed-by-v1
     fixtures: chat-list-changed-by-v1
   chat-list-account-wait-v1:
     repository: occipital
-    commit: 5423d9a083d28fd8b63fdeadb2695ab8f3bbd3a0
-    tagObject: 5423d9a083d28fd8b63fdeadb2695ab8f3bbd3a0
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-account-wait-v1
     fixtures: chat-list-account-wait-v1
   chat-list-kept-ends-v2:
     repository: occipital
-    commit: b1e30ac83b7aa730c1de4ea928487379084e129a
-    tagObject: b1e30ac83b7aa730c1de4ea928487379084e129a
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-kept-ends-v2
     fixtures: chat-list-kept-ends-v2
   chat-list-folder-gone-v2:
     repository: occipital
-    commit: b1e30ac83b7aa730c1de4ea928487379084e129a
-    tagObject: b1e30ac83b7aa730c1de4ea928487379084e129a
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-folder-gone-v2
     fixtures: chat-list-folder-gone-v2
   chat-list-spending-unsettled-v1:
     repository: occipital
-    commit: b1e30ac83b7aa730c1de4ea928487379084e129a
-    tagObject: b1e30ac83b7aa730c1de4ea928487379084e129a
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-spending-unsettled-v1
     fixtures: chat-list-spending-unsettled-v1
   chat-list-rollback-v1:
     repository: occipital
-    commit: f7679f49a966510899f1682c879b221f2e11ddb1
-    tagObject: f7679f49a966510899f1682c879b221f2e11ddb1
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-rollback-v1
     fixtures: chat-list-rollback-v1
   chat-list-import-v1:
     repository: occipital
-    commit: f4cb1fc8a90cf7108697dd1bc912d1a15529446c
-    tagObject: f4cb1fc8a90cf7108697dd1bc912d1a15529446c
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-import-v1
     fixtures: chat-list-import-v1
   chat-list-spend-check-end-v1:
     repository: occipital
-    commit: c4fa611edbe57e90bb0a35d0bf9cfaddb717339a
-    tagObject: c4fa611edbe57e90bb0a35d0bf9cfaddb717339a
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-spend-check-end-v1
     fixtures: chat-list-spend-check-end-v1
   chat-list-spend-check-v1:
     repository: occipital
-    commit: a6a66daefc1520b20778eef14a2158a810af1340
-    tagObject: a6a66daefc1520b20778eef14a2158a810af1340
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-spend-check-v1
     fixtures: chat-list-spend-check-v1
   chat-list-spending-placement-v1:
     repository: occipital
-    commit: 1991e414201089b1dd147283ce90cd5a2bd1151f
-    tagObject: 1991e414201089b1dd147283ce90cd5a2bd1151f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-spending-placement-v1
     fixtures: chat-list-spending-placement-v1
   chat-list-voice-call-v2:
     repository: occipital
-    commit: e41e3c0707da83df2f904f40fb71b37b162e6a63
-    tagObject: e41e3c0707da83df2f904f40fb71b37b162e6a63
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-voice-call-v2
     fixtures: chat-list-voice-call-v2
   chat-list-vault-wait-v2:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-vault-wait-v2
     fixtures: chat-list-vault-wait-v2
   chat-list-switched-v2:
     repository: occipital
-    commit: 55310fdb7751ac868dd7e3df3d43d18002f0d548
-    tagObject: 55310fdb7751ac868dd7e3df3d43d18002f0d548
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-switched-v2
     fixtures: chat-list-switched-v2
   chat-list-stopped-v3:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-stopped-v3
     fixtures: chat-list-stopped-v3
   chat-list-runner-away-v1:
     repository: occipital
-    commit: 43f3670ef743aa77c4325aa4577b80a16084a25f
-    tagObject: 43f3670ef743aa77c4325aa4577b80a16084a25f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-runner-away-v1
     fixtures: chat-list-runner-away-v1
   chat-list-asleep-v1:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-asleep-v1
     fixtures: chat-list-asleep-v1
   chat-list-holds-v1:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-holds-v1
     fixtures: chat-list-holds-v1
   chat-list-kept-ends-v1:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-kept-ends-v1
     fixtures: chat-list-kept-ends-v1
   chat-list-restoring-v1:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/chat-list-restoring-v1
     fixtures: chat-list-restoring-v1
   phone-uploads-folder-gone-v1:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-folder-gone-v1
     fixtures: phone-uploads-folder-gone-v1
   phone-reader-send-host-refused-v2:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-host-refused-v2
     fixtures: phone-reader-send-host-refused-v2
   phone-reader-send-modes-v1:
     repository: occipital
-    commit: c0fbf299dab526b7cee675c47fde89423e3f61bf
-    tagObject: 6eb405dc6b1d58cad27a04875f0b75c412d9f1fe
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-modes-v1
     fixtures: phone-reader-send-modes-v1
   flow-card-structure-v1:
@@ -1309,8 +1379,9 @@ samplePins:
     fixtures: phone-reader-say-pending-v1
   phone-reader-mc-tool-views-v1:
     repository: occipital
-    commit: c830234e64b7a976774b4fa4b33844c62e08487e
-    tagObject: 4426adfd47219ce3d02eae43530691222d573afa
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-mc-tool-views-v1
     fixtures: phone-reader-mc-tool-views-v1
   phone-reader-call-outcomes-v1:
@@ -1333,14 +1404,16 @@ samplePins:
     fixtures: phone-reader-live-ids-v3
   phone-reader-basal-tool-views-v2:
     repository: occipital
-    commit: 8ab369ca3015fbbc29607113263bd18e12181d92
-    tagObject: 8ab369ca3015fbbc29607113263bd18e12181d92
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-basal-tool-views-v2
     fixtures: phone-reader-basal-tool-views-v2
   phone-reader-basal-tool-views-v3:
     repository: occipital
-    commit: 065a6aff29893e4bbc43c46c07c7db800ec5774a
-    tagObject: 4de29466416a2d99e9c8976d114b6c798cc2bdfd
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-basal-tool-views-v3
     fixtures: phone-reader-basal-tool-views-v3
   phone-reader-running-call-v1:
@@ -1351,8 +1424,9 @@ samplePins:
     fixtures: phone-reader-running-call-v1
   phone-reader-fallback-round-v2:
     repository: occipital
-    commit: 5f30b3953fdf2d300f31d942276af3fd38801003
-    tagObject: 84aec9665474cd7a7849ca21cab5ba67045df101
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-fallback-round-v2
     fixtures: phone-reader-fallback-round-v2
   phone-reader-ordered-v9:
@@ -1387,8 +1461,9 @@ samplePins:
     fixtures: phone-reader-chat-arrival-v3
   phone-reader-catalog-withdrawn-v1:
     repository: occipital
-    commit: b186e8a75a7c0f30ead5844ce83e817a44a66903
-    tagObject: bf18fbfa7e18b972f636286ceca0ae0ad0af8ebe
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-catalog-withdrawn-v1
     fixtures: phone-reader-catalog-withdrawn-v1
   phone-reader-steer-stored-v1:
@@ -1417,14 +1492,16 @@ samplePins:
     fixtures: phone-reader-aft-read-side-v1
   phone-reader-aft-read-side-v2:
     repository: occipital
-    commit: fbbdba339001a01b148a3539511ce710fe6e9d60
-    tagObject: ce6a8d0a82b3d32aaf2245d9853aeacd2dbe2471
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-aft-read-side-v2
     fixtures: phone-reader-aft-read-side-v2
   phone-reader-carried-cards-v1:
     repository: occipital
-    commit: 2b9ef8145e5c390e92318b2752fecfc2ee446918
-    tagObject: 9ecf3808c255abaa72a949cf3d70372e03353f8e
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-carried-cards-v1
     fixtures: phone-reader-carried-cards-v1
   phone-reader-reply-method-v5:
@@ -1477,8 +1554,9 @@ samplePins:
     fixtures: phone-reader-empty-claim-v2
   phone-reader-view-summary-v1:
     repository: occipital
-    commit: b0dc556c92cfba1d674be58106ccd6eedd1f2e69
-    tagObject: 1fd1cc74deb0e1855fc9e2a46045ece8a6430e0a
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-view-summary-v1
     fixtures: phone-reader-view-summary-v1
   local-secret-cards-served-v1.3:
@@ -1525,72 +1603,72 @@ samplePins:
     fixtures: sealed-text-v1.1
   usage-cache-causes-v1.1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-cache-causes-v1.1
     fixtures: usage-cache-causes-v1.1
   usage-cache-steps-antigravity-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-antigravity-v1
     fixtures: usage-cache-steps-antigravity-v1
   usage-cache-steps-history-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-history-v1
     fixtures: usage-cache-steps-history-v1
   usage-steps-estimated-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-steps-estimated-v1
     fixtures: usage-steps-estimated-v1
   budget-fleet-v1.3:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.3
     fixtures: budget-fleet-v1.3
   budget-fleet-v1.4:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-fleet-v1.4
     fixtures: budget-fleet-v1.4
   budget-card-wait-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-card-wait-v1
     fixtures: budget-card-wait-v1
   budget-owner-v1.4:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-owner-v1.4
     fixtures: budget-owner-v1.4
   budget-media-v1.6:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-media-v1.6
     fixtures: budget-media-v1.6
   budget-unknown-payer-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-unknown-payer-v1
     fixtures: budget-unknown-payer-v1
   usage-cache-causes-v1:
@@ -1601,114 +1679,114 @@ samplePins:
     fixtures: usage-cache-causes-v1
   config-consent-v3:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/config-consent-v3
     fixtures: config-consent-v3
   config-consent-v5:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/config-consent-v5
     fixtures: config-consent-v5
   config-consent-v6.1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/config-consent-v6.1
     fixtures: config-consent-v6.1
   presence-words-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-words-v1
     fixtures: presence-words-v1
   device-access-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/device-access-v1
     fixtures: device-access-v1
   device-access-v1.1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/device-access-v1.1
     fixtures: device-access-v1.1
   tap-key-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/tap-key-v1
     fixtures: tap-key-vectors-v1.0
   app-version-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/app-version-v1
     fixtures: app-version-v1
   android-proof-v1.1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/android-proof-v1.1
     fixtures: android-proof-vectors-v1.1
   remote-pairing-batch-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/remote-pairing-batch-v1
     fixtures: remote-pairing-batch-v1
   presence-vectors-v1.0:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-v1
     fixtures: callosum-presence-v1
   presence-any-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-any-v1
     fixtures: callosum-presence-any-v1
   presence-any-v1.1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-any-v1.1
     fixtures: callosum-presence-any-v1.1
   presence-review-vectors-v1.0:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-review-vectors-v1.0
     fixtures: presence-review-vectors-v1.0
   presence-marks-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-marks-v1
     fixtures: presence-marks-v1
   config-consent-v2:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/config-consent-v2
     fixtures: config-consent-v2
   config-plan-v1:
@@ -1741,23 +1819,23 @@ samplePins:
     fixtures: config-plan-local-v1.1
   push-plaintext-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/push-plaintext-v1
     fixtures: push-plaintext-v1
   push-sender-keys-v2:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/push-sender-keys-v2
     fixtures: push-sender-keys-v2
   push-sender-keys-v3:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/push-sender-keys-v3
     fixtures: push-sender-keys-v3
   push-auth-vectors-v1.4:
@@ -1774,9 +1852,9 @@ samplePins:
     fixtures: elicitation-push-scope-v1
   module-notice-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/module-notice-v1
     fixtures: module-notice-v1
   artifacts-list-v1:
@@ -1918,56 +1996,65 @@ samplePins:
     fixtures: quota-wire-v7
   phone-reader-out-of-credit-v1:
     repository: occipital
-    commit: b80228ab0656fac48a50498046879c768b908299
-    tagObject: 8b28194c3e633979afce5ab2527dc90f94a290f2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-out-of-credit-v1
     fixtures: phone-reader-out-of-credit-v1
   phone-reader-account-pause-v1:
     repository: occipital
-    commit: 459b01e79cd1a45b112354e6deb854e3e1892a88
-    tagObject: 036241a3a13e55749907cc3fb3776d3593f06bf5
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-account-pause-v1
     fixtures: phone-reader-account-pause-v1
   phone-session-default-effort-v1:
     repository: occipital
-    commit: ec6722e2697fb3a561f9e4769f8720b4fc22b1a8
-    tagObject: eda1228f820ac1cd0f1a3ac08af1431829ef03f2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-session-default-effort-v1
     fixtures: phone-session-default-effort-v1
   phone-reader-run-awaits-v3:
     repository: occipital
-    commit: a0b63c32a5e1794cacd4149d7d964b42cbb729d8
-    tagObject: a0b63c32a5e1794cacd4149d7d964b42cbb729d8
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-run-awaits-v3
     fixtures: phone-reader-run-awaits-v3
   phone-reader-media-limit-v1:
     repository: occipital
-    commit: a26553170a71cdfa16c607e8c913b478fcb09d7b
-    tagObject: a26553170a71cdfa16c607e8c913b478fcb09d7b
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-media-limit-v1
     fixtures: phone-reader-media-limit-v1
   phone-reader-media-video-v3:
     repository: occipital
-    commit: 9c085f0eb0c48b2c218a99356772217f8bc605b7
-    tagObject: 9c085f0eb0c48b2c218a99356772217f8bc605b7
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-media-video-v3
     fixtures: phone-reader-media-video-v3
   phone-reader-say-video-v1:
     repository: occipital
-    commit: c31689b461c96d20c350171db3d75c7fa9b61a92
-    tagObject: c31689b461c96d20c350171db3d75c7fa9b61a92
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-say-video-v1
     fixtures: phone-reader-say-video-v1
   phone-reader-say-picture-v1:
     repository: occipital
-    commit: cf7fcc62ebeaef1106590520796e3de7901371e9
-    tagObject: 8927554b47bd3e6151baee43ebb7e45688906869
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-say-picture-v1
     fixtures: phone-reader-say-picture-v1
   phone-reader-restart-resume-v1:
     repository: occipital
-    commit: 4ab60103b8a4eaf8ef76ebc05e0caa40d5ffe327
-    tagObject: 4ab60103b8a4eaf8ef76ebc05e0caa40d5ffe327
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-restart-resume-v1
     fixtures: phone-reader-restart-resume-v1
   phone-reader-switch-v1:
@@ -2090,68 +2177,72 @@ samplePins:
     fixtures: vault-recovery-passkey-served-v1
   phone-attachments-v2:
     repository: occipital
-    commit: 3e90188ee31e94319250f5bb718491000c1c0346
-    tagObject: 2b6f814bc6d45a3f7c2e63b60d687de87596a918
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-attachments-v2
     fixtures: phone-attachments-v2
   phone-attachments-v3:
     repository: occipital
-    commit: 6134dde3cf909aadeca8eef654a5b470ce7e2d0d
-    tagObject: 6134dde3cf909aadeca8eef654a5b470ce7e2d0d
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-attachments-v3
     fixtures: phone-attachments-v3
   phone-reader-peer-send-record-v3:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-peer-send-record-v3
     fixtures: phone-reader-peer-send-record-v3
   phone-reader-persistent-reasoning-v1:
     repository: occipital
-    commit: 62cef0f2f4cb0b046e343bac4270a00bb71704d2
-    tagObject: 62cef0f2f4cb0b046e343bac4270a00bb71704d2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-persistent-reasoning-v1
     fixtures: phone-reader-persistent-reasoning-v1
   flows-phone-v1:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1
     fixtures: flows-phone-v1
   flows-overview-watch-v2:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-overview-watch-v2
     fixtures: flows-overview-watch-v2
   flows-phone-v1-key-wait-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1-key-wait-pretag
     fixtures: flows-phone-v1-key-wait
   flows-phone-v1-connect-needed-pretag:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1-connect-needed-pretag
     fixtures: flows-phone-v1-connect-needed
   flows-phone-v1-moved:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/flows-phone-v1-moved
     fixtures: flows-phone-v1-moved
   catalog-flow-view-v2:
     repository: basal
-    commit: fa9acf0e14a151c63834b7fa54b9443cd0272b06
-    tag: v0.1.7
-    tagObject: fa9acf0e14a151c63834b7fa54b9443cd0272b06
+    commit: 804d6430dbc7dedc71bc141c502ace60d43f7420
+    tag: v0.1.8
+    tagObject: 804d6430dbc7dedc71bc141c502ace60d43f7420
     directory: test-vectors/catalog-flow-view-v2
     fixtures: catalog-flow-view-v2
   consent-card-explanations-v1:
@@ -2300,8 +2391,9 @@ samplePins:
     fixtures: phone-reader-host-notes-v3
   phone-reader-claude-code-v1:
     repository: occipital
-    commit: d32d585c4c9702cda7d3e481f8640c784c4a1be2
-    tagObject: 7340ec667b45a7eaa7f50d90d3887bb2c5944b97
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-claude-code-v1
     fixtures: phone-reader-claude-code-v1
   permissions-v1:
@@ -2417,35 +2509,37 @@ samplePins:
     fixtures: room-verified-words-v1
   phone-reader-unreadable-part-v1:
     repository: occipital
-    commit: eef54de5eaa2b628e820e0a3f2c52cd3149e1079
-    tagObject: 73b9dd9e66838ae2a6b2385d1e29984e9f218f98
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-unreadable-part-v1
     fixtures: phone-reader-unreadable-part-v1
   phone-reader-unreadable-v1:
     repository: occipital
-    commit: d269f23038d98c4f988cb5bc397d460422884246
-    tagObject: 5f36cd877d645824274da6341889200e90d877d0
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-unreadable-v1
     fixtures: phone-reader-unreadable-v1
   ask-attachments-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/ask-attachments-v1
     fixtures: ask-attachments-v1
   ask-open-again-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/ask-open-again-v1
     fixtures: ask-open-again-v1
   ask-review-news-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/ask-review-news-v1
     fixtures: ask-review-news-v1
   ask-form-v1.4:
@@ -2474,16 +2568,16 @@ samplePins:
     fixtures: harness-switch-targets-v1
   harness-switch-app-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/harness-switch-app-v1
     fixtures: harness-switch-app-v1
   harness-switch-app-v2:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/harness-switch-app-v2
     fixtures: harness-switch-app-v2
   agent-persona-v1.3:
@@ -2494,9 +2588,9 @@ samplePins:
     fixtures: agent-persona-v1
   hire-app-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/hire-app-v1
     fixtures: hire-app-v1
   hire-persona-v1.7:
@@ -2507,16 +2601,16 @@ samplePins:
     fixtures: hire-persona-v1
   held-for-module-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/held-for-module-v1
     fixtures: held-for-module-v1
   module-hooks-permission-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/module-hooks-permission-v1
     fixtures: module-hooks-permission-v1
   ask-dismiss-checked-v1.0:
@@ -2545,9 +2639,9 @@ samplePins:
     fixtures: user-send-refusals-v1
   notice-app-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/notice-app-v1
     fixtures: notice-app-v1
   spend-limit-notice-v1.1:
@@ -2558,9 +2652,9 @@ samplePins:
     fixtures: spend-limit-notice-v1
   wake-records-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/wake-records-v1
     fixtures: wake-records-v1
   flow-notice-vectors-v1:
@@ -2571,16 +2665,16 @@ samplePins:
     fixtures: flow-notice-v1
   user-notice-push-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/user-notice-push-v1
     fixtures: user-notice-push-v1
   agent-message-push-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/agent-message-push-v1
     fixtures: agent-message-push-v1
   tool-views-peer-send-v1.0:
@@ -2615,8 +2709,9 @@ samplePins:
     fixtures: phone-reader-notices-v1
   phone-reader-run-endings-v1:
     repository: occipital
-    commit: e5c2ef532d4bc010fa32aaf99c5ff4ba89022131
-    tagObject: 7f9e6fe80d984b49af9f2fce0c5522d32d9e2acf
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-run-endings-v1
     fixtures: phone-reader-run-endings-v1
   work-graph-vectors-v1.9:
@@ -2627,52 +2722,58 @@ samplePins:
     fixtures: work-graph-v1
   agent-details-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/agent-details-v1
     fixtures: agent-details-v1
   peer-thread-v2:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/peer-thread-v2
     fixtures: peer-thread-v2
   phone-reader-broca-renumber-v1:
     repository: occipital
-    commit: 61be55022abb847f87bde5b4f4bbdb08e303d056
-    tagObject: 69f9fcce42f8846b12d23724511957f0c3195c6f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-broca-renumber-v1
     fixtures: phone-reader-broca-renumber-v1
   phone-uploads-prompt-v3:
     repository: occipital
-    commit: 94c35a4deabc723fca3a93a0831b853747c6ba74
-    tagObject: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v3
     fixtures: phone-uploads-prompt-v3
   phone-uploads-video-v1:
     repository: occipital
-    commit: c4563077b991518a21e23d041cdacc7091c6fe12
-    tagObject: 2c785291a0c11004070856c33f8307439245af2b
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-video-v1
     fixtures: phone-uploads-video-v1
   phone-reader-files-v2:
     repository: occipital
-    commit: f33c2141b3433bd18930341c5a10f845a450571f
-    tagObject: f966928b0b54dfcf967437dfa4c0755b36aa714e
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-files-v2
     fixtures: phone-reader-files-v2
   phone-uploads-prompt-v1:
     repository: occipital
-    commit: 0f66f19e70b0e1f45f1cc4762a02460cf5798e4f
-    tagObject: 4c343ef32e13ab94a97959d6f872f3664587faf2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v1
     fixtures: phone-uploads-prompt-v1
   phone-reader-files-v1:
     repository: occipital
-    commit: d5d6cde71cfbfaf475d854bd07431cc42644f08e
-    tagObject: 2727be3610e3a043a8d2a836ae0e99bb522abc45
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-files-v1
     fixtures: phone-reader-files-v1
   mc-app-read-samples-v42:
@@ -2691,23 +2792,23 @@ samplePins:
     fixtures: mc-user-commands-samples-v8
   share-v2:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/share-v2
     fixtures: share-v2-vectors-v1.1
   presence-result-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/presence-result-v1
     fixtures: presence-result-v1
   computer-approval-v1:
     repository: callosum
-    commit: 2ff3d8585d027864dd2b8b42aeaf30dd663831d4
-    tag: v0.1.19
-    tagObject: 500266b4279c10eb42bfa195763316444dc6b888
+    commit: 0084621bc31a5c6f6eceb3b20e92f0db685f93ed
+    tag: v0.1.21
+    tagObject: abcaf5fcf60ea3c4c9545281ca01cf611ca5e2d3
     directory: test-vectors/computer-approval-v1
     fixtures: computer-approval-v1
   catalog-option-grants-v1:
@@ -2734,20 +2835,20 @@ samplePins:
     tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
     directory: crates/occipital-lang/vectors/chat-fold-v6
     fixtures: chat-fold-v6
-  occipital-ffi-vectors:
+  ffi:
     repository: occipital
-    tag: occipital-ffi-vectors-v39
-    commit: 7b029366bd581889449f547b58db93161cae1946
-    tagObject: 7b029366bd581889449f547b58db93161cae1946
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-ffi/vectors/ffi
     fixtures: occipital-ffi-vectors
   text-references-v4.3:
     repository: occipital
-    commit: 586e14ee13929942bf2e5306aa570cf9f0b2865c
-    tagObject: 586e14ee13929942bf2e5306aa570cf9f0b2865c
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-refs/vectors/text-references-v4.3
     fixtures: text-references-v4.3
-  # SHA256SUMS: 62c0ddacfaf4ac857b519c9f306162bd4f96fa6f7fcb59aa9b0273200d3a196a
   phone-reader-held-copy-v5:
     repository: occipital
     commit: 013bac0d5a57884345391b9a63bef235f8a69360
@@ -2756,11 +2857,11 @@ samplePins:
     fixtures: phone-reader-held-copy-v5
   phone-reader-chat-not-readable-v3:
     repository: occipital
-    commit: d4ff182bdd55a7a15813c19c8b83239f0a28c392
-    tagObject: d4ff182bdd55a7a15813c19c8b83239f0a28c392
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-chat-not-readable-v3
     fixtures: phone-reader-chat-not-readable-v3
-  # SHA256SUMS: d1907c70cad0b5d7c3fcde9e4677e851c27a6d0938821ab8b057a5f63d977da4
   phone-reader-simple-v5:
     repository: occipital
     commit: 1697f3ef2580b171c6fc7c7dd6fd0d701188cda3
@@ -2769,20 +2870,23 @@ samplePins:
     fixtures: phone-reader-simple-v5
   phone-reader-simple-hand-off-v8:
     repository: occipital
-    commit: 013bac0d5a57884345391b9a63bef235f8a69360
-    tagObject: 013bac0d5a57884345391b9a63bef235f8a69360
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-simple-hand-off-v8
     fixtures: phone-reader-simple-hand-off-v8
   phone-session-facts-v4:
     repository: occipital
-    commit: 3826e5160b30614657eeb0ef66b7f60e41aa375d
-    tagObject: 706c3598ead7be3460fd0a31362dae967d5e2f75
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-session-facts-v4
     fixtures: phone-session-facts-v4
   phone-reader-unrecorded-v2:
     repository: occipital
-    commit: 3826e5160b30614657eeb0ef66b7f60e41aa375d
-    tagObject: f800ce5eecdb2b19f8a8a58bdb6f68ebae8d009f
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-unrecorded-v2
     fixtures: phone-reader-unrecorded-v2
   phone-reader-say-v5:
@@ -2805,62 +2909,72 @@ samplePins:
     fixtures: phone-reader-recovery-v2
   phone-uploads-held-v1:
     repository: occipital
-    commit: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
-    tagObject: 6fa9d3b93cfa5b807c0d1958cf357bd966885609
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-held-v1
     fixtures: phone-uploads-held-v1
   phone-uploads-files-need-text-v1:
     repository: occipital
-    commit: 94c35a4deabc723fca3a93a0831b853747c6ba74
-    tagObject: 94c35a4deabc723fca3a93a0831b853747c6ba74
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-files-need-text-v1
     fixtures: phone-uploads-files-need-text-v1
   phone-uploads-not-permitted-v1:
     repository: occipital
-    commit: fdd350cbc13d6350148e05fd8989f9fe8582905c
-    tagObject: ecd80c73639ca2cedd67171f7a1c401d89478282
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-not-permitted-v1
     fixtures: phone-uploads-not-permitted-v1
   phone-uploads-folder-check-v1:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: b026bb47aa25fc32dfdc3619019711904a8a33c2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-folder-check-v1
     fixtures: phone-uploads-folder-check-v1
   phone-uploads-prompt-v4:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: a470cd8d73af0a4bee493261093ab607b2563c4b
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-prompt-v4
     fixtures: phone-uploads-prompt-v4
   phone-uploads-held-v2:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: daacf8677f06c946ed636d45babc29e678b8a1cc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-held-v2
     fixtures: phone-uploads-held-v2
   phone-uploads-files-need-text-v2:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: d2b06c302fd057bed8655dad2e3155a83f987343
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-files-need-text-v2
     fixtures: phone-uploads-files-need-text-v2
   phone-uploads-not-permitted-v2:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: 11b91443920f3966f803dc3d9465f9ae2b647993
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-not-permitted-v2
     fixtures: phone-uploads-not-permitted-v2
   phone-uploads-video-v2:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: 69cdfe6346e141d255a08f64803f66d496ad07d2
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-uploads-video-v2
     fixtures: phone-uploads-video-v2
   phone-reader-quick-session-v3:
     repository: occipital
-    commit: 4895e9365772032c7d2488e5c13b145eedc5e300
-    tagObject: bbbf24b198bc1c65b7665dc94341507c0c7f9038
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-quick-session-v3
     fixtures: phone-reader-quick-session-v3
   presence-v1:
@@ -2878,50 +2992,58 @@ samplePins:
     fixtures: phone-reader-send-unknown-v1
   phone-reader-send-not-delivered-v2:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-not-delivered-v2
     fixtures: phone-reader-send-not-delivered-v2
   phone-reader-send-held-v1:
     repository: occipital
-    commit: c4c3bfbf89517ff4da0fc50c3d630f80648a0617
-    tagObject: c4c3bfbf89517ff4da0fc50c3d630f80648a0617
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-held-v1
     fixtures: phone-reader-send-held-v1
   phone-chat-take-back-v2:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-chat-take-back-v2
     fixtures: phone-chat-take-back-v2
   phone-reader-account-wait-v2:
     repository: occipital
-    commit: 2965a404a39a987150ca6752a2acd430a8438fb7
-    tagObject: 5cc20f8610a6ebd85e6c501172b380dad339b060
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-account-wait-v2
     fixtures: phone-reader-account-wait-v2
   phone-reader-capacity-wait-v1:
     repository: occipital
-    commit: dc55a91a6b28c08def47fffe5cb4c334c1fc8dc7
-    tagObject: 7d4e4c33d5bff179cc46bc9c25902d8f3811b92d
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-capacity-wait-v1
     fixtures: phone-reader-capacity-wait-v1
   phone-reader-limit-window-v3:
     repository: occipital
-    commit: 64105d5942832d83c4851ecad828f029aa8e844b
-    tagObject: 64105d5942832d83c4851ecad828f029aa8e844b
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-limit-window-v3
     fixtures: phone-reader-limit-window-v3
   phone-reader-send-awaits-v2:
     repository: occipital
-    commit: 905dbce246ce2a34ccaa209fa96a80926b0c34d9
-    tagObject: 905dbce246ce2a34ccaa209fa96a80926b0c34d9
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-send-awaits-v2
     fixtures: phone-reader-send-awaits-v2
   phone-reader-spend-limit-v1:
     repository: occipital
-    commit: 2bf3596b08eb5d072889c41918dd81d2a25584a0
-    tagObject: 2bf3596b08eb5d072889c41918dd81d2a25584a0
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-spend-limit-v1
     fixtures: phone-reader-spend-limit-v1
   phone-reader-host-frames-v4:
@@ -2950,8 +3072,9 @@ samplePins:
     fixtures: phone-reader-fallback-reason-v2
   phone-reader-relayed-v1:
     repository: occipital
-    commit: 5dcb0d43e0a3d2eb276f763aff0839fe255e0d59
-    tagObject: 79e52bbc96470a1b999b6101486003cab6047e11
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-relayed-v1
     fixtures: phone-reader-relayed-v1
   phone-reader-notices-v2:
@@ -2974,68 +3097,79 @@ samplePins:
     fixtures: phone-reader-head-rich-v4
   phone-reader-view-read-v2:
     repository: occipital
-    commit: 493ac48dfcf781235cca82963f8a46af1e620597
-    tagObject: 5f0d42368115773a3dabab14d4a0dc4442b27b39
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-view-read-v2
     fixtures: phone-reader-view-read-v2
   phone-reader-tool-display-v12:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-display-v12
     fixtures: phone-reader-tool-display-v12
   phone-reader-tool-live-v2:
     repository: occipital
-    commit: 99d9dc8f3342d13304185c5836d1d354d2f17e90
-    tagObject: 157ed3c916284272c2c7128f19679cd7488ae24d
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-live-v2
     fixtures: phone-reader-tool-live-v2
   phone-reader-tool-picture-v1:
     repository: occipital
-    commit: 91ac22b2ba0b9269fdfeea44749f47abe8dca342
-    tagObject: 4847171f9217fd8611f9a2222f720bc79dd38702
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-picture-v1
     fixtures: phone-reader-tool-picture-v1
   phone-reader-tool-output-v1:
     repository: occipital
-    commit: 02f8d80269759be1bee6713610640701146581be
-    tagObject: 70331956af3f011d11e1f4cd8347a97b5e7965f7
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-output-v1
     fixtures: phone-reader-tool-output-v1
   phone-reader-provider-views-v1:
     repository: occipital
-    commit: afe7fdec1355bde4a3d21643b816fee7224c4b48
-    tagObject: b1dbb73630e0fbace6d36cdbac490babab56d1b5
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-provider-views-v1
     fixtures: phone-reader-provider-views-v1
   phone-reader-search-views-v3:
     repository: occipital
-    commit: b5aef4b5d913167a3a9836ff80d56a389d8aaa22
-    tagObject: b5aef4b5d913167a3a9836ff80d56a389d8aaa22
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-search-views-v3
     fixtures: phone-reader-search-views-v3
   phone-reader-tool-tail-v7:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-tail-v7
     fixtures: phone-reader-tool-tail-v7
   phone-reader-tool-versions-v6:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-versions-v6
     fixtures: phone-reader-tool-versions-v6
   phone-reader-notice-records-v6:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-notice-records-v6
     fixtures: phone-reader-notice-records-v6
   phone-reader-notice-records-aft-v6:
     repository: occipital
-    commit: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
-    tagObject: 833a47155bebbcf29f927ca2daf2ad0bf0c03bfc
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-notice-records-aft-v6
     fixtures: phone-reader-notice-records-aft-v6
   phone-reader-wake-notice-record-v2:
@@ -3052,21 +3186,23 @@ samplePins:
     fixtures: phone-reader-pi-v1
   phone-reader-model-names-v1:
     repository: occipital
-    commit: f67814a0fffd50036f133b278c5264f139143c1b
-    tagObject: e0d7e3c1d5652602e8a79d6a6b1f5464eeed1b65
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-model-names-v1
     fixtures: phone-reader-model-names-v1
   phone-reader-tool-result-cut-hosts-v2:
     repository: occipital
-    commit: e93bbee93687c8f948c0ef7e57a91c7206a275bd
-    tagObject: e93bbee93687c8f948c0ef7e57a91c7206a275bd
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-reader-tool-result-cut-hosts-v2
     fixtures: phone-reader-tool-result-cut-hosts-v2
   fleet-status-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/fleet-status-v1
     fixtures: fleet-status-v1
   plan-change-view-v1.6:
@@ -3121,8 +3257,9 @@ samplePins:
   # relay replies (the app's sample set), and the contract's own samples.
   phone-commands-v4:
     repository: occipital
-    commit: 0f56ee9775508c56d236fc84625e80d07f793320
-    tagObject: 0f56ee9775508c56d236fc84625e80d07f793320
+    commit: a209a232f37432a1563a4430e856cb4da096616c
+    tag: v0.1.8
+    tagObject: a209a232f37432a1563a4430e856cb4da096616c
     directory: crates/occipital-app-reader/test-vectors/phone-commands-v4
     fixtures: phone-commands-v4
   user-commands-v1:
@@ -3142,9 +3279,9 @@ samplePins:
     fixtures: route-head-choices-v1
   runner-head-set-model-v1:
     repository: prefrontal
-    commit: 2e7881ae5c03ebd7d2600be861a7f1fcac25f495
-    tag: v0.1.21
-    tagObject: 8c32ffe16d4512318497fdb7bf5d45c491a11b2a
+    commit: b4abab87787d860f85d8e80830988b2cb86f55cb
+    tag: v0.1.22
+    tagObject: b6db517f1be903c53ce1230239bf03dc5b61c2af
     directory: test-vectors/runner-head-set-model-v1
     fixtures: runner-head-set-model-v1
   avatar-identity-colour-v1:
@@ -3488,16 +3625,16 @@ samplePins:
     fixtures: .
   usage-cache-steps-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/usage-cache-steps-v1
     fixtures: usage-cache-steps-v1
   budget-screen-v1:
     repository: astrocyte
-    commit: 1c6f223c4e1b062fc131423fb3ca17ea23b77308
-    tag: v0.1.8
-    tagObject: 7a0ba262beaa9459ad283d2cb3773af3611acc06
+    commit: a15a509b21706a2f1480f143899280d6283af910
+    tag: v0.1.9
+    tagObject: 78f5b1bd8df847af8654ff65f8de6eac8317a995
     directory: crates/astrocyte-module/test-vectors/budget-screen-v1
     fixtures: budget-screen-v1
 packages:
@@ -4157,6 +4294,10 @@ targets:
     templates: [AreaTests]
     templateAttributes: {area: HomeB, id: homeb}
 
+  AlfonsoMailTests:
+    templates: [AreaTests]
+    templateAttributes: {area: Mail, id: mail}
+
   AlfonsoPagesTests:
     templates: [AreaTests]
     templateAttributes: {area: Pages, id: pages}
@@ -4196,6 +4337,7 @@ schemes:
         AlfonsoConnectionsTests: [test]
         AlfonsoHomeATests: [test]
         AlfonsoHomeBTests: [test]
+        AlfonsoMailTests: [test]
         AlfonsoPagesTests: [test]
         AlfonsoPermissionsTests: [test]
         AlfonsoRichUITests: [test]
@@ -4216,6 +4358,7 @@ schemes:
         - AlfonsoConnectionsTests
         - AlfonsoHomeATests
         - AlfonsoHomeBTests
+        - AlfonsoMailTests
         - AlfonsoPagesTests
         - AlfonsoPermissionsTests
         - AlfonsoRichUITests

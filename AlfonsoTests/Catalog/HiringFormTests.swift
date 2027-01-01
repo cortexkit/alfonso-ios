@@ -55,6 +55,15 @@ private actor ProjectComputerReadProbe: ManagementClient {
     }
 }
 
+private actor RegisterOfferProbe: ManagementClient {
+    let hasRegister: Bool
+    init(hasRegister: Bool) { self.hasRegister = hasRegister }
+    func isOperationAvailable(_ method: String) async -> Bool {
+        method == FedOperation.agentHire.rawValue || (hasRegister && method == FedOperation.projectRegister.rawValue)
+    }
+    func call(method: String, params: [String: any Sendable]) async throws -> Data { throw URLError(.networkConnectionLost) }
+}
+
 struct HiringFormTests {
     @Test func hireSamplesDecodeWithLiveCamelization() throws {
         let samples = try hiringSamples()
@@ -287,6 +296,22 @@ struct HiringFormTests {
         #expect(twice.name(of: 1, at: workspace) == "Unnamed computer")
     }
 
+    @MainActor @Test func registrationNeverOffersAComputerWithoutThatWorkspace() async throws {
+        let clients = [true, true, true, true, false].map(RegisterOfferProbe.init(hasRegister:))
+        let connections = clients.map { HiringConnection(client: $0) }
+        let names = ["Studio", "Attic", "Den", "Basement", "Office"]
+        let reading = HiringPlacesReading(connections: connections, places: { connection in
+            guard let index = clients.firstIndex(where: { $0 === connection.client as? RegisterOfferProbe }) else { return nil }
+            let id = index == 1 ? "annex" : "home"
+            return [.init(kind: .workspace(id: id, heads: []), name: id.capitalized, folders: [], enabled: false)]
+        }, onChange: { _ in })
+        try #require(await WatchTestSupport.eventually { !reading.isReading && reading.registering.count == 4 })
+        #expect(reading.registrationComputers(for: .there("home"), preferred: 0, name: { names[$0] }) == [0, 3, 2])
+        #expect(reading.registrationComputers(for: .there("home"), preferred: 1, name: { names[$0] }) == [3, 2, 0])
+        #expect(reading.registrationComputers(for: .named("New room"), preferred: 0, name: { names[$0] }) == [0, 1, 3, 2])
+        #expect(reading.registrationComputers(for: .unassigned, preferred: 0, name: { names[$0] }).isEmpty)
+    }
+
     @Test func composedProposalRetainsItsWireShapeWhenEdited() throws {
         let row = try #require(hiringSamples("hire-persona-v1")["phone-pending-compose"]?["reply"])
         let result = try hiringResult(row, method: .askListPendingForUser)
@@ -376,6 +401,7 @@ struct HiringFormTests {
         let cases: [(answers: [HiringProgress.State], needsNewKey: Bool)] = [
             ([refused], true), ([unanswered], false), ([unanswered, refused], true),
             ([.lostReply, refused], false), ([half, refused], false), ([.started], false),
+            ([.notSent], false), ([.notSent, refused], true), ([.lostReply, .notSent, refused], false),
         ]
         for (index, sample) in cases.enumerated() {
             var answers = sample.answers
@@ -390,6 +416,31 @@ struct HiringFormTests {
                 progress.onChange = nil
             }
             #expect(progress.needsNewKey == sample.needsNewKey, "Case \(index)")
+        }
+    }
+
+    /// The computer's own codes don't say whether the hire ran, so they're no refusal. Otherwise a changed form could hire a second Fonso.
+    @MainActor @Test func onlyARefusalOfTheHireItselfCountsAsOne() {
+        func state(_ error: any Error) -> HiringProgress.State { .init(CallEnd(error)) }
+        func refusal(_ code: String) -> FedFailure { .moduleError(code: code) }
+        #expect(state(refusal("store_busy")) == .refused(code: "store_busy", detail: nil, recorded: false))
+        #expect(state(refusal("fed_internal")) == .lostReply)
+        #expect(state(FedFailure.mutationNotSent(code: "fed_session_closed", message: "", detail: nil)) == .notSent)
+        #expect(state(FedFailure.mutationNotSent(code: "fed_not_exposed", message: "", detail: nil))
+            == .refused(code: "caller_not_admitted", detail: nil, recorded: false))
+        #expect(state(UndispatchedCallError(FedFailure.disconnected)) == .notSent)
+        #expect(state(FedFailure.disconnected) == .lostReply)
+    }
+
+    @MainActor @Test func aHireThatNeverLeftStaysOpenAfterALostAnswer() async throws {
+        var ends: [HiringProgress.State] = [.lostReply, .notSent]
+        let request = HiringWire.Request(requestKey: "press-key", name: "MO-2", tag: "MO-2", placement: .init(projectID: "p", hire: true),
+            persona: .string("swe-head"), harness: "broca", model: .init(provider: "a", model: "b"), purpose: "read issues")
+        let progress = HiringProgress(request: request, send: { _ in ends.removeFirst() }, refreshFleet: {})
+        for left in [1, 0] {
+            progress.attempt()
+            try #require(await WatchTestSupport.eventually { ends.count == left && progress.state != .pending })
+            #expect(progress.state == .lostReply)
         }
     }
 

@@ -125,6 +125,7 @@ struct DetailsTeamTests {
                 #expect(name == "parent" && id == "workspace-ocean")
                 #expect(place.name == "Ocean Lab")
                 #expect(teamButton("Reports to", in: form.view)?.accessibilityValue == "parent")
+            case .new: Issue.record("The form offers to make a project that is already there")
             }
             await withCheckedContinuation { done in page.dismiss(animated: false) { done.resume() } }
         }

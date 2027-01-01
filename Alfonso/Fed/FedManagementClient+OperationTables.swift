@@ -47,6 +47,7 @@ extension FedManagementClient {
         FedOperation.userGet.rawValue: "entorhinal",
         FedOperation.userSet.rawValue: "entorhinal",
         FedOperation.userScopeInventory.rawValue: "entorhinal",
+        FedOperation.projectRegister.rawValue: "entorhinal",
         FedOperation.projectComputers.rawValue: "entorhinal",
         FedOperation.permissionsListAll.rawValue: "cingulate",
         FedOperation.permissionsRevoke.rawValue: "cingulate",
@@ -158,11 +159,13 @@ extension FedManagementClient {
         .merging(SignInsWire.moduleOverrides) { original, _ in original }
         .merging(HarnessInstallWire.moduleOverrides) { original, _ in original }
         .merging(ComputerMoveWire.moduleOverrides) { original, _ in original }
+        .merging(MailWire.registryModules) { original, _ in original }
 
     /// Whether the answers and the notices of this operation reach their reader with the keys that the computer gives them. All others are
     /// camelized.
     static func keepsServedKeys(_ method: String) -> Bool {
         verbatimReplyOperations.contains(method) || ConfigurationWire.verbatim.contains(method) || CatalogComputerWire.verbatim.contains(method)
+            || MailWire.contains(method)
     }
 
     /// Operations whose result is returned exactly as served, without turning
@@ -411,6 +414,7 @@ extension FedManagementClient {
         FedOperation.userSet.rawValue,
         FedOperation.userScopeInventory.rawValue,
         FedOperation.projectComputers.rawValue,
+        FedOperation.projectRegister.rawValue,
         FedOperation.agentHire.rawValue,
         FedOperation.agentPersonaChoices.rawValue,
         FedOperation.peerThread.rawValue,

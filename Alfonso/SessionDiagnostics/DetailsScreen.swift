@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import SubcFed
 import UIKit
 
@@ -27,6 +28,9 @@ final class DetailsScreen: ChatSidePage {
     var teamAgentName: String { DetailsTeam.text(agents?.source.row.displayName) ?? route.agentName }
     private var agentDetails: AgentDetailsPage?
     var configurationTarget: (() -> (ConfigurationClient, ConfigurationModel.Agent)?)?
+    var visitMail: ((MailPage.Fonso) -> MailSetupVisit?)?
+    private var mailVisit: MailSetupVisit?
+    private var mailRow: MailPage.Row?
     /// Personalization's settings, for the time zone of flow names and dates on the configuration page.
     var flowProfile: UserProfileStore?
     private var configurationWatch: Task<Void, Never>?
@@ -234,6 +238,7 @@ final class DetailsScreen: ChatSidePage {
         super.viewWillAppear(animated)
         visible = true
         onTab(selectedTab)
+        updateMailVisit()
         updateAgentReading()
         updateReading()
         updateTabs()
@@ -252,6 +257,7 @@ final class DetailsScreen: ChatSidePage {
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
         visible = false
+        updateMailVisit()
         updateAgentReading()
         updateReading()
     }
@@ -268,6 +274,7 @@ final class DetailsScreen: ChatSidePage {
         Haptics.play(.selection)
         selectedTab = tab
         onTab(tab)
+        updateMailVisit()
         updateAgentReading()
         updateReading()
         invalidateRows()
@@ -396,19 +403,52 @@ final class DetailsScreen: ChatSidePage {
     }
 
     private func configurationCard(_ layout: DetailsTabRows) -> MenuBox? {
-        guard let (client, agent) = configurationTarget?(), configurationBinding?.matches((client, agent)) == true else { return nil }
+        let mail = mailRow.flatMap { row -> MenuBox? in
+            guard row.isShown else { return nil }
+            let words = CauseText()
+            return layout.mail(words.string(row.label), value: row.value.map(words.string)) { [weak self] in
+                guard let self, visible, selectedTab == .setup, mailRow?.isShown == true else { return }
+                mailVisit?.open()
+            }
+        }
+        guard let (client, agent) = configurationTarget?(), configurationBinding?.matches((client, agent)) == true else {
+            return mail.map { layout.configurationMail(agentDetails?.persona, mail: $0) }
+        }
         switch configurationResult {
         case let .ready(snapshot):
             let summary = String(localized: .SessionDiagnostics.setupMadeOf(counts: ConfigurationWords.counts(snapshot)))
-            return layout.configuration(agentDetails?.persona, summary: summary) { [weak self] in self?.openConfiguration() }
+            return layout.configuration(agentDetails?.persona, summary: summary, mail: mail) { [weak self] in self?.openConfiguration() }
         case let .failed(failure):
             let computer = agent.computer ?? teamComputer
-            return layout.configurationFailure(agentDetails?.persona, message: failure.message(computer: computer)) { [weak self] in
+            return layout.configurationFailure(agentDetails?.persona, message: failure.message(computer: computer), mail: mail) { [weak self] in
                 self?.readConfiguration(client, agent: agent)
             }
         case nil:
-            return nil
+            return mail.map { layout.configurationMail(agentDetails?.persona, mail: $0) }
         }
+    }
+
+    private func updateMailVisit() {
+        guard visible, selectedTab == .setup, let id = route.agentID else {
+            mailVisit = nil
+            if mailRow != nil { mailRow = nil; invalidateRows() }
+            return
+        }
+        guard mailVisit == nil, let visit = visitMail?(.init(id: id, name: teamAgentName)) else { return }
+        mailVisit = visit
+        observeMail(visit)
+    }
+
+    private func observeMail(_ visit: MailSetupVisit) {
+        let row: MailPage.Row? = withObservationTracking {
+            visit.driver.available ? visit.driver.turn.row : nil
+        } onChange: { [weak self, weak visit] in
+            Task { @MainActor in
+                guard let self, let visit, self.mailVisit === visit else { return }
+                self.observeMail(visit)
+            }
+        }
+        if row != mailRow { mailRow = row; invalidateRows() }
     }
 
     private func openConfiguration() {

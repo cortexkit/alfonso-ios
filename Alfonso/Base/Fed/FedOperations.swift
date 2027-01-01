@@ -4,6 +4,16 @@
 /// enumerable. Callers use the cases rather than repeating string literals, so
 /// an availability probe and the call it protects cannot drift apart.
 package enum FedOperation: String, CaseIterable, Sendable {
+    case mailAssignmentsRead = "mail.assignments_read"
+    case mailAssignmentsWatch = "mail.assignments_watch"
+    case mailPrepare = "mail.prepare"
+    case mailCommit = "mail.commit"
+    case mailResult = "mail.result"
+    case mailSourceAddresses = "mail.source_addresses"
+    case mailSourceState = "mail.source_state"
+    case mailSourceStateWatch = "mail.source_state_watch"
+    case mailGapSeen = "mail.gap_seen"
+
     case noticeList = "notice.list"
     case noticeRead = "notice.read"
     case noticeDismiss = "notice.dismiss"
@@ -97,6 +107,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case userGet = "user.get"
     case userSet = "user.set"
     case userScopeInventory = "enumerate"
+    case projectRegister = "register"
     case projectComputers = "project.computers"
 
     case sessionEnqueueUserMessage = "session.enqueue_user_message"
@@ -468,6 +479,15 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// the catalog calls a query can act like a mutation: `realtime.token` mints a key.
     private var dispatch: Dispatch {
         switch self {
+        case .mailCommit, .mailGapSeen:
+            return .mutation
+
+        case .mailAssignmentsRead, .mailSourceAddresses, .mailSourceState, .mailResult:
+            return .queuedRead
+
+        case .mailAssignmentsWatch, .mailSourceStateWatch, .mailPrepare:
+            return .unqueuedRead
+
         case .connectionsOverview, .connectionsTools, .policiesList, .auditList:
             return .queuedRead
 
@@ -535,7 +555,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .sessionRetryUnsent, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
              .restoreTodoSet, .flowRestoreResume,
              .phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave, .computerApprovalDeliver,
-             .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
+             .projectRegister, .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,
              .dndSet, .dndClear,
              .roomsPost, .roomsSignal, .roomsAck, .roomsMarkRead, .roomsInvite,

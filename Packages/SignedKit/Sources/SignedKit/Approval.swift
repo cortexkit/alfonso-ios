@@ -1012,6 +1012,8 @@ extension ApprovalMachine {
         public let kind: String
         public let label: CardText
         public let id: String?
+        /// The headline names it already, as in "Let Cedar use Editor?".
+        public let isNamed: Bool
     }
 
     public struct Command: Decodable, ApprovalPayload {

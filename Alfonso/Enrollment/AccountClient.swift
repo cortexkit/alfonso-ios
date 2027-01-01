@@ -1372,6 +1372,9 @@ extension AccountClient: DeviceApprovalTransport {
             request.setValue("Bearer \(bearer)", forHTTPHeaderField: "Authorization")
         }
         if provesAccountKey { request.asksForAccountKeyCertificate() }
+        // The service offers adding a computer by code only to an app that says it. One that says it has to check that a computer in the
+        // account can finish it: see `AccountRemovalOffers.canAddComputers`.
+        request.setValue(AccountRemovalOffers.adding, forHTTPHeaderField: "CK-Device-Features")
         let data: Data
         let response: URLResponse
         do {

@@ -81,6 +81,10 @@ struct OperatorPresenceRequest: Decodable, Equatable, Sendable {
     let broadcastComputerName: String?
     /// The phrase beside `summary`, as served. It's only for showing: what is signed and compared is `summary`.
     fileprivate(set) var phrase: Data?
+    /// Which question it is. CortexKit itself puts the part that asks into the phrase, and keeps the phrase only if the code gives exactly
+    /// `summary`. `askedBy` is a name that the part chose for itself, so it proves nothing.
+    fileprivate(set) var kind: Kind?
+    struct Kind: Hashable, Sendable { let module: String, code: String }
     let confirmationReference: ConfirmationReference?
     var isShared: Bool { broadcastComputerName != nil }
     private var purpose: String {
@@ -202,6 +206,7 @@ enum OperatorPresenceNotice: Decodable, Equatable {
         guard case .request(var request) = notice, let fields = try? JSONSerialization.jsonObject(with: bytes) as? [String: Any],
               let words = fields["words"] as? [String: Any] else { return notice }
         request.phrase = try? JSONSerialization.data(withJSONObject: words)
+        if let module = words["module"] as? String, let code = words["code"] as? String { request.kind = .init(module: module, code: code) }
         return .request(request)
     }
 

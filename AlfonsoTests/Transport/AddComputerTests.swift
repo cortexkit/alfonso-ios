@@ -16,12 +16,12 @@ struct AddComputerTests {
     private static let attic = String(repeating: "4", count: 64)
 
     private static func row(
-        _ key: String, name: String, serves: Bool = true, online: Bool = true
+        _ key: String, name: String, serves: Bool = true, online: Bool = true, vouches: Bool = false
     ) -> RdvRegistryRow {
         RdvRegistryRow(
             x25519PubkeyHex: key, ed25519PubkeyHex: String(repeating: "f", count: 64), name: name,
             platform: "macos", candidates: [], lastSeenMs: "1", online: online,
-            reenrolledAfterTombstone: false, capabilities: serves ? ["fed-serve"] : [])
+            reenrolledAfterTombstone: false, capabilities: (vouches ? ["added-vouch-v1"] : []) + (serves ? ["fed-serve"] : []))
     }
 
     /// Only devices that accept phone sessions are offered, never this phone
@@ -49,6 +49,46 @@ struct AddComputerTests {
         let offered = AccountComputers.unpaired(
             rows: [Self.row(Self.studio, name: "  ")], paired: [], phoneKeyHex: nil)
         #expect(offered.map(\.name) == ["Unnamed computer"])
+    }
+
+    // MARK: Adding a computer by its code
+
+    /// The service offers it only to an app that says it can do it, and the phone only once a computer in the account has `added-vouch-v1`.
+    @Test func aCodeIsOfferedOnlyWhenOneOfTheAccountsComputersCanFinishIt() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "adding-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let host = EnrollFlowStub.newHost(), stores = AppStores(temporaryFolder: folder)
+        let token = Data(#"{"account_id":"01ARZ3NDEKTSV4RRFFQ69G5FAV"}"#.utf8).base64EncodedString() + ".signature"
+        var client = AccountClient()
+        client.rendezvousBaseURL = URL(string: "https://\(host)")!
+        client.session = EnrollFlowStub.session()
+        client.installedDeviceBearer = { token }
+        client.deletionGate = AccountDeletionGate(defaults: MemorySettings())
+        client.removalOfferStores = stores
+        let scope = try #require(client.removalScope), offers = stores.accountRemovalOffers
+        func ask(features: String?) async throws {
+            EnrollFlowStub.script(host, [.init(name: "record", method: "GET", path: "/v1/device/record", authorization: nil, requestBody: nil,
+                status: 200, headers: features.map { ["CK-Account-Features": $0] } ?? [:], body: Data("{}".utf8))])
+            _ = try await client.deviceExchangeRenewing(method: "GET", path: "/v1/device/record", body: nil, scope: scope)
+        }
+
+        try await ask(features: "removals-other")
+        #expect(offers.canAddComputers(in: scope) == false)
+        try await ask(features: "removals-other, add-computer")
+        #expect(EnrollFlowStub.deviceFeatures(host) == ["add-computer", "add-computer"])
+        #expect(offers.knowsAdding(in: scope))
+        #expect(offers.canAddComputers(in: scope) == nil)
+
+        let studio = Self.row(Self.studio, name: "Studio"), attic = Self.row(Self.attic, name: "attic", vouches: true)
+        offers.read([studio, Self.row(Self.phone, name: "Phone", serves: false, vouches: true)], in: scope)
+        #expect(offers.canAddComputers(in: scope) == false)
+        #expect(offers.knowsAdding(in: scope))
+        offers.read([studio, attic], in: scope)
+        #expect(offers.canAddComputers(in: scope) == true)
+        #expect(offers.canAddComputers(in: .init(account: scope.account, generation: UUID())) == false)
+        // An account's first computer has no others whose keys it would need.
+        offers.read([Self.row(Self.phone, name: "Phone", serves: false)], in: scope)
+        #expect(offers.canAddComputers(in: scope) == true)
     }
 
     // MARK: Names a computer gave itself

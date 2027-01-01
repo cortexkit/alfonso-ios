@@ -1,8 +1,8 @@
 use std::collections::BTreeMap;
 
 use remove_computer::{
-    Came as Outcome, Keyed as Made, Listed as Row, Lock, Offer as Sentence, Refusal, Removal, Reply,
-    Signed as Signature,
+    Came as Outcome, Keyed as Made, Listed as Row, Lock, Offer as Sentence, Refusal, Removal,
+    Reply, Signed as Signature,
 };
 use serde::{Deserialize, Deserializer, de::Error};
 

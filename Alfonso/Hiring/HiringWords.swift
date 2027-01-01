@@ -1,4 +1,5 @@
 import Foundation
+import SignedKit
 
 enum HiringWords {
     static let formUnavailable = String(localized: .Hiring.hireFormUnavailable)
@@ -6,6 +7,35 @@ enum HiringWords {
     static let unknown = String(localized: .Hiring.hireWhyOther)
     static let lost = String(localized: .Hiring.hireLostAnswer)
     static let unnamedComputer = String(localized: .Hiring.hireUnnamedComputer)
+
+    static var languages: [String] { Bundle.main.preferredLocalizations }
+
+    static func ownProject(of name: String) -> String? {
+        NewFonsoPlaces.ownProject(name, languages: languages).map { CauseText(now: .now).string($0) }
+    }
+
+    static func placeProblem(_ problem: NewFonsoPlaces.Problem, name: String) -> String {
+        NewFonsoPlaces.says(problem, name: name, languages: languages).map { CauseText(now: .now).string($0) } ?? unknown
+    }
+
+    // Neither label needs live place data. The shared picker shows “No project” in a new workspace without reading any projects.
+    static let noProject = standaloneTitle(.project(chosen: .new(name: "")), workspaces: nil) {
+        if case .noProject = $0 { true } else { false }
+    }
+    static let noWorkspace = standaloneTitle(.workspace(chosen: .unassigned), workspaces: [.init(id: nil, name: "", projects: 1)]) {
+        $0 == .space(.unassigned)
+    }
+    static let pickWorkspace = NewFonsoPlaces.list(.init(languages: languages, workspaces: [], projects: nil, workspaceHead: false,
+        canMakeProject: false, canMakeWorkspace: false, step: .workspace(chosen: nil), typed: ""))
+        .map { CauseText(now: .now).string($0.search) }
+
+    private static func standaloneTitle(_ step: NewFonsoPlaces.Step, workspaces: [NewFonsoPlaces.Workspace]?,
+                                        where matches: (NewFonsoPlaces.Pick) -> Bool) -> String? {
+        NewFonsoPlaces.list(.init(languages: languages, workspaces: workspaces, projects: nil, workspaceHead: false,
+            canMakeProject: true, canMakeWorkspace: false, step: step, typed: ""))?
+            .sections.lazy.flatMap(\.rows).first { matches($0.pick) }
+            .map { CauseText(now: .now).string($0.title) }
+    }
 
     struct Context {
         let name: String

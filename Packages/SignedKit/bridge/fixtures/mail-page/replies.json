@@ -1,0 +1,3305 @@
+[
+  {
+    "do": [],
+    "row": {
+      "is_shown": false,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": null
+    },
+    "page": null,
+    "asks": null,
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": false,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": null
+    },
+    "page": null,
+    "asks": null,
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 1,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_read",
+          "body": "{\"method\":\"mail.assignments_read\",\"params\":{\"agent_id\":\"agent_0123456789abcdef\"}}",
+          "checks": false
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": null
+    },
+    "page": null,
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 2,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_read",
+          "body": "{\"method\":\"mail.assignments_read\",\"params\":{\"agent_id\":\"agent_0123456789abcdef\"}}",
+          "checks": false
+        }
+      },
+      {
+        "watch": {
+          "number": 3,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_watch",
+          "body": "{\"method\":\"mail.assignments_watch\",\"params\":{}}"
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": null
+    },
+    "page": {
+      "list": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Mail"
+              }
+            }
+          ]
+        },
+        "told": null,
+        "limit": null,
+        "reading": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Reading addresses…"
+              }
+            }
+          ]
+        },
+        "note": null,
+        "full": null,
+        "rows": [],
+        "empty": null,
+        "check_again": null,
+        "try_again": null,
+        "assign": {
+          "number": 1,
+          "press": "assign_address",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Assign an address…"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        }
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": null
+    },
+    "page": {
+      "list": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Mail"
+              }
+            }
+          ]
+        },
+        "told": null,
+        "limit": null,
+        "reading": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Reading addresses…"
+              }
+            }
+          ]
+        },
+        "note": null,
+        "full": null,
+        "rows": [],
+        "empty": null,
+        "check_again": null,
+        "try_again": null,
+        "assign": {
+          "number": 1,
+          "press": "assign_address",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Assign an address…"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        }
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [
+      {
+        "keep": {
+          "text": "{\"v\":1,\"fonso\":\"agent_0123456789abcdef\",\"at\":700,\"limited\":false,\"limit_revision\":\"0\",\"waiting\":[],\"rows\":[]}"
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "list": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Mail"
+              }
+            }
+          ]
+        },
+        "told": null,
+        "limit": null,
+        "reading": null,
+        "note": null,
+        "full": null,
+        "rows": [],
+        "empty": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "No addresses assigned"
+              }
+            }
+          ]
+        },
+        "check_again": null,
+        "try_again": null,
+        "assign": {
+          "number": 1,
+          "press": "assign_address",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Assign an address…"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        }
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 4,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_read",
+          "body": "{\"method\":\"mail.assignments_read\",\"params\":{}}",
+          "checks": false
+        }
+      },
+      {
+        "ask": {
+          "number": 5,
+          "computer": "01010101010101010101010101010101",
+          "part": "plexus",
+          "operation": "mail.source_addresses",
+          "body": "{\"method\":\"mail.source_addresses\",\"params\":{}}",
+          "checks": false
+        }
+      },
+      {
+        "watch": {
+          "number": 6,
+          "computer": "01010101010101010101010101010101",
+          "part": "plexus",
+          "operation": "mail.source_state_watch",
+          "body": "{\"method\":\"mail.source_state_watch\",\"params\":{}}"
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "pick": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign an address"
+              }
+            }
+          ]
+        },
+        "query": "",
+        "search": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Search addresses"
+              }
+            }
+          ]
+        },
+        "rows": [],
+        "no_match": null,
+        "below": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Reading addresses…"
+                }
+              }
+            ]
+          }
+        ],
+        "connect": {
+          "number": 2,
+          "press": "connect_account",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Connect a mail account…"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "add_there": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "pick": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign an address"
+              }
+            }
+          ]
+        },
+        "query": "",
+        "search": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Search addresses"
+              }
+            }
+          ]
+        },
+        "rows": [],
+        "no_match": null,
+        "below": [
+          {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Reading addresses…"
+                }
+              }
+            ]
+          }
+        ],
+        "connect": {
+          "number": 2,
+          "press": "connect_account",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Connect a mail account…"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "add_there": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "pick": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign an address"
+              }
+            }
+          ]
+        },
+        "query": "",
+        "search": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Search addresses"
+              }
+            }
+          ]
+        },
+        "rows": [
+          {
+            "number": 3,
+            "address": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "billing@example.com",
+                    "of": "address",
+                    "id": null
+                  }
+                }
+              ]
+            },
+            "line": null,
+            "can_pick": true,
+            "source": "gmail"
+          }
+        ],
+        "no_match": null,
+        "below": [],
+        "connect": {
+          "number": 2,
+          "press": "connect_account",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Connect a mail account…"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "add_there": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 7,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.prepare",
+          "body": "{\"method\":\"mail.prepare\",\"params\":{\"agent_id\":\"agent_0123456789abcdef\",\"change\":{\"kind\":\"assign\",\"address_id\":\"opaque-1\",\"computer_id\":\"01010101010101010101010101010101\",\"module_id\":\"plexus\",\"source\":\"gmail\",\"rule\":{\"all_new\":true}}}}",
+          "checks": false
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": null,
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 4,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": null,
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "field": "subject",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Subject contains"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 5,
+          "press": "assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Assign"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": 6,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 7,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": null,
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "field": "subject",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Subject contains"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 8,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": false,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Scroll down to assign"
+              }
+            }
+          ]
+        },
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 7,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": null,
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "field": "subject",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Subject contains"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 8,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 7,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": {
+          "typed": "",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 8,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": null
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 8,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.prepare",
+          "body": "{\"method\":\"mail.prepare\",\"params\":{\"agent_id\":\"agent_0123456789abcdef\",\"change\":{\"kind\":\"assign\",\"address_id\":\"opaque-1\",\"computer_id\":\"01010101010101010101010101010101\",\"module_id\":\"plexus\",\"source\":\"gmail\",\"rule\":{\"subject_contains\":\"Invoice\"}}}}",
+          "checks": false
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": true,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": true,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 9,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.commit",
+          "body": "{\"method\":\"mail.commit\",\"params\":{\"review_id\":\"00000000000000000000000000000001\",\"digest\":\"74046aba98bb4c60294747162697f2946aab4650c814fd4f0e0108d74d1faffd\",\"request_id\":\"mail-00000000000000000000000000000001\"}}",
+          "checks": true
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": false,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": true,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": true,
+    "wakes_at": 301000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": false,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": true,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": true,
+    "wakes_at": 301000
+  },
+  {
+    "do": [
+      {
+        "ask": {
+          "number": 10,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_read",
+          "body": "{\"method\":\"mail.assignments_read\",\"params\":{\"agent_id\":\"agent_0123456789abcdef\"}}",
+          "checks": false
+        }
+      },
+      {
+        "ask": {
+          "number": 11,
+          "computer": "01010101010101010101010101010101",
+          "part": "entorhinal",
+          "operation": "mail.assignments_read",
+          "body": "{\"method\":\"mail.assignments_read\",\"params\":{}}",
+          "checks": false
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": false,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": true,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": true,
+    "wakes_at": 31000
+  },
+  {
+    "do": [],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "No addresses assigned"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "rule": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Assign to "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            }
+          ]
+        },
+        "address": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "billing@example.com",
+                "of": "address",
+                "id": null
+              }
+            }
+          ]
+        },
+        "source": "gmail",
+        "is_new": true,
+        "not_counted": null,
+        "status": [],
+        "actions": [],
+        "moves_from": null,
+        "limit": {
+          "bold": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This limits "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s Gmail and Apple Mail tools to assigned mail, in every account."
+                }
+              }
+            ]
+          },
+          "text": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It doesn’t limit a browser, files, commands or servers that you added yourself. Mail already in "
+                }
+              },
+              {
+                "name": {
+                  "text": "Mira",
+                  "of": "fonso",
+                  "id": "agent_0123456789abcdef"
+                }
+              },
+              {
+                "words": {
+                  "text": "’s chats stays there."
+                }
+              }
+            ]
+          }
+        },
+        "boxes": null,
+        "receiving": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Receiving"
+              }
+            }
+          ]
+        },
+        "what_counts": {
+          "number": 9,
+          "press": "what_counts",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "What counts?"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        },
+        "edits": false,
+        "from": null,
+        "subject": {
+          "typed": "Invoice",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Subject contains"
+                }
+              }
+            ]
+          },
+          "issue": null,
+          "remove": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Remove this rule, Subject contains"
+                }
+              }
+            ]
+          }
+        },
+        "add_rule": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Add a rule"
+              }
+            }
+          ]
+        },
+        "missing": [
+          {
+            "field": "from",
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "From"
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "means": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "When Alfonso finds new mail to this address with “"
+              }
+            },
+            {
+              "quote": {
+                "text": "Invoice",
+                "from": null
+              }
+            },
+            {
+              "words": {
+                "text": "” in the subject, "
+              }
+            },
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told and can read it. Other mail to this address isn’t passed on. Attachments aren’t included."
+              }
+            }
+          ]
+        },
+        "below": [],
+        "note": null,
+        "check_again": null,
+        "main": {
+          "number": 10,
+          "press": "limit_and_assign",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Limit access and assign"
+                }
+              }
+            ]
+          },
+          "works": false,
+          "waits": true,
+          "checks": true,
+          "spoken": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Verify it’s you"
+                }
+              }
+            ]
+          }
+        },
+        "scroll": null,
+        "unassign": null
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": true,
+    "wakes_at": 31000
+  },
+  {
+    "do": [
+      {
+        "keep": {
+          "text": "{\"v\":1,\"fonso\":\"agent_0123456789abcdef\",\"at\":700,\"limited\":true,\"limit_revision\":\"1\",\"waiting\":[],\"rows\":[{\"key\":{\"assignment_id\":\"00000000000000000000000000000004\",\"revision\":\"2\"},\"address\":\"billing@example.com\",\"source\":\"gmail\",\"computer\":\"01010101010101010101010101010101\",\"rule\":{\"from\":[],\"subject\":\"Invoice\"},\"pending\":false}]}"
+        }
+      },
+      {
+        "ask": {
+          "number": 12,
+          "computer": "01010101010101010101010101010101",
+          "part": "plexus",
+          "operation": "mail.source_state",
+          "body": "{\"method\":\"mail.source_state\",\"params\":{\"assignment_id\":\"00000000000000000000000000000004\",\"revision\":\"2\"}}",
+          "checks": false
+        }
+      }
+    ],
+    "row": {
+      "is_shown": true,
+      "label": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Mail"
+            }
+          }
+        ]
+      },
+      "value": {
+        "language": "en",
+        "pieces": [
+          {
+            "count": {
+              "count": 1
+            }
+          },
+          {
+            "words": {
+              "text": " address"
+            }
+          }
+        ]
+      }
+    },
+    "page": {
+      "list": {
+        "title": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Mail"
+              }
+            }
+          ]
+        },
+        "told": {
+          "language": "en",
+          "pieces": [
+            {
+              "name": {
+                "text": "Mira",
+                "of": "fonso",
+                "id": "agent_0123456789abcdef"
+              }
+            },
+            {
+              "words": {
+                "text": " is told about new mail to these addresses and can read it."
+              }
+            }
+          ]
+        },
+        "limit": null,
+        "reading": null,
+        "note": null,
+        "full": null,
+        "rows": [
+          {
+            "assignment_id": "00000000000000000000000000000004",
+            "address": {
+              "language": "en",
+              "pieces": [
+                {
+                  "name": {
+                    "text": "billing@example.com",
+                    "of": "address",
+                    "id": null
+                  }
+                }
+              ]
+            },
+            "source": "gmail",
+            "lines": [
+              {
+                "text": {
+                  "language": "en",
+                  "pieces": [
+                    {
+                      "words": {
+                        "text": "“"
+                      }
+                    },
+                    {
+                      "quote": {
+                        "text": "Invoice",
+                        "from": null
+                      }
+                    },
+                    {
+                      "words": {
+                        "text": "” in the subject"
+                      }
+                    }
+                  ]
+                },
+                "tone": "quiet"
+              }
+            ],
+            "open": {
+              "number": 11,
+              "press": "open",
+              "label": null,
+              "works": true,
+              "waits": false,
+              "checks": false,
+              "spoken": null
+            },
+            "actions": []
+          }
+        ],
+        "empty": null,
+        "check_again": null,
+        "try_again": null,
+        "assign": {
+          "number": 12,
+          "press": "assign_address",
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Assign an address…"
+                }
+              }
+            ]
+          },
+          "works": true,
+          "waits": false,
+          "checks": false,
+          "spoken": null
+        }
+      }
+    },
+    "asks": "01010101010101010101010101010101",
+    "is_changing": false,
+    "wakes_at": 31000
+  }
+]

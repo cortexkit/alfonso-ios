@@ -326,6 +326,8 @@ struct ConnectionsWireTests {
         await client.respond(.permissionsListAll, .body(try grants("after")))
         driver.tell(.confirm(id: question.id, choice: choice.id))
         try await readTestProgress { driver.asking() == nil }
+        // The question closes with the tap, before the removal has gone out.
+        try #require(await WatchTestSupport.eventually { await !client.writes.isEmpty })
         model.reloadPolicies(for: page.key)
         try await readTestProgress { model.policies.value?.rules == [other] }
         let writes = await client.writes

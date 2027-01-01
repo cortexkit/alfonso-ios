@@ -35,6 +35,7 @@ struct HiringPlace: Sendable {
         /// Without a head, the new Fonso becomes it.
         case project(id: String, head: HiringPerson?)
         case workspace(id: String, heads: [HiringPerson])
+        case new
     }
 
     let kind: Kind
@@ -56,6 +57,7 @@ struct HiringPlace: Sendable {
         switch kind {
         case .project(_, let head): head.map { [$0] } ?? []
         case .workspace(_, let heads): heads
+        case .new: []
         }
     }
     /// A project's first Fonso can do without words about what it's in charge of: it has the whole project.
@@ -65,6 +67,7 @@ struct HiringPlace: Sendable {
         switch kind {
         case .project(let id, let head): .init(projectID: id, hire: head == nil ? nil : true)
         case .workspace(let id, _): .init(role: "workspace_head", workspaceID: id, reportsTo: reportsTo)
+        case .new: .init()
         }
     }
 
@@ -135,11 +138,27 @@ struct HiringConnection: Sendable {
         do {
             let data = try await client.call(method: FedOperation.agentHire.rawValue, params: request.params())
             return HiringProgress.State(reply: try JSONDecoder().decode(HiringWire.Reply.self, from: data))
-        } catch {
-            guard let code = error.managementCode else { return .lostReply }
-            let detail: String? = if case .string(let text)? = error.managementDetail { text } else { nil }
-            return .refused(code: code, detail: detail, recorded: false)
+        } catch { return .init(CallEnd(error)) }
+    }
+
+    func register(_ request: HiringWire.Register, while gate: HiringRegistration.Gate) async -> HiringWire.Register.End {
+        do { return request.end(try await change(.projectRegister, params: request.params, gate: gate)) }
+        catch { return request.end(CallEnd(error)) }
+    }
+
+    func hire(_ request: HiringWire.Request, while gate: HiringRegistration.Gate) async -> HiringProgress.State {
+        do {
+            let body = try await change(.agentHire, params: request.params(), gate: gate)
+            return HiringProgress.State(reply: try JSONDecoder().decode(HiringWire.Reply.self, from: body))
+        } catch { return .init(CallEnd(error)) }
+    }
+
+    private func change(_ operation: FedOperation, params: [String: any Sendable], gate: HiringRegistration.Gate) async throws -> Data {
+        if let live = client as? FedManagementClient {
+            return try await live.callHiringMutation(operation, params: params) { gate.isOpen }
         }
+        guard gate.isOpen else { throw UndispatchedCallError(ManagementDispatchVeto()) }
+        return try await client.call(method: operation.rawValue, params: params)
     }
 }
 
@@ -147,6 +166,8 @@ struct HiringConnection: Sendable {
 final class HiringProgress {
     enum State: Equatable {
         case pending, started, lostReply
+        /// It surely never left the phone.
+        case notSent
         case failed(HiringWire.Reply)
         /// `recorded` means that the computer answered with the refusal, which it
         /// may keep under the request's key.
@@ -161,6 +182,18 @@ final class HiringProgress {
             case "refused": self = .refused(code: reply.code, detail: reply.detailText, recorded: true)
             case "abandoned": self = .abandoned(code: reply.code)
             default: self = .unknown(reply)
+            }
+        }
+
+        /// A call that brought no answer of the hire itself.
+        init(_ end: CallEnd) {
+            switch end {
+            case .refused(let code, let detail, _):
+                let sentence: String? = if case .string(let text)? = detail { text } else { nil }
+                self = .refused(code: code, detail: sentence, recorded: false)
+            case .didNotRun(.notOffered): self = .refused(code: "caller_not_admitted", detail: nil, recorded: false)
+            case .didNotRun: self = .notSent
+            case .unknown, .leftOut, .answered: self = .lostReply
             }
         }
     }
@@ -197,7 +230,9 @@ final class HiringProgress {
         // The task keeps the attempt alive even if its sheet is closed. Every
         // retry uses the original body and key, not the current form fields.
         Task {
-            state = await send(request)
+            let end = await send(request)
+            // An earlier try may have hired, and nothing of this one says otherwise.
+            state = end == .notSent && mayHaveHired ? .lostReply : end
             running = false
             switch state {
             case .started: refreshFleet()
@@ -205,7 +240,7 @@ final class HiringProgress {
                 mayHaveHired = true
                 if reply.agentId != nil { refreshFleet() }
             case .lostReply, .unknown: mayHaveHired = true
-            case .pending, .refused, .abandoned: break
+            case .pending, .notSent, .refused, .abandoned: break
             }
             onChange?()
         }

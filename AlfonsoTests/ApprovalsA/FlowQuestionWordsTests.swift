@@ -37,7 +37,7 @@ struct FlowQuestionWordsTests {
 
     /// For whom an automation works, whom it writes to and why the person is asked.
     @Test(arguments: ["works-for-agent", "works-for-workspace", "works-for-everyone", "operator-recipient", "moved", "removed"],
-          ["basal-flow-install-cards-v1.16", "basal-flow-install-cards-v1.17-pretag"])
+          ["basal-flow-install-cards-v1.16", "basal-flow-install-cards-v1.17"])
     func aNewAutomationSaysForWhomItWorks(_ name: String, cards: String) async throws {
         let asks = try #require(try Self.asks("\(cards)/\(name).json")["params"] as? [String: Any])
         let record = try ElicitationRecord(wire: FiledRequest.card(asks, module: "basal", name: "Automations"))

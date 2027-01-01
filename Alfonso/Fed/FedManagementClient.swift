@@ -637,7 +637,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         method: String? = nil
     ) throws -> FedJSONObject {
         if let method, Self.identityFreeOperations.contains(method) || ConfigurationWire.identityFree.contains(method)
-            || CatalogComputerWire.identityFree.contains(method) {
+            || CatalogComputerWire.identityFree.contains(method) || MailWire.contains(method) {
             return try FedJSONObject.snapshot(params)
         }
         var merged: [String: Any] = params
@@ -917,7 +917,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
 
     private func callPrepared(
         method: String, params: FedJSONObject, payload: Data? = nil, target: FedManagementTarget,
-        authorization: OperatorAuthorization?
+        authorization: OperatorAuthorization?, mailSession: UInt64? = nil
     ) async throws -> Data {
         let wait = DispatchTime.now()
         var dialID: UInt64?
@@ -928,7 +928,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         do {
             let waitsForRelay = FedOperation(rawValue: method)?.waitsForRelayRetry
                 ?? (cataloguedMutations[target.moduleID]?.contains(method) != true)
-            client = try await ensureClient(caller: Self.logCaller(method), waitForRelay: waitsForRelay) { dialID = $0 }
+            if let mailSession {
+                guard liveSession == mailSession, let installed = self.client, pairingLifetime.isCurrent else {
+                    throw ManagementDispatchVeto()
+                }
+                client = installed
+            } else {
+                client = try await ensureClient(caller: Self.logCaller(method), waitForRelay: waitsForRelay) { dialID = $0 }
+            }
         } catch {
             throw UndispatchedCallError(error)
         }
@@ -937,6 +944,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         let operation: FedCatalogOperation
         do {
             operation = try await lookupOperation(method, target: target, on: client)
+        } catch where MailWire.contains(method) {
+            throw UndispatchedCallError(error)
         } catch FedFailure.disconnected where authorization == nil && !Task.isCancelled {
             throw UnsentCall(client: client, isBlocked: false, error: FedFailure.disconnected)
         }
@@ -955,8 +964,14 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         // admission queue past its ten seconds, or past backgrounding or a
         // lock, is never written. Unmarked calls pass no check, which leaves
         // their bytes and errors exactly as before.
-        let preSendCheck: (@Sendable () -> Bool)? = operation.confirm
-            ? { @Sendable [authorization] in authorization?.allowsWrite() == true } : nil
+        let preSendCheck: (@Sendable () -> Bool)?
+        if let mailSession {
+            preSendCheck = { [weak self] in
+                self?.presenceSessionSerial() == mailSession && self?.pairingLifetime.isCurrent == true
+            }
+        } else {
+            preSendCheck = operation.confirm ? { @Sendable [authorization] in authorization?.allowsWrite() == true } : nil
+        }
         let source = moduleSource(answering: target)
         let body: Data
         let startedAt = ContinuousClock.now
@@ -981,10 +996,10 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             // Nothing was written, and SubcFed records the call as not sent.
             throw UndispatchedCallError(authorization?.refusal
                 ?? (Task.isCancelled ? CancellationError() : OperatorAuthorizationError.required))
-        } catch where authorization == nil && !Task.isCancelled && FollowedChange.isBlockedByAnEarlierOne(error) {
+        } catch where mailSession == nil && authorization == nil && !Task.isCancelled && FollowedChange.isBlockedByAnEarlierOne(error) {
             outcome = .fencedLocally
             throw UnsentCall(client: client, isBlocked: true, error: source.attributing(error))
-        } catch where authorization == nil && !Task.isCancelled && (FollowedChange.lostItsConnectionUnsent(error)
+        } catch where mailSession == nil && authorization == nil && !Task.isCancelled && (FollowedChange.lostItsConnectionUnsent(error)
             || operation.isMutation && error as? FedFailure == .disconnected) {
             // A change that was written ends as `indeterminateMutation`, never
             // as `disconnected`.
@@ -994,6 +1009,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             recordFailedCall(on: client)
             slowCalls = SlowCall.recording(
                 method: method, elapsed: ContinuousClock.now - startedAt, in: slowCalls)
+            if MailWire.contains(method) { throw error }
             throw source.attributing(Self.hostRefusalError(error, computerName: computer.name) ?? error)
         }
         slowCalls = SlowCall.recording(
@@ -1101,10 +1117,47 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         return reply.body
     }
 
+    /// A Mail review and the change it authorizes both belong to the installed connection, never a later one.
+    func callMailReview(params: [String: any Sendable], module: String, session: UInt64) async throws -> Data {
+        let method = FedOperation.mailPrepare.rawValue
+        let fields = try FedJSONObject.snapshot(params)
+        return try await callPrepared(method: method, params: fields, target: target(for: method, module: module),
+                                      authorization: nil, mailSession: session)
+    }
+
+    func callTracked(method: FedOperation, params: [String: any Sendable], module: String, mailSession: UInt64,
+                     atWrite: @escaping @Sendable (_ stillInstalled: Bool) -> Bool) async throws -> ManagementTrackedReply {
+        guard MailWire.changes.contains(method) else { throw UndispatchedCallError(ManagementDispatchVeto()) }
+        return try await checkedMutation(method, params: params, module: module, session: mailSession, atWrite: atWrite)
+    }
+
+    func callHiringMutation(_ method: FedOperation, params: [String: any Sendable],
+                            mayLeave: @escaping @Sendable () -> Bool) async throws -> Data {
+        guard method == .projectRegister || method == .agentHire, let session = presenceSessionSerial() else {
+            throw UndispatchedCallError(ManagementDispatchVeto())
+        }
+        let change = method == .projectRegister
+            ? CheckedChanges.Change(computer: computer.id, session: session,
+                                    module: "entorhinal", codes: HiringWire.Register.questions) : nil
+        let dispatch = CheckedDispatch(change)
+        return try await dispatch.follow {
+            try await checkedMutation(method, params: params, module: nil, session: session) { dispatch.allows($0 && mayLeave()) }.body
+        }
+    }
+
+    private func checkedMutation(_ method: FedOperation, params: [String: any Sendable], module: String?, session: UInt64,
+                                 atWrite: @escaping @Sendable (Bool) -> Bool) async throws -> ManagementTrackedReply {
+        return try await backgroundTime.during {
+            try await attemptTracked(method.rawValue, params, module, { [weak self] in
+                atWrite(self?.presenceSessionSerial() == session && self?.pairingLifetime.isCurrent == true)
+            }, resendable: false, checkedSession: session)
+        }
+    }
+
     private func attemptTracked(
         _ method: String, _ params: [String: any Sendable], _ module: String?,
         _ dispatchAllowed: (@Sendable () -> Bool)?, resendable: Bool, installed: GeminiTrackedPreparation? = nil,
-        consentSession: UInt64? = nil
+        consentSession: UInt64? = nil, checkedSession: UInt64? = nil
     ) async throws -> ManagementTrackedReply {
         let wait = DispatchTime.now()
         var dialID: UInt64?
@@ -1133,9 +1186,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                 fedParams = try Self.wireParams(try installed.makeParams(), harness: harness,
                                                sessionID: sessionID, callerDirectory: callerDirectory, method: method)
             } else {
-                if let consentSession {
+                if let session = consentSession ?? checkedSession {
                     // This call belongs to a rules action for one installed session, not a future connection.
-                    guard liveSession == consentSession, let live = self.client else { throw ManagementDispatchVeto() }
+                    guard liveSession == session, let live = self.client else { throw ManagementDispatchVeto() }
                     client = live
                 } else {
                     client = try await ensureClient(caller: Self.logCaller(method, fallback: .send), waitForRelay: false) {
@@ -1144,7 +1197,9 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                 }
                 // The device-page check is a one-use permit. Only the part
                 // that writes the request may ask for it, after all waits.
-                if !Self.devicePageMutations.contains(method), dispatchAllowed?() == false { throw ManagementDispatchVeto() }
+                if checkedSession == nil, !Self.devicePageMutations.contains(method), dispatchAllowed?() == false {
+                    throw ManagementDispatchVeto()
+                }
                 fedParams = try Self.wireParams(
                     params, harness: harness, sessionID: sessionID, callerDirectory: callerDirectory, method: method)
                 target = try self.target(for: method, module: module)
@@ -1155,6 +1210,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                     throw SessionLostBeforeSend()
                 }
                 isMutation = operation.isMutation
+                if checkedSession != nil, !isMutation { throw ManagementDispatchVeto() }
                 // The dispatch predicate can only withdraw permission to write,
                 // for example after a consent card expires. It can't stand in for
                 // the person's own confirmation, so an operation that requires one
@@ -1213,7 +1269,10 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
                     underlying: UndispatchedCallError(Task.isCancelled ? CancellationError() : ManagementDispatchVeto()))
             }
             outcome = Self.logCallFailure(underlying)
-            if case .noReply = outcome { lostReplyEffect = tracked?.effect?.persistentString }
+            // A kept effect makes the app look up later what became of the call. The pages with a checked session find that out by themselves:
+            // Mail asks its service, and a hire goes again under the same key.
+            if checkedSession == nil, case .noReply = outcome { lostReplyEffect = tracked?.effect?.persistentString }
+            if checkedSession != nil { throw ManagementTrackedCallError(effect: tracked?.effect?.persistentString, underlying: underlying) }
             throw ManagementTrackedCallError(
                 effect: tracked?.effect?.persistentString,
                 underlying: source.attributing(Self.hostRefusalError(underlying, computerName: computer.name) ?? underlying))
@@ -1234,7 +1293,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
 
     private func logCall(_ method: String, _ dialID: UInt64?, waitMS: Int, outcome: ConnectionLog.CallOutcome, byteCount: Int? = nil) {
         // Even a malformed refusal must not put presence-request data in the log.
-        guard method != FedOperation.presenceAnswer.rawValue else { return }
+        guard method != FedOperation.presenceAnswer.rawValue, !MailWire.contains(method) else { return }
         // A dynamic name that isn't part of the app's operation vocabulary may
         // have come from another process. Do not persist it as free text.
         connectionLog.record(.call(operation: FedOperation(rawValue: method)?.rawValue ?? "unknown",
@@ -1426,6 +1485,8 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         // The device rules validate the original bytes, including duplicate
         // identity members. Callosum sends these bodies without an envelope.
         if method == FedOperation.computerPageRead.rawValue || Self.devicePageMutations.contains(method) { return body }
+        // Mail reads this envelope itself. Unwrapping an error here would turn the computer's private message into app error prose.
+        if MailWire.contains(method) { return body }
         if let result = try CallsStrictReply.decode(body, method: method) { return result }
         do {
             return try ConfigurationWire.decodeOutcome(body, method: method) { body, method in

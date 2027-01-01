@@ -43,6 +43,14 @@ struct AppStoresSwapTests {
         stores.keychain.calls.copyAccounts([:]).status == errSecItemNotFound
     }
 
+    @Test func everybodyGetsTheSameConnectionLog() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let stores = AppStores(temporaryFolder: folder)
+        #expect(stores.connectionLog === stores.connectionLog)
+        #expect(stores.connectionLog !== AppStores.installed.connectionLog)
+    }
+
     @Test func everyStoreIsAnotherOne() async throws {
         let stores: [(name: String, instance: @MainActor () -> AnyObject)] = [
             ("UnsentDraftStore", { UnsentDraftStore.shared }), ("WrittenStore", { AppStores.current.written }),

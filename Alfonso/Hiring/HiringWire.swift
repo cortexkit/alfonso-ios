@@ -1,7 +1,114 @@
 import Foundation
+import SignedKit
 import SubcChatAskSupport
+import SubcFed
 
 enum HiringWire {
+    struct Register: Equatable, Sendable {
+        static let questions: Set<String> = ["ask_create_project", "ask_create_project_in", "ask_create_project_and_workspace"]
+
+        enum Workspace: Hashable, Sendable {
+            case there(String)
+            case named(String)
+
+            init?(_ workspace: HiringChoices.WorkspacePick?) {
+                switch workspace {
+                case .there(let id): self = .there(id)
+                case .named(let name): self = .named(name)
+                case .unassigned, nil: return nil
+                }
+            }
+        }
+
+        let requestKey: String
+        let name: String
+        let workspace: Workspace
+        let followsFonsoName: Bool
+
+        var makesWorkspace: Bool {
+            if case .named = workspace { true } else { false }
+        }
+
+        var params: [String: any Sendable] {
+            var fields: [String: any Sendable] = ["name": name, "roots": [String](), "requestKey": requestKey]
+            switch workspace {
+            case .there(let id): fields["workspaceId"] = id
+            case .named(let name): fields["workspace"] = ["name": name]
+            }
+            return fields
+        }
+
+        struct Made: Equatable, Sendable {
+            let projectID: String
+            let name: String
+            let workspaceID: String
+        }
+
+        struct Problem: Equatable, Sendable {
+            enum Row: Equatable, Sendable { case project, workspace, place }
+            let kind: NewFonsoPlaces.Problem
+            let row: Row
+            let name: String
+        }
+
+        enum End: Equatable, Sendable {
+            case made(Made)
+            case unsure
+            /// It surely never left the phone.
+            case notSent
+            case problem(Problem)
+            case refused(code: String)
+        }
+
+        func end(_ body: Data) -> End {
+            struct Reply: Decodable { let projectId: String; let name: String?; let workspaceId: String? }
+            guard let reply = try? JSONDecoder().decode(Reply.self, from: body), !reply.projectId.isEmpty else { return .unsure }
+            let id: String
+            switch workspace {
+            case .there(let known): id = known
+            case .named:
+                guard let made = reply.workspaceId, !made.isEmpty else { return .unsure }
+                id = made
+            }
+            return .made(.init(projectID: reply.projectId, name: reply.name ?? name, workspaceID: id))
+        }
+
+        func end(_ failure: CallEnd) -> End {
+            switch failure {
+            case .answered(let body): return end(body)
+            case .unknown, .leftOut: return .unsure
+            case .didNotRun(.notOffered): return .refused(code: "caller_not_admitted")
+            case .didNotRun: return .notSent
+            case .refused(let code, let detail, _):
+                if code == "hub_write_unsettled" || code == "hub_not_ready" { return .unsure }
+                if ["operator_declined", "operator_presence_unavailable", "operator_confirmation_busy"].contains(code) {
+                    return .problem(.init(kind: .notMade, row: .place, name: name))
+                }
+                if code == "name_taken", case .object(let fields)? = detail {
+                    if case .string? = fields["workspace_id"], case .named(let workspaceName) = workspace {
+                        return .problem(.init(kind: .workspaceTaken, row: .workspace, name: workspaceName))
+                    }
+                    if case .string? = fields["project_id"] {
+                        return .problem(.init(kind: followsFonsoName ? .noProjectTaken : .projectTaken, row: .project, name: name))
+                    }
+                }
+                if code == "unknown_workspace" { return .problem(.init(kind: .workspaceGone, row: .workspace, name: name)) }
+                if code == "invalid_name" {
+                    if case .object(let fields)? = detail, case .string("workspace")? = fields["field"],
+                       case .named(let workspaceName) = workspace {
+                        return .problem(.init(kind: .characters, row: .workspace, name: workspaceName))
+                    }
+                    // Only a Fonso's name can be too long here. The pickers keep typed names short enough.
+                    if followsFonsoName, case .object(let fields)? = detail, case .string("too_long")? = fields["reason"] {
+                        return .problem(.init(kind: .tooLong, row: .project, name: name))
+                    }
+                    return .problem(.init(kind: .characters, row: .project, name: name))
+                }
+                return .refused(code: code)
+            }
+        }
+    }
+
     /// The persona that every computer comes with. Agent Coordination called it
     /// `swe-head` until it became a package of the catalog (25 December 2026),
     /// so an older computer knows only the first name.
@@ -61,7 +168,7 @@ enum HiringWire {
         let requestKey: String
         let name: String
         let tag: String
-        let placement: Placement
+        var placement: Placement
         let persona: JSONValue
         let harness: String
         let model: Model

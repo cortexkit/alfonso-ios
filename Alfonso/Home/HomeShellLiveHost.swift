@@ -148,6 +148,11 @@ final class HomeShellLiveController {
         }
         permissionsFleet.publish([:])
         coordinator.permissionsFleet = permissionsFleet
+        let mailAccount = environment.connections.accountVisit
+        coordinator.mailFleet = { [weak environment] names, homes, complete in
+            guard let environment, environment.connections.accountVisit === mailAccount else { return }
+            environment.mails?.fleet(names, homes: homes, complete: complete)
+        }
         coordinator.pages = environment.pages
         if let userProfile { coordinator.userProfile = userProfile }
         coordinator.wakeRoomTitle = { [weak environment] in environment?.heldRoomTitle($0) }
@@ -252,6 +257,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private weak var watchedHarnessMoveChat: HarnessMoveModel?
     private var harnessMoveChatID: String?
     var permissionsFleet: PermissionsFleetContext?
+    var mailFleet: (([SignedKit.MailPage.Fonso], [String: String], Bool) -> Void)?
     var userProfile = UserProfileStore(computers: { [] })
     var pages = AppPages.all
     lazy var chatLevelStores = ChatLevelWiring.Stores.shared
@@ -908,10 +914,13 @@ final class HomeShellLiveCoordinator: HomePageProviding {
             guard let self else { return nil }
             lastHiringFacts.merge(reading.facts) { $1 }
             let locations = hiringLocations(reading.facts)
-            let first = reading.offers.first.map { (name($0.computer), reading.connections[$0.computer]) }
-            return .init(choices: .init(reading.offers, holders: holders, computerName: name), notes: reading.notes(name: name), first: first) { offer in
+            let firstComputer = reading.offers.first?.computer ?? reading.registering.min()
+            let first = firstComputer.map { (name($0), reading.connections[$0]) }
+            return .init(choices: .init(reading.offers, holders: holders, computerName: name), notes: reading.notes(name: name), first: first,
+                         firstComputer: firstComputer, canMakePlaces: !reading.registering.isEmpty, isReadingPlaces: reading.isReading,
+                         registrationComputers: { reading.registrationComputers(for: $0, preferred: $1, name: name) }) { offer in
                 .init(place: offer.place, computerName: reading.facts.isEmpty ? name(offer.computer) : locations.name(of: offer.computer, at: offer.place),
-                      connection: reading.connections[offer.computer])
+                      connection: reading.connections[offer.computer], computer: offer.computer)
             }
         }
         weak var shown: HiringForm?
@@ -1018,6 +1027,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 switch place.kind {
                 case .project(let id, _): id == placement.projectID && placement.role == nil && placement.hire == true && place.head != nil
                 case .workspace(let id, _): id == placement.workspaceID && placement.role == "workspace_head"
+                case .new: false
                 }
             }) else {
                 let sentence = switch (placement.role == "workspace_head", route.isProposal) {
@@ -1646,6 +1656,14 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     /// Translate the adopted indexes immediately: Settings compares stable
     /// peer keys, never positions in a potentially reordered computer list.
     private func publishPermissionsFleet() {
+        if let mailFleet {
+            let names = latestRows.map { SignedKit.MailPage.Fonso(id: $0.id, name: $0.agent.displayName ?? String(localized: .Home.permUnknownFonso)) }
+            let homes = Dictionary(names.compactMap { fonso in
+                configurationTarget(for: fonso.id, relativeTo: nil)?.0.management.computerID.map { (fonso.id, $0) }
+            }, uniquingKeysWith: { first, _ in first })
+            let complete = fleetStaleSources.isEmpty && !computers.isEmpty && computers.indices.allSatisfy { loader.computerStates[$0] == .answered }
+            mailFleet(names, homes, complete)
+        }
         guard permissionsFleet != nil else { return }
         let inputs = latestRows.flatMap { row in
             [row.id, row.agent.displayName ?? String(localized: .Home.permUnknownFonso),

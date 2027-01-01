@@ -103,9 +103,13 @@ struct PushFailureHistory: Sendable {
     }
 
     /// Deletes the file, under the lock that the notification extension takes
-    /// too. The lock's own file stays: it is empty, and may be in use.
-    func forgetAll() {
-        withLock { try FileManager.default.removeItem(at: fileURL) }
+    /// too. The lock's own file stays: it is empty, and may be in use. Throws
+    /// when somebody holds that lock for more than two seconds: a phone that
+    /// left its account may not keep the file and say nothing.
+    func forgetAll() throws {
+        try lockedForWriting(attempts: 200) {
+            do { try FileManager.default.removeItem(at: fileURL) } catch CocoaError.fileNoSuchFile {}
+        }
     }
 
     private func load() -> [Entry] {
@@ -120,26 +124,28 @@ struct PushFailureHistory: Sendable {
     /// to its own file lock. Another process may clear the file; wait at most
     /// 50 ms for it, then give up silently rather than delay notification delivery.
     private func withLock(_ body: () throws -> Void) {
+        // Diagnostics must never prevent the fallback alert being delivered.
+        try? lockedForWriting(attempts: 5, body)
+    }
+
+    private struct LockUnavailable: Error {}
+
+    private func lockedForWriting(attempts: Int, _ body: () throws -> Void) throws {
         Self.processLock.lock()
         defer { Self.processLock.unlock() }
-        do {
-            try FileManager.default.createDirectory(
-                at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
-            let descriptor = open(fileURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
-            guard descriptor >= 0 else { return }
-            defer { close(descriptor) }
-            var acquired = false
-            for attempt in 0...5 {
-                if flock(descriptor, LOCK_EX | LOCK_NB) == 0 { acquired = true; break }
-                guard errno == EWOULDBLOCK, attempt < 5 else { return }
-                usleep(10_000)
-            }
-            guard acquired else { return }
-            defer { flock(descriptor, LOCK_UN) }
-            try body()
-        } catch {
-            // Diagnostics must never prevent the fallback alert being delivered.
+        try FileManager.default.createDirectory(
+            at: fileURL.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let descriptor = open(fileURL.path + ".lock", O_RDWR | O_CREAT, 0o600)
+        guard descriptor >= 0 else { throw LockUnavailable() }
+        defer { close(descriptor) }
+        var left = attempts
+        while flock(descriptor, LOCK_EX | LOCK_NB) != 0 {
+            guard errno == EWOULDBLOCK || errno == EINTR, left > 0 else { throw LockUnavailable() }
+            left -= 1
+            usleep(10_000)
         }
+        defer { flock(descriptor, LOCK_UN) }
+        try body()
     }
 }
 

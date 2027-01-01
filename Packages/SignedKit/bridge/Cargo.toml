@@ -27,6 +27,7 @@ computer-devices = { workspace = true }
 devices-page = { workspace = true }
 key-edit = { workspace = true }
 link-words = { workspace = true }
+mail-page = { workspace = true }
 speech-hints = { workspace = true }
 model-change = { workspace = true }
 new-fonso = { workspace = true }

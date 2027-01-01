@@ -100,6 +100,7 @@ package struct AppPlaces: Sendable {
     package var avatarGenomes: URL { caches.appendingPathComponent("AvatarGenomes", isDirectory: true) }
     package var catalogLogos: URL { caches.appending(path: "CatalogLogos", directoryHint: .isDirectory) }
     package var catalogLists: URL { caches.appending(path: "Catalog", directoryHint: .isDirectory) }
+    package var mailLists: URL { caches.appending(path: "Alfonso/Mail", directoryHint: .isDirectory) }
     package var catalogPluginFaces: URL { caches.appending(path: "CatalogPluginFaces.json") }
     package var siteIcons: URL { caches.appending(path: "SiteIcons", directoryHint: .isDirectory) }
     package var permissions: URL { caches.appending(path: "Permissions", directoryHint: .isDirectory) }

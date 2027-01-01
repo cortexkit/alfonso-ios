@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Finds checks of Swift Testing that the compiler refuses: a #require inside another one, and a rethrowing call that takes a key path.
+"""Finds checks of Swift Testing that the compiler refuses, like a #require inside another one, and a kind of check that can never fail.
 
 The compiler refuses a macro whose expansion contains the same macro, but only after a build of many minutes, and its message doesn't name the
 line. This finds it in a second. Take the inner check out into a line of its own.
 
 `#expect(list.contains(where: \\.isOpen))` is refused, too, if that call is all that's checked, because the expansion calls it without `try`.
 With a closure it compiles: `#expect(list.contains { $0.isOpen })`.
+
+`#expect(gate.allows(.init(name: "a")))` can't fail if the parameter of `allows` is optional: the test library then takes every answer for true,
+`false` included (seen with Swift 6.4.4). With the name of the type it counts: `#expect(gate.allows(Kind(name: "a")))`.
 """
 import re
 import subprocess
@@ -15,6 +18,8 @@ COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
 OPENING = re.compile(r'(#*)("""|")')
 CHECK = re.compile(r"#(require|expect)\s*\(")
 RETHROWING = re.compile(r"#(?:require|expect)\((?:try )?!?[\w.!?]+\.(?:contains|allSatisfy|firstIndex|first)\((?:where: )?\\\.[\w.]+\)[,)]")
+FUNCTION = re.compile(r"\bfunc (\w+)(?:<[^>]*>)?\(([^{]*?)\)(?: async)?(?: throws)? -> Bool\b(?!\?)")
+OPTIONAL = re.compile(r"(?:^|,)\s*(\w+)(?: \w+)?: (?:[\w.]+|\[[\w.: ]+\])\?")
 OF_INTEREST = re.compile(r'["/#\\()]')
 
 
@@ -71,16 +76,37 @@ def rethrowing(source):
     return [source.count("\n", 0, found.start()) + 1 for found in RETHROWING.finditer(source)]
 
 
+def optional_parameters(source):
+    """The functions that answer yes or no and take something optional, each with the label of that parameter."""
+    return {(name, label) for name, parameters in FUNCTION.findall(source) for label in OPTIONAL.findall(parameters)}
+
+
+def blind(source, optional):
+    """The line numbers of checks that can't fail, because they hand `.init(…)` right to an optional parameter."""
+    calls = "|".join(rf"{name}\((?:[^\n]*?[ (])??{'' if label == '_' else label + ': '}\.init\(" for name, label in sorted(optional))
+    if not calls:
+        return []
+    return [source.count("\n", 0, found.start()) + 1 for found in re.finditer(rf"#(?:require|expect)\(!*[\w.!?]+\.(?:{calls})", source)]
+
+
+def swift(folder):
+    files = subprocess.run(["git", "ls-files", f"{folder}/*.swift"], check=True, capture_output=True, text=True).stdout.split("\n")
+    return {name: open(name, encoding="utf-8").read() for name in filter(None, files)}
+
+
 def main():
-    files = subprocess.run(["git", "ls-files", "AlfonsoTests/*.swift"], check=True, capture_output=True, text=True).stdout.split("\n")
-    sources = {name: open(name, encoding="utf-8").read() for name in filter(None, files)}
+    sources = swift("AlfonsoTests")
     bad = [f"{name}:{line}" for name, source in sources.items() for line in nested(source)]
     if bad:
         print("A check contains the same check, which doesn't compile. Give the inner one a line of its own:", *bad, sep="\n  ")
     with_paths = [f"{name}:{line}" for name, source in sources.items() for line in rethrowing(source)]
     if with_paths:
         print("A check of nothing but a call with a key path doesn't compile. Write a closure:", *with_paths, sep="\n  ")
-    return bool(bad or with_paths)
+    optional = set().union(*(optional_parameters(source) for source in swift("Alfonso").values()))
+    never_fail = [f"{name}:{line}" for name, source in sources.items() for line in blind(source, optional)]
+    if never_fail:
+        print("A check can't fail, because it hands .init(…) to an optional parameter. Write the name of the type:", *never_fail, sep="\n  ")
+    return bool(bad or with_paths or never_fail)
 
 
 if __name__ == "__main__":

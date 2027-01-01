@@ -1,15 +1,24 @@
+import SignedKit
 import UIKit
 
+/// A computer that keeps its vault from this phone until somebody allows it there.
 struct RemotePairingVaultHold: Equatable, Sendable {
-    let text: String
+    private let computer: String
 
     init?(refusal: SecretRefusal, computer: PairedComputer?) {
         guard refusal.code == "fed_not_exposed", let computer, computer.confirmedOn != nil else { return nil }
         self.init(computer: computer.name)
     }
 
-    init(computer name: String) {
-        text = String(localized: .Secrets.hereConfirm(computer: name, again: name))
+    init(computer name: String) { computer = name }
+
+    @MainActor var text: String { words(fingerprint: "").map { CauseText().string($0.text) } ?? "" }
+
+    /// To be typed on that computer. `fingerprint` is the phone's own.
+    @MainActor func command(fingerprint: String) -> String? { words(fingerprint: fingerprint)?.command }
+
+    @MainActor private func words(fingerprint: String) -> ApprovalStanding.VaultWords? {
+        try? ApprovalStanding.vault(fingerprint: fingerprint, words: .onThisDevice(computer: computer))
     }
 
     /// Asks each computer whether it keeps its vault from this phone until somebody there allows it. Such a computer doesn't offer
@@ -22,10 +31,6 @@ struct RemotePairingVaultHold: Equatable, Sendable {
             return await group.reduce(into: []) { found, index in if let index { found.append(index) } }.sorted().map { computers[$0] }
         }
     }
-
-    static func command(fingerprint: String) -> String {
-        "ck callosum vault-hold clear \(fingerprint)"
-    }
 }
 
 @MainActor
@@ -35,8 +40,7 @@ enum RemotePairingVaultHoldNotice {
         let palette = AgentPagePalette.UIColors.self
         let style = SecretLayout(category: category)
         let explanation = style.text(hold.text, .body, palette.inkSoft, width: width, selectable: true)
-        guard let fingerprint else { return explanation }
-        let command = RemotePairingVaultHold.command(fingerprint: fingerprint)
+        guard let fingerprint, let command = hold.command(fingerprint: fingerprint) else { return explanation }
         let pointSize = SecretTypography.detail.font(category).pointSize
         let font = UIFont.monospacedSystemFont(ofSize: pointSize, weight: .regular)
         let commandText = style.text(command, .detail, palette.ink, width: max(1, width - 60), selectable: true, font: font)

@@ -2,8 +2,8 @@ import Foundation
 import Testing
 
 enum AbilityChangesRecordings {
-    static let folder = TestFolders.fixtures.appendingPathComponent("ability-changes-v1-pretag")
-    static let manifestSHA256 = "e80df1d2c7ca8423a78954ead7a7b71bd99ea4c64cad45246f700b1c33c8f17d"
+    static let folder = TestFolders.fixtures.appendingPathComponent("ability-changes-v1")
+    static let manifestSHA256 = "07a0a0dc275447083dfeccc00db80b3441011fa0f5fb2639b9f37292d6d9e180"
 
     static func sample(_ name: String, in file: String) throws -> [String: Any] {
         let data = try Data(contentsOf: folder.appendingPathComponent("\(file).json"))

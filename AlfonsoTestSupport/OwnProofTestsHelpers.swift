@@ -8,7 +8,7 @@ import UIKit
 @MainActor
 enum OwnProofTestsHelpers {
     static let sampleFolder = TestFolders.fixtures
-        .appendingPathComponent("android-proof-v1.2-pretag")
+        .appendingPathComponent("android-proof-v1.2")
 
     static func quietLog(root: URL? = nil) -> ConnectionLog {
         ConnectionLog(process: .app, container: { root })

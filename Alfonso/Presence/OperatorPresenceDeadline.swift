@@ -103,6 +103,9 @@ struct OperatorPresenceKnownDeadlines {
         return earliest
     }
 
+    /// Whether this request has come before, on whichever connection.
+    func has(request id: String, computer: String) -> Bool { computers[computer]?[id] != nil }
+
     mutating func end(request id: String, computer: String, at moment: OperatorPresenceMoment) {
         if computers[computer]?[id] != nil { computers[computer]?[id]?.deadline = nil }
         else { add(nil, request: id, computer: computer, at: moment) }

@@ -224,7 +224,7 @@ import Testing
             let rig = AddComputerRig(), driver = try rig.driver()
             rig.service.answer("read/1", with: reply)
             driver.hear(.scanned(text: "https://cortexkit.io/add#4711.AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8"))
-            try #require(await WatchTestSupport.eventually { driver.page.texts.first?.plain.hasPrefix("That code is no longer good") == true })
+            try #require(await WatchTestSupport.eventually { driver.page.texts.first?.plain.hasPrefix("The new computer doesn’t show this code now") == true })
             #expect(driver.page.field == .scanner)
         }
     }

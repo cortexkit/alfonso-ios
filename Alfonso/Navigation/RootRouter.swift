@@ -11,6 +11,7 @@ enum RootRoute: Hashable {
     case budgets(BudgetsRoute)
     case budgetMediaCheck(BudgetMediaCheckRoute)
     case connections(ConnectionsRoute)
+    case mail(MailRoute)
     case room(RoomRoute)
     case workTranscript(WorkTranscriptRoute)
     case workGraph(WorkGraphRoute)
@@ -83,6 +84,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
     private let makeCatalogVisit: (String) -> CatalogVisit
     private var homeAccountID: String?
     private var catalogVisit: CatalogVisit?
+    private var mailNavigation: MailNavigation?
     private var catalogTracking: Task<Void, Never>?
     private let detailsTabs: DetailsTabPreferences
     private let workTranscriptLevelStores: ChatLevelWiring.Stores
@@ -423,8 +425,31 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
 
     func open(_ route: RootRoute, in container: UINavigationController? = nil) {
         let navigation = container ?? navigation
+        if case .mail(let route) = route {
+            guard route.step == .list else { return }
+            let name = homeHost?.coordinator.configurationTarget(for: route.fonso, relativeTo: nil)?.1.name
+                ?? String(localized: .Home.permUnknownFonso)
+            openMail(.init(id: route.fonso, name: name), in: navigation)
+            return
+        }
         guard let controller = makeController(for: route, in: navigation) else { return }
         navigation.pushViewController(controller, animated: true)
+    }
+
+    func openMail(_ fonso: MailPage.Fonso, in navigation: UINavigationController) {
+        guard navigation === self.navigation, mailNavigation == nil, let mails = environment.mails else { return }
+        let token = UUID()
+        guard let driver = mails.visit(fonso, token: token) else { return }
+        let visit = MailNavigation(driver: driver, mails: mails, visit: token, navigation: navigation, openSignIns: { [weak self] key in
+            guard let self, signInsScope().sources.contains(where: { $0.computer.key == key }) else { return }
+            open(.signIns(.list(computerKey: key)))
+        }, end: { [weak self] in self?.mailNavigation = nil })
+        mailNavigation = visit
+        visit.makePage = { [weak self, weak navigation] route in
+            guard let navigation else { return nil }
+            return self?.makeController(for: .mail(route), in: navigation) as? MailPageController
+        }
+        visit.start()
     }
 
     /// Settings with a stack of its own, for the pages before the first computer.
@@ -480,6 +505,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         animated: Bool
     ) {
         navigationController.setNavigationBarHidden(hidesNavigationBar(for: viewController), animated: animated)
+        mailNavigation?.willShow(in: navigationController, coordinator: viewController.transitionCoordinator)
         viewController.transitionCoordinator?.animate(alongsideTransition: nil) { [weak self, weak navigationController] context in
             guard context.isCancelled, let self, let navigationController,
                   let from = context.viewController(forKey: .from) else { return }
@@ -496,6 +522,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         if let visit = catalogVisit, !navigationController.viewControllers.contains(where: { $0 === visit.list }) {
             endCatalogVisit()
         }
+        mailNavigation?.didShow(in: navigationController)
         onCoverageChanged(navigationController.viewControllers.count)
     }
 
@@ -593,6 +620,9 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
             controller = page
         case let .connections(route):
             controller = makeConnectionsPage(route, navigator: navigator)
+        case let .mail(route):
+            guard let mailNavigation, route.fonso == mailNavigation.id else { return nil }
+            controller = mailNavigation.make(route)
         case let .room(route):
             controller = RoomScreenController(model: environment.rooms, roomId: route.roomID, targetPostSeq: route.postSeq,
                 openAsk: roomAskAction(roomID: route.roomID, in: navigation))
@@ -641,6 +671,13 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 })
             details.configurationTarget = { [weak coordinator] in
                 route.agentID.flatMap { coordinator?.configurationTarget(for: $0, relativeTo: route.computerKey) }
+            }
+            details.visitMail = { [weak self, weak navigation, weak details] fonso in
+                guard let self, let navigation, let mails = environment.mails else { return nil }
+                return MailSetupVisit(mails, fonso: fonso) { [weak self, weak navigation, weak details] in
+                    guard let details, let navigation, navigation.topViewController === details else { return }
+                    self?.open(.mail(.init(fonso: fonso.id, step: .list)), in: navigation)
+                }
             }
             details.flowProfile = userProfile
             if environment.pages.account {

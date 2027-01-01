@@ -87,7 +87,7 @@ structs! {
     MediaRule { rule_id, scope, id, covers, mode, period, limit_nanos, spent_nanos, remaining_nanos }
     MediaLimit { scope, id, period, limit_nanos, spent_nanos, remaining_nanos, resets_at_ms, extensions }
     Field { version, label, requester, max_bytes, state, cleared }
-    Target { kind, label, id }
+    Target { kind, label, id, is_named }
     Command { text, folder, shell, marked, level, keeps_running, reason, note }
     CommandParts { lines, folder, shell }
     Tool { command, paths, covers, operation, home, suggested_is, has_lasting_yes }

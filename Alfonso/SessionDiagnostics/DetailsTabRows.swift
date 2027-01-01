@@ -121,13 +121,19 @@ struct DetailsTabRows {
         }, ruleStart: inset)
     }
 
-    func configuration(_ persona: ConfigurationPersona?, summary: String?, open: @escaping () -> Void) -> MenuBox {
-        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)])
+    func configuration(_ persona: ConfigurationPersona?, summary: String?, mail: MenuBox? = nil, open: @escaping () -> Void) -> MenuBox {
+        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)] + (mail.map { [$0] } ?? []))
     }
 
-    func configurationFailure(_ persona: ConfigurationPersona?, message: String, retry: @escaping () -> Void) -> MenuBox {
+    func configurationFailure(_ persona: ConfigurationPersona?, message: String, mail: MenuBox? = nil, retry: @escaping () -> Void) -> MenuBox {
         let rows = [row(String(localized: .SessionDiagnostics.hireMadeOf), refusal: message), row(String(localized: .SessionDiagnostics.tryAgain), color: PaperPalette.info, chevron: false, perform: retry)]
-        return configurationCard(persona, rows: rows)
+        return configurationCard(persona, rows: rows + (mail.map { [$0] } ?? []))
+    }
+
+    func configurationMail(_ persona: ConfigurationPersona?, mail: MenuBox) -> MenuBox { configurationCard(persona, rows: [mail]) }
+
+    func mail(_ label: String, value: String?, open: @escaping () -> Void) -> MenuBox {
+        row(label, detail: value, perform: open)
     }
 
     private func configurationCard(_ persona: ConfigurationPersona?, rows: [MenuBox]) -> MenuBox {

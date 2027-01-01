@@ -140,7 +140,8 @@ package final class AppStores: AppGroupStores {
     /// a moment later, and would make the demo's folder again after it was left.
     package var connectionLog: ConnectionLog {
         if self === Self.installed { return .app }
-        return ConnectionLog(process: .app, container: { [folder = places.group, reachesOutside] in reachesOutside ? folder() : nil })
+        // One for all who ask, because each works in its own time: a second one could still write while the first deletes the folder.
+        return store { ConnectionLog(process: .app, container: { [folder = places.group, reachesOutside] in reachesOutside ? folder() : nil }) }
     }
 }
 

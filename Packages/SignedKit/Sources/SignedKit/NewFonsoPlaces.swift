@@ -4,6 +4,71 @@ import SignedCore
 /// The lists in which a person picks where a new Fonso works: which rows stand there, in which order, what a search finds and what they say.
 /// All Alfonso apps share them (the crate `new-fonso` of github.com/cortexkit/alfonso-rules).
 public enum NewFonsoPlaces {
+    public enum Problem: String, Encodable, Sendable {
+        case projectTaken = "project_taken"
+        case workspaceTaken = "workspace_taken"
+        case noProjectTaken = "no_project_taken"
+        case tooLong = "too_long"
+        case workspaceGone = "workspace_gone"
+        case characters
+        case maybeMade = "maybe_made"
+        case notMade = "not_made"
+        case madeNotHired = "made_not_hired"
+    }
+
+    public static func making(withWorkspace: Bool, languages: [String]) -> SharedSentence? {
+        words(.making(withWorkspace), languages: languages)
+    }
+
+    /// Below the rows while "No project" is chosen: the computer makes one for the Fonso all the same.
+    public static func ownProject(_ name: String, languages: [String]) -> SharedSentence? {
+        words(.ownProject(name), languages: languages)
+    }
+
+    public static func says(_ problem: Problem, name: String, languages: [String]) -> SharedSentence? {
+        words(.problem(problem, name), languages: languages)
+    }
+
+    public static func newProjectName(_ name: String, languages: [String]) -> SharedSentence? {
+        words(.newProject(name), languages: languages)
+    }
+
+    public static func newWorkspaceName(_ name: String, languages: [String]) -> SharedSentence? {
+        words(.newWorkspace(name), languages: languages)
+    }
+
+    private enum Words: Encodable {
+        case making(Bool)
+        case ownProject(String)
+        case problem(Problem, String)
+        case newProject(String)
+        case newWorkspace(String)
+
+        private struct Making: Encodable { let withWorkspace: Bool }
+        private struct Trouble: Encodable { let problem: Problem; let name: String }
+        private struct Named: Encodable { let name: String }
+
+        func encode(to encoder: any Encoder) throws {
+            switch self {
+            case .making(let both): try SendingTag.write("making", Making(withWorkspace: both), to: encoder)
+            case .ownProject(let name): try SendingTag.write("own_project", Named(name: name), to: encoder)
+            case .problem(let problem, let name): try SendingTag.write("problem", Trouble(problem: problem, name: name), to: encoder)
+            case .newProject(let name): try SendingTag.write("new_project", Named(name: name), to: encoder)
+            case .newWorkspace(let name): try SendingTag.write("new_workspace", Named(name: name), to: encoder)
+            }
+        }
+    }
+
+    private struct WordsRequest: Encodable { let languages: [String]; let words: Words }
+
+    private static func words(_ words: Words, languages: [String]) -> SharedSentence? {
+        guard let request = try? Bridge.encode(WordsRequest(languages: languages, words: words)) else { return nil }
+        let (_, answer): (Void, Result<SharedSentence, Refusal>) = Bridge.call { reply in
+            Bridge.withBytes(request) { rules_new_fonso_words($0, $1, reply) }
+        }
+        return try? answer.get()
+    }
+
     public struct Request: Encodable, Equatable, Sendable {
         let languages: [String]
         let workspaces: [Workspace]?

@@ -54,7 +54,7 @@ package struct HiringLayout {
 
     /// What something is, and at the right what it's set to. `opens` when a tap leads to a choice.
     package func fact(_ title: String, _ value: String, picture: MenuBox? = nil, caption: String? = nil, opens: Bool = false,
-                      color: UIColor = PaperPalette.ink) -> MenuBox {
+                      color: UIColor = PaperPalette.ink, fixedValue: Bool = false) -> MenuBox {
         let arrow = opens ? chevron() : nil
         let right = arrow.map { $0.size.width + leadingGap } ?? 0
         let side = picture.map { $0.size.width + 6 } ?? 0
@@ -62,7 +62,18 @@ package struct HiringLayout {
         let label = words(title, width: room, color: PaperPalette.inkSoft)
         let stacked = category.isAccessibilityCategory
         let valueRoom = max(1, stacked ? room - side : room - side - min(label.size.width, room / 2) - 14)
-        let name = words(value, width: valueRoom, weight: .semibold, color: color, alignment: stacked ? .natural : .right)
+        let name: MenuBox
+        if fixedValue {
+            let font = PaperText.font(.subheadline, category: category, weight: .semibold)
+            let lines = stacked ? 2 : 1
+            let drawn = MenuBox.text(value, font, color, width: valueRoom, lines: lines, alignment: stacked ? .natural : .right)
+            let firstLine = ceil(font.lineHeight * scale) / scale
+            let pitch = font.pointSize >= 24 ? ceil(font.lineHeight) : firstLine
+            let height = firstLine + CGFloat(lines - 1) * pitch
+            name = .positioned([(drawn, CGPoint(x: 0, y: (height - drawn.size.height) / 2))], width: drawn.size.width, height: height)
+        } else {
+            name = words(value, width: valueRoom, weight: .semibold, color: color, alignment: stacked ? .natural : .right)
+        }
         let note = caption.map { words($0, width: valueRoom + side, style: .caption1, color: PaperPalette.inkSoft, alignment: stacked ? .natural : .right) }
         let first = max(name.size.height, picture?.size.height ?? 0)
         var pieces: [(MenuBox, CGPoint)] = []
@@ -75,7 +86,10 @@ package struct HiringLayout {
             height = top + first
             if let note { pieces.append((note, CGPoint(x: 0, y: height + 3))); height += 3 + note.size.height }
         } else {
-            let short = words(title, width: max(1, room - side - name.size.width - 14), color: PaperPalette.inkSoft)
+            let shortWidth = max(1, room - side - name.size.width - 14)
+            let short = fixedValue
+                ? MenuBox.text(title, PaperText.font(.subheadline, category: category), PaperPalette.inkSoft, width: shortWidth, lines: 1)
+                : words(title, width: shortWidth, color: PaperPalette.inkSoft)
             let top = max(first, short.size.height)
             pieces = [(short, CGPoint(x: 0, y: (top - short.size.height) / 2)), (name, CGPoint(x: room - name.size.width, y: (top - name.size.height) / 2))]
             if let picture { pieces.append((picture, CGPoint(x: room - name.size.width - side, y: (top - picture.size.height) / 2))) }
@@ -117,12 +131,14 @@ package struct HiringLayout {
         package let title: String
         package var kind: PaperButton.Kind = .quiet
         package var enabled = true
+        package var symbol: String?
         package let perform: () -> Void
 
-        package init(title: String, kind: PaperButton.Kind = .quiet, enabled: Bool = true, perform: @escaping () -> Void) {
+        package init(title: String, kind: PaperButton.Kind = .quiet, enabled: Bool = true, symbol: String? = nil, perform: @escaping () -> Void) {
             self.title = title
             self.kind = kind
             self.enabled = enabled
+            self.symbol = symbol
             self.perform = perform
         }
     }
@@ -134,7 +150,7 @@ package struct HiringLayout {
     package func button(_ action: Action) -> MenuBox { button(action, width: width) }
 
     private func button(_ action: Action, width: CGFloat) -> MenuBox {
-        let control = PaperButton(action.title, style: .init(kind: action.kind), action: action.perform)
+        let control = PaperButton(action.title, symbol: action.symbol, style: .init(kind: action.kind), action: action.perform)
         control.isEnabled = action.enabled
         control.traitOverrides.preferredContentSizeCategory = category
         return box(control, width: width, height: control.measuredSize(width: width, category: category).height)

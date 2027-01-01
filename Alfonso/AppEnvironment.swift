@@ -135,6 +135,22 @@ final class AppEnvironment {
         return AppCatalogHands(registry: stores.reachesOutside ? CatalogPublicClient() : nil, keys: keys)
     }
 
+    @ObservationIgnored private var mailsInstance: Mails?
+    @ObservationIgnored private var mailsAccount: RevocableLease?
+    @ObservationIgnored private var mailMachineObservation = UUID()
+
+    var mails: Mails? {
+        guard !deletionGate.isDeleted else { return nil }
+        let leases = pairingLeases
+        let account = leases.account
+        if let mailsInstance, mailsAccount === account { return mailsInstance }
+        mailsInstance?.stop()
+        let made = Mails(hands: AppMailHands(standings: stores.configConsentKeys.approvalStandings, lists: stores.mailLists))
+        (mailsInstance, mailsAccount) = (made, account)
+        syncMailComputers(leases)
+        return made
+    }
+
     /// An installation whose end nobody knew when the app ended is asked about
     /// now, before anybody opens the Catalog.
     func followInstallations() {
@@ -753,6 +769,7 @@ final class AppEnvironment {
     /// every screen built from here on. Each computer's client keeps the name
     /// it was built with for its own messages until it is built again.
     func adoptAccountNames(from rows: [RdvRegistryRow]) {
+        AppStores.current.accountRemovalOffers.read(rows, in: AccountClient().removalScope)
         guard let renamed = AccountComputers.renamed(paired: PairedComputerList.load(), rows: rows) else { return }
         persistPairedList(renamed)
         computerClients = computerClients.map { entry in
@@ -814,6 +831,7 @@ final class AppEnvironment {
         })
         syncFolderComputers(pairingLeasesInstance)
         syncCatalogComputers(pairingLeasesInstance)
+        syncMailComputers(pairingLeasesInstance)
         if previous !== pairingLeasesInstance.account || leasedAccountObservation == nil {
             observeLeasedAccount(pairingLeasesInstance)
         }
@@ -828,6 +846,32 @@ final class AppEnvironment {
             return
         }
         catalogInstance.know(catalogComputers(leases))
+    }
+
+    private func syncMailComputers(_ leases: PairingLeases) {
+        guard let mailsInstance else { return }
+        guard mailsAccount === leases.account else { stopMail(); return }
+        let observation = UUID()
+        mailMachineObservation = observation
+        let computers = withObservationTracking {
+            catalogComputers(leases)
+        } onChange: { [weak self, weak leases] in
+            Task { @MainActor in
+                guard let self, let leases, self.mailMachineObservation == observation else { return }
+                self.syncMailComputers(leases)
+            }
+        }
+        let signIns = Set(connections.computerIDs)
+        mailsInstance.know(computers.map {
+            .init(key: $0.id, machine: $0.machine, name: $0.name, signsIn: signIns.contains($0.id),
+                  client: $0.client as? any MailConnection, isLive: $0.isLive)
+        })
+    }
+
+    private func stopMail() {
+        mailMachineObservation = UUID()
+        mailsInstance?.stop()
+        (mailsInstance, mailsAccount) = (nil, nil)
     }
 
     private func catalogComputers(_ leases: PairingLeases) -> [CatalogDriver.Computer] {
@@ -1062,6 +1106,7 @@ final class AppEnvironment {
 
     func quiesceDeletedAccount() async {
         guard deletionGate.isDeleted else { return }
+        stopMail()
         bindApprovalStandings([], account: "")
         revokeObsoleteLeases(accountID: nil, computers: [])
         if let quiescingDeletedAccount { await quiescingDeletedAccount.value; return }

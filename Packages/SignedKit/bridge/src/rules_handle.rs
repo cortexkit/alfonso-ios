@@ -58,6 +58,9 @@ pub(crate) fn run<S, T: DeserializeOwned>(
 }
 
 macro_rules! page_handle {
+    ($handle:ident, $new:ident, $handle_event:ident, $free:ident) => {
+        crate::rules_handle::page_handle!(@endpoints $handle, $new, $handle_event, $free);
+    };
     ($handle:ident, $new:ident, $handle_event:ident, $ask:ident, $free:ident) => {
         crate::rules_handle::page_handle!(
             $handle,
@@ -69,6 +72,9 @@ macro_rules! page_handle {
         );
     };
     ($handle:ident, $new:ident, $handle_event:ident, $ask:ident, $free:ident, $question:expr) => {
+        crate::rules_handle::page_handle!(@endpoints $handle, $new, $handle_event, $free, $ask, $question);
+    };
+    (@endpoints $handle:ident, $new:ident, $handle_event:ident, $free:ident $(, $ask:ident, $question:expr)?) => {
         /// A stateful rules handle. Calls must be serialized; a panic makes it unusable.
         pub struct $handle(Option<Live>);
 
@@ -106,6 +112,7 @@ macro_rules! page_handle {
             unsafe { with_request(rules, request, len, reply, Live::handle) };
         }
 
+        $(
         /// Reads the rules without advancing them or taking work out of a turn.
         ///
         /// # Safety
@@ -120,6 +127,7 @@ macro_rules! page_handle {
             // SAFETY: the caller promises the pointers for this call.
             unsafe { with_request(rules, request, len, reply, $question) };
         }
+        )?
 
         unsafe fn with_request<T: serde::de::DeserializeOwned>(
             rules: *mut $handle,

@@ -12,6 +12,8 @@ final class HiringPlacesReading {
     }
 
     private(set) var answers: [Int: Answer] = [:]
+    private(set) var registering: Set<Int> = []
+    var isReading: Bool { answers.count < connections.count }
     /// On which computers each project is, from the computers that say so.
     private(set) var facts: [Int: HiringWire.ProjectComputers] = [:]
     let connections: [HiringConnection]
@@ -25,6 +27,7 @@ final class HiringPlacesReading {
         self.onChange = onChange
         tasks = connections.enumerated().map { index, connection in
             Task { [weak self] in
+                async let canRegister = connection.offers(.projectRegister)
                 let answer: Answer = switch await connection.offersHiring() {
                 case true?: await places(connection).map(Answer.places) ?? .none
                 case false?: .notOffered
@@ -32,6 +35,7 @@ final class HiringPlacesReading {
                 }
                 guard !Task.isCancelled else { return }
                 self?.heard(answer, from: index)
+                if await canRegister, !Task.isCancelled { self?.canRegister(on: index) }
                 guard case .places = answer, let reply = await connection.projectComputers(), !Task.isCancelled else { return }
                 self?.learned(reply, from: index)
             }
@@ -46,6 +50,27 @@ final class HiringPlacesReading {
         connections.indices.flatMap { index -> [HiringPlaceList.Offer] in
             guard case let .places(places)? = answers[index] else { return [] }
             return places.map { .init(place: $0, computer: index) }
+        }
+    }
+
+    func registrationComputers(for workspace: HiringChoices.WorkspacePick?, preferred: Int?,
+                               name: (Int) -> String) -> [Int] {
+        let computers = registering.filter { index in
+            switch workspace {
+            case .named: return true
+            case .there(let id):
+                guard case .places(let places)? = answers[index] else { return false }
+                return places.contains { place in
+                    if case .workspace(let listedID, _) = place.kind { return listedID == id }
+                    return false
+                }
+            case .unassigned, nil: return false
+            }
+        }
+        return computers.sorted {
+            if ($0 == preferred) != ($1 == preferred) { return $0 == preferred }
+            let order = name($0).localizedStandardCompare(name($1))
+            return order == .orderedSame ? $0 < $1 : order == .orderedAscending
         }
     }
 
@@ -75,6 +100,11 @@ final class HiringPlacesReading {
 
     private func learned(_ reply: HiringWire.ProjectComputers, from index: Int) {
         facts[index] = reply
+        onChange(self)
+    }
+
+    private func canRegister(on index: Int) {
+        registering.insert(index)
         onChange(self)
     }
 }

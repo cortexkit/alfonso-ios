@@ -78,7 +78,8 @@
                 }
               }
             },
-            "id": null
+            "id": null,
+            "is_named": false
           },
           "command": null,
           "tool": null,
@@ -483,7 +484,8 @@
                 }
               }
             },
-            "id": null
+            "id": null,
+            "is_named": false
           },
           "command": null,
           "tool": null,
@@ -1504,7 +1506,8 @@
                 }
               }
             },
-            "id": null
+            "id": null,
+            "is_named": false
           },
           "command": null,
           "tool": null,
@@ -1902,7 +1905,8 @@
                 }
               }
             },
-            "id": null
+            "id": null,
+            "is_named": false
           },
           "command": null,
           "tool": null,
@@ -2340,7 +2344,8 @@
                 }
               }
             },
-            "id": null
+            "id": null,
+            "is_named": false
           },
           "command": null,
           "tool": null,

@@ -29,6 +29,29 @@ struct HiringChoices {
     enum Spot: Equatable {
         case project(String)
         case head(workspace: String)
+        case new(NewProject)
+    }
+
+    enum NewProject: Equatable {
+        case named(String)
+        case likeTheFonso
+
+        func name(fonso: String) -> String {
+            switch self {
+            case .named(let name): name
+            case .likeTheFonso: fonso
+            }
+        }
+    }
+
+    enum WorkspacePick: Hashable {
+        case there(String)
+        case named(String)
+        case unassigned
+
+        var id: String? {
+            if case .there(let id) = self { id } else { nil }
+        }
     }
 
     private(set) var projects: [Project] = []
@@ -43,6 +66,7 @@ struct HiringChoices {
             switch offer.place.kind {
             case .project(let id, _): add(offer, id, to: &projectSeats)
             case .workspace(let id, _): add(offer, id, to: &workspaceSeats)
+            case .new: break
             }
         }
         projects = projectSeats.compactMap { entry in
@@ -61,11 +85,33 @@ struct HiringChoices {
     func project(_ id: String) -> Project? { projects.first { $0.id == id } }
     func workspace(_ id: String?) -> Workspace? { workspaces.first { $0.id == id } }
 
+    func initialWorkspace(keeping picked: WorkspacePick?, isReading: Bool) -> WorkspacePick? {
+        if let picked { return picked }
+        guard !isReading, workspaces.count == 1, let workspace = workspaces.first else { return nil }
+        return .there(workspace.id)
+    }
+
+    /// Keep a newly registered place visible until the computer lists it.
+    mutating func record(_ place: HiringPlaceList.Offer) {
+        switch place.place.kind {
+        case .project(let id, _):
+            guard project(id) == nil else { return }
+            projects.append(.init(id: id, name: place.place.name, workspaceID: place.place.workspaceID, seats: [place]))
+            projects.sort { ($0.name.localizedLowercase, $0.id) < ($1.name.localizedLowercase, $1.id) }
+        case .workspace(let id, _):
+            guard workspace(id) == nil else { return }
+            let own = projects.filter { $0.workspaceID == id }
+            workspaces.append(.init(id: id, name: place.place.name, projects: own.count, knownBy: own.map(\.name), seats: [place]))
+            workspaces.sort { ($0.name.localizedLowercase, $0.id) < ($1.name.localizedLowercase, $1.id) }
+        case .new: break
+        }
+    }
+
     func seats(for spot: Spot?) -> [HiringPlaceList.Offer] {
         switch spot {
         case .project(let id): project(id)?.seats ?? []
         case .head(let id): workspace(id)?.seats ?? []
-        case nil: []
+        case .new, nil: []
         }
     }
 }

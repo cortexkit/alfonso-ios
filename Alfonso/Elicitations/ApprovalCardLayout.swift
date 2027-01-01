@@ -140,7 +140,8 @@ struct ApprovalQuestion: Equatable {
     var alwaysShowsTitle: Bool { sealed || asksInTitle || prompt.contains(where: \.isNewline) }
 
     private static func asksInTitle(prompt: String, title: String?) -> Bool {
-        title?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") == true && !prompt.contains("?")
+        func asks(_ text: String?) -> Bool { text?.trimmingCharacters(in: .whitespacesAndNewlines).hasSuffix("?") == true }
+        return asks(title) && !asks(prompt)
     }
 
     @MainActor static func font(_ traits: UITraitCollection) -> UIFont {

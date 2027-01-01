@@ -9,11 +9,13 @@ enum HiringPlaceList {
     private enum Key: Hashable {
         case project(String)
         case workspace(String)
+        case new
 
         init(_ place: HiringPlace) {
             switch place.kind {
             case .project(let id, _): self = .project(id)
             case .workspace(let id, _): self = .workspace(id)
+            case .new: self = .new
             }
         }
     }

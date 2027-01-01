@@ -1,7 +1,10 @@
 //! C interface to the approval key at one paired computer.
 
 use ::approval_standing::{self as rules, PhoneKey};
-use approval_words::{Device, Heading, standing::AskAgainWords};
+use approval_words::{
+    Device, Heading,
+    standing::{AskAgainWords, VaultWords},
+};
 use sentences::Language;
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -186,6 +189,7 @@ structs! {
     View { standing, ask_again }
     AskAgain { can_press, is_under_way, failed }
     AskAgainWords { note, ask_again, failed }
+    VaultWords { text, command }
 }
 
 #[derive(Deserialize)]
@@ -233,6 +237,11 @@ enum Info {
         is_under_way: bool,
         words: Words,
     },
+    /// What stands where a computer's sign-ins would be while it keeps its vault from this phone. `fingerprint` is the phone's own.
+    Vault {
+        fingerprint: String,
+        words: Words,
+    },
 }
 
 /// Reads the shared page for a standing without changing a handle.
@@ -277,8 +286,40 @@ pub unsafe extern "C" fn rules_approval_standing_info(
                     })
                     .say()
             }
+            Info::Vault { fingerprint, words } => words
+                .say(|computer, device, language| {
+                    approval_words::standing::vault(computer, &fingerprint, device, language)
+                })
+                .say(),
         };
         ((), value)
     });
     unsafe { reply.write(says) };
+}
+
+#[cfg(test)]
+mod tests {
+    use serde_json::json;
+
+    use crate::{Reply, rules_handle::tests::unpack};
+
+    #[test]
+    fn the_vaults_sentence_names_the_computer_the_device_and_the_command() {
+        for (device, named) in [("iphone", "this iPhone"), ("ipad", "this iPad")] {
+            let asked = json!({"vault": {"fingerprint": "ec25", "words": {"computer": "Studio", "device": device, "languages": ["en"]}}})
+                .to_string();
+            let mut reply = Reply {
+                bytes: std::ptr::null_mut(),
+                len: 0,
+            };
+            // SAFETY: both pointers are valid for the call.
+            unsafe {
+                super::rules_approval_standing_info(asked.as_ptr(), asked.len(), &raw mut reply);
+            }
+            let words = unpack(reply)["ok"].take();
+            assert_eq!(words["command"], "ck callosum vault-hold clear ec25");
+            let text = words["text"].to_string();
+            assert!(text.contains("Studio") && text.contains(named), "{text}");
+        }
+    }
 }

@@ -635,6 +635,17 @@ class NestedMacroTests(unittest.TestCase):
         for source in ('#expect(a.contains { $0.allows })', '#expect(a.map(\\.id) == b)', '#expect(a.contains(where: \\.x) && b)', '#expect(a.filter(\\.x).count == 1)'):
             self.assertEqual(self.check.rethrowing(source), [], source)
 
+    def test_a_check_that_can_never_fail_is_found(self):
+        optional = self.check.optional_parameters(
+            "func take(computer: String, session: UInt64, kind: Kind?) -> Bool {\nfunc opens(_ one: Kind?) throws -> Bool {\n"
+            "func plain(_ one: Kind) -> Bool {\nfunc found(_ one: Kind?) -> Int {")
+        self.assertEqual(optional, {("take", "kind"), ("opens", "_")})
+        for source in ('#expect(!gate.take(computer: a, session: 1, kind: .init(module: m, code: "x")))', 'try #require(a.b.opens(.init(c)), "why")'):
+            self.assertEqual(self.check.blind("let a = 1\n" + source, optional), [2], source)
+        for source in ('#expect(gate.take(computer: a, session: 1, kind: Kind(module: m)))', '#expect(a.plain(.init(c)))', '#expect(a.opens(.north))',
+                       '#expect(a.opens(b))\nlet c = d.opens(.init(c))'):
+            self.assertEqual(self.check.blind(source, optional), [], source)
+
 
 if __name__ == "__main__":
     unittest.main()
