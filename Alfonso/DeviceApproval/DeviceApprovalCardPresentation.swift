@@ -453,6 +453,7 @@ struct DeviceApprovalCardPresentation: Equatable {
         case .removalStored: return String(localized: .DeviceApproval.deviceNotFinished)
         case .setupRequired: return refusalLine(.actionKeyRequired)
         case let .setupFailed(setup): return setupNotice(setup)
+        case .onlyFromAnotherDevice: return String(localized: .DeviceApproval.leaveOnlyElsewhere)
         case .successorRequired: return String(localized: .DeviceApproval.cannotAnswerUntilReadded)
         case let .refused(refusal): return refusalLine(refusal)
         case let .failed(error): return failureLine(error)

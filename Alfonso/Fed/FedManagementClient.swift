@@ -1972,6 +1972,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         let session = installedSessions
         liveSession = session
         // A computer takes a session only from a phone it is paired with.
+        ComputersAwaitingContinue.hasConnected(computer.id, defaults: settings)
         if EndedPairings.forget(computer.id, defaults: settings) {
             for observer in reachabilityObservers.values { observer.yield() }
         }
@@ -3526,6 +3527,11 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
             configuration.accountDeletionNotice = {
                 try gate.check(generation)
                 try inbox.accept($0)
+            }
+            let added = AddedComputerInbox.live(), ownDevice = HexEncoding.encode(x25519.publicKey.rawRepresentation)
+            configuration.computerAddedNotice = {
+                try gate.check(generation)
+                try added.accept($0, ownDevice: ownDevice)
             }
         }
         return configuration

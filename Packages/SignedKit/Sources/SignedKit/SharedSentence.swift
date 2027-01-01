@@ -41,5 +41,7 @@ public struct SharedSentence: Decodable, Equatable, ApprovalPayload {
         case day
         /// How long it is from now until then. The app counts it down.
         case left
+        /// Only the time of day, because the words beside it name the day.
+        case clock
     }
 }

@@ -58,6 +58,8 @@ use serde_json::{Value, json, value::RawValue};
 
 use crate::{bytes::Bytes, fonsos::Fonsos, say::Say};
 
+mod add_exchange;
+mod add_page;
 mod answers;
 mod approval;
 mod approval_standing;
@@ -92,6 +94,8 @@ mod speech;
 mod ticks;
 mod worker;
 
+pub use add_exchange::RulesAddExchange;
+pub use add_page::RulesAddPage;
 pub use answers::RulesAnswers;
 pub use approval::RulesApproval;
 pub use automation_review::RulesAutomationReview;

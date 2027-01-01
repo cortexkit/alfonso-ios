@@ -82,6 +82,21 @@ void rules_review_news(const uint8_t *request, size_t len, SignedKitReply *reply
 // The rows of the lists in which a person picks where a new Fonso works.
 void rules_new_fonso_rows(const uint8_t *request, size_t len, SignedKitReply *reply);
 
+// The phone's side of the exchange with a new computer that shows a code. The module `add_exchange` has the steps.
+typedef struct RulesAddExchange RulesAddExchange;
+RulesAddExchange *rules_add_exchange_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_exchange_handle(RulesAddExchange *exchange, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_exchange_ask(RulesAddExchange *exchange, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_exchange_free(RulesAddExchange *exchange);
+
+// The page on which a person adds a computer, and the card about one that another device added. The module `add_page` has the requests.
+typedef struct RulesAddPage RulesAddPage;
+RulesAddPage *rules_add_page_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_page_handle(RulesAddPage *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_page_ask(RulesAddPage *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_add_page_free(RulesAddPage *rules);
+void rules_add_page_info(const uint8_t *request, size_t len, SignedKitReply *reply);
+
 // What stands where on the page of automations. The module `automations` has the forms.
 typedef struct RulesAutomations RulesAutomations;
 RulesAutomations *rules_automations_new(const uint8_t *request, size_t len, SignedKitReply *reply);

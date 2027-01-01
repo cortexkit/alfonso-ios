@@ -72,6 +72,8 @@ extension FedManagementClient {
         FedOperation.phoneUnpair.rawValue: "callosum",
         FedOperation.phoneIntroduce.rawValue: "callosum",
         FedOperation.phoneLeave.rawValue: "callosum",
+        FedOperation.computerApprovalReady.rawValue: "callosum",
+        FedOperation.computerApprovalDeliver.rawValue: "callosum",
         // insula holds the quota readings `ck quota` shows.
         FedOperation.usageGet.rawValue: "insula",
         FedOperation.usageWatch.rawValue: "insula",
@@ -266,6 +268,7 @@ extension FedManagementClient {
         FedOperation.computerPageRead.rawValue, FedOperation.computerPageWatch.rawValue,
         FedOperation.phoneRename.rawValue, FedOperation.phoneUnpair.rawValue,
         FedOperation.phoneIntroduce.rawValue, FedOperation.phoneLeave.rawValue,
+        FedOperation.computerApprovalReady.rawValue, FedOperation.computerApprovalDeliver.rawValue,
         FedOperation.askListPendingForUser.rawValue,
         FedOperation.askGet.rawValue,
         FedOperation.askPersistAnswer.rawValue,

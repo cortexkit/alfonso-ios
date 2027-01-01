@@ -54,6 +54,9 @@ package struct AppPlaces: Sendable {
     }
     package var accountDeletionNotice: URL { own.appendingPathComponent("account-deletion-notice") }
     package var accountDeletionView: URL { own.appendingPathComponent("account-deletion-view") }
+    package var addedComputers: URL { own.appendingPathComponent("added-computers.json") }
+    /// One file for each new computer that this phone is adding.
+    package var addingComputers: URL { own.appendingPathComponent("adding-computers", isDirectory: true) }
     package var localNetworkWarmed: URL { support.appendingPathComponent("Alfonso/local-network-warmed") }
     package var voiceRecordings: URL { support.appendingPathComponent("VoiceRecordings", isDirectory: true) }
     package var vaultAnswers: URL { support.appendingPathComponent("Alfonso/VaultAnswers", isDirectory: true) }
@@ -79,7 +82,7 @@ package struct AppPlaces: Sendable {
     package var ofTheAccount: [URL] {
         [unsentDrafts, written, outbox, chatUploads, roomPostOutbox, toolDesigns, conversations, sentMessages, sentPhotos,
          sessionRoutes.deletingLastPathComponent(), agentFleet, joinedLists, formerFleet, modelPicker, askDrafts, unknownRoomShares,
-         pendingEnrollment.deletingLastPathComponent(), accountDeletionNotice, accountDeletionView, voiceRecordings,
+         pendingEnrollment.deletingLastPathComponent(), accountDeletionNotice, accountDeletionView, addedComputers, addingComputers, voiceRecordings,
          vaultAnswers, catalogRequests, removedComputerKeyLists, recoveryKeys, roomActions.deletingLastPathComponent(),
          reviewDrafts.deletingLastPathComponent(), reviewReads,
          thumbnails, boards, rooms, transcriptVideos, formerSentPhotos, avatarGenomes, catalogLogos, catalogPluginFaces,

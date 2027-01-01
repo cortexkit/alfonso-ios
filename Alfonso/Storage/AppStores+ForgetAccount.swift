@@ -40,6 +40,8 @@ extension AppStores {
         removedComputerKeyLists?.forgetInMemory()
         recoveryKeys.forgetAll()
         accountDeletion.forgetDeletedAccount()
+        addedComputers.forget()
+        AddComputerStore(folder: places.addingComputers).forget()
         await attachmentRefusals.forgetAll()
         await pushWakes.forgetAll()
         await avatarFailures.forgetAll()

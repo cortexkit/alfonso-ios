@@ -373,6 +373,36 @@ struct ConfigConsentKeyTests {
         #expect(registry.registration(computerID: ConfigConsentKeyTestsHelpers.computer) == nil)
     }
 
+/// A new computer's statement names each pairing, also that of a computer that is off.
+@Test func thePairingOfAComputerThatHoldsTheKeyIsKeptForLater() async throws {
+        let suite = "key-pairings-\(UUID().uuidString)", computer = ConfigConsentKeyTestsHelpers.computer
+        let settings = try #require(UserDefaults(suiteName: suite))
+        defer { settings.removePersistentDomain(forName: suite) }
+        let keychain = InMemorySecretKeychain(), client = ConfigConsentClient()
+        let (registry, _) = try ConfigConsentKeyTestsHelpers.registry(keychain: keychain, settings: settings)
+        await client.script(.consentKeyStatus, try ConfigConsentKeyTestsHelpers.reply("status_registered"))
+        await registry.sessionReady(computerID: computer, client: client)
+        let first = try #require(ConfirmationKeyPairings.load(settings)[computer])
+        #expect(first.pairingID == (try ConfigConsentKeyTestsHelpers.facts("status_registered")).pairingID)
+        #expect(first.keyFingerprint == registry.registration(computerID: computer)?.keyFingerprint)
+
+        // Neither the session's end nor an answer that got lost says anything about the pairing.
+        registry.sessionEnded(computerID: computer)
+        await client.script(.consentKeyStatus, .lost)
+        await registry.sessionReady(computerID: computer, client: client)
+        #expect(ConfirmationKeyPairings.load(settings) == [computer: first])
+
+        await client.script(.consentKeyStatus, try ConfigConsentKeyTestsHelpers.reply("status_after_repair"))
+        await client.script(.consentKeyRegister, try ConfigConsentKeyTestsHelpers.reply("register_after_repair"))
+        await registry.sessionReady(computerID: computer, client: client)
+        #expect(ConfirmationKeyPairings.load(settings)[computer]?.pairingID == (try ConfigConsentKeyTestsHelpers.facts("register_after_repair")).pairingID)
+
+        await client.script(.consentKeyStatus, try ConfigConsentKeyTestsHelpers.reply("status_none"))
+        await client.script(.consentKeyRegister, .refusal("forbidden"))
+        await registry.sessionReady(computerID: computer, client: client)
+        #expect(ConfirmationKeyPairings.load(settings).isEmpty)
+    }
+
 @Test func aComputerThatDoesntOfferTheStatusIsLeftAlone() async throws {
         let (registry, maker) = try ConfigConsentKeyTestsHelpers.registry()
         let client = ConfigConsentClient()

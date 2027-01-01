@@ -11,6 +11,8 @@ package enum ComputerAbsence: Equatable, Sendable {
     case accountUnreachable
     /// It takes each connection and closes it without a word, as a computer does that doesn't know this phone.
     case closesUnanswered
+    /// This phone added it, and it connects with nobody before somebody has pressed “Continue” on it.
+    case awaitsContinue
 }
 
 /// Gathers what one computer's failed dials say, until a session with it is up again.

@@ -34,6 +34,9 @@ struct ComputerStatus: Equatable, Identifiable {
 
     var id: String { key }
 
+    /// Nobody has pressed “Continue” on it yet, so it has no Fonsos to show and nothing is wrong with it.
+    var awaitsContinue: Bool { if case .notAnswering(_, .awaitsContinue) = state { true } else { false } }
+
     /// The computer's name, or "The computer" when it has none.
     var title: String { name ?? String(localized: .Computers.theComputerFirst) }
 
@@ -93,6 +96,8 @@ struct ComputerStatus: Equatable, Identifiable {
             parts = [String(localized: .Computers.stateConnected)]
         case .notAnswering(_, .notInAccount):
             parts = [ComputerAbsenceWords.notInAccount]
+        case .notAnswering(_, .awaitsContinue):
+            parts = [ComputerAbsenceWords.awaitsContinue]
         case let .notAnswering(lastAnswered, _):
             parts = [AgentPagePresentation.notAnsweringText(lastAnswered: lastAnswered, now: now)]
         case .unconfirmed:
@@ -106,7 +111,7 @@ struct ComputerStatus: Equatable, Identifiable {
         // that is being brought back, and one that ended the pairing no longer
         // does. Only the ones the phone still holds from before are counted,
         // never "0 Fonsos".
-        let saysHowMany = ![.unconfirmed, .comingBack, .unpaired].contains(state)
+        let saysHowMany = ![.unconfirmed, .comingBack, .unpaired].contains(state) && !awaitsContinue
         if state != .checking, saysHowMany || agentCount > 0 {
             parts.append(String(localized: .Computers.catUsedFonsos(count: agentCount)))
         }

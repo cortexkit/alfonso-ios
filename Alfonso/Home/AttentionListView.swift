@@ -1,4 +1,5 @@
 import Observation
+import SignedKit
 import UIKit
 
 @MainActor
@@ -28,6 +29,7 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
     private let open: (Item) -> Void
     private let openAgent: (String) -> Void
     private let close: () -> Void
+    private let pressNewComputer: (AddPage.Page.Button, AddComputers.Card) -> Void
     private let titleLabel = UILabel()
     private let titleGlass: UIVisualEffectView
     private let orderButton = UIButton(type: .system)
@@ -55,8 +57,10 @@ final class AttentionListController: UIViewController, UIScrollViewDelegate {
 
     init(model: AttentionModel, account: Account? = nil, accountDeletion: AccountDeletionCenter? = nil,
          clock: AttentionClock = .live,
-         open: @escaping (Item) -> Void, openAgent: @escaping (String) -> Void, close: @escaping () -> Void = {}) {
+         open: @escaping (Item) -> Void, openAgent: @escaping (String) -> Void,
+         pressNewComputer: @escaping (AddPage.Page.Button, AddComputers.Card) -> Void = { _, _ in }, close: @escaping () -> Void = {}) {
         self.model = model
+        self.pressNewComputer = pressNewComputer
         self.account = account
         self.accountDeletion = accountDeletion
         self.clock = clock
@@ -390,6 +394,7 @@ private extension AttentionListController {
         case note(Item, approval: Bool, project: ProjectInformation?)
         case problem(ComputerProblem)
         case account
+        case newComputer(AddComputers.Card)
         case deletion(AccountDeletionPresentation)
         case notice(LocatedNotice, expanded: Bool, unread: Bool, busy: Bool, name: String?, face: UIImage?, project: ProjectInformation?)
         case returnToNotices
@@ -474,9 +479,11 @@ private extension AttentionListController {
                     append(.heading(title, count: count, style: style, readsAll: readsAll))
                     nextGap = 26
                 }
-                if tab == .all, showsAccount {
-                    section(String(localized: .Home.bellHeadingAccount), count: accountCount, style: .account)
-                    append(.account, gap: 10)
+                let newComputers = tab == .all ? model.newComputerCards : []
+                if tab == .all, showsAccount || !newComputers.isEmpty {
+                    section(String(localized: .Home.bellHeadingAccount), count: accountCount + newComputers.count, style: .account)
+                    if showsAccount { append(.account, gap: 10) }
+                    for card in newComputers { append(.newComputer(card), gap: 10) }
                 }
                 let problems = model.visibleProblems
                 if tab == .all, !problems.isEmpty {
@@ -834,6 +841,9 @@ private extension AttentionListController {
             })
         case .account:
             return (accountCards?.contentHeight ?? 0, nil, { [weak self] in self?.accountCards ?? UIView() })
+        case let .newComputer(card):
+            let box = card.box(width: width) { [weak self] in self?.pressNewComputer($0, card) }
+            return (box.size.height, nil, box.make)
         case let .deletion(deletion):
             let box = deletion.approvalCard(width: width) { [weak accountDeletion] in
                 Task { await accountDeletion?.cancel() }

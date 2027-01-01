@@ -81,6 +81,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
     private var coverRetry: Task<Void, Never>?
     private var pairingBatchPresentation: RootPairingBatchPresentation?
     private var pairingBatchLocked = false
+    /// Somebody has scanned a new computer's code with the Camera app, and no page that opens the scanner stands yet.
+    private var wantsScanner = false
     private let wayToLookAround: @MainActor () async -> (() -> Void)?
     private let answers: ProviderConsent?
 
@@ -152,6 +154,15 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         #endif
         showSpinner()
         observeProtectedData()
+        if environment.pages.account {
+            environment.addComputers.bringBack = { [weak self] driver in
+                // Over anything else the bell has it.
+                guard let self, sceneState == .foregroundActive, presentedViewController == nil else { return }
+                AddComputerOpening(environment: environment, openComputers: { [weak self] in self?.router.open(.computers) },
+                                   openComputer: { [weak self] in self?.router.open(.computer(.computer(computerKey: $0))) },
+                                   olderScanner: { _ in }).present(driver, over: self)
+            }
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(accountWasDeleted),
             name: AccountDeletionGate.didDelete, object: environment.deletionGate)
         startPairingBatchPresentation()
@@ -258,6 +269,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         view.accessibilityElements = [host.view as UIView, gear]
         view.setNeedsLayout()
         observePairingState(model)
+        openWantedScanner()
         guard environment.pages.account else { return }
         let approvals = ApprovalsBeforePairing(work: .init(
             refresh: { [environment] in await environment.refreshDeviceApprovals() },
@@ -310,6 +322,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         observeBellPresentation()
         updateHostedSceneState(in: router.navigation)
         observeHomeClient()
+        openWantedScanner()
     }
 
     private func installToast() {
@@ -502,11 +515,38 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         presentCover(.connectionSettings, controller: host)
     }
 
-    func showAddComputer() {
+    func showAddComputer(scanning: Bool = false) {
         guard environment.pages.account else { return }
+        if scanning, currentCover == .addComputer, let open = coverController as? AddComputerSheet {
+            open.openScanner()
+            return
+        }
         let host = AddComputerSheet(environment: environment, close: { [weak self] in self?.dismissCurrentCover() },
-            removeComputer: { [weak self] target, didRemove in self?.offerComputerRemoval(target, didRemove: didRemove) })
-        presentCover(.addComputer, controller: host)
+            removeComputer: { [weak self] target, didRemove in self?.offerComputerRemoval(target, didRemove: didRemove) },
+            openComputer: { [weak self] key in
+                self?.dismissCurrentCover()
+                self?.router.open(.computer(.computer(computerKey: key)))
+            })
+        if scanning { host.openScanner() }
+        presentCover(.addComputer, controller: host, animated: !scanning)
+    }
+
+    /// Opens the scanner on the page that can add a computer: over the home screen, or in the first-run pages after the sign-in.
+    func openScanner() {
+        guard environment.pages.account else { return }
+        wantsScanner = true
+        openWantedScanner()
+    }
+
+    private func openWantedScanner() {
+        guard wantsScanner, let contentController else { return }
+        if let setup = contentController as? PairingFlowController {
+            wantsScanner = false
+            setup.openScanner()
+        } else if contentController === router.navigation {
+            wantsScanner = false
+            showAddComputer(scanning: true)
+        }
     }
 
     private func offerComputerRemoval(_ target: RemoveComputerTarget, didRemove: @escaping () -> Void) {
@@ -637,7 +677,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         }
     }
 
-    private func presentCover(_ cover: Cover, controller: UIViewController) {
+    private func presentCover(_ cover: Cover, controller: UIViewController, animated: Bool = true) {
         guard !environment.deletionGate.isDeleted else { return }
         if let sheet = coverController as? RemoveComputerSheet, !sheet.canDismiss { return }
         coverRetry?.cancel()
@@ -645,16 +685,16 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         finishDismissalIfDetached()
         guard currentCover != cover else { return }
         if pairingBatchPresentation?.afterDismissal({ [weak self] in
-            self?.presentCover(cover, controller: controller)
+            self?.presentCover(cover, controller: controller, animated: animated)
         }) == true { return }
         if currentCover != nil {
             dismissCurrentCover(animated: false) { [weak self] in
-                self?.presentCover(cover, controller: controller)
+                self?.presentCover(cover, controller: controller, animated: animated)
             }
             return
         }
         if cover == .removeComputer, presentedViewController != nil {
-            presentLater(cover, controller: controller)
+            presentLater(cover, controller: controller, animated: animated)
             return
         }
         // A page can have a sheet of its own open, such as a chat's panel, when
@@ -662,29 +702,30 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         // the cover goes above that sheet.
         guard let presenter = presentedViewController == nil
             ? self : RootPairingBatchPresentation.topPresenter(from: self) else {
-            presentLater(cover, controller: controller)
+            presentLater(cover, controller: controller, animated: animated)
             return
         }
         currentCover = cover
         coverController = controller
         homeCover.isCovered = true
         if cover == .bell { router.attentionList.isPresented = true }
-        presenter.present(controller, animated: true) { [weak self] in
+        presenter.present(controller, animated: animated) { [weak self] in
             guard let self, coverController === controller else { return }
             setCoverage(cover, true)
+            (controller as? AddComputerSheet)?.openWantedScanner()
         }
         controller.presentationController?.delegate = self
     }
 
     /// Another sheet is still closing, or one is open that nothing may cover,
     /// such as the photo picker. UIKit doesn't report when that ends.
-    private func presentLater(_ cover: Cover, controller: UIViewController) {
+    private func presentLater(_ cover: Cover, controller: UIViewController, animated: Bool) {
         coverRetry = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(200))
             guard let self, !Task.isCancelled else { return }
             coverRetry = nil
             guard cover != .bell || router.attentionList.isPresented else { return }
-            presentCover(cover, controller: controller)
+            presentCover(cover, controller: controller, animated: animated)
         }
     }
 
@@ -797,7 +838,10 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
 
     func setSceneState(_ state: UIScene.ActivationState) {
         sceneState = state
-        if state == .background { approvalsBeforePairing?.enteredBackground() }
+        if state == .background {
+            approvalsBeforePairing?.enteredBackground()
+            if environment.pages.account { environment.addComputers.wentAway() }
+        }
         updatePairingBatchScene()
         router?.setSceneState(state)
         if let contentController { updateHostedSceneState(in: contentController) }
@@ -805,6 +849,7 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         if let diagnostics = coverController as? ConnectionSettingsContainer { diagnostics.setSceneState(state) }
         (coverController as? SettingsSheet)?.setSceneState(state)
         presenceLifecycle.setSceneActive(environment, state == .foregroundActive)
+        if state == .foregroundActive, environment.pages.account { Task { [environment] in await environment.addComputers.cameToFront() } }
     }
 
     private func updateHostedSceneState(in controller: UIViewController) {

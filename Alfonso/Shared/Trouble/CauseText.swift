@@ -21,6 +21,7 @@ struct CauseText {
             case let .money(nanos, currency): values.money(nanos: nanos, currency: currency)
             case let .time(at, .moment): values.moment(Self.date(at))
             case let .time(at, .day): values.day(Self.date(at))
+            case let .time(at, .clock): values.time(Self.date(at))
             case let .time(at, .left): values.span(at - Int64(now.timeIntervalSince1970 * 1_000))
             case let .countdown(until): countdown(until, values)
             case let .duration(milliseconds): values.span(milliseconds)

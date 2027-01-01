@@ -87,12 +87,13 @@ struct ComputerProblem: Equatable, Identifiable {
     ///
     /// `computers` are the paired computers' keys and names, in their saved
     /// order. `unreachable`, `unconfirmed`, `unpaired` and the keys of `asksStale` and
-    /// `approvalsStale` are indexes into them; each of those two maps a
+    /// `approvalsStale` are indexes into them, and so are those in `awaitsContinue`: new computers that nobody has pressed “Continue” on
+    /// yet, which is no problem of theirs. Each of those two maps a
     /// computer whose list keeps failing to whether that list was read before.
     /// `holders` maps each agent to the index of the computer running it.
     static func problems(
         computers: [(key: String?, name: String)], unreachable: Set<Int>, unconfirmed: Set<Int> = [], unpaired: Set<Int> = [],
-        asksStale: [Int: Bool],
+        awaitsContinue: Set<Int> = [], asksStale: [Int: Bool],
         approvalsStale: [Int: Bool], holders: [String: Int] = [:], previous: [ComputerProblem], now: Date
     ) -> [ComputerProblem] {
         let earlier = Dictionary(previous.map { ($0.id, $0.since) }, uniquingKeysWith: { first, _ in first })
@@ -105,7 +106,7 @@ struct ComputerProblem: Equatable, Identifiable {
             if let first = earlier[found.id] { found.since = first }
             return found
         }
-        var found = unreachable.subtracting(unpaired).sorted().map { problem($0, .notAnswering) }
+        var found = unreachable.subtracting(unpaired).subtracting(awaitsContinue).sorted().map { problem($0, .notAnswering) }
         for (kind, indexes) in [(Kind.unconfirmed, unconfirmed.subtracting(unpaired)), (Kind.unpaired, unpaired)] {
             for index in indexes.sorted() {
                 var known = problem(index, kind)
@@ -113,7 +114,7 @@ struct ComputerProblem: Equatable, Identifiable {
                 found.append(known)
             }
         }
-        let explained = unreachable.union(unconfirmed).union(unpaired)
+        let explained = unreachable.union(unconfirmed).union(unpaired).union(awaitsContinue)
         for (index, readBefore) in asksStale.sorted(by: { $0.key < $1.key }) where !explained.contains(index) {
             found.append(problem(index, readBefore ? .asksStale : .asksUnread))
         }
@@ -136,6 +137,8 @@ struct ComputerProblem: Equatable, Identifiable {
 final class AttentionModel {
     @ObservationIgnored var rowPlanCache = AttentionListController.PlanCache()
     @ObservationIgnored var accountDeletion: AccountDeletionCenter?
+    @ObservationIgnored var newComputers: AddComputers?
+    var newComputerCards: [AddComputers.Card] { newComputers?.cards ?? [] }
     var notices: NoticeStore?
     /// As the computers count them. While all of them are being marked read, the number goes with the press and not only with the
     /// computers' next count.
@@ -185,7 +188,7 @@ final class AttentionModel {
         }
     }
     var hasAsks: Bool { askGroups.contains { !$0.items.isEmpty } || !otherAsks.isEmpty }
-    var allCount: Int { approvals.count + askCount + visibleProblems.count + unreadNoticeCount }
+    var allCount: Int { approvals.count + askCount + visibleProblems.count + unreadNoticeCount + newComputerCards.count }
     func count(for tab: AttentionTab, accountCount: Int = 0) -> Int {
         switch tab {
         case .all: allCount + accountCount
@@ -301,7 +304,9 @@ final class AttentionModel {
 
     /// The bell counts approvals, computer problems and unread notices. Asks
     /// already badge their agents in the dock, so unlike All they stay out.
-    var badgeCount: Int { approvals.count + visibleProblems.count + unreadNoticeCount + (accountDeletion?.pending == nil ? 0 : 1) }
+    var badgeCount: Int {
+        approvals.count + visibleProblems.count + unreadNoticeCount + newComputerCards.count + (accountDeletion?.pending == nil ? 0 : 1)
+    }
 
     /// Whether the list has anything, which is when the bell shows.
     var hasAnything: Bool {
@@ -309,7 +314,7 @@ final class AttentionModel {
             || unreadNoticeCount > 0 || notices?.notices.isEmpty == false
             || notices?.mutes.isEmpty == false
             || !noticeReadFailures.isEmpty
-            || accountDeletion?.pending != nil
+            || accountDeletion?.pending != nil || !newComputerCards.isEmpty
     }
 
     /// Takes one poll's problems. A computer hidden until it's back alerts

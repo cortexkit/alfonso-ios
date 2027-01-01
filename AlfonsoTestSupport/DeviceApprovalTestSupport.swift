@@ -80,14 +80,15 @@ enum DeviceApprovalVectors {
 
     /// The challenge for removing the registering phone itself, and the text
     /// that phone has to sign for it.
-    static func selfRemovalChallenge() -> (json: [String: String], transcript: String) {
+    /// With `byDeviceKey` for a phone that has no action key: the account names none, and the text is that of a device.
+    static func selfRemovalChallenge(byDeviceKey: Bool = false) -> (json: [String: String], transcript: String) {
         var fields: [String: String] = [
             "account": account, "lifecycle_generation": "0",
             "removal_id": "01ARZ3NDEKTSV4RRFFQ69G5FB1", "removal_version": "1", "kind": "revoke",
             "target_roster": "rendezvous", "target_device_id": registeringDeviceID, "target_approval_generation": "3",
             "target_approval_fingerprint": "8b5391699779104ad11d3b6f1eac7bd57ff27610650560a3177a3da8b9dc8dd9",
             "actor_roster": "rendezvous", "actor_device_id": registeringDeviceID, "actor_approval_generation": "3",
-            "actor_key_id": approverKeyID, "challenge_id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
+            "actor_key_id": byDeviceKey ? "-" : approverKeyID, "challenge_id": "01ARZ3NDEKTSV4RRFFQ69G5FAX",
             "nonce": "AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8", "expires_at_ms": "2000000000000",
         ]
         // The fields of the self-removal authorization the phone signs, in
@@ -95,7 +96,8 @@ enum DeviceApprovalVectors {
         let order = ["account", "lifecycle_generation", "removal_id", "removal_version", "kind", "target_roster",
                      "target_device_id", "target_approval_generation", "target_approval_fingerprint", "actor_roster",
                      "actor_device_id", "actor_approval_generation", "actor_key_id", "challenge_id", "nonce", "expires_at_ms"]
-        let transcript = (["ck-phone-device-removal-authorize-v1", "account.cortexkit.io"] + order.map { fields[$0]! })
+        let form = byDeviceKey ? "ck-device-removal-authorize-v1" : "ck-phone-device-removal-authorize-v1"
+        let transcript = ([form, "account.cortexkit.io"] + order.map { fields[$0]! })
             .joined(separator: "|")
         fields["transcript"] = transcript
         fields["action"] = "authorize"
@@ -199,6 +201,16 @@ struct SoftwareDeviceApprovalSigner: DeviceApprovalSigning {
         try log.prompt(reason)
         log.signedAction(reason: reason)
         return try await restored.sign(decision, companionKeyStore: LoggedCompanionKeys(keys: companionKeys, log: log))
+    }
+
+    func sign(_ decision: DeviceApprovalDecision, actionKeyData: Data, check: DeviceApprovalCheck) async throws -> DeviceApprovalDecisionRequest {
+        try await sign(decision, actionKeyData: actionKeyData, reason: "one look for several")
+    }
+
+    func signWithDeviceKey(_ decision: DeviceApprovalDecision, reason: String) async throws -> DeviceApprovalDecisionRequest {
+        try log.prompt(reason)
+        return try await DeviceApprovalRequests.sign(
+            decision, credentials: DeviceApprovalSigningCredentials(companionKeyStore: LoggedCompanionKeys(keys: companionKeys, log: log)), reason: reason)
     }
 
     private struct LoggedCompanionKeys: FedPrivateKeyStore {
@@ -312,6 +324,7 @@ enum DeviceApprovalHarness {
         interactions: AgentInteractions = AgentInteractions(deleteAll: {}),
         confirmsRemoval: Bool = false,
         leaveAccount: @escaping @Sendable () async -> Void = {},
+        knowsAddedComputers: @escaping @MainActor () -> Bool = { false },
         forgetTapKey: @escaping @MainActor () -> Void = {}
     ) -> DeviceApprovalCenter {
         DeviceApprovalCenter(
@@ -322,6 +335,7 @@ enum DeviceApprovalHarness {
             interactions: interactions,
             confirmsRemoval: { confirmsRemoval },
             leaveAccount: leaveAccount,
+            knowsAddedComputers: knowsAddedComputers,
             forgetTapKey: forgetTapKey,
             connectControl: { control })
     }

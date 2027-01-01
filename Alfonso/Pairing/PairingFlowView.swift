@@ -15,6 +15,7 @@ final class PairingFlowController: UINavigationController {
     private let fixtureComputers: PairingComputerList.Fixture?
     #endif
     private(set) var route: Route?
+    private var wantsScanner = false
 
     init(model: PairingFlowModel, environment: AppEnvironment, sceneState: UIScene.ActivationState,
          openDiagnostics: (() -> Void)? = nil, lookAround: (() -> Void)? = nil,
@@ -45,6 +46,19 @@ final class PairingFlowController: UINavigationController {
     func setSceneState(_ state: UIScene.ActivationState) {
         sceneState = state
         (viewControllers.first as? JoiningApprovalScreen)?.setSceneActive(state == .foregroundActive)
+    }
+
+    /// Opens the scanner now, or on the page for adding a computer once the person has signed in.
+    func openScanner() {
+        wantsScanner = true
+        if model.state == .welcome { model.continueFromWelcome() }
+        openWantedScanner()
+    }
+
+    private func openWantedScanner() {
+        guard wantsScanner, let page = viewControllers.first as? PairComputerController else { return }
+        wantsScanner = false
+        page.openScanner()
     }
 
     private func refresh() {
@@ -96,6 +110,7 @@ final class PairingFlowController: UINavigationController {
         }
         setNavigationBarHidden(next != .approvalWait, animated: false)
         setViewControllers([page], animated: false)
+        openWantedScanner()
     }
 }
 

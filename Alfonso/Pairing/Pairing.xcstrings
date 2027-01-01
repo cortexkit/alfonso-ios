@@ -91,6 +91,24 @@
         }
       }
     },
+    "add_computer_reason": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do. The new computer joins their account.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the new computer"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bilgisayarı eklemek için"
+          }
+        }
+      }
+    },
     "add_this_phone": {
       "comment": "Title of the page that waits for the account to approve this phone.",
       "extractionState": "manual",
@@ -3195,6 +3213,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%(computer)@ artık beklenmiyor. Bu telefonu yine de eklemiş olabilir."
+          }
+        }
+      }
+    },
+    "take_computer_back_reason": {
+      "comment": "In the system’s own window that asks for a face, a fingerprint or a passcode: what the person is about to do. The new computer hasn’t joined yet, or somebody else let it in.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take the new computer out again"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yeni bilgisayarı geri çıkarmak için"
           }
         }
       }

@@ -38,6 +38,8 @@ struct RemovedPhoneForgetsTests {
         "pendingEnrollment": (\.pendingEnrollment, .goes),
         "accountDeletionNotice": (\.accountDeletionNotice, .goes),
         "accountDeletionView": (\.accountDeletionView, .goes),
+        "addedComputers": (\.addedComputers, .goes),
+        "addingComputers": (\.addingComputers, .goes),
         "localNetworkWarmed": (\.localNetworkWarmed, .stays),
         "voiceRecordings": (\.voiceRecordings, .goes),
         "vaultAnswers": (\.vaultAnswers, .goes),
@@ -205,9 +207,9 @@ struct RemovedPhoneForgetsTests {
     /// Collected from the source, so that a setting added later has to be put on
     /// one of the two lists.
     private static let settingsThatGo: Set<String> = [
-        "alfonso.account.email", "alfonso.pairing.spent-codes", "asks.documentsOpenedAtMs", "attention.mutedComputers", "avatar.pageGreetings", "calls.callableFonsos",
+        "add-computer.tries", "alfonso.account.email", "alfonso.pairing.spent-codes", "asks.documentsOpenedAtMs", "attention.mutedComputers", "avatar.pageGreetings", "calls.callableFonsos",
         "chat.thinking.receipt-latencies.v1", "chatLevels.agentDetails", "details.tabByAgent", "fed.app.session.id",
-        "fed.computer.ended-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
+        "fed.computer.awaits-continue", "fed.computer.ended-pairings", "fed.computer.key-pairings", "fed.computer.listed-in-account", "fed.computer.machine-ids", "fed.computer.machine-ids.changed", "fed.dev.peer.settings", "fed.dev.peer.settings.unreadable",
         "fed.paired.computers", "fed.paired.computers.unreadable", "fed.remote-pairing.labels", "fleet.failedTurnsSeen", "fonso.move.unanswered-starts",
         "home.dock-filter", "pages.runFully", "presence.closedUntil",
         "quotas.savedResetOpenRequests", "quotas.savedResetOpenEffects", "rdv.token-renewal.state", "reviews.lastOpenedAtMs",

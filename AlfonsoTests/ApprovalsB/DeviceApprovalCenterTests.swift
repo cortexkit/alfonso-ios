@@ -612,6 +612,24 @@ struct DeviceApprovalCenterTests {
         #expect(await service.requests(to: "/v1/device/capabilities").count == 1)
     }
 
+    /// An account that doesn't know the notice about an added computer would refuse the whole update. Once it says that it knows it, the
+    /// phone asks for it, also in the same launch.
+    @Test func theNoticeAboutAnAddedComputerIsAskedForOnceTheAccountKnowsIt() async throws {
+        for _ in 0..<2 { await service.reply("PUT", "/v1/device/capabilities", .json(#"{"ok":true}"#)) }
+        var knows = false
+        let approvals = DeviceApprovalHarness.center(
+            service: service, signer: try SoftwareDeviceApprovalSigner.vectors(log: log),
+            control: DeviceApprovalControlState(capabilities: ["fed-serve"], noticesHandled: true), knowsAddedComputers: { knows })
+        await approvals.refresh()
+        knows = true
+        await approvals.refresh()
+        await approvals.refresh()
+        #expect(await service.requests(to: "/v1/device/capabilities").map(\.body) == [
+            #"{"capabilities":["account-deletion-v1","device-approval-v1","fed-serve"]}"#,
+            #"{"capabilities":["account-deletion-v1","computer-added-v1","device-approval-v1","fed-serve"]}"#,
+        ])
+    }
+
     @Test func aCapabilityReplyFaultIsRetriedAndNeverRecordedAsSuccess() async throws {
         let replies: [(String, Int)] = [
             (#"{"ok":true}"#, 204), (#"{"ok":false}"#, 200),

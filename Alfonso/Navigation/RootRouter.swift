@@ -179,6 +179,7 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         navigation = RootNavigationController()
         super.init()
         attentionList.accountDeletion = environment.accountDeletion
+        if environment.pages.account { attentionList.newComputers = environment.addComputers }
         attentionList.onOpenComputer = { [weak self] key in
             self?.attentionList.isPresented = false
             self?.open(.computer(.computer(computerKey: key)))
@@ -1147,6 +1148,13 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
 
     private func claimPendingSecurityNotice(_ push: DeviceApprovalPush) {
         uncoverHome()
+        if push.kind == FedComputerAddedNotice.capability {
+            // The alert names no computer. The signed notice does, and it comes over the connection that this refresh opens.
+            attentionList.tab = .all
+            attentionList.isPresented = true
+            Task { [environment] in await environment.refreshDeviceApprovals() }
+            return
+        }
         let approvals = environment.deviceApprovals
         Task { @MainActor in await approvals.open(push) }
     }

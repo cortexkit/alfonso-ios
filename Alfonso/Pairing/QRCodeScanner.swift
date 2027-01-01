@@ -4,9 +4,9 @@ import UIKit
 /// A live camera view that reads QR codes, for scanning a computer's pairing
 /// code inside the app.
 ///
-/// Pairing codes are read only here, never handed over by the system camera:
-/// a code carries a one-time secret, and a URL scheme the app registered could
-/// be claimed by any other installed app, which would then receive the secret.
+/// Codes are read only here, never handed over by the system camera: a code
+/// carries a one-time secret, and a link that somebody sent could carry one,
+/// too. A new computer's code opens this page (`AddComputerLink`), no more.
 ///
 /// It reports a code's text once and then stops reporting until `resume()`,
 /// so a code held in view isn't read again while the app is acting on it.

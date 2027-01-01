@@ -193,6 +193,33 @@ package enum EndedPairings {
     }
 }
 
+/// The computers that this phone has added and that have never connected, by the computer's key. Somebody still has to press “Continue” on them.
+package enum ComputersAwaitingContinue {
+    package static let defaultsKey = "fed.computer.awaits-continue"
+    /// Every computer's client writes here from its own actor.
+    private static let writes = Synchronization.Mutex<Void>(())
+
+    package static func load(_ defaults: UserDefaults = StoresInUse.settings) -> Set<String> { Set(defaults.stringArray(forKey: defaultsKey) ?? []) }
+
+    package static func add(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) { change(defaults) { $0.insert(computerID) } }
+
+    package static func hasConnected(_ computerID: String, defaults: UserDefaults = StoresInUse.settings) { change(defaults) { $0.remove(computerID) } }
+
+    package static func retain(only computerIDs: Set<String>, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { $0.formIntersection(computerIDs) }
+    }
+
+    private static func change(_ defaults: UserDefaults, _ edit: (inout Set<String>) -> Void) {
+        writes.withLock { _ in
+            let before = load(defaults)
+            var waiting = before
+            edit(&waiting)
+            guard waiting != before else { return }
+            defaults.set(waiting.isEmpty ? nil : waiting.sorted(), forKey: defaultsKey)
+        }
+    }
+}
+
 /// The paired computers that the account has listed, by the computer's key. A computer that was paired by its code can
 /// belong to another account, so only one that was listed before can be missed.
 package enum AccountListedComputers {
@@ -223,6 +250,50 @@ package enum AccountListedComputers {
             edit(&listed)
             guard listed != before else { return }
             defaults.set(listed.isEmpty ? nil : listed.sorted(), forKey: defaultsKey)
+        }
+    }
+}
+
+/// Under which pairing each computer holds this phone's confirmation key, by the computer's key.
+///
+/// A phone that adds a new computer signs a statement for its other computers, and each of them finds its own pairing with the phone in it.
+/// The computers say the id over every session (`ConfigConsentKeyRegistry`). It's kept so that one that's off can be named, too. Nothing
+/// is decided by it here: a computer refuses a statement with an id that is no longer its pairing's.
+package enum ConfirmationKeyPairings {
+    package struct Known: Codable, Equatable, Sendable {
+        package let pairingID: String
+        /// Of the confirmation key that the computer holds. The phone may have made another one since.
+        package let keyFingerprint: String
+
+        package init(pairingID: String, keyFingerprint: String) {
+            self.pairingID = pairingID
+            self.keyFingerprint = keyFingerprint
+        }
+    }
+
+    package static let defaultsKey = "fed.computer.key-pairings"
+    private static let writes = Synchronization.Mutex<Void>(())
+
+    package static func load(_ defaults: UserDefaults = StoresInUse.settings) -> [String: Known] {
+        defaults.data(forKey: defaultsKey).flatMap { try? JSONDecoder().decode([String: Known].self, from: $0) } ?? [:]
+    }
+
+    /// `known` is nil once the computer has said that it doesn't hold the key.
+    package static func record(_ known: Known?, forComputer computerID: String, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { $0[computerID] = known }
+    }
+
+    package static func retain(only computerIDs: Set<String>, defaults: UserDefaults = StoresInUse.settings) {
+        change(defaults) { known in known = known.filter { computerIDs.contains($0.key) } }
+    }
+
+    private static func change(_ defaults: UserDefaults, _ edit: (inout [String: Known]) -> Void) {
+        writes.withLock { _ in
+            let before = load(defaults)
+            var known = before
+            edit(&known)
+            guard known != before else { return }
+            defaults.set(known.isEmpty ? nil : try? JSONEncoder().encode(known), forKey: defaultsKey)
         }
     }
 }
@@ -296,10 +367,13 @@ package enum PairedComputerList {
         ComputerMachineIDs.retain(only: Set(computers.map(\.id)))
         EndedPairings.retain(only: Set(computers.map(\.id)))
         AccountListedComputers.retain(only: Set(computers.map(\.id)))
+        ComputersAwaitingContinue.retain(only: Set(computers.map(\.id)))
+        ConfirmationKeyPairings.retain(only: Set(computers.map(\.id)))
         let senderKeys = PushSenderKeyStore.current
         for added in Set(computers.map(\.id)).subtracting(before.map(\.id)) {
             try? senderKeys.forgetEarlierPairing(ofComputer: added)
             EndedPairings.forget(added)
+            ConfirmationKeyPairings.record(nil, forComputer: added)
         }
         // The computer that just left may be the last one that sealed to an
         // earlier key of this phone.

@@ -1219,8 +1219,11 @@ final class HomeShellLiveCoordinator: HomePageProviding {
 
     /// What each computer's dials found out about why it can't be reached.
     private func readAbsences() -> [Int: ComputerAbsence] {
-        Dictionary(uniqueKeysWithValues: computers.enumerated().compactMap { index, computer in
-            (computer as? any PairedComputerClient).map { (index, $0.reachabilitySnapshot.absence) }
+        let new = ComputersAwaitingContinue.load()
+        return Dictionary(uniqueKeysWithValues: computers.enumerated().compactMap { index, computer in
+            (computer as? any PairedComputerClient).map {
+                (index, computer.computerID.map(new.contains) == true ? .awaitsContinue : $0.reachabilitySnapshot.absence)
+            }
         })
     }
 
@@ -2573,6 +2576,7 @@ final class HomeShellLiveCoordinator: HomePageProviding {
         attentionList.update(problems: ComputerProblem.problems(
             computers: computers.indices.map { (computers[$0].computerID, displayName(at: $0) ?? "") },
             unreachable: unreachableComputers, unconfirmed: unconfirmedComputers, unpaired: unpairedComputers,
+            awaitsContinue: Set(computerAbsences.filter { $0.value == .awaitsContinue }.keys),
             asksStale: asksStale(), approvalsStale: approvalsStale(), holders: holders,
             previous: attentionList.problems, now: now))
     }

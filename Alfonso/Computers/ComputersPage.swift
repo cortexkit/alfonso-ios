@@ -6,10 +6,13 @@ import UIKit
 final class AddComputerSheet: UINavigationController, UINavigationControllerDelegate {
     private let page: AddComputerSheetPage
     private let removeComputer: OpenComputerRemoval?
+    private let openComputer: (String) -> Void
+    private var wantsScanner = false
 
     init(environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil, close: (() -> Void)? = nil,
-         removeComputer: OpenComputerRemoval? = nil) {
+         removeComputer: OpenComputerRemoval? = nil, openComputer: @escaping (String) -> Void = { _ in }) {
         self.removeComputer = removeComputer
+        self.openComputer = openComputer
         page = AddComputerSheetPage(environment: environment, fixtureComputers: fixtureComputers, close: close)
         super.init(navigationBarClass: nil, toolbarClass: nil)
         page.open = { [weak self] in self?.open($0) }
@@ -36,18 +39,57 @@ final class AddComputerSheet: UINavigationController, UINavigationControllerDele
         setNavigationBarHidden(viewController !== page, animated: animated)
     }
 
+    /// Opens the scanner now, or as soon as the sheet stands.
+    func openScanner() {
+        wantsScanner = true
+        openWantedScanner()
+    }
+
+    func openWantedScanner() {
+        guard wantsScanner, viewIfLoaded?.window != nil else { return }
+        guard !(presentedViewController is QRPairingController) else {
+            wantsScanner = false
+            return
+        }
+        if topViewController !== page { popToViewController(page, animated: false) }
+        if canOpenPairingRoute(from: page) {
+            wantsScanner = false
+            open(.scan)
+        } else if transitionCoordinator != nil {
+            // The sheet or a page in it is still moving.
+            Task { [weak self] in
+                try? await Task.sleep(for: .milliseconds(50))
+                self?.openWantedScanner()
+            }
+        }
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        openWantedScanner()
+    }
+
+    private func openPairingScanner(_ scanned: String? = nil) {
+        guard let model = page.makeQRPairing() else { return }
+        #if DEBUG
+        let scanner = QRPairingController(model: model, fixtureCamera: page.isFixture ? .allowed : nil)
+        #else
+        let scanner = QRPairingController(model: model)
+        #endif
+        scanner.modalPresentationStyle = .fullScreen
+        present(scanner, animated: true) { if let scanned { model.startScan(scanned) } }
+    }
+
     private func open(_ route: AddComputerRoute) {
         guard canOpenPairingRoute(from: page) else { return }
         switch route {
         case .scan:
-            guard let model = page.makeQRPairing() else { return }
             #if DEBUG
-            let scanner = QRPairingController(model: model, fixtureCamera: page.isFixture ? .allowed : nil)
-            #else
-            let scanner = QRPairingController(model: model)
+            guard !page.isFixture else { return openPairingScanner() }
             #endif
-            scanner.modalPresentationStyle = .fullScreen
-            present(scanner, animated: true)
+            AddComputerOpening(environment: page.environment, openComputer: openComputer, olderScanner: { [weak self] in
+                self?.openPairingScanner($0)
+            }).open(over: self)
         case let .account(computer):
             guard let model = page.remotePairing, let target = page.remoteTarget(for: computer) else { return }
             let next = RemotePairingInstructions(target: target, model: model, computerList: page,
@@ -82,7 +124,7 @@ private final class AddComputerSheetPage: UITableViewController {
         var footnote: String?
     }
 
-    private let environment: AppEnvironment
+    let environment: AppEnvironment
     private let fixtureComputers: PairingComputerList.Fixture?
     private let close: (() -> Void)?
     private lazy var list = PairingComputerList(environment: environment, fixtureComputers: fixtureComputers) { [weak self] in

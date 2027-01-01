@@ -32,6 +32,7 @@ final class AppEnvironment {
         }
         didSet {
             followSendingComputers()
+            addComputersInstance?.computersChanged()
             for (id, visit) in computerDeviceVisits {
                 visit.use(computerClients.first { $0.computer.id == id }?.client as? any ComputerDevicesConnection)
             }
@@ -359,6 +360,16 @@ final class AppEnvironment {
         return made
     }
 
+    @ObservationIgnored private var addComputersInstance: AddComputers?
+
+    /// The new computers that this phone is adding.
+    var addComputers: AddComputers {
+        if let addComputersInstance { return addComputersInstance }
+        let made = makeAddComputers()
+        addComputersInstance = made
+        return made
+    }
+
     // Ignored by observation: it is made once, on first read, often while
     // a view's body is being evaluated, and a tracked write there would
     // invalidate that view for nothing.
@@ -401,6 +412,7 @@ final class AppEnvironment {
     func refreshDeviceApprovals() async {
         guard !deletionGate.isDeleted, loginModel != nil, DeviceTokenStore().load() != nil else { return }
         await deviceApprovals.refresh()
+        await addComputersInstance?.followUp()
     }
 
     /// Public model-choice and model-name prefetching also runs on simulators.
@@ -639,6 +651,7 @@ final class AppEnvironment {
             if !computerClients.isEmpty { _ = rooms }
             await startOutbox()
             guard !Task.isCancelled else { return }
+            if pages.account { await addComputers.resume() }
             if takesShares { startShareInbox() }
             reviews.start(resolve: { [weak self] computer in
                 self?.computerClients.first { $0.computer.id == computer }?.client
@@ -705,6 +718,7 @@ final class AppEnvironment {
     @discardableResult
     func addPairedComputer(_ computer: PairedComputer) async -> [PairedComputer] {
         guard !deletionGate.isDeleted else { return PairedComputerList.load() }
+        AddComputerStore(folder: stores.places.addingComputers).isPairedAnew(computer.id, by: nil)
         var saved = PairedComputerList.load()
         if let place = saved.firstIndex(where: { $0.id == computer.id }) {
             // Saved without the old entry first: the list forgets what belongs
@@ -902,6 +916,7 @@ final class AppEnvironment {
     func savePairingGrant(_ computer: PairedComputer, accountID: String) -> Bool {
         // Check the credential on the same actor turn that persists the pin.
         guard !deletionGate.isDeleted, !accountID.isEmpty, pairingAccount() == accountID else { return false }
+        AddComputerStore(folder: stores.places.addingComputers).isPairedAnew(computer.id, by: nil)
         persistPairedComputer(computer)
         // The offering computer's watch still carries the other grants.
         if let link, !computerClients.contains(where: { $0.computer.id == computer.id }),
@@ -1133,6 +1148,8 @@ final class AppEnvironment {
         signOut.forgetPins()
         accountEmails?.forgetDeletedAccount()
         accountDeletion?.forgetDeletedAccount()
+        AppStores.current.addedComputers.forget()
+        addComputers.forget()
         pairingBatches.credentialsDidChange()
         for owner in remotePairingOwners.values {
             await owner.dialer.cancelOperation()
@@ -1380,6 +1397,7 @@ final class AppEnvironment {
             if isOffline == event.satisfied {
                 isOffline = !event.satisfied
                 stores.outbox.wordsMayHaveChanged()
+                if !isOffline { addComputersInstance?.networkCameBack() }
             }
             await networkPathChanged(event)
         }

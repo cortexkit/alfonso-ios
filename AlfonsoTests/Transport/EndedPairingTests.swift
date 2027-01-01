@@ -301,6 +301,33 @@ struct EndedPairingTests {
 
     // MARK: Words and pages
 
+    /// A computer that this phone has just added connects with nobody before somebody has pressed “Continue” on it. That's no fault of it.
+    @Test func aNewComputerWaitsForContinueUntilItsFirstConnection() async throws {
+        let waiting = ComputerStatus.State.notAnswering(lastAnswered: nil, absence: .awaitsContinue)
+        let studio = ComputerStatus(key: "a", name: "Studio", state: waiting, agentCount: 0)
+        #expect(studio.line(alertsOff: false, now: Date()) == "Press Continue there")
+        #expect(HomeEmptyState(computers: [studio])?.message == "Now press Continue on “Studio”.")
+        let laptop = ComputerStatus(key: "b", name: "Laptop", state: .notAnswering(lastAnswered: nil), agentCount: 0)
+        #expect(HomeEmptyState(computers: [studio, laptop])?.message == "Laptop isn't answering.", "the one with Fonsos comes first")
+        #expect(ComputerProblem.problems(
+            computers: [(key: "a", name: "Studio"), (key: "b", name: "Laptop")], unreachable: [0, 1], awaitsContinue: [0],
+            asksStale: [0: true], approvalsStale: [0: true], previous: [], now: Date()).map(\.title) == ["Laptop isn't answering"])
+
+        let window = try host(page(waiting))
+        defer { close(window) }
+        try await settle(window)
+        let labels = WindowAccessibilityTree.elements(in: window).compactMap(\.accessibilityLabel)
+        #expect(labels.contains("Press Continue there · 1 Fonso") && !labels.contains("Try again"), "\(labels)")
+
+        let settings = try #require(UserDefaults(suiteName: UUID().uuidString))
+        ComputersAwaitingContinue.add("a", defaults: settings)
+        ComputersAwaitingContinue.add("b", defaults: settings)
+        ComputersAwaitingContinue.hasConnected("a", defaults: settings)
+        #expect(ComputersAwaitingContinue.load(settings) == ["b"])
+        ComputersAwaitingContinue.retain(only: ["a"], defaults: settings)
+        #expect(ComputersAwaitingContinue.load(settings).isEmpty)
+    }
+
     @Test func theStateWinsOverSilenceEverywhere() {
         func states(polled: Bool) -> [ComputerStatus.State] {
             ComputerStatus.statuses(

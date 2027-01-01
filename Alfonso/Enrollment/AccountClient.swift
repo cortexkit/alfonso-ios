@@ -1722,17 +1722,10 @@ extension AccountClient {
     /// The removal crate writes the request and reads the reply. Except for token
     /// renewal, transport doesn't interpret its bytes or the removal headers.
     func removeOther(_ operation: OtherRemovalRequest, body: String, scope: AccountRemovalOffers.Scope) async -> RemovalRules.Came {
-        guard let routes = RemovalRules.routes, let held = installedDeviceBearer() else { return .notSent }
+        guard let routes = RemovalRules.routes else { return .notSent }
         let path = operation == .ask ? routes.askPath : routes.sendPath
-        let bytes = Data(body.utf8)
-        func send(_ bearer: String) async throws -> (Data, HTTPURLResponse) {
-            try await deviceExchange(method: "POST", path: path, body: bytes, bearer: bearer, removal: scope)
-        }
         do {
-            var (data, reply) = try await send(held)
-            if let renewed = renewedDeviceBearer(after: reply.statusCode, body: data, held: held, load: installedDeviceBearer) {
-                (data, reply) = try await send(renewed)
-            }
+            let (data, reply) = try await deviceExchangeRenewing(method: "POST", path: path, body: Data(body.utf8), scope: scope)
             guard let status = UInt16(exactly: reply.statusCode) else { return .lost }
             let headers = routes.headers.compactMap { name in reply.value(forHTTPHeaderField: name).map { (name, $0) } }
             return .reply(status: status, body: data, headers: Dictionary(uniqueKeysWithValues: headers))
@@ -1744,6 +1737,19 @@ extension AccountClient {
         } catch {
             return .lost
         }
+    }
+
+    /// For the account of `scope` only, and once more when the pass has expired: that refusal records nothing, and the transport has renewed
+    /// the pass by then.
+    func deviceExchangeRenewing(method: String, path: String, body: Data?,
+                                scope: AccountRemovalOffers.Scope) async throws -> (Data, HTTPURLResponse) {
+        guard let held = installedDeviceBearer() else { throw DeviceApprovalTransportError.notSent }
+        func send(_ bearer: String) async throws -> (Data, HTTPURLResponse) {
+            try await deviceExchange(method: method, path: path, body: body, bearer: bearer, removal: scope)
+        }
+        let (data, reply) = try await send(held)
+        guard let renewed = renewedDeviceBearer(after: reply.statusCode, body: data, held: held, load: installedDeviceBearer) else { return (data, reply) }
+        return try await send(renewed)
     }
 
     var removalScope: AccountRemovalOffers.Scope? {

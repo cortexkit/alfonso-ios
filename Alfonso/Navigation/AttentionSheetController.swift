@@ -1,3 +1,4 @@
+import SignedKit
 import SubcChatAskSupport
 import UIKit
 
@@ -55,7 +56,8 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         let list = AttentionListController(model: model, account: accountContent,
             accountDeletion: environment.accountDeletion, clock: clock,
             open: { [weak self] item in if let route = AttentionRoute(item) { self?.open(route) } },
-            openAgent: { model.onOpenAgent?($0) }, close: { model.isPresented = false })
+            openAgent: { model.onOpenAgent?($0) },
+            pressNewComputer: { [weak self] in self?.press($0, on: $1) }, close: { model.isPresented = false })
         delegate = self
         setNavigationBarHidden(true, animated: false)
         setViewControllers([list], animated: false)
@@ -105,6 +107,20 @@ final class AttentionSheetController: UINavigationController, UINavigationContro
         model.openAskForTesting = nil
         model.closePageForTesting = nil
         #endif
+    }
+
+    private func press(_ button: AddPage.Page.Button, on card: AddComputers.Card) {
+        let opening = AddComputerOpening(environment: environment, openComputers: { [weak self] in
+            self?.model.isPresented = false
+            self?.router?.open(.computers)
+        }, openComputer: { [weak self] in self?.model.onOpenComputer?($0) }, olderScanner: { _ in })
+        Task { [weak self, environment] in
+            await environment.addComputers.press(button, on: card, openComputers: opening.openComputers) { driver in
+                guard let self, self.viewIfLoaded?.window != nil, self.presentedViewController == nil else { return false }
+                opening.present(driver, over: self)
+                return true
+            }
+        }
     }
 
     func open(_ route: AttentionRoute, animated: Bool = true) {

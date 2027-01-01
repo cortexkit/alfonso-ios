@@ -759,7 +759,7 @@ extension RunEndingPresentationTests {
 
     /// The same line while the chat is open and when it's opened later. Without all four names it's the general one.
     @Test func aRefusedEffortNamesTheProgramTheEffortTheModelAndTheProvider() throws {
-        let folder = TestFolders.fixtures.appendingPathComponent("chat-list-effort-unavailable-v1-pretag")
+        let folder = TestFolders.fixtures.appendingPathComponent("chat-list-effort-unavailable-v1")
         for name in ["confirmed", "missing"] {
             let data = try Data(contentsOf: folder.appendingPathComponent(name + ".json"))
             let file = try #require(JSONSerialization.jsonObject(with: data) as? [String: [String: Any]])

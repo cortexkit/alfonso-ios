@@ -60,13 +60,13 @@ private final class RootRouterHarness: AsyncPredicateTestWaits {
     private weak var previousWindow: UIWindow?
 
     init(store: any PairingStateStore = InMemoryPairingStateStore(paired: true), login: LoginModel? = nil,
-         liveWarmer: (any LocalNetworkPermissionWarmer)? = nil) {
+         liveWarmer: (any LocalNetworkPermissionWarmer)? = nil, computers: [AppEnvironment.ComputerClient] = []) {
         environment = AppEnvironment(
             managementClient: client,
             transportDescription: "fixtures",
             enrollmentService: FixtureEnrollmentService(scenario: .enrolled),
             localNetworkWarmer: liveWarmer ?? warmer,
-            pairingStateStore: store, loginModel: login)
+            pairingStateStore: store, loginModel: login, computerClients: computers)
     }
 
     func mount(sceneState: UIScene.ActivationState = .foregroundActive,
@@ -631,6 +631,57 @@ struct RootRouterTests: AsyncPredicateTestWaits {
             root.presentedViewController is AddComputerSheet && root.presentedViewController !== first
                 && root.currentCover == .addComputer && root.coverage.addComputer
         })
+    }
+
+    /// The Camera app can only wake this one up: nothing that it read comes along.
+    @Test func aNewComputersCodeSeenByTheCameraAppOpensTheScannerOnce() async throws {
+        // The sheet over home reads the account through a paired computer's connection.
+        let studio = PairedComputer(peerPublicKeyHex: String(repeating: "6", count: 64), name: "Studio")
+        let link = PhoneLink(stateStoreNamespace: FedSettings.legacyPeerLabel, deletionGate: AccountDeletionGate(defaults: MemorySettings()))
+        let connection = try FedManagementClient(computer: studio, account: FedSettings(), dialOverride: { throw FedFailure.disconnected },
+                                                 handshakePacer: HandshakePacer(), link: link, connectionLog: OwnProofTestsHelpers.quietLog())
+        let app = RootRouterHarness(computers: [.init(computer: studio, client: connection)])
+        defer { app.tearDown() }
+        try app.mount()
+        let root = try #require(app.root)
+        // The app has just been started by the code, and home isn't there yet.
+        root.openScanner()
+        try #require(await eventually { (root.presentedViewController as? AddComputerSheet)?.presentedViewController is QRPairingController })
+        let sheet = try #require(root.presentedViewController as? AddComputerSheet)
+        let scanner = try #require(sheet.presentedViewController as? QRPairingController)
+        #expect(scanner.model.step == .scanning)
+        #expect(root.currentCover == .addComputer && root.coverage.addComputer)
+
+        root.openScanner()
+        #expect(root.presentedViewController === sheet && sheet.presentedViewController === scanner)
+
+        await withCheckedContinuation { done in sheet.dismiss(animated: false) { done.resume() } }
+        root.openScanner()
+        try #require(await eventually { sheet.presentedViewController is QRPairingController })
+        #expect(root.presentedViewController === sheet)
+    }
+
+    @Test func aPhoneWithoutAnAccountSignsInBeforeItScansTheCode() async throws {
+        let app = RootRouterHarness(store: InMemoryPairingStateStore(paired: false))
+        defer { app.tearDown() }
+        try app.mount()
+        let root = try #require(app.root)
+        try #require(await eventually { root.hasAppearedForTesting && root.pairingModel != nil })
+        let model = try #require(root.pairingModel)
+        let flow = try #require(root.children.compactMap { $0 as? PairingFlowController }.first)
+        #expect(flow.route == .welcome)
+
+        root.openScanner()
+        try #require(await eventually { flow.route == .signIn })
+        #expect(flow.presentedViewController == nil)
+
+        model.setFixtureState(.pairComputer)
+        try #require(await eventually { (flow.topViewController as? PairComputerController)?.pairingScanner?.presentingViewController != nil })
+        // Opened again there, it neither starts over nor goes back to the sign-in.
+        let scanner = (flow.topViewController as? PairComputerController)?.pairingScanner
+        root.openScanner()
+        #expect(flow.route == .pairComputer)
+        #expect((flow.topViewController as? PairComputerController)?.pairingScanner === scanner)
     }
 
     private final class ScannerReturnProbe: UIViewController {

@@ -710,7 +710,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@vendor/skill-title-third-party\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@vendor/skill-title-third-party\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -2465,7 +2465,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -2959,7 +2959,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -3443,7 +3443,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -4013,7 +4013,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -4400,7 +4400,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"<review-1>\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"<review-1>\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -4682,7 +4682,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -5032,7 +5032,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -5103,7 +5103,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -5454,7 +5454,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -5902,7 +5902,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-mail\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -6346,7 +6346,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/persona-cron\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/persona-cron\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -6619,7 +6619,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -6669,7 +6669,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"<review-1>\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"<review-1>\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -6720,7 +6720,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"replacement-review-id\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/plugin-api-key\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"replaces\":\"replacement-review-id\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -6963,7 +6963,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/skill-issue-workflow\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@cortexkit/skill-issue-workflow\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -7256,7 +7256,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/flow-board-tidy\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/flow-board-tidy\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],
@@ -7659,7 +7659,7 @@
             "computer": "studio",
             "service": "entorhinal",
             "operation": "catalog.review_prepare",
-            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"package.changelog\"]}",
+            "params": "{\"change\":{\"add\":{\"name\":\"@example/hello-skill\",\"version\":\"1.0.0\"}},\"review\":\"v2\",\"accepts\":[\"picks.packages\",\"picks.grant\",\"flow.growth_text\",\"flow.template_text\",\"flow.template_words\",\"package.changelog\"]}",
             "longest_ms": 120000
           }
         ],

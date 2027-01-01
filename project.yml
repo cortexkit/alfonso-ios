@@ -19,6 +19,41 @@ settings:
     SWIFT_PACKAGE_NAME: alfonso
 # Producer sample pins are verified by scripts/check-sample-pins.py before Swift builds.
 samplePins:
+  chat-list-refused-files-v1:
+    repository: occipital
+    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    tag: chat-list-refused-files-v1
+    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    directory: crates/occipital-app-reader/test-vectors/chat-list-refused-files-v1
+    fixtures: chat-list-refused-files-v1
+  chat-retry-unsent-v2:
+    repository: occipital
+    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    tag: chat-retry-unsent-v2
+    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    directory: crates/occipital-app-reader/test-vectors/chat-retry-unsent-v2
+    fixtures: chat-retry-unsent-v2
+  chat-retry-before-acceptance-v1:
+    repository: occipital
+    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    tag: chat-retry-before-acceptance-v1
+    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    directory: crates/occipital-app-reader/test-vectors/chat-retry-before-acceptance-v1
+    fixtures: chat-retry-before-acceptance-v1
+  chat-list-effort-unavailable-v1:
+    repository: occipital
+    commit: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    tag: chat-list-effort-unavailable-v1
+    tagObject: d568e6dd33a9e4c0dfa7c039c99315af02471f1f
+    directory: crates/occipital-app-reader/test-vectors/chat-list-effort-unavailable-v1
+    fixtures: chat-list-effort-unavailable-v1
+  flows-phone-v1-kind-summary-pretag:
+    repository: basal
+    commit: 08dd68907a99970810c3d1dff26fc92f347e7809
+    tag: flows-phone-v1.16
+    tagObject: 08dd68907a99970810c3d1dff26fc92f347e7809
+    directory: test-vectors/flows-phone-v1-kind-summary-pretag
+    fixtures: flows-phone-v1-kind-summary-pretag
   mc-user-commands-samples-v13:
     repository: magic-context
     commit: 4c1f0ee5176df0b63f3a8c889096056d40858eb5
@@ -70,9 +105,9 @@ samplePins:
     fixtures: folder-choice-v1
   approval-key-standing-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/approval-key-standing-v1
     fixtures: approval-key-standing-v1
   mc-app-read-search-messages-lost-v1:
@@ -84,9 +119,9 @@ samplePins:
     fixtures: mc-app-read-search-messages-lost-v1
   not-confirmed-here-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/not-confirmed-here-v1
     fixtures: not-confirmed-here-v1
   secret-copies-v1:
@@ -105,9 +140,9 @@ samplePins:
     fixtures: vault-recovery-transfer-served-v1
   computer-page-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/computer-page-v1
     fixtures: computer-page-v1
   shown-grants-v1:
@@ -196,16 +231,16 @@ samplePins:
     fixtures: grant-hour-v1
   work-row-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/work-row-v1
     fixtures: work-row-v1
   prefrontal-permission-words-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/prefrontal-permission-words-v1
     fixtures: prefrontal-permission-words-v1
   spend-limit-v1.3:
@@ -217,16 +252,16 @@ samplePins:
     fixtures: spend-limit-v1.3
   chat-commands-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/chat-commands-v1
     fixtures: chat-commands-v1
   agent-details-v2:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/agent-details-v2
     fixtures: agent-details-v2
   config-plan-filed-v1:
@@ -252,16 +287,16 @@ samplePins:
     fixtures: local-speech-v1
   notice-words-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/notice-words-v1
     fixtures: notice-words-v1
   ask-recipient-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/ask-recipient-v1
     fixtures: ask-recipient-v1
   catalog-causes-v1:
@@ -445,37 +480,37 @@ samplePins:
     fixtures: agent-configuration-v1
   agent-configuration-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/agent-configuration-v1
     fixtures: agent-configuration-v1.13
   operator-file-read-vectors-v1.1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/operator-file-read-v1
     fixtures: operator-file-read-v1.1
   reviews-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/reviews-v1
     fixtures: reviews-v1.7
   attachment-upload-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/attachment-upload-v1
     fixtures: attachment-upload-v1.1
   agent-configuration-skills-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/agent-configuration-skills-v1
     fixtures: agent-configuration-skills-v1
   awaited-work-approvals-v1.1:
@@ -1566,114 +1601,114 @@ samplePins:
     fixtures: usage-cache-causes-v1
   config-consent-v3:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/config-consent-v3
     fixtures: config-consent-v3
   config-consent-v5:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/config-consent-v5
     fixtures: config-consent-v5
   config-consent-v6.1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/config-consent-v6.1
     fixtures: config-consent-v6.1
   presence-words-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-words-v1
     fixtures: presence-words-v1
   device-access-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/device-access-v1
     fixtures: device-access-v1
   device-access-v1.1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/device-access-v1.1
     fixtures: device-access-v1.1
   tap-key-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/tap-key-v1
     fixtures: tap-key-vectors-v1.0
   app-version-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/app-version-v1
     fixtures: app-version-v1
   android-proof-v1.1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/android-proof-v1.1
     fixtures: android-proof-vectors-v1.1
   remote-pairing-batch-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/remote-pairing-batch-v1
     fixtures: remote-pairing-batch-v1
   presence-vectors-v1.0:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-v1
     fixtures: callosum-presence-v1
   presence-any-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-any-v1
     fixtures: callosum-presence-any-v1
   presence-any-v1.1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-any-v1.1
     fixtures: callosum-presence-any-v1.1
   presence-review-vectors-v1.0:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-review-vectors-v1.0
     fixtures: presence-review-vectors-v1.0
   presence-marks-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-marks-v1
     fixtures: presence-marks-v1
   config-consent-v2:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/config-consent-v2
     fixtures: config-consent-v2
   config-plan-v1:
@@ -1706,23 +1741,23 @@ samplePins:
     fixtures: config-plan-local-v1.1
   push-plaintext-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/push-plaintext-v1
     fixtures: push-plaintext-v1
   push-sender-keys-v2:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/push-sender-keys-v2
     fixtures: push-sender-keys-v2
   push-sender-keys-v3:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/push-sender-keys-v3
     fixtures: push-sender-keys-v3
   push-auth-vectors-v1.4:
@@ -1739,9 +1774,9 @@ samplePins:
     fixtures: elicitation-push-scope-v1
   module-notice-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/module-notice-v1
     fixtures: module-notice-v1
   artifacts-list-v1:
@@ -2394,23 +2429,23 @@ samplePins:
     fixtures: phone-reader-unreadable-v1
   ask-attachments-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/ask-attachments-v1
     fixtures: ask-attachments-v1
   ask-open-again-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/ask-open-again-v1
     fixtures: ask-open-again-v1
   ask-review-news-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/ask-review-news-v1
     fixtures: ask-review-news-v1
   ask-form-v1.4:
@@ -2446,9 +2481,9 @@ samplePins:
     fixtures: harness-switch-app-v1
   harness-switch-app-v2:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/harness-switch-app-v2
     fixtures: harness-switch-app-v2
   agent-persona-v1.3:
@@ -2459,9 +2494,9 @@ samplePins:
     fixtures: agent-persona-v1
   hire-app-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/hire-app-v1
     fixtures: hire-app-v1
   hire-persona-v1.7:
@@ -2472,16 +2507,16 @@ samplePins:
     fixtures: hire-persona-v1
   held-for-module-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/held-for-module-v1
     fixtures: held-for-module-v1
   module-hooks-permission-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/module-hooks-permission-v1
     fixtures: module-hooks-permission-v1
   ask-dismiss-checked-v1.0:
@@ -2510,9 +2545,9 @@ samplePins:
     fixtures: user-send-refusals-v1
   notice-app-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/notice-app-v1
     fixtures: notice-app-v1
   spend-limit-notice-v1.1:
@@ -2523,9 +2558,9 @@ samplePins:
     fixtures: spend-limit-notice-v1
   wake-records-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/wake-records-v1
     fixtures: wake-records-v1
   flow-notice-vectors-v1:
@@ -2536,16 +2571,16 @@ samplePins:
     fixtures: flow-notice-v1
   user-notice-push-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/user-notice-push-v1
     fixtures: user-notice-push-v1
   agent-message-push-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/agent-message-push-v1
     fixtures: agent-message-push-v1
   tool-views-peer-send-v1.0:
@@ -2592,16 +2627,16 @@ samplePins:
     fixtures: work-graph-v1
   agent-details-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/agent-details-v1
     fixtures: agent-details-v1
   peer-thread-v2:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/peer-thread-v2
     fixtures: peer-thread-v2
   phone-reader-broca-renumber-v1:
@@ -2656,16 +2691,16 @@ samplePins:
     fixtures: mc-user-commands-samples-v8
   share-v2:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/share-v2
     fixtures: share-v2-vectors-v1.1
   presence-result-v1:
     repository: callosum
-    commit: 2bffdb5bf8e1ccf3ace7e75a01d8aede31c1e471
-    tag: v0.1.16
-    tagObject: 75478920b7cd682ad4a08ae254a96cb12dd5209e
+    commit: 87086c51de26f54c4ab306a5e0a5620b835349eb
+    tag: v0.1.18
+    tagObject: 10f5e7d7fb6832f4d4b2e0b3e4b6879e98a79aba
     directory: test-vectors/presence-result-v1
     fixtures: presence-result-v1
   catalog-option-grants-v1:
@@ -3022,9 +3057,9 @@ samplePins:
     fixtures: phone-reader-tool-result-cut-hosts-v2
   fleet-status-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/fleet-status-v1
     fixtures: fleet-status-v1
   plan-change-view-v1.6:
@@ -3100,9 +3135,9 @@ samplePins:
     fixtures: route-head-choices-v1
   runner-head-set-model-v1:
     repository: prefrontal
-    commit: 6e03c5670857da274ecedd4ec1fb837e8c331444
-    tag: v0.1.17
-    tagObject: 6e03c5670857da274ecedd4ec1fb837e8c331444
+    commit: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
+    tag: v0.1.20
+    tagObject: 944c243dc4a406ebf7ed52e8cd229d9e8df325e1
     directory: test-vectors/runner-head-set-model-v1
     fixtures: runner-head-set-model-v1
   avatar-identity-colour-v1:
@@ -3752,6 +3787,7 @@ targets:
           - webcredentials:account.cortexkit.io
           - webcredentials:recovery.cortexkit.io
           - webcredentials:cortexkit.io
+          - applinks:cortexkit.io
         # Lets the sign-in page offer Sign in with Apple, and the Diagnostics
         # page's temporary Apple account check read the account identifier
         # Apple gives this app. App only: neither extension may carry it, and the release script

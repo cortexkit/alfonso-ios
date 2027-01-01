@@ -2609,9 +2609,78 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT
 
-- [hashbrown](https://github.com/rust-lang/hashbrown) 0.17.2
+- [hkdf](https://github.com/RustCrypto/KDFs/) 0.12.4
 
 <a id="license-text-50"></a>
+
+```
+Copyright (c) 2015-2018 Vlad Filippov
+Copyright (c) 2018-2021 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
+- [poly1305](https://github.com/RustCrypto/universal-hashes) 0.8.0
+
+<a id="license-text-51"></a>
+
+```
+Copyright (c) 2015-2019 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
+- [hashbrown](https://github.com/rust-lang/hashbrown) 0.17.2
+
+<a id="license-text-52"></a>
 
 ```
 Copyright (c) 2016 Amanieu d'Antras
@@ -2647,7 +2716,7 @@ DEALINGS IN THE SOFTWARE.
 - [parking\_lot](https://github.com/Amanieu/parking_lot) 0.12.5
 - [parking\_lot\_core](https://github.com/Amanieu/parking_lot) 0.9.12
 
-<a id="license-text-51"></a>
+<a id="license-text-53"></a>
 
 ```
 Copyright (c) 2016 The Rust Project Developers
@@ -2682,7 +2751,7 @@ DEALINGS IN THE SOFTWARE.
 - [indexmap](https://github.com/indexmap-rs/indexmap) 2.14.2
 - [indexmap](https://github.com/indexmap-rs/indexmap) 2.15.0
 
-<a id="license-text-52"></a>
+<a id="license-text-54"></a>
 
 ```
 Copyright (c) 2016--2017
@@ -2716,7 +2785,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [equivalent](https://github.com/indexmap-rs/equivalent) 1.0.3
 
-<a id="license-text-53"></a>
+<a id="license-text-55"></a>
 
 ```
 Copyright (c) 2016--2023
@@ -2750,7 +2819,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [scopeguard](https://github.com/bluss/scopeguard) 1.2.0
 
-<a id="license-text-54"></a>
+<a id="license-text-56"></a>
 
 ```
 Copyright (c) 2016-2019 Ulrik Sverdrup "bluss" and scopeguard developers
@@ -2782,10 +2851,44 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT
 
+- [cipher](https://github.com/RustCrypto/traits) 0.4.4
+
+<a id="license-text-57"></a>
+
+```
+Copyright (c) 2016-2020 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
 - [digest](https://github.com/RustCrypto/traits) 0.10.7
 - [hmac](https://github.com/RustCrypto/MACs) 0.12.1
 
-<a id="license-text-55"></a>
+<a id="license-text-58"></a>
 
 ```
 Copyright (c) 2017 Artyom Pavlov
@@ -2819,7 +2922,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [stable\_deref\_trait](https://github.com/storyyeller/stable_deref_trait) 1.2.1
 
-<a id="license-text-56"></a>
+<a id="license-text-59"></a>
 
 ```
 Copyright (c) 2017 Robert Grosse
@@ -2853,7 +2956,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [arc-swap](https://github.com/vorner/arc-swap) 1.9.5
 
-<a id="license-text-57"></a>
+<a id="license-text-60"></a>
 
 ```
 Copyright (c) 2017 arc-swap developers
@@ -2888,7 +2991,7 @@ DEALINGS IN THE SOFTWARE.
 - [kurbo](https://github.com/linebender/kurbo) 0.13.2
 - [polycool](https://github.com/linebender/kurbo) 0.4.0
 
-<a id="license-text-58"></a>
+<a id="license-text-61"></a>
 
 ```
 Copyright (c) 2018 Raph Levien
@@ -2923,7 +3026,7 @@ DEALINGS IN THE SOFTWARE.
 - [smallvec](https://github.com/smallvec/smallvec) 1.16.6
 - [smallvec](https://github.com/smallvec/smallvec) 1.16.7
 
-<a id="license-text-59"></a>
+<a id="license-text-62"></a>
 
 ```
 Copyright (c) 2018 The Servo Project Developers
@@ -2957,7 +3060,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [svgtypes](https://github.com/linebender/svgtypes) 0.16.2
 
-<a id="license-text-60"></a>
+<a id="license-text-63"></a>
 
 ```
 Copyright (c) 2018 Yevhenii Reizner
@@ -2986,7 +3089,7 @@ THE SOFTWARE.
 
 - [block-buffer](https://github.com/RustCrypto/utils) 0.10.4
 
-<a id="license-text-61"></a>
+<a id="license-text-64"></a>
 
 ```
 Copyright (c) 2018-2019 The RustCrypto Project Developers
@@ -3021,7 +3124,7 @@ DEALINGS IN THE SOFTWARE.
 - [ecdsa](https://github.com/RustCrypto/signatures/tree/master/ecdsa) 0.16.9
 - [rfc6979](https://github.com/RustCrypto/signatures/tree/master/rfc6979) 0.4.0
 
-<a id="license-text-62"></a>
+<a id="license-text-65"></a>
 
 ```
 Copyright (c) 2018-2022 RustCrypto Developers
@@ -3056,7 +3159,7 @@ DEALINGS IN THE SOFTWARE.
 - [ed25519](https://github.com/RustCrypto/signatures/tree/master/ed25519) 2.2.3
 - [signature](https://github.com/RustCrypto/traits/tree/master/signature) 2.2.0
 
-<a id="license-text-63"></a>
+<a id="license-text-66"></a>
 
 ```
 Copyright (c) 2018-2023 RustCrypto Developers
@@ -3088,9 +3191,43 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT
 
+- [opaque-debug](https://github.com/RustCrypto/utils) 0.3.1
+
+<a id="license-text-67"></a>
+
+```
+Copyright (c) 2018-2024 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
 - [getrandom](https://github.com/rust-random/getrandom) 0.2.17
 
-<a id="license-text-64"></a>
+<a id="license-text-68"></a>
 
 ```
 Copyright (c) 2018-2024 The rust-random Project Developers
@@ -3125,7 +3262,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [zeroize](https://github.com/RustCrypto/utils) 1.9.2
 
-<a id="license-text-65"></a>
+<a id="license-text-69"></a>
 
 ```
 Copyright (c) 2018-2026 The RustCrypto Project Developers
@@ -3161,7 +3298,7 @@ DEALINGS IN THE SOFTWARE.
 - [read-fonts](https://github.com/googlefonts/fontations) 0.41.0
 - [skrifa](https://github.com/googlefonts/fontations) 0.44.0
 
-<a id="license-text-66"></a>
+<a id="license-text-70"></a>
 
 ```
 Copyright (c) 2019 Fontations Developers
@@ -3193,10 +3330,79 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT
 
+- [chacha20poly1305](https://github.com/RustCrypto/AEADs/tree/master/chacha20poly1305) 0.10.1
+
+<a id="license-text-71"></a>
+
+```
+Copyright (c) 2019 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
+- [aead](https://github.com/RustCrypto/traits) 0.5.2
+
+<a id="license-text-72"></a>
+
+```
+Copyright (c) 2019 The RustCrypto Project Developers
+Copyright (c) 2019 MobileCoin, LLC
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
 - [tracing](https://github.com/tokio-rs/tracing) 0.1.45
 - [tracing-core](https://github.com/tokio-rs/tracing) 0.1.37
 
-<a id="license-text-67"></a>
+<a id="license-text-73"></a>
 
 ```
 Copyright (c) 2019 Tokio Contributors
@@ -3230,7 +3436,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [pico-args](https://github.com/RazrFalcon/pico-args) 0.5.0
 
-<a id="license-text-68"></a>
+<a id="license-text-74"></a>
 
 ```
 Copyright (c) 2019 Yevhenii Reizner
@@ -3257,9 +3463,77 @@ THE SOFTWARE.
 
 ### MIT
 
+- [universal-hash](https://github.com/RustCrypto/traits) 0.5.1
+
+<a id="license-text-75"></a>
+
+```
+Copyright (c) 2019-2020 RustCrypto Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
+- [chacha20](https://github.com/RustCrypto/stream-ciphers) 0.9.1
+
+<a id="license-text-76"></a>
+
+```
+Copyright (c) 2019-2023 The RustCrypto Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
 - [iana-time-zone](https://github.com/strawlab/iana-time-zone) 0.1.65
 
-<a id="license-text-69"></a>
+<a id="license-text-77"></a>
 
 ```
 Copyright (c) 2020 Andrew D. Straw
@@ -3293,7 +3567,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [zeno](https://github.com/dfrg/zeno) 0.3.3
 
-<a id="license-text-70"></a>
+<a id="license-text-78"></a>
 
 ```
 Copyright (c) 2020 Chad Brokaw
@@ -3327,7 +3601,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [document-features](https://github.com/slint-ui/document-features) 0.2.12
 
-<a id="license-text-71"></a>
+<a id="license-text-79"></a>
 
 ```
 Copyright (c) 2020 Olivier Goffart <ogoffart@sixtyfps.io>
@@ -3355,7 +3629,7 @@ SOFTWARE.
 
 - [litrs](https://github.com/LukasKalbertodt/litrs) 1.1.0
 
-<a id="license-text-72"></a>
+<a id="license-text-80"></a>
 
 ```
 Copyright (c) 2020 Project Developers
@@ -3389,7 +3663,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [memmap2](https://github.com/RazrFalcon/memmap2-rs) 0.9.12
 
-<a id="license-text-73"></a>
+<a id="license-text-81"></a>
 
 ```
 Copyright (c) 2020 Yevhenii Reizner
@@ -3424,7 +3698,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [pollster](https://github.com/zesterer/pollster) 1.0.3
 
-<a id="license-text-74"></a>
+<a id="license-text-82"></a>
 
 ```
 Copyright (c) 2020-2021 Joshua Barretto
@@ -3458,7 +3732,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [elliptic-curve](https://github.com/RustCrypto/traits/tree/master/elliptic-curve) 0.13.8
 
-<a id="license-text-75"></a>
+<a id="license-text-83"></a>
 
 ```
 Copyright (c) 2020-2022 RustCrypto Developers
@@ -3492,7 +3766,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [const-oid](https://github.com/RustCrypto/formats/tree/master/const-oid) 0.9.6
 
-<a id="license-text-76"></a>
+<a id="license-text-84"></a>
 
 ```
 Copyright (c) 2020-2022 The RustCrypto Project Developers
@@ -3527,7 +3801,7 @@ DEALINGS IN THE SOFTWARE.
 - [p256](https://github.com/RustCrypto/elliptic-curves/tree/master/p256) 0.13.2
 - [primeorder](https://github.com/RustCrypto/elliptic-curves/tree/master/primeorder) 0.13.6
 
-<a id="license-text-77"></a>
+<a id="license-text-85"></a>
 
 ```
 Copyright (c) 2020-2023 RustCrypto Developers
@@ -3561,7 +3835,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [der](https://github.com/RustCrypto/formats/tree/master/der) 0.7.10
 
-<a id="license-text-78"></a>
+<a id="license-text-86"></a>
 
 ```
 Copyright (c) 2020-2023 The RustCrypto Project Developers
@@ -3595,7 +3869,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [cpufeatures](https://github.com/RustCrypto/utils) 0.2.17
 
-<a id="license-text-79"></a>
+<a id="license-text-87"></a>
 
 ```
 Copyright (c) 2020-2025 The RustCrypto Project Developers
@@ -3629,7 +3903,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [crypto-common](https://github.com/RustCrypto/traits) 0.1.6
 
-<a id="license-text-80"></a>
+<a id="license-text-88"></a>
 
 ```
 Copyright (c) 2021 RustCrypto Developers
@@ -3663,7 +3937,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [crypto-bigint](https://github.com/RustCrypto/crypto-bigint) 0.5.5
 
-<a id="license-text-81"></a>
+<a id="license-text-89"></a>
 
 ```
 Copyright (c) 2021 The RustCrypto Project Developers
@@ -3697,7 +3971,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [sec1](https://github.com/RustCrypto/formats/tree/master/sec1) 0.7.3
 
-<a id="license-text-82"></a>
+<a id="license-text-90"></a>
 
 ```
 Copyright (c) 2021-2022 The RustCrypto Project Developers
@@ -3731,7 +4005,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [spki](https://github.com/RustCrypto/formats/tree/master/spki) 0.7.3
 
-<a id="license-text-83"></a>
+<a id="license-text-91"></a>
 
 ```
 Copyright (c) 2021-2023 The RustCrypto Project Developers
@@ -3763,9 +4037,44 @@ DEALINGS IN THE SOFTWARE.
 
 ### MIT
 
+- [inout](https://github.com/RustCrypto/utils) 0.1.4
+
+<a id="license-text-92"></a>
+
+```
+Copyright (c) 2022 The RustCrypto Project Developers
+Copyright (c) 2022 Artyom Pavlov
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+```
+
+### MIT
+
 - [strict-num](https://github.com/RazrFalcon/strict-num) 0.1.1
 
-<a id="license-text-84"></a>
+<a id="license-text-93"></a>
 
 ```
 Copyright (c) 2022 Yevhenii Reizner
@@ -3793,7 +4102,7 @@ THE SOFTWARE.
 
 - [cursor-icon](https://github.com/rust-windowing/cursor-icon) 1.2.0
 
-<a id="license-text-85"></a>
+<a id="license-text-94"></a>
 
 ```
 Copyright (c) 2023 Kirill Chibisov
@@ -3821,7 +4130,7 @@ SOFTWARE.
 
 - [bit-vec](https://github.com/contain-rs/bit-vec) 0.9.1
 
-<a id="license-text-86"></a>
+<a id="license-text-95"></a>
 
 ```
 Copyright (c) 2023 The Rust Project Developers
@@ -3855,7 +4164,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [bit-set](https://github.com/contain-rs/bit-set) 0.10.0
 
-<a id="license-text-87"></a>
+<a id="license-text-96"></a>
 
 ```
 Copyright (c) 2026 The Rust Project Developers
@@ -3891,7 +4200,7 @@ DEALINGS IN THE SOFTWARE.
 - [libc](https://github.com/rust-lang/libc) 0.2.191
 - [libc](https://github.com/rust-lang/libc) 0.2.192
 
-<a id="license-text-88"></a>
+<a id="license-text-97"></a>
 
 ```
 Copyright (c) The Rust Project Developers
@@ -3925,7 +4234,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [idna\_adapter](https://github.com/hsivonen/idna_adapter) 1.2.2
 
-<a id="license-text-89"></a>
+<a id="license-text-98"></a>
 
 ```
 Copyright (c) The rust-url developers
@@ -3959,7 +4268,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [arrayvec](https://github.com/bluss/arrayvec) 0.7.9
 
-<a id="license-text-90"></a>
+<a id="license-text-99"></a>
 
 ```
 Copyright (c) Ulrik Sverdrup "bluss" 2015-2023
@@ -3993,7 +4302,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [synstructure](https://github.com/mystor/synstructure) 0.14.0
 
-<a id="license-text-91"></a>
+<a id="license-text-100"></a>
 
 ```
 Copyright 2016 Nika Layzell
@@ -4010,7 +4319,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 - [resvg](https://github.com/linebender/resvg) 0.46.0
 - [usvg](https://github.com/linebender/resvg) 0.46.0
 
-<a id="license-text-92"></a>
+<a id="license-text-101"></a>
 
 ```
 Copyright 2017 the Resvg Authors
@@ -4044,7 +4353,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [rand\_core](https://github.com/rust-random/rand) 0.6.4
 
-<a id="license-text-93"></a>
+<a id="license-text-102"></a>
 
 ```
 Copyright 2018 Developers of the Rand project
@@ -4081,7 +4390,7 @@ DEALINGS IN THE SOFTWARE.
 - [parley](https://github.com/linebender/parley) 0.12.0
 - [parley\_data](https://github.com/linebender/parley) 0.12.0
 
-<a id="license-text-94"></a>
+<a id="license-text-103"></a>
 
 ```
 Copyright 2020 the Parley Authors
@@ -4115,7 +4424,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [parley\_emoji](https://github.com/linebender/parley) 0.12.0
 
-<a id="license-text-95"></a>
+<a id="license-text-104"></a>
 
 ```
 Copyright 2020 the Parley Authors
@@ -4154,7 +4463,7 @@ DEALINGS IN THE SOFTWARE.
 - [zerocopy-derive](https://github.com/google/zerocopy) 0.8.65
 - [zerocopy-derive](https://github.com/google/zerocopy) 0.8.66
 
-<a id="license-text-96"></a>
+<a id="license-text-105"></a>
 
 ```
 Copyright 2023 The Fuchsia Authors
@@ -4189,7 +4498,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [fontique](https://github.com/linebender/parley) 0.12.0
 
-<a id="license-text-97"></a>
+<a id="license-text-106"></a>
 
 ```
 Copyright 2024 the Parley Authors
@@ -4223,7 +4532,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [parley\_engine](https://github.com/linebender/parley) 0.12.0
 
-<a id="license-text-98"></a>
+<a id="license-text-107"></a>
 
 ```
 Copyright 2025 the Parley Authors
@@ -4258,7 +4567,7 @@ DEALINGS IN THE SOFTWARE.
 - [utf8\_iter](https://github.com/hsivonen/utf8_iter) 1.1.0
 - [utf\_types](https://github.com/hsivonen/utf_types) 1.0.0
 
-<a id="license-text-99"></a>
+<a id="license-text-108"></a>
 
 ```
 Copyright Mozilla Foundation
@@ -4292,7 +4601,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [jpeg-decoder](https://github.com/image-rs/jpeg-decoder) 0.3.2
 
-<a id="license-text-100"></a>
+<a id="license-text-109"></a>
 
 ```
 MIT License
@@ -4322,7 +4631,7 @@ SOFTWARE.
 
 - [static\_assertions](https://github.com/nvzqz/static-assertions-rs) 1.1.0
 
-<a id="license-text-101"></a>
+<a id="license-text-110"></a>
 
 ```
 MIT License
@@ -4353,7 +4662,7 @@ SOFTWARE.
 - [crc32fast](https://github.com/srijs/rust-crc32fast) 1.5.0
 - [crc32fast](https://github.com/srijs/rust-crc32fast) 1.5.6
 
-<a id="license-text-102"></a>
+<a id="license-text-111"></a>
 
 ```
 MIT License
@@ -4384,7 +4693,7 @@ SOFTWARE.
 - [bytemuck](https://github.com/Lokathor/bytemuck) 1.25.2
 - [bytemuck\_derive](https://github.com/Lokathor/bytemuck) 1.12.1
 
-<a id="license-text-103"></a>
+<a id="license-text-112"></a>
 
 ```
 MIT License
@@ -4402,7 +4711,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - [rgb](https://github.com/kornelski/rust-rgb) 0.8.53
 
-<a id="license-text-104"></a>
+<a id="license-text-113"></a>
 
 ```
 MIT License
@@ -4432,7 +4741,7 @@ SOFTWARE.
 
 - [raw-window-handle](https://github.com/rust-windowing/raw-window-handle) 0.6.2
 
-<a id="license-text-105"></a>
+<a id="license-text-114"></a>
 
 ```
 MIT License
@@ -4469,7 +4778,7 @@ SOFTWARE.
 - [wgpu-naga-bridge](https://github.com/gfx-rs/wgpu) 30.0.2
 - [wgpu-types](https://github.com/gfx-rs/wgpu) 30.0.2
 
-<a id="license-text-106"></a>
+<a id="license-text-115"></a>
 
 ```
 MIT License
@@ -4497,9 +4806,9 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
-<a id="license-text-107"></a>
+<a id="license-text-116"></a>
 
 ```
 MIT License
@@ -4588,7 +4897,7 @@ SOFTWARE.
   This package has no license file. The standard text is shown.
   Copyright holders: Alice Cecile \<alice.i.cecile@gmail.com\>, Johnathan Kelley \<jkelleyrtp@gmail.com\>, Nico Burns \<nico@nicoburns.com\>.
 
-<a id="license-text-108"></a>
+<a id="license-text-117"></a>
 
 ```
 MIT License
@@ -4615,7 +4924,7 @@ USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [simd-adler32](https://github.com/mcountryman/simd-adler32) 0.3.10
 
-<a id="license-text-109"></a>
+<a id="license-text-118"></a>
 
 ```
 MIT License
@@ -4646,7 +4955,7 @@ SOFTWARE.
 - [zune-core](https://github.com/etemesi254/zune-image) 0.5.5
 - [zune-jpeg](https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg) 0.5.17
 
-<a id="license-text-110"></a>
+<a id="license-text-119"></a>
 
 ```
 MIT License
@@ -4677,7 +4986,7 @@ SOFTWARE.
 - [miniz\_oxide](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) 0.8.9
 - [miniz\_oxide](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) 0.9.1
 
-<a id="license-text-111"></a>
+<a id="license-text-120"></a>
 
 ```
 MIT License
@@ -4712,7 +5021,7 @@ SOFTWARE.
 - [miniz\_oxide](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) 0.8.9
 - [miniz\_oxide](https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide) 0.9.1
 
-<a id="license-text-112"></a>
+<a id="license-text-121"></a>
 
 ```
 MIT License
@@ -4747,7 +5056,7 @@ SOFTWARE.
 - [image](https://github.com/image-rs/image) 0.25.10
 - [image-webp](https://github.com/image-rs/image-webp) 0.2.5
 
-<a id="license-text-113"></a>
+<a id="license-text-122"></a>
 
 ```
 MIT License
@@ -4782,7 +5091,7 @@ DEALINGS IN THE SOFTWARE.
 - [half](https://github.com/VoidStarKat/half-rs) 2.7.1
 - [linebender\_resource\_handle](https://github.com/linebender/raw_resource_handle) 0.1.1
 
-<a id="license-text-114"></a>
+<a id="license-text-123"></a>
 
 ```
 MIT License
@@ -4810,7 +5119,7 @@ SOFTWARE.
 
 - [imagesize](https://github.com/Roughsketch/imagesize) 0.14.0
 
-<a id="license-text-115"></a>
+<a id="license-text-124"></a>
 
 ```
 MIT License
@@ -4840,7 +5149,7 @@ SOFTWARE.
 
 - [rustc-hash](https://github.com/rust-lang/rustc-hash) 2.1.5
 
-<a id="license-text-116"></a>
+<a id="license-text-125"></a>
 
 ```
 Permission is hereby granted, free of charge, to any
@@ -4900,7 +5209,7 @@ DEALINGS IN THE SOFTWARE.
 - [unicode-ident](https://github.com/dtolnay/unicode-ident) 1.0.27
 - [zmij](https://github.com/dtolnay/zmij) 1.0.23
 
-<a id="license-text-117"></a>
+<a id="license-text-126"></a>
 
 ```
 Permission is hereby granted, free of charge, to any
@@ -4933,7 +5242,7 @@ DEALINGS IN THE SOFTWARE.
 - [raw-window-metal](https://github.com/rust-windowing/raw-window-metal) 1.1.0
 - [serde\_jcs](https://github.com/l1h3r/serde_jcs) 0.2.0
 
-<a id="license-text-118"></a>
+<a id="license-text-127"></a>
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -4959,7 +5268,7 @@ SOFTWARE.
 
 - [tinyvec](https://github.com/Lokathor/tinyvec) 1.13.3
 
-<a id="license-text-119"></a>
+<a id="license-text-128"></a>
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
@@ -4973,7 +5282,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 - [pulldown-cmark](https://github.com/raphlinus/pulldown-cmark) 0.13.5
 
-<a id="license-text-120"></a>
+<a id="license-text-129"></a>
 
 ```
 The MIT License
@@ -5003,7 +5312,7 @@ THE SOFTWARE.
 
 - [tracing-core](https://github.com/tokio-rs/tracing) 0.1.37
 
-<a id="license-text-121"></a>
+<a id="license-text-130"></a>
 
 ```
 The MIT License (MIT)
@@ -5033,7 +5342,7 @@ SOFTWARE.
 
 - [typenum](https://github.com/paholg/typenum) 1.20.1
 
-<a id="license-text-122"></a>
+<a id="license-text-131"></a>
 
 ```
 The MIT License (MIT)
@@ -5063,7 +5372,7 @@ SOFTWARE.
 
 - [base64](https://github.com/marshallpierce/rust-base64) 0.22.1
 
-<a id="license-text-123"></a>
+<a id="license-text-132"></a>
 
 ```
 The MIT License (MIT)
@@ -5096,7 +5405,7 @@ THE SOFTWARE.
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.3
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.4
 
-<a id="license-text-124"></a>
+<a id="license-text-133"></a>
 
 ```
 The MIT License (MIT)
@@ -5126,7 +5435,7 @@ THE SOFTWARE.
 
 - [gif](https://github.com/image-rs/image-gif) 0.14.2
 
-<a id="license-text-125"></a>
+<a id="license-text-134"></a>
 
 ```
 The MIT License (MIT)
@@ -5156,7 +5465,7 @@ SOFTWARE.
 
 - [color\_quant](https://github.com/image-rs/color_quant.git) 1.1.0
 
-<a id="license-text-126"></a>
+<a id="license-text-135"></a>
 
 ```
 The MIT License (MIT)
@@ -5186,7 +5495,7 @@ SOFTWARE.
 
 - [ff](https://github.com/zkcrypto/ff) 0.13.1
 
-<a id="license-text-127"></a>
+<a id="license-text-136"></a>
 
 ```
 The MIT License (MIT)
@@ -5216,7 +5525,7 @@ THE SOFTWARE.
 
 - [simplecss](https://github.com/linebender/simplecss) 0.2.2
 
-<a id="license-text-128"></a>
+<a id="license-text-137"></a>
 
 ```
 The MIT License (MIT)
@@ -5246,7 +5555,7 @@ SOFTWARE.
 
 - [roxmltree](https://github.com/RazrFalcon/roxmltree) 0.21.3
 
-<a id="license-text-129"></a>
+<a id="license-text-138"></a>
 
 ```
 The MIT License (MIT)
@@ -5276,7 +5585,7 @@ SOFTWARE.
 
 - [xmlwriter](https://github.com/RazrFalcon/xmlwriter) 0.1.0
 
-<a id="license-text-130"></a>
+<a id="license-text-139"></a>
 
 ```
 The MIT License (MIT)
@@ -5307,7 +5616,7 @@ SOFTWARE.
 - [crossbeam-queue](https://github.com/crossbeam-rs/crossbeam) 0.3.14
 - [crossbeam-utils](https://github.com/crossbeam-rs/crossbeam) 0.8.23
 
-<a id="license-text-131"></a>
+<a id="license-text-140"></a>
 
 ```
 The MIT License (MIT)
@@ -5343,7 +5652,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [harfrust](https://github.com/harfbuzz/harfrust) 0.12.0
 
-<a id="license-text-132"></a>
+<a id="license-text-141"></a>
 
 ```
 The MIT License (MIT)
@@ -5374,7 +5683,7 @@ SOFTWARE.
 
 - [weezl](https://github.com/image-rs/weezl) 0.1.12
 
-<a id="license-text-133"></a>
+<a id="license-text-142"></a>
 
 ```
 The MIT License (MIT)
@@ -5405,7 +5714,7 @@ SOFTWARE.
 
 - [generic-array](https://github.com/fizyk20/generic-array.git) 0.14.9
 
-<a id="license-text-134"></a>
+<a id="license-text-143"></a>
 
 ```
 The MIT License (MIT)
@@ -5436,7 +5745,7 @@ SOFTWARE.
 - [constant\_time\_eq](https://github.com/cesarb/constant_time_eq) 0.4.2
 - [constant\_time\_eq](https://codeberg.org/cesarb/constant_time_eq) 0.6.2
 
-<a id="license-text-135"></a>
+<a id="license-text-144"></a>
 
 ```
 Permission is hereby granted, free of charge, to any person obtaining a
@@ -5461,7 +5770,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - [unicode-ident](https://github.com/dtolnay/unicode-ident) 1.0.27
 - [unicode-normalization](https://github.com/unicode-rs/unicode-normalization) 0.1.26
 
-<a id="license-text-136"></a>
+<a id="license-text-145"></a>
 
 ```
 UNICODE LICENSE V3
@@ -5530,7 +5839,7 @@ authorization of the copyright holder.
 - [zerovec](https://github.com/unicode-org/icu4x) 0.11.9
 - [zerovec-derive](https://github.com/unicode-org/icu4x) 0.11.7
 
-<a id="license-text-137"></a>
+<a id="license-text-146"></a>
 
 ```
 UNICODE LICENSE V3
@@ -5585,7 +5894,7 @@ ICU 1.8.1 to ICU 57.1 © 1995-2016 International Business Machines Corporation a
 
 - [slotmap](https://github.com/orlp/slotmap) 1.1.1
 
-<a id="license-text-138"></a>
+<a id="license-text-147"></a>
 
 ```
 Copyright (c) 2021 Orson Peters <orsonpeters@gmail.com>
@@ -5613,7 +5922,7 @@ the following restrictions:
 
 - [foldhash](https://github.com/orlp/foldhash) 0.2.0
 
-<a id="license-text-139"></a>
+<a id="license-text-148"></a>
 
 ```
 Copyright (c) 2024 Orson Peters
@@ -5639,11 +5948,43 @@ the following restrictions:
 
 ### MIT
 
+- [add-computer-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
+
+../../LICENSE
+
+<a id="license-text-149"></a>
+
+```
+MIT License
+
+Copyright (c) 2026 Ufuk Altinok
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+### MIT
+
 - [aft-secret-rules](https://crates.io/crates/aft-secret-rules/0.74.1) 0.74.1
 
 licenses/public-suffix-list.txt
 
-<a id="license-text-140"></a>
+<a id="license-text-150"></a>
 
 ```
 Mozilla Public License Version 2.0
@@ -6023,67 +6364,43 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-<a id="license-text-141"></a>
-
-```
-MIT License
-
-Copyright (c) 2026 Ufuk Altinok
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+[License text](#license-text-149)
 
 ### MIT
 
-- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [automations-page](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [automations-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception
 
@@ -6091,7 +6408,7 @@ SOFTWARE.
 
 LICENSE\_A2
 
-<a id="license-text-142"></a>
+<a id="license-text-151"></a>
 
 ```
 
@@ -6300,7 +6617,7 @@ LICENSE\_A2
 
 LICENSE\_A2LLVM
 
-<a id="license-text-143"></a>
+<a id="license-text-152"></a>
 
 ```
                                  Apache License
@@ -6526,7 +6843,7 @@ Software.
 
 LICENSE\_CC0
 
-<a id="license-text-144"></a>
+<a id="license-text-153"></a>
 
 ```
 Creative Commons Legal Code
@@ -6658,27 +6975,27 @@ express Statement of Purpose.
 
 LICENSE\_A2
 
-[License text](#license-text-142)
+[License text](#license-text-151)
 
 LICENSE\_A2LLVM
 
-[License text](#license-text-143)
+[License text](#license-text-152)
 
 LICENSE\_CC0
 
-[License text](#license-text-144)
+[License text](#license-text-153)
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 tests/pages/notices.de.txt
 
-<a id="license-text-145"></a>
+<a id="license-text-154"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -6686,6 +7003,12 @@ Only the titles, on a phone, from Studio
 „Key Guard“ wurde auf Studio ausgeschaltet
 „Key Guard“ wurde von Studio entfernt
 Die Persona von Mara ist auf Studio nicht mehr installiert.
+Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehmen
+Mara macht im neuesten Chat weiter.
+Mara kann im neuesten Chat noch nicht weitermachen.
+Der neueste Chat von Mara wurde noch nicht gefunden.
+Mara kann noch nicht weitermachen.
+Mara bleibt im jetzigen Chat.
 Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehmen
 Der Chat von Mara ist nicht gestartet
 Der Chat von Mara lehnt Nachrichten ab
@@ -6719,6 +7042,7 @@ Ausgabenlimit reicht vielleicht nicht für den nächsten Schritt: $5.00 pro Tag
 Ausgabenlimit aufgebraucht: $5.00 pro Monat
 Ein Hilfsagent von Mara kommt nicht weiter
 Arbeit wartet auf ein freies Modell
+Die Arbeit wartet auf deine Entscheidung zu einem Schlüssel mit Abrechnung pro Nutzung.
 Arbeit wartet, bis Example Model wieder frei ist
 Mara steckt beim Wechsel zu Claude Code fest
 Claude Code ist noch nicht bereit für Mara
@@ -6834,6 +7158,31 @@ Mara, Sable, Wren und noch 4 können auf Studio gerade keine Nachrichten annehme
 --- on a phone, from a computer without a name
 Mara, Sable, Wren und noch 4 können auf einem deiner Computer gerade keine Nachrichten annehmen
     Die Daten des Computers wurden kopiert oder wiederhergestellt, und CortexKit muss noch bestätigen, welche Fonsos auf ihm arbeiten. Nachrichten warten bis dahin. Sorg dafür, dass der Computer online ist. Falls es so bleibt, sieh nach, ob es ein Update gibt.
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara macht im neuesten Chat weiter.
+    Nach dem Zurücksetzen auf einen früheren Stand kannte CortexKit nur einen älteren Chat von Mara. Inzwischen hat CortexKit den neuesten Chat gefunden, und Mara arbeitet dort weiter.
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara kann im neuesten Chat noch nicht weitermachen.
+    CortexKit wurde auf einen früheren Stand zurückgesetzt. Mara muss zurück in den neuesten Chat, doch das Programm, in dem er läuft, kann ihn noch nicht fortsetzen. Nachrichten an Mara bleiben in der Warteschlange. CortexKit versucht es weiter.
+
+=== fonso-newest-chat-not-found
+--- on that computer
+Der neueste Chat von Mara wurde noch nicht gefunden.
+    Seit dem Zurücksetzen auf einen früheren Stand kennt CortexKit nur einen älteren, bereits beendeten Chat von Mara. Nachrichten an Mara bleiben in der Warteschlange, und CortexKit sucht jede Stunde erneut. Falls Mara auf einem anderen deiner Computer gearbeitet hat, schalte den Computer ein.
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara kann noch nicht weitermachen.
+    Nach dem Zurücksetzen auf einen früheren Stand muss CortexKit erst herausfinden, welcher Chat von Mara der neueste ist. Das zuständige Programm antwortet noch nicht. Nachrichten an Mara bleiben in der Warteschlange, und CortexKit fragt weiter nach.
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara bleibt im jetzigen Chat.
+    Du hast den neueren Chat gewählt, aber er ist nicht mehr da. Mara macht im jetzigen Chat weiter.
 
 === fonso-chat-missing
 --- on that computer
@@ -7092,6 +7441,11 @@ Ein Hilfsagent von Mara kommt nicht weiter
 --- on that computer
 Arbeit wartet auf ein freies Modell
     Eine Aufgabe wartet seit 27 Dec, 09:50. Alle Modelle, die für diese Arbeit erlaubt sind, sind beschäftigt oder haben ihr Limit erreicht. Nächster Versuch: 27 Dec, 10:10. Die Arbeit geht von selbst weiter.
+
+=== work-waits-for-paid-choice
+--- on that computer
+Die Arbeit wartet auf deine Entscheidung zu einem Schlüssel mit Abrechnung pro Nutzung.
+    Das einzige Modell, das diese Arbeit erledigen könnte, braucht einen Schlüssel, bei dem du für jede Nutzung zahlst. Entscheide unter „Anmeldungen und Schlüssel“, ob Fonsos ihn verwenden dürfen. Ohne deine Zustimmung wartet die Arbeit weiter.
 
 === work-waits-for-room
 --- on that computer
@@ -7919,7 +8273,7 @@ Eine Arbeit von Mara kommt nicht weiter
 
 tests/pages/notices.en.txt
 
-<a id="license-text-146"></a>
+<a id="license-text-155"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -7927,6 +8281,12 @@ Only the titles, on a phone, from Studio
 Key Guard was turned off on Studio.
 Key Guard was removed from Studio.
 Mara’s persona isn’t installed on Studio any more.
+Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
+Mara goes on in its newest chat.
+Mara can’t go on in its newest chat yet.
+Mara’s newest chat can’t be found.
+Mara can’t go on yet.
+Mara stays in its current chat.
 Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
 Mara’s chat didn’t start.
 Mara’s chat refuses its messages.
@@ -7960,6 +8320,7 @@ Your spending limit of $5.00 a day may not be enough for the next step.
 Your spending limit of $5.00 a month is used up.
 A worker of Mara is stuck.
 Work waits for room on a model.
+Work waits for your decision about a pay-per-use key.
 Work waits for room on Example Model.
 Mara’s change to Claude Code stopped halfway.
 Claude Code isn’t ready for Mara yet.
@@ -8075,6 +8436,31 @@ Mara, Sable, Wren and 4 more can’t take messages on Studio right now.
 --- on a phone, from a computer without a name
 Mara, Sable, Wren and 4 more can’t take messages on one of your computers right now.
     The computer’s data was copied or restored, and CortexKit still has to confirm which Fonsos work on it. Messages wait until then. Make sure that the computer is online. If it stays like this, check for updates.
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara goes on in its newest chat.
+    After CortexKit went back to an older state, it knew only an older chat of Mara. It has found the newest one, and Mara works there now.
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara can’t go on in its newest chat yet.
+    After CortexKit went back to an older state, Mara has to change over to its newest chat, and the program that runs that chat doesn’t accept the change yet. Its messages wait, and CortexKit keeps trying.
+
+=== fonso-newest-chat-not-found
+--- on that computer
+Mara’s newest chat can’t be found.
+    After CortexKit went back to an older state, it knows only an older chat of Mara, which has ended. Its messages wait, and CortexKit looks again every hour. If Mara worked on another of your computers, start that computer.
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara can’t go on yet.
+    CortexKit went back to an older state, so it first has to find out which chat of Mara is the newest. The program that knows it doesn’t answer yet. The messages for Mara wait, and CortexKit keeps asking.
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara stays in its current chat.
+    You chose the newer chat, but it isn’t there any more. Mara goes on in its current chat.
 
 === fonso-chat-missing
 --- on that computer
@@ -8333,6 +8719,11 @@ A worker of Mara is stuck.
 --- on that computer
 Work waits for room on a model.
     One task has waited since 27 Dec, 09:50, because every model that this work may use is used up or busy. The next try is at 27 Dec, 10:10, and the work goes on by itself.
+
+=== work-waits-for-paid-choice
+--- on that computer
+Work waits for your decision about a pay-per-use key.
+    The only model that could do it uses a key where you pay for each use. Decide on the page “Sign-ins & keys” whether Fonsos may use it. Without your yes, the work goes on waiting.
 
 === work-waits-for-room
 --- on that computer
@@ -9160,7 +9551,7 @@ Some work of Mara is stuck.
 
 tests/pages/notices.es.txt
 
-<a id="license-text-147"></a>
+<a id="license-text-156"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -9168,6 +9559,12 @@ Only the titles, on a phone, from Studio
 «Key Guard» se desactivó en Studio
 «Key Guard» se quitó de Studio
 La «persona» de Mara ya no está instalada en Studio.
+Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
+Mara sigue en su chat más reciente.
+Mara todavía no puede seguir en su chat más reciente.
+Aún no se ha encontrado el chat más reciente de Mara.
+Mara todavía no puede seguir.
+Mara se queda en su chat actual.
 Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
 El chat de Mara no se inició
 El chat de Mara rechaza los mensajes
@@ -9201,6 +9598,7 @@ El siguiente paso puede superar lo que queda. Límite de gasto: $5.00 al día
 Límite de gasto agotado: $5.00 al mes
 Un agente auxiliar de Mara no avanza
 Hay trabajo esperando un modelo libre
+Hay trabajo pendiente de tu decisión sobre una clave de pago por uso.
 Hay trabajo esperando a que Example Model quede libre
 El cambio de Mara a Claude Code se quedó a medias
 Claude Code aún no puede recibir a Mara
@@ -9316,6 +9714,31 @@ Mara, Sable, Wren y 4 más no pueden recibir mensajes en Studio ahora mismo
 --- on a phone, from a computer without a name
 Mara, Sable, Wren y 4 más no pueden recibir mensajes en uno de tus equipos ahora mismo
     Los datos del equipo se copiaron o restauraron, y CortexKit todavía tiene que confirmar qué Fonsos trabajan en él. Los mensajes esperan hasta entonces. Asegúrate de que el equipo esté en línea. Si la situación no cambia, busca actualizaciones.
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara sigue en su chat más reciente.
+    Al volver a un estado anterior, CortexKit solo tenía constancia de un chat anterior de Mara. Ya ha encontrado el más reciente y Mara ha retomado el trabajo allí.
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara todavía no puede seguir en su chat más reciente.
+    CortexKit volvió a un estado anterior. Mara tiene que retomar su chat más reciente, pero el programa que lo lleva aún no puede reanudarlo. Los mensajes para Mara quedan pendientes de entrega y CortexKit sigue intentándolo.
+
+=== fonso-newest-chat-not-found
+--- on that computer
+Aún no se ha encontrado el chat más reciente de Mara.
+    Al volver a un estado anterior, CortexKit solo tiene constancia de un chat anterior de Mara que ya terminó. Los mensajes para Mara quedan pendientes de entrega y CortexKit vuelve a buscar cada hora. Si Mara trabajó en otro de tus equipos, enciéndelo.
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara todavía no puede seguir.
+    Al volver a un estado anterior, CortexKit tiene que averiguar cuál es el chat más reciente de Mara, pero el programa que puede indicárselo aún no responde. Los mensajes para Mara quedan pendientes de entrega y CortexKit sigue intentando obtener una respuesta.
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara se queda en su chat actual.
+    Elegiste el chat más reciente, pero ya no está. Mara sigue en su chat actual.
 
 === fonso-chat-missing
 --- on that computer
@@ -9574,6 +9997,11 @@ Un agente auxiliar de Mara no avanza
 --- on that computer
 Hay trabajo esperando un modelo libre
     Hay una tarea en espera. Inicio de la espera: 27 Dec, 09:50. Todos los modelos que puede usar este trabajo están ocupados o han agotado su límite. Próximo intento: 27 Dec, 10:10. El trabajo continuará por sí solo.
+
+=== work-waits-for-paid-choice
+--- on that computer
+Hay trabajo pendiente de tu decisión sobre una clave de pago por uso.
+    El único modelo que puede hacer este trabajo necesita una clave por la que pagas cada vez que se usa. Decide en «Sesiones y claves de API» si los Fonsos pueden usarla. Sin tu autorización, el trabajo seguirá en espera.
 
 === work-waits-for-room
 --- on that computer
@@ -10401,7 +10829,7 @@ Un trabajo de Mara no avanza
 
 tests/pages/notices.fr.txt
 
-<a id="license-text-148"></a>
+<a id="license-text-157"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -10409,6 +10837,12 @@ Only the titles, on a phone, from Studio
 La fonction « Key Guard » a été désactivée sur Studio
 La fonction « Key Guard » a été retirée de Studio
 Le persona de Mara n’est plus installé sur Studio.
+Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pour le moment
+Mara continue dans sa discussion la plus récente.
+Mara ne peut pas encore continuer dans sa discussion la plus récente.
+La discussion la plus récente de Mara n’a pas encore été retrouvée.
+Mara ne peut pas encore continuer.
+Mara reste dans sa discussion actuelle.
 Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pour le moment
 La discussion de Mara n’a pas démarré
 La discussion de Mara refuse les messages
@@ -10442,6 +10876,7 @@ Limite de dépenses peut-être insuffisante pour la prochaine étape : $5.00 pa
 Limite de dépenses épuisée : $5.00 par mois
 Un agent auxiliaire de Mara n’avance plus
 Du travail attend qu’un modèle se libère
+Le travail est en attente de votre décision concernant une clé facturée à l’utilisation.
 Du travail attend, car Example Model n’est pas libre
 Le passage de Mara à Claude Code s’est arrêté à mi-chemin
 Claude Code n’est pas encore prêt pour Mara
@@ -10557,6 +10992,31 @@ Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur Studio pou
 --- on a phone, from a computer without a name
 Mara, Sable, Wren et 4 autres ne peuvent pas recevoir de messages sur l’un de vos ordinateurs pour le moment
     Les données de l’ordinateur ont été copiées ou restaurées, et CortexKit doit encore confirmer quels Fonsos y travaillent. Les messages attendent cette confirmation. Vérifiez que l’ordinateur est en ligne. Si la situation ne change pas, recherchez les mises à jour.
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara continue dans sa discussion la plus récente.
+    En revenant à un état antérieur, CortexKit ne connaissait plus qu’une ancienne discussion de Mara. CortexKit a retrouvé la plus récente et Mara y travaille de nouveau.
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara ne peut pas encore continuer dans sa discussion la plus récente.
+    CortexKit est revenu à un état antérieur. Mara doit reprendre sa discussion la plus récente, mais le programme qui la gère ne le permet pas encore. Les messages destinés à Mara restent en attente et CortexKit continue d’essayer.
+
+=== fonso-newest-chat-not-found
+--- on that computer
+La discussion la plus récente de Mara n’a pas encore été retrouvée.
+    Depuis son retour à un état antérieur, CortexKit ne connaît plus qu’une ancienne discussion de Mara, déjà terminée. Les messages destinés à Mara restent en attente et CortexKit relance la recherche toutes les heures. Si Mara a travaillé sur un autre de vos ordinateurs, allumez-le.
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara ne peut pas encore continuer.
+    Après son retour à un état antérieur, CortexKit doit d’abord déterminer quelle discussion de Mara est la plus récente. Le programme qui détient cette information n’a pas encore répondu. Les messages destinés à Mara restent en attente et CortexKit continue de l’interroger.
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara reste dans sa discussion actuelle.
+    Vous avez choisi la discussion plus récente, mais elle n’est plus là. Mara continue dans sa discussion actuelle.
 
 === fonso-chat-missing
 --- on that computer
@@ -10815,6 +11275,11 @@ Un agent auxiliaire de Mara n’avance plus
 --- on that computer
 Du travail attend qu’un modèle se libère
     Une tâche attend. Début de l’attente : 27 Dec, 09:50. Tous les modèles que ce travail peut utiliser sont occupés ou ont épuisé leur limite. Prochain essai : 27 Dec, 10:10. Le travail continuera tout seul.
+
+=== work-waits-for-paid-choice
+--- on that computer
+Le travail est en attente de votre décision concernant une clé facturée à l’utilisation.
+    Le seul modèle qui pourrait faire ce travail nécessite une clé dont chaque utilisation vous est facturée. Dans « Sessions et clés », indiquez si les Fonsos peuvent l’utiliser. Sans votre accord, le travail reste en attente.
 
 === work-waits-for-room
 --- on that computer
@@ -11642,7 +12107,7 @@ Un travail de Mara n’avance plus
 
 tests/pages/notices.tr.txt
 
-<a id="license-text-149"></a>
+<a id="license-text-158"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -11650,6 +12115,12 @@ Only the titles, on a phone, from Studio
 Key Guard, Studio bilgisayarında kapatıldı
 Key Guard, Studio bilgisayarından kaldırıldı
 Mara için seçilen persona artık Studio bilgisayarında yüklü değil.
+Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
+Mara en yeni sohbetinde çalışmaya devam ediyor.
+Mara en yeni sohbetine henüz dönemiyor.
+Mara adlı Fonsonun en yeni sohbeti henüz bulunamadı.
+Mara henüz devam edemiyor.
+Mara şimdiki sohbetinde kalıyor.
 Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
 Mara için sohbet başlamadı
 Mara için sohbet mesajları reddediyor
@@ -11683,6 +12154,7 @@ Harcama sınırı sonraki adıma yetmeyebilir: günde $5.00
 Harcama sınırınız doldu: ayda $5.00
 Mara için çalışan bir yardımcı ajan takıldı
 İşler boş bir model bekliyor
+İş, kullanım başına ücret alınan bir anahtarla ilgili kararınızı bekliyor.
 İşler Example Model modelinin boşalmasını bekliyor
 Mara, Claude Code programına geçerken yarı yolda kaldı
 Claude Code, Mara için henüz hazır değil
@@ -11798,6 +12270,31 @@ Mara, Sable, Wren ve 4 tane daha şu anda Studio bilgisayarında mesaj alamıyor
 --- on a phone, from a computer without a name
 Mara, Sable, Wren ve 4 tane daha şu anda bilgisayarlarınızdan birinde mesaj alamıyor
     Bilgisayarın verileri kopyalandı veya geri yüklendi. Mesajlar, CortexKit orada hangi Fonsoların çalıştığını doğrulayana kadar bekler. Bilgisayarın çevrimiçi olduğundan emin olun. Durum değişmezse güncelleme olup olmadığına bakın.
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara en yeni sohbetinde çalışmaya devam ediyor.
+    CortexKit önceki bir duruma döndüğünde Mara adlı Fonsonun yalnızca eski bir sohbetini biliyordu. Şimdi en yeni sohbeti buldu ve Mara orada çalışmaya devam ediyor.
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara en yeni sohbetine henüz dönemiyor.
+    CortexKit önceki bir duruma döndü. Mara en yeni sohbetine dönmeli, ama sohbeti yürüten program henüz buna izin vermiyor. Mara için gönderilen mesajlar iletilmek üzere bekliyor. CortexKit denemeyi sürdürüyor.
+
+=== fonso-newest-chat-not-found
+--- on that computer
+Mara adlı Fonsonun en yeni sohbeti henüz bulunamadı.
+    CortexKit önceki bir duruma döndü. Şu an Mara adlı Fonsonun yalnızca sona ermiş eski bir sohbetini biliyor. Mara için gönderilen mesajlar iletilmek üzere bekliyor. CortexKit en yeni sohbeti her saat yeniden arıyor. Mara başka bir bilgisayarınızda çalıştıysa o bilgisayarı açın.
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara henüz devam edemiyor.
+    CortexKit önceki bir duruma döndüğü için Mara adlı Fonsonun en yeni sohbetini belirlemesi gerekiyor. Bu bilgiyi veren program henüz yanıt vermedi. Mara için gönderilen mesajlar iletilmek üzere bekliyor. CortexKit programdan yanıt istemeyi sürdürüyor.
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara şimdiki sohbetinde kalıyor.
+    Daha yeni sohbeti seçtiniz, ancak o sohbet artık yok. Mara şimdiki sohbetinde çalışmaya devam ediyor.
 
 === fonso-chat-missing
 --- on that computer
@@ -12056,6 +12553,11 @@ Mara için çalışan bir yardımcı ajan takıldı
 --- on that computer
 İşler boş bir model bekliyor
     Bir görev bekliyor. Beklemenin başlangıcı: 27 Dec, 09:50. Bu işin kullanabileceği modellerin hepsi meşgul veya sınırı dolmuş. Sonraki deneme: 27 Dec, 10:10. İş kendiliğinden devam edecek.
+
+=== work-waits-for-paid-choice
+--- on that computer
+İş, kullanım başına ücret alınan bir anahtarla ilgili kararınızı bekliyor.
+    Bu işi yapabilecek tek model, her kullanımında ücret ödediğiniz bir anahtar gerektiriyor. “Oturumlar ve anahtarlar” sayfasında Fonsoların bu anahtarı kullanıp kullanamayacağına karar verin. Onay vermediğiniz sürece iş bekleyecek.
 
 === work-waits-for-room
 --- on that computer
@@ -12883,7 +13385,7 @@ Mara için yapılan bir iş takıldı
 
 tests/pages/notices.zh-Hans.txt
 
-<a id="license-text-150"></a>
+<a id="license-text-159"></a>
 
 ```
 Only the titles, on a phone, from Studio
@@ -12891,6 +13393,12 @@ Only the titles, on a phone, from Studio
 “Key Guard”已在 Studio 上关闭
 “Key Guard”已从 Studio 上移除
 Mara 的角色设定已不在 Studio 上。
+以下 Fonso 目前无法在 Studio 上接收消息：Mara、Sable、Wren 以及另外 4 个
+Mara 已在最新的聊天中继续工作。
+Mara 还不能在最新的聊天中继续工作。
+尚未找到 Mara 最新的聊天。
+Mara 还不能继续工作。
+Mara 留在当前的聊天中。
 以下 Fonso 目前无法在 Studio 上接收消息：Mara、Sable、Wren 以及另外 4 个
 Mara 的聊天没有开始
 Mara 的聊天拒收消息
@@ -12924,6 +13432,7 @@ CortexKit 的记录停留在较早的时间
 支出限额已用完：每月 $5.00
 Mara 的一个辅助智能体卡住了
 工作正在等待空闲的模型
+有工作正在等你决定是否允许使用按次收费的密钥。
 工作正在等待 Example Model 空出来
 Mara 更换到 Claude Code 时中途停止了
 Claude Code 还没有为 Mara 准备好
@@ -13039,6 +13548,31 @@ Mara 的角色设定已不在它所在的电脑上。
 --- on a phone, from a computer without a name
 以下 Fonso 目前无法在你的其中一台电脑上接收消息：Mara、Sable、Wren 以及另外 4 个
     该电脑的数据经过复制或恢复，CortexKit 仍需确认哪些 Fonso 在其上工作。在此之前，消息会一直等待。请确保该电脑在线。如果一直这样，请检查是否有更新。
+
+=== fonso-newest-chat-goes-on
+--- on that computer
+Mara 已在最新的聊天中继续工作。
+    CortexKit 回到较早的状态后，只能看到 Mara 之前的一个聊天。现在已找到最新的聊天，Mara 已在那里继续工作。
+
+=== fonso-newest-chat-not-yet
+--- on that computer
+Mara 还不能在最新的聊天中继续工作。
+    CortexKit 回到了较早的状态。Mara 需要回到最新的聊天，但管理该聊天的程序暂时还不能恢复它。发给 Mara 的消息仍在等待送达，CortexKit 会继续尝试。
+
+=== fonso-newest-chat-not-found
+--- on that computer
+尚未找到 Mara 最新的聊天。
+    CortexKit 回到了较早的状态，目前只能看到 Mara 之前一个已经结束的聊天。发给 Mara 的消息仍在等待送达，CortexKit 每小时会再找一次。如果 Mara 曾在你的另一台电脑上工作，请打开那台电脑。
+
+=== fonso-newest-chat-not-known
+--- on that computer
+Mara 还不能继续工作。
+    CortexKit 回到较早的状态后，需要先确认 Mara 的哪个聊天是最新的。能提供这个信息的程序还没回应。发给 Mara 的消息仍在等待送达，CortexKit 会继续查询。
+
+=== fonso-newest-chat-newer-gone
+--- on that computer
+Mara 留在当前的聊天中。
+    你选择了较新的聊天，但这个聊天已经不存在了。Mara 会在当前的聊天中继续工作。
 
 === fonso-chat-missing
 --- on that computer
@@ -13297,6 +13831,11 @@ Mara 的一个辅助智能体卡住了
 --- on that computer
 工作正在等待空闲的模型
     有一个任务正在等待。开始等待的时间：27 Dec, 09:50。这项工作可用的模型都在忙，或限额已用完。下次尝试：27 Dec, 10:10。工作会自动继续。
+
+=== work-waits-for-paid-choice
+--- on that computer
+有工作正在等你决定是否允许使用按次收费的密钥。
+    能完成这项工作的唯一模型需要使用一把按次收费的密钥。请在“登录与密钥”页面决定是否允许 Fonso 使用这把密钥。未经你同意，这项工作将继续等待。
 
 === work-waits-for-room
 --- on that computer
@@ -14124,35 +14663,35 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT OR Apache-2.0
 
@@ -14160,7 +14699,7 @@ Mara 的一项工作卡住了
 
 LICENSE.txt
 
-<a id="license-text-151"></a>
+<a id="license-text-160"></a>
 
 ```
 Rust-chrono is dual-licensed under The MIT License [1] and
@@ -14411,15 +14950,15 @@ limitations under the License.
 
 LICENSE.txt
 
-[License text](#license-text-151)
+[License text](#license-text-160)
 
 ### MIT
 
-- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### BSD-3-Clause
 
@@ -14427,7 +14966,7 @@ LICENSE.txt
 
 LICENSE
 
-<a id="license-text-152"></a>
+<a id="license-text-161"></a>
 
 ```
 Copyright (c) 2016-2021 isis agora lovecruft. All rights reserved.
@@ -14499,11 +15038,11 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### MIT
 
-- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### Apache-2.0 AND MIT
 
@@ -14515,7 +15054,7 @@ LICENSE
 
 LICENSE-LIBM-MIT
 
-<a id="license-text-153"></a>
+<a id="license-text-162"></a>
 
 ```
 rust-lang/libm as a whole is available for use under the MIT license:
@@ -14573,11 +15112,11 @@ have been licensed under extremely permissive terms.
 
 ### MIT
 
-- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
@@ -14585,7 +15124,7 @@ have been licensed under extremely permissive terms.
 
 LICENSE.txt
 
-<a id="license-text-154"></a>
+<a id="license-text-163"></a>
 
 ```
 rust-lang/libm as a whole is available for use under the MIT license:
@@ -14850,147 +15389,147 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 LICENSE-MPL-2.0
 
-[License text](#license-text-140)
+[License text](#license-text-150)
 
 ### MIT
 
-- [model-change](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [model-change](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [new-fonso](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [new-fonso](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [package-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [package-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
@@ -14998,7 +15537,7 @@ LICENSE-MPL-2.0
 
 ../../LICENSE
 
-<a id="license-text-155"></a>
+<a id="license-text-164"></a>
 
 ```
 MIT License
@@ -15026,27 +15565,27 @@ SOFTWARE.
 
 ### MIT
 
-- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [review-news](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [review-news](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
@@ -15054,7 +15593,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15062,7 +15601,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15070,7 +15609,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15078,7 +15617,7 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT AND Apache-2.0
 
@@ -15086,11 +15625,11 @@ SOFTWARE.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 vendor/LICENSE.md
 
-<a id="license-text-156"></a>
+<a id="license-text-165"></a>
 
 ```
                                  Apache License
@@ -15290,7 +15829,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15298,7 +15837,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15306,7 +15845,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15314,7 +15853,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15322,7 +15861,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15330,7 +15869,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15338,7 +15877,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15346,7 +15885,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15354,7 +15893,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15362,7 +15901,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15370,7 +15909,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15378,7 +15917,7 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
@@ -15386,39 +15925,39 @@ specific language governing permissions and limitations under the License.
 
 ../../LICENSE
 
-[License text](#license-text-155)
+[License text](#license-text-164)
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [settings-words](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [settings-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT OR Apache-2.0
 
@@ -15426,7 +15965,7 @@ specific language governing permissions and limitations under the License.
 
 COPYING
 
-<a id="license-text-157"></a>
+<a id="license-text-166"></a>
 
 ```
 Copyright 2012-2016 The Rust Project Developers.
@@ -15440,33 +15979,33 @@ option.
 
 ### MIT
 
-- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### MIT
 
-- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.54.0
+- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.56.0
 
 ../../LICENSE
 
-[License text](#license-text-141)
+[License text](#license-text-149)
 
 ### Further license files in these packages
 
 - [aho-corasick](https://github.com/BurntSushi/aho-corasick) 1.1.5: COPYING
 
-<a id="license-text-158"></a>
+<a id="license-text-167"></a>
 
 ```
 This project is dual-licensed under the Unlicense and MIT licenses.
@@ -15476,7 +16015,7 @@ You may use this code under the terms of either license.
 
 - [group](https://github.com/zkcrypto/group) 0.13.0: COPYRIGHT
 
-<a id="license-text-159"></a>
+<a id="license-text-168"></a>
 
 ```
 Copyrights in the "group" library are retained by their contributors. No
@@ -15497,15 +16036,15 @@ conditions.
 
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.3: COPYING
 
-[License text](#license-text-158)
+[License text](#license-text-167)
 
 - [memchr](https://github.com/BurntSushi/memchr) 2.8.4: COPYING
 
-[License text](#license-text-158)
+[License text](#license-text-167)
 
 - [regex-syntax](https://github.com/rust-lang/regex) 0.8.11: src/unicode\_tables/LICENSE-UNICODE
 
-<a id="license-text-160"></a>
+<a id="license-text-169"></a>
 
 ```
 UNICODE, INC. LICENSE AGREEMENT - DATA FILES AND SOFTWARE
@@ -15569,7 +16108,7 @@ written authorization of the copyright holder.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: LICENSE
 
-<a id="license-text-161"></a>
+<a id="license-text-170"></a>
 
 ```
 *ring* uses an "ISC" license, like BoringSSL used to use, for new code
@@ -15585,7 +16124,7 @@ for the license to code that was sourced from the once_cell project.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: src/polyfill/once\_cell/LICENSE-MIT
 
-<a id="license-text-162"></a>
+<a id="license-text-171"></a>
 
 ```
 Permission is hereby granted, free of charge, to any
@@ -15615,7 +16154,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [ring](https://github.com/briansmith/ring) 0.17.14: third\_party/fiat/LICENSE
 
-<a id="license-text-163"></a>
+<a id="license-text-172"></a>
 
 ```
 The Apache License, Version 2.0 (Apache-2.0)
@@ -15637,7 +16176,7 @@ limitations under the License.
 
 - [typenum](https://github.com/paholg/typenum) 1.20.1: LICENSE
 
-<a id="license-text-164"></a>
+<a id="license-text-173"></a>
 
 ```
 MIT OR Apache-2.0
@@ -15651,7 +16190,7 @@ MIT OR Apache-2.0
 - . — MIT
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-<a id="license-text-201"></a>
+<a id="license-text-210"></a>
 
 ```
 MIT License
@@ -15669,9 +16208,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   Copyright: 2003-2019 University of Illinois at Urbana-Champaign
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
-<a id="license-text-202"></a>
+<a id="license-text-211"></a>
 
 ```
 Apache License
@@ -15749,7 +16288,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-<a id="license-text-203"></a>
+<a id="license-text-212"></a>
 
 ```
 ---- LLVM Exceptions to the Apache 2.0 License ----
@@ -15773,12 +16312,12 @@ limitations under the License.
   Copyright: 2014 Alex Crichton
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - library/core/src/unicode — Unicode-3.0
   Copyright: 1991-2024 Unicode, Inc
 
-<a id="license-text-204"></a>
+<a id="license-text-213"></a>
 
 ```
 UNICODE LICENSE V3
@@ -15825,21 +16364,21 @@ authorization of the copyright holder.
 - library/core/src/unicode/mod.rs — MIT
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - library/std/src/sync/mpmc — MIT
   Copyright: 2019 The Crossbeam Project Developers
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - library/std/src/sys/sync/mutex/fuchsia.rs — MIT AND BSD-2-Clause
   Copyright: 2016 The Fuchsia Authors
   Copyright: The Rust Project Developers (see https://thanks.rust-lang.org)
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
-<a id="license-text-205"></a>
+<a id="license-text-214"></a>
 
 ```
 Copyright (c) <year> <owner> 
@@ -15858,11 +16397,11 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 - [aho-corasick](https://crates.io/crates/aho-corasick/1.1.4) 1.1.4 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [anstream](https://crates.io/crates/anstream/1.0.0) 1.0.0 — MIT
 
-<a id="license-text-206"></a>
+<a id="license-text-215"></a>
 
 ```
 Copyright (c) Individual contributors
@@ -15888,29 +16427,29 @@ SOFTWARE.
 
 - [anstyle](https://crates.io/crates/anstyle/1.0.14) 1.0.14 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [anstyle-parse](https://crates.io/crates/anstyle-parse/1.0.0) 1.0.0 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [anstyle-query](https://crates.io/crates/anstyle-query/1.1.5) 1.1.5 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [anstyle-wincon](https://crates.io/crates/anstyle-wincon/3.0.11) 3.0.11 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [anyhow](https://crates.io/crates/anyhow/1.0.102) 1.0.102 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [autocfg](https://crates.io/crates/autocfg/1.5.0) 1.5.0 — MIT
   Authors: Josh Stone \<cuviper@gmail.com\>
 
-<a id="license-text-207"></a>
+<a id="license-text-216"></a>
 
 ```
 Copyright (c) 2018 Josh Stone
@@ -15948,7 +16487,7 @@ DEALINGS IN THE SOFTWARE.
 - [bstr](https://crates.io/crates/bstr/1.13.1) 1.13.1 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-<a id="license-text-208"></a>
+<a id="license-text-217"></a>
 
 ```
 The MIT License (MIT)
@@ -15990,40 +16529,40 @@ THE SOFTWARE.
 
 - [clap](https://crates.io/crates/clap/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [clap\_builder](https://crates.io/crates/clap_builder/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [clap\_derive](https://crates.io/crates/clap_derive/4.6.0) 4.6.0 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [clap\_lex](https://crates.io/crates/clap_lex/1.1.0) 1.1.0 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [colorchoice](https://crates.io/crates/colorchoice/1.0.5) 1.0.5 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [crossbeam-deque](https://crates.io/crates/crossbeam-deque/0.8.6) 0.8.6 — MIT
 
-[License text](#license-text-131)
+[License text](#license-text-140)
 
 - [crossbeam-epoch](https://crates.io/crates/crossbeam-epoch/0.9.18) 0.9.18 — MIT
 
-[License text](#license-text-131)
+[License text](#license-text-140)
 
 - [crossbeam-utils](https://crates.io/crates/crossbeam-utils/0.8.21) 0.8.21 — MIT
 
-[License text](#license-text-131)
+[License text](#license-text-140)
 
 - [darling](https://crates.io/crates/darling/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-<a id="license-text-209"></a>
+<a id="license-text-218"></a>
 
 ```
 MIT License
@@ -16052,12 +16591,12 @@ SOFTWARE.
 - [darling\_core](https://crates.io/crates/darling_core/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-[License text](#license-text-209)
+[License text](#license-text-218)
 
 - [darling\_macro](https://crates.io/crates/darling_macro/0.23.0) 0.23.0 — MIT
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-[License text](#license-text-209)
+[License text](#license-text-218)
 
 - [dlmalloc](https://crates.io/crates/dlmalloc/0.2.14) 0.2.14 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
@@ -16067,7 +16606,7 @@ SOFTWARE.
 - [either](https://crates.io/crates/either/1.15.0) 1.15.0 — MIT
   Authors: bluss
 
-<a id="license-text-210"></a>
+<a id="license-text-219"></a>
 
 ```
 Copyright (c) 2015
@@ -16099,24 +16638,24 @@ DEALINGS IN THE SOFTWARE.
 
 - [env\_filter](https://crates.io/crates/env_filter/1.0.1) 1.0.1 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [env\_logger](https://crates.io/crates/env_logger/0.10.2) 0.10.2 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [env\_logger](https://crates.io/crates/env_logger/0.11.10) 0.11.10 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [equivalent](https://crates.io/crates/equivalent/1.0.2) 1.0.2 — MIT
 
-[License text](#license-text-53)
+[License text](#license-text-55)
 
 - [errno](https://crates.io/crates/errno/0.3.14) 0.3.14 — MIT
   Authors: Chris Wong \<lambda.fairy@gmail.com\>, Dan Gohman \<dev@sunfishcode.online\>
 
-<a id="license-text-211"></a>
+<a id="license-text-220"></a>
 
 ```
 Copyright (c) 2014 Chris Wong
@@ -16149,7 +16688,7 @@ DEALINGS IN THE SOFTWARE.
 - [fastrand](https://crates.io/crates/fastrand/2.4.1) 2.4.1 — MIT
   Authors: Stjepan Glavina \<stjepang@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [find-msvc-tools](https://crates.io/crates/find-msvc-tools/0.1.11) 0.1.11 — MIT
 
@@ -16162,19 +16701,19 @@ DEALINGS IN THE SOFTWARE.
 - [foldhash](https://crates.io/crates/foldhash/0.1.5) 0.1.5 — Zlib
   Authors: Orson Peters \<orsonpeters@gmail.com\>
 
-[License text](#license-text-139)
+[License text](#license-text-148)
 
 - [foldhash](https://crates.io/crates/foldhash/0.2.0) 0.2.0 — Zlib
   Authors: Orson Peters \<orsonpeters@gmail.com\>
 
-[License text](#license-text-139)
+[License text](#license-text-148)
 
 - [fortanix-sgx-abi](https://crates.io/crates/fortanix-sgx-abi/0.6.1) 0.6.1 — MPL-2.0
   Authors: Fortanix, Inc.
   The toolchain did not supply a package license file. The standard text is shown.
   [Source code for this version](https://docs.rs/crate/fortanix-sgx-abi/0.6.1/source/).
 
-<a id="license-text-212"></a>
+<a id="license-text-221"></a>
 
 ```
 Mozilla Public License Version 2.0
@@ -16560,7 +17099,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 - [getrandom](https://crates.io/crates/getrandom/0.3.4) 0.3.4 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-213"></a>
+<a id="license-text-222"></a>
 
 ```
 Copyright (c) 2018-2025 The rust-random Project Developers
@@ -16594,7 +17133,7 @@ DEALINGS IN THE SOFTWARE.
 - [getrandom](https://crates.io/crates/getrandom/0.4.2) 0.4.2 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-214"></a>
+<a id="license-text-223"></a>
 
 ```
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -16632,21 +17171,21 @@ DEALINGS IN THE SOFTWARE.
 - [hashbrown](https://crates.io/crates/hashbrown/0.12.3) 0.12.3 — MIT
   Authors: Amanieu d'Antras \<amanieu@gmail.com\>
 
-[License text](#license-text-50)
+[License text](#license-text-52)
 
 - [hashbrown](https://crates.io/crates/hashbrown/0.15.5) 0.15.5 — MIT
   Authors: Amanieu d'Antras \<amanieu@gmail.com\>
 
-[License text](#license-text-50)
+[License text](#license-text-52)
 
 - [hashbrown](https://crates.io/crates/hashbrown/0.16.1) 0.16.1 — MIT
   Authors: Amanieu d'Antras \<amanieu@gmail.com\>
 
-[License text](#license-text-50)
+[License text](#license-text-52)
 
 - [hashbrown](https://crates.io/crates/hashbrown/0.17.1) 0.17.1 — MIT
 
-[License text](#license-text-50)
+[License text](#license-text-52)
 
 - [heck](https://crates.io/crates/heck/0.5.0) 0.5.0 — MIT
 
@@ -16655,15 +17194,15 @@ DEALINGS IN THE SOFTWARE.
 - [hermit-abi](https://crates.io/crates/hermit-abi/0.5.2) 0.5.2 — MIT
   Authors: Stefan Lankes
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [hermit-abi](https://crates.io/crates/hermit-abi/0.5.3) 0.5.3 — MIT
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [humantime](https://crates.io/crates/humantime/2.3.0) 2.3.0 — MIT
 
-<a id="license-text-215"></a>
+<a id="license-text-224"></a>
 
 ```
 Copyright (c) 2016 The humantime Developers
@@ -16702,22 +17241,22 @@ SOFTWARE.
 - [ident\_case](https://crates.io/crates/ident_case/1.0.1) 1.0.1 — MIT/Apache-2.0
   Authors: Ted Driggs \<ted.driggs@outlook.com\>
 
-[License text](#license-text-114)
+[License text](#license-text-123)
 
 - [indexmap](https://crates.io/crates/indexmap/1.9.3) 1.9.3 — MIT
 
-[License text](#license-text-52)
+[License text](#license-text-54)
 
 - [indexmap](https://crates.io/crates/indexmap/2.13.1) 2.13.1 — MIT
 
-[License text](#license-text-52)
+[License text](#license-text-54)
 
 - [is-terminal](https://crates.io/crates/is-terminal/0.4.17) 0.4.17 — MIT
   Authors: softprops \<d.tangren@gmail.com\>, Dan Gohman \<dev@sunfishcode.online\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
-<a id="license-text-216"></a>
+<a id="license-text-225"></a>
 
 ```
 Portions of this project are derived from atty, which bears the following
@@ -16747,31 +17286,31 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [is\_terminal\_polyfill](https://crates.io/crates/is_terminal_polyfill/1.70.2) 1.70.2 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [itertools](https://crates.io/crates/itertools/0.15.0) 0.15.0 — MIT
   Authors: bluss
 
-[License text](#license-text-210)
+[License text](#license-text-219)
 
 - [itoa](https://crates.io/crates/itoa/1.0.18) 1.0.18 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [leb128fmt](https://crates.io/crates/leb128fmt/0.1.0) 0.1.0 — MIT
   Authors: Bryant Luk \<code@bryantluk.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [libc](https://crates.io/crates/libc/0.2.184) 0.2.184 — MIT
   Authors: The Rust Project Developers
 
-[License text](#license-text-88)
+[License text](#license-text-97)
 
 - [libc](https://crates.io/crates/libc/0.2.189) 0.2.189 — MIT
 
-[License text](#license-text-88)
+[License text](#license-text-97)
 
 - [linked-hash-map](https://crates.io/crates/linked-hash-map/0.5.6) 0.5.6 — MIT
   Authors: Stepan Koltsov \<stepan.koltsov@gmail.com\>, Andrew Paseltiner \<apaseltiner@gmail.com\>
@@ -16781,9 +17320,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 - [linux-raw-sys](https://crates.io/crates/linux-raw-sys/0.12.1) 0.12.1 — MIT
   Authors: Dan Gohman \<dev@sunfishcode.online\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
-<a id="license-text-217"></a>
+<a id="license-text-226"></a>
 
 ```
 Short version for non-lawyers:
@@ -16825,12 +17364,12 @@ at your option.
 - [memchr](https://crates.io/crates/memchr/2.8.0) 2.8.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>, bluss
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [moto-rt](https://crates.io/crates/moto-rt/0.17.4) 0.17.4 — MIT
   Authors: The Motor OS Project Developers
 
-<a id="license-text-218"></a>
+<a id="license-text-227"></a>
 
 ```
 Copyright (c) 2023 The Motor OS Project Developers
@@ -16863,16 +17402,16 @@ DEALINGS IN THE SOFTWARE.
 - [once\_cell](https://crates.io/crates/once_cell/1.21.4) 1.21.4 — MIT
   Authors: Aleksey Kladov \<aleksey.kladov@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [once\_cell\_polyfill](https://crates.io/crates/once_cell_polyfill/1.70.2) 1.70.2 — MIT
 
-[License text](#license-text-206)
+[License text](#license-text-215)
 
 - [ppv-lite86](https://crates.io/crates/ppv-lite86/0.2.21) 0.2.21 — MIT
   Authors: The CryptoCorrosion Contributors
 
-<a id="license-text-219"></a>
+<a id="license-text-228"></a>
 
 ```
 Copyright (c) 2019 The CryptoCorrosion Contributors
@@ -16905,7 +17444,7 @@ DEALINGS IN THE SOFTWARE.
 - [pretty\_env\_logger](https://crates.io/crates/pretty_env_logger/0.5.0) 0.5.0 — MIT
   Authors: Sean McArthur \<sean@seanmonstar\>
 
-<a id="license-text-220"></a>
+<a id="license-text-229"></a>
 
 ```
 Copyright (c) 2017 Sean McArthur
@@ -16933,16 +17472,16 @@ THE SOFTWARE.
 - [prettyplease](https://crates.io/crates/prettyplease/0.2.37) 0.2.37 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [proc-macro2](https://crates.io/crates/proc-macro2/1.0.106) 1.0.106 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>, Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [quick-xml](https://crates.io/crates/quick-xml/0.33.0) 0.33.0 — MIT
 
-<a id="license-text-221"></a>
+<a id="license-text-230"></a>
 
 ```
 The MIT License (MIT)
@@ -16972,25 +17511,25 @@ THE SOFTWARE.
 
 - [quick-xml](https://crates.io/crates/quick-xml/0.37.5) 0.37.5 — MIT
 
-[License text](#license-text-221)
+[License text](#license-text-230)
 
 - [quickcheck](https://crates.io/crates/quickcheck/1.1.0) 1.1.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [quote](https://crates.io/crates/quote/1.0.45) 1.0.45 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [r-efi](https://crates.io/crates/r-efi/5.3.0) 5.3.0 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi, [project](https://crates.io/crates/r-efi/5.3.0).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
-<a id="license-text-222"></a>
+<a id="license-text-231"></a>
 
 ```
 LICENSE:
@@ -17073,9 +17612,9 @@ AUTHORS: (ordered alphabetically)
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi, [project](https://crates.io/crates/r-efi/6.0.0).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
-<a id="license-text-223"></a>
+<a id="license-text-232"></a>
 
 ```
 LICENSE:
@@ -17159,9 +17698,9 @@ AUTHORS: (ordered alphabetically)
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of r-efi-alloc, [project](https://crates.io/crates/r-efi-alloc/2.1.0).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
-<a id="license-text-224"></a>
+<a id="license-text-233"></a>
 
 ```
 LICENSE:
@@ -17231,9 +17770,9 @@ AUTHORS: (ordered alphabetically)
 - [rand](https://crates.io/crates/rand/0.10.1) 0.10.1 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-<a id="license-text-225"></a>
+<a id="license-text-234"></a>
 
 ```
 Copyrights in the Rand project are retained by their contributors. No
@@ -17253,28 +17792,28 @@ published under these same licenses.
 - [rand](https://crates.io/crates/rand/0.9.4) 0.9.4 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-[License text](#license-text-225)
+[License text](#license-text-234)
 
 - [rand](https://crates.io/crates/rand/0.9.5) 0.9.5 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-[License text](#license-text-225)
+[License text](#license-text-234)
 
 - [rand\_chacha](https://crates.io/crates/rand_chacha/0.9.0) 0.9.0 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers, The CryptoCorrosion Contributors
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-[License text](#license-text-225)
+[License text](#license-text-234)
 
 - [rand\_core](https://crates.io/crates/rand_core/0.10.0) 0.10.0 — MIT
   Authors: The Rand Project Developers
 
-<a id="license-text-226"></a>
+<a id="license-text-235"></a>
 
 ```
 Copyright (c) 2018-2026 The Rand Project Developers
@@ -17304,7 +17843,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-<a id="license-text-227"></a>
+<a id="license-text-236"></a>
 
 ```
 Copyrights in the Rand project are retained by their contributors. No
@@ -17321,20 +17860,20 @@ licensed under the Apache License, Version 2.0 <LICENSE-APACHE> or
 - [rand\_core](https://crates.io/crates/rand_core/0.9.5) 0.9.5 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-[License text](#license-text-225)
+[License text](#license-text-234)
 
 - [rand\_xorshift](https://crates.io/crates/rand_xorshift/0.4.0) 0.4.0 — MIT
   Authors: The Rand Project Developers, The Rust Project Developers
 
-[License text](#license-text-93)
+[License text](#license-text-102)
 
-[License text](#license-text-225)
+[License text](#license-text-234)
 
 - [rayon](https://crates.io/crates/rayon/1.11.0) 1.11.0 — MIT
 
-<a id="license-text-228"></a>
+<a id="license-text-237"></a>
 
 ```
 Copyright (c) 2010 The Rust Project Developers
@@ -17366,7 +17905,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [rayon-core](https://crates.io/crates/rayon-core/1.13.0) 1.13.0 — MIT
 
-[License text](#license-text-228)
+[License text](#license-text-237)
 
 - [regex](https://crates.io/crates/regex/1.12.3) 1.12.3 — MIT
   Authors: The Rust Project Developers, Andrew Gallant \<jamslam@gmail.com\>
@@ -17390,14 +17929,14 @@ DEALINGS IN THE SOFTWARE.
 
 - [rustc-literal-escaper](https://crates.io/crates/rustc-literal-escaper/0.0.8) 0.0.8 — MIT
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [rustix](https://crates.io/crates/rustix/1.1.4) 1.1.4 — MIT
   Authors: Dan Gohman \<dev@sunfishcode.online\>, Jakub Konka \<kubkon@jakubkonka.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
-<a id="license-text-229"></a>
+<a id="license-text-238"></a>
 
 ```
 Short version for non-lawyers:
@@ -17439,7 +17978,7 @@ at your option.
 - [same-file](https://crates.io/crates/same-file/1.0.6) 1.0.6 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-<a id="license-text-230"></a>
+<a id="license-text-239"></a>
 
 ```
 The MIT License (MIT)
@@ -17468,47 +18007,47 @@ THE SOFTWARE.
 - [semver](https://crates.io/crates/semver/1.0.28) 1.0.28 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [serde](https://crates.io/crates/serde/1.0.228) 1.0.228 — MIT
   Authors: Erick Tryzelaar \<erick.tryzelaar@gmail.com\>, David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [serde\_core](https://crates.io/crates/serde_core/1.0.228) 1.0.228 — MIT
   Authors: Erick Tryzelaar \<erick.tryzelaar@gmail.com\>, David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [serde\_derive](https://crates.io/crates/serde_derive/1.0.228) 1.0.228 — MIT
   Authors: Erick Tryzelaar \<erick.tryzelaar@gmail.com\>, David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [serde\_json](https://crates.io/crates/serde_json/1.0.149) 1.0.149 — MIT
   Authors: Erick Tryzelaar \<erick.tryzelaar@gmail.com\>, David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [serde\_with](https://crates.io/crates/serde_with/3.18.0) 3.18.0 — MIT
   Authors: Jonas Bushart, Marcin Kaźmierczak
 
-[License text](#license-text-210)
+[License text](#license-text-219)
 
 - [serde\_with\_macros](https://crates.io/crates/serde_with_macros/3.18.0) 3.18.0 — MIT
   Authors: Jonas Bushart
 
-[License text](#license-text-210)
+[License text](#license-text-219)
 
 - [serde\_yaml](https://crates.io/crates/serde_yaml/0.8.26) 0.8.26 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [shlex](https://crates.io/crates/shlex/1.3.0) 1.3.0 — MIT
   Authors: comex \<comexk@gmail.com\>, Fenhl \<fenhl@fenhl.net\>, Adrian Taylor \<adetaylor@chromium.org\>, Alex Touchet \<alextouchet@outlook.com\>, Daniel Parks \<dp+git@oxidized.org\>, Garrett Berg \<googberg@gmail.com\>
 
-<a id="license-text-231"></a>
+<a id="license-text-240"></a>
 
 ```
 The MIT License (MIT)
@@ -17537,7 +18076,7 @@ THE SOFTWARE.
 - [shlex](https://crates.io/crates/shlex/2.0.1) 2.0.1 — MIT
   Authors: comex \<comexk@gmail.com\>, Fenhl \<fenhl@fenhl.net\>, Adrian Taylor \<adetaylor@chromium.org\>, Alex Touchet \<alextouchet@outlook.com\>, Daniel Parks \<dp+git@oxidized.org\>, Garrett Berg \<googberg@gmail.com\>
 
-[License text](#license-text-231)
+[License text](#license-text-240)
 
 - [similar](https://crates.io/crates/similar/3.2.0) 3.2.0 — Apache-2.0
   Authors: Armin Ronacher \<armin.ronacher@active-4.com\>, Pierre-Étienne Meunier \<pe@pijul.org\>, Brandon Williams \<bwilliams.eng@gmail.com\>
@@ -17547,7 +18086,7 @@ THE SOFTWARE.
 - [strsim](https://crates.io/crates/strsim/0.11.1) 0.11.1 — MIT
   Authors: Danny Guo \<danny@dannyguo.com\>, maxbachmann \<oss@maxbachmann.de\>
 
-<a id="license-text-232"></a>
+<a id="license-text-241"></a>
 
 ```
 The MIT License (MIT)
@@ -17578,12 +18117,12 @@ SOFTWARE.
 - [syn](https://crates.io/crates/syn/2.0.117) 2.0.117 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [syscalls](https://crates.io/crates/syscalls/0.6.18) 0.6.18 — BSD-2-Clause
   Authors: Jason White \<rust@jasonwhite.io\>, Baojun Wang \<wangbj@gmail.com\>
 
-<a id="license-text-233"></a>
+<a id="license-text-242"></a>
 
 ```
 The below Copyright and License apply uniformly to all files in this
@@ -17625,7 +18164,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 - [tempfile](https://crates.io/crates/tempfile/3.27.0) 3.27.0 — MIT
   Authors: Steven Allen \<steven@stebalien.com\>, The Rust Project Developers, Ashley Mannix \<ashleymannix@live.com.au\>, Jason White \<me@jasonwhite.io\>
 
-<a id="license-text-234"></a>
+<a id="license-text-243"></a>
 
 ```
 Copyright (c) 2015 Steven Allen
@@ -17658,21 +18197,21 @@ DEALINGS IN THE SOFTWARE.
 - [termcolor](https://crates.io/crates/termcolor/1.4.1) 1.4.1 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [unicode-ident](https://crates.io/crates/unicode-ident/1.0.24) 1.0.24 — MIT AND Unicode-3.0
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
-[License text](#license-text-136)
+[License text](#license-text-145)
 
 - [unicode-xid](https://crates.io/crates/unicode-xid/0.2.6) 0.2.6 — MIT
   Authors: erick.tryzelaar \<erick.tryzelaar@gmail.com\>, kwantam \<kwantam@gmail.com\>, Manish Goregaokar \<manishsmail@gmail.com\>
 
 [License text](#license-text-47)
 
-<a id="license-text-235"></a>
+<a id="license-text-244"></a>
 
 ```
 Licensed under the Apache License, Version 2.0
@@ -17687,12 +18226,12 @@ according to those terms.
 - [unwinding](https://crates.io/crates/unwinding/0.2.10) 0.2.10 — MIT
   Authors: Gary Guo \<gary@garyguo.net\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [utf8parse](https://crates.io/crates/utf8parse/0.2.2) 0.2.2 — MIT
   Authors: Joe Wilm \<joe@jwilm.com\>, Christian Duerr \<contact@christianduerr.com\>
 
-<a id="license-text-236"></a>
+<a id="license-text-245"></a>
 
 ```
 Copyright (c) 2016 Joe Wilm
@@ -17726,77 +18265,77 @@ DEALINGS IN THE SOFTWARE.
   Authors: Tropical
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [walkdir](https://crates.io/crates/walkdir/2.5.0) 2.5.0 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [wasip1](https://crates.io/crates/wasip1/1.0.0) 1.0.0 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip1, [project](https://crates.io/crates/wasip1/1.0.0).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasip2](https://crates.io/crates/wasip2/1.0.2+wasi-0.2.9) 1.0.2+wasi-0.2.9 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip2, [project](https://crates.io/crates/wasip2/1.0.2+wasi-0.2.9).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasip2](https://crates.io/crates/wasip2/2.0.1+wasi-0.2.12) 2.0.1+wasi-0.2.12 — MIT
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wasip3](https://crates.io/crates/wasip3/0.4.0+wasi-0.3.0-rc-2026-01-06) 0.4.0+wasi-0.3.0-rc-2026-01-06 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasip3, [project](https://crates.io/crates/wasip3/0.4.0+wasi-0.3.0-rc-2026-01-06).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasip3](https://crates.io/crates/wasip3/0.9.0+wasi-0.3.0) 0.9.0+wasi-0.3.0 — MIT
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wasm-encoder](https://crates.io/crates/wasm-encoder/0.244.0) 0.244.0 — MIT
   Authors: Nick Fitzgerald \<fitzgen@gmail.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasm-metadata](https://crates.io/crates/wasm-metadata/0.244.0) 0.244.0 — MIT
   The toolchain did not supply a package license file. The standard text is shown.
   Copyright holders: the authors of wasm-metadata, [project](https://crates.io/crates/wasm-metadata/0.244.0).
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasmparser](https://crates.io/crates/wasmparser/0.235.0) 0.235.0 — MIT
   Authors: Yury Delendik \<ydelendik@mozilla.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasmparser](https://crates.io/crates/wasmparser/0.244.0) 0.244.0 — MIT
   Authors: Yury Delendik \<ydelendik@mozilla.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wasmprinter](https://crates.io/crates/wasmprinter/0.235.0) 0.235.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [winapi-util](https://crates.io/crates/winapi-util/0.1.11) 0.1.11 — MIT
   Authors: Andrew Gallant \<jamslam@gmail.com\>
 
-[License text](#license-text-230)
+[License text](#license-text-239)
 
 - [windows-link](https://crates.io/crates/windows-link/0.2.1) 0.2.1 — MIT
 
-<a id="license-text-237"></a>
+<a id="license-text-246"></a>
 
 ```
     MIT License
@@ -17824,49 +18363,49 @@ DEALINGS IN THE SOFTWARE.
 
 - [windows-sys](https://crates.io/crates/windows-sys/0.61.2) 0.61.2 — MIT
 
-[License text](#license-text-237)
+[License text](#license-text-246)
 
 - [wit-bindgen](https://crates.io/crates/wit-bindgen/0.51.0) 0.51.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wit-bindgen](https://crates.io/crates/wit-bindgen/0.62.0) 0.62.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wit-bindgen-core](https://crates.io/crates/wit-bindgen-core/0.51.0) 0.51.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wit-bindgen-rust](https://crates.io/crates/wit-bindgen-rust/0.51.0) 0.51.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wit-bindgen-rust-macro](https://crates.io/crates/wit-bindgen-rust-macro/0.51.0) 0.51.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [wit-component](https://crates.io/crates/wit-component/0.244.0) 0.244.0 — MIT
   Authors: Peter Huene \<peter@huene.dev\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [wit-parser](https://crates.io/crates/wit-parser/0.244.0) 0.244.0 — MIT
   Authors: Alex Crichton \<alex@alexcrichton.com\>
   The toolchain did not supply a package license file. The standard text is shown.
 
-[License text](#license-text-201)
+[License text](#license-text-210)
 
 - [yaml-rust](https://crates.io/crates/yaml-rust/0.4.5) 0.4.5 — MIT
   Authors: Yuheng Chen \<yuhengchen@sensetime.com\>
 
-<a id="license-text-238"></a>
+<a id="license-text-247"></a>
 
 ```
 The MIT License (MIT)
@@ -17895,17 +18434,17 @@ SOFTWARE.
 - [zerocopy](https://crates.io/crates/zerocopy/0.8.48) 0.8.48 — MIT
   Authors: Joshua Liebow-Feeser \<joshlf@google.com\>, Jack Wrenn \<jswrenn@amazon.com\>
 
-[License text](#license-text-96)
+[License text](#license-text-105)
 
 - [zerocopy-derive](https://crates.io/crates/zerocopy-derive/0.8.48) 0.8.48 — MIT
   Authors: Joshua Liebow-Feeser \<joshlf@google.com\>, Jack Wrenn \<jswrenn@amazon.com\>
 
-[License text](#license-text-96)
+[License text](#license-text-105)
 
 - [zmij](https://crates.io/crates/zmij/1.0.21) 1.0.21 — MIT
   Authors: David Tolnay \<dtolnay@gmail.com\>
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 
 ## Source code of parts under the Mozilla Public License
@@ -17916,7 +18455,7 @@ SOFTWARE.
 
 - [Abseil](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/abseil-cpp/) 8a83e63525b4 — Apache-2.0
 
-<a id="license-text-165"></a>
+<a id="license-text-174"></a>
 
 ```
 
@@ -18126,7 +18665,7 @@ SOFTWARE.
 
 - [App Check](https://github.com/google/app-check/tree/b7c71458b70284cc0f5a87103f66f0b1d98b1873) 12.1.0 — Apache-2.0
 
-<a id="license-text-166"></a>
+<a id="license-text-175"></a>
 
 ```
 
@@ -18335,11 +18874,11 @@ SOFTWARE.
 
 - [AppAuth for iOS](https://github.com/openid/AppAuth-iOS/tree/4f9e72bbebe597420d014e4a24ea154bc45adb77) 3.1.0 — Apache-2.0
 
-[License text](#license-text-166)
+[License text](#license-text-175)
 
 - [BIP-39 English word list](https://github.com/trezor/python-mnemonic/tree/b57a5ad77a981e743f4167ab2f7927a55c1e82a8/src/mnemonic/wordlist) b57a5ad77a98 — MIT
 
-<a id="license-text-167"></a>
+<a id="license-text-176"></a>
 
 ```
 The MIT License (MIT)
@@ -18367,7 +18906,7 @@ SOFTWARE.
 
 - [BoringSSL](https://boringssl.googlesource.com/boringssl/+/5fbad2285b096858fc9afa3e4c949fde39452070/) 5fbad2285b09 — Apache-2.0
 
-<a id="license-text-168"></a>
+<a id="license-text-177"></a>
 
 ```
 
@@ -18612,11 +19151,11 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [CXX](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/rust/chromium_crates_io/vendor/cxx-v1/) 1.0.202 — MIT
 
-[License text](#license-text-117)
+[License text](#license-text-126)
 
 - [Chromium](https://chromium.googlesource.com/chromium/src/+/d7aeebe574b0c93057699fd575a7cfe1fcfb2bcc/) d7aeebe574b0 — BSD-3-Clause
 
-<a id="license-text-169"></a>
+<a id="license-text-178"></a>
 
 ```
 // Copyright 2015 The Chromium Authors
@@ -18650,23 +19189,23 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Fiat Cryptography](https://boringssl.googlesource.com/boringssl/+/5fbad2285b096858fc9afa3e4c949fde39452070/third_party/fiat/) 5fbad2285b09 — Apache-2.0
 
-[License text](#license-text-163)
+[License text](#license-text-172)
 
 - [GTMAppAuth](https://github.com/google/GTMAppAuth/tree/8e73d208591247772b86415553d59b16486775a6) 6.1.0 — Apache-2.0
 
-[License text](#license-text-166)
+[License text](#license-text-175)
 
 - [GTMSessionFetcher](https://github.com/google/gtm-session-fetcher/tree/724a52eea6329b7e12d3ad8300d76ca9f3895fcc) 5.3.1 — Apache-2.0
 
-[License text](#license-text-166)
+[License text](#license-text-175)
 
 - [Google Sign-In for iOS](https://github.com/google/GoogleSignIn-iOS/tree/bfaebbc04a4d13ed7a89b0fc1fb8ad66b362cc1c) 10.1.0 — Apache-2.0
 
-[License text](#license-text-166)
+[License text](#license-text-175)
 
 - [GoogleUtilities](https://github.com/google/GoogleUtilities/tree/99383563de9881dab42b7e49b684f3a17eff7a8c) 8.1.6 — Apache-2.0
 
-<a id="license-text-170"></a>
+<a id="license-text-179"></a>
 
 ```
 
@@ -18897,11 +19436,11 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 - [Interop for Google SDKs](https://github.com/google/interop-ios-for-google-sdks/tree/040d087ac2267d2ddd4cca36c757d1c6a05fdbfe) 101.0.0 — Apache-2.0
 
-[License text](#license-text-166)
+[License text](#license-text-175)
 
 - [IsAppEncrypted](https://github.com/google/GoogleUtilities/tree/99383563de9881dab42b7e49b684f3a17eff7a8c/third_party/IsAppEncrypted) 8.1.6 — MIT
 
-<a id="license-text-171"></a>
+<a id="license-text-180"></a>
 
 ```
 Copyright (c) 2017 Landon J. Fuller <landon@landonf.org>
@@ -18925,7 +19464,7 @@ FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN 
 
 - [LLVM libc](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libc/+/ffb2c561c35da92f5f7b11c1b6934de43ba2baac/) ffb2c561c35d — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-172"></a>
+<a id="license-text-181"></a>
 
 ```
 ==============================================================================
@@ -19210,7 +19749,7 @@ SOFTWARE.
 
 - [Lucide](https://registry.npmjs.org/lucide-static/-/lucide-static-0.548.0.tgz) 0.548.0 — ISC
 
-<a id="license-text-173"></a>
+<a id="license-text-182"></a>
 
 ```
 ISC License
@@ -19256,7 +19795,7 @@ SOFTWARE.
 
 - [Ooura FFT](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/common_audio/third_party/ooura/) 95554e4a0c5c — LicenseRef-Ooura-FFT
 
-<a id="license-text-174"></a>
+<a id="license-text-183"></a>
 
 ```
 /*
@@ -19271,7 +19810,7 @@ SOFTWARE.
 
 - [Opus](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/opus/) 8a83e63525b4 — BSD-3-Clause
 
-<a id="license-text-175"></a>
+<a id="license-text-184"></a>
 
 ```
 Copyright 2001-2023 Xiph.Org, Skype Limited, Octasic,
@@ -19322,7 +19861,7 @@ https://datatracker.ietf.org/ipr/1526/
 
 - [PFFFT](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/pffft/) 8a83e63525b4 — LicenseRef-PFFFT-FFTPACK
 
-<a id="license-text-176"></a>
+<a id="license-text-185"></a>
 
 ```
 Copyright (c) 2013  Julien Pommier ( pommier@modartt.com )
@@ -19374,7 +19913,7 @@ SOFTWARE.
 
 - [Perfetto](https://chromium.googlesource.com/external/github.com/google/perfetto/+/f6966cacc016c3dfddfbc74b74c77867e03f8d7a/) f6966cacc016 — Apache-2.0
 
-<a id="license-text-177"></a>
+<a id="license-text-186"></a>
 
 ```
                                  Apache License
@@ -19666,7 +20205,7 @@ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Protocol Buffers](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/protobuf/) 36.0 — BSD-3-Clause
 
-<a id="license-text-178"></a>
+<a id="license-text-187"></a>
 
 ```
 Copyright 2008 Google Inc.  All rights reserved.
@@ -19705,7 +20244,7 @@ support library is itself covered by the above license.
 
 - [RNNoise](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/rnnoise/) 8a83e63525b4 — BSD-3-Clause
 
-<a id="license-text-179"></a>
+<a id="license-text-188"></a>
 
 ```
 Copyright (c) 2017, Mozilla
@@ -19743,7 +20282,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [Rust standard library in WebRTC](https://github.com/rust-lang/rust/tree/1edd55dcfcd573872c727fa3e086369a71661ee0/library) 1edd55dcfcd5 — MIT
 
-<a id="license-text-180"></a>
+<a id="license-text-189"></a>
 
 ```
 Copyright (c) The Rust Project Contributors
@@ -19775,7 +20314,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [Ryu](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/97b436da4c33663581d394f4ee0a5977fc38c2f4/src/include/ryu/) 97b436da4c33 — BSL-1.0
 
-<a id="license-text-181"></a>
+<a id="license-text-190"></a>
 
 ```
 // Copyright (c) Microsoft Corporation.
@@ -19811,7 +20350,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [SFrame](https://chromium.googlesource.com/external/github.com/cisco/sframe/+/6a37f061f4eda0c6594c91ecf99b5ff498c8c124/) 6a37f061f4ed — BSD-2-Clause
 
-<a id="license-text-182"></a>
+<a id="license-text-191"></a>
 
 ```
 BSD 2-Clause License
@@ -19869,7 +20408,7 @@ SOFTWARE.
 
 - [SpanDSP G.711](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/modules/third_party/g711/) 95554e4a0c5c — LicenseRef-SpanDSP-G711-Public-Domain
 
-<a id="license-text-183"></a>
+<a id="license-text-192"></a>
 
 ```
 /*
@@ -19890,7 +20429,7 @@ SOFTWARE.
 
 - [SpanDSP G.722](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/modules/third_party/g722/) 95554e4a0c5c — LicenseRef-SpanDSP-G722-Public-Domain-CMU
 
-<a id="license-text-184"></a>
+<a id="license-text-193"></a>
 
 ```
 /*
@@ -19917,7 +20456,7 @@ SOFTWARE.
 
 - [Square root by Wilco Dijkstra](https://webrtc.googlesource.com/src/+/95554e4a0c5c343fdc989387d9d0ce18e2a2294b/common_audio/third_party/spl_sqrt_floor/) 95554e4a0c5c — LicenseRef-Dijkstra-Sqrt-Public-Domain
 
-<a id="license-text-185"></a>
+<a id="license-text-194"></a>
 
 ```
 /*
@@ -19952,7 +20491,7 @@ SOFTWARE.
 - [Unicode Character Database and IDNA mapping data](https://www.unicode.org/Public/16.0.0/) 16.0.0 — Unicode-3.0
   Part of cortexkit-occipital-lang 0.2.3.
 
-<a id="license-text-186"></a>
+<a id="license-text-195"></a>
 
 ```
 UNICODE LICENSE V3
@@ -19998,7 +20537,7 @@ authorization of the copyright holder.
 
 - [WebRTC](https://github.com/stasel/WebRTC/tree/c6cde72c7638acf8dc2b070aaecca054e9e20720) 157.0.0 — BSD-3-Clause
 
-<a id="license-text-187"></a>
+<a id="license-text-196"></a>
 
 ```
 BSD 3-Clause License
@@ -20063,7 +20602,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [addr2line](https://docs.rs/crate/addr2line/0.27.1/source/) 0.27.1 — MIT
 
-<a id="license-text-188"></a>
+<a id="license-text-197"></a>
 
 ```
 Copyright (c) 2016-2018 The gimli Developers
@@ -20095,7 +20634,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [compiler-builtins in WebRTC](https://github.com/rust-lang/rust/tree/1edd55dcfcd573872c727fa3e086369a71661ee0/library/compiler-builtins) 1edd55dcfcd5 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-189"></a>
+<a id="license-text-198"></a>
 
 ```
 The compiler-builtins crate is available for use under both the MIT license
@@ -20377,7 +20916,7 @@ or licenses.
 
 - [compiler-rt](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/compiler-rt/+/5296d7a681a50c1ada10faf4b88b5613edb40d4d/) 5296d7a681a5 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-190"></a>
+<a id="license-text-199"></a>
 
 ```
 ==============================================================================
@@ -20695,7 +21234,7 @@ THE SOFTWARE.
 
 - [dav1d](https://chromium.googlesource.com/external/github.com/videolan/dav1d/+/854dd6f4cbc4ce92c3d837b12bb0beb5f1ac8336/) 854dd6f4cbc4 — BSD-2-Clause
 
-<a id="license-text-191"></a>
+<a id="license-text-200"></a>
 
 ```
 Copyright © 2018-2025, VideoLAN and dav1d authors
@@ -20729,7 +21268,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [libaom](https://aomedia.googlesource.com/aom/+/7b6197cb8fdc1ce555a03d23a9d25242c61d38e6/) 7b6197cb8fdc — BSD-2-Clause
 
-<a id="license-text-192"></a>
+<a id="license-text-201"></a>
 
 ```
 Copyright (c) 2016, Alliance for Open Media. All rights reserved.
@@ -20763,11 +21302,11 @@ POSSIBILITY OF SUCH DAMAGE.
 
 - [libc](https://docs.rs/crate/libc/0.2.189/source/) 0.2.189 — MIT
 
-[License text](#license-text-88)
+[License text](#license-text-97)
 
 - [libc++](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxx/+/97b436da4c33663581d394f4ee0a5977fc38c2f4/) 97b436da4c33 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-193"></a>
+<a id="license-text-202"></a>
 
 ```
 ==============================================================================
@@ -21085,7 +21624,7 @@ THE SOFTWARE.
 
 - [libc++abi](https://chromium.googlesource.com/external/github.com/llvm/llvm-project/libcxxabi/+/136b7ca4a0a837995584e728758a07a502dd4a08/) 136b7ca4a0a8 — Apache-2.0 WITH LLVM-exception
 
-<a id="license-text-194"></a>
+<a id="license-text-203"></a>
 
 ```
 ==============================================================================
@@ -21403,7 +21942,7 @@ THE SOFTWARE.
 
 - [libsrtp](https://chromium.googlesource.com/chromium/deps/libsrtp/+/cd5d177bf1fde755ddb4c7f0d9ff7693f8b49e5e/) cd5d177bf1fd — BSD-3-Clause
 
-<a id="license-text-195"></a>
+<a id="license-text-204"></a>
 
 ```
 /*
@@ -21445,7 +21984,7 @@ THE SOFTWARE.
 
 - [libvpx](https://chromium.googlesource.com/webm/libvpx/+/5e680f30801d03c21078f8c4b772464752516211/) 5e680f30801d — BSD-3-Clause
 
-<a id="license-text-196"></a>
+<a id="license-text-205"></a>
 
 ```
 Copyright (c) 2010, The WebM Project authors. All rights reserved.
@@ -21483,7 +22022,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [libyuv](https://chromium.googlesource.com/libyuv/libyuv/+/41a6e684a68950f07912b7e6f57ba3fa2e10fb65/) 41a6e684a689 — BSD-3-Clause
 
-<a id="license-text-197"></a>
+<a id="license-text-206"></a>
 
 ```
 Copyright 2011 The LibYuv Project Authors. All rights reserved.
@@ -21519,15 +22058,15 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 - [memchr](https://docs.rs/crate/memchr/2.8.3/source/) 2.8.3 — MIT
 
-[License text](#license-text-124)
+[License text](#license-text-133)
 
 - [models.dev provider logos and names](https://github.com/sst/models.dev/tree/9afe121d524c044965ab0442daac933d99edf010) 9afe121d524c — MIT
 
-[License text](#license-text-107)
+[License text](#license-text-116)
 
 - [object](https://docs.rs/crate/object/0.39.1/source/) 0.39.1 — MIT
 
-<a id="license-text-198"></a>
+<a id="license-text-207"></a>
 
 ```
 Copyright (c) 2015 The Gimli Developers
@@ -21563,7 +22102,7 @@ DEALINGS IN THE SOFTWARE.
 
 - [utf8\_range](https://chromium.googlesource.com/chromium/src/third_party/+/8a83e63525b495aa7f35648a3b4b676279deb864/protobuf/third_party/utf8_range/) 8a83e63525b4 — MIT
 
-<a id="license-text-199"></a>
+<a id="license-text-208"></a>
 
 ```
 MIT License
@@ -21592,7 +22131,7 @@ SOFTWARE.
 
 - [vector by Peter Goldsborough](https://aomedia.googlesource.com/aom/+/7b6197cb8fdc1ce555a03d23a9d25242c61d38e6/third_party/vector/) 7b6197cb8fdc — MIT
 
-<a id="license-text-200"></a>
+<a id="license-text-209"></a>
 
 ```
 The MIT License (MIT)

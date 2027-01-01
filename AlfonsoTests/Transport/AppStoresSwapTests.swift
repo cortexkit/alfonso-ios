@@ -147,7 +147,7 @@ struct AppStoresSwapTests {
         // a connection, or a drawing to be written.
         return (Set(InstalledPlaces.support.keys).subtracting(
                     ["unsent drafts", "outbox", "chat uploads", "room post outbox", "unknown room shares",
-                     "account deletion notice", "account deletion view", "room actions", "review reads", "connection state"]),
+                     "account deletion notice", "account deletion view", "added computers", "room actions", "review reads", "connection state"]),
                 ["thumbnails", "boards", "rooms", "avatar genomes", "permissions"],
                 Set(InstalledPlaces.group.keys).subtracting(["notification pictures"]))
     }
@@ -173,7 +173,7 @@ struct AppStoresSwapTests {
             check(written.group, InstalledPlaces.group, in: try #require(second.places.group()))
 
             let unwritten = [
-                AccountDeletionNoticeInbox.live.file, try hiddenURL("retained", of: AccountDeletionCenter.live),
+                AccountDeletionNoticeInbox.live.file, try hiddenURL("retained", of: AccountDeletionCenter.live), AddedComputerInbox.live().file,
                 RoomLifecycleActions.defaultURL, ReviewReadStore.defaultURL,
                 try hiddenURL("stateStoreBaseURL", of: PhoneLink(stateStoreNamespace: "walk")),
                 URL(filePath: FedManagementClient.appCallerDirectory()), try hiddenURL("directory", of: SiteIconStore.shared),

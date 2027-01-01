@@ -211,11 +211,11 @@ struct DeviceApprovalFirstAnswerTests {
         #expect(shown.note == "This phone can't answer this until it's added to your account again.")
     }
 
-    @Test func removingThisPhoneSetsUpTheKeyFirst() async throws {
-        let device = DeviceApprovalVectors.registeringDeviceID
-        let screen = try screen(deviceID: device)
-        try await offerRegistration(deviceID: device)
-        try await service.reply("POST", "/v1/device/removals/self/challenge", json: DeviceApprovalVectors.selfRemovalChallenge().json)
+    /// A phone that never approved anything leaves with the key it joined with: one check, and no new key only to leave.
+    @Test func removingThisPhoneNeedsNoApprovalKey() async throws {
+        let screen = try screen(deviceID: DeviceApprovalVectors.registeringDeviceID)
+        let challenge = DeviceApprovalVectors.selfRemovalChallenge(byDeviceKey: true)
+        try await service.reply("POST", "/v1/device/removals/self/challenge", json: challenge.json)
         var removal = try DeviceApprovalVectors.removalView()
         removal["removal_id"] = "01ARZ3NDEKTSV4RRFFQ69G5FB1"
         removal["state"] = "retiring"
@@ -226,14 +226,53 @@ struct DeviceApprovalFirstAnswerTests {
         await screen.removeThisPhone()
 
         #expect(screen.removePhoneOutcome == .done && !screen.isRemovingPhone)
-        #expect(log.prompts == [DeviceApprovalPromptReason.register, DeviceApprovalPromptReason.removeThisPhone])
-        #expect(await service.requests(to: Self.registerPath).count == 1)
-        #expect(await service.requests(to: "/v1/device/removals/self").count == 1)
-        #expect(try keys.load() == nil)
+        #expect(log.prompts == [DeviceApprovalPromptReason.removeThisPhone] && log.createdKeys == 0)
+        let asked = try #require(await service.requests(to: "/v1/device/removals/self/challenge").first?.body)
+        #expect((try JSONSerialization.jsonObject(with: Data(asked.utf8)) as? [String: String])?["actor_key_id"] == "-")
+        let posted = try #require(await service.requests(to: "/v1/device/removals/self").first)
+        let body = try #require(posted.body)
+        let signature = try #require((try JSONSerialization.jsonObject(with: Data(body.utf8)) as? [String: String])?["signature"])
+        try DeviceApprovalVerifier.verifyEd25519(
+            signatureHex: signature, transcript: Data(challenge.transcript.utf8),
+            publicKeyHex: DeviceApprovalVectors.companionKey().publicKey.rawRepresentation.map { String(format: "%02x", $0) }.joined())
+        #expect(posted.bearer == nil)
     }
 
+    /// The account gives one answer for a phone that's gone and for one whose approval key it knows but the phone has lost.
+    @Test(arguments: [true, false]) func aPhoneThatIsNotFoundIsOnlyGoneWhenItsTokenEnded(gone: Bool) async throws {
+        let device = DeviceApprovalVectors.registeringDeviceID
+        let center = DeviceApprovalHarness.center(
+            service: service, signer: try SoftwareDeviceApprovalSigner.vectors(log: log), keys: keys, deviceID: device, confirmsRemoval: gone)
+        let screen = DeviceApprovalScreenModel(center: center)
+        await service.reply("POST", "/v1/device/removals/self/challenge", .json(#"{"error":"removal_not_found"}"#, status: 404))
+        await service.reply("GET", "/v1/device/removals", gone ? .json(#"{"error":"revoked"}"#, status: 401) : .json(#"{"removals":[],"cursor":null}"#))
+
+        await screen.removeThisPhone()
+
+        #expect(screen.removePhoneOutcome == (gone ? .settled : .onlyFromAnotherDevice))
+        #expect(log.prompts.isEmpty)
+        if !gone {
+            #expect(DeviceApprovalRemovePhonePresentation.outcomeLine(.onlyFromAnotherDevice)
+                == "This phone can't remove itself any more. Remove it on another device.")
+        }
+    }
+
+    /// Without an answer nobody knows whether the phone is still in the account, so nothing of it is deleted.
+    @Test func aPhoneThatIsNotFoundStaysWhenTheAccountCantBeAsked() async throws {
+        let screen = try screen(deviceID: DeviceApprovalVectors.registeringDeviceID)
+        await service.reply("POST", "/v1/device/removals/self/challenge", .json(#"{"error":"removal_not_found"}"#, status: 404))
+        await service.reply("GET", "/v1/device/removals", .failure(.notSent))
+
+        await screen.removeThisPhone()
+
+        #expect(screen.removePhoneOutcome == .failed(.unreachable))
+    }
+
+    /// The answer to an earlier registration was lost, so the account may know the key, and only that one could sign then.
     @Test func removingThisPhoneSaysWhyTheKeyCouldntBeSetUp() async throws {
-        let screen = try screen()
+        let made = MemoryActionKeyStore(DeviceApprovalStoredActionKey(
+            keyData: try DeviceApprovalVectors.actionKey().rawRepresentation, publicKeyHex: try SoftwareDeviceApprovalSigner.vectors().publicKeyHex))
+        let screen = try screen(keys: made)
         await service.reply("POST", Self.registerChallengePath, .json(#"{"error":"phone_action_key_conflict"}"#, status: 409))
 
         await screen.removeThisPhone()

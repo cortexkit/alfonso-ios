@@ -355,6 +355,11 @@ final class AlfonsoSceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     private func continueActivity(_ activity: NSUserActivity) {
+        if AddComputerLink.isMeant(by: activity) {
+            leaveDemo()
+            (host as? RootViewController)?.openScanner()
+            return
+        }
         guard pendingAgentCall != nil, let agentID = resolveAgentID(activity) else { return }
         leaveDemo()
         pendingAgentCall?.value = agentID

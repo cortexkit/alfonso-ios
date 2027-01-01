@@ -36,12 +36,21 @@ struct ApprovalCardReferenceTests {
     /// The rules answer from another task, so a page that they draw is there a moment after its screen.
     /// What stands beside the answer changes while the phone reads its keys and the request, each at a time of its own.
     private func waitForWords(of name: String, in window: UIWindow) async {
-        let recorded = (try? UIKitComparison.readAccessibility(from: Self.fixtures, named: name))?.compactMap(\.label) ?? []
-        _ = await WatchTestSupport.eventually {
+        let recorded = (try? UIKitComparison.readAccessibility(from: Self.fixtures, named: name))?.compactMap(\.label)
+            .filter { $0.wholeMatch(of: Self.minutesLeft) == nil } ?? []
+        // Once a page didn't get its words, the next ones most likely lack the same ones. A whole minute for each of them would
+        // look like a test that is stuck, and nobody would read which words are missing.
+        let came = await WatchTestSupport.eventually(seconds: Self.wordsWereMissing ? 5 : 60) {
             let shown = Set(UIKitComparison.accessibility(in: window).compactMap(\.label))
             return recorded.allSatisfy(shown.contains)
         }
+        if !came { Self.wordsWereMissing = true }
     }
+
+    private static var wordsWereMissing = false
+
+    /// The minutes go by while a slow machine draws, so their number can be another one than in the recording.
+    private static var minutesLeft: Regex<Substring> { /Expires in \d+ min/ }
 
     private func waitForPage(on screen: ElicitationScreen) async throws {
         guard let page = descendants(of: screen.view, type: ApprovalPageView.self).first else { return }

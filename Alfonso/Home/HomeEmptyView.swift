@@ -8,6 +8,8 @@ enum HomeEmptyState: Equatable {
     /// `silent` computers don't answer; `total` are paired. A Fonso may live
     /// on one of them, so this comes before `noFonsos`.
     case notAnswering(silent: [String?], total: Int)
+    /// Nobody has pressed “Continue” yet on this computer, which the phone has just added.
+    case awaitsContinue(computer: String?)
     /// These computers answer, but haven't confirmed that this phone runs the
     /// genuine Alfonso app, so they don't say which Fonsos they run.
     case unconfirmed(computers: [String?])
@@ -20,13 +22,16 @@ enum HomeEmptyState: Equatable {
     /// Nil without a paired computer, which Home isn't shown for.
     init?(computers: [ComputerStatus]) {
         guard !computers.isEmpty else { return nil }
-        let silent = computers.filter { if case .notAnswering = $0.state { true } else { false } }
+        let silent = computers.filter { if case .notAnswering = $0.state { !$0.awaitsContinue } else { false } }
+        let new = computers.first(where: \.awaitsContinue)
         let unconfirmed = computers.filter { $0.state == .unconfirmed }
         let unpaired = computers.filter { $0.state == .unpaired }
         if computers.contains(where: { $0.state == .checking }) {
             self = .connecting(computers: computers.map(\.name))
         } else if !silent.isEmpty {
             self = .notAnswering(silent: silent.map(\.name), total: computers.count)
+        } else if let new {
+            self = .awaitsContinue(computer: new.name)
         } else if !unconfirmed.isEmpty {
             self = .unconfirmed(computers: unconfirmed.map(\.name))
         } else if !unpaired.isEmpty {
@@ -51,6 +56,8 @@ enum HomeEmptyState: Equatable {
             } else {
                 String(localized: .Home.homeSilentSome(count: silent.count))
             }
+        case let .awaitsContinue(computer):
+            String(localized: .Home.homePressContinue(computer: computer ?? String(localized: .Home.hireUnnamedComputer)))
         case let .unconfirmed(computers): UnconfirmedAppWords.title(computers) + "."
         case let .unpaired(computers): EndedPairingWords.title(computers) + "."
         case .noFonsos: String(localized: .Home.homeNoFonsos)
@@ -59,7 +66,7 @@ enum HomeEmptyState: Equatable {
 
     var detail: String? {
         switch self {
-        case .filterMatchesNone, .connecting: nil
+        case .filterMatchesNone, .connecting, .awaitsContinue: nil
         case let .notAnswering(silent, _):
             String(localized: .Home.homeSilentDetail(count: silent.count))
         case let .unconfirmed(computers): UnconfirmedAppWords.fonsosComeLater(from: computers)
@@ -77,7 +84,7 @@ enum HomeEmptyState: Equatable {
         switch self {
         case .filterMatchesNone: .showAll
         case .notAnswering, .unconfirmed, .unpaired: .openComputers
-        case .connecting, .noFonsos: nil
+        case .connecting, .noFonsos, .awaitsContinue: nil
         }
     }
 }

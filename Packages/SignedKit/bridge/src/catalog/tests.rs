@@ -165,15 +165,14 @@ impl Story {
             bytes: std::ptr::null_mut(),
             len: 0,
         };
-        let text = unsafe {
+        unsafe {
             rules_catalog_ask(self.core.ptr, bytes.as_ptr(), bytes.len(), &mut reply);
             let text = std::str::from_utf8(crate::input(reply.bytes, reply.len))
                 .unwrap()
                 .to_owned();
             crate::signed_kit_free_reply(&mut reply);
             text
-        };
-        text
+        }
     }
 
     fn view(&mut self, kind: &str, body: Value) -> Value {

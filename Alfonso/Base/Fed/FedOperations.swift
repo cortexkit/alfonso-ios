@@ -79,6 +79,9 @@ package enum FedOperation: String, CaseIterable, Sendable {
     // transport's full five-minute deadline; this is not a short UI request.
     case phoneIntroduce = "callosum.phone_introduce"
     case phoneLeave = "callosum.phone_leave"
+    /// Whether the computer takes this phone's signed statement about a new one, and that statement itself.
+    case computerApprovalReady = "callosum.computer_approval_ready"
+    case computerApprovalDeliver = "callosum.computer_approval_deliver"
 
     case permissionsListAll = "permissions.list_all"
     case permissionsRevoke = "permissions.revoke"
@@ -489,7 +492,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
 
         case .noticeList, .askListPendingForUser, .askGet, .askAttachmentContent,
              .consentListPending, .consentGet, .consentPreviewOpen, .consentPickedGrants, .consentHistory, .consentKeyStatus, .approvalKeyStanding, .tapKeyStatus, .permissionsListAll, .permissionsPrepare,
-             .ownDeclaredOperationsRead, .ownProofRead, .restoreRead, .presenceRequestStatus,
+             .ownDeclaredOperationsRead, .ownProofRead, .restoreRead, .presenceRequestStatus, .computerApprovalReady,
              .computerPageRead,
              .sessionMedia, .sessionTranscriptPage, .sessionChatRead, .sessionDetails,
              .commandsList, .commandsPreview, .sessionToolDetail,
@@ -531,7 +534,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .consentAnswer, .consentHistoryDelete, .consentKeyRegister, .tapKeyRegister, .presenceAnswer, .permissionsRevoke, .permissionsWentBackSeen, .fleetRecordPublish,
              .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .sessionRetryUnsent, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
              .restoreTodoSet, .flowRestoreResume,
-             .phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave,
+             .phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave, .computerApprovalDeliver,
              .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,
              .dndSet, .dndClear,

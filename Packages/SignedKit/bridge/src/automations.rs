@@ -170,19 +170,19 @@ fn automation(told: Told) -> Automation {
 }
 
 /// The person's time zone, as far as it's asked for.
-#[derive(Clone, Debug)]
-struct Clock(Arc<[(i64, FixedOffset)]>);
+#[derive(Clone, Debug, Default)]
+pub(crate) struct Clock(Arc<[(i64, FixedOffset)]>);
 
 #[derive(Clone, Copy, Deserialize)]
 #[serde(deny_unknown_fields)]
-struct Turn {
+pub(crate) struct Turn {
     /// Milliseconds since 1970.
     from: i64,
     seconds: i32,
 }
 
 impl Clock {
-    fn new(turns: &[Turn]) -> Option<Self> {
+    pub(crate) fn new(turns: &[Turn]) -> Option<Self> {
         let turns: Option<Vec<_>> = turns
             .iter()
             .map(|turn| Some((turn.from, FixedOffset::east_opt(turn.seconds)?)))
@@ -199,7 +199,7 @@ impl Clock {
 
 /// The offset of a moment, with the zone that it's from.
 #[derive(Clone, Debug)]
-struct Ahead(FixedOffset, Clock);
+pub(crate) struct Ahead(FixedOffset, Clock);
 
 impl Offset for Ahead {
     fn fix(&self) -> FixedOffset {
@@ -489,6 +489,9 @@ mod tests {
             .iter()
             .map(|piece| {
                 let piece = piece.as_object().unwrap().values().next().unwrap();
+                if let Some(at) = piece["at"].as_i64() {
+                    return format!("{at} {}", piece["form"].as_str().unwrap());
+                }
                 piece["text"]
                     .as_str()
                     .map_or_else(|| piece["count"].to_string(), str::to_owned)
@@ -526,7 +529,10 @@ mod tests {
             (&json!("remind"), &json!(2))
         );
         // One hour ahead of Greenwich.
-        assert_eq!(text(&kind["next"]), "Next: today at 18:00");
+        assert_eq!(
+            text(&kind["next"]),
+            format!("Next: today at {} clock", 17 * HOUR)
+        );
         assert_eq!(
             (&page["paused"], &page["changes_at"]),
             (&json!(1), &json!(17 * HOUR))
@@ -536,7 +542,10 @@ mod tests {
         let days = &page["kind"]["others"]["by_day"];
         assert_eq!(days["today"][0]["key"], "bakery");
         // The other one is at midnight there, so it's tomorrow's.
-        assert_eq!(text(&days["tomorrow"][0]["moment"]), "00:00");
+        assert_eq!(
+            text(&days["tomorrow"][0]["moment"]),
+            format!("{} clock", 23 * HOUR)
+        );
         assert_eq!(
             ask(&mut live, json!({"kind": {"id": "gone"}}), "", 0),
             json!({"gone": {}})

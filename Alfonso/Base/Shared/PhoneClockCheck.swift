@@ -22,7 +22,7 @@ package final class PhoneClockCheck: Sendable {
 
     package func note(_ response: URLResponse, at instant: ContinuousClock.Instant = .now) {
         guard let header = (response as? HTTPURLResponse)?.value(forHTTPHeaderField: "Date"),
-              let time = Self.format.date(from: header) else { return }
+              let time = Self.time(in: header) else { return }
         last.withLock { $0 = Reading(serviceTime: time, at: instant) }
     }
 
@@ -39,6 +39,8 @@ package final class PhoneClockCheck: Sendable {
         let right = last.serviceTime.addingTimeInterval(last.at.duration(to: instant) / .seconds(1))
         return Int64((right.timeIntervalSince(phoneTime) * 1_000).rounded())
     }
+
+    package static func time(in header: String) -> Date? { format.date(from: header) }
 
     /// RFC 9110's date, as in "Thu, 24 Dec 2026 15:10:06 GMT".
     private static let format: DateFormatter = {

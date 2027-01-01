@@ -302,6 +302,7 @@ final class ConfigConsentKeyRegistry {
     /// computer's name it is written under.
     @ObservationIgnored private let log: ConnectionLog
     @ObservationIgnored private let computerName: @Sendable (String) -> String
+    @ObservationIgnored private let settings: UserDefaults
     /// This phone's tap key and its registrations. Each is made over the
     /// session that confirmed the consent key.
     @ObservationIgnored let tapKeys: TapKeyRegistry?
@@ -324,8 +325,9 @@ final class ConfigConsentKeyRegistry {
          log: ConnectionLog = .app,
          computerName: @escaping @Sendable (String) -> String = { id in
              PairedComputerList.load().first { $0.id == id }?.name ?? "unknown"
-         }, tapKeys: TapKeyRegistry? = nil) {
+         }, tapKeys: TapKeyRegistry? = nil, settings: UserDefaults = StoresInUse.settings) {
         self.keys = keys
+        self.settings = settings
         isEnabled = enabled
         self.phoneFingerprint = phoneFingerprint
         self.log = log
@@ -510,7 +512,9 @@ final class ConfigConsentKeyRegistry {
         } else {
             switch await register(publicKey, mine: mine, client: client) {
             case let .reply(registered): reply = registered
-            case let .refused(code): return note(.refused, computerID: computerID, reason: code)
+            case let .refused(code):
+                if reads[computerID] == read { ConfirmationKeyPairings.record(nil, forComputer: computerID, defaults: settings) }
+                return note(.refused, computerID: computerID, reason: code)
             case .unconfirmed: return note(.unconfirmed, computerID: computerID)
             }
         }
@@ -521,6 +525,7 @@ final class ConfigConsentKeyRegistry {
         }
         guard await sessions.liveSessionSerial() == session, reads[computerID] == read else { return }
         replaceRegistration(Registration(facts: reply.facts, keyFingerprint: mine, session: session), computerID: computerID)
+        ConfirmationKeyPairings.record(.init(pairingID: reply.facts.pairingID, keyFingerprint: mine), forComputer: computerID, defaults: settings)
         note(held ? .held : .registered, computerID: computerID)
     }
 

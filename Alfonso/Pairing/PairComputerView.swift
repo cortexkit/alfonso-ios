@@ -86,6 +86,7 @@ final class PairComputerController: PairingPaperPage {
     private let list: PairingComputerList
     private var loadTask: Task<Void, Never>?
     private(set) weak var pairingScanner: QRPairingController?
+    private var wantsScanner = false
 
     init(model: PairingFlowModel, environment: AppEnvironment, fixtureComputers: PairingComputerList.Fixture? = nil,
          removeComputer: OpenComputerRemoval? = nil, canRemove: (() -> Bool)? = nil) {
@@ -121,6 +122,27 @@ final class PairComputerController: PairingPaperPage {
             while (try? await Task.sleep(for: .seconds(3))) != nil { await list.accountComputers?.refresh() }
         }
         readDeletion()
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        openWantedScanner()
+    }
+
+    /// Opens the scanner now, or as soon as the page stands.
+    func openScanner() {
+        wantsScanner = true
+        openWantedScanner()
+    }
+
+    private func openWantedScanner() {
+        guard wantsScanner, let navigationController else { return }
+        if pairingScanner?.presentingViewController != nil {
+            wantsScanner = false
+        } else if navigationController.canOpenPairingRoute(from: self) {
+            wantsScanner = false
+            open(.scan)
+        }
     }
 
     /// A phone without a computer has no bell, so this page is where it says
@@ -229,19 +251,11 @@ final class PairComputerController: PairingPaperPage {
         let model = flow
         switch route {
         case .scan:
-            let livePairing = { [self] in
-                QRPairingModel(dialer: environment.qrPairingDialer(), accountRows: accountRows(),
-                    paired: { PairedComputerList.load() }, save: { await Self.save($0, environment: environment, flow: model) },
-                    reconnectAfterProof: { await environment.reconnectAfterProof(computerID: $0) })
-            }
             #if DEBUG
-            let scanner = list.isFixture
-                ? QRPairingController(model: PairingLaunchFixture.qr(.scan), fixtureCamera: .allowed)
-                : QRPairingController(model: livePairing())
-            #else
-            let scanner = QRPairingController(model: livePairing())
+            guard !list.isFixture else { return openPairingScanner() }
             #endif
-            presentPairingScanner(scanner)
+            environment.addComputers.takenIn = { [weak model] in await model?.computerPaired(name: $0) }
+            AddComputerOpening(environment: environment, olderScanner: { [weak self] in self?.openPairingScanner($0) }).open(over: self)
         case let .remote(computer):
             guard let remote = list.remotePairing, let target = list.accountComputers?.remoteTarget(for: computer) else { return }
             let screen = RemotePairingInstructions(target: target, model: remote, canConfirm: state.canConfirm, computerList: self,
@@ -258,10 +272,27 @@ final class PairComputerController: PairingPaperPage {
         }
     }
 
-    func presentPairingScanner(_ scanner: QRPairingController) {
+    private func openPairingScanner(_ scanned: String? = nil) {
+        let environment = environment, model = flow
+        let livePairing = { [self] in
+            QRPairingModel(dialer: environment.qrPairingDialer(), accountRows: accountRows(),
+                paired: { PairedComputerList.load() }, save: { await Self.save($0, environment: environment, flow: model) },
+                reconnectAfterProof: { await environment.reconnectAfterProof(computerID: $0) })
+        }
+        #if DEBUG
+        let scanner = list.isFixture
+            ? QRPairingController(model: PairingLaunchFixture.qr(.scan), fixtureCamera: .allowed)
+            : QRPairingController(model: livePairing())
+        #else
+        let scanner = QRPairingController(model: livePairing())
+        #endif
+        presentPairingScanner(scanner) { if let scanned { scanner.model.startScan(scanned) } }
+    }
+
+    func presentPairingScanner(_ scanner: QRPairingController, completion: (() -> Void)? = nil) {
         pairingScanner = scanner
         scanner.modalPresentationStyle = .fullScreen
-        present(scanner, animated: true)
+        present(scanner, animated: true, completion: completion)
     }
 
     private static func save(_ computer: PairedComputer, environment: AppEnvironment, flow: PairingFlowModel) async {

@@ -50,7 +50,8 @@ final class ApprovalsBeforePairing {
         guard work.canShow() else { return }
         // A tapped alert only says that there is something to see. The request itself comes from the account's own list.
         let tapped = work.takeTaps().compactMap { tap -> DeviceApprovalPush? in
-            if case let .securityNotice(push) = tap.claim { push } else { nil }
+            // An added computer waits for nothing, so its alert opens no request.
+            if case let .securityNotice(push) = tap.claim, push.kind != FedComputerAddedNotice.capability { push } else { nil }
         }.last
         await work.refresh()
         guard !Task.isCancelled, work.canShow() else { return }

@@ -68,7 +68,7 @@ ENTITLEMENTS = {
         'com.apple.developer.usernotifications.communication': True,
         'com.apple.security.application-groups': ['group.io.cortexkit.alfonso'],
         'com.apple.developer.devicecheck.appattest-environment': 'production',
-        'com.apple.developer.associated-domains': ['webcredentials:account.cortexkit.io', 'webcredentials:recovery.cortexkit.io', 'webcredentials:cortexkit.io'],
+        'com.apple.developer.associated-domains': ['webcredentials:account.cortexkit.io', 'webcredentials:recovery.cortexkit.io', 'webcredentials:cortexkit.io', 'applinks:cortexkit.io'],
         'com.apple.developer.applesignin': ['Default'],
     },
     'AlfonsoNotificationService.appex': {

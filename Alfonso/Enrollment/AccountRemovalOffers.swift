@@ -14,6 +14,7 @@ final class AccountRemovalOffers {
 
     private var scope: Scope?
     private var kinds: Set<Kind> = []
+    private var addKinds: Set<Kind> = []
     @ObservationIgnored private var retirement: RetirementRegistration?
 
     func record(_ header: String?, kind: Kind, scope: Scope, gate: AccountDeletionGate) {
@@ -21,16 +22,26 @@ final class AccountRemovalOffers {
         if self.scope != scope {
             self.scope = scope
             kinds = []
+            addKinds = []
             retirement = gate.onRetirement(of: scope.generation) { [weak self] in
                 Task { @MainActor in
                     guard let self, self.scope == scope else { return }
                     self.scope = nil
                     self.kinds = []
+                    self.addKinds = []
                     self.retirement = nil
                 }
             }
         }
         if RemovalRules.offered(header) { kinds.insert(kind) } else { kinds.remove(kind) }
+        if Self.namesAdding(header) { addKinds.insert(kind) } else { addKinds.remove(kind) }
+    }
+
+    /// Whether the account can add a computer with one code. Without it, it knows neither the calls nor the notice.
+    func canAddComputers(in scope: Scope?) -> Bool { scope != nil && self.scope == scope && !addKinds.isEmpty }
+
+    private static func namesAdding(_ header: String?) -> Bool {
+        header?.split(separator: ",").contains { $0.trimmingCharacters(in: .whitespaces) == "add-computer" } ?? false
     }
 
     func offered(in scope: Scope?, hasApprovalKey: Bool, isDemo: Bool) -> Bool {

@@ -15,7 +15,7 @@ struct ChatRetryTests {
 
     /// The recorded entries of a message with a photo and of one with only words, both refused because the account was used up.
     private static func recorded() throws -> [ChatListEntry] {
-        let url = SignedSample.fixtures.appendingPathComponent("refused-files-012-pretag/refused.json")
+        let url = SignedSample.fixtures.appendingPathComponent("chat-list-refused-files-v1/refused.json")
         let entries = try BatchFixtures.object(Data(contentsOf: url))["entries"] as? [[String: Any]]
         return try #require(entries).compactMap(ChatListEntry.init)
     }
@@ -98,7 +98,7 @@ struct ChatRetryTests {
     @Test(arguments: ["02-missing", "04-stale", "05-file-only", "06-claimed", "07-lost-receipt"])
     func aRecordedReplySettlesIt(_ name: String) async throws {
         func recorded(_ file: String) throws -> [String: Any] {
-            try BatchFixtures.object(Data(contentsOf: SignedSample.fixtures.appendingPathComponent("chat-retry-unsent-v2-pretag/\(file).json")))
+            try BatchFixtures.object(Data(contentsOf: SignedSample.fixtures.appendingPathComponent("chat-retry-unsent-v2/\(file).json")))
         }
         let page = try await Page()
         defer { page.own.close() }
@@ -134,7 +134,7 @@ struct ChatRetryTests {
     @Test func aMessageRefusedBeforeItWasTakenIsNotOfferedAgain() async throws {
         let page = try await Page()
         defer { page.own.close() }
-        let url = SignedSample.fixtures.appendingPathComponent("chat-retry-before-acceptance-v1-pretag/before.json")
+        let url = SignedSample.fixtures.appendingPathComponent("chat-retry-before-acceptance-v1/before.json")
         let entries = try BatchFixtures.object(Data(contentsOf: url))["entries"] as? [[String: Any]]
         page.entries = try #require(entries).compactMap(ChatListEntry.init)
         page.rig.studio.comes()

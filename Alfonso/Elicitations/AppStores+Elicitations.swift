@@ -13,7 +13,8 @@ extension AppStores {
                 computerName: { [weak self] id in
                     (self.map { PairedComputerList.load(preferences: $0.sharedPreferences) } ?? [])
                         .first { $0.id == id }?.name ?? "unknown"
-                }, tapKeys: canUsePhoneKeys ? TapKeyRegistry(keys: .using(ConfigConsentKeychain(calls: keychain.calls), owed: .kept(in: settings))) : nil)
+                }, tapKeys: canUsePhoneKeys ? TapKeyRegistry(keys: .using(ConfigConsentKeychain(calls: keychain.calls), owed: .kept(in: settings))) : nil,
+                settings: settings)
         }
     }
 }

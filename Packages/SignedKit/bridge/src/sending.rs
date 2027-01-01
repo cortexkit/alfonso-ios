@@ -101,6 +101,8 @@ fn name<T>(last: &mut u64, table: &mut BTreeMap<u64, T>, id: T) -> u64 {
     *last
 }
 
+// Only a handful of them exist at a time, on the way from one of the two to the other.
+#[allow(clippy::large_enum_variant)]
 enum Work {
     ToOutbox(out::Event),
     ToFiles(file::Event),

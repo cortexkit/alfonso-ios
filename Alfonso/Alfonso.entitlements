@@ -13,6 +13,7 @@
 		<string>webcredentials:account.cortexkit.io</string>
 		<string>webcredentials:recovery.cortexkit.io</string>
 		<string>webcredentials:cortexkit.io</string>
+		<string>applinks:cortexkit.io</string>
 	</array>
 	<key>com.apple.developer.devicecheck.appattest-environment</key>
 	<string>$(APP_ATTEST_ENVIRONMENT)</string>

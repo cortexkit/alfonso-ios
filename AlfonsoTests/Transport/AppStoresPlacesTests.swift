@@ -38,6 +38,7 @@ struct AppStoresPlacesTests {
             "pending enrollment": PendingEnrollmentFile.live.url,
             "account deletion notice": AccountDeletionNoticeInbox.live.file,
             "account deletion view": try hiddenURL("retained", of: AccountDeletionCenter.live),
+            "added computers": try hiddenURL("file", of: AddedComputerInbox.live()),
             "local network warmed": LiveLocalNetworkPermissionWarmer.installMarker,
             "attachment refusals": try hiddenURL("fileURL", of: AttachmentRefusalLog.shared),
             "push wakes": try hiddenURL("fileURL", of: PushWakeLog.shared),

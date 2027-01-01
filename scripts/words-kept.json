@@ -10236,6 +10236,17 @@
       "file": "Alfonso/Asks/AskOpenAgain.swift",
       "literal": "\"The reply named another question\"",
       "reason": "An error text for logs; the page writes its own sentence."
+    },
+    {
+      "file": "Alfonso/AddComputer/AddComputerPage.swift",
+      "literal": "\"not from a nib\"",
+      "reason": "Programmer diagnostic for an unavailable initializer.",
+      "count": 6
+    },
+    {
+      "file": "Alfonso/AddComputer/AddComputerService.swift",
+      "literal": "\"Date\"",
+      "reason": "a header of HTTP"
     }
   ],
   "composed": [

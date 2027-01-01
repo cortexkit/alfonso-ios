@@ -26,11 +26,12 @@ enum ConfigConsentKeyTestsHelpers {
     }
 
     static func registry(enabled: Bool = true, phone: String? = ConfigConsentKeyTestsHelpers.phone,
-                         keychain: InMemorySecretKeychain = InMemorySecretKeychain())
+                         keychain: InMemorySecretKeychain = InMemorySecretKeychain(), settings: UserDefaults? = nil)
         throws -> (ConfigConsentKeyRegistry, SoftwareApprovalKeyMaker) {
+        let settings = try settings ?? #require(UserDefaults(suiteName: "consent-key-\(UUID().uuidString)"))
         let maker = SoftwareApprovalKeyMaker(seed: try ConfigConsentSamples.testKeySeed())
         return (ConfigConsentKeyRegistry(keys: keyStore(maker, keychain: keychain), enabled: enabled,
-                                         phoneFingerprint: { phone }), maker)
+                                         phoneFingerprint: { phone }, settings: settings), maker)
     }
 
     static func reply(_ name: String) throws -> ConfigConsentClient.Reply {

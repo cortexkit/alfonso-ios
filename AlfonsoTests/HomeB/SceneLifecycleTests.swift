@@ -424,6 +424,38 @@ struct SceneLifecycleTests: AsyncPredicateTestWaits, TwentyYieldTestScheduling {
         try await waitForRootAppearance(in: delegate.window)
     }
 
+    @Test func onlyOurAddressForANewComputerIsTaken() throws {
+        func isMeant(_ address: String, _ type: String = NSUserActivityTypeBrowsingWeb) throws -> Bool {
+            let activity = NSUserActivity(activityType: type)
+            if type == NSUserActivityTypeBrowsingWeb { activity.webpageURL = try #require(URL(string: address)) }
+            return AddComputerLink.isMeant(by: activity)
+        }
+        for address in ["https://cortexkit.io/add#4711.c2VjcmV0", "https://cortexkit.io/add", "https://CortexKit.io/add/"] {
+            #expect(try isMeant(address), "\(address)")
+        }
+        for address in ["http://cortexkit.io/add", "https://cortexkit.io/address", "https://cortexkit.io/", "https://add.cortexkit.io/add",
+                        "https://cortexkit.io:8443/add", "https://cortexkit.io.example/add", "https://example.com/add#cortexkit.io"] {
+            #expect(try !isMeant(address), "\(address)")
+        }
+        #expect(try !isMeant("", AgentCallActivity.type))
+    }
+
+    @Test func aNewComputersCodeStartsTheAppOnTheWayToTheScanner() async throws {
+        let scene = try activeScene()
+        let previous = scene.keyWindow
+        let delegate = AlfonsoSceneDelegate { _ in nil }
+        defer { delegate.sceneDidDisconnect(scene); previous?.makeKey() }
+        let code = NSUserActivity(activityType: NSUserActivityTypeBrowsingWeb)
+        code.webpageURL = URL(string: "https://cortexkit.io/add#4711.c2VjcmV0")
+        delegate.connect(to: scene, app: PushAppDelegate(environment: makeEnvironment()), arguments: [], activities: [code],
+                         actions: DutyRecorder().actions)
+        let root = try #require(delegate.window?.rootViewController)
+        // This phone has no account yet, so it goes past the first page to the sign-in.
+        #expect(await eventually { root.children.compactMap { $0 as? PairingFlowController }.first?.route == .signIn })
+        #expect(delegate.pendingAgentCall?.value == nil)
+        try await waitForRootAppearance(in: delegate.window)
+    }
+
     @Test func sceneSkipsColdURLsAndNotificationResponsesAndRoutesWarmURLsOnlyToGoogle() throws {
         let scene = try NotificationTapWiringTestsHelpers.source("Alfonso/Navigation/AlfonsoSceneDelegate.swift")
         let delegate = try NotificationTapWiringTestsHelpers.source("Alfonso/Push/PushAppDelegate.swift")

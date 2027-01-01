@@ -1783,6 +1783,24 @@
         }
       }
     },
+    "leave_only_elsewhere": {
+      "comment": "Error after “Remove this phone”. Only the phone’s approval key may remove it from the account, and the phone has lost that key.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This phone can't remove itself any more. Remove it on another device."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu telefon artık kendini kaldıramıyor. Telefonu başka bir cihazınızdan kaldırın."
+          }
+        }
+      }
+    },
     "leave_phone": {
       "comment": "Title of the sheet that asks before this phone is removed.",
       "extractionState": "manual",

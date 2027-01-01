@@ -62,6 +62,8 @@ final class ComputerScreen: MenuScrollPage {
     private let showsAlerts: Bool
     private let canRemoveFromAccount: () -> Bool
     private let openRemoval: OpenComputerRemoval?
+    /// Takes back the approval of a computer that hasn't joined the account yet. False for every other one.
+    private let takesBack: (_ over: UIViewController, _ hasJoined: @escaping () -> Void) -> Bool
     private let devices: ComputerDevicesVisit?
     private let standings: ApprovalStandings?
     private let standingPage = UUID()
@@ -104,6 +106,7 @@ final class ComputerScreen: MenuScrollPage {
                   comingBack: ComputerReturnVisit(computer: name ?? HiringWords.unnamedComputer, connection: source?.client as? any RestoreConnection),
                   openPlace: openPlace, showsAlerts: pages.phone,
                   canRemoveFromAccount: { RemoveComputerOffer.allowed(in: environment) }, openRemoval: openRemoval,
+                  takesBack: { environment.takesBack(computerKey, over: $0, hasJoined: $1, close: navigator.close) },
                   devices: environment.devicesVisit(for: computerKey, name: name ?? HiringWords.unnamedComputer),
                   standings: ConfigConsentKeyRegistry.shared.approvalStandings,
                   removalMessage: { environment.toasts.show($0) })
@@ -125,7 +128,7 @@ final class ComputerScreen: MenuScrollPage {
          hasNewIdentity: (() -> Bool)? = nil,
          copyText: @escaping (String) -> Void = { TextCopyDestination().copy($0) }, showsAlerts: Bool = true,
          canRemoveFromAccount: @escaping () -> Bool = { false }, openRemoval: OpenComputerRemoval? = nil,
-         devices: ComputerDevicesVisit? = nil, standings: ApprovalStandings? = nil,
+         takesBack: @escaping (UIViewController, @escaping () -> Void) -> Bool = { _, _ in false }, devices: ComputerDevicesVisit? = nil, standings: ApprovalStandings? = nil,
          removalMessage: @escaping (String) -> Void = { _ in }) {
         self.computerKey = computerKey
         self.model = model
@@ -152,6 +155,7 @@ final class ComputerScreen: MenuScrollPage {
         self.showsAlerts = showsAlerts
         self.canRemoveFromAccount = canRemoveFromAccount
         self.openRemoval = openRemoval
+        self.takesBack = takesBack
         self.devices = devices
         self.standings = standings
         self.removalMessage = removalMessage
@@ -274,7 +278,8 @@ final class ComputerScreen: MenuScrollPage {
             status.append(.text(String(localized: .Computers.identityChanged(computer: copy.name)),
                 detail, PaperPalette.brick, width: inside, bodyLeading: true))
         }
-        if case let .notAnswering(_, absence) = copy.state {
+        // A new computer that waits for “Continue” has nothing older to show, and trying again wouldn't help.
+        if case let .notAnswering(_, absence) = copy.state, absence != .awaitsContinue {
             if let why = ComputerAbsenceWords.explanation(absence, computer: copy.title) { status.append(text(why)) }
             status.append(text(String(localized: .Computers.bellComputerShowsLast)))
             status.append(.capsule(String(localized: .Computers.tryAgain), font: PaperText.font(.footnote, category: category, weight: .semibold, design: .rounded),
@@ -504,7 +509,8 @@ final class ComputerScreen: MenuScrollPage {
     }
 
     func confirmRemoval(animated: Bool = true) {
-        guard presentedViewController == nil, savedRemovalAvailable(), !removingFromPhone else { return }
+        guard presentedViewController == nil, savedRemovalAvailable(), !removingFromPhone,
+              !takesBack(self, { [weak self] in self?.confirmRemoval() }) else { return }
         let status = model.computers.first { $0.key == computerKey }
         let leave = status?.state == .unpaired ? nil : devices?.currentLeave
         let pairing = currentPairing()
@@ -522,7 +528,8 @@ final class ComputerScreen: MenuScrollPage {
     }
 
     private func confirmAccountRemoval() {
-        guard presentedViewController == nil, savedRemovalAvailable(), canRemoveFromAccount() else { return }
+        guard presentedViewController == nil, savedRemovalAvailable(), canRemoveFromAccount(),
+              !takesBack(self, { [weak self] in self?.confirmAccountRemoval() }) else { return }
         openRemoval?(.init(id: computerKey, name: copy.title)) { [weak self] in
             guard let self else { return }
             attention.setMuted(false, computerKey: computerKey)

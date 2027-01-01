@@ -19,6 +19,8 @@ package enum PaperPalette {
     package static let amberWash = UIColor(light: rgb(1.0, 0.955, 0.885), dark: rgb(0.212, 0.157, 0.086))
     package static let amberLine = UIColor(light: rgb(0.95, 0.83, 0.64), dark: rgb(0.416, 0.302, 0.149))
     package static let brick = UIColor(light: rgb(0.76, 0.27, 0.22), dark: rgb(0.925, 0.443, 0.380))
+    package static let brickWash = UIColor(light: rgb(0.992, 0.918, 0.902), dark: rgb(0.243, 0.133, 0.118))
+    package static let brickLine = UIColor(light: rgb(0.937, 0.733, 0.702), dark: rgb(0.470, 0.243, 0.212))
     package static let moss = UIColor(light: rgb(0.40, 0.60, 0.29), dark: rgb(0.52, 0.74, 0.40))
     package static let info = UIColor(light: rgb(0.24, 0.43, 0.62), dark: rgb(0.49, 0.67, 0.86))
     package static let warning = UIColor(light: rgb(0.52, 0.42, 0.05), dark: rgb(0.87, 0.75, 0.36))

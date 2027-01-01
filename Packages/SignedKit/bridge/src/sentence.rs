@@ -31,6 +31,7 @@ words! {
         Moment => "moment",
         Day => "day",
         Left => "left",
+        Clock => "clock",
     }
 }
 

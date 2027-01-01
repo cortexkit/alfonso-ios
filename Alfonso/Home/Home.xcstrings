@@ -3865,6 +3865,24 @@
         }
       }
     },
+    "home_press_continue": {
+      "comment": "The home screen without a Fonso, when the phone has just added its first computer. “Continue” is the button that stands on that computer now. %(computer)@: what the computer calls itself.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now press Continue on “%(computer)@”."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Şimdi “%(computer)@” bilgisayarında “Devam et” düğmesine basın."
+          }
+        }
+      }
+    },
     "home_show_all": {
       "comment": "Button on the home page when the choices on the page “Filter” leave no Fonso: takes them back. A command. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",

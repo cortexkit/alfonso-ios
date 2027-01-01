@@ -581,10 +581,13 @@ required = {
     # and an account's own passkey to cortexkit.io. GitHub's sign-in page
     # returns to account.cortexkit.io. Without its domain here the system
     # refuses the passkey request, or never opens GitHub's page, and the person
-    # learns it only when they open their recovery file or sign in.
+    # learns it only when they open their recovery file or sign in. With
+    # applinks, the code on a new computer opens the app from the Camera app;
+    # without it the person lands on the website instead.
     "com.apple.developer.associated-domains": ["webcredentials:account.cortexkit.io",
                                                "webcredentials:recovery.cortexkit.io",
-                                               "webcredentials:cortexkit.io"],
+                                               "webcredentials:cortexkit.io",
+                                               "applinks:cortexkit.io"],
     # Sign in with Apple, on the sign-in page and in the Diagnostics page's
     # Apple account check. Without this Apple's sheet fails at once.
     "com.apple.developer.applesignin": "Default",

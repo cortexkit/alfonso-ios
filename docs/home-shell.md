@@ -24,6 +24,8 @@ If the computer answers but three consecutive reads of its asks or approvals fai
 
 Each warning gives the time the phone first detected the problem. **Try again** reads the Fonso list, asks and approvals immediately. **Hide until it's back** hides that computer's problems from the list and the bell until it answers again. To keep them hidden across launches, open the computer's page and turn off **Alert me when it isn't answering** (`AttentionModel.setMuted`).
 
+A computer that this phone has just added connects with nobody before somebody has pressed **Continue** on it. Until its first connection the Computers page says “Press Continue there”, the bell reports nothing about it, and a home page with no other computer asks for the same (`ComputersAwaitingContinue`).
+
 A Fonso whose computer isn't answering says so on its own page, in place of its state: "Not answering · last seen 5m ago", from the last poll that computer answered since launch (`AgentPagePresentation.ComputerReach`). If its computer hasn't confirmed the app, it says "Hasn't confirmed this app", and if the computer has ended the pairing, "Unpaired". A failed list read never shows on an open ask page, whose status reports only what the reader did there: a list read that follows a successful answer must not read as the answer failing.
 
 For a Fonso whose last reply ended in an error, that line under its name reads "Stopped by an error", unless it is already working again. Agent Coordination reports the failure in the Fonso's row (`last_turn_failed`) until a reply ends well. The line goes as soon as the chat, where the error itself stands, was open on this phone: `FailedTurnsSeen` keeps the time of the newest failure seen, and `AgentFleetAvatarLoader` leaves seen ones out of the rows.

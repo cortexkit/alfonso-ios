@@ -1,4 +1,5 @@
 import Foundation
+import LocalAuthentication
 import SubcFed
 
 /// Creates the phone's action key and signs device-approval decisions.
@@ -22,6 +23,14 @@ protocol DeviceApprovalSigning: Sendable {
     /// for nothing.
     func sign(_ decision: DeviceApprovalDecision, actionKeyData: Data, reason: String) async throws
         -> DeviceApprovalDecisionRequest
+
+    /// The same under a check that covers other signatures, too. The person is asked with the first one.
+    func sign(_ decision: DeviceApprovalDecision, actionKeyData: Data, check: DeviceApprovalCheck) async throws
+        -> DeviceApprovalDecisionRequest
+
+    /// Signs with the phone's companion key alone, which the account accepts for the removal of a phone that has no action key. That key asks
+    /// for nothing by itself, so this asks for Face ID or the passcode first, if the phone has one.
+    func signWithDeviceKey(_ decision: DeviceApprovalDecision, reason: String) async throws -> DeviceApprovalDecisionRequest
 }
 
 /// Signs with the Secure Enclave action key and the Keychain companion key.
@@ -44,6 +53,25 @@ struct SecureEnclaveDeviceApprovalSigner: DeviceApprovalSigning {
             credentials: DeviceApprovalSigningCredentials(
                 actionKeyData: actionKeyData, companionKeyStore: AppStores.current.keychain.phoneKeys()),
             reason: reason)
+    }
+
+    func sign(_ decision: DeviceApprovalDecision, actionKeyData: Data, check: DeviceApprovalCheck) async throws
+        -> DeviceApprovalDecisionRequest
+    {
+        try await DeviceApprovalRequests.sign(
+            decision,
+            credentials: DeviceApprovalSigningCredentials(
+                actionKeyData: actionKeyData, companionKeyStore: AppStores.current.keychain.phoneKeys()),
+            check: check)
+    }
+
+    func signWithDeviceKey(_ decision: DeviceApprovalDecision, reason: String) async throws -> DeviceApprovalDecisionRequest {
+        // Without a passcode nobody can be checked. The person has confirmed the removal on the page, and must be able to leave.
+        if DeviceOwnerCheck.passcodeIsSet() {
+            guard try await LAContext().evaluatePolicy(.deviceOwnerAuthentication, localizedReason: reason) else { throw LAError(.authenticationFailed) }
+        }
+        return try await DeviceApprovalRequests.sign(
+            decision, credentials: DeviceApprovalSigningCredentials(companionKeyStore: AppStores.current.keychain.phoneKeys()), reason: reason)
     }
 }
 

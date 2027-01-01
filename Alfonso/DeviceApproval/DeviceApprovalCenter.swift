@@ -39,6 +39,8 @@ enum DeviceApprovalActionOutcome: Equatable, Sendable {
     /// The action stopped because this phone's action key couldn't be set up
     /// first. No decision was signed or sent.
     case setupFailed(DeviceApprovalSetupOutcome)
+    /// Only the action key could remove this phone, and the phone has lost it. Another device has to do it.
+    case onlyFromAnotherDevice
     /// The account holds an action key this phone no longer has. Offer
     /// successor enrollment.
     case successorRequired
@@ -113,8 +115,10 @@ final class DeviceApprovalCenter {
     private var unansweredRegistration: DeviceApprovalDecisionRequest?
     /// The set-up that is running, which every caller meanwhile waits for.
     private var runningSetup: Task<DeviceApprovalSetupOutcome, Never>?
-    /// Whether this launch has already opted in to notices.
-    private var optedIn = false
+    /// Whether the account knows the notice about an added computer. It refuses the whole update for a word that it doesn't know.
+    private let knowsAddedComputers: @MainActor () -> Bool
+    /// The notices that this launch has already asked for.
+    private var optedInto: Set<String>?
 
     init(
         model: DeviceApprovalModel,
@@ -125,6 +129,7 @@ final class DeviceApprovalCenter {
         interactions: AgentInteractions = AgentInteractions(),
         confirmsRemoval: @escaping @Sendable () async -> Bool = { false },
         leaveAccount: @escaping @Sendable () async -> Void = {},
+        knowsAddedComputers: @escaping @MainActor () -> Bool = { false },
         forgetTapKey: @escaping @MainActor () -> Void,
         connectControl: @escaping @Sendable () async throws -> DeviceApprovalControlState
     ) {
@@ -136,9 +141,20 @@ final class DeviceApprovalCenter {
         self.connectControl = connectControl
         self.confirmsRemoval = confirmsRemoval
         self.leaveAccount = leaveAccount
+        self.knowsAddedComputers = knowsAddedComputers
         self.forgetTapKey = forgetTapKey
         self.interactions = interactions
     }
+
+    /// The account's key of this phone, made and registered first if there is none yet.
+    func actionKey(check: DeviceApprovalCheck) async -> (key: Data?, outcome: DeviceApprovalSetupOutcome) {
+        let outcome = await setUpApprovals(check: check)
+        return (outcome == .ready ? (try? keys.load())?.keyData : nil, outcome)
+    }
+
+    /// Whether the account knows this phone's key already.
+    var hasActionKey: Bool { ((try? keys.load()) ?? nil).map { $0.phoneKeyID != nil && !$0.accountHoldsAnotherKey } ?? false }
+    var accountHoldsAnotherKey: Bool { ((try? keys.load()) ?? nil)?.accountHoldsAnotherKey ?? false }
 
     /// Checks the removal challenge before the signer can show a system prompt.
     func signRemoval(_ json: String, target: String, name: String, account: String) async -> RemovalRules.Signed {
@@ -213,19 +229,26 @@ final class DeviceApprovalCenter {
     }
 
     /// Opts in to security notices once per launch, preserving every other
-    /// capability the registry holds for this phone.
+    /// capability the registry holds for this phone. Once more when the
+    /// account has learned a notice meanwhile.
     private func optInIfNeeded(_ control: DeviceApprovalControlState) async {
-        guard !optedIn, control.noticesHandled, let current = control.capabilities else { return }
+        guard control.noticesHandled, let current = control.capabilities else { return }
         guard let approvals = try? DeviceCapabilitiesUpdate.approvals(enabled: true, current: current),
-              let update = try? DeviceCapabilitiesUpdate.accountDeletion(enabled: true, current: approvals.capabilities)
+              var update = try? DeviceCapabilitiesUpdate.accountDeletion(enabled: true, current: approvals.capabilities)
         else { return }
-        if Set(current) == Set(update.capabilities) {
-            optedIn = true
+        if knowsAddedComputers() {
+            guard let added = try? DeviceCapabilitiesUpdate.computerAdded(enabled: true, current: update.capabilities) else { return }
+            update = added
+        }
+        let wanted = Set(update.capabilities)
+        guard optedInto != wanted else { return }
+        if Set(current) == wanted {
+            optedInto = wanted
             return
         }
         do {
             try await calls.updateCapabilities(update)
-            optedIn = true
+            optedInto = wanted
         } catch {
             // Tried again on the next refresh. Until then the service keeps
             // its notices and sends them once this phone opts in.
@@ -396,8 +419,18 @@ final class DeviceApprovalCenter {
     /// (the self-revoke case of D). Needs no other device and no device
     /// token, so it works for a phone whose token has expired. On success
     /// the action key's reference is deleted: the account has fenced the key.
+    ///
+    /// A phone that never had an action key leaves with the key it joined with. It makes no action key only to leave.
     func removeThisPhone() async -> DeviceApprovalActionOutcome {
-        guard let stored = try? keys.load(), let phoneKeyID = stored.phoneKeyID, !stored.accountHoldsAnotherKey else {
+        let stored: DeviceApprovalStoredActionKey?
+        do { stored = try keys.load() } catch {
+            // It isn't known whether there's a key.
+            model.actionKey = .setupNeeded
+            return .setupRequired
+        }
+        if stored?.accountHoldsAnotherKey == true { return .onlyFromAnotherDevice }
+        if let stored, stored.phoneKeyID == nil {
+            // The account may have this key already. Registering it again tells.
             model.actionKey = .setupNeeded
             return .setupRequired
         }
@@ -410,7 +443,7 @@ final class DeviceApprovalCenter {
         let request: DeviceApprovalChallengeRequest
         do {
             request = try DeviceApprovalRequests.selfRevokeChallenge(
-                account: installed.account, deviceID: installed.deviceID, actorKeyID: phoneKeyID)
+                account: installed.account, deviceID: installed.deviceID, actorKeyID: stored?.phoneKeyID)
         } catch {
             return .failed(.malformedReply("self_revoke"))
         }
@@ -439,9 +472,28 @@ final class DeviceApprovalCenter {
                 }
                 return !decided
             },
-            refreshCard: {})
+            refreshCard: {},
+            notFound: { await self.whyThisPhoneWasNotFound() },
+            byDeviceKey: stored == nil)
         if outcome == .done || outcome == .settled { await forgetThisPhone() }
         return outcome
+    }
+
+    /// The account finds no phone to remove when it's gone already, and just as well when it knows an action key that this phone doesn't have.
+    /// Only a phone that is in the account can still read its removals.
+    private func whyThisPhoneWasNotFound() async -> DeviceApprovalActionOutcome {
+        do {
+            _ = try await calls.removals()
+            return .onlyFromAnotherDevice
+        } catch DeviceApprovalCallError.refused(.notAuthenticated) {
+            return await confirmsRemoval() ? .settled : .refused(.notAuthenticated)
+        } catch let DeviceApprovalCallError.refused(refusal) {
+            return .refused(refusal)
+        } catch let error as DeviceApprovalCallError {
+            return .failed(error)
+        } catch {
+            return .failed(.unreachable)
+        }
     }
 
     /// Whether nobody could approve a new device any more once this phone has left. Says no when the account can't be asked:
@@ -477,15 +529,23 @@ final class DeviceApprovalCenter {
         decision: (DeviceApprovalChallengeReply, DeviceApprovalActorCheck) throws -> DeviceApprovalDecision,
         reread: @escaping () async throws -> Bool,
         refreshCard: @escaping () async -> Void,
-        isListed: () -> Bool = { true }
+        isListed: () -> Bool = { true },
+        notFound: () async -> DeviceApprovalActionOutcome = { .settled },
+        byDeviceKey: Bool = false
     ) async -> DeviceApprovalActionOutcome {
-        guard let stored = try? keys.load(), !stored.accountHoldsAnotherKey else {
-            updateActionKeyStatus()
-            return model.actionKey == .successorRequired ? .successorRequired : .setupRequired
-        }
-        guard let phoneKeyID = stored.phoneKeyID else {
-            model.actionKey = .setupNeeded
-            return .setupRequired
+        let actionKeyData: Data?, phoneKeyID: String
+        if byDeviceKey {
+            (actionKeyData, phoneKeyID) = (nil, "-")
+        } else {
+            guard let stored = try? keys.load(), !stored.accountHoldsAnotherKey else {
+                updateActionKeyStatus()
+                return model.actionKey == .successorRequired ? .successorRequired : .setupRequired
+            }
+            guard let id = stored.phoneKeyID else {
+                model.actionKey = .setupNeeded
+                return .setupRequired
+            }
+            (actionKeyData, phoneKeyID) = (stored.keyData, id)
         }
         let installed: DeviceApprovalIdentity
         do {
@@ -505,7 +565,7 @@ final class DeviceApprovalCenter {
             await refreshCard()
             return .cardChanged
         } catch let error as DeviceApprovalCallError {
-            return await outcome(for: error, refreshCard: refreshCard, isListed: isListed)
+            return await outcome(for: error, refreshCard: refreshCard, isListed: isListed, notFound: notFound)
         } catch {
             return .failed(.unreachable)
         }
@@ -522,7 +582,11 @@ final class DeviceApprovalCenter {
 
         let signed: DeviceApprovalDecisionRequest
         do {
-            signed = try await signer.sign(checked, actionKeyData: stored.keyData, reason: reason)
+            signed = if let actionKeyData {
+                try await signer.sign(checked, actionKeyData: actionKeyData, reason: reason)
+            } else {
+                try await signer.signWithDeviceKey(checked, reason: reason)
+            }
         } catch let error as DeviceApprovalError where error.code == .predecessorMismatch {
             await refreshCard()
             return .cardChanged
@@ -551,7 +615,7 @@ final class DeviceApprovalCenter {
             model.actionKey = .setupNeeded
             return .refused(.actionKeyRequired)
         } catch let error as DeviceApprovalCallError {
-            return await outcome(for: error, refreshCard: refreshCard, isListed: isListed)
+            return await outcome(for: error, refreshCard: refreshCard, isListed: isListed, notFound: notFound)
         } catch {
             return .outcomeUnknown
         }
@@ -597,7 +661,8 @@ final class DeviceApprovalCenter {
     }
 
     private func outcome(
-        for error: DeviceApprovalCallError, refreshCard: () async -> Void, isListed: () -> Bool
+        for error: DeviceApprovalCallError, refreshCard: () async -> Void, isListed: () -> Bool,
+        notFound: () async -> DeviceApprovalActionOutcome
     ) async -> DeviceApprovalActionOutcome {
         guard case let .refused(refusal) = error else { return .failed(error) }
         switch refusal {
@@ -610,9 +675,12 @@ final class DeviceApprovalCenter {
         case .actionKeyConflict:
             markAccountHoldsAnotherKey()
             return .successorRequired
-        case .alreadyDecided, .operationNotFound:
+        case .alreadyDecided:
             await refreshCard()
             return .settled
+        case .operationNotFound:
+            await refreshCard()
+            return await notFound()
         case .operationChanged:
             // Also what the service says when another device decided first;
             // then the card is gone.
@@ -643,10 +711,12 @@ final class DeviceApprovalCenter {
     ///
     /// Calls that overlap share one attempt and its outcome, so two cards
     /// answered one after the other never register two keys.
-    func setUpApprovals() async -> DeviceApprovalSetupOutcome {
+    ///
+    /// With `check` the person isn't asked for the set-up by itself: one look covers it and what comes after it.
+    func setUpApprovals(check: DeviceApprovalCheck? = nil) async -> DeviceApprovalSetupOutcome {
         if let runningSetup { return await runningSetup.value }
         let setup = Task {
-            let outcome = await registerActionKey()
+            let outcome = await registerActionKey(check: check)
             runningSetup = nil
             return outcome
         }
@@ -654,7 +724,7 @@ final class DeviceApprovalCenter {
         return await setup.value
     }
 
-    private func registerActionKey() async -> DeviceApprovalSetupOutcome {
+    private func registerActionKey(check: DeviceApprovalCheck?) async -> DeviceApprovalSetupOutcome {
         let installed: DeviceApprovalIdentity
         do {
             installed = try await identity()
@@ -717,8 +787,11 @@ final class DeviceApprovalCenter {
 
         let signed: DeviceApprovalDecisionRequest
         do {
-            signed = try await signer.sign(.registration(challenge), actionKeyData: key.dataRepresentation,
-                                           reason: DeviceApprovalPromptReason.register)
+            signed = if let check {
+                try await signer.sign(.registration(challenge), actionKeyData: key.dataRepresentation, check: check)
+            } else {
+                try await signer.sign(.registration(challenge), actionKeyData: key.dataRepresentation, reason: DeviceApprovalPromptReason.register)
+            }
         } catch {
             return .notSigned
         }
@@ -806,6 +879,7 @@ extension DeviceApprovalCenter {
             identity: { try await installedIdentity(in: stores) },
             confirmsRemoval: { await stores.tokenRenewal.confirmsRemoval(askedHere: true) },
             leaveAccount: { await stores.tokenRenewal.phoneWasRemoved() },
+            knowsAddedComputers: { stores.accountRemovalOffers.canAddComputers(in: AccountClient().removalScope) },
             forgetTapKey: { try? stores.configConsentKeys.tapKeys?.forget() },
             connectControl: { try await openControlSocket(link: await link()) })
     }
