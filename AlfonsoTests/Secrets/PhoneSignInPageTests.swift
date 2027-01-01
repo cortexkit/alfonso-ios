@@ -266,11 +266,12 @@ enum SuspendedPage: CaseIterable { case email, code, progress }
             try picture("working", window)
             end?.resume()
             end = nil
-            try await readTestProgress { rig.login.step == .methods }
+            // The page draws it a moment after the step has changed.
+            try await readTestProgress { rig.labels(in: window).contains("Couldn’t sign in with Apple. Try again.") }
             window.layoutIfNeeded()
             let after = try buttons()
+            #expect(rig.login.step == .methods)
             #expect(after.map(\.frame) == before.map(\.frame) && after.map(\.name) == before.map(\.name))
-            #expect(rig.labels(in: window).contains("Couldn’t sign in with Apple. Try again."))
             try picture("failed", window)
             for method in LoginMethod.allCases where folder != nil && method != .email {
                 rig.login.setFixtureStep(.provider(method))

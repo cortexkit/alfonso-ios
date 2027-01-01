@@ -124,6 +124,13 @@ fn the_question_names_the_computers_and_its_yes_carries_them() {
     let orders = story.event(json!({"receipt": {"number": receipt, "receipt": "stored"}}));
     let stored = number(&orders, "store");
     let orders = story.event(json!({"stored": {"number": stored, "stored": true}}));
+    // The signed statements lie at the account service before it tells the other computers of the approval.
+    assert!(
+        orders.iter().all(|order| order.get("approve").is_none()),
+        "{orders:?}"
+    );
+    let handed = number(&orders, "hand_out");
+    let orders = story.event(json!({"handed_out": {"number": handed, "came": {"through": {}}}}));
     let approved = number(&orders, "approve");
     // Without an answer it goes again, and at once when there's a network again.
     story.event(json!({"approved": {"number": approved, "approved": {"no_answer": {}}}}));

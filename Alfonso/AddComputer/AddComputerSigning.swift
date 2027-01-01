@@ -30,6 +30,8 @@ struct AddComputerSigning: Sendable {
     let hasPasscode: @Sendable () -> Bool
     let accountKey: @Sendable (DeviceApprovalCheck) async -> AccountKey
     let computersKey: @Sendable () -> (any ContextualApprovalSigner)?
+    /// Whether the service wants the signature of this phone and of the key that the account has for it.
+    let isForThisPhone: @Sendable (DeviceAddChallenge) async -> Bool
     var signs: @Sendable (DeviceAddChallenge, Data, DeviceApprovalCheck) throws -> DeviceAddCall<DeviceAddView> = {
         try DeviceAdds.sign($0, keyData: $1, check: $2)
     }
@@ -93,6 +95,8 @@ struct AddComputerSigning: Sendable {
         case let .refused(refusal): return .failure(Ended(end: .refused(refusal.code, retryAfterSeconds: refusal.retryAfterSeconds)))
         case .notSent, .unknown: return .failure(Ended(end: .noAnswer))
         }
+        // Nobody is asked for a signature that names another device.
+        guard await isForThisPhone(challenge) else { return .failure(Ended(end: .refused("exchange_failed"))) }
         guard await mayAsk() else { return .failure(Ended(end: .notAsked)) }
         do {
             // The enclave blocks until the person has answered.
@@ -119,6 +123,8 @@ extension AddComputerSigning {
             case .ready, .successorRequired, .contextMismatch, .keyUnavailable, .refused: noKey
             }
             return .ended(end)
-        }, computersKey: computersKey)
+        }, computersKey: computersKey, isForThisPhone: { [weak center] challenge in
+            await center?.isThisPhone(device: challenge.signerDeviceID, key: challenge.signerKeyID) ?? false
+        })
     }
 }

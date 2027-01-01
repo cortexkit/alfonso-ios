@@ -91,6 +91,27 @@ struct RunEndingPresentationTests {
                 == "The model's provider isn't available right now.")
     }
 
+    /// A message can be sent to end at a full limit instead of waiting for room. Whether anything ran decides how the line begins.
+    @Test(arguments: [
+        ("limit_reached", "Not sent: a spending limit was reached.", "The reply stopped: a spending limit was reached."),
+        (nil, "Not sent: a spending limit was reached.", "The reply stopped: a spending limit was reached."),
+        ("totals_unsynced", "Not sent: what your other computers have spent can't be checked right now.",
+         "The reply stopped: what your other computers have spent can't be checked right now."),
+        ("declined", "You didn't allow what this message costs, so it wasn't sent.", "You didn't allow the next step's cost, so it stopped here."),
+        ("future_reason", "The reply stopped because of an error.", "The reply stopped because of an error."),
+    ]) func aMessageThatEndedAtASpendingLimitSaysWhy(_ reason: String?, notSent: String, stopped: String) throws {
+        for (nothingRan, words) in [(true, notSent), (false, stopped)] {
+            var limit: [String: Any] = ["scope": "overall", "period": "day", "limitNanos": 20, "spentNanos": 21]
+            limit["reason"] = reason
+            var error: [String: Any] = ["class": "permanent", "providerCode": "spend_limit_reached", "detail": ["limit": limit]]
+            if nothingRan { error["nothingRan"] = true }
+            let run = try #require(AgentTranscriptDecoder.lastRun(from: ["runId": "example-run", "state": "error", "error": error]))
+            #expect(run.reportingText == words)
+            // A kept chat says the same after a restart of the app.
+            #expect(try JSONDecoder().decode(TranscriptLastRun.self, from: JSONEncoder().encode(run)).reportingText == words)
+        }
+    }
+
     @Test func providerResetUsesTheLocalDayAndTimeAcrossMidnightAndDates() {
         let run = TranscriptLastRun(state: "error", error: .init(class: "provider_unavailable", resetsAtMs: 1_793_750_400_000))
         func line(_ now: Double, calendar: Calendar = Self.calendar) -> String? {

@@ -91,7 +91,7 @@ struct TransientPreviewTests {
     @Test func theOneTimeWalkthroughsAreThePublishedSet() throws {
         let data = try Data(contentsOf: Self.onceFolder.appendingPathComponent("SHA256SUMS"))
         func digest(_ bytes: Data) -> String { SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined() }
-        try #require(digest(data) == "beca936614abbe66010c44e329e5c92a4a97173af29c52bea46b71e04ef1a55b")
+        try #require(digest(data) == "9fe9f1bc28e24e33d58208fb9a384e3b2d157044564166377c5d2255e9ef91a4")
         var files: [String] = []
         for line in String(decoding: data, as: UTF8.self).split(separator: "\n") {
             let parts = line.split(separator: " ")

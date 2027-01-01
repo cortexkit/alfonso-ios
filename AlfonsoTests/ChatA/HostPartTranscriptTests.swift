@@ -129,6 +129,14 @@ struct HostPartTranscriptTests {
         }
     }
 
+    /// A Fonso that answers only with its own tool can end a turn without having answered. The reminder is an instruction to the model.
+    @Test @MainActor func theReminderToAnswerIsSaid() async throws {
+        let text = "The user wrote to you in this turn and hasn't got an answer: only `say` reaches them."
+        let part: [String: Any] = ["type": "injected", "host": true, "hostCode": "answer_check", "text": text, "partKey": "0"]
+        try expect(await drawn(.arrival("", message: 1, ["parts": [part]])),
+                   toSay: "The Fonso hadn't answered you yet, so it was reminded.", not: text)
+    }
+
     /// The rows draw nothing but the note `sentence`, or nothing at all.
     @MainActor private func expect(_ rows: [AlfonChatEntry], toSay sentence: String?, not hostText: String) throws {
         guard let sentence else {

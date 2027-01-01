@@ -40,6 +40,7 @@ extension AgentTranscriptMessage {
             case "continued_after_interruption": String(localized: .Chat.noteReplyCut)
             case "continued_after_restart": String(localized: .Chat.noteHostRestarted)
             case "continued_after_output_limit": String(localized: .Chat.noteLengthLimit)
+            case "answer_check": String(localized: .Chat.noteAnswerCheck)
             default: nil
             }
         }

@@ -17,6 +17,8 @@ struct HiringChoices {
         let id: String
         let name: String
         let projects: Int
+        /// Its Fonsos' names, or its projects' if it has none yet.
+        let knownBy: [String]
         /// Where a head of it can work.
         let seats: [HiringPlaceList.Offer]
 
@@ -48,7 +50,10 @@ struct HiringChoices {
         }.sorted { ($0.name.localizedLowercase, $0.id) < ($1.name.localizedLowercase, $1.id) }
         workspaces = workspaceSeats.compactMap { entry in
             entry.seats.first.map { offer in
-                Workspace(id: entry.id, name: offer.place.name, projects: projects.count { $0.workspaceID == entry.id }, seats: entry.seats)
+                let own = projects.filter { $0.workspaceID == entry.id }
+                let fonsos = (offer.place.heads + own.compactMap(\.head)).map(\.name)
+                return Workspace(id: entry.id, name: offer.place.name, projects: own.count, knownBy: fonsos.isEmpty ? own.map(\.name) : fonsos,
+                                 seats: entry.seats)
             }
         }.sorted { ($0.name.localizedLowercase, $0.id) < ($1.name.localizedLowercase, $1.id) }
     }

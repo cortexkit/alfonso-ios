@@ -27,9 +27,13 @@ public enum NewFonsoPlaces {
         let id: String?
         let name: String
         let projects: Int
+        let knownBy: [String]
 
-        /// `id` is nil for the projects that belong to none.
-        public init(id: String?, name: String, projects: Int) { (self.id, self.name, self.projects) = (id, name, projects) }
+        /// `id` is nil for the projects that belong to none. `knownBy` are the names of its Fonsos, or those of its projects if it has none. They
+        /// stand in the list only where two workspaces have the same name.
+        public init(id: String?, name: String, projects: Int, knownBy: [String] = []) {
+            (self.id, self.name, self.projects, self.knownBy) = (id, name, projects, knownBy)
+        }
     }
 
     public struct Project: Encodable, Equatable, Sendable {

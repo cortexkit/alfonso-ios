@@ -81,7 +81,7 @@ import Testing
 
     /// Every reply that Connected Devices has recorded for these two calls.
     @Test func theRecordedRepliesOfAComputerAreRead() throws {
-        let folder = AppStoresPlacesTestsHelpers.root.appending(path: "AlfonsoTests/Fixtures/computer-approval-v1-pretag/ops.json")
+        let folder = AppStoresPlacesTestsHelpers.root.appending(path: "AlfonsoTests/Fixtures/computer-approval-v1/ops.json")
         let calls = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: folder)) as? [[String: Any]])
         var told: [String: AddComputerTold] = [:]
         for call in calls {
@@ -143,6 +143,20 @@ import Testing
         driver.press(driver.page.main)
         try #require(await WatchTestSupport.eventually { driver.page.note != nil })
         #expect(driver.page.note?.plain.hasPrefix("This phone has no passcode") == true)
+    }
+
+    /// The service names the device and the key that it wants a signature from.
+    @Test(arguments: [(String(repeating: "5b", count: 32), AddComputerService.phoneKey), (AddComputerService.phone, "01ARZ3NDEKTSV4RRFFQ69G5FC0")])
+    func nobodyIsAskedForTheSignatureOfAnotherDevice(_ device: String, _ key: String) async throws {
+        let rig = AddComputerRig()
+        rig.service.asksFor(device: device, key: key)
+        let driver = try await rig.asked()
+        driver.press(driver.page.main)
+        try #require(await WatchTestSupport.eventually { rig.exchange.decisions.count == 1 && driver.page.main?.works != false })
+        await WatchTestSupport.settle()
+        #expect(rig.look.looks == 0)
+        #expect(rig.exchange.saidNo, "the new computer hears that nothing comes of it")
+        #expect(!rig.service.asked.contains("approve") && !rig.service.asked.contains("statement") && rig.takenIn.isEmpty)
     }
 
     @Test func aComputerFromAnotherNetworkWarnsAndIsSaidToBeFar() async throws {

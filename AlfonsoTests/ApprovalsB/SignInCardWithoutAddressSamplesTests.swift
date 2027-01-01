@@ -11,7 +11,7 @@ import UIKit
 struct SignInCardWithoutAddressSamplesTests {
     private typealias Samples = ServedSampleFolder
     private static let samples = Samples(name: "consent-sign-in-v2",
-                                         manifest: "db4a45cf58c668241092ab99304a3e6f3e333e5144102eb478bb131263425cbd")
+                                         manifest: "40e366a75d8ad6459b94b2673cc2b90ccd1efa06892caf4e73b5d9ba392f86a8")
     private static let place = "Sign in on studio"
     nonisolated private static let modify = "https://www.googleapis.com/auth/gmail.modify"
 

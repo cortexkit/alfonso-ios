@@ -357,9 +357,6 @@ extension AddExchange: AddComputerExchanging {}
 
     func approve(request: String) async -> AddPage.Approved {
         guard let one = attempt(request), let body = one.record?.approval, let id = try? DeviceAdds.request(request) else { return .notSent }
-        // The person's other computers fetch the signed statements as soon as the account tells them of the approval, so those have to lie there
-        // by then. Without an answer about them the approval still goes, because the phone tells the connected ones itself.
-        if let handing = one.handing { _ = await ShareSender.within(.seconds(5), handing) }
         switch await calls.send(DeviceAdds.approval(request: id, body: body)) {
         case let .done(add):
             switch add.state {
@@ -405,9 +402,7 @@ extension AddExchange: AddComputerExchanging {}
         guard let one = attempt(request), let record = one.record, let id = try? DeviceAdds.request(request) else { return .noAnswer }
         // There's none when no other computer is to hear of it.
         guard let statements = record.statements else { return .through }
-        let handing = Task<_, any Error> { [calls] in await calls.send(DeviceAdds.leave(statements: statements, request: id)) }
-        one.handing = handing
-        return came((try? await handing.value) ?? .unknown)
+        return came(await calls.send(DeviceAdds.leave(statements: statements, request: id)))
     }
 
     // MARK: Back

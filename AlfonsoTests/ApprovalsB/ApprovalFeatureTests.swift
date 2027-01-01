@@ -17,7 +17,7 @@ struct ApprovalFeatureTests {
 
     @Test func theRecordingsAreTheSharedOnes() throws {
         let samples = ServedSampleFolder(name: "option-grant-v1",
-                                         manifest: "d9f99f20042f5a8a87eb09051120bac402042df5fdb1963f3955c73aa5ae155f")
+                                         manifest: "e92450f63de448bbed64205f68f6580848ebf4625d4a42ead296c6621d252002")
         try samples.checkManifest()
     }
 }

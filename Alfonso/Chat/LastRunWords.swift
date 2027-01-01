@@ -1,6 +1,22 @@
 import Foundation
 import SignedKit
 
+extension TranscriptLastRun.RunError {
+    /// The line of a message or reply that ended at a spending limit instead of waiting for room, or because the person didn't allow its cost.
+    /// Nil for another error, and for a reason that this app doesn't know: then nothing is claimed about a limit.
+    fileprivate var endedAtSpendingLimit: String? {
+        guard providerCode == "spend_limit_reached", let limit = detail?.limit else { return nil }
+        let wasSent = nothingRan != true
+        return switch limit.reason {
+        case nil, "limit_reached": String(localized: wasSent ? .Chat.replyLimit : .Chat.replyNotSentLimit)
+        // The person chose that paid work stops while another computer's spending can't be read.
+        case "totals_unsynced": String(localized: wasSent ? .Chat.replyLimitUnseen : .Chat.replyNotSentUnseen)
+        case "declined": String(localized: wasSent ? .Chat.replyCostDeclined : .Chat.replyNotSentDeclined)
+        default: nil
+        }
+    }
+}
+
 /// What the line under a reply says about how the reply ended or what it waits for.
 extension TranscriptLastRun {
     // "permanent" says only that retrying won't help, not who stopped the run: the
@@ -70,6 +86,7 @@ extension TranscriptLastRun {
         case "error", "failed":
             if let refused = error?.refusedEffort() { return refused }
             if let check = SpendingCheck(code: error?.providerCode) { return check.stoppedReply }
+            if let ended = error?.endedAtSpendingLimit { return ended }
             switch error?.providerCode {
             case "output_limit": return String(localized: .Chat.replyOutputLimits)
             case "tool_loop": return String(localized: .Chat.replyLoop)

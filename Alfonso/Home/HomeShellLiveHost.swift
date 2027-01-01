@@ -2109,6 +2109,9 @@ final class HomeShellLiveCoordinator: HomePageProviding {
     private var boardChecksStarted = 0
     private var takenBoardCheck: [Int: Int] = [:]
     private var servedByCheck: [String: Int] = [:]
+    /// The boards that a background pass reads now, by agent: whether another
+    /// pass has asked for the board meanwhile.
+    private var boardsBeingRead: [String: Bool] = [:]
 
     /// One docked agent's board, by owner identity.
     private struct DockedBoard {
@@ -2157,21 +2160,37 @@ final class HomeShellLiveCoordinator: HomePageProviding {
                 await model.refresh(checkedRevision: revision)
             }
         }
-        let changed = Set(docked.filter { board in
-            guard let served = servedBoardRevisions[board.agentID] else { return false }
-            // A mounted page can read its own board. The iPad grid still has
-            // a highlighted agent, but no page owns that agent's read.
-            return pageBoard(for: board)?.isPolling != true && heldRevision(of: board) != served
-        }.map(\.agentID))
+        let changed = Set(docked.filter(needsRead).map(\.agentID))
         let chosen = Self.boardsToRead(
             dockOrder: docked.map(\.agentID), focusedID: controller?.focusedAgentID,
             changed: changed, count: Self.backgroundBoardsPerPoll, includesFocused: true)
         let boardsByID = Dictionary(docked.map { ($0.agentID, $0) }, uniquingKeysWith: { first, _ in first })
         for id in chosen {
             guard !Task.isCancelled else { return }
-            guard let board = boardsByID[id] else { continue }
-            await readBoard(board)
+            guard let board = boardsByID[id], needsRead(board) else { continue }
+            await readBoardOnce(board)
         }
+    }
+
+    /// Whether the computer has another version of the board than the phone.
+    private func needsRead(_ board: DockedBoard) -> Bool {
+        guard let served = servedBoardRevisions[board.agentID] else { return false }
+        // A mounted page can read its own board. The iPad grid still has
+        // a highlighted agent, but no page owns that agent's read.
+        return pageBoard(for: board)?.isPolling != true && heldRevision(of: board) != served
+    }
+
+    /// Two passes can run at the same time, one of the poll and one that a
+    /// notice started. A board that one of them reads isn't read by the other;
+    /// if it has changed meanwhile, the first one reads it again.
+    private func readBoardOnce(_ board: DockedBoard) async {
+        guard boardsBeingRead[board.agentID] == nil else {
+            boardsBeingRead[board.agentID] = true
+            return
+        }
+        boardsBeingRead[board.agentID] = false
+        await readBoard(board)
+        if boardsBeingRead.removeValue(forKey: board.agentID) == true, needsRead(board) { await readBoardOnce(board) }
     }
 
     /// The docked agents' boards, limited to `computer` when one is given.

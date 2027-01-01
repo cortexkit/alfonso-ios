@@ -117,6 +117,22 @@ struct HiringPlaceTests {
         #expect(stage.form.nameEditor.text == "", "the name was only a suggestion for the other project")
     }
 
+    /// Two computers that were set up on their own can each have made a workspace "Personal".
+    @Test func workspacesWithOneNameAreToldApartByWhoWorksThere() async throws {
+        func personal(_ id: String) -> HiringPlace { .init(kind: .workspace(id: id, heads: []), name: "Personal", folders: ["/home"]) }
+        let stage = try await Self.stage([
+            .init(place: Self.project("garden", "Community garden", in: "one", head: Self.maple), computer: 0), .init(place: personal("one"), computer: 0),
+            .init(place: Self.project("bread", "Bakery website", in: "two"), computer: 1), .init(place: personal("two"), computer: 1),
+            .init(place: Self.workspace("home", "Home"), computer: 0),
+        ])
+        defer { stage.base.close() }
+        let list = try await stage.open("Workspace")
+        let details = Dictionary(grouping: Stage.all(UIButton.self, in: list.bodyView)) { $0.accessibilityLabel ?? "" }
+            .mapValues { $0.compactMap(\.accessibilityValue).sorted() }
+        #expect(details["Personal"] == ["Bakery website · 1 project", "Maple · 1 project"], "\(details)")
+        #expect(details["Home"]?.contains { $0.contains("Cedar") } == false, "no other has its name")
+    }
+
     @Test func whatThePersonWroteStaysInAnotherPlace() async throws {
         let stage = try await Self.stage(Self.places)
         defer { stage.base.close() }

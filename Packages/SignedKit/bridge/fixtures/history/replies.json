@@ -326,6 +326,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -333,7 +336,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -388,6 +391,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -395,7 +401,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -450,6 +456,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -457,7 +466,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -996,20 +1005,7 @@
         },
         "head": [
           {
-            "ours": [
-              [
-                {
-                  "language": "en",
-                  "pieces": [
-                    {
-                      "words": {
-                        "text": "Spending Tracker"
-                      }
-                    }
-                  ]
-                }
-              ]
-            ]
+            "as_written": "Spending Tracker"
           },
           {
             "ours": [
@@ -1673,6 +1669,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -1680,7 +1679,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -1735,6 +1734,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -1742,7 +1744,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -1797,6 +1799,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -1804,7 +1809,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2018,6 +2023,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2025,7 +2033,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2080,6 +2088,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2087,7 +2098,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2142,6 +2153,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2149,7 +2163,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2363,6 +2377,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2370,7 +2387,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2425,6 +2442,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2432,7 +2452,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2487,6 +2507,9 @@
             },
             "asker": [
               {
+                "as_written": "Spending Tracker"
+              },
+              {
                 "ours": [
                   [
                     {
@@ -2494,7 +2517,7 @@
                       "pieces": [
                         {
                           "words": {
-                            "text": "Spending Tracker · For a Fonso"
+                            "text": "For a Fonso"
                           }
                         }
                       ]
@@ -2602,20 +2625,7 @@
         },
         "head": [
           {
-            "ours": [
-              [
-                {
-                  "language": "en",
-                  "pieces": [
-                    {
-                      "words": {
-                        "text": "Spending Tracker"
-                      }
-                    }
-                  ]
-                }
-              ]
-            ]
+            "as_written": "Spending Tracker"
           },
           {
             "ours": [

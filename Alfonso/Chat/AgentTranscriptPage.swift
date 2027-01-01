@@ -661,22 +661,32 @@ struct TranscriptLastRun: Codable, Equatable, Hashable, Sendable {
         var limitWindow: String? = nil
         var cause: String? = nil
         var detail: RunErrorDetail? = nil
+        /// The run ended before anything was asked of a model.
+        var nothingRan: Bool? = nil
     }
 
-    /// What the runner names of the error. Only a refused effort has a line that needs more than the codes.
+    /// What the runner names of the error. A refused effort and a spending limit have lines that need more than the codes.
     struct RunErrorDetail: Codable, Equatable, Hashable, Sendable {
+        /// Why no more could be spent. The full limit itself gives no reason on older computers.
+        struct Limit: Codable, Equatable, Hashable, Sendable { var reason: String? }
+
         var program: String?, effort: String?, model: String?, provider: String?
+        var limit: Limit?
 
         private init(_ named: (String) -> String?) {
             (program, effort, model, provider) = (named("program"), named("effort"), named("model"), named("provider"))
         }
 
-        init(_ detail: [String: Any]) { self.init { detail[$0] as? String } }
+        init(_ detail: [String: Any]) {
+            self.init { detail[$0] as? String }
+            limit = (detail["limit"] as? [String: Any]).map { Limit(reason: $0["reason"] as? String) }
+        }
 
         /// Other errors give other details, which mustn't cost the chat its line.
         init(from decoder: Decoder) throws {
             let values = try? decoder.container(keyedBy: CodingKeys.self)
             self.init { name in CodingKeys(stringValue: name).flatMap { try? values?.decodeIfPresent(String.self, forKey: $0) } }
+            limit = try? values?.decodeIfPresent(Limit.self, forKey: .limit)
         }
     }
 
@@ -937,7 +947,8 @@ enum AgentTranscriptDecoder {
                     limitWindow: error["limitWindow"] as? String,
                     // A cause that isn't text is an unknown one, not a missing one.
                     cause: error["cause"].flatMap { $0 is NSNull ? nil : ($0 as? String ?? "") },
-                    detail: (error["detail"] as? [String: Any]).map(TranscriptLastRun.RunErrorDetail.init))
+                    detail: (error["detail"] as? [String: Any]).map(TranscriptLastRun.RunErrorDetail.init),
+                    nothingRan: error["nothingRan"] as? Bool)
             },
             awaits: object["awaits"].flatMap { raw in
                 guard JSONSerialization.isValidJSONObject(raw),

@@ -51,6 +51,13 @@ struct HiringPlace: Sendable {
     var head: HiringPerson? {
         if case .project(_, let head) = kind { head } else { nil }
     }
+    /// The Fonsos that lead it.
+    var heads: [HiringPerson] {
+        switch kind {
+        case .project(_, let head): head.map { [$0] } ?? []
+        case .workspace(_, let heads): heads
+        }
+    }
     /// A project's first Fonso can do without words about what it's in charge of: it has the whole project.
     var needsPurpose: Bool { head != nil }
 

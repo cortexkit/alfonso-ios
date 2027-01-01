@@ -4806,7 +4806,7 @@ SOFTWARE.
 
 ### MIT
 
-- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [cause-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 <a id="license-text-116"></a>
 
@@ -5948,7 +5948,7 @@ the following restrictions:
 
 ### MIT
 
-- [add-computer-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [add-computer-page](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6364,7 +6364,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [approval-marks](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6372,7 +6372,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [approval-standing](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6380,7 +6380,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [approval-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6388,7 +6388,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [automation-review](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6396,7 +6396,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MIT
 
-- [automations-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [automations-page](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -6987,7 +6987,7 @@ LICENSE\_CC0
 
 ### MIT
 
-- [card-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [card-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -7023,6 +7023,7 @@ Mara bekommt keine Nachrichten
 Nachrichten an Mara werden zurückgehalten
 Mara braucht eine Anmeldung
 Mara wartet auf eine neue Prüfung der Kosten
+Mara bekommt keine neuen Anweisungen oder Werkzeuge mehr
 Mara läuft wieder, und die wartenden Nachrichten werden gesendet
 Mara kann nicht antworten: Die letzten 3 Antworten endeten mit einem Fehler
 Mara wartet schon 1 minute auf deine Antwort
@@ -7305,6 +7306,11 @@ Mara braucht eine Anmeldung
 --- on that computer
 Mara wartet auf eine neue Prüfung der Kosten
     Die frühere Genehmigung passt nicht mehr zu dieser Arbeit, deshalb wurde nichts gesendet. Schreib Mara, um weiterzumachen. Die Kosten werden dann neu geprüft.
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+Mara bekommt keine neuen Anweisungen oder Werkzeuge mehr
+    CortexKit hat eine Einstellung geändert. Sobald der Chat läuft, lässt sie sich dort nicht mehr ändern. Mara arbeitet weiter wie bisher. Damit die Änderung wirksam wird, lass den Fonso in ein anderes Programm wechseln. Dort beginnt ein neuer Chat, und der bisherige Verlauf bleibt erhalten.
 
 === fonso-runs-again
 --- on that computer
@@ -8301,6 +8307,7 @@ Mara isn’t receiving messages.
 Mara’s messages are on hold.
 Mara needs a sign-in.
 Mara waits for a new check of the cost.
+New instructions and tools don’t reach Mara any more.
 Mara runs again, and its waiting messages are going out.
 Mara can’t answer: its last 3 turns ended with an error.
 Mara has waited 1 minute for your answer.
@@ -8583,6 +8590,11 @@ Mara needs a sign-in.
 --- on that computer
 Mara waits for a new check of the cost.
     The approval from before doesn’t fit this work any more, so nothing was sent. Write to Mara to go on. The cost is checked again then.
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+New instructions and tools don’t reach Mara any more.
+    CortexKit changed something that is fixed when a chat begins. Mara still works as before. To bring it up to date, move it to another program: that begins a new chat and keeps its history.
 
 === fonso-runs-again
 --- on that computer
@@ -9579,6 +9591,7 @@ Mara no recibe mensajes
 Los mensajes para Mara están retenidos
 Mara necesita que inicies sesión
 Mara espera que se compruebe otra vez el coste
+A Mara ya no le llegan nuevas instrucciones ni herramientas
 Mara vuelve a funcionar y los mensajes en espera se están enviando
 Mara no puede responder: las últimas 3 respuestas terminaron con un error
 Mara lleva 1 minute esperando tu respuesta
@@ -9861,6 +9874,11 @@ Mara necesita que inicies sesión
 --- on that computer
 Mara espera que se compruebe otra vez el coste
     La aprobación anterior ya no vale para este trabajo, así que no se envió nada. Escribe a Mara para continuar. Entonces se comprobará otra vez el coste.
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+A Mara ya no le llegan nuevas instrucciones ni herramientas
+    CortexKit cambió un ajuste que ya no se puede modificar una vez iniciado el chat. Mara sigue trabajando como antes. Para aplicar el cambio, traslada el Fonso a otro programa. Allí se iniciará un chat nuevo y se conservará el historial.
 
 === fonso-runs-again
 --- on that computer
@@ -10857,6 +10875,7 @@ Mara ne reçoit pas les messages
 Les messages pour Mara sont retenus
 Mara a besoin que vous vous connectiez
 Mara attend une nouvelle vérification du coût
+Mara ne reçoit plus de nouvelles instructions ni de nouveaux outils
 Mara fonctionne à nouveau, et les messages en attente partent
 Mara ne peut pas répondre : les 3 dernières réponses se sont terminées par une erreur
 Mara attend votre réponse depuis 1 minute
@@ -11139,6 +11158,11 @@ Mara a besoin que vous vous connectiez
 --- on that computer
 Mara attend une nouvelle vérification du coût
     L’approbation précédente ne correspond plus à ce travail, donc rien n’a été envoyé. Écrivez à Mara pour continuer. Le coût sera alors vérifié à nouveau.
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+Mara ne reçoit plus de nouvelles instructions ni de nouveaux outils
+    CortexKit a modifié un réglage qui reste fixe une fois la discussion lancée. Mara continue de travailler comme avant. Pour appliquer la modification, déplacez ce Fonso vers un autre programme : une nouvelle discussion y démarrera et l’historique sera conservé.
 
 === fonso-runs-again
 --- on that computer
@@ -12135,6 +12159,7 @@ Mara mesajları alamıyor
 Mara için gelen mesajlar bekletiliyor
 Mara için oturum açmanız gerekiyor
 Mara, maliyetin yeniden kontrol edilmesini bekliyor
+Mara artık yeni talimat ve araç alamıyor
 Mara yeniden çalışıyor, bekleyen mesajlar gönderiliyor
 Mara yanıt veremiyor: son 3 yanıt hatayla bitti
 Mara cevabınızı bekliyor (geçen süre: 1 minute)
@@ -12417,6 +12442,11 @@ Mara için oturum açmanız gerekiyor
 --- on that computer
 Mara, maliyetin yeniden kontrol edilmesini bekliyor
     Önceki onay artık bu işe uymuyor, bu yüzden hiçbir şey gönderilmedi. Devam etmek için Mara ile sohbete yazın. Maliyet o zaman yeniden kontrol edilir.
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+Mara artık yeni talimat ve araç alamıyor
+    CortexKit bir ayarı değiştirdi. Bu ayar sohbetin başında belirleniyor ve o sohbet için sonradan değiştirilemiyor. Mara eskisi gibi çalışmaya devam ediyor. Yeni ayarın geçerli olması için bu Fonsoyu başka bir programa taşıyın. Orada yeni bir sohbet başlar ve önceki sohbetin geçmişi korunur.
 
 === fonso-runs-again
 --- on that computer
@@ -13413,6 +13443,7 @@ Mara 收不到消息
 发给 Mara 的消息已暂缓
 Mara 需要你登录
 Mara 正在等待重新检查费用
+Mara 无法再接收新的指令和工具
 Mara 已恢复运行，等待中的消息正在送出
 Mara 无法回复：最近 3 次回复都因出错而结束
 Mara 在等你回答，已等待 1 minute
@@ -13695,6 +13726,11 @@ Mara 需要你登录
 --- on that computer
 Mara 正在等待重新检查费用
     之前批准的费用范围已无法涵盖这项工作，因此没有送出任何内容。如需继续，请给 Mara 发消息。届时会重新检查费用。
+
+=== fonso-chat-takes-no-changes
+--- on that computer
+Mara 无法再接收新的指令和工具
+    CortexKit 更改了一项设置，但聊天一旦开始，这项设置就无法再更改。Mara 仍会照常工作。要让新设置生效，请为这个 Fonso 更换程序。更换后会开始新的聊天，原有的历史记录会保留。
 
 === fonso-runs-again
 --- on that computer
@@ -14663,7 +14699,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [chat-files](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -14671,7 +14707,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [chat-outbox](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -14679,7 +14715,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [chat-own](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -14687,7 +14723,7 @@ Mara 的一项工作卡住了
 
 ### MIT
 
-- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [chat-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -14954,7 +14990,7 @@ LICENSE.txt
 
 ### MIT
 
-- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [computer-devices](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15038,7 +15074,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 ### MIT
 
-- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [devices-page](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15112,7 +15148,7 @@ have been licensed under extremely permissive terms.
 
 ### MIT
 
-- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [key-edit](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15389,7 +15425,7 @@ Copyright notices are retained in src/* files where relevant.
 
 ### MIT
 
-- [link-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [link-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 LICENSE-MPL-2.0
 
@@ -15397,7 +15433,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [model-change](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [model-change](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15405,7 +15441,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [new-fonso](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [new-fonso](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15413,7 +15449,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [outbox-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15421,7 +15457,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [package-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [package-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15429,7 +15465,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [permission-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15437,7 +15473,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-approval](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15445,7 +15481,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-catalog](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15453,7 +15489,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-folders](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15461,7 +15497,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-history](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15469,7 +15505,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-install](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15477,7 +15513,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-merge](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15485,7 +15521,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-permissions](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15493,7 +15529,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-project](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15501,7 +15537,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-restore](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15509,7 +15545,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-signed](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15517,7 +15553,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [phone-worker](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15525,7 +15561,7 @@ LICENSE-MPL-2.0
 
 ### MIT
 
-- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [presence-results](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15565,7 +15601,7 @@ SOFTWARE.
 
 ### MIT
 
-- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [remove-computer](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15573,7 +15609,7 @@ SOFTWARE.
 
 ### MIT
 
-- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [restore-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15581,7 +15617,7 @@ SOFTWARE.
 
 ### MIT
 
-- [review-news](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [review-news](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15929,7 +15965,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [sentences](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [sentences](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15937,7 +15973,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [service-answers](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15945,7 +15981,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [settings-words](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [settings-words](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15953,7 +15989,7 @@ specific language governing permissions and limitations under the License.
 
 ### MIT
 
-- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [signed-answers](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15979,7 +16015,7 @@ option.
 
 ### MIT
 
-- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [speech-hints](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15987,7 +16023,7 @@ option.
 
 ### MIT
 
-- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [tick-list](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 
@@ -15995,7 +16031,7 @@ option.
 
 ### MIT
 
-- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.56.0
+- [upload-pieces](https://github.com/cortexkit/alfonso-rules) 0.57.0
 
 ../../LICENSE
 

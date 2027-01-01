@@ -56,8 +56,8 @@ struct SignatureListTests {
     private typealias S = SignatureListSamples
 
     @Test(arguments: [
-        ("grant-card-batch-v2", "fc0dbde8eff5bdd20e42c18197ffbc88dc05a2c19e01bf2b6fbc5dc9cd76a164",
-         ["both-forms", "plugins", "refusals", "rsa-answer", "signature-list-member", "signing-input", "six-records", "two-records"]),
+        ("grant-card-batch-v2", "0a46317bb028ad668ce44a95999c97c5d198c596a46e15a1ed1aeee9ce85a854",
+         ["both-forms", "most-records", "plugins", "refusals", "rsa-answer", "signature-list-member", "signing-input", "six-records", "two-records"]),
         ("flow-install-grants-v2", "28deec6eaa86fa2fd365da5dc1cced9257a6de1aa6a3a6bb7c150c2d0853e6a8",
          ["both-forms", "one-key", "one-key-and-connection", "refusals", "rsa-answer", "signature-list-member",
           "signing-input", "two-keys", "two-keys-and-connection", "real-two-keys", "real-mixed-flow-and-connection"]),

@@ -499,7 +499,7 @@ final class HiringForm: HiringSheet, UITextViewDelegate, GuardedPageDismissal {
 
     private func places(_ step: NewFonsoPlaces.Step, typed: String) -> NewFonsoPlaces.List? {
         guard let choices = offer?.choices else { return nil }
-        var workspaces = choices.workspaces.map { NewFonsoPlaces.Workspace(id: $0.id, name: $0.name, projects: $0.projects) }
+        var workspaces = choices.workspaces.map { NewFonsoPlaces.Workspace(id: $0.id, name: $0.name, projects: $0.projects, knownBy: $0.knownBy) }
         let alone = choices.projects.count { $0.workspaceID == nil }
         if alone > 0 { workspaces.append(.init(id: nil, name: "", projects: alone)) }
         return NewFonsoPlaces.list(.init(languages: Bundle.main.preferredLocalizations, workspaces: workspaces, projects: choices.projects.map {

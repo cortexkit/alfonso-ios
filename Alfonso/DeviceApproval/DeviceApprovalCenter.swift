@@ -156,6 +156,12 @@ final class DeviceApprovalCenter {
     var hasActionKey: Bool { ((try? keys.load()) ?? nil).map { $0.phoneKeyID != nil && !$0.accountHoldsAnotherKey } ?? false }
     var accountHoldsAnotherKey: Bool { ((try? keys.load()) ?? nil)?.accountHoldsAnotherKey ?? false }
 
+    /// Whether these are this phone and the key that the account has for it.
+    func isThisPhone(device: DeviceApprovalValue, key: DeviceApprovalValue) async -> Bool {
+        guard let installed = try? await identity(), let stored = try? keys.load(), !stored.accountHoldsAnotherKey else { return false }
+        return device.rawValue == installed.deviceID && key.rawValue == stored.phoneKeyID
+    }
+
     /// Checks the removal challenge before the signer can show a system prompt.
     func signRemoval(_ json: String, target: String, name: String, account: String) async -> RemovalRules.Signed {
         guard let installed = try? await identity(), installed.account == account,

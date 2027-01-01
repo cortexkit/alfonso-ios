@@ -163,6 +163,10 @@ struct RemoveComputerTests: AsyncPredicateTestWaits {
         for (center, account, target) in others {
             #expect(await center.signRemoval(ask.reply.body, target: target, name: Samples.name, account: account) == .refused)
         }
+        // The challenge for adding a computer is compared in the same way.
+        let (device, key) = (challenge.actor.deviceID, challenge.actor.keyID)
+        #expect(await run.center.isThisPhone(device: device, key: key))
+        for (center, _, _) in others[1...2] { #expect(await !center.isThisPhone(device: device, key: key)) }
         let own = try Samples.row("last approver: phone self challenge").reply.body
         let checked = try RemovalChallenge(json: Data(own.utf8))
         #expect(checked.actor.deviceID == checked.target.deviceID)

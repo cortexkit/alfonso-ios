@@ -45,7 +45,7 @@ struct HarnessMoveSealedTests {
     }
 
     @Test func aCopyKeepsItsWordsAndANoticeThatCannotBeShownStopsTheMove() throws {
-        let copy = try #require(rows(try options("targets-thalamus-opencode2")).first { $0.destination.harness == "claude-code" })
+        let copy = try #require(rows(try options("targets-sealed-first") { $0[1]["history"] = "copy"; $0[1]["notice"] = nil }).dropFirst().first)
         #expect(copy.offered && !copy.destination.keepsOlderMessages)
         #expect(HarnessMoveWords.confirmation(name: "Lark", harness: copy.destination, model: "Model X").body.contains("whole history"))
         for (notice, offered) in [(7 as Any, false), (["text": "later"], false), (NSNull(), true)] {

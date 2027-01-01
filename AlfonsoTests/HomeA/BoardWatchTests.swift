@@ -271,7 +271,7 @@ struct BoardWatchTests {
         })
         let changedBefore = await computer.allReads(of: changed)
         let unchangedBefore = await computer.allReads(of: unchanged)
-        try #require(changedBefore == 1 && unchangedBefore == 1)
+        try #require(changedBefore == 1 && unchangedBefore == 1, "\(changedBefore) and \(unchangedBefore) reads")
         await computer.move(changed, to: "v2")
         let reconnected = ScriptedWatch([try boardNotice("full.json")])
         await computer.queue(reconnected)
@@ -288,6 +288,21 @@ struct BoardWatchTests {
         #expect(await computer.allReads(of: changed) == changedBefore + 1)
         #expect(await computer.allReads(of: unchanged) == unchangedBefore)
         #expect(reads[FedOperation.boardVersions.rawValue, default: 0] > 0)
+    }
+
+    /// The poll and a notice can each start a pass, and the second then begins while the first still reads.
+    @Test(arguments: [false, true]) func twoPassesAtOnceReadEachBoardOnce(_ changesMeanwhile: Bool) async throws {
+        let computer = WatchedBoardComputer(), (coordinator, _) = await home(computer), now = Date()
+        defer { coordinator.stopPolling() }
+        await computer.holdNextRead(of: "ses_b")
+        let first = Task { await coordinator.refreshBoardsInBackground(now: now) }
+        try #require(await eventually { await computer.readIsHeld })
+        if changesMeanwhile { await computer.move("ses_b", to: "v2") }
+        await coordinator.refreshBoardsInBackground(now: now.addingTimeInterval(60))
+        await computer.releaseRead()
+        await first.value
+        #expect(await computer.allReads(of: "ses_c") == 1)
+        #expect(await computer.allReads(of: "ses_b") == (changesMeanwhile ? 2 : 1), "only a newer version is a reason to read again")
     }
 
     @Test func aFocusedAgentsBoardIsPrefetchedWhileIPadShowsTheGrid() async throws {

@@ -164,7 +164,7 @@ struct SignInCardTests {
     private static let missingAfterChange = "workers:write, d1:write"
 
     @Test func theSamplesAreTheRecordedOnes() throws {
-        #expect(try Samples.digest("SHA256SUMS") == "1dd4bcbbabef88f44e0b81d8f3cf997f26dbc0f80a341f170413aef4e3fcbcbc")
+        #expect(try Samples.digest("SHA256SUMS") == "d600fb37fae6812bdc850ef4ca6060214919464a902236091a9b40eb432255d7")
         let manifest = try String(contentsOf: Samples.root.appendingPathComponent("SHA256SUMS"), encoding: .utf8)
         var listed: Set<String> = []
         for line in manifest.split(whereSeparator: \.isNewline) {

@@ -4269,6 +4269,24 @@
         }
       }
     },
+    "note_answer_check": {
+      "comment": "In a chat transcript after the Fonso ended its turn without answering the person. The program the Fonso runs in has already reminded it, once.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Fonso hadn't answered you yet, so it was reminded."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonso size henüz yanıt vermediği için ona bir hatırlatma gönderildi."
+          }
+        }
+      }
+    },
     "note_host_restarted": {
       "comment": "Small line in a chat above a message, about what came before it. The host is the program on the computer that the Fonso runs in. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -5793,6 +5811,24 @@
         }
       }
     },
+    "reply_cost_declined": {
+      "comment": "Line at a chat’s end. The person answered “Don’t allow” on the card that asked about the next paid step. “It” is the Fonso’s reply, and what it did before stands above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You didn't allow the next step's cost, so it stopped here."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonraki adım için harcama yapılmasına izin vermediğinizden yanıt burada durdu."
+          }
+        }
+      }
+    },
     "reply_ended_early": {
       "comment": "Below a reply that stopped before its end.",
       "extractionState": "manual",
@@ -5937,6 +5973,24 @@
         }
       }
     },
+    "reply_limit": {
+      "comment": "Line at a chat’s end. The reply ended at a full spending limit instead of waiting for room, so nothing goes on by itself. What the Fonso did before stands above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reply stopped: a spending limit was reached."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt burada sona erdi: bir harcama sınırına ulaşıldı."
+          }
+        }
+      }
+    },
     "reply_limit_credits": {
       "comment": "Below a reply that stopped before its end. The account is the one with the company of the AI model; its plan has a limit. Credits are paid for in advance. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -5987,6 +6041,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yanıt gelmedi: Fonsonun kullandığı hesap aylık sınırına ulaştı."
+          }
+        }
+      }
+    },
+    "reply_limit_unseen": {
+      "comment": "Line at a chat’s end: the reply ended for the same reason. What the Fonso did before stands above.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reply stopped: what your other computers have spent can't be checked right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yanıt burada sona erdi: diğer bilgisayarlarınızın ne kadar harcadığı şu anda kontrol edilemiyor."
           }
         }
       }
@@ -6221,6 +6293,60 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yanıt gelmedi: CortexKit içindeki bir bölüm mesajınızı kontrol edemedi."
+          }
+        }
+      }
+    },
+    "reply_not_sent_declined": {
+      "comment": "Line below a message of the person that was never sent: they answered “Don’t allow” on the card that asked about its cost. “It” is the message. They can send it again, and are asked again then.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You didn't allow what this message costs, so it wasn't sent."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu mesajı göndermek için harcama yapılmasına izin vermediğinizden mesaj gönderilmedi."
+          }
+        }
+      }
+    },
+    "reply_not_sent_limit": {
+      "comment": "Line below a message of the person that was never sent. It was sent in a way that ends at a full spending limit instead of waiting for room, so nothing goes on by itself. Nobody has said no: that’s reply_not_sent_declined.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent: a spending limit was reached."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj gönderilmedi: bir harcama sınırına ulaşıldı."
+          }
+        }
+      }
+    },
+    "reply_not_sent_unseen": {
+      "comment": "Line below a message of the person that was never sent, because what their other computers spent couldn’t be read and they chose that paid work stops then. No limit has to be reached.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not sent: what your other computers have spent can't be checked right now."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mesaj gönderilmedi: diğer bilgisayarlarınızın ne kadar harcadığı şu anda kontrol edilemiyor."
           }
         }
       }

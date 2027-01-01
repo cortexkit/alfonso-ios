@@ -9,8 +9,11 @@ check_tests() {
   if [ "$test_status" -ne 0 ] || [[ "$summary" = *' failed' ]]; then
     if [ -n "$summary" ]; then echo "==> $summary"; fi
     echo "error: the $phase did not pass" >&2
-    # Omit haptics noise so it does not fill the short failure excerpt.
-    grep -E "✘ Test|error:" "$log" | grep -v -e simctl -e CHHaptic | head -12 >&2 || true
+    # The failed tests come first. What iOS logs in the app's name ("Alfonso[3201:14]") isn't a failure and would fill the short excerpt.
+    {
+      grep -aE "✘ Test" "$log" || true
+      grep -aE "error:" "$log" | grep -av -e simctl -e 'Alfonso\[[0-9]' || true
+    } | awk '!seen[$0]++' | sed -n 1,12p >&2
     echo "       full log: $log" >&2
     return 1
   fi

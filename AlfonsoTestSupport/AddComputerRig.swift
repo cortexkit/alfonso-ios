@@ -17,6 +17,8 @@ final class AddComputerService: AddComputerCalls {
     enum Reply: @unchecked Sendable { case json(Int, [String: Any]), empty, notSent, unknown }
 
     static let request = "01ARZ3NDEKTSV4RRFFQ69G5FB0", account = "01ARZ3NDEKTSV4RRFFQ69G5FAV"
+    /// This phone and the key that the account has for it.
+    static let phone = String(repeating: "5a", count: 32), phoneKey = "01ARZ3NDEKTSV4RRFFQ69G5FAW"
     static let now: Int64 = 1_798_740_000_000
     static let keys = ["agreement": hex(Curve25519.KeyAgreement.PrivateKey().publicKey.rawRepresentation),
                        "signing": hex(Curve25519.Signing.PrivateKey().publicKey.rawRepresentation),
@@ -33,6 +35,8 @@ final class AddComputerService: AddComputerCalls {
         var network = ["kind": "same"]
         var addState = "ready"
         var declined: [String] = []
+        /// Whose signature it asks for.
+        var signer = (device: AddComputerService.phone, key: AddComputerService.phoneKey)
     }
 
     private let state = Synchronization.Mutex(State())
@@ -44,6 +48,7 @@ final class AddComputerService: AddComputerCalls {
     func isElsewhere(_ city: String, _ country: String) { state.withLock { $0.network = ["kind": "other", "city": city, "country": country] } }
     func isNeverReached(with name: String) { state.withLock { _ = $0.unreachable.insert(name) } }
     func setAddState(_ new: String) { state.withLock { $0.addState = new } }
+    func asksFor(device: String = phone, key: String = phoneKey) { state.withLock { $0.signer = (device, key) } }
     /// The requests that the phone has declined at the service.
     var declined: [String] { state.withLock { $0.declined } }
     /// Called before each answer, so that something can happen while the phone waits for it.
@@ -106,7 +111,8 @@ final class AddComputerService: AddComputerCalls {
         case "read/3": return message(4, "fourth")
         case "challenge/approve", "challenge/cancel":
             let asked = body.flatMap { try? JSONSerialization.jsonObject(with: $0) } as? [String: Any]
-            return (try? .json(200, challenge(name == "challenge/approve" ? "approve" : "cancel", network: asked?["network"] as? String ?? "same"))) ?? .unknown
+            return (try? .json(200, challenge(name == "challenge/approve" ? "approve" : "cancel", network: asked?["network"] as? String ?? "same",
+                                              signer: state.signer))) ?? .unknown
         case "approve": return .json(200, ["add": add(state.addState, network: state.network["kind"] as? String ?? "")])
         case "cancel": return .json(200, ["add": add("cancelled", network: "same")])
         case "list": return .json(200, ["adds": [add(state.addState, network: "same")]])
@@ -124,13 +130,13 @@ final class AddComputerService: AddComputerCalls {
          "approved_by": ["device_id": String(repeating: "5a", count: 32), "name": "iPhone"]]
     }
 
-    private static func challenge(_ action: String, network: String) throws -> [String: Any] {
+    private static func challenge(_ action: String, network: String, signer: (device: String, key: String)) throws -> [String: Any] {
         let wait = network == "other" ? "600000" : "0", hash = hex(Data(SHA256.hash(data: first)))
         let fingerprint = try DeviceApprovalFingerprint(roster: .pair, ed25519Hex: keys["signing"]!, x25519Hex: keys["agreement"]!,
                                                         machineEd25519Hex: keys["machine"]!).hex
         let metadata = hex(Data(SHA256.hash(data: Data(#"{"name":"Juniper studio","platform":"macos"}"#.utf8))))
-        let tag = action == "approve" ? "ck-phone-device-add-v1" : "ck-phone-device-add-cancel-v1", phone = String(repeating: "5a", count: 32)
-        let id = "01ARZ3NDEKTSV4RRFFQ69G5FAX", key = "01ARZ3NDEKTSV4RRFFQ69G5FAW", nonce = String(repeating: "A", count: 43), ends = "\(now + 300_000)"
+        let tag = action == "approve" ? "ck-phone-device-add-v1" : "ck-phone-device-add-cancel-v1", (phone, key) = signer
+        let id = "01ARZ3NDEKTSV4RRFFQ69G5FAX", nonce = String(repeating: "A", count: 43), ends = "\(now + 300_000)"
         return ["challenge_id": id, "nonce": nonce, "expires_at_ms": ends, "account": account, "lifecycle_generation": "3", "request_id": request,
                 "action": action, "name": "Juniper studio", "platform": "macos", "network": network, "wait_ms": wait, "m0_sha256": hash,
                 "target_approval_fingerprint": fingerprint, "approver_device_id": phone, "approver_generation": "2", "actor_key_id": key,
@@ -243,6 +249,7 @@ final class LooksAtThePerson: ContextualApprovalSigner, @unchecked Sendable {
             hasPasscode: { [passcode] in passcode.withLock { $0 } },
             accountKey: { [weak self] _ in await self?.accountKey() ?? .ended(.noAnswer) },
             computersKey: { look },
+            isForThisPhone: { $0.signerDeviceID.rawValue == AddComputerService.phone && $0.signerKeyID.rawValue == AddComputerService.phoneKey },
             signs: { challenge, _, check in
                 look.used(check.context)
                 return try software.sign(challenge)

@@ -30,9 +30,6 @@ import SubcFed
     var isStoredThere = false
     var record: AddComputerRecord?
 
-    /// The signed statements for the other computers, on their way to the service.
-    var handing: Task<AddComputerAnswer<Void>, any Error>?
-
     /// What each connected computer said before the question, by its key.
     var readiness: [String: Bool] = [:]
     /// The computers to which the person has said yes.

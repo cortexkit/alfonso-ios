@@ -8,7 +8,7 @@ import Testing
 struct CardCheckSettingSamplesTests {
     private typealias Samples = ServedSampleFolder
     private static let samples = Samples(name: "card-check-setting-v1",
-                                         manifest: "48a0b19951f4768d4639b6609e33dc67bda6f3124c58f3a1c970133c3ffd95cf")
+                                         manifest: "898aebfb6fef727ec7007900552fecf366ff5cf6cf419c5b5150b5d91153ae30")
 
     @Test func theSamplesAreTheRecordedOnes() throws { try Self.samples.checkManifest() }
 

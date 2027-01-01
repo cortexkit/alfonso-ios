@@ -1158,7 +1158,7 @@ private func sortedJSON(_ params: [String: any Sendable]) throws -> Data {
 struct DangerOptionGroupTests {
     @Test func dangerVectorsMatchPinnedManifestAndExactCoverage() throws {
         let manifest = try Data(contentsOf: DangerOptionCorpus.directory.appendingPathComponent("SHA256SUMS"))
-        #expect(ConsentPhoneCorpus.digest(manifest) == "379b7ee933860ac6886f175e1735afccc3598518a04d4314db4f8aa8fbbf7088")
+        #expect(ConsentPhoneCorpus.digest(manifest) == "098538145d4bf3907dfdb782a0b834e1347bb11007ac2f65af86080504ddcd34")
         var files = Set<String>()
         for row in try #require(String(data: manifest, encoding: .utf8)).split(whereSeparator: \.isNewline) {
             let parts = row.split(separator: " ", omittingEmptySubsequences: true)

@@ -36,6 +36,8 @@ struct Room {
     id: Option<String>,
     name: String,
     projects: u64,
+    /// Who works in it, or its projects if nobody does. Tells two workspaces of the same name apart.
+    known_by: Vec<String>,
 }
 
 #[derive(Deserialize)]
@@ -117,6 +119,7 @@ fn read(request: &[u8]) -> Value {
                         name: room.name,
                         projects: Some(room.projects),
                         fonsos: None,
+                        known_by: room.known_by,
                     })
                     .collect(),
             )
@@ -222,7 +225,7 @@ mod tests {
         let reply = read(
             json!({
                 "languages": ["en"],
-                "workspaces": [{"id": "wk-home", "name": "Home", "projects": 1}],
+                "workspaces": [{"id": "wk-home", "name": "Home", "projects": 1, "known_by": []}],
                 "projects": [
                     {"id": "pj-garden", "name": "Garden", "workspace": "wk-home", "head": {"by": "Maple"}},
                     {"id": "pj-photos", "name": "Photos", "workspace": null, "head": "nobody"},
@@ -279,6 +282,28 @@ mod tests {
             [json!({"space": {"space": {"new": {"name": "Attic"}}}})]
         );
         assert_eq!(picks(&asked(&rooms, "Attic", false)), Vec::<Value>::new());
+    }
+
+    #[test]
+    fn who_works_in_a_workspace_tells_two_of_one_name_apart() {
+        let reply = read(
+            json!({
+                "languages": ["en"],
+                "workspaces": [
+                    {"id": "wk-one", "name": "Personal", "projects": 1, "known_by": ["Maple"]},
+                    {"id": "wk-two", "name": "Personal", "projects": 1, "known_by": ["Bakery website"]},
+                ],
+                "projects": [], "workspace_head": false, "can_make_project": false, "can_make_workspace": false,
+                "step": {"any_workspace": {"chosen": null}}, "typed": "",
+            })
+            .to_string()
+            .as_bytes(),
+        )
+        .to_string();
+        assert!(
+            reply.contains("Maple") && reply.contains("Bakery website"),
+            "{reply}"
+        );
     }
 
     #[test]
