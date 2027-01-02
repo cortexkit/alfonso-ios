@@ -114,6 +114,71 @@ struct UpdateRoundTests {
         }
     }
 
+    /// The person ends the round after the computer that is being updated. That holds after the app was closed, too, and nobody is asked again.
+    @Test(arguments: [false, true]) func theOthersStayAsTheyAreAfterAStop(appEnds: Bool) async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder), birch = rig.birch, oak = rig.oak
+            let round = try await rig.opened()
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { round.stand?.lines.map(\.state) == [.working, .waits] })
+            let drawn = try #require(round.stand)
+            #expect(drawn.stop?.id == birch.key)
+            round.stopAfter(drawn)
+            #expect(round.stand?.stop == nil && round.stand?.above != drawn.above)
+            #expect(round.stand?.lines.map(\.state) == [.working, .notStarted])
+
+            var now = rig
+            if appEnds {
+                await rig.turn(1_000)
+                rig.appEnds()
+                now = try rig.openedAgain(folder)
+                try #require(await now.turns { now.driver.round?.stand != nil })
+            }
+            await birch.finish()
+            #expect(await now.turns { now.driver.round?.stand?.next == .over }, "\(now.standing)")
+            for _ in 0 ..< 6 { await now.turn(10_000) }
+            #expect(await oak.starts == 0)
+            #expect(now.driver.round?.stand?.lines.map(\.state) == [.updated, .notStarted])
+        }
+    }
+
+    /// The sheet was drawn while the first one was at work. Meanwhile the next one has begun, and a press on the old button doesn't count for it.
+    @Test func aStopCountsOnlyForTheComputerThatItNamed() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder), birch = rig.birch, oak = rig.oak
+            let round = try await rig.opened()
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { round.stand?.stop != nil })
+            let drawn = try #require(round.stand)
+            await birch.finish()
+            try #require(await rig.turns { await oak.starts == 1 })
+            round.stopAfter(drawn)
+            await oak.finish()
+            #expect(await rig.turns { round.stand?.lines.map(\.state) == [.updated, .updated] }, "\(rig.standing)")
+        }
+    }
+
+    /// Nothing else is stored until the computer is done, so the phone has to try that again by itself.
+    @Test func aStopThatCouldNotBeStoredIsStoredLater() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder), birch = rig.birch, oak = rig.oak
+            let round = try await rig.opened()
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { round.stand?.lines.first?.state == .working })
+            try rig.blockStorage(folder)
+            round.stopAfter(try #require(round.stand))
+            await rig.turn(1_000)
+            try rig.freeStorage(folder)
+            for _ in 0 ..< 4 { await rig.turn(5_000) }
+            rig.appEnds()
+
+            let next = try rig.openedAgain(folder)
+            await birch.finish()
+            #expect(await next.turns { next.driver.round?.stand?.next == .over }, "\(next.standing)")
+            #expect(await oak.starts == 0)
+        }
+    }
+
     @Test func nothingIsSignedThatTheSheetDidNotShow() async throws {
         try await withTemporaryFolder { folder in
             let rig = try UpdateRoundRig(folder)
@@ -323,6 +388,32 @@ struct UpdateRoundTests {
             #expect(await rig.turns { await birch.starts == 1 })
             #expect(await oak.starts == 1)
             #expect(rig.signatures.count == 2, "another confirmation is another check")
+        }
+    }
+
+    /// For some minutes after a release a computer shows its old list. It finds the new one when its update begins, and updates nothing. Then one
+    /// more check is enough for all, so the person is asked before the next computer begins.
+    @Test func aChangedListIsAskedAboutWhileTheOthersStillWait() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder), birch = rig.birch, oak = rig.oak
+            let round = try await rig.opened()
+            await birch.findsAnotherList("c4")
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { if case .askAgain(let ids, _)? = round.stand?.next { ids == [birch.key, oak.key] } else { false } }, "\(rig.standing)")
+            #expect(await oak.starts == 0)
+            #expect(round.stand?.lines.map(\.state) == [.notStarted, .waits])
+            #expect(round.stand?.isOver == false, "the other one still waits for its turn")
+            #expect(round.stand?.refusal(of: birch.key) != nil)
+            round.open()
+            #expect(round.window?.rows.filter(\.isTicked).map(\.id) == [birch.key, oak.key])
+
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { await birch.starts == 2 }, "\(rig.standing)")
+            await birch.finish()
+            try #require(await rig.turns { await oak.starts == 1 }, "\(rig.standing)")
+            await oak.finish()
+            #expect(await rig.turns { round.stand?.isOver == true }, "\(rig.standing)")
+            #expect(rig.signatures.count == 2)
         }
     }
 
@@ -847,6 +938,7 @@ actor UpdatableComputer: ComputerVersionsConnection {
     private var lostStarts = 0
     private var hidesUpdate = false
     private var isBegunThere = false
+    private var nextList: String?
     private var confirmationRefusal: String?
     private var main: String?
     private var ahead: Int64 = 0
@@ -905,6 +997,8 @@ actor UpdatableComputer: ComputerVersionsConnection {
         run = ["can_stop": false, "run_id": "other", "state": "running", "plan_digest": NSNull(), "started_at_ms": now, "by": "another device",
                "issued_at_ms": String(now), "progress": ["phase": "download", "done": 1, "of": 4]]
     }
+    /// It still shows an old list. Its next update finds this one and ends before it has changed anything.
+    func findsAnotherList(_ plan: String) { nextList = String(repeating: plan, count: 32) }
     func refuseConfirmations(with code: String?) { confirmationRefusal = code }
     /// They don't even reach it.
     func loseConfirmations(_ loses: Bool) { losesConfirmations = loses }
@@ -947,6 +1041,11 @@ actor UpdatableComputer: ComputerVersionsConnection {
             run = ["can_stop": false, "run_id": "run-\(key)", "state": "running", "plan_digest": NSNull(), "started_at_ms": now,
                    "by": Self.phone, "issued_at_ms": String(kept.issuedAt), "progress": ["phase": "download", "done": 1, "of": 4]]
             (self.kept, begunWith) = (nil, kept)
+            if let nextList {
+                run?.merge(["state": "failed", "result": "nothing_changed", "finished_at_ms": now, "progress": NSNull(),
+                            "error": ["code": "plan_stale", "message": "The updates have changed."]]) { $1 }
+                (self.plan, self.nextList) = (nextList, nil)
+            }
             return losesAnswer ? .noAnswer : .done
         }
     }
@@ -956,7 +1055,7 @@ actor UpdatableComputer: ComputerVersionsConnection {
         words["read_at_ms"] = now
         var updates = words["updates"] as? [String: Any] ?? [:], report = updates["report"] as? [String: Any] ?? [:]
         let run = hidesUpdate ? nil : run, kept = hidesUpdate ? begunWith ?? kept : kept
-        let isRunning = run?["state"] as? String == "running", isDone = run != nil && !isRunning
+        let isRunning = run?["state"] as? String == "running", isDone = run != nil && !isRunning && run?["error"] == nil
         report["plan_digest"] = isDone ? NSNull() : plan
         if isDone { report["updates"] = [Any]() }
         updates["report"] = report

@@ -199,6 +199,7 @@ enum SignInReadProblem: Equatable, Sendable {
 /// else.
 struct SignInsClient: Sendable {
     let client: any ManagementClient
+    typealias TrackedWrite = @Sendable (String, [String: any Sendable]) async throws -> ManagementTrackedReply
 
     func list() async throws -> SignInList {
         let data = try await client.call(method: FedOperation.connectorsList.rawValue, params: [:])
@@ -228,6 +229,12 @@ struct SignInsClient: Sendable {
                    dispatchAllowed: dispatchAllowed)
     }
 
+    func send(_ change: SignInChange, dispatchAllowed: @escaping @Sendable () -> Bool,
+              checkedWrite: @escaping TrackedWrite) async -> SignInChangeResult {
+        await send(change.operation, method: change.method, params: change.params, sharingOnly: change.sharingOnly,
+                   dispatchAllowed: dispatchAllowed, checkedWrite: checkedWrite)
+    }
+
     /// Keeps a Fonso's secret on this one computer, or shares it again.
     func send(_ change: SecretSharingChange) async -> SignInChangeResult {
         await send(.manageSecretSetThisComputerOnly, method: FedOperation.manageSecretSetThisComputerOnly.rawValue,
@@ -237,11 +244,15 @@ struct SignInsClient: Sendable {
     /// `sharingOnly` is what a change between one and all computers asked for.
     /// A reply that says the other value leaves the outcome to the list.
     private func send(_ operation: FedOperation, method: String, params: [String: any Sendable], sharingOnly: Bool?,
-                      dispatchAllowed: @escaping @Sendable () -> Bool) async -> SignInChangeResult {
+                      dispatchAllowed: @escaping @Sendable () -> Bool, checkedWrite: TrackedWrite? = nil) async -> SignInChangeResult {
         let body: Data
         guard dispatchAllowed() else { return .stale }
         do {
-            body = try await client.callTracked(method: method, params: params, dispatchAllowed: dispatchAllowed).body
+            if let checkedWrite {
+                body = try await checkedWrite(method, params).body
+            } else {
+                body = try await client.callTracked(method: method, params: params, dispatchAllowed: dispatchAllowed).body
+            }
         } catch {
             let failure = (error as? ManagementTrackedCallError)?.underlying ?? error
             if failure.unwrappingUndispatched is ManagementDispatchVeto { return .stale }
