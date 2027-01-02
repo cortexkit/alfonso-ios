@@ -257,7 +257,7 @@ fn a_round_waits_for_each_computer_and_goes_on_after_a_restart() {
         json!({"start": {"id": "a", "plan_digest": digest(FIRST[0])}})
     );
     assert_eq!(
-        text(&began["may_close"]),
+        text(&began["above"]),
         "You can close Alfonso. Open it again for the next computer."
     );
 
@@ -490,6 +490,53 @@ fn malformed_update_requests_do_not_change_round_or_echo_values() {
         let reply = handle.raw(invalid.as_bytes());
         assert!(reply == json!({"refused": {"bad_request": {"part": "request"}}}));
         assert!(standing(&mut handle, "en", &facts, ISSUED) == before);
+    }
+}
+
+#[test]
+fn a_round_stops_after_the_computer_that_is_being_updated() {
+    let mut handle = core();
+    let facts = fact_list();
+    let all = [("a", FIRST[0]), ("b", FIRST[1]), ("c", FIRST[2])];
+    for (id, plan) in all {
+        put(&mut handle, id, &kept(plan));
+    }
+    step(&mut handle, confirm(&all, ISSUED));
+    // Nothing is under way yet.
+    assert_eq!(
+        standing(&mut handle, "en", &facts, ISSUED)["stop"],
+        Value::Null
+    );
+    step(&mut handle, json!({"starts": {"id": "a"}}));
+    let sent = standing(&mut handle, "en", &facts, ISSUED);
+    assert_eq!(sent["stop"]["id"], "a");
+    assert_eq!(text(&sent["stop"]["label"]), "Stop after Alder");
+
+    let memory = step(&mut handle, json!({"stops_after": {"id": "a"}}));
+    let mut restarted = core();
+    for (id, plan) in all {
+        put(&mut restarted, id, &kept(plan));
+    }
+    assert_eq!(take(&mut restarted, &memory), json!({"is_taken": true}));
+    for (handle, has_restarted) in [(&mut handle, false), (&mut restarted, true)] {
+        let stopped = standing(handle, "en", &facts, ISSUED);
+        assert_eq!(stopped["stop"], Value::Null);
+        assert_eq!(
+            text(&stopped["above"]),
+            "Alder is finished first. The others stay as they are."
+        );
+        assert_states(
+            &stopped,
+            &[("a", "starts"), ("c", "not_started"), ("b", "not_started")],
+        );
+        // The answer to the start is lost with the app.
+        if !has_restarted {
+            step(handle, start_ended("a", json!({"accepted": {}})));
+        }
+        put(handle, "a", &finished(FIRST[0], true, ISSUED + 7 * MINUTE));
+        step(handle, json!({"read_anew": {"id": "a"}}));
+        let over = standing(handle, "en", &facts, ISSUED + 7 * MINUTE);
+        assert_eq!(over["next"], "over");
     }
 }
 

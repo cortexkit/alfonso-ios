@@ -370,6 +370,11 @@ import SubcFed
 
     var homeName: String { fleet.home.map(Self.shownName) ?? HiringWords.unnamedComputer }
 
+    var botLinksSource: (client: any BotLinksConnection, name: String)? {
+        guard let home = fleet.home, let client = home.client as? any BotLinksConnection else { return nil }
+        return (client, Self.shownName(home))
+    }
+
     func forgetStartNotice() {
         if startNotice != nil { startNotice = nil }
     }

@@ -44,6 +44,9 @@ final class ChatLevelWiring {
     var values: ChatLevelsTable.Values? { stores.tuning?.values(for: level) }
     var width: String? { stores.picks?.width(forKey: levelKey) }
 
+    /// To be called as soon as the person sees the chat, and again when its level changes meanwhile.
+    func keepLevel() { stores.picks?.keepLevel(forKey: levelKey, computerSavviness: profile.profile?.user.computerSavviness) }
+
     func resolveAgentID(_ id: String?) {
         // A worker's session does not become an agent chat if a directory
         // entry happens to name it. Peer threads still have no agent identity here.

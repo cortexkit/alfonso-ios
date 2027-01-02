@@ -138,6 +138,8 @@ final class AppEnvironment {
     @ObservationIgnored private var mailsInstance: Mails?
     @ObservationIgnored private var mailsAccount: RevocableLease?
     @ObservationIgnored private var mailMachineObservation = UUID()
+    @ObservationIgnored private var botLinksInstance: BotLinkVisits?
+    @ObservationIgnored private var botLinksAccount: RevocableLease?
 
     @ObservationIgnored private var computerVersionsInstance: ComputerVersions?
     @ObservationIgnored private var computerVersionsAccount: RevocableLease?
@@ -166,6 +168,18 @@ final class AppEnvironment {
         let made = Mails(hands: AppMailHands(standings: stores.configConsentKeys.approvalStandings, lists: stores.mailLists))
         (mailsInstance, mailsAccount) = (made, account)
         syncMailComputers(leases)
+        return made
+    }
+
+    var botLinks: BotLinkVisits? {
+        guard !deletionGate.isDeleted else { return nil }
+        let leases = pairingLeases
+        guard leases.accountID != nil, leases.account.isLive else { return nil }
+        if let one = botLinksInstance, botLinksAccount === leases.account { return one }
+        stopBotLinks()
+        let made = BotLinkVisits(hands: AppBotLinksHands(), account: leases.account)
+        (botLinksInstance, botLinksAccount) = (made, leases.account)
+        syncBotLinks(leases)
         return made
     }
 
@@ -853,6 +867,7 @@ final class AppEnvironment {
         syncFolderComputers(pairingLeasesInstance)
         syncCatalogComputers(pairingLeasesInstance)
         syncMailComputers(pairingLeasesInstance)
+        syncBotLinks(pairingLeasesInstance)
         syncComputerVersions(pairingLeasesInstance)
         if previous !== pairingLeasesInstance.account || leasedAccountObservation == nil {
             observeLeasedAccount(pairingLeasesInstance)
@@ -894,6 +909,24 @@ final class AppEnvironment {
         mailMachineObservation = UUID()
         mailsInstance?.stop()
         (mailsInstance, mailsAccount) = (nil, nil)
+    }
+
+    private func syncBotLinks(_ leases: PairingLeases) {
+        guard let botLinksInstance else { return }
+        guard botLinksAccount === leases.account, let accountID = leases.accountID else { stopBotLinks(); return }
+        let names = computerDisplayNames
+        botLinksInstance.know(computerClients.compactMap { computer in
+            let key = computer.computer.id
+            guard let lease = leases.lease(accountID: accountID, computerKey: key),
+                  let client = lease.client as? FedManagementClient else { return nil }
+            return .init(key: key, name: names.label(for: key) ?? computer.computer.name, client: client,
+                         isLive: { lease.isLive && client.pairingLifetime.isCurrent })
+        })
+    }
+
+    private func stopBotLinks() {
+        botLinksInstance?.stop()
+        (botLinksInstance, botLinksAccount) = (nil, nil)
     }
 
     private func syncComputerVersions(_ leases: PairingLeases) {
@@ -1152,6 +1185,7 @@ final class AppEnvironment {
     func quiesceDeletedAccount() async {
         guard deletionGate.isDeleted else { return }
         stopMail()
+        stopBotLinks()
         stopComputerVersions()
         stores.computerReadings.clear()
         stores.updateRounds.clear()

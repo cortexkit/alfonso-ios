@@ -31,6 +31,16 @@ final class DetailsScreen: ChatSidePage {
     var visitMail: ((MailPage.Fonso) -> MailSetupVisit?)?
     private var mailVisit: MailSetupVisit?
     private var mailRow: MailPage.Row?
+    var botLinksVisits: BotLinkVisits?
+    var openBotLinks: ((String) -> Void)?
+    private struct BotLinksRow: Equatable {
+        let title: SharedSentence
+        let count: Int?
+        let warning: SharedSentence?
+    }
+    private var botLinksVisit: BotLinksVisit?
+    private var botLinksRow: BotLinksRow?
+    private var botLinksObservation = UUID()
     /// Personalization's settings, for the time zone of flow names and dates on the configuration page.
     var flowProfile: UserProfileStore?
     private var configurationWatch: Task<Void, Never>?
@@ -239,6 +249,7 @@ final class DetailsScreen: ChatSidePage {
         visible = true
         onTab(selectedTab)
         updateMailVisit()
+        updateBotLinksVisit()
         updateAgentReading()
         updateReading()
         updateTabs()
@@ -258,6 +269,7 @@ final class DetailsScreen: ChatSidePage {
         super.viewDidDisappear(animated)
         visible = false
         updateMailVisit()
+        updateBotLinksVisit()
         updateAgentReading()
         updateReading()
     }
@@ -275,6 +287,7 @@ final class DetailsScreen: ChatSidePage {
         selectedTab = tab
         onTab(tab)
         updateMailVisit()
+        updateBotLinksVisit()
         updateAgentReading()
         updateReading()
         invalidateRows()
@@ -406,25 +419,35 @@ final class DetailsScreen: ChatSidePage {
         let mail = mailRow.flatMap { row -> MenuBox? in
             guard row.isShown else { return nil }
             let words = CauseText()
-            return layout.mail(words.string(row.label), value: row.value.map(words.string)) { [weak self] in
+            return layout.setupLink(words.string(row.label), value: row.value.map(words.string)) { [weak self] in
                 guard let self, visible, selectedTab == .setup, mailRow?.isShown == true else { return }
                 mailVisit?.open()
             }
         }
+        let bots = botLinksRow.map { row in
+            let words = CauseText()
+            let count = row.count.map { $0.formatted(.number.locale(Locale(identifier: row.title.language))) }
+            return layout.setupLink(words.string(row.title), value: nil, count: count ?? "",
+                                    warning: row.warning.map(words.string)) { [weak self] in
+                guard let self, visible, selectedTab == .setup, botLinksRow != nil, let id = route.agentID else { return }
+                openBotLinks?(id)
+            }
+        }
+        let links = [mail, bots].compactMap { $0 }
         guard let (client, agent) = configurationTarget?(), configurationBinding?.matches((client, agent)) == true else {
-            return mail.map { layout.configurationMail(agentDetails?.persona, mail: $0) }
+            return layout.configurationLinks(agentDetails?.persona, links: links)
         }
         switch configurationResult {
         case let .ready(snapshot):
             let summary = String(localized: .SessionDiagnostics.setupMadeOf(counts: ConfigurationWords.counts(snapshot)))
-            return layout.configuration(agentDetails?.persona, summary: summary, mail: mail) { [weak self] in self?.openConfiguration() }
+            return layout.configuration(agentDetails?.persona, summary: summary, links: links) { [weak self] in self?.openConfiguration() }
         case let .failed(failure):
             let computer = agent.computer ?? teamComputer
-            return layout.configurationFailure(agentDetails?.persona, message: failure.message(computer: computer), mail: mail) { [weak self] in
+            return layout.configurationFailure(agentDetails?.persona, message: failure.message(computer: computer), links: links) { [weak self] in
                 self?.readConfiguration(client, agent: agent)
             }
         case nil:
-            return mail.map { layout.configurationMail(agentDetails?.persona, mail: $0) }
+            return layout.configurationLinks(agentDetails?.persona, links: links)
         }
     }
 
@@ -449,6 +472,30 @@ final class DetailsScreen: ChatSidePage {
             }
         }
         if row != mailRow { mailRow = row; invalidateRows() }
+    }
+
+    private func updateBotLinksVisit() {
+        let generation = UUID()
+        botLinksObservation = generation
+        guard visible, selectedTab == .setup, let id = route.agentID, let visits = botLinksVisits else {
+            botLinksVisit = nil
+            if botLinksRow != nil { botLinksRow = nil; invalidateRows() }
+            return
+        }
+        let row: BotLinksRow? = withObservationTracking {
+            let computer = visits.homes[id] ?? configurationTarget?()?.0.management.computerID ?? route.computerKey
+            if botLinksVisit?.driver.fonso.computer.id != computer {
+                botLinksVisit = computer.flatMap { BotLinksVisit(visits, fonso: id, name: teamAgentName, computer: $0) }
+            }
+            guard let visit = botLinksVisit, case .page(let page) = visit.driver.draw(.page) else { return nil }
+            return BotLinksRow(title: page.title, count: page.count, warning: page.needsYou)
+        } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self, self.botLinksObservation == generation else { return }
+                self.updateBotLinksVisit()
+            }
+        }
+        if row != botLinksRow { botLinksRow = row; invalidateRows() }
     }
 
     private func openConfiguration() {

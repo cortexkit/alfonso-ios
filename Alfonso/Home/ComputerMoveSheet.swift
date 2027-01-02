@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// Asks which of the person's computers a Fonso moves to. Picking one sends nothing; only the button starts the move,
@@ -9,6 +10,12 @@ final class ComputerMoveSheet: MenuScrollPage {
     private let homeName: String
     private var picked: String?
     private var reading: Task<Void, Never>?
+    private var readingBots: Task<Void, Never>?
+    private var botTimeout: Task<Void, Never>?
+    private var waitingForBots = false
+    private var bots: BotLinksMoveNotice?
+    private var fingerIsDown = false
+    private var moveWasPressed = false
     private var closing = false
     private var measuredHeight: CGFloat = 380
     /// How the phone will verify the person, as the sign on the button.
@@ -32,7 +39,7 @@ final class ComputerMoveSheet: MenuScrollPage {
 
     required init?(coder: NSCoder) { nil }
 
-    deinit { reading?.cancel() }
+    deinit { reading?.cancel(); readingBots?.cancel(); botTimeout?.cancel() }
 
     override var sides: CGFloat { 22 }
     override var topPadding: CGFloat { 30 }
@@ -43,6 +50,11 @@ final class ComputerMoveSheet: MenuScrollPage {
         super.viewDidLoad()
         view.accessibilityIdentifier = "computer-move-sheet"
         scroll.alwaysBounceVertical = false
+        view.addGestureRecognizer(BotLinksTouch { [weak self] held in
+            guard let self else { return }
+            fingerIsDown = held
+            if !held { Task { @MainActor [weak self] in self?.refresh() } }
+        })
         model.forgetStartNotice()
         read()
     }
@@ -55,15 +67,41 @@ final class ComputerMoveSheet: MenuScrollPage {
 
     override func viewDidDisappear(_ animated: Bool) {
         super.viewDidDisappear(animated)
-        if isBeingDismissed { reading?.cancel() }
+        if isBeingDismissed { reading?.cancel(); readingBots?.cancel(); botTimeout?.cancel() }
     }
 
     private func read() {
         reading?.cancel()
         reading = Task { [model] in await model.readTargets() }
+        readBots()
+    }
+
+    private func readBots() {
+        readingBots?.cancel()
+        botTimeout?.cancel()
+        bots = nil
+        waitingForBots = false
+        guard !moveWasPressed, let source = model.botLinksSource, source.client.presenceSessionSerial() != nil else { return }
+        waitingForBots = true
+        readingBots = Task { [weak self, model] in
+            let notice = await BotLinksMoveNotice.read(fonso: model.agentID, name: model.shownName,
+                                                      computerName: source.name, on: source.client)
+            guard !Task.isCancelled, let self else { return }
+            botTimeout?.cancel()
+            waitingForBots = false
+            if !moveWasPressed { bots = notice }
+            refresh()
+        }
+        botTimeout = Task { [weak self] in
+            do { try await Task.sleep(for: .seconds(10)) } catch { return }
+            guard let self else { return }
+            waitingForBots = false
+            refresh()
+        }
     }
 
     override func refresh() {
+        guard !fingerIsDown else { return }
         super.refresh()
         let height = scroll.contentSize.height
         guard height > 0, abs(height - measuredHeight) > 0.5 else { return }
@@ -100,11 +138,15 @@ final class ComputerMoveSheet: MenuScrollPage {
             if let tile {
                 boxes.append(words(ComputerMoveWords.sentence(model.shownName, from: homeName, to: tile.name)).inset(top: 14))
                 for warning in tile.warnings { boxes.append(words(warning, PaperPalette.warning).inset(top: 10)) }
+                if let bots, let source = model.botLinksSource,
+                   let notice = bots.sentence(to: .init(id: tile.member, name: tile.name), on: source.client) {
+                    boxes.append(words(CauseText().string(notice), PaperPalette.warning).inset(top: 10))
+                }
             }
             if let notice = model.startNotice { boxes.append(words(notice, PaperPalette.brick).inset(top: 10)) }
             if isStarting { boxes.append(words(VerificationWords.waiting).inset(top: 10)) }
             boxes.append(button(ComputerMoveWords.button(tile?.name), symbol: check.symbol, kind: .primary, width: width, category: category,
-                                enabled: tile != nil && model.canChoose && !isStarting) { [weak self] in self?.start() }.inset(top: 20))
+                                enabled: tile != nil && model.canChoose && !isStarting && !waitingForBots) { [weak self] in self?.start() }.inset(top: 20))
         }
         boxes.append(button(ComputerMoveWords.cancel, width: width, category: category, enabled: !isStarting) { [weak self] in
             self?.dismiss(animated: true)
@@ -120,7 +162,9 @@ final class ComputerMoveSheet: MenuScrollPage {
     }
 
     private func start() {
-        guard !closing, let tile = pick(in: model.tiles(now: now)) else { return }
+        guard !closing, !waitingForBots, let tile = pick(in: model.tiles(now: now)) else { return }
+        moveWasPressed = true
+        readingBots?.cancel()
         picked = tile.member
         // The request is followed to its end by the model, whatever becomes of the sheet.
         Task { [model, weak self] in

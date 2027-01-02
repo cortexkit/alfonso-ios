@@ -100,12 +100,16 @@ final class ComputerUpdateSheet: HiringSheet {
 
     private func lines(_ stand: AllComputers.RoundStand, _ round: UpdateRound, _ layout: HiringLayout,
                        _ words: CauseText) -> (content: MenuBox, footer: MenuBox) {
-        var boxes = stand.isOver ? [] : [sentence(stand.mayClose, layout, words)]
+        var boxes = stand.isOver ? [] : [sentence(stand.above, layout, words)]
         boxes.append(layout.group(stand.lines.map { line in
             body(line.name, line.says, quote: line.quote, refusal: line.refusal, leading: Self.sign(line.state), layout, words)
         }, ruleStart: layout.cardInset))
         if let problem = problem(round, layout) { boxes.append(problem) }
         let close = layout.button(String(localized: .Computers.doneCommand)) { [weak self] in self?.closePressed() }
+        if let stop = stand.stop {
+            let button = layout.button(words.string(stop.label)) { [weak round] in round?.stopAfter(stand) }.speaking(stop.label.language)
+            return (.column(boxes, gap: 14, width: layout.width), .column([button, close], gap: 8, width: layout.width))
+        }
         guard case .askToGoOn(_, _, let says, let button) = stand.next else {
             return (.column(boxes, gap: 14, width: layout.width), close)
         }
