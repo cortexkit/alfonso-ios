@@ -104,7 +104,7 @@ struct AllComputersTests {
 
     private func round(state: String, next: String) throws -> AllComputers.RoundStand {
         let reply = try decode(AllComputers.RoundStandsReply.self, """
-        {"round":{"title":\(sentenceJSON),"may_close":\(sentenceJSON),"next":\(next),"lines":[
+        {"round":{"title":\(sentenceJSON),"above":\(sentenceJSON),"stop":{"id":"oak","label":\(sentenceJSON)},"next":\(next),"lines":[
           {"id":"oak","name":\(sentenceJSON),"says":\(sentenceJSON),"quote":null,"refusal":\(sentenceJSON),"plan_digest":"kept-plan","state":"\(state)"}
         ]}}
         """)
@@ -113,7 +113,7 @@ struct AllComputersTests {
 
     @Test func roundDecodesAllNextActions() throws {
         let start = try round(state: "starts", next: #"{"start":{"id":"oak","plan_digest":"kept-plan"}}"#)
-        #expect(start.mayClose == sentence && start.lines[0].state == .starts)
+        #expect(start.above == sentence && start.stop == .init(id: "oak", label: sentence) && start.lines[0].state == .starts)
         #expect(start.lines[0].planDigest == "kept-plan" && start.lines[0].refusal == sentence)
         #expect(start.next == .start(id: "oak", plan: "kept-plan"))
         #expect(try round(state: "restarting", next: #""wait""#).next == .wait)

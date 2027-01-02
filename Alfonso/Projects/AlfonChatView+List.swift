@@ -226,6 +226,8 @@ extension AlfonChatViewController {
         } onChange: { [weak self] in
             Task { @MainActor in self?.observeChatLevel() }
         }
+        // The profile can come, or the chat can get its Fonso, while the person already looks at it.
+        if isInFront { levelWiring.keepLevel() }
         if values?.tokens != true && values?.seal != true { toolContextDetails.cancel() }
         guard look.level != level || look.values != values else { return }
         look.level = level
