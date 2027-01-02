@@ -860,19 +860,19 @@
       }
     },
     "member_being_asked_waits": {
-      "comment": "In the list of members of a meeting while a Fonso is asked to come and the request cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. Name: the Fonso, such as Ada.",
+      "comment": "In the list of members of a meeting while a Fonso is asked to come and the request cannot go out yet. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. Name: the Fonso, such as Ada.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inviting %(name)@ · Waiting for the hub"
+            "value": "Inviting %(name)@ · Waiting for your main computer"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ davet ediliyor · Merkez bekleniyor"
+            "value": "%(name)@ davet ediliyor · Ana bilgisayarınız bekleniyor"
           }
         }
       }
@@ -1316,19 +1316,19 @@
       }
     },
     "member_on_the_way_waits": {
-      "comment": "In the list of members of a channel while a Fonso joins and the request cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. Name: the Fonso, such as Ada.",
+      "comment": "In the list of members of a channel while a Fonso joins and the request cannot go out yet. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. Name: the Fonso, such as Ada.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Adding %(name)@ · Waiting for the hub"
+            "value": "Adding %(name)@ · Waiting for your main computer"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(name)@ ekleniyor · Merkez bekleniyor"
+            "value": "%(name)@ ekleniyor · Ana bilgisayarınız bekleniyor"
           }
         }
       }
@@ -2300,19 +2300,19 @@
       }
     },
     "post_hub": {
-      "comment": "Small line under a message, a new room or a request that cannot go out yet. A shared room is one that several computers keep, and the hub is the service that passes its messages between them.",
+      "comment": "Small line under a message, a new room or a request that cannot go out yet. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Waiting for the hub"
+            "value": "Waiting for your main computer"
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merkez bilgisayar bekleniyor"
+            "value": "Ana bilgisayarınız bekleniyor"
           }
         }
       }
@@ -3332,109 +3332,109 @@
       }
     },
     "room_hub_away": {
-      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the computer. Computer: a name such as Studio.",
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. It: the computer. Computer: a name such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ can't reach the hub. Shared rooms wait until it can."
+            "value": "%(computer)@ can't reach your main computer. Shared rooms wait until it can."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ merkeze ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
+            "value": "%(computer)@ ana bilgisayarınıza ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
           }
         }
       }
     },
     "room_hub_away__the_computer": {
-      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the computer. This form is for a computer without a name.",
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. It: the computer. This form is for a computer without a name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer can't reach the hub. Shared rooms wait until it can."
+            "value": "The computer can't reach your main computer. Shared rooms wait until it can."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bilgisayar merkeze ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
+            "value": "Bilgisayar ana bilgisayarınıza ulaşamıyor. Ortak odalar, bağlantı kurulana kadar bekler."
           }
         }
       }
     },
     "room_hub_moving": {
-      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. It: the move.",
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. That: the change.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The hub is moving to another computer. Shared rooms wait until it's done."
+            "value": "Another computer is becoming your main computer. Shared rooms wait until that's done."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Merkez başka bir bilgisayara taşınıyor. Taşınma bitene kadar ortak odalar bekler."
+            "value": "Başka bir bilgisayar ana bilgisayarınız oluyor. Bu iş bitene kadar ortak odalar bekler."
           }
         }
       }
     },
     "room_hub_none": {
-      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. One: a hub. Computer: a name such as Studio.",
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. One: a main computer. Computer: a name such as Studio.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ has no hub set up yet. Shared rooms wait for one."
+            "value": "%(computer)@ has no main computer yet. Shared rooms wait for one."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%(computer)@ bilgisayarı için henüz merkez ayarlanmamış. Ortak odalar merkez bekliyor."
+            "value": "%(computer)@ için henüz bir ana bilgisayar yok. Ortak odalar, bir ana bilgisayar olana kadar bekler."
           }
         }
       }
     },
     "room_hub_none__the_computer": {
-      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the hub is the service that passes its messages between them. One: a hub. This form is for a computer without a name.",
+      "comment": "Line above the list of rooms or in a room. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync. One: a main computer. This form is for a computer without a name.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "The computer has no hub set up yet. Shared rooms wait for one."
+            "value": "There's no main computer yet. Shared rooms wait for one."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Bilgisayara henüz bir merkez ayarlanmadı. Ortak odalar, bir merkez ayarlanana kadar bekler."
+            "value": "Henüz bir ana bilgisayar yok. Ortak odalar, bir ana bilgisayar olana kadar bekler."
           }
         }
       }
     },
     "room_hub_waits": {
-      "comment": "Line above the list of rooms or in a room, when it is not known what is wrong with the hub. A shared room is one that several computers keep, and the hub is the service that passes its messages between them.",
+      "comment": "Line above the list of rooms or in a room, when it is not known why the main computer can't be reached. A shared room is one that several computers keep, and the main computer is the one through which they stay in sync.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Shared rooms are waiting for the hub."
+            "value": "Shared rooms are waiting for your main computer."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ortak odalar merkezi bekliyor."
+            "value": "Ortak odalar ana bilgisayarınızı bekliyor."
           }
         }
       }

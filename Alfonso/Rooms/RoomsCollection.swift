@@ -161,7 +161,10 @@ enum RoomsUI {
 
     static func textSize(_ text: String, font: UIFont, width: CGFloat, lines: Int = 0) -> CGSize {
         let size = PaperText.size(text, font: font, width: width, wraps: lines != 1)
+        let height = lines == 0 ? size.height : min(size.height, CGFloat(lines) * PaperText.lineHeight(font))
+        // A label that is a fraction of a point too low for its last line leaves that line out, so several lines are never rounded down.
+        let wraps = height > PaperText.lineHeight(font) + 1
         return CGSize(width: min(max(1, width), PaperText.drawingWidth(size.width)),
-            height: unit(lines == 0 ? size.height : min(size.height, CGFloat(lines) * PaperText.lineHeight(font))))
+            height: wraps ? (height * 3 - 0.001).rounded(.up) / 3 : unit(height))
     }
 }
