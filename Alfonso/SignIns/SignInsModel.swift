@@ -322,7 +322,8 @@ final class SignInsModel {
     /// Catalog's prices passes the `draft` it was chosen from: the prices are
     /// read again first, and nothing is sent unless they are the same.
     func perform(_ change: SignInChange, rowID: String?, place: SignInNote.Place, reviewed: SignInRow? = nil,
-                 draft: PlanPriceDraft? = nil) async {
+                 draft: PlanPriceDraft? = nil, botDeletion: BotLinksTokenDeletion? = nil,
+                 stillKnowsBotComputers: () -> Bool = { true }) async {
         guard sending == nil else { return }
         let current = rowID.flatMap { row($0) }
         let name = reviewed?.name ?? current?.name
@@ -379,7 +380,28 @@ final class SignInsModel {
         }
         let dispatchAllowed = dispatchAllowed
         let priceLease = draft?.lease
-        let result = await client.send(change) { lease.isLive && priceLease?.isLive != false && dispatchAllowed() }
+        let result: SignInChangeResult
+        if let botDeletion {
+            guard change == current.remove, let connection = client.client as? any BotLinksConnection,
+                  stillKnowsBotComputers() else { actionWarning = staleNote(); return }
+            let live: @Sendable () -> Bool = { lease.isLive && dispatchAllowed() && !Task.isCancelled }
+            switch await botDeletion.removeBot(mayLeave: live) {
+            case .keep(let sentences):
+                guard live() else { return }
+                let words = CauseText()
+                let line = sentences.isEmpty ? SignInsWords.unconfirmedChange : sentences.map(words.string).joined(separator: "\n")
+                changeNote = SignInNote(rowID: rowID, place: place, line: line)
+                return
+            case .proceed:
+                guard live(), isCurrent, row(current.id) == current, stillKnowsBotComputers() else {
+                    actionWarning = staleNote()
+                    return
+                }
+                result = await AppBotLinksHands.removeShownKey(current, on: connection, mayLeave: live)
+            }
+        } else {
+            result = await client.send(change) { lease.isLive && priceLease?.isLive != false && dispatchAllowed() }
+        }
         switch result {
         case .done:
             settleKept(change)
@@ -405,6 +427,10 @@ final class SignInsModel {
 
     func clearWarning() { actionWarning = nil }
     func clearNote() { changeNote = nil; receipt = nil; actionWarning = nil }
+
+    func couldNotCheckBotDeletion(_ rowID: String) {
+        actionWarning = SignInNote(rowID: rowID, place: .actions, line: SignInsWords.unconfirmedChange)
+    }
 
     private func noteFor(_ refusal: SignInRefusal, change: SignInChange, name: String?, hasConflict: Bool,
                          rowID: String?, place: SignInNote.Place) -> SignInNote {

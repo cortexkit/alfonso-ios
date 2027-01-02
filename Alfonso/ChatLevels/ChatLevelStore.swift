@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// Picks follow an agent between computers and runners. Worker transcripts share a separate pick.
+/// A chat's level follows its agent between computers and runners. Worker transcripts share one of their own.
 @MainActor
 @Observable
 final class ChatLevelStore {
@@ -53,12 +53,19 @@ final class ChatLevelStore {
         if let picked = detail(for: key)?.level, levelIDs.contains(picked) {
             return picked
         }
-        // Always use the current profile value; only explicit picks go on disk.
+        // Nobody has seen this chat yet, so it still takes what the person has said of themselves now.
         switch computerSavviness {
         case 2: return "activity"
         case 3: return "everything"
         default: return "conversation"
         }
+    }
+
+    /// The person sees the chat. How technical they are sets its level only this once, so a later change of that touches no chat they know.
+    /// As long as it isn't known, nothing is kept.
+    func keepLevel(forKey key: LevelKey?, computerSavviness: Int?) {
+        guard let key, computerSavviness != nil else { return }
+        pick(level(forKey: key, computerSavviness: computerSavviness), forKey: key)
     }
 
     func pick(_ level: String, for agentID: String) {
