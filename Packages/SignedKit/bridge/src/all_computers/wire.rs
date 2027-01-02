@@ -197,6 +197,7 @@ pub(super) enum Step {
     StartEnded(Object<StartEnded>),
     ReadAnew(Object<Of>),
     GoesOn(Object<Of>),
+    StopsAfter(Object<Of>),
 }
 
 #[derive(Deserialize)]

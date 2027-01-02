@@ -886,6 +886,7 @@ final class AlfonChatViewController: UIViewController {
         let appeared = visible && !isInFront
         isInFront = visible
         if appeared { onShown?() }
+        if visible { levelWiring.keepLevel() }
         collectionController?.setPageVisible(visible)
         StoppedMessageAlerts.shared.show(
             visible ? .init(agentID: linkScope.reviewTarget?.agentID, session: session, computer: client.computerID) : nil, on: self)

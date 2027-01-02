@@ -7,9 +7,11 @@ import UIKit
 /// Every card that Browser and Computer Use can file, in its own words, on the page where a person answers it.
 @MainActor @Suite(.serialized)
 struct BrowserCardWordsTests {
-    nonisolated private static let folder = SignedSample.fixtures.appendingPathComponent("browser-calm-cards-v1-pretag")
-    nonisolated private static let names = ((try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? [])
-        .filter { $0.hasSuffix(".json") }.sorted()
+    /// The second folder has only the cards that are different after version 0.6.0, with Slack, Discord and Telegram.
+    nonisolated private static let names = ["browser-calm-cards-v1-pretag", "browser-chat-cards-v1-pretag"].flatMap { folder in
+        ((try? FileManager.default.contentsOfDirectory(atPath: SignedSample.fixtures.appendingPathComponent(folder).path)) ?? [])
+            .filter { $0.hasSuffix(".json") }.sorted().map { "\(folder)/\($0)" }
+    }
 
     /// Approvals hands a card on with the same members, whose names it writes in its own way.
     private static func served(_ value: Any) -> Any {
@@ -21,10 +23,10 @@ struct BrowserCardWordsTests {
         })
     }
 
-    @Test func allOfThemAreThere() { #expect(Self.names.count == 81) }
+    @Test func allOfThemAreThere() { #expect(Self.names.count == 81 + 22) }
 
     @Test(arguments: names) func saysAllThatTheCardSays(_ name: String) async throws {
-        let asks = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: Self.folder.appendingPathComponent(name))) as? [String: Any])
+        let asks = try #require(JSONSerialization.jsonObject(with: Data(contentsOf: SignedSample.fixtures.appendingPathComponent(name))) as? [String: Any])
         var wire = try #require(Self.served(asks) as? [String: Any])
         // Of what will be changed, a list of cards says only how long it is. The words themselves are read for the open page.
         if var preview = wire["transientPreview"] as? [String: Any], let text = preview.removeValue(forKey: "text") as? String {
@@ -53,7 +55,7 @@ struct BrowserCardWordsTests {
         })
         if (asks["facts"] as? [Any])?.isEmpty == false { try await UIKitComparison.waitForApprovalDetails(in: window) }
         if let folder = try TestRenders.folder("browser-cards") {
-            try (try? UIKitComparison.capture(window))?.png.write(to: folder.appendingPathComponent("\((name as NSString).deletingPathExtension).png"))
+            try (try? UIKitComparison.capture(window))?.png.write(to: folder.appendingPathComponent("\((name as NSString).deletingPathExtension.replacingOccurrences(of: "/", with: "-")).png"))
         }
 
         // What allows much more stands folded under its own heading.

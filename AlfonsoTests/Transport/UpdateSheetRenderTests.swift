@@ -82,6 +82,18 @@ struct UpdateSheetRenderTests {
             asked.confirm(try #require(asked.window))
             try #require(await asking.turns { asked.stand?.lines.map(\.state) == [.allowThere, .working] })
             try await capture("11-allow-there")
+
+            // The person lets only the one that is being updated finish.
+            let stopping = try UpdateRoundRig(temporary.appendingPathComponent("stops"), languages: [language])
+            let stopped = try await stopping.opened()
+            let below = ComputerUpdatesPage(versions: stopping.driver, close: {}, clock: MenuPageClock(now: { stopping.clock.sending.real() }))
+            window.rootViewController = below
+            below.present(ComputerUpdateSheet(round: stopped, check: { .faceID }, now: { stopping.clock.sending.real() }), animated: false)
+            stopped.confirm(try #require(stopped.window))
+            try #require(await stopping.turns { stopped.stand?.stop != nil && stopped.stand?.lines.first?.state == .working })
+            try await capture("12-can-stop")
+            stopped.stopAfter(try #require(stopped.stand))
+            try await capture("13-stops-after")
         }
     }
 }
