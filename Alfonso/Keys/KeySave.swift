@@ -177,7 +177,7 @@ struct RefusedKeyNames: Equatable, Sendable {
             follow(unsettled)
             return nil
         }
-        guard material.form == provider?.keyForm, SealedKey.isValidReference(need.connectRef) else {
+        guard let form = material.form, form == provider?.keyForm, SealedKey.isValidReference(need.connectRef) else {
             state = .failed(.invalidInput)
             return nil
         }

@@ -165,6 +165,7 @@ impl Live {
                 let line = self.lines.iter().find(|line| line.id == one.id)?;
                 run?.goes_on(line)
             }
+            Step::StopsAfter(Object(one)) => run?.stops(&one.id),
         })
     }
 }

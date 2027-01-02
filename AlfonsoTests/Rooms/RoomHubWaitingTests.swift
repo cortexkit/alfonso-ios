@@ -8,11 +8,11 @@ struct RoomHubWaitingTests {
     private static let roomID = "rm_shared_release"
     private static let computer = "Studio"
     private static let examples = [
-        ("not_set_up", "Studio has no hub set up yet. Shared rooms wait for one."),
-        ("unreachable", "Studio can't reach the hub. Shared rooms wait until it can."),
-        ("moving", "The hub is moving to another computer. Shared rooms wait until it's done."),
+        ("not_set_up", "Studio has no main computer yet. Shared rooms wait for one."),
+        ("unreachable", "Studio can't reach your main computer. Shared rooms wait until it can."),
+        ("moving", "Another computer is becoming your main computer. Shared rooms wait until that's done."),
     ]
-    private static let waiting = "Waiting for the hub"
+    private static let waiting = "Waiting for your main computer"
 
     @Test func pinnedStatesReachTheListRoomAndPendingWrites() async throws {
         let client = SharedRoomsClient()
@@ -41,7 +41,7 @@ struct RoomHubWaitingTests {
         #expect(model.pendingPosts.first?.statusLine == "Sending…")
         client.replies[.roomsReadForUser] = try Self.reply("unknown-state-fixture")
         await model.refreshOpenRoom()
-        #expect(model.roomHubLine == "Shared rooms are waiting for the hub.")
+        #expect(model.roomHubLine == "Shared rooms are waiting for your main computer.")
         #expect(model.pendingPosts.first?.statusLine == Self.waiting)
         #expect(model.pendingPosts.first?.write.waiting?.rawValue == "fictional")
 
@@ -49,7 +49,7 @@ struct RoomHubWaitingTests {
         let unknown = try Self.object(Self.reply("unknown-state-fixture"))
         client.replies[.roomsListForUser] = try Self.bytes(list.merging(["hub": try #require(unknown["hub"])]) { _, hub in hub })
         await model.refreshRooms()
-        #expect(model.listHubLines.map(\.text) == ["Shared rooms are waiting for the hub."])
+        #expect(model.listHubLines.map(\.text) == ["Shared rooms are waiting for your main computer."])
     }
 
     @Test func listLinesFollowPairedComputerOrderAndDoNotCarryIntoLocalRoom() async throws {
@@ -60,7 +60,7 @@ struct RoomHubWaitingTests {
         second.replies[.roomsListForUser] = try Self.reply("not_set_up-list")
         await model.refreshRooms()
         #expect(model.listHubLines.map(\.text) == [
-            Self.examples[1].1, "Library has no hub set up yet. Shared rooms wait for one.",
+            Self.examples[1].1, "Library has no main computer yet. Shared rooms wait for one.",
         ])
         let localID = "rm_local_hub_state"
         let local = try #require(model.rooms.first { $0.id == localID })
@@ -129,7 +129,7 @@ struct RoomHubWaitingTests {
         client.replies[.roomsReadForUser] = try Self.withLifecycleWrites(waiting: "unreachable")
         await model.refreshOpenRoom()
         #expect(model.pendingLeaveStatus == Self.waiting)
-        #expect(model.invitingMembers.first?.status == "Adding ALE · Waiting for the hub")
+        #expect(model.invitingMembers.first?.status == "Adding ALE · Waiting for your main computer")
         #expect(lifecycle.state.result == nil)
         client.replies[.roomsReadForUser] = try Self.withLifecycleWrites(waiting: nil)
         await model.refreshOpenRoom()

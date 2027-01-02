@@ -4,6 +4,17 @@
 /// enumerable. Callers use the cases rather than repeating string literals, so
 /// an availability probe and the call it protects cannot drift apart.
 package enum FedOperation: String, CaseIterable, Sendable {
+    case githubBot = "github.bot"
+    case chatBotsList = "chat_bots.list"
+    case chatBotsWatch = "chat_bots.watch"
+    case chatBotsConnect = "chat_bots.connect"
+    case chatBotsRemove = "chat_bots.remove"
+    case chatBotsSwitchOn = "chat_bots.switch_on"
+    case chatPeopleLinkMe = "chat_people.link_me"
+    case chatPeopleAllow = "chat_people.allow"
+    case chatPeopleIgnore = "chat_people.ignore"
+    case chatPeopleRemove = "chat_people.remove"
+    case keyTakeBack = "key.take_back"
     case mailAssignmentsRead = "mail.assignments_read"
     case mailAssignmentsWatch = "mail.assignments_watch"
     case mailPrepare = "mail.prepare"
@@ -490,6 +501,14 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// the catalog calls a query can act like a mutation: `realtime.token` mints a key.
     private var dispatch: Dispatch {
         switch self {
+        case .githubBot, .chatBotsList:
+            return .queuedRead
+        case .chatBotsWatch:
+            return .unqueuedRead
+        case .chatBotsConnect, .chatBotsRemove, .chatBotsSwitchOn,
+             .chatPeopleLinkMe, .chatPeopleAllow, .chatPeopleIgnore, .chatPeopleRemove, .keyTakeBack:
+            return .mutation
+
         case .mailCommit, .mailGapSeen:
             return .mutation
 

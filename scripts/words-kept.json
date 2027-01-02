@@ -1,6 +1,11 @@
 {
   "kept": [
     {
+      "file": "Alfonso/BotLinks/Pages/BotLinksLayout.swift",
+      "literal": "\"PhoneSignInGitHubBlack\"",
+      "reason": "Shared image asset name, never displayed as text."
+    },
+    {
       "file": "Alfonso/Computers/ComputerReturnVisit.swift",
       "literal": "\"the rules for a computer's return couldn't begin\"",
       "reason": "Log or key, never displayed."

@@ -134,7 +134,8 @@ struct ModuleRoutingTests {
         let ordered = Set([PermissionRules.Operation.listAll, .revoke].map(\.wireName) + [HistoryRules.Operation.history, .delete].map(\.wireName)
             + [FolderRules.Operation.enumerate, .approveRootConfirmed, .approveWorkspaceRootConfirmed].map(\.wireName)
             + [CatalogRules.Operation.installed, .installedWatch, .autoUpdatesSet, .reviewPrepare, .reviewGet, .reviewStatus, .reviewApplyChecked,
-               .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName) + MailWire.registry.map(\.rawValue))
+               .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName) + MailWire.registry.map(\.rawValue)
+           + BotLinksWire.changes.map(\.rawValue))
 
         for (method, moduleID) in FedManagementClient.moduleOverrides {
             let operation = try #require(FedOperation.allCases.first { $0.rawValue == method })
