@@ -164,12 +164,14 @@ extension FedManagementClient {
         .merging(HarnessInstallWire.moduleOverrides) { original, _ in original }
         .merging(ComputerMoveWire.moduleOverrides) { original, _ in original }
         .merging(MailWire.registryModules) { original, _ in original }
+        .merging(BotLinksWire.modules) { original, _ in original }
 
     /// Whether the answers and the notices of this operation reach their reader with the keys that the computer gives them. All others are
     /// camelized.
     static func keepsServedKeys(_ method: String) -> Bool {
         verbatimReplyOperations.contains(method) || ConfigurationWire.verbatim.contains(method) || CatalogComputerWire.verbatim.contains(method)
             || MailWire.contains(method)
+            || BotLinksWire.operations.contains(method)
     }
 
     /// Operations whose result is returned exactly as served, without turning
@@ -619,4 +621,5 @@ extension FedManagementClient {
         // Every chat read names its target explicitly. The paired route identifies
         // the phone, so its own directory and chat ID have no place in the request.
         .union(ModuleRoutedClient.sessionReadOperations)
+        .union(BotLinksWire.operations)
 }

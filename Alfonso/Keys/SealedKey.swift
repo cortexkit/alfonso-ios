@@ -1,14 +1,20 @@
 import Foundation
 
 enum SealedKey {
-    enum Material: Sendable {
+    enum Material: Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
         case apiKey(String)
         case appStoreConnect(issuerID: String, keyID: String, privateKey: String)
+        case namedFields([String: String])
 
-        var form: SignInStatuses.KeyForm {
+        var description: String { "SealedKey.Material" }
+        var debugDescription: String { description }
+        var customMirror: Mirror { Mirror(self, children: [:]) }
+
+        var form: SignInStatuses.KeyForm? {
             switch self {
             case .apiKey: .apiKey
             case .appStoreConnect: .appStoreConnect
+            case .namedFields: nil
             }
         }
 
@@ -24,6 +30,12 @@ enum SealedKey {
                     guard value.utf8.count <= field.maxBytes else { throw Fault.fieldTooLong }
                     guard CatalogJSON.isNotBlank(value) else { throw Fault.blankField }
                     fields[field.name] = value
+                }
+                return fields
+            case .namedFields(let fields):
+                for value in fields.values {
+                    guard value.utf8.count <= 512 else { throw Fault.fieldTooLong }
+                    guard CatalogJSON.isNotBlank(value) else { throw Fault.blankField }
                 }
                 return fields
             }
@@ -58,11 +70,35 @@ enum SealedKey {
         guard material.form == (provider == "appstoreconnect" ? .appStoreConnect : .apiKey) else {
             throw Fault.materialDoesNotMatchProvider
         }
-        try SecretRules.validateMemberID(target.memberID)
         guard isValidReference(connectRef) else { throw Fault.invalidConnectRef }
+        return try seal(target: target, provider: provider, label: label, connectRef: connectRef, material: material, sender: sender)
+    }
 
+    static func prepare(
+        target: SecretDepositTarget, provider: String, label: String, material: Material, sender: SecretDepositKey
+    ) throws -> Prepared {
+        guard case .namedFields(let fields) = material, let names = botFieldNames(provider), Set(fields.keys) == names else {
+            throw Fault.materialDoesNotMatchProvider
+        }
+        return try seal(target: target, provider: provider, label: label, connectRef: nil, material: material, sender: sender)
+    }
+
+    static func botFieldNames(_ provider: String) -> Set<String>? {
+        switch provider {
+        case "telegram-bot", "discord-bot": ["bot_token"]
+        case "slack-bot": ["user_token", "bot_token", "app_token"]
+        default: nil
+        }
+    }
+
+    private static func seal(
+        target: SecretDepositTarget, provider: String, label: String?, connectRef: String?,
+        material: Material, sender: SecretDepositKey
+    ) throws -> Prepared {
+        try SecretRules.validateMemberID(target.memberID)
         let depositID = CrockfordULID.makeNow()
-        var request = ["deposit_id": depositID, "member_id": target.memberID, "provider": provider, "connect_ref": connectRef]
+        var request = ["deposit_id": depositID, "member_id": target.memberID, "provider": provider]
+        request["connect_ref"] = connectRef
         guard isValidLabel(label) else { throw Fault.invalidLabel }
         if let label, !label.isEmpty {
             request["label"] = label
