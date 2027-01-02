@@ -403,6 +403,42 @@
         }
       }
     },
+    "makeup_always_on": {
+      "comment": "Heading above the tools that every Fonso has and that nobody can switch off, such as its board. A Fonso is one of the person’s AI partners. Shown in capitals.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Always on"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her zaman açık"
+          }
+        }
+      }
+    },
+    "makeup_always_on_hint": {
+      "comment": "Below the heading “Always on”, above a list of tools. “These” are the tools in the list. A Fonso is one of the person’s AI partners.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every Fonso has these. They can't be switched off."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bunlar her Fonso'da bulunur ve kapatılamaz."
+          }
+        }
+      }
+    },
     "makeup_at_most": {
       "comment": "After “Save”: too many abilities were changed at once. A command. An ability lets a Fonso read or change something on the computer, such as the calendar.",
       "extractionState": "manual",
@@ -5691,6 +5727,24 @@
         }
       }
     },
+    "makeup_tool_missing": {
+      "comment": "Warning in the row of a tool that a Fonso always has. tool: its technical name, such as “room_wait”. “This chat” is the Fonso’s chat.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(tool)@ is missing in this chat for now. If it doesn't come back by itself, update CortexKit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(tool)@ şu anda bu sohbette yok. Kendiliğinden geri gelmezse CortexKit'i güncelleyin."
+          }
+        }
+      }
+    },
     "makeup_tool_unchecked": {
       "comment": "Below the name of a single tool: the person has taken the check mark away, so the Fonso doesn’t get it. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",
@@ -5705,6 +5759,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "işaretini siz kaldırdınız"
+          }
+        }
+      }
+    },
+    "makeup_tools_missing": {
+      "comment": "The same for several tools. tools: their technical names, such as “room and room_wait”.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(tools)@ are missing in this chat for now. If they don't come back by themselves, update CortexKit."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%(tools)@ şu anda bu sohbette yok. Kendiliğinden geri gelmezlerse CortexKit'i güncelleyin."
           }
         }
       }

@@ -372,6 +372,28 @@ struct HomeDetailsPageTests: TenYieldTestScheduling {
         #expect(anchor.onConcealedChange != nil, "the details page doesn't hear when its creature is hidden")
     }
 
+    /// The dot of a Fonso that works pulses. What is on the screen counts here, because an animation can show a view whose alpha is 0.
+    @Test func everythingBesideTheCreatureIsGoneWhileItTravels() async throws {
+        let row = try JSONDecoder().decode(AgentFleetRow.self, from: Data(#"""
+            {"agentId": "a", "displayName": "A", "activity": "busy", "project": {"id": "p", "name": "Bakery"},
+             "residence": {"harness": "opencode", "state": "active", "session": "s"}}
+            """#.utf8))
+        let source = AgentPageSource(row: row, client: SilentClient())
+        source.update(row: row, needsYou: nil, creature: Self.face)
+        let host = AgentDetailsPageController(source: source)
+        let window = try await AgentDetailsTestPage.show(host)
+        defer { window.isHidden = true }
+        let anchor = try #require(CreatureAnchor.find(.details, in: host.view))
+        let beside = try #require(anchor.superview).subviews.filter { $0 !== anchor && !$0.isHidden && $0.alpha > 0 && !$0.bounds.isEmpty }
+        #expect(beside.contains { ($0 as? UILabel)?.text == "Working" }, "the line beside the creature says that it works")
+        #expect(beside.count >= 3)
+        anchor.setConcealed(true)
+        #expect(await WatchTestSupport.eventually { beside.allSatisfy { ($0.layer.presentation() ?? $0.layer).opacity == 0 } },
+                "\(beside.filter { ($0.layer.presentation() ?? $0.layer).opacity > 0 }) can still be seen")
+        anchor.setConcealed(false)
+        #expect(await WatchTestSupport.eventually { beside.allSatisfy { ($0.layer.presentation() ?? $0.layer).opacity == 1 } })
+    }
+
     /// A creature anchor breathes only while told its agent is working
     /// (`breathes: true`) and while it is in a window.
     @Test func theCreatureBreathesWhileItsAgentWorks() throws {

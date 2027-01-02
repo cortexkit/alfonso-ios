@@ -163,6 +163,24 @@
         }
       }
     },
+    "chat_choose_model_for_import": {
+      "comment": "Button on the card that says why an imported chat didn’t start: its AI model can’t be used there. It opens the list of models, and a tap on one starts the chat with it.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a model…"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model seç…"
+          }
+        }
+      }
+    },
     "chat_copy": {
       "comment": "In the menu of a message that the person sent in a chat, which opens on a long press. A command. Copies the text of the message.",
       "extractionState": "manual",

@@ -600,6 +600,8 @@ extension FedManagementClient {
         FedOperation.routeHeadChoices.rawValue,
         FedOperation.runnerHeadSetModel.rawValue, FedOperation.runnerHeadModelChangeCosts.rawValue,
         FedOperation.runnerHeadPendingChanges.rawValue, FedOperation.runnerHeadFlush.rawValue,
+        // An import is named by its own id, and its requests take nothing else.
+        FedOperation.importStatus.rawValue, FedOperation.importRetry.rawValue,
         // A call's requests have closed bodies too, and colliculus binds a
         // key and a call report to their exact `call_id`.
         FedOperation.realtimeToken.rawValue,

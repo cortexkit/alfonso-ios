@@ -16,6 +16,8 @@ enum TroublePlace: Hashable, Sendable {
     case fonsos
     /// The folders that one computer lets Fonsos work in.
     case folderApprovals(computerKey: String)
+    /// The models for a chat that was brought over from another program and can't start with its own one.
+    case importedChat(computerKey: String, ImportedChat)
 
     var title: String {
         switch self {
@@ -26,6 +28,7 @@ enum TroublePlace: Hashable, Sendable {
         case .computers: String(localized: .Trouble.openComputers)
         case .fonsos: String(localized: .Trouble.openFonsos)
         case .folderApprovals: String(localized: .FolderApprovals.folderApprovalsTitle)
+        case .importedChat: String(localized: .Projects.chatChooseModelForImport)
         }
     }
 }

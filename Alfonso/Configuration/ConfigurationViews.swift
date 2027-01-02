@@ -158,7 +158,7 @@ enum ConfigurationViews {
     /// the right. The check box edits on its own; the rest of the row opens the item. At accessibility text
     /// sizes the check box, value and chevron share one line above the full-width text.
     static func row(
-        _ title: String?, lines: [String] = [], state: String? = nil,
+        _ title: String?, lines: [String] = [], state: String? = nil, warning: String? = nil,
         checked: Bool? = nil, mark: TickList.Mark? = nil, round: Bool = false, locked: Bool = false, disabled: Bool = false,
         muted: Bool = false, value: String? = nil, tint: UIColor = PaperPalette.ink, showLock: Bool = false,
         isExpanded: Bool? = nil, toggle: (() -> Void)? = nil, open: (() -> Void)? = nil
@@ -169,6 +169,7 @@ enum ConfigurationViews {
         }
         for line in lines where !line.isEmpty { main.addArrangedSubview(label(line, style: .footnote, color: PaperPalette.inkSoft)) }
         if let state { main.addArrangedSubview(label(state, style: .caption1, color: muted ? PaperPalette.brick : PaperPalette.inkSoft)) }
+        if let warning { main.addArrangedSubview(label(warning, style: .footnote, color: PaperPalette.amber)) }
         let large = UITraitCollection.current.preferredContentSizeCategory.isAccessibilityCategory
         let control: UIButton? = if let mark = mark ?? checked.map({ $0 ? .on : .off }) {
             checkBox(title, mark: mark, round: round, locked: locked, disabled: disabled, toggle: toggle, top: !large)
@@ -193,7 +194,7 @@ enum ConfigurationViews {
             arrow.setContentCompressionResistancePriority(.required, for: .horizontal)
             return arrow
         }
-        let description = ([title].compactMap { $0 } + lines + [state].compactMap { $0 }).joined(separator: ", ")
+        let description = ([title].compactMap { $0 } + lines + [state, warning].compactMap { $0 }).joined(separator: ", ")
         let spokenValue = value ?? isExpanded.map { String(localized: $0 ? .Configuration.makeupExpanded : .Configuration.makeupCollapsed) }
         if large, control != nil || trailing != nil || arrow != nil {
             return stacked(main, control: control, value: trailing, arrow: arrow, description: description, spokenValue: spokenValue, open: open)

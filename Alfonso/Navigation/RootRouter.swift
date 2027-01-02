@@ -311,6 +311,12 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         case .computers: showAtHome(.computers)
         case .fonsos: showAtHome(.alfonsos)
         case let .folderApprovals(computerKey): open(.folderApprovals(.init(computerKey: computerKey)))
+        case let .importedChat(computerKey, chat):
+            guard let source = environment.computerClients.first(where: { $0.computer.id == computerKey }) else { return }
+            let sheet = ImportedChatModelSheet(chat, client: source.client, computer: source.computer.name) { [environment] in
+                Task { await environment.projects.refresh() }
+            }
+            navigation.present(sheet, animated: true)
         }
     }
 

@@ -83,6 +83,8 @@ enum ConfigurationWire {
         let flows: [Flow]
         let skillInventory: SkillInventory?
         let other: Other?
+        /// The tools that every Fonso has. They can't be changed here. Older computers and a persona's preview send none.
+        let alwaysOn: [AlwaysOn]
         let autonomyLevel: Double?
         let supportsAutonomyLevel: Bool?
 
@@ -97,11 +99,11 @@ enum ConfigurationWire {
         }
 
         private enum CodingKeys: String, CodingKey {
-            case revision, persona, capabilities, flows, skillInventory, other, autonomyLevel, supportsAutonomyLevel
+            case revision, persona, capabilities, flows, skillInventory, other, alwaysOn, autonomyLevel, supportsAutonomyLevel
         }
 
         init(revision: Int?, persona: Persona, capabilities: [Capability], flows: [Flow], other: Other?,
-             skillInventory: SkillInventory? = nil,
+             skillInventory: SkillInventory? = nil, alwaysOn: [AlwaysOn] = [],
              autonomyLevel: Double? = nil, supportsAutonomyLevel: Bool? = nil) {
             self.revision = revision
             self.persona = persona
@@ -109,6 +111,7 @@ enum ConfigurationWire {
             self.flows = flows
             self.skillInventory = skillInventory
             self.other = other
+            self.alwaysOn = alwaysOn
             self.autonomyLevel = autonomyLevel
             self.supportsAutonomyLevel = supportsAutonomyLevel
         }
@@ -122,6 +125,8 @@ enum ConfigurationWire {
             // An unreadable inventory disables only Skills, without falling back to `skills` or `other.skills`.
             skillInventory = try? values.decode(SkillInventory.self, forKey: .skillInventory)
             other = try values.decodeIfPresent(Other.self, forKey: .other)
+            // Nothing here can be changed, so a list that can't be read only isn't shown.
+            alwaysOn = (try? values.decode([AlwaysOn].self, forKey: .alwaysOn)) ?? []
             supportsAutonomyLevel = try values.decodeIfPresent(Bool.self, forKey: .supportsAutonomyLevel)
             if values.contains(.autonomyLevel) {
                 if let level = try? values.decode(Double.self, forKey: .autonomyLevel),
@@ -140,6 +145,22 @@ enum ConfigurationWire {
         var allCapabilities: [Capability] { capabilities + (other?.capabilities ?? []) }
         /// The persona's flows first, so a lookup by key finds the persona's row when both lists name one.
         var allFlows: [Flow] { flows + (other?.flows ?? []) }
+    }
+
+    struct AlwaysOn: Decodable, Equatable, Sendable {
+        struct Tool: Decodable, Equatable, Sendable {
+            let name: String
+            /// Whether the chat has it. Nil before the chat has started.
+            let in_chat: Bool?
+        }
+
+        let tag: String
+        let title: String
+        let summary: String?
+        let tools: [Tool]
+
+        /// The names of the tools that the Fonso can't call at the moment.
+        var missing: [String] { tools.filter { $0.in_chat == false }.map(\.name) }
     }
 
     struct Capability: Decodable, Equatable, Sendable {

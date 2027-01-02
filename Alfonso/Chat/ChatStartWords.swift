@@ -27,6 +27,9 @@ struct ChatStartWords: Equatable, Sendable {
             case .waiting: status.waitsForAPermission ? String(localized: .Projects.chatStartPermission) : String(localized: .Projects.chatStarting)
             }
             text = trouble.map(Self.sentences) ?? status.text
+            if let chat = status.needsAnotherModel, let key = computer.key {
+                way = .init(place: .importedChat(computerKey: key, chat), title: String(localized: .Projects.chatChooseModelForImport))
+            }
             return
         }
         guard let trouble else {

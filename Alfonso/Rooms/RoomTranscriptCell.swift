@@ -7,6 +7,8 @@ final class RoomTranscriptCell: UICollectionViewCell {
     private var showProblem: ((String, UIView) -> Void)?
     private var appears = false
     private var drawn: UIView?
+    /// What ``drawn`` was made from.
+    private var drawing: RoomRowDrawing?
     private var redrawNeeded = true
     private var reusableProse: [SelectableMarkdownTextView] = []
     private var animatesFold = false
@@ -63,15 +65,37 @@ final class RoomTranscriptCell: UICollectionViewCell {
     }
 
     private func draw() {
-        if animatesFold && !UIAccessibility.isReduceMotionEnabled {
-            animatesFold = false
-            UIView.transition(with: contentView, duration: 0.18, options: [.transitionCrossDissolve, .beginFromCurrentState]) {
-                self.replaceDrawing()
-            }
-        } else {
-            animatesFold = false
-            replaceDrawing()
+        let moves = animatesFold && !UIAccessibility.isReduceMotionEnabled
+        animatesFold = false
+        guard moves, let before = foldParts else { return replaceDrawing() }
+        let card = before.card.frame, words = before.words.frame, oldWords = before.words
+        // The new drawing must not take these views, as they are still seen while the post closes.
+        oldWords.removeFromSuperview()
+        replaceDrawing()
+        guard let now = foldParts else { return }
+        let grows = now.card.frame.height - card.height
+        let wasClipped = now.words.clipsToBounds
+        now.words.clipsToBounds = true
+        if grows < 0 {
+            oldWords.frame.origin = .zero
+            oldWords.backgroundColor = now.card.backgroundColor
+            oldWords.isUserInteractionEnabled = false
+            oldWords.accessibilityElementsHidden = true
+            now.words.addSubview(oldWords)
         }
+        RoomFoldMotion.run {
+            RoomFoldMotion.reshape(now.card, from: card)
+            RoomFoldMotion.reshape(now.words, from: words)
+            for view in now.below + now.after { RoomFoldMotion.move(view, from: -grows) }
+        } after: {
+            oldWords.removeFromSuperview()
+            now.words.clipsToBounds = wasClipped
+        }
+    }
+
+    private var foldParts: RoomFoldParts? {
+        guard let drawn, let drawing else { return nil }
+        return RoomFoldParts(drawing, in: drawn)
     }
 
     private func replaceDrawing() {
@@ -90,6 +114,7 @@ final class RoomTranscriptCell: UICollectionViewCell {
             foldButton: foldButton, linkScope: scope, perform: perform)
         contentView.addSubview(content)
         drawn = content
+        drawing = row.drawing
         redrawNeeded = false
     }
 
@@ -122,6 +147,7 @@ final class RoomTranscriptCell: UICollectionViewCell {
         visit(drawn)
         drawn.removeFromSuperview()
         self.drawn = nil
+        drawing = nil
         postMenu = nil
     }
 }

@@ -50,6 +50,10 @@ the first visible post at the same offset when older rows appear above it.
 On a notification route with a post sequence, it loads earlier pages when
 necessary and scrolls to the addressed row when available.
 
+A long post shows its beginning and **Show more**. It opens and closes at its
+lower edge: its words keep their place, and what stands below moves along
+(`RoomFoldMotion`). With Reduce Motion it changes at once.
+
 When the room's newest post is on screen, the phone reports it read with
 `rooms.mark_read`, naming the room and that post (`throughSeq`). It sends
 once per newer post: showing the same post again, or an older one, sends

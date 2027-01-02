@@ -146,11 +146,13 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
     /// Why a Fonso that has a chat takes no messages: its computer was replaced, or its data restored, and something is still open.
     /// Nil when it's about a chat's first start. `code` can't tell the two apart, because both know a folder that isn't approved.
     let admissionReason: String?
+    /// The chat was brought over from another program, and its program here can't use the chat's model. Another one can start it.
+    let needsAnotherModel: ImportedChat?
 
     /// The chat can't start before the person allows a module that it needs. In every other wait it starts by itself.
     var waitsForAPermission: Bool { admissionReason == nil && state == .waiting && ["waiting_for_permission", "not_allowed"].contains(code) }
 
-    private enum CodingKeys: String, CodingKey { case state, text, code, causes }
+    private enum CodingKeys: String, CodingKey { case state, text, code, causes, importedChat = "import" }
 
     private struct Cause: Decodable {
         struct Values: Decodable { let reason: String? }
@@ -164,6 +166,7 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
         try fields.encode(text, forKey: .text)
         try fields.encodeIfPresent(code, forKey: .code)
         try fields.encodeIfPresent(causes, forKey: .causes)
+        try fields.encodeIfPresent(needsAnotherModel, forKey: .importedChat)
     }
 
     init(from decoder: Decoder) throws {
@@ -178,8 +181,10 @@ struct AgentChatStartStatus: Codable, Equatable, Sendable {
         text = cleaned
         code = try? fields.decode(String.self, forKey: .code)
         causes = try? fields.decode(Trouble.Causes.self, forKey: .causes)
-        let admission = (try? fields.decode([Cause].self, forKey: .causes))?.first { $0.code == "fonso_admission_wait" }
-        admissionReason = admission.map { $0.values?.reason ?? "" }
+        let reasons = (try? fields.decode([Cause].self, forKey: .causes)) ?? []
+        admissionReason = reasons.first { $0.code == "fonso_admission_wait" }.map { $0.values?.reason ?? "" }
+        needsAnotherModel = state == .failed && reasons.contains { $0.code == "import_model_not_usable" }
+            ? try? fields.decode(ImportedChat.self, forKey: .importedChat) : nil
     }
 }
 

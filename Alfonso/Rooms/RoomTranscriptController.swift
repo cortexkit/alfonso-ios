@@ -273,6 +273,10 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
                before.unfolded != after.unfolded { foldChanged = true }
             return row.input.id
         }
+        // Show more is a reading gesture, not a new message. Keep the start of
+        // the passage in place even when the last post was visible before the tap.
+        let keepPlace = foldChanged && pendingPost == nil && !pendingNewest
+        let fold = keepPlace && !UIAccessibility.isReduceMotionEnabled ? FoldStart(rowsOnScreen) : nil
         #if DEBUG
         for row in rows where row.input.id.isPost {
             let old = previous[row.input.id]
@@ -304,15 +308,60 @@ final class RoomTranscriptController: UIViewController, UICollectionViewDelegate
         }
         let glide = !confirmed && previousHead != appliedHead
             && Self.glidesToNewest(previousNewest: previousHead ?? 0, events: model.events)
-        // Show more is a reading gesture, not a new message. Keep the start of
-        // the passage in place even when the last post was visible before the tap.
-        let keepPlace = foldChanged && pendingPost == nil && !pendingNewest
         restoreAfterLayout(anchor, animateNewest: glide, animateTarget: !previous.isEmpty, keepPlace: keepPlace)
         isUpdating = false
         collection.layoutIfNeeded()
         for cell in collection.visibleCells { (cell as? RoomTranscriptCell)?.willDisplay() }
+        if let fold { move(from: fold) }
         reportPosition()
         if keepPlace, !readerInMotion { finishReaderScroll() }
+    }
+
+    /// Where every row stood on the screen before a post opened or closed, and pictures of those that could be seen.
+    private struct FoldStart {
+        let tops: [RowID: CGFloat]
+        let pictures: [RowID: UIView]
+
+        init(_ rows: (tops: [RowID: CGFloat], pictures: [RowID: UIView])) { (tops, pictures) = rows }
+    }
+
+    private var rowsOnScreen: (tops: [RowID: CGFloat], pictures: [RowID: UIView]) {
+        let offset = collection.contentOffset.y
+        var tops: [RowID: CGFloat] = [:]
+        for id in rowIDs { tops[id] = frame(of: id).map { $0.minY - offset } }
+        let pictures = collection.indexPathsForVisibleItems.compactMap { path -> (RowID, UIView)? in
+            guard rowIDs.indices.contains(path.item),
+                  let picture = collection.cellForItem(at: path)?.snapshotView(afterScreenUpdates: false) else { return nil }
+            return (rowIDs[path.item], picture)
+        }
+        return (tops, Dictionary(pictures, uniquingKeysWith: { first, _ in first }))
+    }
+
+    /// The rows go from where they stood to where they stand now. One that an opened post pushed off the screen has no cell any more,
+    /// so its picture goes down in its place.
+    private func move(from start: FoldStart) {
+        let offset = collection.contentOffset.y
+        var drawn: Set<RowID> = []
+        var leaving: [UIView] = []
+        RoomFoldMotion.run {
+            for path in collection.indexPathsForVisibleItems {
+                guard rowIDs.indices.contains(path.item), let cell = collection.cellForItem(at: path) else { continue }
+                drawn.insert(rowIDs[path.item])
+                guard let top = start.tops[rowIDs[path.item]] else { continue }
+                RoomFoldMotion.move(cell, from: top - (cell.frame.minY - offset))
+            }
+            for (id, picture) in start.pictures where !drawn.contains(id) {
+                guard let top = start.tops[id], let place = frame(of: id) else { continue }
+                picture.frame = place
+                picture.isUserInteractionEnabled = false
+                picture.accessibilityElementsHidden = true
+                collection.addSubview(picture)
+                leaving.append(picture)
+                RoomFoldMotion.move(picture, from: top - (place.minY - offset))
+            }
+        } after: {
+            for picture in leaving { picture.removeFromSuperview() }
+        }
     }
 
     private func updateLayout() {

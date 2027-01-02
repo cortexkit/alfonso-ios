@@ -429,6 +429,10 @@ package enum FedOperation: String, CaseIterable, Sendable {
     /// Changes the model a runner head runs: prefrontal records it and the runner
     /// applies it from the next message. A tracked mutation.
     case runnerHeadSetModel = "runner_head.set_model"
+    /// How far an import of chats from another program is, and why one of them stopped. Read only.
+    case importStatus = "import.status"
+    /// Goes on with one chat of an import that stopped, with another model if it's named. A tracked mutation.
+    case importRetry = "import.retry"
     /// What `runner_head.set_model` would cost in the middle of a turn, for the moments from which it can count. Read only.
     case runnerHeadModelChangeCosts = "runner_head.model_change_costs"
     /// What a runner head's waiting plan changes, and when it will apply:
@@ -537,7 +541,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .pushSenderKeys, .pushSecretsRead, .secretList, .secretHome, .secretCopiesCheck, .secretCopies,
              .connectDescribe, .connectorsList, .planPrices, .harnessStatus,
              .contextForAgent,
-             .mediaPrepare, .mediaStatus, .mediaResult, .routeHeadChoices, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
+             .mediaPrepare, .mediaStatus, .mediaResult, .routeHeadChoices, .importStatus, .runnerHeadModelChangeCosts, .runnerHeadPendingChanges,
              .userGet, .userScopeInventory, .projectComputers:
             return .queuedRead
 
@@ -566,7 +570,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .roomsRemove, .roomsCreate, .roomsLeave, .roomsAdjourn, .roomsRepair, .roomsDismissRejected,
              .reviewCreate, .reviewRound, .reviewSetState, .reviewRespond, .pushSenderKeyAck, .pageBundle,
              .secretPhoneKeysRegister, .secretDeposit, .keyDeposit, .secretApprove, .secretDelete, .secretRevokeGrant,
-             .accessApprove, .mediaSubmit, .mediaCancel, .routeSelect, .runnerHeadSetModel,
+             .accessApprove, .mediaSubmit, .mediaCancel, .routeSelect, .runnerHeadSetModel, .importRetry,
              .manageLogout, .manageRemove, .manageReactivate, .manageSetPlan, .manageSetChargeBasis,
              .manageClearCondition, .manageRevokeGrant, .manageSyncResolve,
              .manageSetThisComputerOnly, .manageSecretSetThisComputerOnly, .manageSecretEdit, .harnessInstall,

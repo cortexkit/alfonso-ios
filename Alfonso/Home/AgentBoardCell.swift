@@ -342,9 +342,8 @@ class AgentPageCell<Action: Equatable>: UICollectionViewCell {
                 bubble.style = .bubble
                 element = bubble
             case let .dot(tone):
-                let dot = old as? BoardRowMark ?? BoardRowMark()
-                dot.set(bead: tone == .working ? .done : tone == .away ? .pending : .waitingElsewhere, tint: tint)
-                if tone == .working { dot.pulse() }
+                let dot = old as? BoardRowDot ?? BoardRowDot()
+                dot.set(bead: tone == .working ? .done : tone == .away ? .pending : .waitingElsewhere, tint: tint, pulses: tone == .working)
                 element = dot
             case .liveDot:
                 let dot = old as? AgentPageLiveDot ?? AgentPageLiveDot()
@@ -549,19 +548,28 @@ private final class TapBesideLinks: UITapGestureRecognizer, UIGestureRecognizerD
 
 private final class BoardRowFill: UIView {}
 
-private final class BoardRowMark: UIView {
-    private var tint: CreatureTint = .neutral
-    private var bead: AgentPagePresentation.Bead = .pending
+/// The dot before a Fonso's state. Only the mark inside it pulses: an animation of this view's own opacity would keep it in sight
+/// while its row is hidden, such as beside the creature that travels between two pages.
+private final class BoardRowDot: UIView {
+    private let mark = BoardRowMark()
 
-    func set(bead: AgentPagePresentation.Bead, tint: CreatureTint) {
-        self.bead = bead
-        self.tint = tint
-        layer.removeAnimation(forKey: "pulse")
-        setNeedsDisplay()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(mark)
     }
 
-    func pulse() {
-        guard !UIAccessibility.isReduceMotionEnabled else { return }
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { fatalError("not used") }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        mark.frame = bounds
+    }
+
+    func set(bead: AgentPagePresentation.Bead, tint: CreatureTint, pulses: Bool) {
+        mark.set(bead: bead, tint: tint)
+        mark.layer.removeAnimation(forKey: "pulse")
+        guard pulses, !UIAccessibility.isReduceMotionEnabled else { return }
         let animation = CABasicAnimation(keyPath: "opacity")
         animation.preferredFrameRateRange = AppFrameRate.standard
         animation.fromValue = 1
@@ -569,7 +577,18 @@ private final class BoardRowMark: UIView {
         animation.duration = 0.9
         animation.autoreverses = true
         animation.repeatCount = .infinity
-        layer.add(animation, forKey: "pulse")
+        mark.layer.add(animation, forKey: "pulse")
+    }
+}
+
+private final class BoardRowMark: UIView {
+    private var tint: CreatureTint = .neutral
+    private var bead: AgentPagePresentation.Bead = .pending
+
+    func set(bead: AgentPagePresentation.Bead, tint: CreatureTint) {
+        self.bead = bead
+        self.tint = tint
+        setNeedsDisplay()
     }
 
     override init(frame: CGRect) {
@@ -624,7 +643,7 @@ private final class AgentBoardRowBackground: UIView {
     }
 
     @available(*, unavailable)
-    required init?(coder: NSCoder) { fatalError("not used") }
+    required init?(coder: NSCoder) { fatalError() }
 
     override func layoutSubviews() {
         super.layoutSubviews()

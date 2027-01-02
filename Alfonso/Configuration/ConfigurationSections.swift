@@ -51,15 +51,34 @@ extension ConfigurationPage {
     }
 
     private func tools(_ snapshot: Wire.Snapshot) -> [UIView] {
-        var groups = Self.grouped(snapshot.capabilities, outside: snapshot.other?.capabilities ?? [], need: \.need, other: String(localized: .Configuration.makeupOtherTools))
+        let other = String(localized: .Configuration.makeupOtherTools)
+        var groups = Self.grouped(snapshot.capabilities, outside: snapshot.other?.capabilities ?? [], need: \.need, other: other)
         if groups.isEmpty { groups = [(String(localized: .Configuration.makeupTabTools), [])] }
-        return groups.enumerated().map { index, group in
+        var views = groups.enumerated().map { index, group in
             let count = "\(group.items.count)"
             let rows = group.items.map(capability)
             guard index == 0 else { return V.group(group.title, count: count, rows: rows) }
             let help = V.disclosure(String(localized: .Configuration.makeupHelp), open: toolsHelpOpen) { [weak self] in self?.toggleToolsHelp() }
             return V.group(group.title, count: count, accessory: help, below: toolsHelpOpen ? [toolsHelp()] : [], rows: rows)
         }
+        if !snapshot.alwaysOn.isEmpty {
+            views.insert(alwaysOn(snapshot.alwaysOn), at: groups.count > 1 && groups.last?.title == other ? groups.count - 1 : groups.count)
+        }
+        return views
+    }
+
+    private func alwaysOn(_ items: [Wire.AlwaysOn]) -> UIView {
+        let rows = items.map { item in
+            let missing = item.missing
+            let warning: String? = switch missing.count {
+            case 0: nil
+            case 1: String(localized: .Configuration.makeupToolMissing(tool: missing[0]))
+            default: String(localized: .Configuration.makeupToolsMissing(tools: missing.formatted(.list(type: .and))))
+            }
+            return V.row(item.title.isEmpty ? item.tag : item.title, lines: [item.summary].compactMap(\.self), warning: warning)
+        }
+        return V.group(String(localized: .Configuration.makeupAlwaysOn), count: "\(rows.count)",
+                       hint: String(localized: .Configuration.makeupAlwaysOnHint), rows: rows)
     }
 
     private func toolsHelp() -> UIView {

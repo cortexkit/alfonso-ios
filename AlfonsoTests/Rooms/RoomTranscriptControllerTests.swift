@@ -147,6 +147,44 @@ struct RoomTranscriptControllerTests: AsyncPredicateTestWaits {
         try #require(await eventually { abs(view.contentSize.height - oldHeight) < 1 && self.button("Show more", in: view) != nil })
     }
 
+    /// Only the lower edge of the post and what is below it move. Nothing grows out of a corner, and no second post lies over the first.
+    @Test func aPostOpensDownwardFromWhereItStands() async throws {
+        let shown = try await show(RoomsViewModel(client: TranscriptRoomSample(postCount: 60, shortPreview: true)))
+        defer { shown.window.isHidden = true }
+        let view = shown.transcript.collection
+        let more = try #require(await eventuallyValue { button("Show more", in: view) })
+        view.scrollRectToVisible(more.convert(more.bounds.insetBy(dx: 0, dy: -200), to: view), animated: false)
+        // Slow enough that the movement is still going when the test looks.
+        shown.window.layer.speed = 0.01
+        func everything(in view: UIView) -> [UIView] { [view] + view.subviews.flatMap(everything) }
+        func movements(of view: UIView) -> Set<String> { Set(everything(in: view).flatMap { $0.layer.animationKeys() ?? [] }) }
+        func others() -> Set<UIView> { Set(view.subviews.filter { !($0 is UICollectionViewCell) }) }
+        let before = others()
+        for title in ["Show less", "Show more"] {
+            let height = view.contentSize.height, control = try #require(button(title == "Show less" ? "Show more" : "Show less", in: view))
+            control.sendActions(for: .primaryActionTriggered)
+            try #require(await eventually { abs(view.contentSize.height - height) > 70 && self.button(title, in: view) != nil })
+            let grown = view.contentSize.height - height
+            let cells = view.visibleCells, post = try #require(cells.first { self.button(title, in: $0) != nil })
+            #expect(movements(of: post).allSatisfy { $0.hasPrefix("fold ") }, "\(title): \(movements(of: post))")
+            let resized = everything(in: post).filter { $0.layer.animation(forKey: "fold bounds.size") != nil }
+            #expect(resized.count == 2, "\(title): the post's card and its words")
+            for part in resized {
+                let animation = part.layer.animation(forKey: "fold bounds.size") as? CABasicAnimation
+                #expect((animation?.fromValue as? CGSize).map { abs($0.height + grown - part.bounds.height) < 1 } == true)
+            }
+            /// How far from its place a row starts. The post itself only does when the end of the room would leave a gap below it.
+            func start(_ cell: UIView) -> CGFloat {
+                ((cell.layer.animation(forKey: "fold transform.translation.y") as? CABasicAnimation)?.fromValue as? CGFloat) ?? 0
+            }
+            let below = cells.filter { $0.frame.minY >= post.frame.maxY - 1 }.map { start($0) - start(post) }
+            #expect(below.allSatisfy { abs($0 + grown) < 1 }, "\(title): what is below the post goes with its edge, \(below) for \(grown)")
+            shown.window.layer.speed = 1_000
+            #expect(await eventually { movements(of: view).isEmpty && others() == before }, "no picture of a row stays behind")
+            shown.window.layer.speed = 0.01
+        }
+    }
+
     @Test func thePostKeepsItsFoldQuoteAndVerifiedAskActions() async throws {
         let client = TranscriptRoomSample(postCount: 60)
         let model = RoomsViewModel(client: client)
