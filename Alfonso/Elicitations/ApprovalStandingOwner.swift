@@ -126,6 +126,8 @@ final class ApprovalStandings {
     @ObservationIgnored private var bindings: [String: Binding] = [:]
     @ObservationIgnored private var pages: [Page] = []
     @ObservationIgnored private var foreground = UIApplication.shared.applicationState != .background
+    /// A page that is about all computers asks each of them, without being one computer's page.
+    @ObservationIgnored private var wanted: Set<UUID> = []
     @ObservationIgnored private let observers = Observers()
 
     init(owners: [String: ApprovalStandingOwner] = [:]) {
@@ -154,7 +156,7 @@ final class ApprovalStandings {
                 return await registry.askAgain(computerID: id, client: client, session: session, key: key, mayLeave: mayLeave)
             }))
             owners[id] = owner
-            if foreground, let page = pages.last, page.computer == id { owner.frontIs(page.front) }
+            if foreground, let page = pages.last, page.computer == id { owner.frontIs(page.front) } else { owner.frontIs(resting) }
         }
     }
 
@@ -186,15 +188,27 @@ final class ApprovalStandings {
         if foreground { publishFront(from: before, to: pages.last) }
     }
 
+    /// As long as anybody wants it, the standing on every computer is known.
+    func wantAll(_ token: UUID, _ wants: Bool) {
+        let before = !wanted.isEmpty
+        if wants { wanted.insert(token) } else { wanted.remove(token) }
+        guard foreground, before != !wanted.isEmpty else { return }
+        for (id, owner) in owners where pages.last?.computer != id { owner.frontIs(resting) }
+    }
+
+    /// What a computer's rules hear while none of its own pages is in front.
+    private var resting: ApprovalStanding.Front? { foreground && !wanted.isEmpty ? .computer : nil }
+
     private func foregroundIs(_ next: Bool) {
         guard foreground != next else { return }
         foreground = next
         publishFront(from: next ? nil : pages.last, to: next ? pages.last : nil)
+        if !wanted.isEmpty { for (id, owner) in owners where pages.last?.computer != id { owner.frontIs(resting) } }
     }
 
     private func publishFront(from before: Page?, to after: Page?) {
         guard before != after else { return }
-        if let before, before.computer != after?.computer { owners[before.computer]?.frontIs(nil) }
+        if let before, before.computer != after?.computer { owners[before.computer]?.frontIs(resting) }
         if let after { owners[after.computer]?.frontIs(after.front) }
     }
 }

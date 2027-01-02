@@ -107,6 +107,9 @@ struct AppStoresSwapTests {
             SessionRouteBinding(computer: 0, harness: "harness", session: "session", route: .occipital), computerID: "computer")
         AgentFleetDiskCache.standard.save(try await readTestCacheSnapshot(), computerKeys: ["key-a", "key-b"])
         AppStores.current.joinedLists.save(.init(order: ["key-a"]))
+        #expect(await withCheckedContinuation { kept in
+            AppStores.current.updateRounds.keep("round", account: "account", whileCurrent: { true }) { kept.resume(returning: $0) }
+        })
         try #require(AppStores.current.removedComputerKeyLists).save("{}", for: "computer")
         let picker = ModelPickerCacheWriter()
         picker.save(["model"], to: ModelPickerCache.file(computer: "computer", name: "names"))

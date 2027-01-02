@@ -1,0 +1,898 @@
+{
+  "page": {
+    "page": {
+      "title": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Bot links"
+            }
+          }
+        ]
+      },
+      "rows": [
+        {
+          "key": {
+            "github": {}
+          },
+          "place": "github",
+          "needs_person": false,
+          "name": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "GitHub",
+                  "of": "other",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Writes as "
+                }
+              },
+              {
+                "name": {
+                  "text": "ada-bot",
+                  "of": "address",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " in "
+                }
+              },
+              {
+                "count": {
+                  "count": 1
+                }
+              },
+              {
+                "words": {
+                  "text": " repository"
+                }
+              }
+            ]
+          },
+          "attention": null
+        },
+        {
+          "key": {
+            "chat": {
+              "id": "cb_00000000000e"
+            }
+          },
+          "place": "discord",
+          "needs_person": true,
+          "name": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Discord",
+                  "of": "other",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "It’s being connected"
+                }
+              }
+            ]
+          },
+          "attention": {
+            "language": "en",
+            "pieces": [
+              {
+                "count": {
+                  "count": 1
+                }
+              },
+              {
+                "words": {
+                  "text": " person waits for your yes"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "key": {
+            "chat": {
+              "id": "cb_000000000001"
+            }
+          },
+          "place": "telegram",
+          "needs_person": false,
+          "name": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Telegram",
+                  "of": "other",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "@juniper_bot",
+                  "of": "other",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": " · only you can write to it"
+                }
+              }
+            ]
+          },
+          "attention": null
+        }
+      ],
+      "not_linked": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Not linked yet"
+            }
+          }
+        ]
+      },
+      "offers": [
+        {
+          "place": "slack",
+          "name": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Slack",
+                  "of": "other",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Clio",
+                  "of": "fonso",
+                  "id": "agent_clio"
+                }
+              },
+              {
+                "words": {
+                  "text": " answers in your workspace when somebody mentions it"
+                }
+              }
+            ]
+          },
+          "note": null,
+          "connect": {
+            "number": 2,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Connect…"
+                  }
+                }
+              ]
+            },
+            "look": "plain",
+            "checks": false
+          }
+        }
+      ],
+      "trouble": [],
+      "below": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "A bot has a name of its own. With a plugin, "
+            }
+          },
+          {
+            "name": {
+              "text": "Clio",
+              "of": "fonso",
+              "id": "agent_clio"
+            }
+          },
+          {
+            "words": {
+              "text": " works in your name."
+            }
+          }
+        ]
+      },
+      "count": 3,
+      "needs_you": {
+        "language": "en",
+        "pieces": [
+          {
+            "count": {
+              "count": 1
+            }
+          },
+          {
+            "words": {
+              "text": " person waits for your yes"
+            }
+          }
+        ]
+      },
+      "is_reading": false
+    }
+  },
+  "github": {
+    "github": {
+      "says": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Writes as "
+            }
+          },
+          {
+            "name": {
+              "text": "ada-bot",
+              "of": "address",
+              "id": null
+            }
+          },
+          {
+            "words": {
+              "text": " in "
+            }
+          },
+          {
+            "count": {
+              "count": 1
+            }
+          },
+          {
+            "words": {
+              "text": " repository"
+            }
+          }
+        ]
+      },
+      "note": null,
+      "refused": [],
+      "buttons": [
+        {
+          "number": 3,
+          "label": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Open on GitHub"
+                }
+              }
+            ]
+          },
+          "look": "plain",
+          "checks": false
+        }
+      ]
+    }
+  },
+  "setup": {
+    "setup": {
+      "service": "slack",
+      "title": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Connect "
+            }
+          },
+          {
+            "name": {
+              "text": "Slack",
+              "of": "other",
+              "id": null
+            }
+          }
+        ]
+      },
+      "trouble": null,
+      "steps": [
+        {
+          "standing": "now",
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Make the app in Slack"
+                }
+              }
+            ]
+          },
+          "how": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Everything is filled in there. Press “Create”, then “Install to Workspace”."
+                }
+              }
+            ]
+          },
+          "hint": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "This is easier on a computer."
+                }
+              }
+            ]
+          },
+          "fields": [],
+          "button": {
+            "number": 4,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Open "
+                  }
+                },
+                {
+                  "name": {
+                    "text": "Slack",
+                    "of": "other",
+                    "id": null
+                  }
+                }
+              ]
+            },
+            "look": "plain",
+            "checks": false
+          }
+        },
+        {
+          "standing": "now",
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Paste the three tokens"
+                }
+              }
+            ]
+          },
+          "how": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "They’re kept in your vault. No Fonso can read them."
+                }
+              }
+            ]
+          },
+          "hint": null,
+          "fields": [
+            {
+              "name": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "User token"
+                    }
+                  }
+                ]
+              },
+              "place": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Under “OAuth & Permissions”, as “User OAuth Token”. It begins with xoxp-."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Bot token"
+                    }
+                  }
+                ]
+              },
+              "place": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Under “OAuth & Permissions”, as “Bot User OAuth Token”. It begins with xoxb-."
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "name": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "App token"
+                    }
+                  }
+                ]
+              },
+              "place": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "You make this one yourself: under “Basic Information”, go to “App-Level Tokens”, press “Generate Token and Scopes” and add “connections:write”. It begins with xapp-."
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "button": {
+            "number": 5,
+            "label": {
+              "language": "en",
+              "pieces": [
+                {
+                  "words": {
+                    "text": "Connect"
+                  }
+                }
+              ]
+            },
+            "look": "main",
+            "checks": true
+          }
+        },
+        {
+          "standing": "later",
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Give "
+                }
+              },
+              {
+                "name": {
+                  "text": "Clio",
+                  "of": "fonso",
+                  "id": "agent_clio"
+                }
+              },
+              {
+                "words": {
+                  "text": " its own bot in your workspace"
+                }
+              }
+            ]
+          },
+          "how": null,
+          "hint": null,
+          "fields": [],
+          "button": null
+        },
+        {
+          "standing": "later",
+          "title": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Show that it’s you"
+                }
+              }
+            ]
+          },
+          "how": {
+            "language": "en",
+            "pieces": [
+              {
+                "words": {
+                  "text": "Write this code to "
+                }
+              },
+              {
+                "name": {
+                  "text": "Clio",
+                  "of": "fonso",
+                  "id": "agent_clio"
+                }
+              },
+              {
+                "words": {
+                  "text": " on "
+                }
+              },
+              {
+                "name": {
+                  "text": "Slack",
+                  "of": "other",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": ", in a direct message."
+                }
+              }
+            ]
+          },
+          "hint": null,
+          "fields": [],
+          "button": null
+        }
+      ],
+      "you": null,
+      "stop": null,
+      "is_done": false
+    }
+  },
+  "chat": {
+    "chat": {
+      "service": "telegram",
+      "says": {
+        "language": "en",
+        "pieces": [
+          {
+            "name": {
+              "text": "@juniper_bot",
+              "of": "other",
+              "id": null
+            }
+          },
+          {
+            "words": {
+              "text": " · only you can write to it"
+            }
+          }
+        ]
+      },
+      "state": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Connected"
+            }
+          }
+        ]
+      },
+      "heading": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Who can write to "
+            }
+          },
+          {
+            "name": {
+              "text": "Clio",
+              "of": "fonso",
+              "id": "agent_clio"
+            }
+          },
+          {
+            "words": {
+              "text": " on "
+            }
+          },
+          {
+            "name": {
+              "text": "Telegram",
+              "of": "other",
+              "id": null
+            }
+          }
+        ]
+      },
+      "above": [],
+      "people": [
+        {
+          "key": 6,
+          "name": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Owner",
+                  "of": "other",
+                  "id": null
+                }
+              },
+              {
+                "words": {
+                  "text": ", you"
+                }
+              }
+            ]
+          },
+          "handle": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "@owner",
+                  "of": "other",
+                  "id": null
+                }
+              }
+            ]
+          },
+          "says": {
+            "language": "en",
+            "pieces": [
+              {
+                "name": {
+                  "text": "Clio",
+                  "of": "fonso",
+                  "id": "agent_clio"
+                }
+              },
+              {
+                "words": {
+                  "text": " takes what you write there as work from you. Your yes counts only in Alfonso."
+                }
+              }
+            ]
+          },
+          "warnings": [],
+          "buttons": [
+            {
+              "number": 7,
+              "label": {
+                "language": "en",
+                "pieces": [
+                  {
+                    "words": {
+                      "text": "Not me…"
+                    }
+                  }
+                ]
+              },
+              "look": "plain",
+              "checks": false
+            }
+          ],
+          "more": []
+        }
+      ],
+      "ignored": null,
+      "ignored_people": [],
+      "below": {
+        "language": "en",
+        "pieces": [
+          {
+            "name": {
+              "text": "Clio",
+              "of": "fonso",
+              "id": "agent_clio"
+            }
+          },
+          {
+            "words": {
+              "text": " answers everybody else: “Only people that my owner allows can ask me.” What needs your approval is never answered on "
+            }
+          },
+          {
+            "name": {
+              "text": "Telegram",
+              "of": "other",
+              "id": null
+            }
+          },
+          {
+            "words": {
+              "text": ", only in Alfonso."
+            }
+          }
+        ]
+      },
+      "open": {
+        "number": 8,
+        "label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Open "
+              }
+            },
+            {
+              "name": {
+                "text": "Telegram",
+                "of": "other",
+                "id": null
+              }
+            }
+          ]
+        },
+        "look": "plain",
+        "checks": false
+      },
+      "switch_on": null,
+      "this_is_me": null,
+      "remove": {
+        "number": 9,
+        "label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Remove this bot…"
+              }
+            }
+          ]
+        },
+        "look": "danger",
+        "checks": false
+      }
+    }
+  },
+  "question": {
+    "ask": {
+      "title": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Remove "
+            }
+          },
+          {
+            "name": {
+              "text": "Clio",
+              "of": "fonso",
+              "id": "agent_clio"
+            }
+          },
+          {
+            "words": {
+              "text": "’s bot on "
+            }
+          },
+          {
+            "name": {
+              "text": "Telegram",
+              "of": "other",
+              "id": null
+            }
+          },
+          {
+            "words": {
+              "text": "?"
+            }
+          }
+        ]
+      },
+      "text": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Its token is deleted. People there can’t write to "
+            }
+          },
+          {
+            "name": {
+              "text": "Clio",
+              "of": "fonso",
+              "id": "agent_clio"
+            }
+          },
+          {
+            "words": {
+              "text": " any more. The bot itself stays at "
+            }
+          },
+          {
+            "name": {
+              "text": "Telegram",
+              "of": "other",
+              "id": null
+            }
+          },
+          {
+            "words": {
+              "text": " until you delete it there."
+            }
+          }
+        ]
+      },
+      "yes": {
+        "number": 10,
+        "label": {
+          "language": "en",
+          "pieces": [
+            {
+              "words": {
+                "text": "Remove"
+              }
+            }
+          ]
+        },
+        "look": "danger",
+        "checks": false
+      },
+      "no": {
+        "language": "en",
+        "pieces": [
+          {
+            "words": {
+              "text": "Cancel"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "press": {
+    "send": {
+      "part": "wernicke",
+      "operation": "chat_bots.remove",
+      "body": "{\"method\":\"chat_bots.remove\",\"params\":{\"bot_id\":\"cb_000000000001\"}}",
+      "wait_ms": 60000,
+      "number": 11,
+      "checks": false
+    }
+  },
+  "after": {
+    "then": "read",
+    "sentences": [],
+    "again": null,
+    "take_back": null,
+    "delete": "apikey:juniper",
+    "beside": null,
+    "code": null
+  }
+}

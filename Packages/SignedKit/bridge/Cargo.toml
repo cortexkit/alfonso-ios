@@ -17,6 +17,7 @@ approval-words = { workspace = true }
 automation-review = { workspace = true }
 automations-page = { workspace = true }
 base64 = "0.22"
+bot-links = { workspace = true }
 card-words = { workspace = true }
 cause-words = { workspace = true }
 chat-files = { workspace = true }
@@ -24,6 +25,7 @@ chat-outbox = { workspace = true }
 chat-own = { workspace = true }
 chrono = { workspace = true }
 cortexkit-add-computer = { workspace = true }
+cortexkit-approval-statement = "=0.1.1"
 computer-devices = { workspace = true }
 devices-page = { workspace = true }
 key-edit = { workspace = true }

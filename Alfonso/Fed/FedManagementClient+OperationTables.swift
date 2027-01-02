@@ -71,6 +71,8 @@ extension FedManagementClient {
         FedOperation.computerPageWatch.rawValue: "callosum",
         FedOperation.computerRead.rawValue: "callosum",
         FedOperation.computerNotes.rawValue: "callosum",
+        FedOperation.computerUpdateAccept.rawValue: "callosum",
+        FedOperation.computerUpdateStart.rawValue: "callosum",
         FedOperation.phoneRename.rawValue: "callosum",
         FedOperation.phoneUnpair.rawValue: "callosum",
         FedOperation.phoneIntroduce.rawValue: "callosum",
@@ -212,6 +214,7 @@ extension FedManagementClient {
     /// spell them.
     static let verbatimReplyOperations = Set<String>([
         FedOperation.computerRead.rawValue, FedOperation.computerNotes.rawValue,
+        FedOperation.computerUpdateAccept.rawValue, FedOperation.computerUpdateStart.rawValue,
         // The library all of CortexKit's apps share reads these itself.
         FedOperation.sessionChatWatch.rawValue,
         FedOperation.sessionChatRead.rawValue,
@@ -412,6 +415,7 @@ extension FedManagementClient {
     /// session.
     static let identityFreeOperations = Set<String>([
         FedOperation.computerRead.rawValue, FedOperation.computerNotes.rawValue,
+        FedOperation.computerUpdateAccept.rawValue, FedOperation.computerUpdateStart.rawValue,
         FedOperation.askKeepForLater.rawValue, FedOperation.askReopen.rawValue,
         // The paired route identifies the person whose profile is being read or edited.
         FedOperation.userGet.rawValue,

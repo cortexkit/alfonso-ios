@@ -42,6 +42,7 @@ extension AppStores {
         accountDeletion.forgetDeletedAccount()
         addedComputers.forget()
         AddComputerStore(folder: places.addingComputers).forget()
+        updateRounds.clear()
         await attachmentRefusals.forgetAll()
         await pushWakes.forgetAll()
         await avatarFailures.forgetAll()

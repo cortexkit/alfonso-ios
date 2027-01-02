@@ -23,6 +23,7 @@ struct AppStoresTests {
             "chat level tuning": places.chatLevelTuning, "unknown room shares": places.unknownRoomShares,
             "pending enrollment": places.pendingEnrollment, "account deletion notice": places.accountDeletionNotice,
             "account deletion view": places.accountDeletionView, "added computers": places.addedComputers,
+            "update rounds": places.updateRounds,
             "local network warmed": places.localNetworkWarmed,
             "attachment refusals": try hiddenURL("fileURL", of: AttachmentRefusalLog(directory: places.own)),
             "push wakes": try hiddenURL("fileURL", of: PushWakeLog(directory: places.own)),

@@ -31,6 +31,7 @@ enum InstalledPlaces {
         "account deletion notice": "Alfonso/account-deletion-notice",
         "account deletion view": "Alfonso/account-deletion-view",
         "added computers": "Alfonso/added-computers.json",
+        "update rounds": "Alfonso/update-rounds",
         "local network warmed": "Alfonso/local-network-warmed",
         "attachment refusals": "Alfonso/attachment-refusals.json",
         "push wakes": "Alfonso/push-wakes.json",

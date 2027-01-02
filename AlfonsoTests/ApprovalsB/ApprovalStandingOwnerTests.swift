@@ -59,6 +59,39 @@ struct ApprovalStandingOwnerTests {
         #expect(owner.askAgain == nil)
     }
 
+    /// A page about all computers needs every answer, and a card that is opened and closed over it may not end that.
+    @Test func aPageAboutAllComputersKnowsTheStandingOnEachOfThem() async throws {
+        let counts = try ApprovalStandingSamples.reply("counts")
+        var reads: [String: Int] = [:]
+        let owners = try Dictionary(uniqueKeysWithValues: ["birch", "oak"].map { id in
+            let owner = ApprovalStandingOwner()
+            owner.use(.init(session: { 1 }, call: { _, _, _, _ in
+                reads[id, default: 0] += 1
+                return counts
+            }, register: { _, _, _ in .refused }))
+            owner.sessionIs(try ApprovalStandingSamples.session())
+            return (id, owner)
+        })
+        let standings = ApprovalStandings(owners: owners), page = UUID(), card = UUID()
+        await WatchTestSupport.settle()
+        #expect(reads.isEmpty, "nobody is asked as long as no page needs it")
+        standings.wantAll(page, true)
+        try #require(await WatchTestSupport.eventually { owners.values.allSatisfy { $0.standing == .counts } })
+        standings.front(card, computer: "birch", page: .verify(request: "one"))
+        standings.front(card)
+        owners["birch"]?.sessionIs(try ApprovalStandingSamples.session(2))
+        owners["oak"]?.sessionIs(try ApprovalStandingSamples.session(2))
+        let before = reads
+        #expect(await WatchTestSupport.eventually { reads["birch", default: 0] > before["birch", default: 0] && reads["oak", default: 0] > before["oak", default: 0] },
+                "a new session is asked anew, also after the card")
+        standings.wantAll(page, false)
+        await WatchTestSupport.settle()
+        let after = reads
+        owners["oak"]?.sessionIs(try ApprovalStandingSamples.session(3))
+        await WatchTestSupport.settle()
+        #expect(reads == after)
+    }
+
     @Test func aReplyFromAnEndedSessionDoesNotChangeTheNewStanding() async throws {
         let owner = ApprovalStandingOwner()
         var serial: UInt64? = 1

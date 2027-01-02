@@ -5,24 +5,54 @@
       "comment": "VoiceOver hint for an update row that is showing its release notes.",
       "extractionState": "manual",
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Close release notes" } },
-        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notlarını kapat" } }
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close release notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm notlarını kapat"
+          }
+        }
       }
     },
     "open_release_notes": {
       "comment": "VoiceOver hint for an update row that can show its release notes.",
       "extractionState": "manual",
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Open release notes" } },
-        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notlarını aç" } }
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open release notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm notlarını aç"
+          }
+        }
       }
     },
     "reading_release_notes": {
       "comment": "VoiceOver hint while release notes are being read for an update row.",
       "extractionState": "manual",
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Reading release notes" } },
-        "tr": { "stringUnit": { "state": "translated", "value": "Sürüm notları okunuyor" } }
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading release notes"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sürüm notları okunuyor"
+          }
+        }
       }
     },
     "absent_account_away": {
@@ -927,6 +957,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Yeniden dene"
+          }
+        }
+      }
+    },
+    "updates_not_saved": {
+      "comment": "Error in the sheet that updates the person's computers one after the other. The phone has to store what was confirmed, and how far it is, before it tells a computer to begin.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Couldn't save this on the phone, so no update begins."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bu, telefona kaydedilemedi. Bu yüzden hiçbir güncelleme başlamıyor."
           }
         }
       }

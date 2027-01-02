@@ -52,7 +52,7 @@ struct ComputerVersionTests {
 
     /// What Connected Devices answers, recorded by its own tests.
     @Test func everyRecordedAnswerAndRefusalIsRead() throws {
-        let file = SignedSample.fixtures.appendingPathComponent("computer-read-v1-pretag/cases.json")
+        let file = SignedSample.fixtures.appendingPathComponent("computer-read-v1/cases.json")
         let cases = try #require((JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])?["cases"] as? [[String: Any]])
         let core = try AllComputers()
         var refusals: [String: String] = [:]
@@ -271,13 +271,13 @@ struct ComputerVersionRig {
 
     init(_ folder: URL, clock: SendingClock = .init(), languages: [String] = ["en"]) throws {
         disk = ComputerReadings(folder: folder.appendingPathComponent("answers"))
-        driver = try ComputerVersions(accountID: "one", account: lease, disk: disk, languages: languages,
-                                      clock: clock, active: true, followApp: false)
+        driver = try ComputerVersions(accountID: "one", account: lease, disk: disk,
+                                      rounds: UpdateRoundStore(folder: folder.appendingPathComponent("rounds")), languages: languages, clock: clock, active: true, followApp: false)
     }
 
     func add(_ peers: [(ComputerVersionPeer, String)], off: Set<String> = []) {
         driver.know(peers.map { .init(key: $0.1, name: ComputerVersionSamples.names[$0.1] ?? $0.1,
-                                    main: false, client: $0.0, isLive: { true }) })
+                                    client: $0.0, isLive: { true }) })
         driver.report(peers.map { status($0.1, off.contains($0.1) ? .notAnswering(lastAnswered: nil) : .answering) })
     }
 
@@ -352,7 +352,13 @@ actor ComputerVersionPeer: ComputerVersionsConnection {
 
     func serveReads(_ bytes: Data) { repeatedRead = bytes }
 
+    func sendComputerUpdate(_ step: ComputerUpdateStep, session: UInt64, whileCurrent: @escaping @Sendable () -> Bool) async -> ComputerUpdateReply {
+        .noAnswer
+    }
+
     private func cancelled() { cancellations += 1 }
+
+    func mainComputer() async -> String? { nil }
 
     func call(method: String, params: [String: any Sendable]) async throws -> Data { throw CancellationError() }
 }

@@ -104,7 +104,19 @@ void rules_mail_page_handle(RulesMailPage *rules, const uint8_t *request, size_t
 void rules_mail_page_free(RulesMailPage *rules);
 void rules_mail_page_help(const uint8_t *request, size_t len, SignedKitReply *reply);
 
-// The phone's computer and updates pages. The handle keeps parsed answers and notes; calls must not overlap.
+// One Fonso's Bot links. Calls on a handle must not overlap.
+typedef struct RulesBotLinks RulesBotLinks;
+RulesBotLinks *rules_bot_links_new(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_bot_links_handle(RulesBotLinks *rules, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_bot_links_free(RulesBotLinks *rules);
+void rules_bot_links_words(const uint8_t *request, size_t len, SignedKitReply *reply);
+// Optional continuation of a vault deletion. The removal belongs to its own computer, not to an open page.
+typedef struct RulesBotRemoval RulesBotRemoval;
+RulesBotRemoval *rules_bot_links_deleting_token(const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_bot_removal_answered(RulesBotRemoval *removal, const uint8_t *request, size_t len, SignedKitReply *reply);
+void rules_bot_removal_free(RulesBotRemoval *removal);
+
+// The phone's computer and updates pages. Keeps parsed answers, notes and at most one update round. Calls must not overlap.
 typedef struct RulesAllComputers RulesAllComputers;
 RulesAllComputers *rules_all_computers_new(const uint8_t *request, size_t len, SignedKitReply *reply);
 void rules_all_computers_handle(RulesAllComputers *rules, const uint8_t *request, size_t len, SignedKitReply *reply);

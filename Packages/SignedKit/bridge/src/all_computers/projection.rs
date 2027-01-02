@@ -2,9 +2,7 @@
 
 use std::collections::HashMap;
 
-use all_computers::{
-    Below, Brief, Notes, Offer, PartRow, Seen, Standing, Update, Which, Why, words,
-};
+use all_computers::{Below, Brief, Notes, PartRow, Seen, Standing, Update, Which, words};
 use sentences::Language;
 use serde_json::{Value, json};
 
@@ -17,6 +15,7 @@ pub(super) fn pages(
     all: &[Seen<'_>],
     notes: &HashMap<Which, Notes>,
     refused: &HashMap<String, Vec<String>>,
+    round_goes_on: bool,
 ) -> Value {
     let title = words::heading(language, Heading::Updates).say();
     let row = words::for_computers(language, &all_computers::with_updates(all))
@@ -38,6 +37,7 @@ pub(super) fn pages(
             "news_heading": words::heading(language, Heading::WhatsNew).say(),
             "computers": all.iter().map(|one| update_computer(language, one)).collect::<Vec<_>>(),
             "parts": parts,
+            "update_button": (!round_goes_on).then(|| super::round::update_button(language, all)).flatten(),
         },
     })
 }
@@ -108,10 +108,7 @@ fn part_row(language: Language, row: &PartRow) -> Value {
 
 fn update_computer(language: Language, one: &Seen<'_>) -> Value {
     let offer = all_computers::offer(one);
-    let quote = match &offer {
-        Offer::Not(Why::Other(Some(quote))) => Some(quote.text()),
-        _ => None,
-    };
+    let quote = super::round::offer_quote(&offer);
     json!({
         "id": one.id,
         "name": words::computer(language, one.id, one.name).say(),

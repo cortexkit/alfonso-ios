@@ -84,7 +84,7 @@ struct SummarizerProgressTests {
             ("no-reset", "Waiting for your spending limit.", "Summarizing history · waits for your spending limit"),
             ("totals-unsynced", "Waiting to check your spending limits.", "Summarizing history · waits to check your spending limits"),
         ] {
-            let shown = try Self.recorded("mc-app-read-summarizer-spend-limit-v1", name)
+            let shown = try Self.recorded("mc-app-read-summarizer-spend-limit-v2", name)
             for (place, title) in [(SummarizerPresentation.Place.card, card), (.details, details)] {
                 let progress = try #require(shown.progress(in: place))
                 #expect(progress.title == title && progress.detail == "Tries again at 14:05" && progress.tone == .waiting, "\(name)")

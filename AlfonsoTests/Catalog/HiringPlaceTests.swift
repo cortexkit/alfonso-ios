@@ -408,6 +408,7 @@ struct HiringPlaceTests {
         #expect(knitted.type == "creature.knitted-toys" && knitted.genome == first.genome)
         #expect(knitted.version == avatarTypes().first { $0.wire == knitted.type }.map { Int($0.currentVersion) })
         #expect(await WatchTestSupport.eventually { stage.form.avatarImage != nil })
+        stage.form.view.layoutIfNeeded()
         #expect(stage.value("Change the look") == "Knitted toys")
 
         sheet.view.layoutIfNeeded()

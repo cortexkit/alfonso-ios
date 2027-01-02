@@ -862,6 +862,8 @@ final class RootViewController: UIViewController, UIAdaptivePresentationControll
         (coverController as? SettingsSheet)?.setSceneState(state)
         presenceLifecycle.setSceneActive(environment, state == .foregroundActive)
         if state == .foregroundActive, environment.pages.account { Task { [environment] in await environment.addComputers.cameToFront() } }
+        // If the app ended in the middle of a round of updates, making the account's `ComputerVersions` lets the round go on, without its page.
+        if state == .foregroundActive { Task { [environment, router] in _ = await environment.computerVersions(for: router.computersList) } }
     }
 
     private func updateHostedSceneState(in controller: UIViewController) {

@@ -283,8 +283,11 @@ import UIKit
         #expect(opened.count == 1 && opened.first === driver && additions.cards.isEmpty)
         try #require(await WatchTestSupport.eventually { rig.service.asked.contains("list") })
         #expect(rig.look.looks == 1, "without the account nobody is asked to confirm anything")
-        driver.hear(.online)
-        try #require(await WatchTestSupport.eventually { driver.title == "“Juniper studio” was removed" })
+        // The failed answer can still be on its way. Then the next try waits for a second of a clock that stands still here.
+        try #require(await WatchTestSupport.eventually {
+            driver.hear(.online)
+            return driver.title == "“Juniper studio” was removed"
+        })
         await driver.settleOwn()
         #expect(rig.takenOut == [Self.newKey] && rig.look.looks == 2 && rig.store.load().isEmpty)
     }

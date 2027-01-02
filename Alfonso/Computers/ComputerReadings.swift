@@ -29,15 +29,19 @@ final class ComputerReadings: Sendable {
         guard bytes.count <= Self.maximum else { return }
         queue.async { [self] in
             guard whileCurrent(), eraseIfNeeded() else { return }
-            do {
-                var location = folder
-                try FileManager.default.createDirectory(at: location, withIntermediateDirectories: true)
-                var values = URLResourceValues()
-                values.isExcludedFromBackup = true
-                try location.setResourceValues(values)
-                try bytes.write(to: file(key, account), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
-            } catch { /* Without protected storage the answer is not kept. */ }
+            let place = file(key, account)
+            // An older answer that stayed there would be taken for the last one.
+            if (try? store(bytes, at: place)) == nil { try? FileManager.default.removeItem(at: place) }
         }
+    }
+
+    private func store(_ bytes: Data, at place: URL) throws {
+        var location = folder
+        try FileManager.default.createDirectory(at: location, withIntermediateDirectories: true)
+        var values = URLResourceValues()
+        values.isExcludedFromBackup = true
+        try location.setResourceValues(values)
+        try bytes.write(to: place, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
     }
 
     func retain(only keys: Set<String>, account: String) {

@@ -39,6 +39,7 @@ struct AppStoresPlacesTests {
             "account deletion notice": AccountDeletionNoticeInbox.live.file,
             "account deletion view": try hiddenURL("retained", of: AccountDeletionCenter.live),
             "added computers": try hiddenURL("file", of: AddedComputerInbox.live()),
+            "update rounds": try hiddenURL("folder", of: AppStores.current.updateRounds),
             "local network warmed": LiveLocalNetworkPermissionWarmer.installMarker,
             "attachment refusals": try hiddenURL("fileURL", of: AttachmentRefusalLog.shared),
             "push wakes": try hiddenURL("fileURL", of: PushWakeLog.shared),

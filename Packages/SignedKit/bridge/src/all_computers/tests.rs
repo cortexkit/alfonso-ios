@@ -3,6 +3,8 @@ use std::{fmt::Write as _, hint::black_box, time::Instant};
 use super::*;
 use crate::rules_handle::tests::{Core, fixture};
 
+mod update_round;
+
 const BIRCH: &str = include_str!("../../fixtures/all_computers/ck-computer-v1/invented-birch.json");
 const OAK: &str =
     include_str!("../../fixtures/all_computers/ck-computer-v1/invented-oak-server.json");
@@ -64,7 +66,8 @@ fn three() -> Core<RulesAllComputers> {
 }
 
 fn pages_request(lang: &str, computers: Vec<Value>, refused: Value) -> Value {
-    json!({"pages": {"languages": [lang], "computers": computers, "notes_refused": refused}})
+    json!({"pages": {"languages": [lang], "computers": computers, "notes_refused": refused,
+        "round_goes_on": false}})
 }
 
 fn pages(core: &mut Core<RulesAllComputers>) -> Value {

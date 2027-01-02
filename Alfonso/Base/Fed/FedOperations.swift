@@ -84,6 +84,9 @@ package enum FedOperation: String, CaseIterable, Sendable {
     case computerPageRead = "callosum.computer_page_read"
     case computerRead = "callosum.computer_read"
     case computerNotes = "callosum.computer_notes"
+    /// The two steps of an update that the person starts from another device (`computer-update/v1`).
+    case computerUpdateAccept = "callosum.computer_update_accept"
+    case computerUpdateStart = "callosum.computer_update_start"
     case computerPageWatch = "callosum.computer_page_watch"
     case phoneRename = "callosum.phone_rename"
     case phoneUnpair = "callosum.phone_unpair"
@@ -563,6 +566,7 @@ package enum FedOperation: String, CaseIterable, Sendable {
              .sessionEnqueueUserMessage, .sessionStop, .sessionChatTakeBack, .sessionRetryUnsent, .commandsRun, .usageUseSavedReset, .flowDisable, .flowEnable, .flowUninstall,
              .restoreTodoSet, .flowRestoreResume,
              .phoneRename, .phoneUnpair, .phoneIntroduce, .phoneLeave, .computerApprovalDeliver,
+             .computerUpdateAccept, .computerUpdateStart,
              .projectRegister, .agentHire, .agentSwitchHarness, .agentSwitchHarnessCancel, .agentMove, .agentMoveAbort, .agentConfigure, .workerControl,
              .pluginAccessGrant, .abilityAccessGrant, .abilityAccessRevoke,
              .dndSet, .dndClear,

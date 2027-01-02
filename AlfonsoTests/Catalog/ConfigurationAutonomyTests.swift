@@ -25,7 +25,7 @@ import Testing
         let manifest = try Samples.data("\(Self.folder)/SHA256SUMS")
         #expect(Self.digest(manifest) == "5894f64bcf26f0ce6ca7a60bb9048047f5b9434d60fd4d027fe9bf04c00e169a")
         #expect(Self.digest(try Samples.data("\(Self.folder)/README.md"))
-                == "3d229993f597c6598966ef79f02eb31e457df29e191e0d1f2539865f5e825b6a")
+                == "e7009956117f617c01708fad92d84a212d7f381520d6d9778f17e205fbc7de99")
         let samples = try Samples.data("\(Self.folder)/samples.json")
         #expect(String(decoding: manifest, as: UTF8.self) == "\(Self.digest(samples))  samples.json\n")
     }

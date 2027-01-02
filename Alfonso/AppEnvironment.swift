@@ -148,7 +148,8 @@ final class AppEnvironment {
         guard let id = leases.accountID, leases.account.isLive else { return nil }
         if let one = computerVersionsInstance, computerVersionsAccount === leases.account { return one }
         stopComputerVersions()
-        guard let one = try? ComputerVersions(accountID: id, account: leases.account, disk: stores.computerReadings) else { return nil }
+        guard let one = try? ComputerVersions(accountID: id, account: leases.account, disk: stores.computerReadings, rounds: stores.updateRounds,
+                                              hands: .live(self, stores: stores, standings: stores.configConsentKeys.approvalStandings)) else { return nil }
         (computerVersionsInstance, computerVersionsAccount) = (one, leases.account)
         stores.storesElsewhere.add(one)
         one.followStatus(model)
@@ -906,8 +907,7 @@ final class AppEnvironment {
             let key = computer.id
             let lease = leases.lease(accountID: id, computerKey: key)
             let fed = lease?.client as? FedManagementClient
-            // The main computer only matters for the order in which several are updated, and the phone updates none yet.
-            return .init(key: key, name: names.label(for: key) ?? computer.name, main: false, client: fed,
+            return .init(key: key, name: names.label(for: key) ?? computer.name, client: fed,
                          isLive: { lease?.isLive == true && fed?.pairingLifetime.isCurrent == true })
         })
     }
@@ -1154,6 +1154,7 @@ final class AppEnvironment {
         stopMail()
         stopComputerVersions()
         stores.computerReadings.clear()
+        stores.updateRounds.clear()
         bindApprovalStandings([], account: "")
         revokeObsoleteLeases(accountID: nil, computers: [])
         if let quiescingDeletedAccount { await quiescingDeletedAccount.value; return }

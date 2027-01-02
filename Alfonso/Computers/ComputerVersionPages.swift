@@ -45,6 +45,8 @@ final class ComputerVersionPartsPage: ComputerVersionPage {
 }
 
 final class ComputerUpdatesPage: ComputerVersionPage {
+    private weak var sheet: ComputerUpdateSheet?
+
     init(versions: ComputerVersions, close: @escaping () -> Void, clock: MenuPageClock = .init()) {
         super.init(versions: versions, showsUpdates: true, clock: clock)
         self.close = close
@@ -73,8 +75,37 @@ final class ComputerUpdatesPage: ComputerVersionPage {
             guard open, let notes = row.notes else { return [heading] }
             return [heading, layout.releaseNotes(notes, row: row)]
         }
-        return [layout.section(page.computersHeading), layout.group(computers),
-                layout.section(page.newsHeading).inset(top: 5), layout.group(updates)]
+        return round(layout) + [layout.section(page.computersHeading), layout.group(computers)] + button(page, layout)
+            + [layout.section(page.newsHeading).inset(top: 5), layout.group(updates)]
+    }
+
+    /// A round stands above everything else, so that it's found again after its sheet was closed.
+    private func round(_ layout: ComputerVersionLayout) -> [MenuBox] {
+        guard let stand = versions?.round?.stand else { return [] }
+        let rows = stand.lines.map { layout.roundLine($0) }
+        let card = layout.group(rows).action(layout.words.string(stand.title)) { [weak self] in self?.openSheet() }
+        return [layout.section(stand.title), card.speaking(stand.title.language)]
+    }
+
+    private func button(_ page: AllComputers.Updates, _ layout: ComputerVersionLayout) -> [MenuBox] {
+        guard let button = page.updateButton else { return [] }
+        let sheet = HiringLayout(width: layout.width, category: layout.category, scale: max(1, traitCollection.displayScale))
+        return [sheet.button(layout.words.string(button.says)) { [weak self] in
+            self?.versions?.round?.open()
+            self?.openSheet()
+        }.speaking(button.says.language)]
+    }
+
+    private func openSheet() {
+        guard let round = versions?.round, round.window != nil || round.stand != nil, sheet == nil, presentedViewController == nil else { return }
+        let sheet = ComputerUpdateSheet(round: round)
+        self.sheet = sheet
+        present(sheet, animated: true)
+    }
+
+    override func viewDidDisappear(_ animated: Bool) {
+        super.viewDidDisappear(animated)
+        if presentedViewController == nil { versions?.round?.pageClosed() }
     }
 }
 
@@ -124,6 +155,17 @@ extension ComputerVersionLayout {
         let block = MenuBox.positioned([(dot, CGPoint(x: 0, y: (name.size.height - 8) / 2)),
                                         (copy, CGPoint(x: dot.size.width + 9, y: 0))], width: inner, height: copy.size.height)
         return block.inset(x: 16, top: 10, bottom: 10, width: width)
+    }
+
+    func roundLine(_ line: AllComputers.RunLine) -> MenuBox {
+        let measure = max(1, inner - 24 - 9)
+        let sign = ComputerUpdateSheet.sign(line.state)
+        let refusal = line.refusal.map { [detail($0, width: measure, color: PaperPalette.amber)] } ?? []
+        let copy = MenuBox.column([title(words.string(line.name), width: measure).speaking(line.name.language), detail(line.says, width: measure)]
+                                  + refusal, gap: 2, width: measure)
+        return MenuBox.positioned([(sign, CGPoint(x: (24 - sign.size.width) / 2, y: (copy.size.height - sign.size.height) / 2)),
+                                   (copy, CGPoint(x: 33, y: 0))], width: inner, height: copy.size.height)
+            .inset(x: 16, top: 10, bottom: 10, width: width)
     }
 
     func update(_ row: AllComputers.PartUpdate, open: Bool, loading: Bool, toggle: @escaping () -> Void) -> MenuBox {
