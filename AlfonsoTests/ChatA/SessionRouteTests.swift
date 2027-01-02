@@ -593,8 +593,12 @@ extension SessionRouteTests {
         home.loadViewIfNeeded()
         coordinator.attach(to: home)
         defer { coordinator.stopPolling(); coordinator.stopWatches() }
+        // The client counts a request before the coordinator takes its answer, and nobody is looked up again while one is on its way.
+        func lookedUp(_ count: Int) async -> Bool {
+            await WatchTestSupport.eventually { await client.lookupCount == count && coordinator.sessionRouteLookupCount == 0 }
+        }
         await coordinator.pollOnce()
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 3 })
+        #expect(await lookedUp(3))
         let opened = try #require(home.focusedAgentID)
         let firstAgents = Set(await client.lookupAgents)
         #expect(firstAgents.contains(opened))
@@ -607,13 +611,13 @@ extension SessionRouteTests {
         #expect(Set(await client.lookupAgents) == firstAgents)
 
         home.rebuildChat(for: opened)
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 4 })
+        #expect(await lookedUp(4))
         clock.advance(60)
         await coordinator.pollOnce()
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 7 })
+        #expect(await lookedUp(7))
         coordinator.setSceneState(.background)
         coordinator.setSceneState(.foregroundInactive)
-        #expect(await WatchTestSupport.eventually { await client.lookupCount == 10 })
+        #expect(await lookedUp(10))
     }
 
     @Test func unresolvedRoutesRetryEachPollButKeepOnlyOneLookupInFlight() async throws {

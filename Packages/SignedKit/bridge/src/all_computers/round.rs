@@ -37,6 +37,7 @@ pub(super) fn window(language: Language, seen: &[Seen<'_>], ticked: Option<&[Str
                 "quote": offer_quote(&tick.offer),
                 "plan_digest": tick.plan_digest,
                 "is_ticked": is_ticked,
+                "asks_first": words::asks_first(language, tick).map(|says| says.say()),
             })
         })
         .collect();
@@ -84,6 +85,7 @@ fn line(language: Language, one: &RunLine, plan_digest: &str) -> Value {
         RunState::OffNow => "off_now",
         RunState::Busy => "busy",
         RunState::DoesntStart => "doesnt_start",
+        RunState::AllowThere => "allow_there",
         RunState::NotStarted => "not_started",
     };
     let quote = match &one.state {

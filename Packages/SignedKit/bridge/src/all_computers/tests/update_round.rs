@@ -11,7 +11,7 @@ fn digest(short: &str) -> String {
 
 fn fact(id: &str, name: &str, main: bool) -> Value {
     json!({"id": id, "name": name, "main": main, "reach": "connected",
-        "updates_from_here": "offered", "counts_there": true, "is_current": true})
+        "updates_from_here": "offered", "counts_there": "yes", "is_current": true})
 }
 
 fn fact_list() -> Vec<Value> {
@@ -101,7 +101,7 @@ fn window_and_page_buttons_follow_the_current_ticks() {
     assert_eq!(text(&page["says"]), "Update all computers…");
 
     // The person had ticked both, but what they confirm no longer counts on Birch.
-    facts[0]["counts_there"] = json!(false);
+    facts[0]["counts_there"] = json!("no");
     let one = window(&mut core, &facts, json!(["a", "b", "c"]));
     let after = rows(&one["rows"]);
     assert_eq!(after[1]["is_ticked"], false);

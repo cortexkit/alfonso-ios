@@ -14,6 +14,8 @@ extension AllComputers {
         /// A computer can only be ticked if it has a plan.
         public let planDigest: String?
         public let isTicked: Bool
+        /// Stands below a computer where somebody has to allow this phone, too.
+        public let asksFirst: SharedSentence?
     }
 
     public struct ConsentRow: Encodable, Equatable, ApprovalPayload {
@@ -90,6 +92,8 @@ extension AllComputers {
     public enum RunState: Decodable, Equatable, ApprovalPayload {
         case waits, starts, working, restarting, away, updated, trouble
         case nothingChanged, notFinished, offNow, busy, doesntStart, notStarted
+        /// It asks its person first whether this phone may update it. Then the same confirmation counts.
+        case allowThere
         case other(String)
 
         public init(from decoder: any Decoder) throws {
@@ -106,6 +110,7 @@ extension AllComputers {
             case "off_now": self = .offNow
             case "busy": self = .busy
             case "doesnt_start": self = .doesntStart
+            case "allow_there": self = .allowThere
             case "not_started": self = .notStarted
             case let name: self = .other(name)
             }

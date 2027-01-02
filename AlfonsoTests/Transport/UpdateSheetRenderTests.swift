@@ -69,6 +69,19 @@ struct UpdateSheetRenderTests {
             only.open()
             itsPage.present(ComputerUpdateSheet(round: only, check: { .faceID }, now: { alone.clock.sending.real() }), animated: false)
             try await capture("9-one-computer-ticked")
+
+            // One of them asks its person first whether this phone may update it.
+            let asking = try UpdateRoundRig(temporary.appendingPathComponent("asks"), languages: [language], counts: [UpdatableComputer.birch: .asksFirst])
+            await asking.birch.asksFirst()
+            let asked = try await asking.opened()
+            try #require(await asking.turns { asked.window?.rows.first?.asksFirst != nil })
+            let under = ComputerUpdatesPage(versions: asking.driver, close: {}, clock: MenuPageClock(now: { asking.clock.sending.real() }))
+            window.rootViewController = under
+            under.present(ComputerUpdateSheet(round: asked, check: { .faceID }, now: { asking.clock.sending.real() }), animated: false)
+            try await capture("10-asks-first")
+            asked.confirm(try #require(asked.window))
+            try #require(await asking.turns { asked.stand?.lines.map(\.state) == [.allowThere, .working] })
+            try await capture("11-allow-there")
         }
     }
 }

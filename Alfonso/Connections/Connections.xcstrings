@@ -135,6 +135,42 @@
         }
       }
     },
+    "conn_allowed_not_sent": {
+      "comment": "In the history of a connected service, such as Gmail. One use of it by a Fonso, one of the person’s AI partners. It was allowed, and then nothing left the computer. At the end of a line, without a full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed, but not sent"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi, ama gönderilmedi"
+          }
+        }
+      }
+    },
+    "conn_allowed_service_error": {
+      "comment": "In the history of a connected service, such as Gmail. One use of it by a Fonso, one of the person’s AI partners. It was allowed and went out, and the service answered that it didn’t work. At the end of a line, without a full stop.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allowed, but the service reported an error"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi, ama hizmet hata bildirdi"
+          }
+        }
+      }
+    },
     "conn_any_fonso": {
       "comment": "For whom a rule is: for every Fonso. Stands alone, or before a middle dot. A Fonso is one of the person’s AI partners.",
       "extractionState": "manual",

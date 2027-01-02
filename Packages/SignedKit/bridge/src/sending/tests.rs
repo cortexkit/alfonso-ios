@@ -258,6 +258,15 @@ fn words_story() -> Value {
         json!({"entry": {"state": "settled", "content": {}, "to": to, "around": words_around()}}),
     );
     assert_eq!(settled["ok"]["entry"], Value::Null);
+    let unsure = core.ask(
+        json!({"entry": {"state": "unknown", "content": {}, "to": to, "around": words_around()}}),
+    );
+    let unsure = words_shape(&unsure["ok"]["entry"]);
+    assert_eq!(unsure["title"]["filled"], true);
+    assert_eq!(
+        (&unsure["text"], &unsure["buttons"]),
+        (&Value::Null, &json!([]))
+    );
     json!({"stopped": stopped, "waiting": waiting})
 }
 

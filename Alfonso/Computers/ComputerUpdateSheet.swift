@@ -88,9 +88,9 @@ final class ComputerUpdateSheet: HiringSheet {
         let mark = MenuBox.icon(row.isTicked ? "checkmark.circle.fill" : "circle", size: 20,
                                 color: row.isTicked ? PaperPalette.ink : PaperPalette.inkFaint)
         // How many updates it has stands at the end of the line. Why it can't be ticked needs a line of its own.
-        let box = body(row.name, row.says, quote: row.quote, refusal: refusal, leading: mark, layout, words,
+        let box = body(row.name, row.says, quote: row.quote, refusal: refusal, note: row.asksFirst, leading: mark, layout, words,
                        color: canBeTicked ? PaperPalette.ink : PaperPalette.inkSoft, saysAtTheEnd: canBeTicked)
-        return layout.touchRow(box).action(words.string(row.name), value: spoken([row.says, refusal], words),
+        return layout.touchRow(box).action(words.string(row.name), value: spoken([row.says, row.asksFirst, refusal], words),
                                            enabled: canBeTicked && !round.isConfirming, selected: row.isTicked) { [weak round] in
             round?.toggle(row.id)
         }
@@ -119,7 +119,7 @@ final class ComputerUpdateSheet: HiringSheet {
         switch state {
         case .starts, .working, .restarting, .busy: .spinner()
         case .updated: .icon("checkmark.circle.fill", size: 20, color: PaperPalette.moss)
-        case .trouble, .nothingChanged, .notFinished, .away, .doesntStart: .icon("exclamationmark.circle.fill", size: 20, color: PaperPalette.amber)
+        case .trouble, .nothingChanged, .notFinished, .away, .doesntStart, .allowThere: .icon("exclamationmark.circle.fill", size: 20, color: PaperPalette.amber)
         case .waits, .offNow, .notStarted, .other: .icon("circle", size: 20, color: PaperPalette.inkFaint)
         }
     }
@@ -140,7 +140,7 @@ final class ComputerUpdateSheet: HiringSheet {
         layout.note(words.string(text), color: color).speaking(text.language)
     }
 
-    private func body(_ name: SharedSentence, _ says: SharedSentence, quote: String?, refusal: SharedSentence?, leading: MenuBox,
+    private func body(_ name: SharedSentence, _ says: SharedSentence, quote: String?, refusal: SharedSentence?, note: SharedSentence? = nil, leading: MenuBox,
                       _ layout: HiringLayout, _ words: CauseText, color: UIColor = PaperPalette.ink, saysAtTheEnd: Bool = false) -> MenuBox {
         // Every sign has the same room, so that a line doesn't move when its computer begins or is done.
         let room: CGFloat = 24
@@ -149,7 +149,8 @@ final class ComputerUpdateSheet: HiringSheet {
             let title = layout.words(words.string(name), width: width, weight: .semibold, color: color).speaking(name.language)
             let below = layout.note(words.string(says), width: width).speaking(says.language)
             let first = saysAtTheEnd && title.size.width + 12 + below.size.width <= width ? [Self.line(title, below, width: width)] : [title, below]
-            let more = [refusal.map { layout.note(words.string($0), width: width, color: PaperPalette.amber).speaking($0.language) },
+            let more = [note.map { layout.note(words.string($0), width: width).speaking($0.language) },
+                        refusal.map { layout.note(words.string($0), width: width, color: PaperPalette.amber).speaking($0.language) },
                         quote.map { layout.note("“\($0)”", width: width).speaking("en") }].compactMap { $0 }
             return .column(first + more, gap: 2, width: width)
         }

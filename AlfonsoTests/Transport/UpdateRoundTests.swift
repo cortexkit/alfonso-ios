@@ -637,9 +637,66 @@ struct UpdateRoundTests {
         }
     }
 
+    /// The others go on meanwhile. Once somebody has allowed this phone there, the confirmation from before counts, and nobody confirms twice.
+    @Test func aComputerThatAsksItsPersonFirstIsInNobodysWay() async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder, counts: [UpdatableComputer.birch: .asksFirst]), birch = rig.birch, oak = rig.oak
+            await birch.asksFirst()
+            let round = try await rig.opened()
+            try #require(await rig.turns { round.window?.rows.allSatisfy { $0.planDigest != nil } == true })
+            #expect(round.window?.rows.map { $0.asksFirst != nil } == [true, false])
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { await oak.starts == 1 }, "\(rig.standing)")
+            #expect(round.stand?.lines.first?.state == .allowThere)
+            await oak.finish()
+
+            let before = await birch.confirmations.count
+            for _ in 0 ..< 60 { await rig.turn(1_000) }
+            let sent = await birch.confirmations
+            #expect((4 ... 6).contains(sent.count - before), "\(sent.count - before) in a minute")
+            #expect(sent.allSatisfy { $0 == sent.first })
+            #expect(await birch.starts == 0)
+
+            await birch.refuseConfirmations(with: nil)
+            #expect(await rig.turns { await birch.starts == 1 }, "\(rig.standing)")
+            #expect(rig.signatures.count == 1)
+        }
+    }
+
+    /// A signature is too old after ten minutes, and it's gone when the app has ended. Then only the person can go on.
+    @Test(arguments: [false, true])
+    func nobodyHasAllowedThePhoneThereInTime(appEnds: Bool) async throws {
+        try await withTemporaryFolder { folder in
+            let rig = try UpdateRoundRig(folder, counts: [UpdatableComputer.birch: .asksFirst]), birch = rig.birch, oak = rig.oak
+            await birch.asksFirst()
+            var round = try await rig.opened()
+            try #require(await rig.turns { round.window?.rows.allSatisfy { $0.planDigest != nil } == true })
+            round.confirm(try #require(round.window))
+            try #require(await rig.turns { await oak.starts == 1 }, "\(rig.standing)")
+            await oak.finish()
+            try #require(await rig.turns { round.stand?.lines.map(\.state) == [.allowThere, .updated] }, "\(rig.standing)")
+            var now = rig
+            if appEnds {
+                rig.appEnds()
+                let before = await birch.confirmations.count
+                now = try rig.openedAgain(folder, counts: [UpdatableComputer.birch: .asksFirst])
+                now.driver.appear(UUID(), updates: true)
+                round = try #require(now.driver.round)
+                try #require(await now.turns { round.stand?.lines.first?.state == .allowThere }, "\(now.standing)")
+                for _ in 0 ..< 10 { await now.turn(5_000) }
+                #expect(await birch.confirmations.count == before)
+            }
+            try #require(await now.turns(by: 5_000) { if case .askAgain(let ids, _)? = round.stand?.next { ids == [birch.key] } else { false } }, "\(now.standing)")
+            let sent = await birch.confirmations.count
+            for _ in 0 ..< 10 { await now.turn(5_000) }
+            #expect(await birch.confirmations.count == sent)
+            #expect(round.takesTicks && rig.signatures.count == 1)
+        }
+    }
+
     @Test func aComputerWhereThisPhonesKeyIsNotListedCannotBeTicked() async throws {
         try await withTemporaryFolder { folder in
-            let rig = try UpdateRoundRig(folder, counts: [UpdatableComputer.birch: true, UpdatableComputer.oak: false])
+            let rig = try UpdateRoundRig(folder, counts: [UpdatableComputer.oak: .no])
             let round = try await rig.opened(), window = try #require(round.window)
             #expect(window.rows.map { $0.planDigest != nil } == [true, false])
             round.toggle(rig.oak.key)
@@ -664,7 +721,7 @@ struct UpdateRoundRig {
     let duringCheck = LockedValue<(@MainActor @Sendable () async -> Void)?>(nil)
 
     init(_ folder: URL, clock: TurnedClock = .init(), languages: [String] = ["en"], birch: UpdatableComputer? = nil, oak: UpdatableComputer? = nil,
-         onlyBirch: Bool = false, hasWillow: Bool = false, signs: UpdateRound.Signed = .signature(Data("signature".utf8)), counts: [String: Bool] = [UpdatableComputer.birch: true, UpdatableComputer.oak: true, UpdatableComputer.willow: true]) throws {
+         onlyBirch: Bool = false, hasWillow: Bool = false, signs: UpdateRound.Signed = .signature(Data("signature".utf8)), counts: [String: AllComputers.CountsThere] = [:]) throws {
         let signed = LockedValue<[Data]>([]), duringCheck = duringCheck
         (self.clock, self.signed) = (clock, signed)
         self.birch = try birch ?? UpdatableComputer(UpdatableComputer.birch, clock: clock)
@@ -674,7 +731,7 @@ struct UpdateRoundRig {
         driver = try ComputerVersions(
             accountID: "one", account: RevocableLease(), disk: ComputerReadings(folder: folder.appendingPathComponent("answers")),
             rounds: UpdateRoundStore(folder: folder.appendingPathComponent("rounds")), languages: languages, clock: clock.sending,
-            hands: .init(me: { UpdatableComputer.phone }, pairing: { "pairing-\($0)" }, countsThere: { counts[$0] }, wantStandings: { _ in },
+            hands: .init(me: { UpdatableComputer.phone }, pairing: { "pairing-\($0)" }, countsThere: { counts[$0] ?? .yes }, wantStandings: { _ in },
                          sign: { statement, _ in
                              signed.withLock { $0.append(statement) }
                              await duringCheck.withLock { $0 }?()
@@ -733,8 +790,8 @@ struct UpdateRoundRig {
     }
 
     /// The app is opened once more, with the same computers and what was stored.
-    func openedAgain(_ folder: URL, off: Set<String> = []) throws -> Self {
-        let next = try Self(folder, clock: clock, birch: birch, oak: oak)
+    func openedAgain(_ folder: URL, off: Set<String> = [], counts: [String: AllComputers.CountsThere] = [:]) throws -> Self {
+        let next = try Self(folder, clock: clock, birch: birch, oak: oak, counts: counts)
         next.connect(off: off)
         return next
     }
@@ -805,10 +862,23 @@ actor UpdatableComputer: ComputerVersionsConnection {
     }
 
     var starts: Int { steps.count { if case .start = $0 { true } else { false } } }
+    var confirmations: [ComputerUpdateStep] { steps.filter { if case .accept = $0 { true } else { false } } }
 
     func offer(_ plan: String) { self.plan = String(repeating: plan, count: 32) }
     func say(main: String) { self.main = main }
     func setClock(ahead: Int64) { self.ahead = ahead }
+    /// Nobody has allowed this phone there yet, and it asks that on its own screen once a confirmation arrives.
+    func asksFirst() {
+        words["cortexkit"] = ["version": "0.25.84"]
+        // Its Connected Devices has to pass that answer on.
+        var parts = words["parts"] as? [[String: Any]] ?? []
+        guard let passesOn = parts.firstIndex(where: { $0["module_id"] as? String == "callosum" }) else {
+            Issue.record("The recorded computer has no Connected Devices"); return
+        }
+        parts[passesOn]["version"] = "0.1.26"
+        words["parts"] = parts
+        confirmationRefusal = "approver_waiting"
+    }
     func mainComputer() -> String? { main }
     func refuseStarts(with code: String) { refusal = code }
     /// From the start on it says nothing, until `speak`.

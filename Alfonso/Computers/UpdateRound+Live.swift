@@ -20,9 +20,10 @@ extension UpdateRound.Hands {
             pairing: pairing,
             countsThere: { [weak standings] computer in
                 switch standings?.owners[computer]?.standing {
-                case .counts: pairing(computer) == nil ? nil : true
-                case .waits, .notListed, .noKey: false
-                case .notKnown, nil: nil
+                case .counts: pairing(computer) == nil ? .notKnown : .yes
+                case .waits: pairing(computer) == nil ? .notKnown : .asksFirst
+                case .notListed, .noKey: .no
+                case .notKnown, nil: .notKnown
                 }
             },
             wantStandings: { [weak standings] in standings?.wantAll(token, $0) },

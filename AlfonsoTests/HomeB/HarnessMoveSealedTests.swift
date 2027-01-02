@@ -1,5 +1,6 @@
 import Foundation
 import Testing
+import UIKit
 @testable import Alfonso
 @testable import AlfonsoTestSupport
 
@@ -69,6 +70,49 @@ struct HarnessMoveSealedTests {
         // A computer without the list can move only between the harnesses it has always known.
         #expect(HarnessMoveWords.targetRows(nil, from: .openCode, name: "Lark", computer: "Studio").map(\.destination.harness)
             == ["claude-code", "broca"])
+    }
+
+    /// The chat itself can't move now, so every harness has the same reason. It stands once above them, before anybody presses Move.
+    @Test(arguments: [
+        ("needs-summary", "needs_summary", "Some of Lark’s older messages can’t come along to the other program before the chat’s history has been summarized again. "
+            + "The summary is made automatically. Try again later."),
+        ("damaged", "damaged", "Some of Lark’s older messages are missing or damaged, so the chat can’t move to another program. Lark goes on working in its current program."),
+        ("blocked", "blocked", "Lark’s chat can’t move to another program right now. Try again later."),
+    ])
+    func whyAChatCannotMoveNowStandsOnceAboveTheList(_ file: String, _ reason: String, _ why: String) throws {
+        let sample = try HarnessMoveSamples.sample("targets-sealed-" + file, in: Self.fixtures.appendingPathComponent("harness-switch-targets-0125-pretag"))
+        let options = try HarnessMoveWire.options(HarnessMoveSamples.reply(try #require(sample.replies.first), method: sample.method))
+        let others = rows(options).filter { !$0.current }
+        #expect(others.map(\.destination.title) == ["Claude Code", "Antigravity", "Model Runner"])
+        #expect(others.allSatisfy { !$0.offered && $0.note == nil })
+        #expect(HarnessMoveWords.chatStays(options, name: "Lark") == why)
+        #expect(HarnessMoveWords.refusal(code: "sealed_history_" + reason, name: "Lark", harness: .init(.pi), model: "Model X", computer: "Studio") == why)
+        // A reason about one harness stays beside that one.
+        #expect(HarnessMoveWords.chatStays(try self.options("targets-sealed-parts-unreadable"), name: "Lark") == nil)
+    }
+
+    /// The sheet reads the list itself. Its sentence stands above the harnesses, and none of them can be chosen.
+    @MainActor @Test(arguments: [UIContentSizeCategory.large, .accessibilityExtraExtraExtraLarge], [UIUserInterfaceStyle.light, .dark])
+    func theSheetSaysItAboveTheHarnesses(_ size: UIContentSizeCategory, _ style: UIUserInterfaceStyle) async throws {
+        let sample = try HarnessMoveSamples.sample("targets-sealed-needs-summary", in: Self.fixtures.appendingPathComponent("harness-switch-targets-0125-pretag"))
+        let row = try JSONDecoder().decode(AgentFleetRow.self, from: Data(#"{"agentId":"switch-app-head"}"#.utf8))
+        let stage = try HiringRenderStage()
+        defer { stage.close() }
+        stage.window.overrideUserInterfaceStyle = style
+        stage.window.traitOverrides.preferredContentSizeCategory = size
+        let backing = stage.projectBackdrop()
+        stage.show(backing)
+        let sheet = HarnessMoveSheet(model: HarnessMoveModel(row: row, client: TargetsClient(sample: sample)), name: "Lark", from: .openCode, computer: "Studio")
+        await stage.present(sheet, from: backing)
+        let why = "Some of Lark’s older messages can’t come along"
+        try #require(await WatchTestSupport.eventually { stage.texts(in: sheet.view).contains { $0.hasPrefix(why) } }, "\(stage.texts(in: sheet.view))")
+        #expect(stage.texts(in: sheet.view).filter { $0.hasPrefix(why) }.count == 1)
+        func buttons(_ view: UIView) -> [UIButton] { ((view as? UIButton).map { [$0] } ?? []) + view.subviews.flatMap(buttons) }
+        let targets = buttons(sheet.view).filter { $0.accessibilityIdentifier?.hasPrefix("harness-move-target-") == true }
+        #expect(targets.count == 4 && targets.allSatisfy { !$0.isEnabled })
+        guard let folder = try TestRenders.folder("harness-move") else { return }
+        try await Task.sleep(for: .milliseconds(400))
+        try stage.capture("stays" + (style == .dark ? "-dark" : "") + (size == .large ? "" : "-largest"), in: folder)
     }
 
     @Test func itsStepsHaveWordsAndCountMessages() throws {
@@ -164,5 +208,16 @@ private actor StartRecorder: ManagementClient {
     func call(method: String, params: [String: any Sendable]) async throws -> Data {
         sent.append(params)
         return Data(#"{"switchId":"1"}"#.utf8)
+    }
+}
+
+private struct TargetsClient: ManagementClient {
+    let sample: HarnessMoveSamples.Sample
+
+    func isOperationAvailable(_ method: String) async -> Bool { true }
+
+    func call(method: String, params: [String: any Sendable]) async throws -> Data {
+        guard method == sample.method else { throw CocoaError(.featureUnsupported) }
+        return try HarnessMoveSamples.reply(try #require(sample.replies.first), method: method)
     }
 }

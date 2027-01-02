@@ -145,7 +145,7 @@ public final class AllComputers: CustomStringConvertible, CustomDebugStringConve
     public struct Computer: Encodable, Equatable, ApprovalPayload {
         public let id: String, name: String, main: Bool, reach: Reach
         public let updatesFromHere: FromHere
-        public let countsThere: Bool?
+        public let countsThere: CountsThere
         /// By how much its clock is ahead of the phone's, from its last answer. Nil for an answer that was only kept.
         public let clockAheadMs: Int64?
         /// Whether its last answer was asked for and came since the app was last opened, and since its present connection began. A round waits
@@ -154,13 +154,21 @@ public final class AllComputers: CustomStringConvertible, CustomDebugStringConve
 
         public init(
             id: String, name: String, main: Bool, reach: Reach,
-            updatesFromHere: FromHere = .notKnown, countsThere: Bool? = nil, clockAheadMs: Int64? = nil,
+            updatesFromHere: FromHere = .notKnown, countsThere: CountsThere = .notKnown, clockAheadMs: Int64? = nil,
             isCurrent: Bool = false
         ) {
             (self.id, self.name, self.main, self.reach) = (id, name, main, reach)
             (self.updatesFromHere, self.countsThere, self.clockAheadMs) = (updatesFromHere, countsThere, clockAheadMs)
             self.isCurrent = isCurrent
         }
+    }
+
+    /// Whether what the person confirms on this phone counts on a computer.
+    public enum CountsThere: String, Encodable, Equatable, ApprovalPayload {
+        case yes, no
+        /// Somebody has to allow this phone on the computer itself. It asks that once the confirmation arrives.
+        case asksFirst = "asks_first"
+        case notKnown = "not_known"
     }
 
     public enum FromHere: String, Encodable, Equatable, ApprovalPayload {

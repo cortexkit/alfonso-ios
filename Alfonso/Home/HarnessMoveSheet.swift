@@ -104,13 +104,17 @@ import UIKit
         clear()
         listing = true
         stack.addArrangedSubview(label(HarnessMoveWords.open, style: .title3, strong: true))
+        if let why = HarnessMoveWords.chatStays(options, name: name) {
+            let note = label(why, style: .subheadline)
+            note.textColor = AgentPagePalette.UIColors.inkSoft
+            note.accessibilityIdentifier = "harness-move-chat-stays"
+            stack.addArrangedSubview(note)
+        }
         for row in HarnessMoveWords.targetRows(options, from: from, name: name, computer: computer) {
             let destination = row.destination
             let control = button(destination.title, id: "harness-move-target-\(destination.harness)") { [weak self] in
                 self?.chooseModel(for: destination)
             }
-            // Fills the width, so the mark stands at the far edge.
-            control.contentHorizontalAlignment = .fill
             var configuration = control.configuration
             configuration?.titleAlignment = .leading
             configuration?.subtitle = row.note
@@ -126,6 +130,8 @@ import UIKit
                 .applying(UIImage.SymbolConfiguration(weight: .semibold))
             configuration?.imageColorTransformer = .init { _ in AgentPagePalette.UIColors.inkSoft }
             control.configuration = configuration
+            // The mark stands at the far edge. Without one, filling the width would center the title.
+            control.contentHorizontalAlignment = row.offered || row.current ? .fill : .leading
             // A harness the computer would refuse shows greyed with its reason and can't be chosen.
             control.isEnabled = row.offered
             if row.current { control.accessibilityTraits.insert(.selected) }
@@ -236,7 +242,8 @@ import UIKit
                     self.starting = false
                     self.isModalInPresentation = false
                     refusal?.text = HarnessMoveWords.refusal(code: error.managementCode, name: self.name,
-                                                              harness: harness, model: modelName, computer: self.computer)
+                                                              harness: harness, model: modelName, computer: self.computer,
+                                                              causes: RefusalReason(error, from: "prefrontal")?.causes)
                     refusal?.isHidden = false
                     self.stack.arrangedSubviews.compactMap { $0 as? UIButton }.forEach { $0.isEnabled = true }
                     self.view.setNeedsLayout()

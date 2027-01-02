@@ -280,6 +280,7 @@ final class ChatOwnMessages {
         guard let content = entry.unplaced else { return nil }
         let says = outbox.says(ofEntry: entry.state.rawValue, content: content, in: chat, to: to)
         guard var trouble = says.flatMap({ MessageTrouble($0, isStopped: entry.state != .waiting) }) else { return nil }
+        trouble.mayHaveArrived = entry.state == .unknown
         trouble.buttons = buttons(forOther: entry)
         return trouble
     }

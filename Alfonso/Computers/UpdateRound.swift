@@ -18,8 +18,8 @@ final class UpdateRound {
         var me: @MainActor () async -> String?
         /// The pairing under which a computer holds this phone's confirmation key.
         var pairing: @MainActor (_ computer: String) -> String?
-        /// Whether that key counts there. Nil if nobody knows. It's observed.
-        var countsThere: @MainActor (_ computer: String) -> Bool?
+        /// Whether that key counts there. It's observed.
+        var countsThere: @MainActor (_ computer: String) -> AllComputers.CountsThere
         /// Whether that has to be known at the moment, because a page or a round needs it.
         var wantStandings: @MainActor (Bool) -> Void
         var sign: @MainActor (_ statement: Data, _ reason: String) async -> Signed
@@ -57,11 +57,27 @@ final class UpdateRound {
         }
     }
 
+    /// A confirmation as it was signed, for a computer that asks its person first whether this phone may update it. It's only in memory: once the
+    /// app has ended, the person confirms again.
+    @MainActor
+    private final class Signature {
+        let step: ComputerUpdateStep
+        let made: Int64
+        /// When the computer was last given it.
+        var handedIn: Int64
+        var task: Task<Void, Never>?
+
+        init(step: ComputerUpdateStep, made: Int64) { (self.step, self.made, handedIn) = (step, made, made) }
+    }
+
     /// For so long the round waits until every computer has the confirmation. Then it begins without the others.
     private static let firstAnswers: Int64 = 30_000
     private static let pace: Int64 = 5_000
     /// A computer that says nothing about its start gets the same one again, but not at once.
     private static let untilSameStart: Int64 = 10_000
+    private static let untilHandedInAgain: Int64 = 10_000
+    /// After that no computer takes a signature any more.
+    private static let signatureHolds: Int64 = 600_000
 
     /// The ticks, as long as the sheet asks for them.
     private(set) var window: AllComputers.UpdateWindow?
@@ -86,6 +102,7 @@ final class UpdateRound {
     @ObservationIgnored private var permit = RevocableLease()
     /// The last question whose answer the rules know about, or that was asked before a start ended. An answer to a later one is news for them.
     @ObservationIgnored private var heard: [String: UInt64] = [:]
+    @ObservationIgnored private var signatures: [String: Signature] = [:]
     @ObservationIgnored private var starting: Task<Void, Never>?
     @ObservationIgnored private var lastStart: (id: String, ended: Int64)?
     @ObservationIgnored private var ticking: Task<Void, Never>?
@@ -220,6 +237,8 @@ final class UpdateRound {
         phase = .delivering(delivery)
         delivery.tasks = computers.map { one in
             let step = ComputerUpdateStep.accept(plan: one.planDigest, statement: statement, signature: signature)
+            forgetSignature(one.id)
+            signatures[one.id] = .init(step: step, made: delivery.began)
             return Task { [weak self] in await self?.deliver(step, to: one.id, delivery) }
         }
     }
@@ -233,6 +252,7 @@ final class UpdateRound {
                 delivery.open.remove(id)
                 delivery.answered[id] = versions.askedSoFar
                 if case .refused(let code) = reply { delivery.refused[id] = code }
+                signatures[id]?.handedIn = clock.steady()
                 versions.readAnew(id)
                 return factsChanged()
             }
@@ -285,6 +305,7 @@ final class UpdateRound {
             permit.revoke()
             starting?.cancel()
             (memory, starting) = (nil, nil)
+            forgetSignatures()
             try? versions?.rules.roundEnd()
             save()
         }
@@ -292,8 +313,31 @@ final class UpdateRound {
         if window != nil, !isConfirming, !takesTicks { closeWindow() }
         keepAsking()
         tellPages()
+        handInAgain()
         if starting == nil, let id = due(next) { start(id) }
     }
+
+    /// A computer that asks its person first takes the same confirmation once they have allowed this phone there. Nobody waits for it.
+    private func handInAgain() {
+        for (id, one) in signatures where clock.steady() - one.made >= Self.signatureHolds { forgetSignature(id) }
+        guard memory != nil, !isConfirming, versions?.isInFront == true else { return }
+        let permit = self.permit
+        for line in stand?.lines ?? [] where line.state == .allowThere {
+            guard let one = signatures[line.id], one.task == nil, clock.steady() - one.handedIn >= Self.untilHandedInAgain else { continue }
+            one.task = Task { [weak self, weak one] in
+                guard let versions = self?.versions, let step = one?.step else { return }
+                let reply = await versions.send(step, to: line.id) { permit.isLive && !Task.isCancelled }
+                guard let self, let one, permit.isLive, signatures[line.id] === one else { return }
+                (one.task, one.handedIn) = (nil, clock.steady())
+                if case .refused(let code) = reply { remember(.acceptRefused(id: line.id, code: code)) }
+                if reply != .noAnswer { versions.readAnew(line.id) }
+                factsChanged()
+            }
+        }
+    }
+
+    private func forgetSignature(_ id: String) { signatures.removeValue(forKey: id)?.task?.cancel() }
+    private func forgetSignatures() { for id in signatures.keys { forgetSignature(id) } }
 
     /// The button that begins a round isn't there while the person can't choose anything.
     private func tellPages() {
@@ -367,6 +411,7 @@ final class UpdateRound {
         permit.revoke()
         starting?.cancel()
         (memory, stand, starting, lastStart, problem) = (nil, nil, nil, nil, nil)
+        forgetSignatures()
         heard = [:]
         try? versions?.rules.roundEnd()
         save()
@@ -450,6 +495,7 @@ final class UpdateRound {
         case .delivering(let delivery): delivery.end()
         }
         for task in [loading, signing, starting, ticking] { task?.cancel() }
+        forgetSignatures()
     }
 }
 

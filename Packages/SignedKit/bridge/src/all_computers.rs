@@ -123,7 +123,7 @@ impl Live {
                 main: one.main,
                 here: false,
                 updates_from_here: one.updates_from_here.into(),
-                counts_there: one.counts_there,
+                counts_there: one.counts_there.into(),
                 clock_ahead_ms: one.clock_ahead_ms,
                 is_current: one.is_current,
             })

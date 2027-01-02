@@ -79,10 +79,32 @@ pub(super) struct Computer {
     pub(super) reach: Reaches,
     #[serde(default)]
     pub(super) updates_from_here: FromHere,
-    pub(super) counts_there: Option<bool>,
+    #[serde(default)]
+    pub(super) counts_there: CountsThere,
     pub(super) clock_ahead_ms: Option<Millis>,
     #[serde(default)]
     pub(super) is_current: bool,
+}
+
+#[derive(Clone, Copy, Default, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub(super) enum CountsThere {
+    Yes,
+    AsksFirst,
+    No,
+    #[default]
+    NotKnown,
+}
+
+impl From<CountsThere> for all_computers::CountsThere {
+    fn from(value: CountsThere) -> Self {
+        match value {
+            CountsThere::Yes => Self::Yes,
+            CountsThere::AsksFirst => Self::AsksFirst,
+            CountsThere::No => Self::No,
+            CountsThere::NotKnown => Self::NotKnown,
+        }
+    }
 }
 
 #[derive(Clone, Copy, Default, Deserialize)]

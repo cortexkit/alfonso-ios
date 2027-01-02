@@ -730,6 +730,18 @@ struct ConnectionsPageTests {
         #expect(!host.texts().contains("Refusal code") && !host.texts().contains("target_denied"))
     }
 
+    /// A call that was let through can still have failed at the service. Then a tick would say that it worked.
+    @Test(arguments: [("allowed", "completed", "checkmark", nil), ("allowed", "failed", "circle", "Allowed, but the service reported an error"),
+                      ("allowed", "not_sent", "circle", "Allowed, but not sent"), ("allowed", nil, "circle", "Allowed"),
+                      ("allowed", "later", "circle", "Allowed"), ("refused", "failed", "xmark", nil),
+                      ("held", nil, "hourglass", nil)] as [(String, String?, String?, String?)])
+    func onlyACallThatWorkedGetsATick(_ verdict: String, _ outcome: String?, _ sign: String?, _ end: String?) throws {
+        var row = Self.audit(1, verdict: verdict)
+        row["outcome_code"] = outcome as Any? ?? NSNull()
+        let entry = try JSONDecoder().decode(ConnectionWire.AuditEntry.self, from: ConnectionsFixture.data(row))
+        #expect(entry.verdictSymbol == sign && entry.openEnd == end)
+    }
+
     @Test(arguments: ["offline", "unavailable", "unreadable"])
     func historyAndEntryExplainOverviewFailuresAndRetryTheSameVisit(scenario: String) async throws {
         let client = ConnectionsFixtureClient()

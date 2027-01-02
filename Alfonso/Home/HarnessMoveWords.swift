@@ -73,13 +73,40 @@ enum HarnessMoveWords {
                 TargetRow(destination: Destination($0), offered: true, current: false, note: nil)
             }
         }
+        let stays = chatStays(options, name: name) != nil
         return options.map { option in
             let destination = Destination(harness: option.harness, runner: option.runnerModule, title: option.title,
                                           keepsOlderMessages: option.keepsOlderMessages, notice: option.notice)
             guard !option.offered else { return TargetRow(destination: destination, offered: true, current: false, note: nil) }
+            let isToldAbove = stays && option.reason.flatMap { reasonsToStay[$0] } != nil
             return TargetRow(destination: destination, offered: false, current: option.reason == "same_harness",
-                             note: rowLine(option, name: name, destination: destination.title, computer: computer))
+                             note: isToldAbove ? nil : rowLine(option, name: name, destination: destination.title, computer: computer))
         }
+    }
+
+    /// The reasons that are about the chat and not about one harness, each with the cause whose sentence `CauseWords` has for it.
+    private static let reasonsToStay = [
+        "sealed_history_needs_summary": (code: "older_messages_need_summary", group: "wait"),
+        "sealed_history_damaged": (code: "older_messages_damaged", group: "other"),
+        "sealed_history_blocked": (code: "older_messages_cannot_move_now", group: "other"),
+    ]
+
+    /// Why the chat can't move now, whatever harness it would be. Every harness then has the same reason, so the sheet says it once above them.
+    static func chatStays(_ options: [HarnessMoveOption]?, name: String) -> String? {
+        options?.lazy.filter { !$0.offered }.compactMap { $0.reason.flatMap { whyItStays($0, name: name) } }.first
+    }
+
+    private static func whyItStays(_ reason: String, name: String) -> String? {
+        guard let why = reasonsToStay[reason] else { return nil }
+        let fonso: KeptJSON = .object(["id": .string(name), "name": .string(name)])
+        let cause: KeptJSON = .object(["code": .string(why.code), "group": .string(why.group), "values": .object(["fonso": fonso])])
+        return (try? KeptJSON.object(["causes": .list([cause])]).data()).flatMap { told(.init(object: $0)) }
+    }
+
+    /// What happened and what the person can do. Nil without a cause for which `CauseWords` has a sentence.
+    private static func told(_ causes: Trouble.Causes?) -> String? {
+        guard let why = Trouble(causes, module: "prefrontal", on: nil), why.first.isKnown else { return nil }
+        return [why.first.says, why.first.help].compactMap { $0.map { CauseText().string($0) } }.joined(separator: " ")
     }
 
     /// The line under a harness the computer says it would refuse. Desktop's
@@ -137,9 +164,11 @@ enum HarnessMoveWords {
                 String(localized: .Home.setupMoveYes(harness: destination)))
     }
 
-    static func refusal(code: String?, name: String, harness: Destination, model: String, computer: String) -> String {
+    static func refusal(code: String?, name: String, harness: Destination, model: String, computer: String, causes: Trouble.Causes? = nil) -> String {
         if code == "model_not_served" { return String(localized: .Home.setupMoveRefuseModel(harness: harness.title, model: model)) }
-        return code.flatMap { refusalWords(code: $0, name: name, destination: harness.title, computer: computer) } ?? String(localized: .Home.setupMoveStartOther)
+        return code.flatMap {
+            refusalWords(code: $0, name: name, destination: harness.title, computer: computer) ?? told(causes) ?? whyItStays($0, name: name)
+        } ?? String(localized: .Home.setupMoveStartOther)
     }
 
     /// The words for an `agent.switch_harness` refusal that names no model.

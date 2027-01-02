@@ -277,13 +277,20 @@ struct LongTranscriptUpdateTests {
             return before == list.contentOffset.y
         })
         let reader = try #require(topRow(chat))
+        func state() -> String {
+            "offset \(list.contentOffset.y), newest \(list.newestOffsetY), content \(list.contentSize.height), insets \(list.adjustedContentInset), "
+                + "height \(list.bounds.height), follows \(list.sticksToBottom), \(collection.drawnEntriesForTesting.count) rows from "
+                + "\(collection.drawnEntriesForTesting.first?.id ?? "none"), \(list.layer.animationKeys() ?? [])"
+        }
+        let was = state()
         made = []
         computer.put(.passage("Row 202. Nobody at this place sees it.", message: 202))
         try #require(await Support.eventually { collection.drawnEntriesForTesting.contains { $0.id == Self.id(202) } })
         await Self.drainMainQueue()
         list.layoutIfNeeded()
         #expect(held.intersection(made).isEmpty)
-        #expect(try abs(#require(place(of: reader.id, chat)) - reader.y) < 0.5)
+        let now = try #require(place(of: reader.id, chat))
+        #expect(abs(now - reader.y) < 0.5, "\(reader.id) went from \(reader.y) to \(now). Before: \(was). After: \(state())")
     }
 
     // MARK: What only this phone knows

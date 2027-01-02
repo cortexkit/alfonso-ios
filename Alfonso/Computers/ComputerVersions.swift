@@ -437,7 +437,7 @@ extension ComputerVersions {
             guard let one = known[key] else { return nil }
             let reach = forRound ? reachForRound(key, one) : reach(for: key)
             return .init(id: key, name: name(of: key), main: mainComputer != nil && mainComputer == Self.fingerprint(key), reach: reach,
-                         updatesFromHere: one.offers?.updates ?? .notKnown, countsThere: round?.hands.countsThere(key),
+                         updatesFromHere: one.offers?.updates ?? .notKnown, countsThere: round?.hands.countsThere(key) ?? .notKnown,
                          clockAheadMs: one.clockAhead, isCurrent: isCurrent(key))
         }
     }

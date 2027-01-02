@@ -20,14 +20,14 @@ struct ConnectionHistoryRows {
                 let holder: String? = if case .agent(let id) = entry.holder { id } else { nil }
                 let subtitle = AgentNameLine.write { names in
                     [names.mark(model.holderName(entry.holder), as: holder), entry.time(),
-                     entry.verdict == .held ? entry.verdictTitle : entry.refusalReason]
+                     entry.verdict == .held ? entry.verdictTitle : entry.refusalReason ?? entry.openEnd]
                         .compactMap { $0 }.joined(separator: " · ")
                 }
-                let icon = entry.verdictSymbol.map { MenuBox.icon($0, size: 19, color: entry.verdictColor) }
+                let icon = entry.verdictSymbol.map { MenuBox.icon($0, size: 19, color: entry.openEnd == nil ? entry.verdictColor : PaperPalette.inkFaint) }
                     ?? .dot(6, color: PaperPalette.inkFaint)
                 return layout.row(entry.summaryTitle, lines: [subtitle], creature: creature, icon: icon,
                                   lastLineColor: entry.verdict == .refused ? PaperPalette.brick : PaperPalette.inkSoft,
-                                  accessibilityStatus: entry.verdict == .held ? nil : entry.verdictTitle,
+                                  accessibilityStatus: entry.verdict == .held || entry.openEnd != nil ? nil : entry.verdictTitle,
                                   divider: index < entries.count - 1, id: "\(prefix)-\(index)") { open(entry) }
             }
             boxes.append(layout.group(rows))
@@ -70,9 +70,10 @@ extension ConnectionsWire.AuditEntry {
         }
     }
 
+    /// Allowed only means that the call was let through. A tick would say that it worked, too.
     var verdictSymbol: String? {
         switch verdict {
-        case .allowed: "checkmark"
+        case .allowed: completed ? "checkmark" : "circle"
         case .held: "hourglass"
         case .refused: "xmark"
         case .unknown: nil
@@ -85,6 +86,16 @@ extension ConnectionsWire.AuditEntry {
         case .held: PaperPalette.warning
         case .refused: PaperPalette.brick
         case .unknown: PaperPalette.inkSoft
+        }
+    }
+
+    /// What the row says of a call that was let through and hasn't surely worked. Nil for all others.
+    var openEnd: String? {
+        guard verdict == .allowed, !completed else { return nil }
+        return switch outcome {
+        case .failed: String(localized: .Connections.connAllowedServiceError)
+        case .notSent: String(localized: .Connections.connAllowedNotSent)
+        default: verdictTitle
         }
     }
 

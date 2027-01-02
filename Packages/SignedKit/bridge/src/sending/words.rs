@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use chat_outbox::{ComputerId, FonsoId, Message, Room, Shows, To};
+use chat_outbox::{ComputerId, FonsoId, Message, Room, Shows, State, To, Why};
 use outbox_words::{Device, Help, Language, Names, Says};
 use serde::Deserialize;
 use serde_json::{Value, json};
@@ -108,6 +108,20 @@ impl Around {
             // It waits for its turn only, and nothing has to be said about that.
             Shows::Waits { awaits } => outbox_words::held(&awaits?, to, &around),
             Shows::Refused(unsent) => outbox_words::unsent(&unsent, to, &around),
+            // The same title as for a message that this phone holds. Its text says that the message goes away once it has arrived, and an
+            // entry of the chat's list doesn't.
+            Shows::Unknown => {
+                let stopped = State::Stopped {
+                    why: Why::MayHaveArrived,
+                    code: None,
+                    since: 0,
+                    causes: None,
+                    account_reset_at_ms: None,
+                };
+                let mut says = outbox_words::message(&stopped, to, &around)?;
+                says.text = None;
+                says
+            }
             _ => return None,
         };
         Some(say(Some(&words), Vec::new()))
