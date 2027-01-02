@@ -1,3 +1,4 @@
+import SignedKit
 import UIKit
 
 /// One computer's Sign-ins & keys: a plain row per sign-in or key, in
@@ -209,6 +210,8 @@ final class SignInPage: SignInSourcePage {
     private let openComputer: (SignInsComputer) -> Void
     private let openURL: @MainActor (URL) -> Void
     private let canOpenWeb = AppStores.current.reachesOutside
+    var reviewBotDeletion: ((SignInRow) async -> (BotLinksTokenDeletion.Preparation, () -> Bool))?
+    private var preparingBotDeletion = false
     /// Set until the page has asked how the key is paid by itself, once.
     private var asksCost: Bool
     private lazy var priceChecks = PriceCheckLifetime(check: { [weak self] in self?.recheck($0) })
@@ -291,9 +294,12 @@ final class SignInPage: SignInSourcePage {
         if !copy.actions.isEmpty {
             let actions = copy.actions.map { action in
                 SignInsLayout.Action(title: action.title, destructive: action.operation == .manageRemove,
-                                     enabled: model.sending == nil) { [weak self] in self?.perform(action, on: row) }
+                                     enabled: model.sending == nil && !preparingBotDeletion) { [weak self] in self?.perform(action, on: row) }
             }
             boxes.append(SignInsLayout.actionCard(actions, width: width, category: category).inset(top: SignInsLayout.actionGap))
+            if preparingBotDeletion {
+                boxes.append(.spinner(category: category).inset(top: 10, width: width, centered: true))
+            }
         }
         boxes += notes(.actions, width: width, category: category)
         return boxes
@@ -370,9 +376,46 @@ final class SignInPage: SignInSourcePage {
         case .keepOnly, .shareWithAll: row.changeComputers
         }
         guard let change else { return }
+        if case .delete = action, let reviewBotDeletion, let provider = row.providerID,
+           BotLinksTokenDeletion.canBeBotToken(provider) {
+            confirmBotDeletion(row, review: reviewBotDeletion)
+            return
+        }
         let model = model
         let rowID = rowID
         Task { await model.perform(change, rowID: rowID, place: .actions, reviewed: row) }
+    }
+
+    private func confirmBotDeletion(_ row: SignInRow,
+                                    review: @escaping (SignInRow) async -> (BotLinksTokenDeletion.Preparation, () -> Bool)) {
+        guard !preparingBotDeletion, model.sending == nil, model.stillShows(row), presentedViewController == nil else { return }
+        preparingBotDeletion = true
+        model.clearNote()
+        refresh()
+        Task { [weak self] in
+            let (prepared, stillKnowsComputers) = await review(row)
+            guard let self else { return }
+            preparingBotDeletion = false
+            refresh()
+            guard inView, model.stillShows(row), presentedViewController == nil else { return }
+            guard stillKnowsComputers() else { model.couldNotCheckBotDeletion(row); return }
+            switch prepared {
+            case .ordinary: await model.perform(row.remove, rowID: rowID, place: .actions, reviewed: row)
+            case .unavailable: model.couldNotCheckBotDeletion(row)
+            case .prompt(let deletion):
+                let words = CauseText()
+                let button = SignInsWords.delete(SignInChoiceSheet.displayName(row))
+                let message = [deletion.words.goes, deletion.words.then].compactMap { $0 }.map(words.string).joined(separator: "\n\n")
+                let prompt = PaperConfirmationContent.Prompt(title: button, message: message, confirmTitle: button)
+                PaperConfirmationController(prompt) { [weak self] in
+                    guard let self, viewIfLoaded?.window != nil else { return }
+                    Task { [model, rowID] in
+                        await model.perform(row.remove, rowID: rowID, place: .actions, reviewed: row,
+                                            botDeletion: deletion, stillKnowsBotComputers: stillKnowsComputers)
+                    }
+                }.present(from: self)
+            }
+        }
     }
 
     func presentChooser() {

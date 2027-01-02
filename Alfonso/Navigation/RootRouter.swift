@@ -12,6 +12,7 @@ enum RootRoute: Hashable {
     case budgetMediaCheck(BudgetMediaCheckRoute)
     case connections(ConnectionsRoute)
     case mail(MailRoute)
+    case botLinks(BotLinksRoute)
     case room(RoomRoute)
     case workTranscript(WorkTranscriptRoute)
     case workGraph(WorkGraphRoute)
@@ -632,6 +633,16 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         case let .mail(route):
             guard let mailNavigation, route.fonso == mailNavigation.id else { return nil }
             controller = mailNavigation.make(route)
+        case let .botLinks(route):
+            guard let visits = environment.botLinks else { return nil }
+            let target = homeHost?.coordinator.configurationTarget(for: route.fonso, relativeTo: nil)
+            guard let computer = visits.homes[route.fonso] ?? target?.0.management.computerID,
+                  let visit = BotLinksVisit(visits, fonso: route.fonso,
+                      name: target?.1.name ?? String(localized: .Home.permUnknownFonso), computer: computer) else { return nil }
+            controller = BotLinksPageController(route, visits: visits, visit: visit) { [weak self, weak navigation] next in
+                guard let navigation else { return }
+                self?.open(next, in: navigation)
+            }
         case let .room(route):
             controller = RoomScreenController(model: environment.rooms, roomId: route.roomID, targetPostSeq: route.postSeq,
                 openAsk: roomAskAction(roomID: route.roomID, in: navigation))
@@ -687,6 +698,11 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     guard let details, let navigation, navigation.topViewController === details else { return }
                     self?.open(.mail(.init(fonso: fonso.id, step: .list)), in: navigation)
                 }
+            }
+            details.botLinksVisits = environment.botLinks
+            details.openBotLinks = { [weak self, weak navigation, weak details] fonso in
+                guard let navigation, let details, navigation.topViewController === details else { return }
+                self?.open(.botLinks(.init(fonso: fonso, step: .list)), in: navigation)
             }
             details.flowProfile = userProfile
             if environment.pages.account {
@@ -901,9 +917,26 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                 navigator.open(.signIns(.signIn(computerKey: key, rowID: row.id, binding: binding)))
             }, close: navigator.close)
         case let .signIn(_, rowID, _), let .cost(_, rowID):
-            return SignInPage(model: model, rowID: rowID, asksCost: route == .cost(computerKey: key, rowID: rowID),
+            let page = SignInPage(model: model, rowID: rowID, asksCost: route == .cost(computerKey: key, rowID: rowID),
                 openAccess: { navigator.open(.signIns(.access(computerKey: key, rowID: rowID, grantID: $0, binding: binding))) },
                 openComputer: { navigator.open(.signIns(.list(computerKey: $0.key))) }, close: navigator.close)
+            if environment.botLinks != nil {
+                page.reviewBotDeletion = { [weak self] row in
+                    guard let self, let visits = environment.botLinks, let provider = row.providerID else {
+                        return (.unavailable, { false })
+                    }
+                    let paired = Set(environment.connections.computerIDs)
+                    let scope = signInsScope().identity
+                    let peers = paired.sorted().compactMap(visits.pairedPeer)
+                    let prepared = await BotLinksTokenDeletion.prepare(provider: provider, key: row.id, peers: peers,
+                        isEveryonePaired: peers.count == paired.count, names: AgentCreatureDirectory.shared.namesByAgentID)
+                    return (prepared, { [weak self] in
+                        guard let self else { return false }
+                        return signInsScope().identity == scope && Set(environment.connections.computerIDs) == paired
+                    })
+                }
+            }
+            return page
         case let .access(_, rowID, grantID, _):
             return SignInAccessPage(model: model, rowID: rowID, grantID: grantID, close: navigator.close)
         case .overview, .entry, .editKey: preconditionFailure("Not a source page")

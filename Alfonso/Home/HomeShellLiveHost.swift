@@ -155,6 +155,7 @@ final class HomeShellLiveController {
         coordinator.mailFleet = { [weak environment] names, homes, complete in
             guard let environment, environment.connections.accountVisit === mailAccount else { return }
             environment.mails?.fleet(names, homes: homes, complete: complete)
+            environment.botLinks?.fleet(homes)
         }
         coordinator.pages = environment.pages
         if let userProfile { coordinator.userProfile = userProfile }

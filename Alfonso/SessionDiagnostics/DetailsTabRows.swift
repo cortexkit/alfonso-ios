@@ -121,19 +121,22 @@ struct DetailsTabRows {
         }, ruleStart: inset)
     }
 
-    func configuration(_ persona: ConfigurationPersona?, summary: String?, mail: MenuBox? = nil, open: @escaping () -> Void) -> MenuBox {
-        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)] + (mail.map { [$0] } ?? []))
+    func configuration(_ persona: ConfigurationPersona?, summary: String?, links: [MenuBox] = [], open: @escaping () -> Void) -> MenuBox {
+        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)] + links)
     }
 
-    func configurationFailure(_ persona: ConfigurationPersona?, message: String, mail: MenuBox? = nil, retry: @escaping () -> Void) -> MenuBox {
+    func configurationFailure(_ persona: ConfigurationPersona?, message: String, links: [MenuBox] = [], retry: @escaping () -> Void) -> MenuBox {
         let rows = [row(String(localized: .SessionDiagnostics.hireMadeOf), refusal: message), row(String(localized: .SessionDiagnostics.tryAgain), color: PaperPalette.info, chevron: false, perform: retry)]
-        return configurationCard(persona, rows: rows + (mail.map { [$0] } ?? []))
+        return configurationCard(persona, rows: rows + links)
     }
 
-    func configurationMail(_ persona: ConfigurationPersona?, mail: MenuBox) -> MenuBox { configurationCard(persona, rows: [mail]) }
+    func configurationLinks(_ persona: ConfigurationPersona?, links: [MenuBox]) -> MenuBox? {
+        links.isEmpty ? nil : configurationCard(persona, rows: links)
+    }
 
-    func mail(_ label: String, value: String?, open: @escaping () -> Void) -> MenuBox {
-        row(label, detail: value, perform: open)
+    func setupLink(_ label: String, value: String?, count: String? = nil, warning: String? = nil,
+                   reservesCount: Bool = false, open: @escaping () -> Void) -> MenuBox {
+        row(label, detail: value, count: count, warning: warning, reservesCount: reservesCount, perform: open)
     }
 
     private func configurationCard(_ persona: ConfigurationPersona?, rows: [MenuBox]) -> MenuBox {
@@ -197,23 +200,32 @@ struct DetailsTabRows {
 
     private func row(_ title: String, detail: String? = nil, color: UIColor = PaperPalette.ink,
                      leading: MenuBox? = nil, chevron: Bool = true, spokenMark: String? = nil,
-                     refusal: String? = nil, perform: (() -> Void)? = nil) -> MenuBox {
+                     refusal: String? = nil, count: String? = nil, warning: String? = nil, reservesCount: Bool = false,
+                     perform: (() -> Void)? = nil) -> MenuBox {
         let mark = perform == nil || !chevron ? nil : MenuBox.icon("chevron.right", size: 10, weight: .semibold)
         let left = leading.map { $0.size.width + columnGap } ?? 0
         let right = mark.map { $0.size.width + columnGap } ?? 0
-        let textWidth = max(1, inside - left - right)
+        // A count can arrive after the row is shown. Keep the title's width the same before and after the read.
+        let countRoom = count != nil || reservesCount ? min(inside / 3, 3 * PaperText.font(.subheadline, category: category).pointSize) : 0
+        let counter = count.map { words($0, within: max(1, countRoom - columnGap), color: PaperPalette.inkSoft) }
+        let textWidth = max(1, inside - left - right - countRoom)
         let label = words(title, within: textWidth, weight: .semibold, color: color)
         var text = [label] + (detail.map { [caption($0, within: textWidth)] } ?? [])
         if let refusal {
             text.append(.text(refusal, PaperText.font(.caption1, category: category), PaperPalette.brick, width: textWidth))
         }
+        if let warning {
+            text.append(.text(warning, PaperText.font(.caption1, category: category), PaperPalette.warning,
+                              width: max(1, inside - left - right)))
+        }
         let lines = MenuBox.column(text, gap: 3)
-        let height = max(lines.size.height, leading?.size.height ?? 0, mark?.size.height ?? 0)
+        let height = max(lines.size.height, leading?.size.height ?? 0, mark?.size.height ?? 0, counter?.size.height ?? 0)
         var parts = [(lines, CGPoint(x: left, y: (height - lines.size.height) / 2))]
         if let leading { parts.append((leading, CGPoint(x: 0, y: (height - leading.size.height) / 2))) }
         if let mark { parts.append((mark, CGPoint(x: inside - mark.size.width, y: (height - mark.size.height) / 2))) }
+        if let counter { parts.append((counter, CGPoint(x: inside - right - counter.size.width, y: max(0, (label.size.height - counter.size.height) / 2)))) }
         let box = MenuBox.positioned(parts, width: inside, height: height)
-        let values = [detail, refusal, spokenMark].compactMap { $0 }
+        let values = [detail, refusal, spokenMark, count, warning].compactMap { $0 }
         return perform.map { box.action(title, value: values.isEmpty ? nil : values.joined(separator: ", "), perform: $0) } ?? box
     }
 

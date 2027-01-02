@@ -130,11 +130,12 @@ struct ModuleRoutingTests {
         // nothing.
         #expect(sources.count > 20, "the source scan found \(sources.count) files")
         let references = try FedOperationVocabularyTestsHelpers.references(in: sources)
-        // The shared rules name these themselves in the calls that they order.
+        // These calls are dispatched by operation lists or by the shared rules, not by a dedicated call site.
         let ordered = Set([PermissionRules.Operation.listAll, .revoke].map(\.wireName) + [HistoryRules.Operation.history, .delete].map(\.wireName)
             + [FolderRules.Operation.enumerate, .approveRootConfirmed, .approveWorkspaceRootConfirmed].map(\.wireName)
             + [CatalogRules.Operation.installed, .installedWatch, .autoUpdatesSet, .reviewPrepare, .reviewGet, .reviewStatus, .reviewApplyChecked,
-               .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName) + MailWire.registry.map(\.rawValue))
+               .reviewPickedGrants, .reviewSource, .reviewCompare].map(\.wireName) + MailWire.registry.map(\.rawValue)
+           + (BotLinksWire.changes + BotLinksWire.reads).map(\.rawValue))
 
         for (method, moduleID) in FedManagementClient.moduleOverrides {
             let operation = try #require(FedOperation.allCases.first { $0.rawValue == method })
