@@ -1145,6 +1145,22 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         }
     }
 
+    func callBotLinksRead(_ method: FedOperation, params: [String: any Sendable], session: UInt64) async throws -> Data {
+        guard method == .githubBot || method == .chatBotsList else { throw ManagementDispatchVeto() }
+        return try await callPrepared(method: method.rawValue, params: FedJSONObject.snapshot(params),
+                                      target: target(for: method.rawValue), authorization: nil, mailSession: session)
+    }
+
+    func callBotLinksChange(_ change: BotLinksWire.Change, session: UInt64,
+                            atWrite: @escaping @Sendable (Bool) -> Bool) async throws -> ManagementTrackedReply {
+        try await checkedMutation(change.operation, params: change.params, module: change.module, session: session, atWrite: atWrite)
+    }
+
+    func callBotKeyRemoval(params: [String: any Sendable], session: UInt64,
+                           atWrite: @escaping @Sendable (Bool) -> Bool) async throws -> ManagementTrackedReply {
+        try await checkedMutation(.manageRemove, params: params, module: "claustrum", session: session, atWrite: atWrite)
+    }
+
     private func checkedMutation(_ method: FedOperation, params: [String: any Sendable], module: String?, session: UInt64,
                                  atWrite: @escaping @Sendable (Bool) -> Bool) async throws -> ManagementTrackedReply {
         return try await backgroundTime.during {
@@ -1294,6 +1310,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
     private func logCall(_ method: String, _ dialID: UInt64?, waitMS: Int, outcome: ConnectionLog.CallOutcome, byteCount: Int? = nil) {
         // Even a malformed refusal must not put presence-request data in the log.
         guard method != FedOperation.presenceAnswer.rawValue, !MailWire.contains(method) else { return }
+        guard !BotLinksWire.operations.contains(method), method != FedOperation.keyDeposit.rawValue else { return }
         // A dynamic name that isn't part of the app's operation vocabulary may
         // have come from another process. Do not persist it as free text.
         connectionLog.record(.call(operation: FedOperation(rawValue: method)?.rawValue ?? "unknown",
@@ -1487,6 +1504,7 @@ actor FedManagementClient: ModuleRoutingClient, ManagementCatalogSource {
         if method == FedOperation.computerPageRead.rawValue || Self.devicePageMutations.contains(method) { return body }
         // Mail reads this envelope itself. Unwrapping an error here would turn the computer's private message into app error prose.
         if MailWire.contains(method) { return body }
+        if BotLinksWire.operations.contains(method) { return body }
         if let result = try CallsStrictReply.decode(body, method: method) { return result }
         do {
             return try ConfigurationWire.decodeOutcome(body, method: method) { body, method in

@@ -54,6 +54,24 @@ struct KeyDepositClient: Sendable {
         case refused(Refusal)
     }
 
+    enum ReceiptOutcome: Equatable, Sendable, CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
+        case saved(id: String, incarnation: String)
+        case invalidField(String)
+        case other(Outcome)
+
+        var description: String { "KeyDepositClient.ReceiptOutcome" }
+        var debugDescription: String { description }
+        var customMirror: Mirror { Mirror(self, children: [:]) }
+
+        var ordinary: Outcome {
+            switch self {
+            case .saved(let id, _): .saved(id: id)
+            case .invalidField: .refused(.invalid)
+            case .other(let outcome): outcome
+            }
+        }
+    }
+
     /// Throws `Unreachable` when the read got no answer and `SetupRequired`
     /// for any answer that doesn't name this computer's key.
     func depositTarget(computerID: String) async throws -> SecretDepositTarget {
@@ -72,6 +90,12 @@ struct KeyDepositClient: Sendable {
     func deposit(
         _ prepared: SealedKey.Prepared, dispatchAllowed: @escaping @Sendable () -> Bool
     ) async -> Outcome {
+        await depositWithReceipt(prepared, dispatchAllowed: dispatchAllowed).ordinary
+    }
+
+    func depositWithReceipt(
+        _ prepared: SealedKey.Prepared, dispatchAllowed: @escaping @Sendable () -> Bool
+    ) async -> ReceiptOutcome {
         do {
             let reply = try await management.callTracked(
                 method: FedOperation.keyDeposit.rawValue, params: prepared.request, dispatchAllowed: dispatchAllowed)
@@ -79,36 +103,45 @@ struct KeyDepositClient: Sendable {
         } catch {
             let tracked = error as? ManagementTrackedCallError
             let underlying = tracked?.underlying ?? error
-            if underlying.provedNotSent { return .notSent }
+            if underlying.provedNotSent { return .other(.notSent) }
             return Self.outcome(SettledMutation(failure: underlying), effect: tracked?.effect)
         }
     }
 
     /// Looks up the outcome for this deposit without sending it again.
     func checkStatus(effect: String) async -> Outcome {
+        await checkReceipt(effect: effect).ordinary
+    }
+
+    func checkReceipt(effect: String) async -> ReceiptOutcome {
         let settled = await management.settledMutation(effect: effect, method: FedOperation.keyDeposit.rawValue)
         return Self.outcome(settled, effect: effect)
     }
 
-    private static func outcome(_ settled: SettledMutation, effect: String?) -> Outcome {
+    private static func outcome(_ settled: SettledMutation, effect: String?) -> ReceiptOutcome {
         switch settled {
         case .reply(let body): decodeReply(body)
-        case .refused(let error): .refused(Refusal(code: error.managementCode))
-        case .notSent: .notSent
-        case .indeterminate: .unconfirmed
-        case .unknown: effect.flatMap { $0.isEmpty ? nil : .checkable(effect: $0) } ?? .unconfirmed
+        case .refused(let error): .other(.refused(Refusal(code: error.managementCode)))
+        case .notSent: .other(.notSent)
+        case .indeterminate: .other(.unconfirmed)
+        case .unknown: .other(effect.flatMap { $0.isEmpty ? nil : .checkable(effect: $0) } ?? .unconfirmed)
         }
     }
 
-    private static func decodeReply(_ data: Data) -> Outcome {
-        guard let fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .unconfirmed }
-        if fields.count == 1, let refusal = SecretRefusal(reply: data) { return .refused(Refusal(code: refusal.code)) }
+    static func decodeReply(_ data: Data) -> ReceiptOutcome {
+        guard let fields = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .other(.unconfirmed) }
+        if fields.count == 1, let refusal = SecretRefusal(reply: data) {
+            if refusal.code == "invalid_field", let error = fields["error"] as? [String: Any],
+               let field = error["field"] as? String, ["bot_token", "user_token", "app_token"].contains(field) {
+                return .invalidField(field)
+            }
+            return .other(.refused(Refusal(code: refusal.code)))
+        }
         // A newer vault may add members beside these two. That's no reason to call a saved key unconfirmed.
         guard fields["error"] == nil, let id = fields["id"] as? String, !id.isEmpty,
               let incarnation = fields["incarnation"] as? String, incarnation.utf8.count == 32,
               incarnation.utf8.allSatisfy({ (0x30...0x39).contains($0) || (0x61...0x66).contains($0) })
-        else { return .unconfirmed }
-        // Only the opaque id is shown. The incarnation proves the reply's shape.
-        return .saved(id: id)
+        else { return .other(.unconfirmed) }
+        return .saved(id: id, incarnation: incarnation)
     }
 }
