@@ -12,6 +12,7 @@ enum RootRoute: Hashable {
     case budgetMediaCheck(BudgetMediaCheckRoute)
     case connections(ConnectionsRoute)
     case mail(MailRoute)
+    case botLinks(BotLinksRoute)
     case room(RoomRoute)
     case workTranscript(WorkTranscriptRoute)
     case workGraph(WorkGraphRoute)
@@ -632,6 +633,16 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
         case let .mail(route):
             guard let mailNavigation, route.fonso == mailNavigation.id else { return nil }
             controller = mailNavigation.make(route)
+        case let .botLinks(route):
+            guard let visits = environment.botLinks else { return nil }
+            let target = homeHost?.coordinator.configurationTarget(for: route.fonso, relativeTo: nil)
+            guard let computer = visits.homes[route.fonso] ?? target?.0.management.computerID,
+                  let visit = BotLinksVisit(visits, fonso: route.fonso,
+                      name: target?.1.name ?? String(localized: .Home.permUnknownFonso), computer: computer) else { return nil }
+            controller = BotLinksPageController(route, visits: visits, visit: visit) { [weak self, weak navigation] next in
+                guard let navigation else { return }
+                self?.open(next, in: navigation)
+            }
         case let .room(route):
             controller = RoomScreenController(model: environment.rooms, roomId: route.roomID, targetPostSeq: route.postSeq,
                 openAsk: roomAskAction(roomID: route.roomID, in: navigation))
@@ -687,6 +698,11 @@ final class RootRouter: NSObject, UINavigationControllerDelegate {
                     guard let details, let navigation, navigation.topViewController === details else { return }
                     self?.open(.mail(.init(fonso: fonso.id, step: .list)), in: navigation)
                 }
+            }
+            details.botLinksVisits = environment.botLinks
+            details.openBotLinks = { [weak self, weak navigation, weak details] fonso in
+                guard let navigation, let details, navigation.topViewController === details else { return }
+                self?.open(.botLinks(.init(fonso: fonso, step: .list)), in: navigation)
             }
             details.flowProfile = userProfile
             if environment.pages.account {

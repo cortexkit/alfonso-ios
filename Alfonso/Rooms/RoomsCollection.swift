@@ -161,7 +161,9 @@ enum RoomsUI {
 
     static func textSize(_ text: String, font: UIFont, width: CGFloat, lines: Int = 0) -> CGSize {
         let size = PaperText.size(text, font: font, width: width, wraps: lines != 1)
-        return CGSize(width: min(max(1, width), PaperText.drawingWidth(size.width)),
+        // A label as narrow as its longest line can break its lines elsewhere, and then the last one has no room.
+        let wraps = lines != 1 && size.height > PaperText.lineHeight(font) + 1
+        return CGSize(width: wraps ? max(1, width) : min(max(1, width), PaperText.drawingWidth(size.width)),
             height: unit(lines == 0 ? size.height : min(size.height, CGFloat(lines) * PaperText.lineHeight(font))))
     }
 }

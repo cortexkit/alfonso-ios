@@ -96,10 +96,7 @@ final class RoomCardView: UIControl {
         // when there are no counts on the card.
         let available = max(1, width - 28 - 42 - 3 * 12 - 6 - counts.reduce(0) { $0 + $1.width }
             - CGFloat(max(0, counts.count - 1)) * 6)
-        var title = RoomsUI.textSize(content.title, font: RoomStyle.title, width: available, lines: 2)
-        // A wrapping/truncating label needs its original line width. The
-        // measured ink width of an untruncated line can be narrower.
-        if title.height > PaperText.lineHeight(RoomStyle.title) { title.width = available }
+        let title = RoomsUI.textSize(content.title, font: RoomStyle.title, width: available, lines: 2)
         let subtitle = RoomsUI.textSize(content.subtitle, font: RoomStyle.meta, width: available, lines: 1)
         let note = content.syncNote.map { RoomsUI.textSize($0, font: RoomStyle.meta, width: available) } ?? .zero
         return (title, subtitle, note)

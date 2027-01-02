@@ -121,19 +121,45 @@ struct DetailsTabRows {
         }, ruleStart: inset)
     }
 
-    func configuration(_ persona: ConfigurationPersona?, summary: String?, mail: MenuBox? = nil, open: @escaping () -> Void) -> MenuBox {
-        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)] + (mail.map { [$0] } ?? []))
+    func configuration(_ persona: ConfigurationPersona?, summary: String?, links: [MenuBox] = [], open: @escaping () -> Void) -> MenuBox {
+        configurationCard(persona, rows: [row(String(localized: .SessionDiagnostics.hireMadeOf), detail: summary, perform: open)] + links)
     }
 
-    func configurationFailure(_ persona: ConfigurationPersona?, message: String, mail: MenuBox? = nil, retry: @escaping () -> Void) -> MenuBox {
+    func configurationFailure(_ persona: ConfigurationPersona?, message: String, links: [MenuBox] = [], retry: @escaping () -> Void) -> MenuBox {
         let rows = [row(String(localized: .SessionDiagnostics.hireMadeOf), refusal: message), row(String(localized: .SessionDiagnostics.tryAgain), color: PaperPalette.info, chevron: false, perform: retry)]
-        return configurationCard(persona, rows: rows + (mail.map { [$0] } ?? []))
+        return configurationCard(persona, rows: rows + links)
     }
 
-    func configurationMail(_ persona: ConfigurationPersona?, mail: MenuBox) -> MenuBox { configurationCard(persona, rows: [mail]) }
+    func configurationLinks(_ persona: ConfigurationPersona?, links: [MenuBox]) -> MenuBox? {
+        links.isEmpty ? nil : configurationCard(persona, rows: links)
+    }
 
-    func mail(_ label: String, value: String?, open: @escaping () -> Void) -> MenuBox {
-        row(label, detail: value, perform: open)
+    func setupLink(_ label: String, value: String?, count: String? = nil, warning: String? = nil,
+                   reservesWarning: Bool = false, open: @escaping () -> Void) -> MenuBox {
+        guard reservesWarning else { return row(label, detail: value, perform: open) }
+        let labelWidth = max(1, inside * 0.67)
+        let title = words(label, within: labelWidth, weight: .semibold)
+        let font = PaperText.font(.footnote, category: category)
+        let line = MenuBox(size: CGSize(width: inside, height: ceil(font.lineHeight * 2))) {
+            let note = PaperText.label(warning ?? "")
+            note.font = font
+            note.textColor = PaperPalette.warning
+            note.numberOfLines = 2
+            note.isAccessibilityElement = warning != nil
+            return note
+        }
+        let chevron = MenuBox.icon("chevron.forward", size: 12, weight: .semibold)
+        let headingHeight = max(title.size.height, chevron.size.height)
+        var top: [(MenuBox, CGPoint)] = [(title, .zero), (chevron, CGPoint(x: inside - chevron.size.width,
+                                                                          y: (headingHeight - chevron.size.height) / 2))]
+        if let count {
+            let counter = words(count, within: max(1, inside - labelWidth - 24), color: PaperPalette.inkSoft)
+            top.append((counter, CGPoint(x: inside - chevron.size.width - 12 - counter.size.width,
+                                         y: max(0, (headingHeight - counter.size.height) / 2))))
+        }
+        let heading = MenuBox.positioned(top, width: inside, height: headingHeight)
+        let spoken = [count, warning].compactMap { $0 }.joined(separator: ", ")
+        return MenuBox.column([heading, line], gap: 2, width: inside).action(label, value: spoken, perform: open)
     }
 
     private func configurationCard(_ persona: ConfigurationPersona?, rows: [MenuBox]) -> MenuBox {

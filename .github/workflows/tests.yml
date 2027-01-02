@@ -1,127 +1,44 @@
-# Checks every commit on main: the samples' sources, and the full suite on GitHub's macOS machines. One machine builds,
-# the others test what it built (scripts/ci-suite.sh). The daily run is there because the app is built with the newest
-# connection library from cortexkit/subconscious, so a commit that was good can stop building without a change here.
-name: tests
-
-on:
-  push:
-    branches: [main, 'train/**', 'try/**']
-  schedule:
-    - cron: '23 4 * * *'
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-# A newer commit on the same branch makes the older run useless. The daily run has no newer commit, so it waits for the one under way.
-concurrency:
-  group: tests-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'schedule' }}
-
+# Only on this branch: builds this commit and runs the suites that somebody named. It never goes to main.
+name: named suites
+on: {push: {branches: ['try/botlinks4']}}
+permissions: {contents: read}
+concurrency: {group: try-botlinks4, cancel-in-progress: true}
 jobs:
-  checks:
-    if: ${{ !github.event.repository.private }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-      - name: Only shared files of .cortexkit are tracked
-        run: scripts/check-cortexkit-layout.sh
-      - name: The samples are the ones that their owners published
-        run: python3 scripts/check-sample-pins.py --fetch "$RUNNER_TEMP/sources"
-      - name: Tests of the checks themselves
-        run: |
-          python3 scripts/test-check-sample-pins.py
-          python3 scripts/test-suite-parts.py
-
   build:
-    if: ${{ !github.event.repository.private }}
     runs-on: xcode-27
     timeout-minutes: 120
-    env:
-      DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer
+    env: {DEVELOPER_DIR: /Applications/Xcode_27.3.app/Contents/Developer}
     steps:
-      # Side by side, as on a developer's computer: project.yml names ../subconscious/clients/subc-client-swift.
       - uses: actions/checkout@v4
-        with:
-          path: alfonso-ios
+        with: {path: alfonso-ios}
       - uses: actions/checkout@v4
-        with:
-          repository: cortexkit/subconscious
-          path: subconscious
+        with: {repository: cortexkit/subconscious, path: subconscious}
       - run: brew install xcodegen
-      - name: Build the app and its tests
-        working-directory: alfonso-ios
-        run: scripts/ci-suite.sh build "$RUNNER_TEMP/built.tar.zst"
+      - working-directory: alfonso-ios
+        run: scripts/ci-suite.sh build "$RUNNER_TEMP/built.tar.zst" -only-testing:AlfonsoTests/BotLinksTests -only-testing:AlfonsoTests/ModuleRoutingTests -only-testing:AlfonsoTests/UserFacingCopyTests
       - uses: actions/upload-artifact@v4
-        with:
-          name: built
-          path: ${{ runner.temp }}/built.tar.zst
-          compression-level: 0
-          retention-days: 1
-      # It's written for the shell of macOS.
-      - name: Tests of the check before a push
-        working-directory: alfonso-ios
-        run: python3 scripts/test-prepush.py
-      - name: Keep the log
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: build-log
-          path: alfonso-ios/DerivedData/suite-logs/build.log
-          retention-days: 5
-
-  tests:
+        with: {name: built, path: "${{ runner.temp }}/built.tar.zst", compression-level: 0, retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: log-build, path: alfonso-ios/DerivedData/suite-logs/*.log, retention-days: 5}
+  suites:
     needs: build
-    # The newest image that has iOS 26.5, where the recorded pages come from.
     runs-on: macos-26
     timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, keyboard]
     steps:
       - uses: actions/checkout@v4
-        with:
-          path: alfonso-ios
+        with: {path: alfonso-ios}
       - uses: actions/download-artifact@v4
-        with:
-          name: built
-          path: ${{ runner.temp }}
-      - name: Test
-        # A part takes about a quarter of an hour. One that waits for ever ends here, and its log below says for what.
-        timeout-minutes: 35
-        working-directory: alfonso-ios
-        env:
-          PART: ${{ matrix.part }}
-        run: |
-          if [ "$PART" = keyboard ]; then
-            scripts/ci-suite.sh keyboard "$RUNNER_TEMP/built.tar.zst"
-          else
-            scripts/ci-suite.sh part "$PART" 12 "$RUNNER_TEMP/built.tar.zst"
-          fi
-      - name: Keep the log, and the pages that differ from their recording
+        with: {name: built, path: "${{ runner.temp }}"}
+      - working-directory: alfonso-ios
+        env: {TEST_RUNNER_MOCK_RENDER_DIR: "${{ runner.temp }}/pictures", TEST_RUNNER_ALFONSO_CHANGED_PAGES: "${{ runner.temp }}/pictures/changed"}
+        run: mkdir -p "$TEST_RUNNER_ALFONSO_CHANGED_PAGES"; scripts/ci-suite.sh suites "$RUNNER_TEMP/built.tar.zst" -only-testing:AlfonsoTests/BotLinksTests -only-testing:AlfonsoTests/ModuleRoutingTests -only-testing:AlfonsoTests/UserFacingCopyTests
+      - uses: actions/upload-artifact@v4
         if: always()
-        # The step before says whether the tests passed. When GitHub can't store the files, the job's own log still has the results.
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: log-${{ matrix.part }}
-          path: |
-            alfonso-ios/DerivedData/suite-logs/*.log
-            alfonso-ios/DerivedData/suite-logs/changed-pages
-            alfonso-ios/DerivedData/suite-logs/crashes
-            alfonso-ios/DerivedData/suite-logs/stuck-*.txt
-          retention-days: 5
-
-  # One result to wait for, whatever the number of parts.
-  suite:
-    needs: [checks, build, tests]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - env:
-          RESULTS: ${{ needs.checks.result }} ${{ needs.build.result }} ${{ needs.tests.result }}
-        run: |
-          echo "$RESULTS"
-          [ "$RESULTS" = "success success success" ]
+        with: {name: pictures, path: "${{ runner.temp }}/pictures", retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: log-suites, path: alfonso-ios/DerivedData/suite-logs/*.log, retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: changed-pages, path: alfonso-ios/DerivedData/suite-logs/changed-pages, retention-days: 5, if-no-files-found: ignore}

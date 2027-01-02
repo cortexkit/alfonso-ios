@@ -1,7 +1,7 @@
 //! Project the update window and round without deciding what to start or what to say.
 
 use all_computers::{
-    ComputerName, Next, Offer, Opens, Run, RunLine, RunState, Seen, Stand, Why, words,
+    ComputerName, Next, Offer, Opens, Run, RunLine, RunState, Seen, Stand, Stop, Why, words,
 };
 use sentences::Language;
 use serde_json::{Value, json};
@@ -63,9 +63,22 @@ pub(super) fn stands(language: Language, run: &Run, stand: &Stand) -> Result<Val
         .iter()
         .map(|one| Ok(line(language, one, plan_of(run, &one.id)?)))
         .collect::<Result<Vec<_>, _>>()?;
+    let may_close = || words::may_close(language, words::Device::Phone);
+    let (above, stop) = match &stand.stop {
+        Stop::No => (may_close(), None),
+        Stop::Possible(computer) => {
+            let label = words::stop_after(language, computer).say();
+            (
+                may_close(),
+                Some(json!({"id": computer.id, "label": label})),
+            )
+        }
+        Stop::After { computer, others } => (words::stops_after(language, computer, *others), None),
+    };
     Ok(json!({
         "title": words::updating(language).say(),
-        "may_close": words::may_close(language, words::Device::Phone).say(),
+        "above": above.say(),
+        "stop": stop,
         "lines": lines,
         "next": next(language, run, stand)?,
     }))

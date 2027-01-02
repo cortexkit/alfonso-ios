@@ -56,6 +56,34 @@ struct ChatLevelWiringTests: AsyncPredicateTestWaits {
         #expect(reopened.levelWiring.agentID == first && reopened.levelWiring.level == "conversation")
     }
 
+    /// How technical the person is sets a chat's level once, when they first see the chat. A chat that the home screen only prepared has none yet.
+    @Test func aChatKeepsTheLevelItWasFirstSeenWith() async throws {
+        let storage = try ChatLevelTestStorage()
+        defer { storage.remove() }
+        let seen = "agent_seen_\(UUID().uuidString)", prepared = "agent_prepared_\(UUID().uuidString)"
+        let client = ChatLevelFleetComputer(computerID: "north", harness: "opencode", sessions: [seen: "a", prepared: "b"])
+        let profileComputer = ProfileComputer(read: profileBytes(2), operations: [.userGet])
+        let profile = UserProfileStore(computers: { [.init(id: "north", client: profileComputer)] })
+        let home = makeHome(client, profile: profile, stores: storage.stores())
+        try #require(await home.pollOnce())
+        let chat = try #require(home.chatController(for: seen) as? AlfonChatViewController)
+        _ = home.chatController(for: prepared)
+        let other = try #require(home.chatLevelWiring(for: prepared))
+        chat.loadViewIfNeeded()
+        chat.showPage(true)
+        defer { chat.showPage(false) }
+        func kept() -> String { storage.stores().picks?.level(for: seen, computerSavviness: 3) ?? "" }
+        #expect(chat.levelWiring.level == "conversation" && kept() == "everything", "nothing is kept before the profile is known")
+
+        profile.refresh()
+        try #require(await eventually { chat.levelWiring.level == "activity" && kept() == "activity" })
+        await profileComputer.setRead(profileBytes(3))
+        profile.refresh()
+        try #require(await eventually { other.level == "everything" })
+        #expect(chat.levelWiring.level == "activity")
+        #expect(storage.stores().picks?.level(for: prepared, computerSavviness: 1) == "conversation")
+    }
+
     @Test func pushedChatKeepsItsFirstAgentWhenTheDirectoryMovesOn() async throws {
         let storage = try ChatLevelTestStorage()
         defer { storage.remove() }
