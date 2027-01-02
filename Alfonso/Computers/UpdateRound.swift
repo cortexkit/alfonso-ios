@@ -107,6 +107,7 @@ final class UpdateRound {
     @ObservationIgnored private var lastStart: (id: String, ended: Int64)?
     @ObservationIgnored private var ticking: Task<Void, Never>?
     @ObservationIgnored private var toldPages = false
+    @ObservationIgnored private var isUnsaved = false
 
     init(versions: ComputerVersions, hands: Hands, clock: SendingClock) {
         self.versions = versions
@@ -398,6 +399,13 @@ final class UpdateRound {
         factsChanged()
     }
 
+    /// The computer that is being updated is the last one. `drawn` is how the round stood when the person pressed.
+    func stopAfter(_ drawn: AllComputers.RoundStand) {
+        guard !isConfirming, let stop = stand?.stop, stop == drawn.stop else { return }
+        remember(.stopsAfter(id: stop.id))
+        factsChanged()
+    }
+
     /// The page with the lines has closed. A round that is over doesn't stand there the next time.
     func pageClosed() {
         close()
@@ -468,10 +476,12 @@ final class UpdateRound {
         guard let versions, versions.isInFront else { return }
         // The others follow once a minute, as on the page.
         for line in stand?.lines ?? [] where line.state.isAtWork || !versions.isCurrent(line.id) { versions.readAnew(line.id) }
+        if isUnsaved { save() }
         factsChanged()
     }
 
-    private func save() { versions?.keepRound(memory) { _ in } }
+    /// If it can't be stored now, `tick` tries again: the phone would otherwise forget after a restart what the person has decided here.
+    private func save() { versions?.keepRound(memory) { [weak self] isStored in self?.isUnsaved = !isStored } }
 
     private func save(_ memory: String) async -> Bool {
         await withCheckedContinuation { saved in

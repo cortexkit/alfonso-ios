@@ -47,6 +47,8 @@ extension AllComputers {
         case readAnew(id: String)
         /// The person goes on without this one, as its line stood when `roundStands` was asked last.
         case goesOn(id: String)
+        /// The person ends the round after this one, as `RoundStand.stop` offered.
+        case stopsAfter(id: String)
     }
 
     public enum StartEnd: Encodable, Equatable, ApprovalPayload {
@@ -72,9 +74,18 @@ extension AllComputers {
 
     public struct RoundStand: Decodable, Equatable, ApprovalPayload {
         public let title: SharedSentence
-        public let mayClose: SharedSentence
+        /// Above the lines, as long as the round goes on.
+        public let above: SharedSentence
+        /// Nil if nothing is under way, or if nothing would begin after it.
+        public let stop: Stop?
         public let lines: [RunLine]
         public let next: Next
+    }
+
+    /// The button that ends the round after the computer `id`.
+    public struct Stop: Decodable, Equatable, ApprovalPayload {
+        public let id: String
+        public let label: SharedSentence
     }
 
     public struct RunLine: Decodable, Equatable, ApprovalPayload {

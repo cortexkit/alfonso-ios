@@ -656,19 +656,19 @@
       }
     },
     "enrolled_sync_pending": {
-      "comment": "Message on a Diagnostics page after a sign-in. The device registry is the account’s list of devices, which the phone hasn’t read yet.",
+      "comment": "Message on a Diagnostics page after a sign-in. The phone hasn't read the account's list of devices yet. It: the phone.",
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Enrolled. Device registry sync pending."
+            "value": "This phone is in your account. It isn't in sync yet."
           }
         },
         "tr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hesaba eklendi. Cihaz listesinin eşitlenmesi bekleniyor."
+            "value": "Bu telefon hesabınızda. Henüz eşitlenmedi."
           }
         }
       }
